@@ -1,0 +1,598 @@
+{
+ "eventos": [
+  {
+   "titulo": "Aparece la escritura en Mesopotamia",
+   "anio": -3200,
+   "wiki": "Cuneiform",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Accountancy_clay_envelope_Louvre_Sb1932.jpg/960px-Accountancy_clay_envelope_Louvre_Sb1932.jpg",
+   "texto": "Los primeros textos de la historia eran sobre todo cuentas: cuántas ovejas, cuánta cebada. La primera «literatura» fue, básicamente, un ticket de la compra.",
+   "imagen": "Accountancy clay envelope Louvre Sb1932.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Se termina la Gran Pirámide de Guiza",
+   "anio": -2560,
+   "wiki": "Great Pyramid of Giza",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/The_Great_Sphinx%2C_Pyramids_of_Gizeh-1839%29_by_David_Roberts%2C_RA.jpg/960px-The_Great_Sphinx%2C_Pyramids_of_Gizeh-1839%29_by_David_Roberts%2C_RA.jpg",
+   "texto": "Más de dos millones de bloques y ni un tornillo de IKEA. Fue el edificio más alto del mundo durante casi 4.000 años, que se dice pronto.",
+   "imagen": "The Great Sphinx, Pyramids of Gizeh-1839) by David Roberts, RA.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Se levanta Stonehenge",
+   "anio": -2500,
+   "wiki": "Stonehenge",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/a/a4/BLEgerton3028Fol30rStonehengeCropped.jpg",
+   "texto": "Piedras de 25 toneladas traídas desde lejísimos. Para qué servía, aún no se sabe. Quizá un calendario. Quizá solo querían fastidiar a los historiadores.",
+   "imagen": "BLEgerton3028Fol30rStonehengeCropped.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Hammurabi escribe sus leyes",
+   "anio": -1754,
+   "wiki": "Code of Hammurabi",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Hammurabi_code_cropped.png",
+   "texto": "Uno de los primeros códigos de leyes: «ojo por ojo». Si una casa se caía y aplastaba al dueño, el que la construyó lo pagaba caro. Los albañiles, muy atentos.",
+   "imagen": "Hammurabi code cropped.png",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Primeros Juegos Olímpicos",
+   "anio": -776,
+   "wiki": "Ancient Olympic Games",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Foul_pankration_at_Kylix_by_the_Foundry_Painter_BM_VaseE78.jpg/960px-Foul_pankration_at_Kylix_by_the_Foundry_Painter_BM_VaseE78.jpg",
+   "texto": "Se corría desnudo. Sí, desnudo. Al principio solo había una prueba: una carrera de unos 190 metros. Corta, por si acaso.",
+   "imagen": "Foul pankration at Kylix by the Foundry Painter BM VaseE78.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Fundación de Roma (según la leyenda)",
+   "anio": -753,
+   "wiki": "Founding of Rome",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Romulus_and_Remus_by_Peter_Paul_Rubens.jpg/960px-Romulus_and_Remus_by_Peter_Paul_Rubens.jpg",
+   "texto": "Dos gemelos criados por una loba. Rómulo y Remo discutieron por dónde poner la ciudad y Remo salió perdiendo. Mucho. Mejor no preguntes.",
+   "imagen": "Romulus and Remus by Peter Paul Rubens.jpg",
+   "licencia": "CC0"
+  },
+  {
+   "titulo": "Batalla de Maratón",
+   "anio": -490,
+   "wiki": "Battle of Marathon",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Scene_of_the_Battle_of_Marathon.jpg/960px-Scene_of_the_Battle_of_Marathon.jpg",
+   "texto": "Cuenta la leyenda que un mensajero corrió unos 40 km para dar la noticia, dijo «¡Hemos vencido!» y se desplomó. Hoy hay gente que lo hace por gusto.",
+   "imagen": "Scene_of_the_Battle_of_Marathon.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Alejandro Magno empieza a conquistar el mundo",
+   "anio": -334,
+   "wiki": "Alexander the Great",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Alexander_Mosaic_detail_of_Alexander_the_Great_%283x4_cropped%29.jpg/960px-Alexander_Mosaic_detail_of_Alexander_the_Great_%283x4_cropped%29.jpg",
+   "texto": "Con 30 años tenía un imperio de Grecia a la India y le puso su nombre a unas veinte ciudades. Modestia, cero.",
+   "imagen": "Alexander_Mosaic_detail_of_Alexander_the_Great_(3x4_cropped).jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Arquímedes grita «¡Eureka!»",
+   "anio": -250,
+   "wiki": "Archimedes",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Domenico-Fetti_Archimedes_1620.jpg/960px-Domenico-Fetti_Archimedes_1620.jpg",
+   "texto": "Se le ocurrió en la bañera y, según cuentan, salió corriendo desnudo por la calle gritando «¡Lo encontré!». Los vecinos también encontraron algo.",
+   "imagen": "Domenico-Fetti_Archimedes_1620.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Qin Shi Huang unifica China",
+   "anio": -221,
+   "wiki": "Qin Shi Huang",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/QinShiHuang19century.jpg/960px-QinShiHuang19century.jpg",
+   "texto": "Se hizo enterrar con miles de soldados de barro, por si acaso. Y buscaba la inmortalidad tomando mercurio. Spoiler: no funcionó.",
+   "imagen": "QinShiHuang19century.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Aníbal cruza los Alpes con elefantes",
+   "anio": -218,
+   "wiki": "Hannibal's crossing of the Alps",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Hannibal_traverse_le_Rh%C3%B4ne_Henri_Motte_1878.jpg/960px-Hannibal_traverse_le_Rh%C3%B4ne_Henri_Motte_1878.jpg",
+   "texto": "Con 37 elefantes. Por los Alpes. En otoño. Llegaron poquísimos, pero qué entrada tan espectacular.",
+   "imagen": "Hannibal_traverse_le_Rhône_Henri_Motte_1878.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Asesinato de Julio César",
+   "anio": -44,
+   "wiki": "Assassination of Julius Caesar",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Vincenzo_Camuccini_-_La_morte_di_Cesare_%28cropped_3-2%29.jpg/960px-Vincenzo_Camuccini_-_La_morte_di_Cesare_%28cropped_3-2%29.jpg",
+   "texto": "Un adivino le avisó: «Cuidado con los idus de marzo». Él no hizo caso. Moraleja: lee siempre los avisos.",
+   "imagen": "Vincenzo_Camuccini_-_La_morte_di_Cesare_(cropped_3-2).jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Augusto, primer emperador de Roma",
+   "anio": -27,
+   "wiki": "Augustus",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Statue-Augustus.jpg/960px-Statue-Augustus.jpg",
+   "texto": "Le gustó tanto mandar que puso su nombre a un mes: agosto. Julio César ya se había pedido julio.",
+   "imagen": "Statue-Augustus.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Se inaugura el Coliseo",
+   "anio": 80,
+   "wiki": "Colosseum",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Ave_Caesar_Morituri_te_Salutant_%28G%C3%A9r%C3%B4me%29_01.jpg/960px-Ave_Caesar_Morituri_te_Salutant_%28G%C3%A9r%C3%B4me%29_01.jpg",
+   "texto": "Los juegos de inauguración duraron cien días. Dicen que hasta lo llenaban de agua para hacer batallas de barcos. El parque acuático más bestia de la historia.",
+   "imagen": "Ave Caesar Morituri te Salutant (Gérôme) 01.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Cai Lun inventa el papel",
+   "anio": 105,
+   "wiki": "Cai Lun",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/b/be/Cai-lun.jpg",
+   "texto": "Antes se escribía en tablillas de bambú o en seda. Imagina hacer los deberes en bambú: la mochila pesaría treinta kilos.",
+   "imagen": "Cai-lun.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Cae el Imperio romano de Occidente",
+   "anio": 476,
+   "wiki": "Romulus Augustulus",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Gold_Solidus_of_Romulus_Augustulus.jpg/960px-Gold_Solidus_of_Romulus_Augustulus.jpg",
+   "texto": "El último emperador era un chaval de unos 16 años al que nadie tomaba en serio. Lo jubilaron con pensión en una villa junto al mar. No está mal.",
+   "imagen": "Gold_Solidus_of_Romulus_Augustulus.jpg",
+   "licencia": "CC0"
+  },
+  {
+   "titulo": "Carlomagno, coronado emperador",
+   "anio": 800,
+   "wiki": "Charlemagne",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Albrecht_D%C3%BCrer_-_Emperor_Charlemagne_%28cropped%29.jpg",
+   "texto": "Mandaba en media Europa, pero dicen que le costaba escribir: dormía con tablillas bajo la almohada para practicar las letras.",
+   "imagen": "Albrecht Dürer - Emperor Charlemagne (cropped).jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Los vikingos llegan a América",
+   "anio": 1000,
+   "wiki": "Leif Erikson",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Christian-krohg-leiv-eriksson.jpg/960px-Christian-krohg-leiv-eriksson.jpg",
+   "texto": "Leif Erikson llegó casi 500 años antes que Colón… y no se lo contó a casi nadie. Fatal en marketing.",
+   "imagen": "Christian-krohg-leiv-eriksson.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Batalla de Hastings",
+   "anio": 1066,
+   "wiki": "Bayeux Tapestry",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Odo_bayeux_tapestry.png/960px-Odo_bayeux_tapestry.png",
+   "texto": "La conquista de Inglaterra se contó en un bordado de 70 metros. Casi el primer cómic de la historia, con flechas y todo.",
+   "imagen": "Odo_bayeux_tapestry.png",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Empiezan a construir Notre Dame de París",
+   "anio": 1163,
+   "wiki": "Notre-Dame de Paris",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Notre-Dame_de_Paris%2C_4_October_2017.jpg/960px-Notre-Dame_de_Paris%2C_4_October_2017.jpg",
+   "texto": "Tardaron casi doscientos años en terminarla. Las obras de tu calle no son para tanto.",
+   "imagen": "Notre-Dame_de_Paris,_4_October_2017.jpg",
+   "licencia": "CC0"
+  },
+  {
+   "titulo": "El rey Juan firma la Carta Magna",
+   "anio": 1215,
+   "wiki": "Magna Carta",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Magna_Carta_%28British_Library_Cotton_MS_Augustus_II.106%29.jpg/960px-Magna_Carta_%28British_Library_Cotton_MS_Augustus_II.106%29.jpg",
+   "texto": "Firmó a regañadientes que el rey no estaba por encima de la ley. A las pocas semanas pidió al Papa que la anulara. Muy de rey.",
+   "imagen": "Magna_Carta_(British_Library_Cotton_MS_Augustus_II.106).jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Marco Polo se va a China",
+   "anio": 1271,
+   "wiki": "Marco Polo",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Frontispice_%C3%A9dition_de_Nuremberg_1477_%28cropped%29.png",
+   "texto": "Se fue con 17 años y volvió con 41. Lo contó todo en la cárcel a un compañero de celda, que lo escribió. Y mucha gente no le creyó.",
+   "imagen": "Frontispice_édition_de_Nuremberg_1477_(cropped).png",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Los mexicas fundan Tenochtitlan",
+   "anio": 1325,
+   "wiki": "Tenochtitlan",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Conquista-de-M%C3%A9xico-por-Cort%C3%A9s-Tenochtitlan-Painting.png/960px-Conquista-de-M%C3%A9xico-por-Cort%C3%A9s-Tenochtitlan-Painting.png",
+   "texto": "Buscaban un águila sobre un nopal comiéndose una serpiente. La encontraron en mitad de un lago… y construyeron la ciudad en el agua. Cabezotas.",
+   "imagen": "Conquista-de-México-por-Cortés-Tenochtitlan-Painting.png",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Gutenberg imprime su Biblia",
+   "anio": 1455,
+   "wiki": "Gutenberg Bible",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Stradanus_Printers_at_work_Windsor_RCIN_904761.jpg/960px-Stradanus_Printers_at_work_Windsor_RCIN_904761.jpg",
+   "texto": "Antes, un monje tardaba años en copiar un libro a mano. Gutenberg hizo unos 180 de golpe. Los monjes, de repente, con muchas tardes libres.",
+   "imagen": "Stradanus Printers at work Windsor RCIN 904761.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Colón llega a América",
+   "anio": 1492,
+   "wiki": "Voyages of Christopher Columbus",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Landing_of_Columbus_%282%29.jpg/960px-Landing_of_Columbus_%282%29.jpg",
+   "texto": "Buscaba la India. Encontró un continente entero y murió convencido de que había llegado a Asia. Lo de preguntar no iba con él.",
+   "imagen": "Landing of Columbus (2).jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Elcano completa la primera vuelta al mundo",
+   "anio": 1522,
+   "wiki": "Juan Sebastián Elcano",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Juan_Sebasti%C3%A1n_Elcano%2C_anonymous_19th_century_painting.jpg/960px-Juan_Sebasti%C3%A1n_Elcano%2C_anonymous_19th_century_painting.jpg",
+   "texto": "Salieron cinco barcos y unos 240 hombres; volvieron uno y dieciocho. Y encima descubrieron que habían «perdido» un día del calendario.",
+   "imagen": "Juan_Sebastián_Elcano,_anonymous_19th_century_painting.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Copérnico: la Tierra gira alrededor del Sol",
+   "anio": 1543,
+   "wiki": "Nicolaus Copernicus",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Nikolaus_Kopernikus_MOT.jpg/960px-Nikolaus_Kopernikus_MOT.jpg",
+   "texto": "Publicó su libro el año en que murió. Listísimo: así se ahorró todas las discusiones.",
+   "imagen": "Nikolaus_Kopernikus_MOT.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "La Armada Invencible",
+   "anio": 1588,
+   "wiki": "Spanish Armada",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Loutherbourg-Spanish_Armada.jpg/960px-Loutherbourg-Spanish_Armada.jpg",
+   "texto": "Se llamaba «Invencible». Spoiler: no lo era. Las tormentas tuvieron mucho que decir.",
+   "imagen": "Loutherbourg-Spanish Armada.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Se publica el Quijote",
+   "anio": 1605,
+   "wiki": "Don Quixote",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Adventure_with_the_Windmills.jpg/960px-Adventure_with_the_Windmills.jpg",
+   "texto": "Un señor lee tantos libros de caballerías que se le va la cabeza y ataca molinos de viento. Lo lee medio mundo desde hace 400 años.",
+   "imagen": "Adventure with the Windmills.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Galileo mira el cielo con su telescopio",
+   "anio": 1610,
+   "wiki": "Sidereus Nuncius",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Houghton_IC6.G1333.610sa_-_Sidereus_nuncius.jpg/960px-Houghton_IC6.G1333.610sa_-_Sidereus_nuncius.jpg",
+   "texto": "Apuntó al cielo con un tubo de veinte aumentos y descubrió cuatro lunas en Júpiter. Al Vaticano no le hizo ninguna gracia.",
+   "imagen": "Houghton_IC6.G1333.610sa_-_Sidereus_nuncius.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "El Mayflower llega a América",
+   "anio": 1620,
+   "wiki": "Mayflower",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Copyrighted_and_Published_by_A_S_Burbank%2C_The_Mayflower_at_Sea_%28NBY_21340%29.jpg",
+   "texto": "Ciento dos pasajeros apretujados durante 66 días. Llegaron en noviembre, sin casas ni nada. Planificación nivel: ya veremos.",
+   "imagen": "Copyrighted_and_Published_by_A_S_Burbank,_The_Mayflower_at_Sea_(NBY_21340).jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Gran incendio de Londres",
+   "anio": 1666,
+   "wiki": "Great Fire of London",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Great_Fire_London.jpg/960px-Great_Fire_London.jpg",
+   "texto": "Empezó en una panadería de Pudding Lane y ardió media ciudad. El panadero juró hasta el final que él había apagado el horno.",
+   "imagen": "Great_Fire_London.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Newton explica la gravedad",
+   "anio": 1687,
+   "wiki": "Philosophiæ Naturalis Principia Mathematica",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Newton%27s_Principia_title_page.png/960px-Newton%27s_Principia_title_page.png",
+   "texto": "Lo de la manzana en la cabeza seguramente no pasó así, pero la historia es tan buena que nadie quiere desmentirla.",
+   "imagen": "Newton's_Principia_title_page.png",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Franklin juega con una cometa en una tormenta",
+   "anio": 1752,
+   "wiki": "Kite experiment",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Benjamin_West%2C_English_%28born_America%29_-_Benjamin_Franklin_Drawing_Electricity_from_the_Sky_-_Google_Art_Project.jpg/960px-Benjamin_West%2C_English_%28born_America%29_-_Benjamin_Franklin_Drawing_Electricity_from_the_Sky_-_Google_Art_Project.jpg",
+   "texto": "Una cometa, una llave y una tormenta para demostrar que el rayo es electricidad. Niños: NO lo intentéis. Inventó el pararrayos, eso sí.",
+   "imagen": "Benjamin_West,_English_(born_America)_-_Benjamin_Franklin_Drawing_Electricity_from_the_Sky_-_Google_Art_Project.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Watt mejora la máquina de vapor",
+   "anio": 1769,
+   "wiki": "Watt steam engine",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/15_23_1056_ford_museum.jpg/960px-15_23_1056_ford_museum.jpg",
+   "texto": "Por él medimos la potencia en «vatios». Y arrancó la Revolución Industrial: fábricas, trenes y mucho humo.",
+   "imagen": "15 23 1056 ford museum.jpg",
+   "licencia": "CC0"
+  },
+  {
+   "titulo": "Motín del té de Boston",
+   "anio": 1773,
+   "wiki": "Boston Tea Party",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Boston_Tea_Party_w.jpg/960px-Boston_Tea_Party_w.jpg",
+   "texto": "Tiraron al mar 342 cajas de té para protestar por los impuestos. Los peces de Boston, por fin, merendaron como ingleses.",
+   "imagen": "Boston_Tea_Party_w.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Independencia de Estados Unidos",
+   "anio": 1776,
+   "wiki": "United States Declaration of Independence",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/United_States_Declaration_of_Independence.jpg/960px-United_States_Declaration_of_Independence.jpg",
+   "texto": "Se aprobó el 4 de julio, pero casi todos la firmaron el 2 de agosto. Los fuegos artificiales ya estaban comprados.",
+   "imagen": "United_States_Declaration_of_Independence.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Primer vuelo en globo",
+   "anio": 1783,
+   "wiki": "Montgolfier brothers",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Exp%C3%A9rience_a%C3%ABrostatique_faite_%C3%A0_Versailles_le_19_septembre_1783.jpg/960px-Exp%C3%A9rience_a%C3%ABrostatique_faite_%C3%A0_Versailles_le_19_septembre_1783.jpg",
+   "texto": "Los primeros pasajeros fueron una oveja, un pato y un gallo. Aterrizaron sanos y salvos. El gallo, dicen, algo mareado.",
+   "imagen": "Expérience aërostatique faite à Versailles le 19 septembre 1783.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Toma de la Bastilla",
+   "anio": 1789,
+   "wiki": "Storming of the Bastille",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Anonymous_-_Prise_de_la_Bastille.jpg/960px-Anonymous_-_Prise_de_la_Bastille.jpg",
+   "texto": "Asaltaron la cárcel más temida de París… y dentro solo había siete presos. Pero el gesto cambió Francia para siempre.",
+   "imagen": "Anonymous_-_Prise_de_la_Bastille.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Aparece la piedra de Rosetta",
+   "anio": 1799,
+   "wiki": "Rosetta Stone",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/The_Rosetta_Stone.jpg/960px-The_Rosetta_Stone.jpg",
+   "texto": "El mismo texto en tres escrituras. Gracias a ella, Champollion descifró los jeroglíficos. Dicen que, al conseguirlo, se desmayó de la emoción.",
+   "imagen": "The Rosetta Stone.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Napoleón se corona emperador",
+   "anio": 1804,
+   "wiki": "Coronation of Napoleon",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Jacques-Louis_David_-_The_Coronation_of_Napoleon_%281805-1807%29.jpg/960px-Jacques-Louis_David_-_The_Coronation_of_Napoleon_%281805-1807%29.jpg",
+   "texto": "En el momento clave cogió la corona y se la puso él mismo, con el Papa delante. Nivel de confianza: Napoleón.",
+   "imagen": "Jacques-Louis_David_-_The_Coronation_of_Napoleon_(1805-1807).jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Se aprueba «la Pepa»",
+   "anio": 1812,
+   "wiki": "Spanish Constitution of 1812",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/0/08/Constitucion_Cadiz_1812.png",
+   "texto": "La primera Constitución española se aprobó un 19 de marzo, día de San José. Por eso la llamaron «la Pepa». Poniendo motes desde siempre.",
+   "imagen": "Constitucion_Cadiz_1812.png",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Batalla de Waterloo",
+   "anio": 1815,
+   "wiki": "Battle of Waterloo",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Battle_of_Waterloo_1815.PNG/960px-Battle_of_Waterloo_1815.PNG",
+   "texto": "Napoleón perdió, y desde entonces «encontrar tu Waterloo» es fracasar a lo grande. ABBA ganó Eurovisión cantándolo.",
+   "imagen": "Battle_of_Waterloo_1815.PNG",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "El año sin verano",
+   "anio": 1816,
+   "wiki": "Year Without a Summer",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Caspar_David_Friedrich_-_Two_Men_by_the_Sea_-_WGA8249.jpg/960px-Caspar_David_Friedrich_-_Two_Men_by_the_Sea_-_WGA8249.jpg",
+   "texto": "Un volcán de Indonesia tapó el sol y en pleno verano llegó a nevar. Mary Shelley, aburrida en casa por la lluvia, escribió Frankenstein.",
+   "imagen": "Caspar David Friedrich - Two Men by the Sea - WGA8249.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Primer tren de pasajeros",
+   "anio": 1825,
+   "wiki": "Stockton and Darlington Railway",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/1/15/Opening_of_the_Stockton_and_Darlington_Railway.jpg",
+   "texto": "Iba a unos 15 km/h: una bici te adelantaría. Pero la gente salía al campo a verlo pasar con la boca abierta.",
+   "imagen": "Opening of the Stockton and Darlington Railway.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Darwin publica El origen de las especies",
+   "anio": 1859,
+   "wiki": "On the Origin of Species",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Origin_of_Species_title_page.jpg/960px-Origin_of_Species_title_page.jpg",
+   "texto": "Se pasó veinte años dándole vueltas antes de publicarlo. Y la primera tirada se agotó enseguida.",
+   "imagen": "Origin_of_Species_title_page.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Se abre el canal de Suez",
+   "anio": 1869,
+   "wiki": "Suez Canal",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Iss016e019375.jpg/960px-Iss016e019375.jpg",
+   "texto": "Dicen que encargaron a Verdi una ópera para celebrarlo, Aida. La ópera llegó dos años tarde; el canal, no.",
+   "imagen": "Iss016e019375.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Bell patenta el teléfono",
+   "anio": 1876,
+   "wiki": "Invention of the telephone",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/AGBell_Notebook.jpg/960px-AGBell_Notebook.jpg",
+   "texto": "La primera frase fue «Señor Watson, venga aquí, quiero verle». La primera llamada de la historia y ya era para que fuera él.",
+   "imagen": "AGBell Notebook.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Edison enciende su bombilla",
+   "anio": 1879,
+   "wiki": "Incandescent light bulb",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Light_bulb_Edison_2.jpg/960px-Light_bulb_Edison_2.jpg",
+   "texto": "Probó cientos de materiales para el filamento, hasta pelos de barba. Al final funcionó un hilo de algodón carbonizado.",
+   "imagen": "Light bulb Edison 2.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Pasteur prueba la vacuna de la rabia",
+   "anio": 1885,
+   "wiki": "Louis Pasteur",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Louis_Pasteur%2C_foto_av_Paul_Nadar%2C_Crisco_edit.jpg/960px-Louis_Pasteur%2C_foto_av_Paul_Nadar%2C_Crisco_edit.jpg",
+   "texto": "Se la puso a Joseph Meister, un niño mordido por un perro rabioso, y funcionó. Briska, tranquila, que tú estás vacunada.",
+   "imagen": "Louis_Pasteur,_foto_av_Paul_Nadar,_Crisco_edit.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Llega la Estatua de la Libertad",
+   "anio": 1886,
+   "wiki": "Statue of Liberty",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Front_view_of_Statue_of_Liberty_%28cropped%29.jpg/960px-Front_view_of_Statue_of_Liberty_%28cropped%29.jpg",
+   "texto": "Un regalo de Francia que llegó desmontado en más de 200 cajas. El primer mueble de montar de la historia.",
+   "imagen": "Front_view_of_Statue_of_Liberty_(cropped).jpg",
+   "licencia": "CC0"
+  },
+  {
+   "titulo": "Se inaugura la Torre Eiffel",
+   "anio": 1889,
+   "wiki": "Eiffel Tower",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg/960px-Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg",
+   "texto": "Iba a ser provisional, solo 20 años, y muchos artistas la odiaban. Hoy es lo más visitado de París.",
+   "imagen": "Tour_Eiffel_Wikimedia_Commons_(cropped).jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Primera sesión de cine",
+   "anio": 1895,
+   "wiki": "Lumière brothers",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Lumi%C3%A8re_brothers.jpg/960px-Lumi%C3%A8re_brothers.jpg",
+   "texto": "Los hermanos Lumière proyectaron películas de menos de un minuto. Una era de obreros saliendo de una fábrica. Y la gente, encantada.",
+   "imagen": "Lumière_brothers.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Primeros Juegos Olímpicos modernos",
+   "anio": 1896,
+   "wiki": "1896 Summer Olympics",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Commemorative_album_of_1896_Olympic_Games_-_cover_by_E._Gilli%C3%A9ron.jpg/960px-Commemorative_album_of_1896_Olympic_Games_-_cover_by_E._Gilli%C3%A9ron.jpg",
+   "texto": "Al ganador le daban una medalla de plata y una rama de olivo; el oro llegó después. Y esta vez nadie corrió desnudo.",
+   "imagen": "Commemorative_album_of_1896_Olympic_Games_-_cover_by_E._Gilliéron.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Primer premio Nobel",
+   "anio": 1901,
+   "wiki": "Nobel Prize",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/AlfredNobel_adjusted.jpg/960px-AlfredNobel_adjusted.jpg",
+   "texto": "Alfred Nobel inventó la dinamita. Un periódico publicó su esquela por error llamándole «mercader de la muerte», y él, asustado, dejó su fortuna para premios.",
+   "imagen": "AlfredNobel adjusted.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Primer vuelo de los hermanos Wright",
+   "anio": 1903,
+   "wiki": "Wright Flyer",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/First_flight2.jpg/960px-First_flight2.jpg",
+   "texto": "El primer vuelo duró 12 segundos y recorrió 37 metros: menos que el pasillo de un avión de hoy.",
+   "imagen": "First_flight2.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Sale el Ford T",
+   "anio": 1908,
+   "wiki": "Ford Model T",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/1925_Ford_Model_T_touring.jpg/960px-1925_Ford_Model_T_touring.jpg",
+   "texto": "«Puede tenerlo del color que quiera, siempre que sea negro», decía Ford. Libertad total.",
+   "imagen": "1925_Ford_Model_T_touring.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Amundsen llega al Polo Sur",
+   "anio": 1911,
+   "wiki": "Amundsen's South Pole expedition",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Scotts_Gruppe_am_Polheim-Zelt_Amundsens.jpg/960px-Scotts_Gruppe_am_Polheim-Zelt_Amundsens.jpg",
+   "texto": "Ganó la carrera a Scott por 34 días. Su secreto: perros, esquís y mucha experiencia con el frío.",
+   "imagen": "Scotts Gruppe am Polheim-Zelt Amundsens.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Descubren la tumba de Tutankamón",
+   "anio": 1922,
+   "wiki": "Discovery of the tomb of Tutankhamun",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/The_Moment_Carter_Opens_the_Shrine.jpg/960px-The_Moment_Carter_Opens_the_Shrine.jpg",
+   "texto": "Carter se asomó con una vela y le preguntaron si veía algo: «Sí, cosas maravillosas». Luego llegó la leyenda de la maldición.",
+   "imagen": "The_Moment_Carter_Opens_the_Shrine.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Lindbergh cruza el Atlántico en avión",
+   "anio": 1927,
+   "wiki": "Spirit of St. Louis",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Charles_Lindbergh_and_the_Spirit_of_Saint_Louis_%28Crisco_restoration%2C_with_wings%29.jpg/960px-Charles_Lindbergh_and_the_Spirit_of_Saint_Louis_%28Crisco_restoration%2C_with_wings%29.jpg",
+   "texto": "33 horas solo y sin dormir. El depósito tapaba el cristal de delante, así que miraba por un periscopio.",
+   "imagen": "Charles Lindbergh and the Spirit of Saint Louis (Crisco restoration, with wings).jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Descubren Plutón",
+   "anio": 1930,
+   "wiki": "Planets beyond Neptune",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Pluto_in_True_Color_-_High-Res.jpg/960px-Pluto_in_True_Color_-_High-Res.jpg",
+   "texto": "Le puso nombre una niña inglesa de 11 años, Venetia. En 2006 lo bajaron a planeta enano. Plutón todavía no lo ha superado.",
+   "imagen": "Pluto in True Color - High-Res.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Unos chavales y su perro encuentran Lascaux",
+   "anio": 1940,
+   "wiki": "Lascaux",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Lascaux_painting.jpg",
+   "texto": "Cuatro chicos siguieron a su perro, Robot, y encontraron pinturas de hace 17.000 años. Briska aprueba esta historia.",
+   "imagen": "Lascaux_painting.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "El Sputnik da vueltas a la Tierra",
+   "anio": 1957,
+   "wiki": "Sputnik 1",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Sputnik_asm.jpg/960px-Sputnik_asm.jpg",
+   "texto": "Una bola con antenas que hacía «bip-bip». Medio planeta con la radio puesta para oírla pasar.",
+   "imagen": "Sputnik asm.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Gagarin, primer humano en el espacio",
+   "anio": 1961,
+   "wiki": "Yuri Gagarin",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Yuri_Gagarin_%281961%29_-_Restoration.jpg/960px-Yuri_Gagarin_%281961%29_-_Restoration.jpg",
+   "texto": "Al despegar dijo «¡Poyejali!», o sea, «¡Vámonos!». Como quien sale de excursión.",
+   "imagen": "Yuri Gagarin (1961) - Restoration.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "El ser humano pisa la Luna",
+   "anio": 1969,
+   "wiki": "Apollo 11",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg/960px-A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg",
+   "texto": "Armstrong y Aldrin pasearon unas dos horas y media. Sus huellas siguen allí: en la Luna no hay viento que las borre.",
+   "imagen": "A_Man_on_the_Moon,_AS11-40-5903_(cropped).jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "titulo": "Cae el Muro de Berlín",
+   "anio": 1989,
+   "wiki": "Fall of the Berlin Wall",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Berlin_wall_1990.jpg",
+   "texto": "Un portavoz se lió en una rueda de prensa y dijo que se podía cruzar «ya, inmediatamente». Y la gente fue… inmediatamente.",
+   "imagen": "Berlin wall 1990.jpg",
+   "licencia": "Public domain"
+  }
+ ]
+}

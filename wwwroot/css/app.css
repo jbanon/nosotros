@@ -1414,3 +1414,7 @@ body.sin-nav .briska-bocadillo { bottom: calc(env(safe-area-inset-bottom) + 72px
 .fr-traduccion p { font-size: .95em; }
 .fr-traduccion-viene { margin-top: -.6em; }
 .visor-respuesta span .visor-resp-estado { font-style: normal; text-transform: none; letter-spacing: 0; font-weight: 700; margin-left: 6px; color: #8fd19e; }
+/* Historia con guasa (línea del tiempo de la historia) */
+.hi-cuadro { background: #f3ead8; border-color: #8a6a44; }
+.hi-texto { background: var(--acento-claro); border-radius: 12px; padding: 10px 14px; margin: 12px 0; line-height: 1.4; font-weight: 600; }
+.hi-item img { align-self: flex-start; }

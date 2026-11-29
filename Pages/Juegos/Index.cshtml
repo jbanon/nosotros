@@ -2,12 +2,15 @@
 @inject Love.Services.DueloCifras Duelo
 @inject Love.Services.JuegosDiarios Diarios
 @inject Love.Services.LineaArte Linea
+@inject Love.Services.LineaHistoria Historia
 @{
     ViewData["Title"] = "Juegos";
     var yo = int.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
     var reto = Duelo.RetoPara(yo);
     var lineaMia = await Linea.DeSemana(yo, LineaArte.Lunes(Reloj.Hoy));
     var lineaJugada = lineaMia?.Fin != null && !User.EsAdmin() && !User.EsNina();
+    var historiaMia = await Historia.DeSemana(yo, Reloj.Lunes(Reloj.Hoy));
+    var historiaJugada = historiaMia?.Fin != null && !User.EsAdmin() && !User.EsNina();
     var miranda = User.EsNina();
     var diarios = new List<(JuegosDiarios.Juego j, DateOnly? bloq, Love.Models.JuegoPartida? hoy)>();
     foreach (var j in JuegosDiarios.Todos)
@@ -66,13 +69,21 @@
         <p class="jg-stats" data-stats="cruci"></p>
     </div>
 </a>
-<h2 class="jg-seccion">@(miranda ? "Arte" : "Una partida a la semana") <span class="suave peq" style="font-weight:600">· obras nuevas cada lunes</span></h2>
+<h2 class="jg-seccion">@(miranda ? "Arte e historia" : "Una partida a la semana") <span class="suave peq" style="font-weight:600">· novedades cada lunes</span></h2>
 <a class="jg-tarjeta jg-diario @(lineaJugada ? "jugada" : "")" href="/Juegos/Linea">
     <div class="jg-vista" aria-hidden="true"><img src="/img/briska-pintora.png" alt="" style="width:64px" /></div>
     <div class="jg-texto">
         <h2>Línea del tiempo @if (!lineaJugada) { <span class="jg-badge">esta semana</span> }</h2>
         <p>BriskaBird, con boina de pintora, te enseña cinco cuadros famosos: ordénalos en el tiempo y adivina quién los pintó.</p>
         @if (lineaJugada) { <p class="jg-stats">Esta semana: @lineaMia!.Palabras de @LineaArte.Maximo puntos · el lunes, más</p> }
+    </div>
+</a>
+<a class="jg-tarjeta jg-diario @(historiaJugada ? "jugada" : "")" href="/Juegos/Historia">
+    <div class="jg-vista" aria-hidden="true"><img src="/img/briska/briskabird.png" alt="" style="width:64px" /></div>
+    <div class="jg-texto">
+        <h2>Historia con guasa @if (!historiaJugada) { <span class="jg-badge">esta semana</span> }</h2>
+        <p>Seis momentos de la historia, de las pirámides a la Luna: adivina el año y ordénalos en la línea del tiempo.</p>
+        @if (historiaJugada) { <p class="jg-stats">Esta semana: @historiaMia!.Palabras de @LineaHistoria.Maximo puntos · el lunes, más</p> }
     </div>
 </a>
 @if (diarios.Count > 0)

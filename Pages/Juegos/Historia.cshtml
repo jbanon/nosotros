@@ -1,0 +1,47 @@
+@page
+@model Love.Pages.Juegos.HistoriaModel
+@{
+    ViewData["Title"] = "Línea del tiempo de la historia";
+    var datos = new
+    {
+        cartas = Model.Cartas.Select(c => new { id = c.Id, titulo = c.Titulo, anio = c.Anio, fecha = c.Fecha, texto = c.Texto, fechas = c.Fechas }),
+        maximo = LineaHistoria.Maximo,
+        admin = Model.SinLimite,
+        otros = Model.Otros.Select(o => new { nombre = o.Nombre, puntos = o.Puntos }),
+    };
+    string Img(string id) => $"/Juegos/Historia?handler=Imagen&id={Uri.EscapeDataString(id)}";
+}
+<div class="cab"><a class="volver" href="/Juegos">‹</a><h1>Historia con guasa</h1></div>
+@Html.AntiForgeryToken()
+@if (Model.YaJugada)
+{
+    var p = Model.Mia!;
+    <div class="la-presenta">
+        <img src="/img/briska/briskabird.png" alt="BriskaBird historiadora" class="la-briska" />
+        <div class="la-bocadillo">Esta semana ya has viajado en el tiempo: <b>@p.Palabras de @LineaHistoria.Maximo</b> puntos. El lunes, más historia. ¡Guau!</div>
+    </div>
+    @foreach (var o in Model.Otros) { <p class="centrado"><b>@o.Nombre</b>: @o.Puntos de @LineaHistoria.Maximo puntos</p> }
+    <h2 class="jg-seccion">La historia de esta semana</h2>
+    <ol class="la-linea">
+        @foreach (var c in Model.Cartas.OrderBy(c => c.Anio))
+        {
+            <li class="la-item hi-item"><img src="@Img(c.Id)" alt="" loading="lazy" /><span><b>@c.Fecha</b> · @c.Titulo<br /><span class="suave peq">@c.Texto</span></span></li>
+        }
+    </ol>
+}
+else
+{
+    <div id="la-juego" class="la-juego">
+        <div class="la-presenta">
+            <img src="/img/briska/briskabird.png" alt="BriskaBird historiadora" class="la-briska" id="la-briska" />
+            <div class="la-bocadillo" id="la-dice">…</div>
+        </div>
+        <div id="la-escena"></div>
+        <ol class="la-linea" id="la-linea"></ol>
+    </div>
+    @foreach (var c in Model.Cartas) { <link rel="prefetch" href="@Img(c.Id)" /> }
+}
+<script type="application/json" id="la-datos">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(datos).Replace("</", "<\\/"))</script>
+@section Scripts {
+@if (!Model.YaJugada) { <script src="/js/linea-historia.js" asp-append-version="true"></script> }
+}
