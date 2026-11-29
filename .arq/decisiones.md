@@ -387,12 +387,13 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 
 ## Historia con guasa (línea del tiempo de la historia, juego)
 - Javier, 2026-11-29: otra línea del tiempo, con 6 momentos históricos, cada uno con imagen y en tono gracioso.
-  Primo de la Línea del arte (`/Juegos/Historia`, `LineaHistoria`, `linea-historia.js`): por cada momento se elige
-  el año entre 4 (+1) y luego se coloca en la línea (el primero va solo, sin punto). Máximo 11 puntos.
+  Primo de la Línea del arte (`/Juegos/Historia`, `LineaHistoria`, `linea-historia.js`): por cada momento, una pregunta
+  de curiosidad con 4 respuestas (+1) y luego se coloca en la línea (el primero va solo, sin punto). Máximo 11 puntos.
+  **El año no se enseña hasta colocarlo** (Javier, 2026-11-29: si se adivina antes, colocarlo no tiene sentido).
+  Las preguntas están en el seed (`pregunta`, `respuesta`, `trampas`): las respuestas falsas son de broma pero creíbles.
 - Catálogo propio en `Seed/linea-historia.json`: 66 momentos de la escritura (3200 a. C.) al Muro de Berlín. Cada uno
   lleva un texto con guasa (verídico, apto para los niños, sin hacer chistes de tragedias) y una imagen de Commons
   de dominio público o CC0. Las imágenes se bajan a `adjuntos/historia` la primera vez que se piden.
-- Los años falsos están más lejos cuanto más antiguo es el momento y se redondean como el de verdad.
 - Las mismas reglas que la del arte: una por semana (Juego = "historia", Fecha = lunes) y los mismos 6 para todos.
   Javi y los niños juegan sin límite. Presenta BriskaBird historiadora (`img/briska/briskabird.png`).
 

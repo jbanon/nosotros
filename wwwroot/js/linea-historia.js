@@ -1,4 +1,5 @@
-// Historia con guasa: 6 momentos históricos que se colocan uno a uno en la línea del tiempo; acertar el año da un punto extra.
+// Historia con guasa: 6 momentos históricos que se colocan uno a uno en la línea del tiempo; acertar una pregunta de curiosidad da un punto extra.
+// El año no se ve hasta colocarlo.
 // Presenta BriskaBird historiadora. Una partida por semana (el servidor la apunta al empezar). Primo de linea-arte.js.
 (() => {
   const D = JSON.parse(document.getElementById('la-datos').textContent);
@@ -16,11 +17,11 @@
       'Buenas. He estado en todas las épocas: en todas había algo rico que oler.',
       'Hoy viajamos por la historia. Agárrate las orejas, que el tiempo despeina.',
     ],
-    reglas: 'Te enseño seis momentos de la historia, uno a uno. Primero me dices en qué año pasó (punto extra) y luego lo pones en su sitio en la línea del tiempo. ¿Vamos?',
-    anio: ['¿En qué año pasó esto? Yo estaba, pero era un cachorro.', '¿Cuándo fue? Pista: antes de que existieran las galletas para perro. O no.', 'A ver esa memoria histórica: ¿qué año?', '¿Año? Lo tengo en la punta de la lengua… la tengo siempre fuera, no ayuda.'],
+    reglas: 'Te enseño seis momentos de la historia, uno a uno. Primero te hago una pregunta de curiosidad (punto extra) y luego lo pones en su sitio en la línea del tiempo, sin chivarte el año. ¿Vamos?',
+    anio: ['Pregunta de historiadora. Yo lo sé porque estaba allí. Bueno, mi tatarabuela.', 'A ver esa cultura general…', 'Esta me la sé. La respuesta, digo; el año, me lo guardo.', 'Piensa, piensa. Yo, mientras, me rasco la oreja.'],
     anioBien: ['¡Exacto! Sabes más historia que mi abuela, que enterraba huesos de la Edad Media.', '¡Correcto! Me dan ganas de mover la cola… la de pájaro.', '¡Bravo! Eso es tener memoria de elefante. Bueno, de perro-pájaro.', '¡Eso es! Te pondría un diez, pero me lo he comido.'],
-    anioMal: ['Nooo, fue en {anio}. No pasa nada: Colón también se equivocó, y mucho más.', 'Casi… bueno, no. Fue en {anio}. A mí también se me mezclan los siglos cuando tengo hambre.', 'Fue en {anio}. Pero lo has dicho con mucha seguridad, y eso cuenta.'],
-    primera: 'Este lo cuelgo yo, gratis: {anio}. Soy muy generosa con el tiempo de los demás.',
+    anioMal: ['Nooo. No pasa nada: Colón también se equivocó, y mucho más.', 'Casi… bueno, no. A mí también se me mezcla todo cuando tengo hambre.', 'Pues no. Pero lo has dicho con mucha seguridad, y eso cuenta.'],
+    primera: 'Este lo pongo yo, gratis: fue en {anio}. Soy muy generosa con el tiempo de los demás.',
     donde: ['¿Dónde lo pongo? Toca el hueco: antes, entre o después.', 'Ahora, a la línea del tiempo. ¿Más antiguo o más moderno?', '¿En qué hueco va? Piensa como una historiadora. O como yo: a olfato.'],
     sitioBien: ['¡En su sitio! {anio}. Ni el mejor libro de texto.', '¡Perfecto! {anio}. Eso es saber de dónde venimos.', '¡Clavado! {anio}. Me quito el sombrero (no tengo, pero me lo quito).'],
     sitioMal: ['Uy, fue en {anio}. El tiempo vuela, como yo.', 'Se te ha colado algún siglo: {anio}. Pasa en las mejores familias.', 'Era de {anio}. Te lo coloco yo, que para algo tengo alas.'],
@@ -87,15 +88,15 @@
     habla(azar(DICE.anio));
     escena(`<div class="la-cuadro hi-cuadro"><span class="la-num">${i + 1} / ${cartas.length}</span><img src="${img(c.id)}" alt="" /></div>
       <p class="la-titulo">${esc(c.titulo)}</p>
-      <p class="la-pregunta">¿En qué año?</p>
-      <div class="la-autores">${c.fechas.map(a => `<button type="button" class="chip" data-a="${esc(a)}">${esc(a)}</button>`).join('')}</div>`);
+      <p class="la-pregunta">${esc(c.pregunta)}</p>
+      <div class="la-autores">${c.opciones.map(a => `<button type="button" class="chip" data-a="${esc(a)}">${esc(a)}</button>`).join('')}</div>`);
     $('la-escena').querySelectorAll('.la-autores button').forEach(b => b.addEventListener('click', () => anio(b)));
     pintaLinea(false);
   }
 
   function anio(b) {
-    const c = cartas[i], ok = b.dataset.a === c.fecha;
-    $('la-escena').querySelectorAll('.la-autores button').forEach(x => { x.disabled = true; if (x.dataset.a === c.fecha) x.classList.add('on'); else if (x === b) x.classList.add('mal'); });
+    const c = cartas[i], ok = b.dataset.a === c.respuesta;
+    $('la-escena').querySelectorAll('.la-autores button').forEach(x => { x.disabled = true; if (x.dataset.a === c.respuesta) x.classList.add('on'); else if (x === b) x.classList.add('mal'); });
     if (ok) { puntos++; bien(); habla(azar(DICE.anioBien), true); } else { mal(); habla(fmt(azar(DICE.anioMal), c), false); }
     const p = document.createElement('p'); p.className = 'hi-texto'; p.textContent = c.texto;
     $('la-escena').querySelector('.la-autores').after(p);
@@ -142,7 +143,7 @@
     if (puntos >= 8) { guau(0); guau(0.25); guau(0.5); }
     const otros = (D.otros || []).map(o => `<p class="centrado">${esc(o.nombre)}: <b>${o.puntos}</b> de ${D.maximo}</p>`).join('');
     escena(`<div class="la-nota"><span>${puntos}</span> de ${D.maximo}</div>
-      <p class="suave peq centrado">1 punto por cada momento bien colocado y 1 por cada año acertado.</p>${otros}
+      <p class="suave peq centrado">1 punto por cada momento bien colocado y 1 por cada pregunta acertada.</p>${otros}
       ${D.admin ? '<button class="btn ancho" type="button" onclick="location.reload()">Otra vez</button>' : '<p class="centrado suave">El lunes, seis momentos nuevos.</p>'}`);
     pintaLinea(false);
     await post('Terminar', { puntos });

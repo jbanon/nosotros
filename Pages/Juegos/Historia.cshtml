@@ -4,7 +4,7 @@
     ViewData["Title"] = "Línea del tiempo de la historia";
     var datos = new
     {
-        cartas = Model.Cartas.Select(c => new { id = c.Id, titulo = c.Titulo, anio = c.Anio, fecha = c.Fecha, texto = c.Texto, fechas = c.Fechas }),
+        cartas = Model.Cartas.Select(c => new { id = c.Id, titulo = c.Titulo, anio = c.Anio, fecha = c.Fecha, texto = c.Texto, pregunta = c.Pregunta, respuesta = c.Respuesta, opciones = c.Opciones }),
         maximo = LineaHistoria.Maximo,
         admin = Model.SinLimite,
         otros = Model.Otros.Select(o => new { nombre = o.Nombre, puntos = o.Puntos }),
