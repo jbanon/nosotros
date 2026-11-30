@@ -11,6 +11,10 @@
             <p class="adv-sobre">Calendario de adviento</p>
             <h1>Para @Model.Nombre</h1>
         </div>
+        @if (Model.HayPortada && (Model.DiasParaEmpezar == 0 || User.EsAdmin()))
+        {
+            <button type="button" class="adv-portada-btn" id="pt-ver" aria-label="Ver la portada">🎬</button>
+        }
         @if (Model.Total > 0)
         {
             <div class="adv-progreso" title="Letras conseguidas"><b>@Model.Letras</b><span>/@Model.Total</span><small>letras</small></div>
@@ -51,6 +55,51 @@
     }
 </div>
 <partial name="_Briska" model="Model.BriskaJson" />
+@if (Model.HayPortada)
+{
+    <div id="portada" class="pt" hidden data-sola="@(Model.PortadaSola ? "1" : "")" data-clave="portada-vista-@Model.Anio" data-base="/Adviento?handler=Portada&amp;f=" role="dialog" aria-label="Portada del calendario">
+        <div class="pt-nieve" aria-hidden="true"></div>
+        <div class="pt-guirnalda" aria-hidden="true"></div>
+        <button type="button" class="pt-cerrar" id="pt-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+
+        <section class="pt-escena pt-regalo" data-e="regalo">
+            <p class="pt-sobre">Calendario de adviento @Model.Anio</p>
+            <h1 class="pt-para">Para @Model.Nombre</h1>
+            <button type="button" class="pt-caja" id="pt-abrir" aria-label="Abrir el regalo">
+                <span class="pt-tapa"><span class="pt-lazo"></span></span><span class="pt-cuerpo"></span>
+            </button>
+            <p class="pt-toca">Toca el regalo · sube el volumen 🔊</p>
+        </section>
+
+        <section class="pt-escena pt-cine" data-e="video">
+            <div class="pt-marco">
+                <video id="pt-video" playsinline preload="none" poster="/Adviento?handler=Portada&amp;f=intro.jpg" src="/Adviento?handler=Portada&amp;f=intro.mp4"></video>
+                <div class="pt-rotulos" id="pt-rotulos" aria-live="polite"></div>
+            </div>
+            <button type="button" class="pt-saltar" id="pt-saltar">Saltar ›</button>
+        </section>
+
+        <section class="pt-escena pt-pase" data-e="pase">
+            <div class="pt-diapos" id="pt-diapos"></div>
+            <p class="pt-texto" id="pt-texto" aria-live="polite"></p>
+        </section>
+
+        <section class="pt-escena pt-final" data-e="final">
+            <div class="pt-estrellas" aria-hidden="true"></div>
+            <div class="pt-frase">
+                <p class="pt-l1">Eres lo mejor de mi vida.</p>
+                <p class="pt-l2">No podría quererte más.</p>
+                <p class="pt-firma">Javi ♥</p>
+            </div>
+            <div class="pt-botones">
+                <button type="button" class="btn primario" id="pt-calendario">🎄 Abrir el calendario</button>
+                <button type="button" class="btn pt-otra" id="pt-otra">↺ Verlo otra vez</button>
+            </div>
+        </section>
+        <audio id="pt-audio" preload="none" src="/Adviento?handler=Portada&amp;f=villancico.m4a"></audio>
+    </div>
+}
 @section Scripts {
     <script src="/js/briska.js" asp-append-version="true"></script>
+    @if (Model.HayPortada) { <script src="/js/portada.js" asp-append-version="true"></script> }
 }

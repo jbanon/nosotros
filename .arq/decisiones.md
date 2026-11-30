@@ -410,6 +410,24 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   mucho una vez cada 2 días (localStorage; antes 3), con «Something's cooking…» debajo.
 - Fichero `wwwroot/img/teaser.mp4` (Javier pasó un vídeo, no un gif), en el repo; sin el fichero no sale nada. Javi lo previsualiza con `?teaser=1`.
 
+## Portada del calendario de adviento
+- Javier, 2026-11-30: «algo divertido y memorable» con su vídeo haciendo el tonto y el audio de su villancico.
+  Es una experiencia dentro de la app, no un vídeo montado (`js/portada.js`):
+  1. Un regalo que se abre al tocarlo; el toque arranca el sonido, que iOS no deja sin gesto.
+  2. El vídeo de Javi (46 s) a pantalla completa, con guirnalda, nieve y rótulos al segundo: créditos y
+     «Adviento 2026»; en la mitad muda, carteles de broma (el gorro, «artista invitado»).
+  3. Pase de 7 cuadros navideños de dominio público con paneo lento y frases que presentan el calendario,
+     sincronizado con el villancico (28 s).
+  4. Final: «Eres lo mejor de mi vida. No podría quererte más. Javi ♥», con estrellas, corazones y el botón al calendario.
+- **Los ficheros no van al repo** (es un vídeo familiar en el que sale un menor). Viven en `App_Data/portada/`
+  (intro.mp4, intro.jpg, villancico.m4a, 1-7.jpg) y se sirven con `/Adviento?handler=Portada&f=…`, con login y rangos.
+  Sin `intro.mp4` no sale nada. En producción hay que copiar la carpeta a mano a `/opt/love/App_Data/portada/`.
+- Sale sola la primera vez a Raquel desde el 1 de diciembre (`localStorage` `portada-vista-AAAA`); después, botón 🎬
+  en la cabecera del calendario. Javi la ve con `/Adviento?portada=1` o con el botón. El vídeo y el audio solo se
+  bajan al abrirla.
+- ffmpeg sacado de los .deb de Ubuntu a la carpeta temporal, sin instalarlo: sirvió para preparar el audio
+  (fundido final), el vídeo (faststart) y los cuadros. La app sigue sin transcodificar nada.
+
 ## Tal día como hoy (efemérides)
 - Javier, 2026-11-18: cada día, tres efemérides graciosas o muy llamativas. En la portada (/Amor) un esquema
   (año, emoji y una línea); al entrar (/Efemerides) un artículo breve de cada una, con humor si el hecho lo permite.
