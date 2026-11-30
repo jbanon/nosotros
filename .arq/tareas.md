@@ -158,3 +158,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-11-29 | Historia con guasa: pregunta de curiosidad con 4 respuestas en vez de adivinar el año; el año solo se ve al colocarlo | 04ad820 |
 | 2026-11-30 | Admin › Subir material: vídeos, audios y fotos desde el móvil a App_Data/entrada/movil, por trozos | 11a4aa4 |
 | 2026-11-30 | Portada del calendario de adviento: regalo, vídeo de Javi con rótulos, pase de cuadros con su villancico y frase final (ficheros en App_Data/portada, fuera del repo) | 500eed5 |
+| 2026-11-30 | Portada: también sale sola en la vista previa de Javi desde el 1 de diciembre (una vez por sesión) | (este) |

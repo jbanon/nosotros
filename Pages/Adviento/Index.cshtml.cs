@@ -22,7 +22,10 @@ public class IndexModel(AdvientoService adv, ConfigService config, BriskaImagene
     /// App_Data/portada, fuera del repo (es un vídeo familiar), y se sirven con OnGetPortada.
     /// </summary>
     public bool HayPortada { get; set; }
-    /// <summary>Sale sola la primera vez desde el 1 de diciembre (a Raquel); Javi la fuerza con ?portada=1.</summary>
+    /// <summary>
+    /// Sale sola la primera vez desde el 1 de diciembre (a Raquel). Javi la ve con ?portada=1 o en la vista previa
+    /// (?fecha=) de un día desde el 1, una vez por sesión del navegador.
+    /// </summary>
     public bool PortadaSola { get; set; }
 
     public async Task<IActionResult> OnGet(DateOnly? fecha)
@@ -38,7 +41,7 @@ public class IndexModel(AdvientoService adv, ConfigService config, BriskaImagene
         var inicio = new DateOnly(Anio, 12, 1);
         DiasParaEmpezar = Math.Max(0, inicio.DayNumber - Hoy.DayNumber);
         HayPortada = System.IO.File.Exists(Path.Combine(CarpetaPortada, "intro.mp4"));
-        PortadaSola = HayPortada && (User.EsAdmin() ? Request.Query.ContainsKey("portada") : DiasParaEmpezar == 0);
+        PortadaSola = HayPortada && (User.EsAdmin() ? Request.Query.ContainsKey("portada") || (Preview && DiasParaEmpezar == 0) : DiasParaEmpezar == 0);
         ViewData["Tema"] = "navidad";
         return Page();
     }

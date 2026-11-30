@@ -57,7 +57,7 @@
 <partial name="_Briska" model="Model.BriskaJson" />
 @if (Model.HayPortada)
 {
-    <div id="portada" class="pt" hidden data-sola="@(Model.PortadaSola ? "1" : "")" data-clave="portada-vista-@Model.Anio" data-base="/Adviento?handler=Portada&amp;f=" role="dialog" aria-label="Portada del calendario">
+    <div id="portada" class="pt" hidden data-sola="@(Model.PortadaSola ? "1" : "")" data-admin="@(User.EsAdmin() ? "1" : "")" data-clave="portada-vista-@Model.Anio" data-base="/Adviento?handler=Portada&amp;f=" role="dialog" aria-label="Portada del calendario">
         <div class="pt-nieve" aria-hidden="true"></div>
         <div class="pt-guirnalda" aria-hidden="true"></div>
         <button type="button" class="pt-cerrar" id="pt-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button>

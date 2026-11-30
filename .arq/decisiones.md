@@ -423,7 +423,8 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   (intro.mp4, intro.jpg, villancico.m4a, 1-7.jpg) y se sirven con `/Adviento?handler=Portada&f=…`, con login y rangos.
   Sin `intro.mp4` no sale nada. En producción hay que copiar la carpeta a mano a `/opt/love/App_Data/portada/`.
 - Sale sola la primera vez a Raquel desde el 1 de diciembre (`localStorage` `portada-vista-AAAA`); después, botón 🎬
-  en la cabecera del calendario. Javi la ve con `/Adviento?portada=1` o con el botón. El vídeo y el audio solo se
+  en la cabecera del calendario. Javi la ve con `/Adviento?portada=1`, con el botón o sola en la vista previa
+  (`?fecha=` desde el 1), una vez por sesión del navegador. El vídeo y el audio solo se
   bajan al abrirla.
 - ffmpeg sacado de los .deb de Ubuntu a la carpeta temporal, sin instalarlo: sirvió para preparar el audio
   (fundido final), el vídeo (faststart) y los cuadros. La app sigue sin transcodificar nada.

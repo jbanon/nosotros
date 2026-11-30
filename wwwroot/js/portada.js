@@ -120,7 +120,7 @@
     video.pause(); audio.pause();
     pt.hidden = true;
     document.documentElement.classList.remove('pt-abierta');
-    try { localStorage.setItem(clave, '1'); } catch { }
+    try { (pt.dataset.admin === '1' ? sessionStorage : localStorage).setItem(clave, '1'); } catch { }
   }
 
   function empiezaVideo() {
@@ -213,6 +213,8 @@
   window.portada = { abrir };   // para abrirla a mano (y en las pruebas)
   const ver = $('pt-ver');
   if (ver) ver.addEventListener('click', () => abrir(true));
-  let vista = false; try { vista = localStorage.getItem(clave) === '1'; } catch { }
+  // Raquel: la primera vez (localStorage). Javi en vista previa: una vez por sesión; con ?portada=1, siempre.
+  const admin = pt.dataset.admin === '1', almacen = admin ? sessionStorage : localStorage;
+  let vista = false; try { vista = almacen.getItem(clave) === '1'; } catch { }
   if (pt.dataset.sola === '1' && (!vista || location.search.includes('portada'))) abrir(true);
 })();
