@@ -1,0 +1,49 @@
+@page
+@model Love.Pages.Admin.SubirModel
+@{ ViewData["Title"] = "Subir material"; }
+<div class="cab"><a class="volver" href="/Admin">‹</a><h1>Subir material</h1></div>
+<p class="suave">Vídeos, audios o fotos desde el móvil, para que Claude los trabaje (se guardan en <code>App_Data/entrada/movil</code>).</p>
+@Html.AntiForgeryToken()
+<label class="campo mt"><span>Elegir ficheros</span><input type="file" id="sub-ficheros" multiple accept="video/*,audio/*,image/*" /></label>
+<div id="sub-lista"></div>
+@if (Model.Subidos.Count > 0)
+{
+    <h2 class="jg-seccion">Ya subidos</h2>
+    <ul class="peq">@foreach (var s in Model.Subidos) { <li>@s.Nombre · @(Math.Max(1, s.Bytes / 1048576)) MB · @s.Fecha.ToString("d MMM HH:mm")</li> }</ul>
+}
+@section Scripts {
+<script>
+(() => {
+  const inp = document.getElementById('sub-ficheros'), lista = document.getElementById('sub-lista');
+  const token = document.querySelector('input[name=__RequestVerificationToken]').value;
+  const TROZO = 8 * 1024 * 1024;
+  const mb = n => Math.max(1, Math.round(n / 1048576)).toLocaleString('es-ES') + ' MB';
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+  let subiendo = false;
+  window.addEventListener('beforeunload', e => { if (subiendo) { e.preventDefault(); e.returnValue = ''; } });
+  async function sube(f) {
+    const p = document.createElement('p'); p.className = 'peq'; lista.appendChild(p);
+    const pinta = (t, mal) => { p.textContent = f.name + ': ' + t; p.className = 'peq' + (mal ? ' error' : ''); };
+    const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+    let desde = 0, fallos = 0;
+    while (true) {
+      const fd = new FormData();
+      fd.append('subida', id); fd.append('desde', desde); fd.append('total', f.size); fd.append('nombre', f.name);
+      fd.append('trozo', f.slice(desde, desde + TROZO), 'trozo');
+      let r = null, j = {};
+      try { r = await fetch(location.pathname + '?handler=Trozo', { method: 'POST', headers: { RequestVerificationToken: token }, body: fd }); j = await r.json().catch(() => ({})); } catch { }
+      if (r && (r.ok || r.status === 409) && j.recibido != null) { desde = j.recibido; fallos = 0; if (j.listo) { pinta('✓ subido (' + mb(f.size) + ')'); return; } }
+      else if (r && r.status === 400) { pinta(j.error || 'no se ha podido subir', true); return; }
+      else if (++fallos > 6) { pinta('se ha cortado la conexión; vuelve a elegirlo', true); return; }
+      else { pinta('reintentando…'); await espera(1500 * fallos); continue; }
+      pinta(`${mb(desde)} de ${mb(f.size)} (${Math.floor(desde / f.size * 100)} %)`);
+    }
+  }
+  inp.addEventListener('change', async () => {
+    subiendo = true; inp.disabled = true;
+    for (const f of inp.files) await sube(f);
+    subiendo = false; inp.disabled = false; inp.value = '';
+  });
+})();
+</script>
+}
