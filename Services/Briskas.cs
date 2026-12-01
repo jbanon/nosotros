@@ -1,0 +1,50 @@
+using Love.Data;
+using Love.Models;
+
+namespace Love.Services;
+
+/// <summary>
+/// Salón de la BriskaFama: colección fija de Briskas con el cuerpo de otra cosa, premios de la Aventura de Bloques.
+/// Al completar la aventura se tira un dado (en el servidor): solo con un 6 se desbloquea la siguiente de la colección
+/// (por persona, en Config["briskas:{id}"]). La imagen es wwwroot/img/briska/premios/{Id}.png (la hace Javi);
+/// mientras no exista se enseña una silueta. Se pueden añadir más al final de la lista.
+/// </summary>
+public class Briskas(AppDb db, IWebHostEnvironment env)
+{
+    public record Briska(string Id, string Nombre, string Frase);
+
+    public static readonly Briska[] Todas =
+    [
+        new("cachas", "Briska Cachas", "Levanta croquetas de veinte kilos. Sin calentar."),
+        new("filosofa", "Briskafilósofa", "Ladro, luego existo. Y si no me dais una croqueta, dudo."),
+        new("leona", "Briskaleona", "Reina de la selva. Y del sofá. Sobre todo del sofá."),
+        new("astronauta", "Briska Astronauta", "Un pequeño paso para una perra, un gran salto hacia la nevera."),
+        new("sirena", "Briskasirena", "Canta en las rocas para atraer a los barcos… cargados de croquetas."),
+        new("superheroina", "Súper Briska", "Su superpoder: aparecer en cuanto se abre un paquete de jamón."),
+    ];
+
+    static string Clave(int usuario) => $"briskas:{usuario}";
+
+    public string? Imagen(Briska b) =>
+        File.Exists(Path.Combine(env.WebRootPath, "img", "briska", "premios", b.Id + ".png")) ? $"/img/briska/premios/{b.Id}.png" : null;
+
+    public async Task<List<string>> Desbloqueadas(int usuario) =>
+        ((await db.Configs.FindAsync(Clave(usuario)))?.Valor ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries).ToList();
+
+    public const int CaraPremio = 6;
+
+    /// <summary>Tira el dado: con un 6 desbloquea la siguiente (B, nueva = true). Si ya las tiene todas, no se tira.</summary>
+    public async Task<(int Dado, Briska? B, bool Nueva, bool Todas)> TirarDado(int usuario)
+    {
+        var ya = await Desbloqueadas(usuario);
+        var sig = Todas.FirstOrDefault(b => !ya.Contains(b.Id));
+        if (sig == null) return (0, null, false, true);
+        var dado = Random.Shared.Next(1, 7);
+        if (dado != CaraPremio) return (dado, null, false, false);
+        ya.Add(sig.Id);
+        var c = await db.Configs.FindAsync(Clave(usuario));
+        if (c == null) db.Configs.Add(new Config { Clave = Clave(usuario), Valor = string.Join(",", ya) }); else c.Valor = string.Join(",", ya);
+        await db.SaveChangesAsync();
+        return (dado, sig, true, false);
+    }
+}

@@ -13,6 +13,8 @@
   decisiones → Comida); una skill propia de Alexa queda como opción si la piden.
 
 ## Hilos abiertos
+- **Salón de la BriskaFama: Javier genera las 6 imágenes** (PNG transparente ~600 px) y las copia a
+  `wwwroot/img/briska/premios/` con el id como nombre (ver `LEEME.txt` ahí y `Services/Briskas.cs`).
 - Inventar un juego nuevo para la casilla del día 13 del adviento (el Arkanoid ya está abierto en Juegos desde el 21-11).
 - **Arte por temas: trabajarlo la semana del 16 de noviembre de 2026** (Javier). El plan y el orden están en
   decisiones → "Arte por temas". Falta implementar:
@@ -165,3 +167,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-01 | Arkanoid: segunda pantalla con forma de árbol de Navidad (hojas, bolas de colores, tronco de 2 golpes y estrella de 3); al pasar de pantalla se recupera una vida y las palabras de BriskaBird se reparten entre las dos | db44944 |
 | 2026-12-01 | Ping pong navideño para dos móviles (Juegos › Ping pong): SSE + POST, cada móvil decide sus golpes; efecto, bola de fuego, cacas de Briska cada 10 s que pringan la pala, emojis, frases, bola de partido, castigo sorteado e histórico por pareja | f95fc04 |
 | 2026-12-01 | Code review de lo de hoy: vista previa del misterio sin orden para Javi, sala del ping pong que no se queda colgada, migraciones de los días 5 y 13 una sola vez, guardado del rasca y de los récords con reintentos, sin gancho de trampa en el Arkanoid | 8dd8fb2 |
+| 2026-12-01 | Bloques: Aventura (las 3 pantallas seguidas, premios de BriskaBird 🦴🍪❤️), pantallas sueltas, pantalla 3 «El regalo de Briska» (plata de 2 golpes, oro irrompible) y Salón de la BriskaFama con dado (solo un 6 desbloquea Briska) | (este) |

@@ -1772,3 +1772,26 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .pp-final { font-size: 2.2rem; font-weight: 900; color: #fde047; }
 .pp-castigo { background: rgba(244,63,94,.18); border: 1px dashed #fb7185; border-radius: 12px; padding: 10px; font-weight: 700; }
 .pp-botones { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+
+/* ---------- Bloques: Aventura ---------- */
+.bq-aventura { text-align: center; }
+.bq-mapa { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 1.9rem; margin: 4px 0 12px; }
+.bq-mapa i { width: 22px; border-top: 3px dotted rgba(255,255,255,.6); }
+.bq-premio { animation: sq-bote 1.6s ease-in-out infinite; }
+.bq-titulo { font-size: 1.1rem; margin: 18px 4px 10px; color: #fff; display: flex; gap: 8px; align-items: baseline; }
+.bq-pantallas { display: grid; gap: 8px; }
+.bq-pantalla { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.12); color: #fff; font-size: 1rem; text-align: left; cursor: pointer; }
+.bq-pantalla span { font-size: 1.6rem; }
+.bq-galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+.bq-briska { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border-radius: 16px; background: rgba(0,0,0,.25); color: #fff; text-align: center; border: 1px dashed rgba(255,255,255,.25); }
+.bq-briska.mia { background: rgba(253,224,71,.14); border: 1px solid rgba(253,224,71,.6); }
+.bq-briska img { width: 72px; height: 72px; object-fit: contain; }
+.bq-briska b { font-size: .85rem; }
+.bq-briska small { font-size: .7rem; opacity: .8; line-height: 1.25; }
+.bq-silueta img { filter: brightness(0) opacity(.45); }
+.bq-revela { display: block; width: 150px; height: 150px; object-fit: contain; margin: 6px auto; animation: sq-bote 1.4s ease-in-out infinite; }
+.bq-revela.bq-silueta img { width: 150px; height: 150px; object-fit: contain; }
+.bq-nombre { font-size: 1.4rem; font-weight: 900; color: #fde047; }
+.bq-incognita { width: 72px; height: 72px; display: grid; place-items: center; font-size: 2.6rem; font-weight: 900; color: rgba(255,255,255,.35); border-radius: 50%; background: rgba(255,255,255,.06); }
+.bq-dado { font-size: 5rem; line-height: 1; margin: 10px auto; color: #fff; text-shadow: 0 0 18px rgba(253,224,71,.8); transition: transform .08s; display: inline-block; }
+.bq-dado.quieto { font-size: 4rem; opacity: .9; }

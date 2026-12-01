@@ -1,0 +1,3 @@
+Salón de la BriskaFama: una imagen PNG por Briska, con fondo transparente, unos 600x600 px.
+Nombre del fichero = id de Services/Briskas.cs: cachas.png, filosofa.png, leona.png, astronauta.png, sirena.png, superheroina.png
+Mientras no exista la imagen, en el salón sale una silueta con «Javi la está dibujando».

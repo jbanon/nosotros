@@ -537,3 +537,14 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   lenta 4,5 s; emojis; frases tras cada punto; «bola de partido» con latido; Briska árbitra ladra en cada punto;
   castigo de broma sorteado para quien pierde y histórico de victorias por pareja (`Config["pingpong:{a}-{b}"]`).
 - Si alguien se desconecta más de 6 s, la partida se anula. Aviso «¡te espera!» en la tarjeta de Juegos.
+
+## Bloques: Aventura y Salón de la BriskaFama (Javier, 2026-12-01)
+- `/Juegos/Bloques`: modo **Aventura** (todas las pantallas seguidas; si se pierden todas las vidas, vuelta a la 1;
+  cada pantalla superada devuelve una vida, hasta 5) y **pantallas sueltas**. La partida con frase (casilla y diaria)
+  sigue siendo las 2 primeras pantallas. Mismo motor (`arkanoid.js`, `D.modo` = frase | aventura | suelta).
+- Sin frase, BriskaBird suelta **premios** que se cogen con la pala: 🦴 pala larga 15 s, 🍪 bola lenta, ❤️ vida extra.
+- Pantalla 3 «El regalo de Briska»: diseño propio al estilo clásico (no copiamos pantallas del juego original):
+  plata de 2 golpes y oro irrompible con huecos. Se irán añadiendo pantallas a `PANTALLAS`.
+- **Salón de la BriskaFama**: colección fija (`Services/Briskas.cs`; imágenes hechas por Javi en
+  `wwwroot/img/briska/premios/{id}.png`, nada se genera al vuelo). Al completar la aventura se tira un dado en el
+  servidor: solo con un 6 entra la siguiente Briska. Las que faltan salen como «?». Por persona (`Config["briskas:{id}"]`).

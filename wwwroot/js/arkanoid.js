@@ -1,10 +1,13 @@
 // Adviento · mini Arkanoid: pala, pelota y bloques de colores. BriskaBird revolotea por la zona de bloques y,
 // si la pelota le da, suelta una palabra de la frase. Dos pantallas: los bloques de colores y el árbol de Navidad
 // (tronco y estrella aguantan varios golpes). Al acabar las dos toca escribir la frase (adv-juego.js).
+// Modos (D.modo): "frase" (casilla y partida diaria: pantallas 1-2 y frase), "aventura" (todas las pantallas
+// seguidas; BriskaBird suelta premios en vez de palabras y al final se desbloquea una Briska) y "suelta" (una pantalla).
 (() => {
   const A = window.adv, J = window.advJuego;
   if (!A || !J || A.datos.tipo !== 'Arkanoid') return;
   const D = A.datos;
+  const CON_FRASE = !D.modo || D.modo === 'frase';
 
   // ---------- Ajustes (afinar probando en el móvil) ----------
   const AJ = {
@@ -55,21 +58,43 @@
       '....T....',
       '...TTT...',
     ] },
+    { nombre: 'El regalo de Briska', filas: 11, cols: 11, alto: 0.46, vel: 1.1, mapa: [
+      '...SS.SS...',
+      '..S..S..S..',
+      '...SS.SS...',
+      'RRRRRSRRRRR',
+      'rrrrrSrrrrr',
+      'SSSSSSSSSSS',
+      'RRRRRSRRRRR',
+      'rrrrrSrrrrr',
+      'RRRRRSRRRRR',
+      '...........',
+      '##..###..##',
+    ] },
   ];
+  const PANTALLAS_FRASE = 2;   // la partida con frase (casilla y diaria) son las dos primeras
   const PIEZAS = {
     G: { col: '#22c55e' }, g: { col: '#16a34a' }, R: { col: '#ef4444' }, Y: { col: '#facc15' }, B: { col: '#3b82f6' }, P: { col: '#ec4899' },
     T: { col: '#a16207', golpes: 2 }, '*': { col: '#fbbf24', golpes: 3, estrella: true },
+    r: { col: '#dc2626' }, S: { col: '#cbd5e1', golpes: 2, plata: true }, '#': { col: '#eab308', irrompible: true },
   };
   function construir(k) {
     const pt = PANTALLAS[k], res = [];
     if (!pt.mapa) { for (let f = 0; f < pt.filas; f++) for (let c = 0; c < pt.cols; c++) res.push({ f, c, col: COLORES[f % COLORES.length], golpes: 1, max: 1 }); return res; }
     pt.mapa.forEach((fila, f) => [...fila].forEach((ch, c) => {
       const p = PIEZAS[ch]; if (!p) return;
-      res.push({ f, c, col: p.col, golpes: p.golpes || 1, max: p.golpes || 1, estrella: !!p.estrella });
+      res.push({ f, c, col: p.col, golpes: p.golpes || 1, max: p.golpes || 1, estrella: !!p.estrella, plata: !!p.plata, irrompible: !!p.irrompible });
     }));
     return res;
   }
-  const TOTAL = PANTALLAS.reduce((s, _, k) => s + construir(k).length, 0);
+  const rompibles = k => construir(k).filter(b => !b.irrompible).length;
+  // Premios que suelta BriskaBird en aventura y pantallas sueltas (se cogen con la pala)
+  const PREMIOS = {
+    hueso: { emoji: '🦴', texto: '¡Pala larga!' },
+    galleta: { emoji: '🍪', texto: '¡Bola lenta!' },
+    vida: { emoji: '❤️', texto: '¡Vida extra!' },
+  };
+  const VIDAS_MAX = 5;
   const bbImg = new Image(); bbImg.src = '/img/briska/briskabird.png';
 
   const $ = id => document.getElementById(id);
@@ -77,7 +102,9 @@
   const hudVidas = $('ak-vidas'), hudPal = $('ak-npal'), avisoEl = $('ak-aviso');
   if ($('ak-vidas-max')) $('ak-vidas-max').textContent = AJ.vidas;
   const S = J.sonido({ boton: $('ak-mudo'), activa: () => !pantalla.hidden });
-  const F = J.frase({ frase: (D.vista && D.vista.frase) || '', inicio, escribir, jugar, esfumaEspera: AJ.esfumaEspera, esfumaCada: AJ.esfumaCada });
+  const barajar = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const F = CON_FRASE ? J.frase({ frase: (D.vista && D.vista.frase) || '', inicio, escribir, jugar, esfumaEspera: AJ.esfumaEspera, esfumaCada: AJ.esfumaCada })
+    : { visibles: [], n: 0, baraja: barajar };
   const { visibles, n, baraja } = F;
 
   const ctx = cv.getContext('2d');
@@ -94,12 +121,12 @@
 
   // ---------- Geometría (se calcula del tamaño de pantalla, así aguanta un giro o un cambio de tamaño) ----------
   const anchoRef = () => Math.min(W, 480);
-  const palaW = () => anchoRef() * AJ.palaAncho;
+  const palaW = () => anchoRef() * AJ.palaAncho * (P && P.larga > P.t ? 1.5 : 1);
   const palaTop = () => H * AJ.palaY;
   const tamBB = () => anchoRef() * AJ.briskaTam;
   const azar = (a, b) => a + Math.random() * (b - a);
   function geo() {
-    const pt = PANTALLAS[P ? P.pantalla : 0];
+    const pt = PANTALLAS[P ? P.lista[P.pantalla] : 0];
     const g = AJ.hueco, mx = 6, top = H * AJ.bloquesArriba;
     const bw = (W - 2 * mx - (pt.cols - 1) * g) / pt.cols, bh = (H * pt.alto - (pt.filas - 1) * g) / pt.filas;
     return { mx, top, bw, bh, g, fondo: top + pt.filas * (bh + g) - g };
@@ -108,12 +135,15 @@
 
   // ---------- Partida ----------
   let P = null, raf = 0, ultimo = 0;
+  let lista = [...Array(PANTALLAS_FRASE).keys()];   // pantallas de esta partida (índices de PANTALLAS)
   function nueva() {
-    const orden = [...Array(n).keys()];   // las palabras salen en el orden de la frase (al escribir se ven desordenadas)
-    const bloques = construir(0);
-    // Visita k de BriskaBird: cuando se han tirado ⌊(k + ½)·bloques / visitas⌋ bloques entre las dos pantallas (o pasado briskaEspera desde la anterior)
-    const bbPend = Array.from({ length: AJ.briskaVeces }, (_, k) => Math.floor((k + 0.5) * TOTAL / AJ.briskaVeces));
-    P = { t: 0, real: 0, vidas: AJ.vidas, pantalla: 0, bloques, enPantalla: bloques.length, total: TOTAL, rotos: 0, pala: { x: W / 2 }, bola: null,
+    const total = lista.reduce((s, k) => s + rompibles(k), 0);
+    // Con frase, BriskaBird lleva las palabras (en el orden de la frase; al escribir se ven desordenadas); sin frase, premios
+    const orden = CON_FRASE ? [...Array(n).keys()] : baraja(Array.from({ length: AJ.briskaVeces }, (_, k) => ['hueso', 'galleta', 'vida', 'hueso', 'galleta'][k % 5]));
+    const bloques = construir(lista[0]);
+    // Visita k de BriskaBird: cuando se han tirado ⌊(k + ½)·bloques / visitas⌋ bloques entre todas las pantallas (o pasado briskaEspera desde la anterior)
+    const bbPend = Array.from({ length: AJ.briskaVeces }, (_, k) => Math.floor((k + 0.5) * total / AJ.briskaVeces));
+    P = { t: 0, real: 0, vidas: AJ.vidas, lista, pantalla: 0, bloques, enPantalla: bloques.filter(b => !b.irrompible).length, total, rotos: 0, pala: { x: W / 2 }, bola: null, premios: [], larga: 0,
           cola: orden, cazadas: [], perdidas: 0, bb: null, bbPend, cacas: [], mancha: 0, visitas: 0,
           visitasCaca: cacasEn(),  bbFin: -AJ.briskaEspera + 2500, efectos: [], fin: false, intro: AJ.entradilla };
     reponer(); pintaHud();
@@ -124,21 +154,24 @@
     return baraja([...Array(Math.max(k, AJ.briskaVeces - 3)).keys()]).slice(0, k);
   }
   const sinBloques = () => P.rotos >= P.total;
+  const quedanEnPantalla = () => P.bloques.some(b => !b.irrompible);
   function reponer() { P.bola = { x: P.pala.x, y: palaTop() - anchoRef() * AJ.pelotaR - 1, vx: 0, vy: 0, r: anchoRef() * AJ.pelotaR, pegada: true }; }
   // Pantalla 2: el árbol. Se recupera una vida y la pelota vuelve a la pala.
   function siguientePantalla() {
     P.pantalla++;
-    P.bloques = construir(P.pantalla); P.enPantalla = P.bloques.length;
-    P.vidas = Math.min(AJ.vidas, P.vidas + 1);
-    P.cacas = []; P.mancha = 0; P.avisoSin = false;
+    const k = P.lista[P.pantalla], antes = P.vidas;
+    P.bloques = construir(k); P.enPantalla = P.bloques.filter(b => !b.irrompible).length;
+    P.vidas = Math.min(CON_FRASE ? AJ.vidas : VIDAS_MAX, P.vidas + 1);
+    P.cacas = []; P.premios = []; P.mancha = 0; P.larga = 0; P.avisoSin = false;
     reponer(); pintaHud();
     P.intro = 2600;
-    avisar(`<p class="gl-titulo">¡Pantalla ${P.pantalla + 1}: ${PANTALLAS[P.pantalla].nombre}! 🎄</p><p>El tronco aguanta 2 golpes y la estrella, 3. BriskaBird sigue por ahí con sus palabras.${P.vidas === AJ.vidas ? '' : ' Te devuelvo una vida ♥.'}</p>`);
+    const pista = k === 1 ? 'El tronco aguanta 2 golpes y la estrella, 3.' : k === 2 ? 'Los lazos de plata aguantan 2 golpes y el oro no se rompe: busca los huecos.' : '';
+    avisar(`<p class="gl-titulo">¡Pantalla ${P.pantalla + 1}: ${PANTALLAS[k].nombre}! ${k === 2 ? '🎁' : '🎄'}</p><p>${pista} ${CON_FRASE ? 'BriskaBird sigue por ahí con sus palabras.' : 'BriskaBird sigue soltando premios.'}${P.vidas > antes ? ' Te devuelvo una vida ♥.' : ''}</p>`);
     S.guau(0.05, 1.2); S.guau(0.22, 1.4);
     if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
   }
   function lanzar() {
-    const b = P.bola, v = AJ.velInicio * (PANTALLAS[P.pantalla].vel || 1) * H, ang = azar(-0.3, 0.3);
+    const b = P.bola, v = AJ.velInicio * (PANTALLAS[P.lista[P.pantalla]].vel || 1) * H, ang = azar(-0.3, 0.3);
     b.vx = Math.sin(ang) * v; b.vy = -Math.cos(ang) * v; b.pegada = false;
     S.tic(520, 0.3);
   }
@@ -158,11 +191,13 @@
   }
   function rompe(j, r) {
     const b = P.bloques[j];
-    // Bloques duros (tronco, estrella): se agrietan y aguantan
+    // Oro: no se rompe, solo suena
+    if (b.irrompible) { P.efectos.push({ tipo: 'golpe', b, t0: P.real, dur: 120 }); S.tic(1975, 0.18, 0.1); return; }
+    // Bloques duros (tronco, estrella, plata): se agrietan y aguantan
     if (b.golpes > 1) {
       b.golpes--;
       P.efectos.push({ tipo: 'golpe', b, t0: P.real, dur: 180 });
-      S.tic(b.estrella ? 1568 : 180, 0.3, 0.12);
+      S.tic(b.estrella ? 1568 : b.plata ? 1175 : 180, 0.3, 0.12);
       if (navigator.vibrate) navigator.vibrate(10);
       return;
     }
@@ -172,7 +207,7 @@
       const a = Math.random() * 6.3, v = 60 + Math.random() * 140;
       P.efectos.push({ tipo: 'trozo', x: r.x + r.w / 2, y: r.y + r.h / 2, vx: Math.cos(a) * v, vy: Math.sin(a) * v, col: b.col, t0: P.real, dur: 450 });
     }
-    S.tic(330 + (PANTALLAS[P.pantalla].filas - b.f) * 45, 0.28, 0.08);
+    S.tic(330 + (PANTALLAS[P.lista[P.pantalla]].filas - b.f) * 45, 0.28, 0.08);
     if (navigator.vibrate) navigator.vibrate(6);
     acelera();
   }
@@ -281,12 +316,36 @@
     let vx = nx * v, vy = ny * v;
     if (Math.abs(vy) < v * 0.35) { vy = (vy < 0 ? -1 : 1) * v * 0.35; vx = (vx < 0 ? -1 : 1) * Math.sqrt(Math.max(0, v * v - vy * vy)); }
     b.vx = vx; b.vy = vy; b.x = p.x + nx * (tamBB() * 0.45 + b.r + 1); b.y = p.y + ny * (tamBB() * 0.45 + b.r + 1);
-    P.bb = null; P.bbFin = P.t; P.cazadas.push(B.idx); pintaHud();
+    P.bb = null; P.bbFin = P.t;
+    if (!CON_FRASE) {   // suelta un premio que cae hacia la pala
+      P.premios.push({ x: p.x, y: p.y, r: anchoRef() * 0.045, tipo: B.idx });
+      S.guau(0, 1.3); S.pum(true);
+      P.efectos.push({ tipo: 'bbfuera', x: p.x, y: p.y, flip: p.flip, t0: P.real, dur: 700 });
+      return;
+    }
+    P.cazadas.push(B.idx); pintaHud();
     S.guau(0, 1.3); S.guau(0.15, 1.45); S.guau(0.3, 1.6); S.pum(true);
     if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
     P.efectos.push({ tipo: 'bbfuera', x: p.x, y: p.y, flip: p.flip, t0: P.real, dur: 700 });
     P.efectos.push({ tipo: 'palabra', x: W / 2, y: Math.min(Math.max(p.y, H * 0.3), H * 0.6), texto: visibles[B.idx], t0: P.real, dur: 1700 });
   }
+  // ---------- Premios (aventura y pantallas sueltas) ----------
+  function muevePremios(dt) {
+    const s = dt / 1000, pt = palaTop(), pw = palaW();
+    for (let i = P.premios.length - 1; i >= 0; i--) {
+      const c = P.premios[i]; c.y += AJ.cacaVel * 0.9 * H * s;
+      if (c.y + c.r >= pt && c.y - c.r <= pt + AJ.palaAlto && Math.abs(c.x - P.pala.x) <= pw / 2 + c.r * 0.6) {
+        P.premios.splice(i, 1);
+        if (c.tipo === 'hueso') P.larga = P.t + 15000;
+        else if (c.tipo === 'galleta') { const b = P.bola; b.vx *= 0.7; b.vy *= 0.7; }
+        else if (c.tipo === 'vida') { P.vidas = Math.min(VIDAS_MAX, P.vidas + 1); pintaHud(); }
+        [784, 988, 1175].forEach((f, k) => setTimeout(() => S.tic(f, 0.25, 0.12), k * 70));
+        if (navigator.vibrate) navigator.vibrate(25);
+        P.efectos.push({ tipo: 'palabra', x: P.pala.x, y: pt - anchoRef() * 0.12, texto: PREMIOS[c.tipo].texto, t0: P.real, dur: 1300, peq: true });
+      } else if (c.y - c.r > H) P.premios.splice(i, 1);
+    }
+  }
+
   function dibujaBriska(p, extraRot = 0, extraEsc = 1, alfa = 1) {
     if (!bbImg.complete || !bbImg.naturalWidth) return;
     const T = tamBB() * extraEsc, al = T * bbImg.naturalHeight / bbImg.naturalWidth;
@@ -297,8 +356,9 @@
   // ---------- HUD y avisos ----------
   function pintaHud() {
     hudVidas.innerHTML = '';
-    for (let i = 0; i < AJ.vidas; i++) { const s = document.createElement('i'); s.textContent = '♥'; if (i >= P.vidas) s.className = 'fuera'; hudVidas.appendChild(s); }
-    hudPal.textContent = `${P.pantalla ? '🎄' : '🧱'} ${P.pantalla + 1}/${PANTALLAS.length} · 🐾 ${P.cazadas.length}/${n}`;
+    for (let i = 0; i < Math.max(AJ.vidas, P.vidas); i++) { const s = document.createElement('i'); s.textContent = '♥'; if (i >= P.vidas) s.className = 'fuera'; hudVidas.appendChild(s); }
+    const ico = ['🧱', '🎄', '🎁'][P.lista[P.pantalla]] || '🧱';
+    hudPal.textContent = CON_FRASE ? `${ico} ${P.pantalla + 1}/${P.lista.length} · 🐾 ${P.cazadas.length}/${n}` : D.modo === 'aventura' ? `🗺️ Pantalla ${P.pantalla + 1}/${P.lista.length}` : `${ico} ${PANTALLAS[P.lista[0]].nombre}`;
   }
   function avisar(html, botones) {
     avisoEl.innerHTML = html; avisoEl.hidden = false;
@@ -317,13 +377,13 @@
       else if (P.cola.length && !P.bola.pegada && (sinBloques()
         ? P.t - P.bbFin >= AJ.briskaPausaSinBloques
         : P.bbPend.length && P.t - P.bbFin >= AJ.briskaPausa && (P.rotos >= P.bbPend[0] || P.t - P.bbFin >= AJ.briskaEspera))) empiezaBriska();
-      siguePala(dt); mueveCacas(dt);
+      siguePala(dt); mueveCacas(dt); muevePremios(dt);
       mueve(dt);
       // Fin de la primera pantalla (cuando BriskaBird no está en medio de una visita): a por el árbol
-      if (!P.fin && P.pantalla < PANTALLAS.length - 1 && !P.bloques.length && !P.bb) siguientePantalla();
-      // Se gana con los bloques fuera y todas las palabras cazadas (sin bloques se sigue jugando hasta cazarlas)
-      else if (!P.fin && sinBloques() && !P.bb && !P.cola.length) ganar();
-      else if (!P.fin && sinBloques() && !P.avisoSin) { P.avisoSin = true; P.efectos.push({ tipo: 'palabra', x: W / 2, y: H * 0.45, texto: `¡Faltan ${P.cola.length + (P.bb ? 1 : 0)} palabras!`, t0: P.real, dur: 1800, peq: true }); }
+      if (!P.fin && P.pantalla < P.lista.length - 1 && !quedanEnPantalla() && !P.bb) siguientePantalla();
+      // Con frase se gana con los bloques fuera y todas las palabras cazadas (sin bloques se sigue hasta cazarlas); sin frase, con los bloques
+      else if (!P.fin && sinBloques() && (CON_FRASE ? !P.bb && !P.cola.length : true)) ganar();
+      else if (CON_FRASE && !P.fin && sinBloques() && !P.avisoSin) { P.avisoSin = true; P.efectos.push({ tipo: 'palabra', x: W / 2, y: H * 0.45, texto: `¡Faltan ${P.cola.length + (P.bb ? 1 : 0)} palabras!`, t0: P.real, dur: 1800, peq: true }); }
     }
     dibujar();
     raf = requestAnimationFrame(paso);
@@ -354,18 +414,25 @@
   }
   function dibujaBloque(b, r) {
     const w = Math.round(r.w), h = Math.round(r.h), grietas = (b.max || 1) - (b.golpes || 1);
-    const s = sprite(b.col + w + 'x' + h + (b.estrella ? 'e' : '') + 'g' + grietas, w, h, c => {
+    const s = sprite(b.col + w + 'x' + h + (b.estrella ? 'e' : b.irrompible ? 'o' : b.plata ? 'p' : '') + 'g' + grietas, w, h, c => {
       const gr = c.createLinearGradient(0, 0, 0, h);
       gr.addColorStop(0, aclara(b.col, 0.35)); gr.addColorStop(0.5, b.col); gr.addColorStop(1, oscurece(b.col, 0.25));
       c.fillStyle = gr; redondo(c, 0, 0, w, h, 6); c.fill();
       c.fillStyle = 'rgba(255,255,255,.35)'; redondo(c, 3, 2, w - 6, h * 0.3, 4); c.fill();
-      if (b.estrella) {
+      if (b.irrompible) {
+        // Oro macizo: borde oscuro y brillo diagonal
+        c.strokeStyle = 'rgba(120,70,0,.8)'; c.lineWidth = 2; redondo(c, 1, 1, w - 2, h - 2, 5); c.stroke();
+        const br = c.createLinearGradient(0, 0, w, h); br.addColorStop(0.35, 'rgba(255,255,255,0)'); br.addColorStop(0.5, 'rgba(255,255,255,.65)'); br.addColorStop(0.65, 'rgba(255,255,255,0)');
+        c.fillStyle = br; redondo(c, 0, 0, w, h, 6); c.fill();
+      } else if (b.plata) {
+        c.strokeStyle = 'rgba(71,85,105,.7)'; c.lineWidth = 1.5; redondo(c, 1, 1, w - 2, h - 2, 5); c.stroke();
+      } else if (b.estrella) {
         // Estrella de cinco puntas en el centro
         const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.42, r2 = R * 0.45;
         c.beginPath();
         for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r2 : R; c.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); }
         c.closePath(); c.fillStyle = '#fff7cc'; c.shadowColor = 'rgba(255,220,80,.9)'; c.shadowBlur = 6; c.fill(); c.shadowBlur = 0;
-      } else if ((b.max || 1) > 1) {
+      } else if ((b.max || 1) > 1 && !b.plata) {
         // Vetas de madera del tronco
         c.strokeStyle = 'rgba(60,30,5,.35)'; c.lineWidth = 1.5;
         for (const k of [0.35, 0.65]) { c.beginPath(); c.moveTo(4, h * k); c.bezierCurveTo(w * 0.3, h * k - 3, w * 0.7, h * k + 3, w - 4, h * k); c.stroke(); }
@@ -415,7 +482,17 @@
       for (const c of P.cacas) { ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(Math.sin(c.y / 30) * 0.3 * c.giro); ctx.font = `${Math.round(c.r * 2)}px system-ui, sans-serif`; ctx.fillText('💩', 0, 0); ctx.restore(); }
       ctx.restore();
     }
+    if (P.premios.length) {
+      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      for (const c of P.premios) { ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(Math.sin(P.real / 200) * 0.25); ctx.shadowColor = 'rgba(255,230,120,.9)'; ctx.shadowBlur = 14; ctx.font = `${Math.round(c.r * 2)}px system-ui, sans-serif`; ctx.fillText(PREMIOS[c.tipo].emoji, 0, 0); ctx.restore(); }
+      ctx.restore();
+    }
     dibujaPala(); dibujaBola();
+    if (P.larga > P.t && !P.fin) {
+      const tam = Math.round(anchoRef() * 0.04);
+      ctx.save(); ctx.fillStyle = '#fde68a'; ctx.textAlign = 'center'; ctx.font = `700 ${tam}px system-ui, sans-serif`;
+      ctx.fillText(`🦴 ${Math.ceil((P.larga - P.t) / 1000)} s`, P.pala.x, palaTop() + AJ.palaAlto + tam * 2.8); ctx.restore();
+    }
     if (P.mancha > P.t && !P.fin) {
       const tam = Math.round(anchoRef() * 0.04);
       ctx.save(); ctx.fillStyle = '#e8c39e'; ctx.textAlign = 'center'; ctx.font = `700 ${tam}px system-ui, sans-serif`;
@@ -455,7 +532,8 @@
     alAcabar = fn; S.audio();
     pantalla.hidden = false; document.body.classList.add('gl-jugando');
     medir(); nueva();
-    avisar(`<img class="gl-bb-img" src="${bbImg.src}" alt="" /><p class="gl-titulo">¡Ahí anda BriskaBird!</p><p>Revolotea entre los bloques. Si le das con la pelota, suelta una palabra. Y ojo, que a veces se le escapa algo: si te cae en la pala, irá más lenta un rato 💩. Sin bloques se sigue hasta cazar todas las palabras.</p><p class="gl-bb-premio">Arrastra para mover la pala · toca para lanzar</p>`);
+    if (CON_FRASE) avisar(`<img class="gl-bb-img" src="${bbImg.src}" alt="" /><p class="gl-titulo">¡Ahí anda BriskaBird!</p><p>Revolotea entre los bloques. Si le das con la pelota, suelta una palabra. Y ojo, que a veces se le escapa algo: si te cae en la pala, irá más lenta un rato 💩. Sin bloques se sigue hasta cazar todas las palabras.</p><p class="gl-bb-premio">Arrastra para mover la pala · toca para lanzar</p>`);
+    else avisar(`<img class="gl-bb-img" src="${bbImg.src}" alt="" /><p class="gl-titulo">${D.modo === 'aventura' ? `¡Aventura! ${P.lista.length} pantallas seguidas` : `Pantalla: ${PANTALLAS[P.lista[0]].nombre}`}</p><p>Si le das a BriskaBird suelta un premio: cógelo con la pala. 🦴 pala larga · 🍪 bola lenta · ❤️ vida extra. Cuidado con lo que se le escapa 💩.${D.modo === 'aventura' ? ' Si pierdes todas las vidas, vuelta a la primera pantalla. Al final te espera una Briska nueva 🎁' : ''}</p><p class="gl-bb-premio">Arrastra para mover la pala · toca para lanzar</p>`);
     S.guau(0.1); S.guau(0.32, 0.95);
     ultimo = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(paso);
   }
@@ -465,6 +543,11 @@
   }
   function perder() {
     P.fin = true; S.gemido(0.1, false);
+    if (!CON_FRASE) {
+      avisar(`<p class="gl-titulo">¡Uy! Se te ha caído la última pelota</p><p>${D.modo === 'aventura' ? `Has llegado a la pantalla ${P.pantalla + 1} de ${P.lista.length}. Vuelta a empezar desde la primera.` : `Te quedaban ${P.bloques.filter(b => !b.irrompible).length} bloques.`}</p>`,
+        [['Otra vez', () => jugar(alAcabar), 'primario'], ['Salir', cerrar]]);
+      return;
+    }
     avisar(`<p class="gl-titulo">¡Uy! Se te ha caído la última pelota</p><p>Llevabas ${P.rotos} de ${P.total} bloques y ${P.cazadas.length} de ${n} palabras.${D.diario ? ' Mañana, la revancha.' : ' Vuelta a empezar.'}</p>`,
       D.diario ? [['Salir', cerrar, 'primario']] : [['Otra vez', () => jugar(alAcabar), 'primario'], ['Salir', cerrar]]);
     if (D.diario && A.fin) A.fin({ gano: false, palabras: P.cazadas.length });
@@ -472,6 +555,7 @@
   function ganar() {
     P.fin = true; S.guau(0.05, 1.3); S.guau(0.2, 1.45); S.guau(0.35, 1.75);
     A.celebrar();
+    if (!CON_FRASE) { cerrarAventura(); return; }
     const cazadas = P.cazadas.slice(), faltan = n - cazadas.length;
     avisar(`<p class="gl-titulo">¡Bloques fuera y palabras cazadas!</p><p>Tienes las <b>${cazadas.length}</b> palabras${faltan ? ` (faltan ${faltan})` : ''}. Ahora, a memorizarlas.</p>`,
       [[D.resuelta ? 'Salir' : 'Escribir la frase', () => { cerrar(); alAcabar && alAcabar(cazadas); }, 'primario']]);
@@ -500,5 +584,19 @@
   $('ak-salir').addEventListener('click', cerrar);
   window.addEventListener('resize', () => { if (!pantalla.hidden) medir(); });
 
-  $('gl-empezar').addEventListener('click', () => jugar(F.empezar));
+  // Fin de aventura o pantalla suelta: lo cuenta la página (premio de Briska) vía D.alGanar
+  async function cerrarAventura() {
+    if (D.modo === 'aventura' && D.alGanar) {
+      avisar(`<p class="gl-titulo">¡Aventura completada! 🏆</p><p>Las ${P.lista.length} pantallas, con ${P.vidas} ${P.vidas === 1 ? 'vida' : 'vidas'} de sobra. Y ahora… tu premio.</p>`);
+      const r = await D.alGanar().catch(() => null);
+      avisar(r ? r.html : `<p class="gl-titulo">¡Aventura completada! 🏆</p><p>No se ha podido guardar el premio (¿sin cobertura?). Vuelve a intentarlo.</p>`, [['Salir', () => { cerrar(); if (r && D.alSalir) D.alSalir(); }, 'primario'], ['Otra aventura', () => jugar(alAcabar)]]);
+      return;
+    }
+    avisar(`<p class="gl-titulo">¡Pantalla superada! 🎉</p><p>${PANTALLAS[P.lista[0]].nombre}, con ${P.vidas} ${P.vidas === 1 ? 'vida' : 'vidas'} de sobra.</p>`, [['Otra vez', () => jugar(alAcabar), 'primario'], ['Salir', cerrar]]);
+  }
+
+  if (CON_FRASE) $('gl-empezar').addEventListener('click', () => jugar(F.empezar));
+  // Aventura (todas las pantallas) o una pantalla suelta (índice)
+  else window.akEmpezar = (modo, k) => { D.modo = modo; lista = modo === 'aventura' ? PANTALLAS.map((_, i) => i) : [k]; jugar(null); };
+  window.akPantallas = PANTALLAS.map(p => p.nombre);
 })();

@@ -1,0 +1,84 @@
+@page
+@model Love.Pages.Juegos.BloquesModel
+@{
+    ViewData["Title"] = "Bloques: Aventura";
+    var datos = AdvientoService.Serializar(new { tipo = "Arkanoid", modo = "aventura", vista = new { frase = "" }, resuelta = false, estado = (string?)null });
+    var nMias = Model.Galeria.Count(g => g.Mia);
+}
+<div class="adviento dia" data-particulas="nieve">
+    <div class="cielo"></div>
+    <div class="particulas" id="particulas"></div>
+    <header class="adv-cab">
+        <a class="volver" href="/Juegos" aria-label="Volver">‹</a>
+        <div class="crece">
+            <p class="adv-sobre">Juegos · bloques</p>
+            <h1>🗺️ Aventura de Bloques</h1>
+        </div>
+    </header>
+    <section class="adv-tarjeta bq-aventura">
+        <div class="bq-mapa" aria-hidden="true"><span>🧱</span><i></i><span>🎄</span><i></i><span>🎁</span><i></i><span class="bq-premio">❓</span></div>
+        <p>Pásate <b>todas las pantallas seguidas</b> sin perder todas las vidas. Si las pierdes, vuelta a la primera.</p>
+        <p class="suave2">BriskaBird suelta premios: 🦴 pala larga · 🍪 bola lenta · ❤️ vida extra. Al final se tira el <b>dado de la BriskaFama</b> 🎲: con un 6, entra una Briska nueva en el salón.</p>
+        <button type="button" class="btn adv-btn primario ancho" id="bq-aventura">¡Empezar la aventura!</button>
+    </section>
+    <h2 class="bq-titulo">Pantallas sueltas</h2>
+    <div class="bq-pantallas" id="bq-pantallas"></div>
+    <h2 class="bq-titulo">🏛️ Salón de la BriskaFama <span class="suave2">@nMias de @Model.Galeria.Count</span></h2>
+    <div class="bq-galeria">
+        @foreach (var (b, img, mia) in Model.Galeria)
+        {
+            <div class="bq-briska @(mia ? "mia" : "")">
+                @if (mia && img != null) { <img src="@img" alt="@b.Nombre" /> }
+                else if (mia) { <span class="bq-silueta"><img src="/img/briska/briskabird.png" alt="" /></span> }
+                else { <span class="bq-incognita">?</span> }
+                <b>@(mia ? b.Nombre : "???")</b>
+                <small>@(mia ? (img == null ? "Javi la está dibujando… 🎨" : b.Frase) : "Aún por descubrir")</small>
+            </div>
+        }
+    </div>
+</div>
+<partial name="_JuegoPantalla" model="TipoCasilla.Arkanoid" />
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script id="datos" type="application/json">@Html.Raw(datos)</script>
+    <script src="/js/adviento.js" asp-append-version="true"></script>
+    <partial name="_JuegoScripts" model="TipoCasilla.Arkanoid" />
+    <script>
+    (() => {
+      const D = window.adv && window.adv.datos; if (!D || !window.akEmpezar) return;
+      const token = document.querySelector('input[name=__RequestVerificationToken]').value;
+      const iconos = ['🧱', '🎄', '🎁'];
+      document.getElementById('bq-pantallas').innerHTML = window.akPantallas.map((n, i) => `<button type="button" class="bq-pantalla" data-k="${i}"><span>${iconos[i] || '🧱'}</span><b>${i + 1}. ${n}</b></button>`).join('');
+      document.getElementById('bq-pantallas').addEventListener('click', e => { const b = e.target.closest('.bq-pantalla'); if (b) window.akEmpezar('suelta', +b.dataset.k); });
+      document.getElementById('bq-aventura').addEventListener('click', () => window.akEmpezar('aventura'));
+      // Premio al completar la aventura
+      // Dado de la BriskaFama: lo tira el servidor; aquí se anima (rueda, frena y cae en su cara) y luego se cuenta
+      const CARAS = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+      const rueda = final => new Promise(listo => {
+        const el = document.getElementById('bq-dado'); if (!el) { listo(); return; }
+        let n = 0; const vueltas = 16;
+        const paso = () => {
+          n++; el.textContent = n < vueltas ? CARAS[Math.floor(Math.random() * 6)] : CARAS[final - 1];
+          el.style.transform = `rotate(${(Math.random() - 0.5) * 50}deg) scale(${n < vueltas ? 1 : 1.25})`;
+          if (n < vueltas) setTimeout(paso, 40 + n * n * 1.2); else setTimeout(listo, 700);
+        };
+        paso();
+      });
+      D.alGanar = async () => {
+        const r = await fetch('/Juegos/Bloques?handler=Ganar', { method: 'POST', headers: { 'RequestVerificationToken': token } });
+        if (!r.ok) throw new Error(r.status);
+        const j = await r.json();
+        if (j.todas) return { html: `<p class="gl-titulo">¡Aventura completada! 🏆</p><p>Ya tienes a todas las Briskas en el salón de la fama. Pronto habrá más pantallas… y más Briskas 😉</p>` };
+        // Primero se enseña el dado rodando (la ventana del juego ya muestra «Y ahora… tu premio»)
+        document.getElementById('ak-aviso').innerHTML = `<p class="gl-titulo">Dado de la BriskaFama 🎲</p><p>Con un <b>6</b>, una Briska nueva entra en el salón.</p><div class="bq-dado" id="bq-dado">⚀</div>`;
+        await rueda(j.dado);
+        if (!j.nueva) return { html: `<p class="gl-titulo">¡Aventura completada! 🏆</p><div class="bq-dado quieto">${CARAS[j.dado - 1]}</div><p>Ha salido un <b>${j.dado}</b>… ¡casi! Necesitabas un 6.</p><p class="suave2">Otra aventura, otra tirada. Las Briskas no se dejan ver tan fácil 😏</p>` };
+        const b = j.briska;
+        const img = b.img ? `<img class="bq-revela" src="${b.img}" alt="" />` : `<span class="bq-revela bq-silueta"><img src="/img/briska/briskabird.png" alt="" /></span>`;
+        window.adv.celebrar();
+        return { html: `<p class="gl-titulo">¡SEIS! 🎲 ¡Briska nueva en el salón!</p>${img}<p class="bq-nombre">${b.nombre}</p><p>${b.img ? b.frase : 'Javi la está dibujando… pronto la verás aquí 🎨'}</p>` };
+      };
+      D.alSalir = () => location.reload();
+    })();
+    </script>
+}
