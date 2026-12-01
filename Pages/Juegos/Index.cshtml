@@ -98,6 +98,17 @@
         @if (!sqBloq) { <p class="jg-stats" data-stats="secuencia"></p> }
     </div>
 </a>
+@{
+    var boBloq = !User.EsAdmin() && !miranda && Reloj.Hoy < Love.Pages.Shared.BolasVista.Estreno;
+}
+<a class="jg-tarjeta jg-diario @(boBloq ? "bloqueado" : "")" href="@(boBloq ? "#" : "/Juegos/Bolas")">
+    <div class="jg-vista" aria-hidden="true">@(boBloq ? "🔒" : "🔴")</div>
+    <div class="jg-texto">
+        <h2>Bolas de Navidad</h2>
+        <p>@(boBloq ? $"Llega con el calendario de adviento: se desbloquea el {Love.Pages.Shared.BolasVista.Estreno:d 'de' MMMM}." : "Unas bolas brillan doradas y luego se mezclan con las demás: ¿sabrás cuáles eran? Papá Noel intentará despistarte.")</p>
+        @if (!boBloq) { <p class="jg-stats" data-stats="bolas"></p> }
+    </div>
+</a>
 @if (diarios.Count > 0)
 {
     foreach (var (j, bloq, hoy) in diarios)
@@ -131,6 +142,9 @@
   const sq = (() => { try { return +localStorage.getItem('sq-record:@(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value)') || 0; } catch { return 0; } })();
   const elSq = document.querySelector('[data-stats="secuencia"]');
   if (elSq && sq) elSq.textContent = `Tu récord: nivel ${sq}`;
+  const bo = (() => { try { return +localStorage.getItem('bo-record:@(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value)') || 0; } catch { return 0; } })();
+  const elBo = document.querySelector('[data-stats="bolas"]');
+  if (elBo && bo) elBo.textContent = `Tu récord: ${bo} ${bo === 1 ? 'nivel' : 'niveles'}`;
   const tb = lee('tablas:@(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value)');
   const el3 = document.querySelector('[data-stats="tablas"]');
   if (tb && el3) { const est = [1,2,3,4,5,6,7,8,9,10].reduce((s, t) => s + [8, 20, 40].filter(u => (tb.dom[t] || 0) >= u).length, 0); if (est || tb.relampago) el3.textContent = `${est} de 30 ⭐` + (tb.relampago ? ` · récord relámpago: ${tb.relampago}` : ''); }

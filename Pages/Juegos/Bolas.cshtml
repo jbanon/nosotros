@@ -1,0 +1,36 @@
+@page
+@using System.Security.Claims
+@{
+    ViewData["Title"] = "Bolas de Navidad";
+    ViewData["Tema"] = "navidad";
+    var uid = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "";
+    // Raquel lo estrena con su casilla del adviento (día 5); Javi y las niñas, siempre
+    var bloqueado = !User.EsAdmin() && !User.EsNina() && Reloj.Hoy < Love.Pages.Shared.BolasVista.Estreno;
+}
+<div class="adviento dia" data-particulas="nieve">
+    <div class="cielo"></div>
+    <div class="particulas" id="particulas"></div>
+    <header class="adv-cab">
+        <a class="volver" href="/Juegos" aria-label="Volver">‹</a>
+        <div class="crece">
+            <p class="adv-sobre">Juegos · vista de lince</p>
+            <h1>🔴 Bolas de Navidad</h1>
+        </div>
+    </header>
+    @if (bloqueado)
+    {
+        <section class="adv-tarjeta cerrada-msg">
+            <span class="grande">🔒</span>
+            <p class="msg">Este juego llega con el calendario de adviento.</p>
+            <p class="suave2">Se desbloquea el @Love.Pages.Shared.BolasVista.Estreno.ToString("d 'de' MMMM").</p>
+            <a class="btn adv-btn" href="/Juegos">Volver a Juegos</a>
+        </section>
+    }
+    else
+    {
+        <partial name="_Bolas" model="@(new Love.Pages.Shared.BolasVista(uid))" />
+    }
+</div>
+@section Scripts {
+    @if (!bloqueado) { <script src="/js/bolas.js" asp-append-version="true"></script> }
+}

@@ -180,6 +180,11 @@ public class AdvientoService(AppDb db)
         return res;
     }
 
+    // ---------- Bolas de Navidad: Datos {"meta": N} = superar N niveles da la letra ----------
+    public const int MetaBolasDefecto = 5;
+    public static int MetaBolas(AdvientoCasilla c) => Json(c)["meta"] is JsonValue v && v.TryGetValue<int>(out var n) && n > 0 ? n : MetaBolasDefecto;
+    public bool ComprobarBolas(AdvientoCasilla c, string respuesta) => int.TryParse(respuesta, out var n) && n >= MetaBolas(c);
+
     // ---------- Vale con juego de secuencia: Datos {"secuencia": N} = batir el récord N veces; Estado {"record","batidos"} ----------
     public static int MetaSecuencia(AdvientoCasilla c) => c.Tipo == TipoCasilla.Vale && Json(c)["secuencia"] is JsonValue v && v.TryGetValue<int>(out var n) ? n : 0;
     public static (int Record, int Batidos) ProgresoSecuencia(AdvientoCasilla c)

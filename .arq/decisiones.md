@@ -500,3 +500,14 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   nivel ≥ 1 ya cuenta como récord). Progreso en `Estado {"record","batidos"}`, lo guarda el servidor (`OnPostSecuencia`);
   sin ganar, el vale no se ve ni se puede canjear. Javi lo ve todo y su progreso solo va en sessionStorage.
   Se cambia la meta (o se quita el juego) editando el JSON de la casilla en Admin.
+
+## Bolas de Navidad (Javier, 2026-12-01)
+- Juego de seguimiento de objetos (tipo "multiple object tracking"): unas bolas brillan doradas 2,3 s, luego todas
+  iguales se mueven rebotando y al pararse se tocan las doradas. Nivel n: seguir 2+⌊(n-1)/2⌋ de 2·seguir+2 bolas,
+  más rápido y más rato (`nivelDe` en `js/bolas.js`). 3 vidas por partida; fallar repite el nivel.
+- Distracción: Papá Noel (`img/papanoel.svg`) se asoma por la izquierda, la derecha o abajo con un bocadillo y
+  "jo, jo, jo", desde el nivel 2 cada 1-2 rondas, a mitad del movimiento.
+- Zona Juegos (`/Juegos/Bolas`): récord en localStorage (`bo-record:{uid}`); Raquel con candado hasta el 13-dic.
+- Casilla 13: `TipoCasilla.Bolas` (sustituye al Arkanoid, que ya jugó en Juegos; el Arkanoid sigue en Juegos), conserva
+  la letra U. `Datos {"meta": 5}`: superar el nivel 5 la resuelve (`ComprobarBolas`). Migración en SeedService solo si
+  el día 13 sigue siendo Arkanoid sin resolver.

@@ -5,7 +5,7 @@
     ViewData["Title"] = $"Casilla {c.Dia}";
     var volver = "/Adviento" + (Model.Preview ? $"?fecha={Model.Hoy:yyyy-MM-dd}" : "");
     var conVideo = c.Tipo == TipoCasilla.Foto && c.VideoPath != null;
-    string tipoNombre = c.Tipo switch { TipoCasilla.Foto => conVideo ? "Vídeo" : "Foto", TipoCasilla.Criptofrase => "Criptofrase", TipoCasilla.Murdoku => "Murdoku", TipoCasilla.Crucigrama => "Crucigrama", TipoCasilla.Vale => "Vale", TipoCasilla.Globos => "Juego", TipoCasilla.Arkanoid => "Juego", TipoCasilla.Comecocos => "Juego", _ => "Nochebuena" };
+    string tipoNombre = c.Tipo switch { TipoCasilla.Foto => conVideo ? "Vídeo" : "Foto", TipoCasilla.Criptofrase => "Criptofrase", TipoCasilla.Murdoku => "Murdoku", TipoCasilla.Crucigrama => "Crucigrama", TipoCasilla.Vale => "Vale", TipoCasilla.Globos => "Juego", TipoCasilla.Arkanoid => "Juego", TipoCasilla.Comecocos => "Juego", TipoCasilla.Bolas => "Juego", _ => "Nochebuena" };
 }
 <div class="adviento dia" data-particulas="nieve">
     <div class="cielo"></div>
@@ -79,6 +79,10 @@
         else if (c.Tipo is TipoCasilla.Globos or TipoCasilla.Arkanoid or TipoCasilla.Comecocos)
         {
             <partial name="_JuegoTarjeta" model="@(new Love.Pages.Shared.JuegoAdv(c.Tipo, c.Resuelta, c.Tipo == TipoCasilla.Globos ? AdvientoService.FraseGlobos(c) : c.Tipo == TipoCasilla.Arkanoid ? AdvientoService.FraseArkanoid(c) : AdvientoService.FraseComecocos(c)))" />
+        }
+        else if (c.Tipo == TipoCasilla.Bolas)
+        {
+            <partial name="_Bolas" model="@(new Love.Pages.Shared.BolasVista(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "", true, AdvientoService.MetaBolas(c), c.Resuelta))" />
         }
         else if (c.Tipo == TipoCasilla.Vale)
         {
@@ -223,6 +227,7 @@
         <script id="datos" type="application/json">@Html.Raw(Model.DatosJson)</script>
         <script src="/js/adviento.js" asp-append-version="true"></script>
         @if (conVideo) { <script src="/js/cine.js" asp-append-version="true"></script> }
+        @if (c.Tipo == TipoCasilla.Bolas) { <script src="/js/bolas.js" asp-append-version="true"></script> }
         @if (AdvientoService.MetaSecuencia(c) > 0 && (!AdvientoService.ValeGanado(c) || Model.EsAdminVista)) { <script src="/js/secuencia.js" asp-append-version="true"></script> }
         @if (c.Tipo is TipoCasilla.Globos or TipoCasilla.Arkanoid or TipoCasilla.Comecocos) { <partial name="_JuegoScripts" model="@c.Tipo" /> }
     }

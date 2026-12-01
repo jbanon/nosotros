@@ -160,3 +160,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-11-30 | Portada del calendario de adviento: regalo, vídeo de Javi con rótulos, pase de cuadros con su villancico y frase final (ficheros en App_Data/portada, fuera del repo) | 500eed5 |
 | 2026-11-30 | Portada: también sale sola en la vista previa de Javi desde el 1 de diciembre (una vez por sesión) | 188d5ca |
 | 2026-12-01 | Juego Secuencia navideña (memoria, 3×3 adornos, Briskanguro despista cada 3-5 niveles): en Juegos (récord en el móvil; Raquel desde el 5-dic) y en la casilla 5, cuyo vale se gana batiendo el récord 5 veces | 856482c |
+| 2026-12-01 | Juego Bolas de Navidad (seguir con la vista las bolas que brillaron doradas; Papá Noel se asoma por un borde para despistar): en Juegos (Raquel desde el 13-dic) y en la casilla 13 en lugar del Arkanoid (superar el nivel 5 da la letra U) | (este) |

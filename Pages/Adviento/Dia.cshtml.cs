@@ -102,6 +102,7 @@ public class DiaModel(AdvientoService adv, AppDb db, ConfigService config, Brisk
             TipoCasilla.Globos => new { frase = AdvientoService.FraseGlobos(c) },
             TipoCasilla.Arkanoid => new { frase = AdvientoService.FraseArkanoid(c) },
             TipoCasilla.Comecocos => new { frase = AdvientoService.FraseComecocos(c) },
+            TipoCasilla.Bolas => new { meta = AdvientoService.MetaBolas(c) },
             _ => new { }
         };
         object? solucion = !c.Resuelta ? null : c.Tipo switch
@@ -136,6 +137,7 @@ public class DiaModel(AdvientoService adv, AppDb db, ConfigService config, Brisk
             TipoCasilla.Globos => adv.ComprobarGlobos(c, p.Respuesta ?? ""),
             TipoCasilla.Arkanoid => adv.ComprobarArkanoid(c, p.Respuesta ?? ""),
             TipoCasilla.Comecocos => adv.ComprobarComecocos(c, p.Respuesta ?? ""),
+            TipoCasilla.Bolas => adv.ComprobarBolas(c, p.Respuesta ?? ""),
             _ => false
         };
         if (!ok) return new JsonResult(new { ok = false, mensaje = MensajeFallo(c) });

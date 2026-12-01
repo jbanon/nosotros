@@ -298,6 +298,14 @@ public class SeedService(AppDb db, IWebHostEnvironment env, IConfiguration cfg, 
             await db.SaveChangesAsync();
             log.LogInformation("Adviento: día 18 pasa a ser el mini comecocos");
         }
+        // 2026-12-01: el día 13 pasa a ser las Bolas de Navidad (el Arkanoid ya lo ha jugado en Juegos); conserva la letra.
+        var b13 = await db.Adviento.FirstOrDefaultAsync(x => x.Anio == 2026 && x.Dia == 13 && x.Tipo == TipoCasilla.Arkanoid && x.ResueltaEl == null);
+        if (b13 != null && (await LeerSeedAdviento())?.Casillas.FirstOrDefault(x => x.Dia == 13) is { Tipo: TipoCasilla.Bolas } n13)
+        {
+            b13.Tipo = TipoCasilla.Bolas; b13.Titulo = n13.Titulo; b13.Intro = n13.Intro; b13.Datos = n13.Datos; b13.Estado = null; b13.Pistas = 0;
+            await db.SaveChangesAsync();
+            log.LogInformation("Adviento: día 13 pasa a ser las Bolas de Navidad");
+        }
         // 2026-12-01: el vale del día 5 hay que ganárselo con el juego de la secuencia (batir el récord 5 veces).
         // Se añade "secuencia" a sus datos; la intro solo cambia si sigue siendo la original (no se pisa lo editado en Admin).
         var v5 = await db.Adviento.FirstOrDefaultAsync(x => x.Anio == 2026 && x.Dia == 5 && x.Tipo == TipoCasilla.Vale && !x.Datos.Contains("secuencia"));

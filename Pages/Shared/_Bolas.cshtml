@@ -1,0 +1,29 @@
+@model Love.Pages.Shared.BolasVista
+@* Bolas de Navidad (js/bolas.js): seguir con la vista las bolas que brillaron doradas. En la zona Juegos guarda el
+   récord en el móvil; en la casilla del adviento, superar Meta niveles da la letra (Resolver, con adviento.js). *@
+<section class="bo" id="bo" data-uid="@Model.Uid" data-adviento="@(Model.Adviento ? "1" : "0")" data-meta="@Model.Meta" data-resuelta="@(Model.Resuelta ? "1" : "0")">
+    <div class="bo-guirnalda" aria-hidden="true">@for (var i = 0; i < 11; i++) { <i></i> }</div>
+    <div class="bo-marcador">
+        <span>Nivel <b id="bo-nivel">1</b></span>
+        <span class="bo-vidas" id="bo-vidas" aria-label="Vidas"></span>
+        <span>Récord <b id="bo-record">0</b></span>
+        <button type="button" class="bo-sonido" id="bo-sonido" aria-label="Sonido">🔊</button>
+    </div>
+    <h2 class="bo-titulo" id="bo-titulo">Bolas de Navidad</h2>
+    <p class="bo-sub" id="bo-sub">Sigue con la vista las bolas doradas</p>
+    <div class="bo-escena" id="bo-escena">
+        <div class="bo-tablero" id="bo-tablero"></div>
+        <div class="bo-capa" id="bo-inicio">
+            <p class="bo-grande">🎄</p>
+            <ul class="bo-reglas">
+                <li>Unas bolas brillan <b>doradas</b> un momento.</li>
+                <li>Luego todas se vuelven iguales y se mezclan.</li>
+                <li>Cuando se paren, <b>toca las que eran doradas</b>.</li>
+            </ul>
+            @if (Model.Adviento && !Model.Resuelta) { <p><b>Supera el nivel @Model.Meta y la letra es tuya.</b></p> }
+            <p class="suave2">Tienes 3 vidas. Y ojo, que Papá Noel es un cotilla 🎅</p>
+            <button type="button" class="btn bo-btn" id="bo-empezar">@(Model.Resuelta ? "Jugar otra vez" : "Empezar")</button>
+        </div>
+        <div class="bo-capa" id="bo-fin" hidden></div>
+    </div>
+</section>
