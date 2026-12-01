@@ -70,6 +70,7 @@ builder.Services.AddScoped<EfemeridesService>();
 builder.Services.AddScoped<NinasService>();
 builder.Services.AddScoped<LineaArte>();
 builder.Services.AddScoped<LineaHistoria>();
+builder.Services.AddScoped<Misterio>();
 builder.Services.AddHostedService<FrancesProgramador>();
 builder.Services.AddHostedService<EfemeridesProgramador>();
 builder.Services.AddHostedService<NinasProgramador>();

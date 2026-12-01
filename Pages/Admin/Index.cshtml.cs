@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Love.Pages.Admin;
 
-public class IndexModel(AppDb db, ConfigService config) : PageModel
+public class IndexModel(AppDb db, ConfigService config, Love.Services.Misterio misterio) : PageModel
 {
     /// <summary>Vales que Raquel ha canjeado en los últimos 30 días (adviento y desbloqueo de viñetas).</summary>
     public List<(string Titulo, DateTime Cuando)> Canjes { get; set; } = new();
@@ -28,6 +28,8 @@ public class IndexModel(AppDb db, ConfigService config) : PageModel
             var texto = await config.Get(ConfigClaves.LogroValeTexto, "");
             Canjes.Add((string.IsNullOrWhiteSpace(texto) ? "El vale de los corazones" : texto, v));
         }
+        foreach (var (texto, cuando) in await misterio.Canjes())
+            if (cuando >= desde) Canjes.Add(("Misterio: " + texto, cuando));
         Canjes = Canjes.OrderByDescending(x => x.Cuando).ToList();
     }
 }

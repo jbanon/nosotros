@@ -102,6 +102,14 @@
         </a>
     }
 
+    @if (Model.MisterioAviso != null)
+    {
+        <a class="lectura-aviso @(Model.MisterioNuevo ? "misterio-nuevo" : "")" href="/Misterio@(Model.Preview ? $"?fecha={Model.Fecha:yyyy-MM-dd}" : "")">
+            <span class="ico">🔍</span>
+            <span class="crece"><b>@Model.MisterioAviso</b><br /><span>@Model.MisterioSub</span></span>
+            <span class="flecha">›</span>
+        </a>
+    }
     @if (Model.Adviento != null)
     {
         if (Model.AdvientoEnlace)

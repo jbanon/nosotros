@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Love.Pages.Amor;
 
-public class IndexModel(MensajeService mensajes, ConfigService config, AppDb db, AdvientoService adv, VinetaService vinetas, ArteService arte, EfemeridesService efemerides) : PageModel
+public class IndexModel(MensajeService mensajes, ConfigService config, AppDb db, AdvientoService adv, VinetaService vinetas, ArteService arte, EfemeridesService efemerides, Love.Services.Misterio misterio) : PageModel
 {
     public DateOnly Fecha { get; set; }
     public MensajeDelDia Msg { get; set; } = null!;
@@ -21,6 +21,10 @@ public class IndexModel(MensajeService mensajes, ConfigService config, AppDb db,
     public string Saludo { get; set; } = "";
     public bool Preview { get; set; }
     /// <summary>Texto del aviso del calendario de adviento (null si no toca mostrarlo).</summary>
+    /// <summary>El caso de la estrella robada: texto del aviso (null = no se enseña) y si hay capítulo nuevo.</summary>
+    public string? MisterioAviso { get; set; }
+    public string? MisterioSub { get; set; }
+    public bool MisterioNuevo { get; set; }
     public string? Adviento { get; set; }
     public string? AdvientoSub { get; set; }
     public bool AdvientoEnlace { get; set; }
@@ -64,6 +68,7 @@ public class IndexModel(MensajeService mensajes, ConfigService config, AppDb db,
             DiasJuntos = Fecha.DayNumber - new DateOnly(aniversario.AnioOrigen!.Value, aniversario.Mes, aniversario.Dia).DayNumber;
 
         await CargarAdviento();
+        await CargarMisterio();
         if (!Preview) await vinetas.Completar(Fecha);
         Vineta = await vinetas.DelDia(Fecha, persistir: !Preview);
         VinetasDescubiertas = (await vinetas.Desveladas(Fecha)).Count;
@@ -78,6 +83,32 @@ public class IndexModel(MensajeService mensajes, ConfigService config, AppDb db,
         var h = Reloj.Ahora.Hour;
         Saludo = h < 6 ? "Buenas noches" : h < 13 ? "Buenos días" : h < 21 ? "Buenas tardes" : "Buenas noches";
         ViewData["Tema"] = Msg.Tema.Clave;
+    }
+
+    /// <summary>Aviso del misterio: capítulo nuevo sin hacer; si no, el cuaderno mientras dure el caso; y la carta, 15 días tras resolverlo.
+    /// Javi (admin) lo ve como lo vería Raquel, pero en la vista previa empieza de cero.</summary>
+    async Task CargarMisterio()
+    {
+        var pub = misterio.Publicados(Fecha);
+        if (pub.Count == 0) return;
+        var e = User.EsAdmin() ? new System.Text.Json.Nodes.JsonObject() : await misterio.Estado();
+        var pendiente = pub.FirstOrDefault(c => !Love.Services.Misterio.Hecho(e, c));
+        if (pendiente != null)
+        {
+            MisterioNuevo = Love.Services.Misterio.Op(e, pendiente.N) == null;
+            MisterioAviso = MisterioNuevo ? (pendiente.N == 1 ? "Ha pasado algo en casa…" : "Nuevo rasca: el caso sigue") : "Tienes un rasca a medias";
+            MisterioSub = $"El caso de la estrella robada · capítulo {pendiente.N}: {pendiente.Titulo}";
+            return;
+        }
+        if (e["resuelto"]?.GetValue<string>() is { } r && DateTime.TryParse(r, null, System.Globalization.DateTimeStyles.RoundtripKind, out var cuando))
+        {
+            if (cuando.ToUniversalTime() < DateTime.UtcNow.AddDays(-15)) return;
+            MisterioAviso = "Caso resuelto, inspectora"; MisterioSub = "Relee tu expediente y la carta 💌";
+            return;
+        }
+        var sig = misterio.Siguiente(Fecha);
+        MisterioAviso = "Tu cuaderno de detective";
+        MisterioSub = sig != null ? $"El caso de la estrella robada · próximo capítulo el {sig.Fecha:d 'de' MMMM}" : "El caso de la estrella robada";
     }
 
     async Task CargarAdviento()

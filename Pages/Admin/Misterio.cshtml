@@ -1,0 +1,44 @@
+@page
+@model Love.Pages.Admin.MisterioModel
+@{
+    ViewData["Title"] = "Misterio";
+    var e = Model.Estado;
+    var acus = (e["acusaciones"] as System.Text.Json.Nodes.JsonArray ?? new()).Select(x => x?.GetValue<string>()).ToList();
+    string Nombre(string? id) => Model.Caso.Sospechosos.FirstOrDefault(s => s.Id == id)?.Nombre ?? id ?? "";
+}
+<div class="cab"><a class="volver" href="/Admin">‹</a><h1>🔍 El caso de la estrella robada</h1></div>
+@if (Model.Aviso != null) { <div class="aviso mb">@Model.Aviso</div> }
+<p class="suave">Un capítulo cada 3-4 días en Para ti: Raquel elige un camino, rasca la pista (y a veces un mini-vale) y en el último acusa al culpable. Si acierta (eres tú 😏), se abre tu carta. La historia está en <code>Seed/misterio.json</code>.</p>
+
+<h2>Tu carta</h2>
+<form method="post" asp-page-handler="Carta">
+    <label class="campo"><span>Se abre cuando resuelva el caso. Un párrafo por línea; la firma «Javi ♥» se pone sola.</span>
+        <textarea asp-for="Carta" rows="12" placeholder="Querida inspectora…"></textarea></label>
+    <button class="btn primario">Guardar la carta</button>
+</form>
+@if (string.IsNullOrWhiteSpace(Model.Carta)) { <p class="aviso mb">⚠️ Aún no has escrito la carta. Si resuelve el caso antes, verá «Javi todavía está escribiendo esta carta».</p> }
+
+<h2>Cómo va Raquel</h2>
+<div class="lista">
+@foreach (var c in Model.Caso.Capitulos)
+{
+    var op = Love.Services.Misterio.Op(e, c.N);
+    var hecho = Love.Services.Misterio.Hecho(e, c);
+    var canj = e["caps"]?[c.N.ToString()]?["canjeado"]?.GetValue<string>();
+    <a class="tarjeta enlace" href="/Misterio?fecha=@c.Fecha.ToString("yyyy-MM-dd")">
+        <span class="ico">@(hecho ? "✅" : c.Fecha <= Reloj.Hoy ? "🟡" : "🔒")</span>
+        <div class="crece"><b>@c.N. @c.Titulo</b>
+            <div class="sub suave">@c.Fecha.ToString("d MMM")
+                @if (op is int i) { <text> · eligió «@c.Opciones[i].Texto»</text> }
+                @if (Love.Services.Misterio.Rascado(e, c.N)) { <text> · rascado</text> }
+                @if (c.Extra?.Tipo == "vale") { <text> · 🎟️ @(canj != null ? "vale canjeado" : "trae vale")</text> }
+                @if (c.Acusacion && acus.Count > 0) { <text> · acusó a: @string.Join(", ", acus.Select(Nombre))</text> }
+            </div></div>
+        <span class="suave">ver ›</span>
+    </a>
+}
+</div>
+<p class="suave peq">Al pulsar un capítulo lo ves como ella ese día (vista previa: empiezas de cero y no se guarda nada).</p>
+<form method="post" asp-page-handler="Reiniciar" data-confirm="¿Borrar todo el progreso de Raquel en el misterio?">
+    <button class="btn">Reiniciar el progreso de Raquel</button>
+</form>

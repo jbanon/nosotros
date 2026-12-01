@@ -1,0 +1,29 @@
+@page
+@model Love.Pages.Misterio.IndexModel
+@{ ViewData["Title"] = "El caso de la estrella robada"; }
+<div class="adviento dia" data-particulas="nieve">
+    <div class="cielo"></div>
+    <div class="particulas" id="particulas"></div>
+    <header class="adv-cab">
+        <a class="volver" href="/@(Model.Preview && Request.Query.ContainsKey("fecha") ? $"?fecha={Model.Hoy:yyyy-MM-dd}" : "")" aria-label="Volver">‹</a>
+        <div class="crece">
+            <p class="adv-sobre">Expediente nº 2412 · Inspectora Raquel</p>
+            <h1>El caso de la estrella robada</h1>
+        </div>
+    </header>
+    <div class="mi" id="mi">
+        <nav class="mi-pestanas" role="tablist">
+            <button type="button" class="activa" data-vista="caso">🔍 El caso</button>
+            <button type="button" data-vista="cuaderno">📓 Mi cuaderno</button>
+        </nav>
+        <div class="mi-linea" id="mi-linea"></div>
+        <section id="mi-caso"></section>
+        <section id="mi-cuaderno" hidden></section>
+    </div>
+    @if (Model.Preview) { <div class="preview-aviso">Vista de admin · nada se guarda · <a href="/Admin/Misterio">carta y progreso</a></div> }
+</div>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script id="mi-datos" type="application/json">@Html.Raw(Model.DatosJson)</script>
+    <script src="/js/misterio.js" asp-append-version="true"></script>
+}

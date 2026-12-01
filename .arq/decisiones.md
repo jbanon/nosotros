@@ -511,3 +511,15 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Casilla 13: `TipoCasilla.Bolas` (sustituye al Arkanoid, que ya jugó en Juegos; el Arkanoid sigue en Juegos), conserva
   la letra U. `Datos {"meta": 5}`: superar el nivel 5 la resuelve (`ComprobarBolas`). Migración en SeedService solo si
   el día 13 sigue siendo Arkanoid sin resolver.
+
+## Rasca con historia: El caso de la estrella robada (Javier, 2026-12-01)
+- Fuera del adviento: aviso propio en Para ti (`/Misterio`). Tema: la estrella del árbol robada; premio final, una
+  carta de Javi (Admin › Misterio, en `Config["misterio-carta"]`).
+- Historia fija en `Seed/misterio.json` (8 capítulos: 3, 7, 10, 14, 17, 21, 26 y 30 de diciembre; fechas editables ahí).
+  Cada capítulo: texto → decisión entre 2 caminos (no se puede cambiar) → tarjeta dorada que se rasca con el dedo
+  (pista + extra: mini-vale en los capítulos 2, 4 y 6, guasa en el resto) → «lo que pasó». Los caminos dan pistas
+  distintas pero cada camino descarta a los mismos sospechosos, así que siempre se puede resolver.
+- Culpable: Javi (P. N. = «Perdidamente eNamorado»). Acusar mal da un final de risa y deja reintentar.
+- Capítulos en orden (no se puede hacer uno sin terminar el anterior); se pueden ir recuperando si se atrasa.
+- Estado de Raquel en `Config["misterio-estado"]`; Javi lo ve todo como vista previa sin guardar (empieza de cero).
+  Mini-vales canjeados salen en el aviso de Admin. Admin › Misterio: carta, progreso y reiniciar.

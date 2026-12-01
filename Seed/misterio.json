@@ -1,0 +1,99 @@
+{
+  "titulo": "El caso de la estrella robada",
+  "detective": "Inspectora Raquel",
+  "sospechosos": [
+    { "id": "briska", "nombre": "Briska", "emoji": "🐕", "ficha": "Perra. Antecedentes: robo continuado de croquetas." },
+    { "id": "miranda", "nombre": "Miranda", "emoji": "👧", "ficha": "Graciosa y un poco sobradilla. Sabe demasiado." },
+    { "id": "aroa", "nombre": "Aroa", "emoji": "🧒", "ficha": "Cara de no haber roto un plato. Sospechoso." },
+    { "id": "marcos", "nombre": "Marcos", "emoji": "🎮", "ficha": "Vive pegado al mando. Duerme poco, come mucho." },
+    { "id": "papanoel", "nombre": "Papá Noel", "emoji": "🎅", "ficha": "Barba, gorro rojo y entra en casas ajenas. Sospechosísimo." },
+    { "id": "javi", "nombre": "Javi", "emoji": "🧔", "ficha": "Dice que estaba durmiendo. Ronca, eso es verdad." }
+  ],
+  "culpable": "javi",
+  "capitulos": [
+    {
+      "fecha": "2026-12-03", "titulo": "La escena del crimen",
+      "texto": "Son las ocho de la mañana y en el salón huele a café y a delito. La estrella del árbol, la dorada, la que lleva años presidiendo la Navidad desde lo alto… ha desaparecido.\nEn su lugar, nada. Bueno, nada no: un rastro finísimo de purpurina dorada, de esa que suelta la estrella y que no sale ni con agua caliente.\nBriska, a tus pies, te mira con cara de «yo de esto no sé nada». Lo cual, viniendo de ella, no significa absolutamente nada.",
+      "pregunta": "¿Por dónde empiezas, inspectora?",
+      "opciones": [
+        { "texto": "Revisar la cámara del salón", "resultado": "Te pasas media hora mirando la grabación de la noche a velocidad x8. Ves a Briska subirse al sofá a las 23:02, dar tres vueltas, tumbarse… y no moverse hasta las 8:00. Lo único que se mueve en toda la noche es su barriga al roncar. Hacia las 3:00 la imagen se queda negra un minuto: alguien ha tapado la cámara.", "pista": "Briska durmió en el sofá toda la noche sin moverse. A las 3:00 alguien tapó la cámara un minuto." },
+        { "texto": "Interrogar a Briska", "resultado": "La interrogas con la lámpara del escritorio apuntándole a la cara. Briska aguanta como una profesional. Luego la registras: ni una mota de purpurina en las patas, en el hocico ni en la cola. Eso sí, debajo de su cojín aparecen tres croquetas de emergencia. Ese es otro caso.", "pista": "Briska no tiene ni una mota de purpurina encima. El ladrón, sí: la estrella suelta purpurina a todo lo que toca." }
+      ],
+      "extra": { "tipo": "guasa", "texto": "Aquí no hay premio. Pero Briska te mira con mucho cariño. Bueno, mira la croqueta. Pero desde muy cerca de ti." }
+    },
+    {
+      "fecha": "2026-12-07", "titulo": "El rastro dorado",
+      "texto": "Han pasado unos días y la casa sigue sin estrella. El árbol tiene la misma cara que una tarta sin vela.\nEsta mañana, con la luz baja, descubres algo que se te había escapado: la purpurina no se queda en el salón. Hay motas brillando por el pasillo, como migas de Pulgarcito pero en versión gala de Nochevieja.\nAl fondo del pasillo, las habitaciones. En el desayuno, las niñas comen cereales con demasiada inocencia.",
+      "pregunta": "¿Qué haces?",
+      "opciones": [
+        { "texto": "Seguir el rastro de purpurina", "resultado": "Avanzas a gatas por el pasillo con la linterna del móvil. El rastro pasa por delante de la habitación de las niñas… y sigue de largo. En su puerta, el cascabel que pusieron «contra intrusos» sigue colgado del pomo, intacto. Si alguien hubiera salido de noche, se habría oído en toda la casa.", "pista": "El rastro de purpurina pasa de largo por la puerta de Miranda y Aroa. Su cascabel antiintrusos no sonó en toda la noche." },
+        { "texto": "Interrogar a las niñas en el desayuno", "resultado": "Miranda se ofende muchísimo: «¿Yo? ¿Robar? Por favor, tengo una reputación». Aroa, más práctica, te enseña su cascabel antiintrusos y te explica que si alguien abre la puerta de noche suena tanto que se despierta hasta el vecino. Anoche no sonó. Lo confirma el vecino, que también tiene opiniones.", "pista": "Miranda y Aroa no salieron de su cuarto: el cascabel de su puerta no sonó y eso lo oye hasta el vecino." }
+      ],
+      "extra": { "tipo": "vale", "texto": "Vale por un desayuno en la cama, con zumo recién exprimido y sin migas en las sábanas (casi)." }
+    },
+    {
+      "fecha": "2026-12-10", "titulo": "El gorro misterioso",
+      "texto": "La investigación avanza y el ladrón empieza a cometer errores. Esta mañana, al coger el abrigo, notas algo raro en el perchero: entre bufandas y chaquetas asoma un pompón blanco.\nTiras de él con dos dedos, como si fuera una prueba en un capítulo de CSI. Es un gorro rojo de Papá Noel. Y brilla. Brilla muchísimo.",
+      "pregunta": "¿Cómo lo examinas?",
+      "opciones": [
+        { "texto": "Con lupa, mota a mota", "resultado": "Con la lupa de Briska (es una larga historia) confirmas lo evidente: el gorro está lleno de purpurina dorada, idéntica a la de la estrella. Por dentro, la etiqueta pone «Talla única». Por fuera, tiene un aire a gorro que ya has visto antes… en algún vídeo. Ese gorro tiene vida propia.", "pista": "En el perchero hay un gorro rojo de Papá Noel cubierto de purpurina de la estrella. El ladrón lo llevaba puesto." },
+        { "texto": "Dárselo a oler a Briska", "resultado": "Briska huele el gorro, estornuda purpurina y sale disparada… hacia la cocina, porque es la hora de comer. Pero antes te deja una pista sin querer: el gorro no huele a reno, ni a nieve, ni a Polo Norte. Huele a casa. A suavizante del de siempre.", "pista": "El gorro rojo con purpurina huele al suavizante de casa, no a Polo Norte." }
+      ],
+      "extra": { "tipo": "guasa", "texto": "Sin premio esta vez. El gorro dice que lo siente, pero un gorro no puede firmar vales. Todavía." }
+    },
+    {
+      "fecha": "2026-12-14", "titulo": "El sospechoso del mando",
+      "texto": "Nuevo día, nuevas sospechas. Si hay alguien en esta casa despierto a las tres de la mañana, todo el mundo sabe quién es: Marcos.\nY ahora que lo piensas, ayer lo viste mirar el árbol de una forma muy rara. Aunque también mira raro a la nevera, al wifi y a los lunes.",
+      "pregunta": "¿Cómo lo investigas?",
+      "opciones": [
+        { "texto": "Revisar el historial de la consola", "resultado": "La consola no miente: la noche del robo, Marcos estuvo conectado en una partida en línea desde las 22:40 hasta las 3:47, sin una sola pausa. Ni para ir al baño. Su equipo lo llama «el muro». Para robar una estrella hay que soltar el mando, y él no lo soltó.", "pista": "Marcos estuvo jugando en línea sin pausa de 22:40 a 3:47. No soltó el mando ni un segundo." },
+        { "texto": "Sobornarlo con pizza", "resultado": "Un trozo de pizza fría y Marcos canta como un canario: confiesa que la noche del robo bajó a la cocina a las 4:00 a por la última croqueta. Pero jura que la estrella ya no estaba cuando pasó por el salón. Le miras las manos: ni una mota de purpurina. Grasa de croqueta, mucha.", "pista": "Marcos pasó por el salón a las 4:00 y la estrella ya no estaba. No tiene purpurina en las manos." }
+      ],
+      "extra": { "tipo": "vale", "texto": "Vale por una cena cocinada por mí: tú eliges el menú y yo intento no quemar nada." }
+    },
+    {
+      "fecha": "2026-12-17", "titulo": "La nota firmada",
+      "texto": "Hoy el ladrón ha dado un paso más: te ha escrito. Junto a tu taza del desayuno aparece una nota doblada en cuatro:\n«La estrella está a salvo. Brilla más donde tiene que brillar. No me busques. —P. N.»\nP. N. Papá Noel. Tiene que ser él… ¿o no?",
+      "pregunta": "¿Qué haces con la nota?",
+      "opciones": [
+        { "texto": "Comparar la letra", "resultado": "Sacas la lista de la compra de la nevera y la pones al lado de la nota. Mismas «a» redonditas. Misma forma de tachar. Misma manía de subrayar dos veces lo importante (en la lista, «CROQUETAS»; en la nota, «a salvo»). Papá Noel no hace la compra en tu súper.", "pista": "La nota tiene la misma letra que la lista de la compra de la nevera. La escribió alguien de casa." },
+        { "texto": "Olerla", "resultado": "Te acercas la nota a la nariz. Es una colonia. Una que conoces muy bien, porque la hueles casi todos los días en el cuello de alguien. Papá Noel, que se sepa, huele a galletas y a reno.", "pista": "La nota huele a una colonia que conoces muy bien. Una colonia de casa." }
+      ],
+      "extra": { "tipo": "guasa", "texto": "Aquí ponía «premio», pero el ladrón lo ha tachado y ha dibujado un corazón. Muy sospechoso." }
+    },
+    {
+      "fecha": "2026-12-21", "titulo": "Llamada al Polo Norte",
+      "texto": "Toca descartar al sospechoso más famoso del mundo. Papá Noel tiene barba, gorro rojo, entra en casas ajenas de noche y firma como «P. N.». En cualquier juicio, condenado.\nPero una buena inspectora no se deja llevar por las apariencias. Ni por las barbas.",
+      "pregunta": "¿Cómo compruebas su coartada?",
+      "opciones": [
+        { "texto": "Llamar a la Oficina del Polo Norte", "resultado": "Tras veinte minutos con una musiquilla de villancico en bucle, te atiende un elfo muy estresado: «Señora, estamos en plena campaña. Papá Noel no sale de Laponia antes del 24 ni aunque se le queme el trineo. La noche que dice, estaba firmando cartas hasta las cinco. Le mando la foto». La foto llega. Tiene fecha y hora, y una ojera de campeonato.", "pista": "El Polo Norte confirma que Papá Noel no salió de Laponia: estaba firmando cartas, con foto fechada." },
+        { "texto": "Revisar el tejado", "resultado": "Subes a la azotea con un termo de café. Ni huellas de renos, ni marcas de trineo, ni una sola mota de purpurina. Solo una paloma que te mira con muy mala cara. Papá Noel no aterriza sin dejar rastro: los renos no son discretos.", "pista": "En el tejado no hay huellas de renos ni de trineo, ni purpurina. Papá Noel no ha estado aquí." }
+      ],
+      "extra": { "tipo": "vale", "texto": "Vale por una tarde entera de sofá, manta y peli, con los móviles castigados en otra habitación." }
+    },
+    {
+      "fecha": "2026-12-26", "titulo": "Donde acaba la purpurina",
+      "texto": "Ya ha pasado Nochebuena y el árbol sigue descoronado. Pero tú estás más cerca que nunca: lo notas en el estómago, como cuando falta una pieza del puzle y sabes perfectamente cuál es.\nEsta mañana Briska te espera sentada junto a la puerta del dormitorio, con cara de querer hablar. Y la purpurina del pasillo, que nadie ha barrido, sigue ahí, señalando.",
+      "pregunta": "Último paso antes del desenlace:",
+      "opciones": [
+        { "texto": "Seguir la purpurina hasta el final", "resultado": "El rastro entra en el dormitorio, rodea la cama… y se mete en el armario. En el lado del armario que no es el tuyo. Detrás de los jerséis aparece una caja de zapatos llena de purpurina dorada, un rollo de papel de regalo y un boli. El mismo boli de la nota.", "pista": "El rastro acaba en el armario del dormitorio, en el lado que no es el tuyo: una caja con purpurina y el boli de la nota." },
+        { "texto": "Dejar que hable Briska (por una croqueta)", "resultado": "Briska se come la croqueta, se relame y te lleva al dormitorio. Se planta delante del armario y ladra una vez, mirando al lado que no es el tuyo. Dentro, detrás de los jerséis, hay una caja con purpurina y papel de regalo. Briska te mira: «Yo no he dicho nada».", "pista": "Briska señala el armario, en el lado que no es el tuyo: dentro hay una caja con purpurina y papel de regalo." }
+      ],
+      "extra": { "tipo": "guasa", "texto": "El premio de hoy es saber que ya lo sabes. Y una croqueta, pero se la ha comido Briska." }
+    },
+    {
+      "fecha": "2026-12-30", "titulo": "El desenlace",
+      "texto": "Ha llegado el momento, inspectora.\nReúnes a todos los sospechosos en el salón: Briska en el sofá, las niñas con sus cascabeles, Marcos con el mando (no lo suelta ni para esto), una foto de Papá Noel impresa en folio y Javi, que disimula fatal.\nRepasas tu cuaderno en silencio. El árbol, sin estrella, espera tu veredicto.",
+      "pregunta": "¿Quién robó la estrella?",
+      "acusacion": true
+    }
+  ],
+  "finales": {
+    "briska": "Briska te mira con la dignidad de quien tiene coartada grabada en vídeo. Se baja del sofá, te da la espalda y se tumba en tu lado de la cama. Te reclama dos croquetas por daños morales. Ojo, inspectora: ella no tenía ni una mota de purpurina.",
+    "miranda": "Miranda se lleva la mano al pecho: «¿Yo? ¿Después de todo lo que he hecho por esta familia?». Exige un abogado, un chocolate caliente y una disculpa por escrito. El cascabel de su puerta no sonó en toda la noche, inspectora.",
+    "aroa": "Aroa ni se inmuta. Saca el cascabel antiintrusos del bolsillo y lo hace sonar delante de tu cara. Clin, clin. «Ese ruido no se oyó aquella noche». Y se vuelve a sus cereales. Touché.",
+    "marcos": "Marcos no levanta la vista de la pantalla: «Estaba en una partida, bro. Pregúntale a mi equipo». Y su equipo, desde los cascos, grita a la vez: «¡ES EL MURO!». Coartada sólida, inspectora.",
+    "papanoel": "A los diez minutos llega un correo certificado desde Laponia: «Querida Raquel: no fui yo. Estaba firmando cartas, hay foto. Este año te traigo carbón. Es broma. Firmado: P. N. (el de verdad)». Pues eso: el de verdad no fue.",
+    "javi": "Javi se pone colorado como el gorro. Silencio en la sala. Briska deja de masticar.\n«Vale, fui yo», confiesa. «La quité porque en esta casa ya había una estrella que brillaba mucho más, y la del árbol se estaba acomplejando. Le estaba buscando un sitio donde no tuviera que competir contigo. No lo encontré.»\nP. N. no era Papá Noel. Era «Perdidamente eNamorado». Vale, la N está cogida con pinzas.\nLa estrella vuelve a lo alto del árbol. Y junto a la caja de purpurina había algo más. Para ti."
+  }
+}
