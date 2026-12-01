@@ -16,6 +16,11 @@ const defs = `<defs>
   <linearGradient id="melena" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#b45309"/></linearGradient>
   <linearGradient id="leon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c77f"/><stop offset="1" stop-color="#c58b3a"/></linearGradient>
   <linearGradient id="toga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6dbe3"/></linearGradient>
+  <pattern id="rayas" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="#fff"/><rect y="12" width="24" height="12" fill="#ef4444"/></pattern>
+  <pattern id="cuadros" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#f8fafc"/><rect width="8" height="8" fill="#1f2937"/><rect x="8" y="8" width="8" height="8" fill="#1f2937"/></pattern>
+  <linearGradient id="rosa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbcfe8"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
+  <linearGradient id="marron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2803a"/><stop offset="1" stop-color="#7c4a1a"/></linearGradient>
+  <radialGradient id="naricita" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fecaca"/><stop offset=".35" stop-color="#ef4444"/><stop offset="1" stop-color="#991b1b"/></radialGradient>
   <radialGradient id="cristal" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e0f2fe" stop-opacity=".45"/><stop offset=".6" stop-color="#bae6fd" stop-opacity=".12"/><stop offset="1" stop-color="#7dd3fc" stop-opacity=".3"/></radialGradient>
 </defs>`;
 
@@ -197,19 +202,169 @@ const BRISKAS = {
       <!-- antifaz -->
       <path fill-rule="evenodd" d="M172,92 C190,66 250,72 262,86 C276,72 330,64 344,86 C350,104 338,122 316,122 C296,122 278,110 262,104 C246,112 226,124 204,124 C182,122 166,110 172,92 Z M219,96 m-17,0 a17,14 0 1,0 34,0 a17,14 0 1,0 -34,0 Z M307,90 m-16,0 a16,13 0 1,0 32,0 a16,13 0 1,0 -32,0 Z" fill="#dc2626" ${L4}/>`,
   },
+
+  axolote: {
+    detras: `
+      <!-- branquias de axolote a los lados -->
+      ${[0, 1, 2].map(k => { const y = 96 + k * 42; return `<path d="M108,${y + 14} C80,${y} 56,${y + 8} 30,${y - 10 + k * 6}" fill="none" stroke="#151515" stroke-width="20" stroke-linecap="round"/><path d="M108,${y + 14} C80,${y} 56,${y + 8} 30,${y - 10 + k * 6}" fill="none" stroke="#f472b6" stroke-width="10" stroke-linecap="round"/>${[[82, y + 4], [62, y + 4], [44, y - 2 + k * 3]].map(([x, yy]) => `<circle cx="${x}" cy="${yy - 9}" r="7" fill="#ec4899" ${L4}/><circle cx="${x + 4}" cy="${yy + 9}" r="6" fill="#ec4899" ${L4}/>`).join('')}`; }).join('')}
+      ${[0, 1, 2].map(k => { const y = 36 + k * 38; return `<path d="M330,${y + 16} C356,${y} 378,${y + 6} 404,${y - 8 + k * 6}" fill="none" stroke="#151515" stroke-width="20" stroke-linecap="round"/><path d="M330,${y + 16} C356,${y} 378,${y + 6} 404,${y - 8 + k * 6}" fill="none" stroke="#f472b6" stroke-width="10" stroke-linecap="round"/>${[[356, y + 6], [376, y + 6], [394, y]].map(([x, yy]) => `<circle cx="${x}" cy="${yy - 9}" r="7" fill="#ec4899" ${L4}/><circle cx="${x - 4}" cy="${yy + 9}" r="6" fill="#ec4899" ${L4}/>`).join('')}`; }).join('')}
+      <!-- cola con aleta -->
+      <path d="M270,410 C330,440 392,420 404,360 C410,330 396,316 384,322 C380,360 340,392 290,380 Z" fill="#fbcfe8" ${L}/>
+      <path d="M268,404 C320,424 372,404 388,350" fill="none" stroke="url(#rosa)" stroke-width="26" stroke-linecap="round"/>
+      <!-- patitas con cuatro deditos -->
+      ${[[132, 330, -1], [288, 330, 1], [150, 424, -1], [270, 424, 1]].map(([x, y, s]) => `<path d="M${x},${y} l${s * 26},${10}" stroke="#151515" stroke-width="26" stroke-linecap="round"/><path d="M${x},${y} l${s * 26},${10}" stroke="#f9a8d4" stroke-width="15" stroke-linecap="round"/>${[-12, -4, 4, 12].map(d => `<circle cx="${x + s * 40}" cy="${y + 10 + d}" r="5" fill="#f9a8d4" ${L4}/>`).join('')}`).join('')}
+      <!-- cuerpo -->
+      <ellipse cx="210" cy="372" rx="92" ry="74" fill="url(#rosa)" ${L}/>
+      <ellipse cx="210" cy="388" rx="56" ry="48" fill="#fdf2f8"/>
+      <circle cx="150" cy="350" r="4" fill="#db2777"/><circle cx="268" cy="356" r="4" fill="#db2777"/><circle cx="160" cy="396" r="3" fill="#db2777"/><circle cx="262" cy="404" r="3" fill="#db2777"/>
+      <path d="M24,300 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z" fill="#fde047"/>`,
+  },
+  reno: {
+    arriba: 50,
+    detras: `
+      <!-- cuernos -->
+      ${[`M152,42 C134,6 116,-18 100,-44 M130,4 L98,0 M114,-20 L128,-46`, `M292,34 C312,-2 330,-20 344,-44 M314,0 L344,-6 M328,-20 L314,-46`].map(d => `<path d="${d}" fill="none" stroke="#151515" stroke-width="20" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#a16207" stroke-width="10" stroke-linecap="round"/>`).join('')}
+      <!-- cuerpo de reno -->
+      <path d="M170,400 L166,440 M250,400 L254,440" stroke="#151515" stroke-width="34" stroke-linecap="round"/>
+      <path d="M170,400 L166,440 M250,400 L254,440" stroke="#9a5b23" stroke-width="22" stroke-linecap="round"/>
+      <g fill="#3f2a14" ${L4}><path d="M150,436 h32 v14 h-32 Z"/><path d="M238,436 h32 v14 h-32 Z"/></g>
+      <path d="M166,437 v13 M254,437 v13" stroke="#151515" stroke-width="3"/>
+      <ellipse cx="300" cy="352" rx="14" ry="10" fill="#fff" ${L4}/>
+      <ellipse cx="210" cy="362" rx="94" ry="76" fill="url(#marron)" ${L}/>
+      <ellipse cx="210" cy="382" rx="54" ry="50" fill="#fdf0d5" opacity=".95"/>
+      <!-- collar con cascabel -->
+      <path d="M128,292 C170,316 250,316 294,292" fill="none" stroke="#151515" stroke-width="20" stroke-linecap="round"/>
+      <path d="M128,292 C170,316 250,316 294,292" fill="none" stroke="#dc2626" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="210" cy="322" r="15" fill="url(#oro)" ${L4}/><path d="M200,324 h20 M210,324 v8" stroke="#151515" stroke-width="3"/>
+      <path d="M30,120 l5,11 l11,5 l-11,5 l-5,11 l-5,-11 l-11,-5 l11,-5 Z M392,250 l4,8 l8,4 l-8,4 l-4,8 l-4,-8 l-8,-4 l8,-4 Z" fill="#fde047"/>`,
+    delante: `
+      <circle cx="320" cy="154" r="42" fill="#f87171" opacity=".22"/>
+      <circle cx="320" cy="154" r="27" fill="url(#naricita)" ${L4}/>
+      <ellipse cx="311" cy="145" rx="8" ry="5.5" fill="#fff" opacity=".85"/>`,
+  },
+  unicornio: {
+    arriba: 50,
+    detras: `
+      <!-- crin arcoíris: primero todos los contornos, luego los colores (franjas pegadas, sin rayas negras entre ellas) -->
+      ${(() => { const cs = ['#fda4af', '#fdba74', '#fde68a', '#86efac', '#93c5fd', '#c4b5fd']; const d = i => `M${206 - i * 15},${-26 + i * 7} C${128 - i * 12},${8 + i * 5} ${94 - i * 10},${78 + i * 5} ${104 - i * 10},${150 + i * 4} C${112 - i * 10},${200} ${84 - i * 9},${236} ${60 - i * 7},${268}`;
+        return cs.map((c, i) => `<path d="${d(i)}" fill="none" stroke="#151515" stroke-width="26" stroke-linecap="round"/>`).join('') + cs.map((c, i) => `<path d="${d(i)}" fill="none" stroke="${c}" stroke-width="17" stroke-linecap="round"/>`).join(''); })()}
+      <!-- cola arcoíris -->
+      ${(() => { const cs = ['#c4b5fd', '#93c5fd', '#86efac', '#fde68a', '#fdba74', '#fda4af']; const d = i => `M288,${400 + i * 5} C340,${418 + i * 5} ${396 - i * 7},${392} ${398 - i * 6},${326 + i * 9}`;
+        return cs.map((c, i) => `<path d="${d(i)}" fill="none" stroke="#151515" stroke-width="20" stroke-linecap="round"/>`).join('') + cs.map((c, i) => `<path d="${d(i)}" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round"/>`).join(''); })()}
+      <!-- cuerpo de poni -->
+      <path d="M170,400 L166,440 M250,400 L254,440" stroke="#151515" stroke-width="34" stroke-linecap="round"/>
+      <path d="M170,400 L166,440 M250,400 L254,440" stroke="#f8fafc" stroke-width="22" stroke-linecap="round"/>
+      <g fill="#c4b5fd" ${L4}><path d="M150,434 h32 v16 h-32 Z"/><path d="M238,434 h32 v16 h-32 Z"/></g>
+      <ellipse cx="210" cy="362" rx="94" ry="76" fill="#fdfbff" ${L}/>
+      <ellipse cx="236" cy="390" rx="40" ry="26" fill="#ede9fe" opacity=".9"/>
+      <path d="M190,350 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z" fill="#f9a8d4"/>
+      <path d="M20,40 l5,11 l11,5 l-11,5 l-5,11 l-5,-11 l-11,-5 l11,-5 Z M398,200 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z M40,380 l3,7 l7,3 l-7,3 l-3,7 l-3,-7 l-7,-3 l7,-3 Z" fill="#fde047"/>`,
+    delante: `
+      <!-- cuerno dorado -->
+      <path d="M226,46 L250,-44 L262,40 C252,46 236,48 226,46 Z" fill="url(#oro)" ${L4}/>
+      <path d="M232,22 C244,26 252,24 258,18 M238,0 C246,4 252,2 256,-2 M242,-20 C248,-17 252,-18 254,-22" fill="none" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+      <path d="M272,-30 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z" fill="#fff"/>`,
+  },
+  chef: {
+    arriba: 50,
+    detras: `
+      <!-- sartén con croqueta volando -->
+      <path d="M318,300 L360,300" stroke="#151515" stroke-width="22" stroke-linecap="round"/><path d="M318,300 L360,300" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+      <rect x="330" y="292" width="58" height="12" rx="6" fill="#78350f" ${L4} transform="rotate(-18 360 298)"/>
+      <ellipse cx="392" cy="270" rx="26" ry="12" fill="#374151" ${L4} transform="rotate(-18 392 270)"/>
+      <ellipse cx="388" cy="196" rx="20" ry="12" fill="url(#croqueta)" ${L4} transform="rotate(30 388 196)"/>
+      <path d="M368,226 q-4,-10 0,-18 M402,230 q6,-10 2,-20" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+      ${pata(312, 300, 18, 0)}
+      <!-- pantalón de cuadros y zuecos -->
+      <path d="M150,396 L270,396 L276,432 L216,434 L210,420 L204,434 L144,432 Z" fill="url(#cuadros)" ${L}/>
+      <g fill="#f8fafc" ${L4}><ellipse cx="174" cy="444" rx="26" ry="11"/><ellipse cx="246" cy="444" rx="26" ry="11"/></g>
+      <!-- chaqueta de cocinera cruzada -->
+      <path d="M118,262 C160,240 260,240 302,262 C314,320 306,370 290,404 L130,404 C114,370 106,320 118,262 Z" fill="url(#toga)" ${L}/>
+      <path d="M150,262 L250,400" stroke="#cbd5e1" stroke-width="3"/>
+      ${[300, 330, 360].map(y => `<circle cx="${190 + (y - 300) / 4}" cy="${y}" r="5" fill="#94a3b8" ${L4}/><circle cx="${238 + (y - 300) / 4}" cy="${y}" r="5" fill="#94a3b8" ${L4}/>`).join('')}
+      <path d="M118,280 C96,310 92,340 104,366" fill="none" stroke="#151515" stroke-width="36" stroke-linecap="round"/><path d="M118,280 C96,310 92,340 104,366" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round"/>
+      ${pata(108, 372, 18, 0)}
+      <!-- pañuelo rojo -->
+      <path d="M160,272 L260,272 L214,316 Z" fill="#dc2626" ${L4}/>`,
+    delante: `
+      <!-- gorro de chef -->
+      <circle cx="150" cy="-6" r="30" fill="#fff" ${L4}/><circle cx="198" cy="-30" r="36" fill="#fff" ${L4}/><circle cx="254" cy="-28" r="34" fill="#fff" ${L4}/><circle cx="302" cy="-2" r="28" fill="#fff" ${L4}/>
+      <ellipse cx="226" cy="-8" rx="80" ry="28" fill="#fff"/>
+      <path d="M124,46 C170,28 270,18 320,32 L322,2 C270,-12 170,-6 124,12 Z" fill="#fff" ${L4}/>
+      <path d="M134,30 C180,16 266,10 314,20" fill="none" stroke="#e5e7eb" stroke-width="4"/>`,
+  },
+  pirata: {
+    arriba: 50,
+    detras: `
+      <!-- sable -->
+      <path d="M348,236 C376,206 394,170 398,126 C384,160 364,190 336,222 Z" fill="#e5e7eb" ${L4}/>
+      <rect x="326" y="226" width="34" height="10" rx="4" fill="#f59e0b" ${L4} transform="rotate(-40 343 231)"/>
+      <path d="M290,280 C318,268 334,252 344,238" fill="none" stroke="#151515" stroke-width="36" stroke-linecap="round"/><path d="M290,280 C318,268 334,252 344,238" fill="none" stroke="url(#rayas)" stroke-width="24" stroke-linecap="round"/>
+      ${pata(346, 236, 18, -20)}
+      <!-- piernas: una de madera -->
+      <path d="M170,400 L166,438" stroke="#151515" stroke-width="34" stroke-linecap="round"/><path d="M170,400 L166,438" stroke="#7c2d12" stroke-width="22" stroke-linecap="round"/>
+      <rect x="146" y="432" width="40" height="18" rx="8" fill="#1f2937" ${L4}/>
+      <path d="M248,404 L252,452" stroke="#151515" stroke-width="18" stroke-linecap="round"/><path d="M248,404 L252,452" stroke="#d97706" stroke-width="10" stroke-linecap="round"/>
+      <!-- camiseta de rayas, chaleco y fajín -->
+      <path d="M118,262 C160,240 260,240 302,262 C314,320 306,370 292,404 L128,404 C114,370 106,320 118,262 Z" fill="url(#rayas)" ${L}/>
+      <path d="M118,262 C130,320 136,370 140,404 L176,404 C170,340 164,300 162,252 Z M302,262 C290,320 284,370 280,404 L244,404 C250,340 256,300 258,252 Z" fill="#1f2937" ${L4}/>
+      <path d="M130,372 C170,388 250,388 292,372 L292,396 C250,410 170,410 130,396 Z" fill="#dc2626" ${L4}/>
+      <path d="M118,282 C96,310 94,340 108,364" fill="none" stroke="#151515" stroke-width="36" stroke-linecap="round"/><path d="M118,282 C96,310 94,340 108,364" fill="none" stroke="url(#rayas)" stroke-width="24" stroke-linecap="round"/>
+      ${pata(110, 370, 18, 0)}
+      <!-- monedas -->
+      <g fill="url(#oro)" ${L4}><ellipse cx="300" cy="446" rx="14" ry="6"/><ellipse cx="318" cy="440" rx="14" ry="6"/><ellipse cx="310" cy="432" rx="14" ry="6"/></g>`,
+    delante: `
+      <!-- sombrero de tres picos -->
+      <path d="M96,52 C130,8 176,-4 222,-6 C266,-4 306,4 344,34 C330,-22 284,-52 222,-54 C160,-52 112,-20 96,52 Z" fill="#111827" ${L4}/>
+      <path d="M100,46 C140,12 186,2 222,0 C262,2 300,10 338,30" fill="none" stroke="#f59e0b" stroke-width="5"/>
+      <g transform="translate(222,-24)"><path d="M-14,-10 L14,10 M-14,10 L14,-10" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-2" r="8" fill="#fff"/><circle cx="-3" cy="-3" r="2" fill="#111827"/><circle cx="3" cy="-3" r="2" fill="#111827"/></g>
+      <!-- parche en el ojo -->
+      <path d="M196,72 L120,46 M240,84 L330,52" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="219" cy="96" rx="22" ry="18" fill="#111827" stroke="#4b5563" stroke-width="3"/>`,
+  },
+  bailarina: {
+    arriba: 50,
+    detras: `
+      <!-- brazos de ballet -->
+      <path d="M140,280 C96,262 72,222 74,176" fill="none" stroke="#151515" stroke-width="34" stroke-linecap="round"/><path d="M140,280 C96,262 72,222 74,176" fill="none" stroke="${PIEL}" stroke-width="22" stroke-linecap="round"/>
+      ${pata(76, 168, 18, 0)}
+      <path d="M282,282 C320,272 352,262 386,236" fill="none" stroke="#151515" stroke-width="34" stroke-linecap="round"/><path d="M282,282 C320,272 352,262 386,236" fill="none" stroke="${PIEL}" stroke-width="22" stroke-linecap="round"/>
+      ${pata(392, 230, 18, 0)}
+      <!-- piernas de puntillas con zapatillas y cintas -->
+      <path d="M196,392 L190,446 M224,392 L240,446" stroke="#151515" stroke-width="30" stroke-linecap="round"/>
+      <path d="M196,392 L190,446 M224,392 L240,446" stroke="${PIEL}" stroke-width="18" stroke-linecap="round"/>
+      <g fill="#f9a8d4" ${L4}><path d="M180,430 h20 l-4,26 h-12 Z"/><path d="M230,430 h20 l-2,26 h-12 Z"/></g>
+      <path d="M182,420 L200,434 M198,420 L180,434 M232,420 L250,434 M248,420 L230,434" stroke="#ec4899" stroke-width="3"/>
+      <!-- maillot -->
+      <path d="M150,262 C176,248 244,248 270,262 C278,306 272,344 260,370 L160,370 C148,344 142,306 150,262 Z" fill="url(#rosa)" ${L}/>
+      <!-- tutú de capas -->
+      <path d="M76,372 ${Array.from({ length: 12 }, (_, i) => `q${11},${16} ${22.5},0`).join(' ')} C300,402 120,402 76,372 Z" fill="#fbcfe8" opacity=".95" ${L4}/>
+      <path d="M92,362 ${Array.from({ length: 10 }, (_, i) => `q${12},${16} ${23.6},0`).join(' ')} C300,388 120,388 92,362 Z" fill="#f9a8d4" ${L4}/>
+      <ellipse cx="210" cy="360" rx="64" ry="12" fill="#f472b6" ${L4}/>
+      <path d="M40,300 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z M380,330 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z" fill="#fde047"/>`,
+    delante: `
+      <!-- tiara -->
+      <g transform="rotate(10 250 12)"><path d="M200,24 L210,-4 L226,14 L240,-16 L254,14 L270,-4 L280,24 Z" fill="#e5e7eb" ${L4}/><circle cx="240" cy="8" r="7" fill="#f472b6" ${L4}/><circle cx="214" cy="12" r="3" fill="#93c5fd"/><circle cx="266" cy="12" r="3" fill="#93c5fd"/></g>`,
+  },
 };
 
 // Contorno de la cabeza en la imagen original (sin el cuerpo de pájaro)
 const CABEZA = [[90, 12], [120, 4], [165, 0], [215, 4], [236, 14], [254, 40], [268, 64], [269, 100], [267, 125], [266, 160], [248, 168], [232, 172], [222, 178], [206, 196], [196, 196], [170, 186], [140, 172], [128, 163], [118, 152], [104, 141], [90, 137], [80, 126], [66, 108], [48, 94], [38, 74], [44, 56], [60, 44], [80, 22]];
 const cargar = src => new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = src; });
-const svg = cuerpo => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${ANCHO}" height="${ALTO}" viewBox="0 0 ${ANCHO} ${ALTO}">${defs}${cuerpo}</svg>`);
+// ARRIBA: espacio extra por encima de la cabeza (gorros, cuernos, tiaras); el lienzo crece hacia arriba
+let ARRIBA = 0;
+const svg = cuerpo => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${ANCHO}" height="${ALTO + ARRIBA}" viewBox="0 ${-ARRIBA} ${ANCHO} ${ALTO + ARRIBA}">${defs}${cuerpo}</svg>`);
 
 window.salida = async () => {
   const b = BRISKAS[window.B];
-  const c = document.createElement('canvas'); c.width = ANCHO; c.height = ALTO; const g = c.getContext('2d');
+  ARRIBA = b.arriba || 0;
+  const c = document.createElement('canvas'); c.width = ANCHO; c.height = ALTO + ARRIBA; const g = c.getContext('2d');
+  const pon = async cuerpo => g.drawImage(await cargar(svg(cuerpo)), 0, 0);
+  g.translate(0, ARRIBA);
+  const dibuja = async cuerpo => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); await pon(cuerpo); g.restore(); };
   // Cuello de pelo negro detrás de la cabeza (tapa el corte del recorte)
-  if (b.cuello !== false) g.drawImage(await cargar(svg(`<path d="M150,196 C190,214 250,240 300,232 C318,250 318,286 300,300 C250,318 170,318 128,300 C116,270 124,226 150,196 Z" fill="${PIEL}" ${L}/><path d="M168,236 C200,252 240,262 280,258" fill="none" stroke="${PIEL2}" stroke-width="8" stroke-linecap="round"/>`)), 0, 0);
-  g.drawImage(await cargar(svg(b.detras || '')), 0, 0);
+  if (b.cuello !== false) await dibuja((`<path d="M150,196 C190,214 250,240 300,232 C318,250 318,286 300,300 C250,318 170,318 128,300 C116,270 124,226 150,196 Z" fill="${PIEL}" ${L}/><path d="M168,236 C200,252 240,262 280,258" fill="none" stroke="${PIEL2}" stroke-width="8" stroke-linecap="round"/>`));
+  await dibuja((b.detras || ''));
   // Cabeza recortada
   const cab = await cargar('briskabird.png');
   g.save(); g.beginPath();
@@ -217,10 +372,10 @@ window.salida = async () => {
   g.closePath(); g.clip();
   g.drawImage(cab, 60 - 36 * 1.3, 10, cab.width * 1.3, cab.height * 1.3);
   g.restore();
-  if (b.delante) g.drawImage(await cargar(svg(b.delante)), 0, 0);
+  if (b.delante) await dibuja((b.delante));
   // Coloretes (todas) y collar de perlas (sirena)
   const extra = `<ellipse cx="226" cy="156" rx="17" ry="10" fill="#fb7185" opacity=".38"/>` + (window.B === 'sirena' ? Array.from({ length: 9 }, (_, i) => { const t = i / 8, x = 182 + t * 116, y = 262 + Math.sin(t * Math.PI) * 18; return `<circle cx="${x}" cy="${y}" r="7" fill="#fdf4ff" ${L4}/>`; }).join('') : '');
-  g.drawImage(await cargar(svg(extra)), 0, 0);
+  await dibuja((extra));
   document.body.appendChild(c);
   return c.toDataURL('image/png');
 };

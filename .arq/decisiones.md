@@ -551,4 +551,4 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Imágenes del salón (2026-12-01): las 7 primeras las dibujó Claude (cabeza de `briskabird.png` + cuerpos en SVG,
   `tools/briskas/taller.js`), en WebP de 280 px (~20 KB cada una). Javier pidió que sean graciosas y bonitas, y una
   Briskageko porque les encantan las salamandras. Orden de desbloqueo: cachas, geko, filósofa, leona, astronauta,
-  sirena, superheroína.
+  sirena, superheroína; luego (2026-12-01) axolote, reno, unicornio, chef, pirata y bailarina.

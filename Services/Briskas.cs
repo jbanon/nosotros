@@ -22,6 +22,12 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("astronauta", "Briska Astronauta", "Un pequeño paso para una perra, un gran salto hacia la nevera."),
         new("sirena", "Briskasirena", "Canta en las rocas para atraer a los barcos… cargados de croquetas."),
         new("superheroina", "Súper Briska", "Su superpoder: aparecer en cuanto se abre un paquete de jamón."),
+        new("axolote", "Briskaxolote", "Siempre sonriendo. Le vuelve a crecer todo lo que pierde… menos las croquetas, que esas no vuelven."),
+        new("reno", "Briska Reno", "Guía el trineo con su nariz roja. Y encuentra el jamón a oscuras."),
+        new("unicornio", "Briskacornio", "Mágica, brillante y con purpurina hasta en las orejas. Cuidado, que embiste a mimos."),
+        new("chef", "Briska Chef", "Estrella Michelin en croquetas. Las prueba todas antes de servir, por si acaso."),
+        new("pirata", "Briska Pirata", "Sabe dónde está el tesoro: lo enterró ella en el jardín. Es un hueso."),
+        new("bailarina", "Briska Bailarina", "Domina El lago de los cisnes. Sobre todo la parte de perseguir a los patos."),
     ];
 
     static string Clave(int usuario) => $"briskas:{usuario}";
