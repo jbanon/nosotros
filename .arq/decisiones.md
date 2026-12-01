@@ -523,3 +523,17 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Capítulos en orden (no se puede hacer uno sin terminar el anterior); se pueden ir recuperando si se atrasa.
 - Estado de Raquel en `Config["misterio-estado"]`; Javi lo ve todo como vista previa sin guardar (empieza de cero).
   Mini-vales canjeados salen en el aviso de Admin. Admin › Misterio: carta, progreso y reiniciar.
+
+## Ping pong para dos móviles (Javier, 2026-12-01)
+- Cada uno en su móvil (`/Juegos/PingPong`). Una sola sala en memoria (`Services/PingPong.cs`, singleton), como el Duelo.
+- Red: bajada por SSE (`?handler=Canal`, cabecera `X-Accel-Buffering: no` para que nginx no lo acumule, latido cada
+  15 s) y subida por POST (`?handler=Enviar`). Sin websockets (el nginx de producción no los pasa).
+- El servidor solo reenvía y arranca/cierra partidas. La física es de cada móvil: quien recibe la bola decide si la
+  devuelve («golpe» con posición, velocidad y efecto; el otro sigue la misma trayectoria adelantándola su latencia) o
+  pierde el punto («punto»). La bola espera en la pala del otro hasta su mensaje (nunca se ve atravesarla).
+  Coordenadas de mesa = las del jugador A; B lo ve girado 180°. Saca quien pierde el punto. A 7 puntos.
+- Extras: efecto al mover la pala al golpear, la bola acelera en cada golpe y desde 8 seguidos es de fuego; caca de
+  Briska cargada cada 10 s (la pala brilla con 💩 y el otro lo ve), si le da al otro su pala se encoge, se pringa y va
+  lenta 4,5 s; emojis; frases tras cada punto; «bola de partido» con latido; Briska árbitra ladra en cada punto;
+  castigo de broma sorteado para quien pierde y histórico de victorias por pareja (`Config["pingpong:{a}-{b}"]`).
+- Si alguien se desconecta más de 6 s, la partida se anula. Aviso «¡te espera!» en la tarjeta de Juegos.

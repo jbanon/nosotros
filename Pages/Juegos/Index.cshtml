@@ -3,6 +3,7 @@
 @inject Love.Services.JuegosDiarios Diarios
 @inject Love.Services.LineaArte Linea
 @inject Love.Services.LineaHistoria Historia
+@inject Love.Services.PingPong PingPong
 @{
     ViewData["Title"] = "Juegos";
     var yo = int.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
@@ -45,6 +46,14 @@
         <h2>Cifras</h2>
         <p>@(miranda ? "Seis números y un objetivo, sin reloj. Suma, resta, multiplica y divide hasta clavarlo." : "Seis números, un objetivo y 45 segundos. Suma, resta, multiplica y divide hasta clavarlo.")</p>
         <p class="jg-stats" data-stats="cifras"></p>
+    </div>
+</a>
+@{ var ppEspera = PingPong.EsperaPara(yo); }
+<a class="jg-tarjeta jg-duelo jg-pingpong" href="/Juegos/PingPong">
+    <div class="jg-vista" aria-hidden="true">🏓</div>
+    <div class="jg-texto">
+        <h2>Ping pong navideño @if (ppEspera != null) { <span class="jg-badge">¡te espera!</span> }</h2>
+        <p>@(ppEspera != null ? $"{ppEspera} te espera en la mesa. ¡Coge el móvil!" : "Cada uno en su móvil. Con efecto, bola de fuego… y cacas de Briska para pringar la pala del otro 💩")</p>
     </div>
 </a>
 <a class="jg-tarjeta jg-duelo" href="/Juegos/Duelo">
