@@ -1,0 +1,34 @@
+@model Love.Pages.Shared.SecuenciaVista
+@* Juego de la secuencia navideña (js/secuencia.js). En la zona Juegos guarda el récord en el móvil; en la casilla
+   del adviento (Url) el servidor cuenta los récords batidos hasta ganar el vale. *@
+<section class="sq" id="sq" data-uid="@Model.Uid" data-url="@Model.Url" data-meta="@Model.Meta" data-record="@Model.Record"
+         data-batidos="@Model.Batidos" data-admin="@(Model.Admin ? "1" : "0")" data-dia="@Model.Dia">
+    <div class="sq-cielo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sq-guirnalda" aria-hidden="true">@for (var i = 0; i < 11; i++) { <i></i> }</div>
+    <div class="sq-marcador">
+        <span>Nivel <b id="sq-nivel">0</b></span>
+        @if (Model.Meta > 0) { <span class="sq-estrellas" id="sq-estrellas" aria-label="Récords batidos"></span> }
+        <span>Récord <b id="sq-record">0</b></span>
+        <button type="button" class="sq-sonido" id="sq-sonido" aria-label="Sonido">🔊</button>
+    </div>
+    <h2 class="sq-titulo" id="sq-titulo">Secuencia navideña</h2>
+    <p class="sq-sub" id="sq-sub">Memoriza qué adornos se encienden y repítelos en orden</p>
+    <div class="sq-escena" id="sq-escena">
+        <div class="sq-rejilla" id="sq-rejilla"></div>
+        <div class="sq-capa" id="sq-inicio">
+            <p class="sq-grande">🎄</p>
+            @if (Model.Meta > 0)
+            {
+                <p><b>Bate tu récord @Model.Meta veces y el vale es tuyo.</b></p>
+                <p class="suave2">Cada nivel, un adorno más. Y ojo, que Briskanguro anda suelta por ahí 🦘</p>
+            }
+            else
+            {
+                <p><b>Cada nivel, un adorno más.</b></p>
+                <p class="suave2">¿Hasta dónde llegas? Ojo, que Briskanguro anda suelta por ahí 🦘</p>
+            }
+            <button type="button" class="btn sq-btn" id="sq-empezar">Empezar</button>
+        </div>
+        <div class="sq-capa" id="sq-fin" hidden></div>
+    </div>
+</section>

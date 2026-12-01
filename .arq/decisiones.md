@@ -489,3 +489,14 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   irse (fetch `keepalive`), y dice «Guardado ✓».
 - Duelo de Cifras: el marcador total es **por pareja** (de `DueloRonda.AId/BId`), no por jugador. Sigue habiendo
   una sola sala: dos duelos a la vez no caben.
+
+## Secuencia navideña (Javier, 2026-12-01)
+- Juego de memoria tipo "sequence memory": 9 adornos (3×3) de colores vivos; cada nivel la misma secuencia + 1 paso.
+  Puntuación = último nivel completado. Briskanguro cruza la pantalla dando saltos cada 3-5 niveles (desde el 3) mientras
+  se enseña la secuencia; solo despista, no se toca. `js/secuencia.js` + parcial `_Secuencia`.
+- Zona Juegos (`/Juegos/Secuencia`): sin límite, récord en localStorage (`sq-record:{uid}`). Raquel lo ve con candado
+  hasta el 5 de diciembre (`SecuenciaVista.Estreno`); Javi y las niñas, siempre.
+- Casilla 5 (vale del masaje): `Datos {"secuencia": 5}` = hay que batir el récord 5 veces (la primera partida con
+  nivel ≥ 1 ya cuenta como récord). Progreso en `Estado {"record","batidos"}`, lo guarda el servidor (`OnPostSecuencia`);
+  sin ganar, el vale no se ve ni se puede canjear. Javi lo ve todo y su progreso solo va en sessionStorage.
+  Se cambia la meta (o se quita el juego) editando el JSON de la casilla en Admin.

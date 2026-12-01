@@ -180,6 +180,27 @@ public class AdvientoService(AppDb db)
         return res;
     }
 
+    // ---------- Vale con juego de secuencia: Datos {"secuencia": N} = batir el récord N veces; Estado {"record","batidos"} ----------
+    public static int MetaSecuencia(AdvientoCasilla c) => c.Tipo == TipoCasilla.Vale && Json(c)["secuencia"] is JsonValue v && v.TryGetValue<int>(out var n) ? n : 0;
+    public static (int Record, int Batidos) ProgresoSecuencia(AdvientoCasilla c)
+    {
+        try
+        {
+            var e = JsonNode.Parse(string.IsNullOrWhiteSpace(c.Estado) ? "{}" : c.Estado);
+            return (e?["record"]?.GetValue<int>() ?? 0, e?["batidos"]?.GetValue<int>() ?? 0);
+        }
+        catch { return (0, 0); }
+    }
+    /// <summary>Vale ya ganado (o sin juego).</summary>
+    public static bool ValeGanado(AdvientoCasilla c) { var m = MetaSecuencia(c); return m == 0 || ProgresoSecuencia(c).Batidos >= m; }
+    /// <summary>Apunta una partida: si supera el récord, cuenta como récord batido. Devuelve el progreso.</summary>
+    public static (int Record, int Batidos) ApuntarSecuencia(AdvientoCasilla c, int nivel)
+    {
+        var (r, b) = ProgresoSecuencia(c);
+        if (nivel > r && nivel <= 99) { r = nivel; b++; c.Estado = Serializar(new { record = r, batidos = b }); }
+        return (r, b);
+    }
+
     public static JsonNode Json(AdvientoCasilla c)
     {
         try { return JsonNode.Parse(string.IsNullOrWhiteSpace(c.Datos) ? "{}" : c.Datos) ?? new JsonObject(); }

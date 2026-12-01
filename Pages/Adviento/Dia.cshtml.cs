@@ -18,6 +18,8 @@ public class PeticionJuego
     public int[]? Orden { get; set; }
     public bool Parejas { get; set; }
     public int Porcentaje { get; set; }
+    /// <summary>Juego de la secuencia: nivel alcanzado en la partida.</summary>
+    public int Nivel { get; set; }
 }
 
 public class DiaModel(AdvientoService adv, AppDb db, ConfigService config, BriskaImagenes briska) : PageModel
@@ -40,6 +42,7 @@ public class DiaModel(AdvientoService adv, AppDb db, ConfigService config, Brisk
     public bool CanjeSimulado { get; set; }
     public string BriskaJson => briska.Json();
     bool EsAdmin => User.EsAdmin();
+    public bool EsAdminVista => EsAdmin;
 
     async Task<bool> Cargar(int dia, DateOnly? fecha)
     {
@@ -189,10 +192,21 @@ public class DiaModel(AdvientoService adv, AppDb db, ConfigService config, Brisk
         return new JsonResult(new { ok = true });
     }
 
+    /// <summary>Vale con juego de la secuencia: apunta el nivel de una partida (el admin no guarda nada).</summary>
+    public async Task<IActionResult> OnPostSecuencia(int dia, [FromBody] PeticionJuego p, DateOnly? fecha)
+    {
+        if (!await Cargar(dia, fecha) || Cerrada) return NotFound();
+        var meta = AdvientoService.MetaSecuencia(Casilla);
+        if (meta == 0) return NotFound();
+        var (record, batidos) = EsAdmin ? AdvientoService.ProgresoSecuencia(Casilla) : AdvientoService.ApuntarSecuencia(Casilla, p.Nivel);
+        if (!EsAdmin) await db.SaveChangesAsync();
+        return new JsonResult(new { record, batidos, meta, ganado = batidos >= meta });
+    }
+
     public async Task<IActionResult> OnPostCanjear(int dia, DateOnly? fecha)
     {
         if (!await Cargar(dia, fecha) || Cerrada) return NotFound();
-        if (!EsAdmin && Casilla.Tipo == TipoCasilla.Vale && Casilla.CanjeadoEl == null) { Casilla.CanjeadoEl = DateTime.UtcNow; await db.SaveChangesAsync(); }
+        if (!EsAdmin && Casilla.Tipo == TipoCasilla.Vale && Casilla.CanjeadoEl == null && AdvientoService.ValeGanado(Casilla)) { Casilla.CanjeadoEl = DateTime.UtcNow; await db.SaveChangesAsync(); }
         var q = new List<string>();
         if (Preview) q.Add($"fecha={Hoy:yyyy-MM-dd}");
         if (EsAdmin) q.Add("simularCanje=true");

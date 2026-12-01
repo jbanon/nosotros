@@ -42,7 +42,8 @@
       } },
 
     { "dia": 5, "tipo": "Vale", "titulo": "Vale por un masaje",
-      "intro": "Canjeable cuando quieras, sin fecha de caducidad y sin excusas por mi parte. Tú te tumbas, yo me encargo. Pulsa el botón cuando quieras cobrarlo y me llegará el aviso." },
+      "intro": "Hoy el vale hay que ganárselo 😏 Los adornos del árbol se encienden en orden: memorízalos y repítelos. Cada vez que batas tu récord ganas una estrella; con cinco, el vale es tuyo.\nCanjeable cuando quieras, sin fecha de caducidad y sin excusas por mi parte. Tú te tumbas, yo me encargo. Pulsa el botón cuando quieras cobrarlo y me llegará el aviso.",
+      "datos": { "secuencia": 5 } },
 
     { "dia": 6, "tipo": "Globos", "letra": "I", "titulo": "Explota los globos",
       "intro": "Hoy toca ser rápida. Explota los globos antes de que se escapen; si se te escapan demasiados, vuelta a empezar.\nAlgunos son corazones dorados y esconden una palabra: duran poquísimo, así que estate atenta. Al final tendrás que escribir la frase que forman.",

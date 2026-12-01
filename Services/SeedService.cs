@@ -213,6 +213,7 @@ public class SeedService(AppDb db, IWebHostEnvironment env, IConfiguration cfg, 
     const string ArkanoidTitulo = "Tira los bloques";
     const string ArkanoidIntro = "Hoy toca pulso firme. Mueve la pala con el dedo y no dejes caer la pelota: hay que tirar todos los bloques.\nBriskaBird andará revoloteando por ahí; si le das con la pelota, suelta una palabra. Al final tendrás que escribir la frase que forman.";
 
+    const string ValeMasajeIntroOriginal = "Canjeable cuando quieras, sin fecha de caducidad y sin excusas por mi parte. Tú te tumbas, yo me encargo. Pulsa el botón cuando quieras cobrarlo y me llegará el aviso.";
     const string ComecocosTitulo = "Vamos a hacer la compra";
     const string ComecocosIntro = "Hoy toca pasillo arriba, pasillo abajo. Lleva el carrito deslizando el dedo y recoge toda la compra sin que te pillen el ticket ni la oferta.\nBriskanguro andará dando saltitos por ahí; si la alcanzas, suelta una palabra. Al final tendrás que escribir la frase que forman.";
 
@@ -296,6 +297,18 @@ public class SeedService(AppDb db, IWebHostEnvironment env, IConfiguration cfg, 
             k.Datos = AdvientoService.Serializar(new { frase = AdvientoService.FraseComecocosDefecto });
             await db.SaveChangesAsync();
             log.LogInformation("Adviento: día 18 pasa a ser el mini comecocos");
+        }
+        // 2026-12-01: el vale del día 5 hay que ganárselo con el juego de la secuencia (batir el récord 5 veces).
+        // Se añade "secuencia" a sus datos; la intro solo cambia si sigue siendo la original (no se pisa lo editado en Admin).
+        var v5 = await db.Adviento.FirstOrDefaultAsync(x => x.Anio == 2026 && x.Dia == 5 && x.Tipo == TipoCasilla.Vale && !x.Datos.Contains("secuencia"));
+        if (v5 != null)
+        {
+            var datos = AdvientoService.Json(v5) as System.Text.Json.Nodes.JsonObject ?? new System.Text.Json.Nodes.JsonObject();
+            datos["secuencia"] = 5;
+            v5.Datos = datos.ToJsonString(); v5.Estado = null;
+            if (v5.Intro == ValeMasajeIntroOriginal && (await LeerSeedAdviento())?.Casillas.FirstOrDefault(x => x.Dia == 5) is { } n5) v5.Intro = n5.Intro;
+            await db.SaveChangesAsync();
+            log.LogInformation("Adviento: el vale del día 5 se gana con el juego de la secuencia");
         }
     }
 

@@ -82,6 +82,17 @@
         }
         else if (c.Tipo == TipoCasilla.Vale)
         {
+            var sqMeta = AdvientoService.MetaSecuencia(c);
+            var sqGanado = AdvientoService.ValeGanado(c);
+            if (sqMeta > 0 && (!sqGanado || Model.EsAdminVista))
+            {
+                var (sqRecord, sqBatidos) = AdvientoService.ProgresoSecuencia(c);
+                var sqUrl = $"/Adviento/Dia/{c.Dia}?handler=Secuencia" + (Model.Preview ? $"&fecha={Model.Hoy:yyyy-MM-dd}" : "");
+                <partial name="_Secuencia" model="@(new Love.Pages.Shared.SecuenciaVista(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "", sqUrl, sqMeta, sqRecord, sqBatidos, Model.EsAdminVista, c.Dia))" />
+                if (Model.EsAdminVista) { <p class="sq-nota-admin" id="sq-vale">Vista de admin: ella verá este vale al batir su récord @sqMeta veces (tu progreso aquí no se guarda).</p> }
+            }
+            if (sqMeta == 0 || sqGanado || Model.EsAdminVista)
+            {
             <section class="adv-tarjeta vale @(c.CanjeadoEl != null ? "ya-canjeado" : "")">
                 <div class="vale-borde">
                     <span class="vale-ico">🎟️</span>
@@ -103,6 +114,7 @@
                     @if (Model.CanjeSimulado) { <p class="canjeado-sub" style="opacity:.85"><i>Vista previa: así lo verá ella al canjearlo. No se ha guardado nada.</i></p> }
                 }
             </section>
+            }
         }
         else if (c.Tipo == TipoCasilla.Final)
         {
@@ -211,6 +223,7 @@
         <script id="datos" type="application/json">@Html.Raw(Model.DatosJson)</script>
         <script src="/js/adviento.js" asp-append-version="true"></script>
         @if (conVideo) { <script src="/js/cine.js" asp-append-version="true"></script> }
+        @if (AdvientoService.MetaSecuencia(c) > 0 && (!AdvientoService.ValeGanado(c) || Model.EsAdminVista)) { <script src="/js/secuencia.js" asp-append-version="true"></script> }
         @if (c.Tipo is TipoCasilla.Globos or TipoCasilla.Arkanoid or TipoCasilla.Comecocos) { <partial name="_JuegoScripts" model="@c.Tipo" /> }
     }
     <script src="/js/briska.js" asp-append-version="true"></script>

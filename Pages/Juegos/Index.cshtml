@@ -86,9 +86,20 @@
         @if (historiaJugada) { <p class="jg-stats">Esta semana: @historiaMia!.Palabras de @LineaHistoria.Maximo puntos · el lunes, más</p> }
     </div>
 </a>
+@{
+    var sqBloq = !User.EsAdmin() && !miranda && Reloj.Hoy < Love.Pages.Shared.SecuenciaVista.Estreno;
+}
+<h2 class="jg-seccion">Con Briska <span class="suave peq" style="font-weight:600">· juega las veces que quieras</span></h2>
+<a class="jg-tarjeta jg-diario @(sqBloq ? "bloqueado" : "")" href="@(sqBloq ? "#" : "/Juegos/Secuencia")">
+    <div class="jg-vista" aria-hidden="true">@(sqBloq ? "🔒" : "🎄")</div>
+    <div class="jg-texto">
+        <h2>Secuencia navideña</h2>
+        <p>@(sqBloq ? $"Llega con el calendario de adviento: se desbloquea el {Love.Pages.Shared.SecuenciaVista.Estreno:d 'de' MMMM}." : "Los adornos se encienden en orden: repítelos. Cada nivel, uno más… y Briskanguro despistando.")</p>
+        @if (!sqBloq) { <p class="jg-stats" data-stats="secuencia"></p> }
+    </div>
+</a>
 @if (diarios.Count > 0)
 {
-    <h2 class="jg-seccion">Con Briska <span class="suave peq" style="font-weight:600">· juega las veces que quieras</span></h2>
     foreach (var (j, bloq, hoy) in diarios)
     {
         var jugada = false;   // sin límite: se puede jugar siempre (Javier, 2026-11-25)
@@ -117,6 +128,9 @@
   const cr = lee('cruci-stats');
   const el2 = document.querySelector('[data-stats="cruci"]');
   if (cr && cr.hechos) el2.textContent = `${cr.hechos} resuelto${cr.hechos === 1 ? '' : 's'}`;
+  const sq = (() => { try { return +localStorage.getItem('sq-record:@(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value)') || 0; } catch { return 0; } })();
+  const elSq = document.querySelector('[data-stats="secuencia"]');
+  if (elSq && sq) elSq.textContent = `Tu récord: nivel ${sq}`;
   const tb = lee('tablas:@(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value)');
   const el3 = document.querySelector('[data-stats="tablas"]');
   if (tb && el3) { const est = [1,2,3,4,5,6,7,8,9,10].reduce((s, t) => s + [8, 20, 40].filter(u => (tb.dom[t] || 0) >= u).length, 0); if (est || tb.relampago) el3.textContent = `${est} de 30 ⭐` + (tb.relampago ? ` · récord relámpago: ${tb.relampago}` : ''); }
