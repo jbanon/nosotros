@@ -1,5 +1,6 @@
 // Adviento · mini Arkanoid: pala, pelota y bloques de colores. BriskaBird revolotea por la zona de bloques y,
-// si la pelota le da, suelta una palabra de la frase. Al tirar todos los bloques toca escribir la frase (adv-juego.js).
+// si la pelota le da, suelta una palabra de la frase. Dos pantallas: los bloques de colores y el árbol de Navidad
+// (tronco y estrella aguantan varios golpes). Al acabar las dos toca escribir la frase (adv-juego.js).
 (() => {
   const A = window.adv, J = window.advJuego;
   if (!A || !J || A.datos.tipo !== 'Arkanoid') return;
@@ -39,6 +40,36 @@
     esfumaCada: 3000,        // ms entre palabra y palabra que se esfuma (igual que en globos)
   };
   const COLORES = ['#ff5d73', '#ffb84d', '#6bcb77', '#38c6d9', '#4d96ff', '#b07cff', '#ff8fab'];
+  // Pantallas. En el mapa: '.' vacío; G/g verdes; R, Y, B, P bolas de colores; T tronco (2 golpes); * estrella (3 golpes)
+  const PANTALLAS = [
+    { nombre: 'Bloques de colores', filas: AJ.filas, cols: AJ.cols, alto: AJ.bloquesAlto },
+    { nombre: 'El árbol de Navidad', filas: 10, cols: 9, alto: 0.44, vel: 1.06, mapa: [
+      '....*....',
+      '....G....',
+      '...GRG...',
+      '..gGgYg..',
+      '...BgG...',
+      '..GgPgG..',
+      '.gRgGgYg.',
+      'GgGBgGgPG',
+      '....T....',
+      '...TTT...',
+    ] },
+  ];
+  const PIEZAS = {
+    G: { col: '#22c55e' }, g: { col: '#16a34a' }, R: { col: '#ef4444' }, Y: { col: '#facc15' }, B: { col: '#3b82f6' }, P: { col: '#ec4899' },
+    T: { col: '#a16207', golpes: 2 }, '*': { col: '#fbbf24', golpes: 3, estrella: true },
+  };
+  function construir(k) {
+    const pt = PANTALLAS[k], res = [];
+    if (!pt.mapa) { for (let f = 0; f < pt.filas; f++) for (let c = 0; c < pt.cols; c++) res.push({ f, c, col: COLORES[f % COLORES.length], golpes: 1, max: 1 }); return res; }
+    pt.mapa.forEach((fila, f) => [...fila].forEach((ch, c) => {
+      const p = PIEZAS[ch]; if (!p) return;
+      res.push({ f, c, col: p.col, golpes: p.golpes || 1, max: p.golpes || 1, estrella: !!p.estrella });
+    }));
+    return res;
+  }
+  const TOTAL = PANTALLAS.reduce((s, _, k) => s + construir(k).length, 0);
   const bbImg = new Image(); bbImg.src = '/img/briska/briskabird.png';
 
   const $ = id => document.getElementById(id);
@@ -68,9 +99,10 @@
   const tamBB = () => anchoRef() * AJ.briskaTam;
   const azar = (a, b) => a + Math.random() * (b - a);
   function geo() {
+    const pt = PANTALLAS[P ? P.pantalla : 0];
     const g = AJ.hueco, mx = 6, top = H * AJ.bloquesArriba;
-    const bw = (W - 2 * mx - (AJ.cols - 1) * g) / AJ.cols, bh = (H * AJ.bloquesAlto - (AJ.filas - 1) * g) / AJ.filas;
-    return { mx, top, bw, bh, g, fondo: top + AJ.filas * (bh + g) - g };
+    const bw = (W - 2 * mx - (pt.cols - 1) * g) / pt.cols, bh = (H * pt.alto - (pt.filas - 1) * g) / pt.filas;
+    return { mx, top, bw, bh, g, fondo: top + pt.filas * (bh + g) - g };
   }
   const rectDe = (b, G) => ({ x: G.mx + b.c * (G.bw + G.g), y: G.top + b.f * (G.bh + G.g), w: G.bw, h: G.bh });
 
@@ -78,11 +110,10 @@
   let P = null, raf = 0, ultimo = 0;
   function nueva() {
     const orden = [...Array(n).keys()];   // las palabras salen en el orden de la frase (al escribir se ven desordenadas)
-    const bloques = [];
-    for (let f = 0; f < AJ.filas; f++) for (let c = 0; c < AJ.cols; c++) bloques.push({ f, c, col: COLORES[f % COLORES.length] });
-    // Visita k de BriskaBird: cuando se han tirado ⌊(k + ½)·bloques / visitas⌋ bloques (o pasado briskaEspera desde la anterior)
-    const bbPend = Array.from({ length: AJ.briskaVeces }, (_, k) => Math.floor((k + 0.5) * bloques.length / AJ.briskaVeces));
-    P = { t: 0, real: 0, vidas: AJ.vidas, bloques, total: bloques.length, rotos: 0, pala: { x: W / 2 }, bola: null,
+    const bloques = construir(0);
+    // Visita k de BriskaBird: cuando se han tirado ⌊(k + ½)·bloques / visitas⌋ bloques entre las dos pantallas (o pasado briskaEspera desde la anterior)
+    const bbPend = Array.from({ length: AJ.briskaVeces }, (_, k) => Math.floor((k + 0.5) * TOTAL / AJ.briskaVeces));
+    P = { t: 0, real: 0, vidas: AJ.vidas, pantalla: 0, bloques, enPantalla: bloques.length, total: TOTAL, rotos: 0, pala: { x: W / 2 }, bola: null,
           cola: orden, cazadas: [], perdidas: 0, bb: null, bbPend, cacas: [], mancha: 0, visitas: 0,
           visitasCaca: cacasEn(),  bbFin: -AJ.briskaEspera + 2500, efectos: [], fin: false, intro: AJ.entradilla };
     reponer(); pintaHud();
@@ -94,8 +125,20 @@
   }
   const sinBloques = () => P.rotos >= P.total;
   function reponer() { P.bola = { x: P.pala.x, y: palaTop() - anchoRef() * AJ.pelotaR - 1, vx: 0, vy: 0, r: anchoRef() * AJ.pelotaR, pegada: true }; }
+  // Pantalla 2: el árbol. Se recupera una vida y la pelota vuelve a la pala.
+  function siguientePantalla() {
+    P.pantalla++;
+    P.bloques = construir(P.pantalla); P.enPantalla = P.bloques.length;
+    P.vidas = Math.min(AJ.vidas, P.vidas + 1);
+    P.cacas = []; P.mancha = 0; P.avisoSin = false;
+    reponer(); pintaHud();
+    P.intro = 2600;
+    avisar(`<p class="gl-titulo">¡Pantalla ${P.pantalla + 1}: ${PANTALLAS[P.pantalla].nombre}! 🎄</p><p>El tronco aguanta 2 golpes y la estrella, 3. BriskaBird sigue por ahí con sus palabras.${P.vidas === AJ.vidas ? '' : ' Te devuelvo una vida ♥.'}</p>`);
+    S.guau(0.05, 1.2); S.guau(0.22, 1.4);
+    if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
+  }
   function lanzar() {
-    const b = P.bola, v = AJ.velInicio * H, ang = azar(-0.3, 0.3);
+    const b = P.bola, v = AJ.velInicio * (PANTALLAS[P.pantalla].vel || 1) * H, ang = azar(-0.3, 0.3);
     b.vx = Math.sin(ang) * v; b.vy = -Math.cos(ang) * v; b.pegada = false;
     S.tic(520, 0.3);
   }
@@ -114,12 +157,22 @@
     if (v > 0) { b.vx *= nv / v; b.vy *= nv / v; }
   }
   function rompe(j, r) {
-    const b = P.bloques[j]; P.bloques.splice(j, 1); P.rotos++;
+    const b = P.bloques[j];
+    // Bloques duros (tronco, estrella): se agrietan y aguantan
+    if (b.golpes > 1) {
+      b.golpes--;
+      P.efectos.push({ tipo: 'golpe', b, t0: P.real, dur: 180 });
+      S.tic(b.estrella ? 1568 : 180, 0.3, 0.12);
+      if (navigator.vibrate) navigator.vibrate(10);
+      return;
+    }
+    P.bloques.splice(j, 1); P.rotos++;
+    if (b.estrella) for (let i = 0; i < 14; i++) { const a = Math.random() * 6.3, v = 80 + Math.random() * 180; P.efectos.push({ tipo: 'trozo', x: r.x + r.w / 2, y: r.y + r.h / 2, vx: Math.cos(a) * v, vy: Math.sin(a) * v, col: '#fde68a', t0: P.real, dur: 800 }); }
     for (let i = 0; i < 6; i++) {
       const a = Math.random() * 6.3, v = 60 + Math.random() * 140;
       P.efectos.push({ tipo: 'trozo', x: r.x + r.w / 2, y: r.y + r.h / 2, vx: Math.cos(a) * v, vy: Math.sin(a) * v, col: b.col, t0: P.real, dur: 450 });
     }
-    S.tic(330 + (AJ.filas - b.f) * 55, 0.28, 0.08);
+    S.tic(330 + (PANTALLAS[P.pantalla].filas - b.f) * 45, 0.28, 0.08);
     if (navigator.vibrate) navigator.vibrate(6);
     acelera();
   }
@@ -174,7 +227,7 @@
     const G = geo(), T = tamBB(), pasadas = [];
     let dir = Math.random() < 0.5 ? 1 : -1;
     for (let i = 0; i < AJ.briskaPasadas; i++, dir = -dir)
-      pasadas.push({ dir, y: azar(G.fondo - G.bh * 3 * (P.rotos / P.total), G.fondo + H * 0.12), amp: azar(0.3, 0.8) * T, fr: azar(1.5, 3) });   // al principio por debajo de los bloques; según caen, se mete entre ellos
+      pasadas.push({ dir, y: azar(G.fondo - G.bh * 3 * (1 - P.bloques.length / P.enPantalla), G.fondo + H * 0.12), amp: azar(0.3, 0.8) * T, fr: azar(1.5, 3) });   // al principio por debajo de los bloques; según caen, se mete entre ellos
     // Cacas: instantes de la visita en que se le escapa una (dentro de pantalla)
     const total = AJ.briskaPasadas * AJ.briskaPasada, nc = sinBloques() ? AJ.cacasSinBloques : (P.visitasCaca.includes(P.visitas) ? 1 : 0);
     const cuando = Array.from({ length: nc }, (_, k) => (k + azar(0.3, 0.7)) * total / nc).sort((a, b) => a - b);
@@ -245,7 +298,7 @@
   function pintaHud() {
     hudVidas.innerHTML = '';
     for (let i = 0; i < AJ.vidas; i++) { const s = document.createElement('i'); s.textContent = '♥'; if (i >= P.vidas) s.className = 'fuera'; hudVidas.appendChild(s); }
-    hudPal.textContent = `🐾 ${P.cazadas.length}/${n}`;
+    hudPal.textContent = `${P.pantalla ? '🎄' : '🧱'} ${P.pantalla + 1}/${PANTALLAS.length} · 🐾 ${P.cazadas.length}/${n}`;
   }
   function avisar(html, botones) {
     avisoEl.innerHTML = html; avisoEl.hidden = false;
@@ -266,8 +319,10 @@
         : P.bbPend.length && P.t - P.bbFin >= AJ.briskaPausa && (P.rotos >= P.bbPend[0] || P.t - P.bbFin >= AJ.briskaEspera))) empiezaBriska();
       siguePala(dt); mueveCacas(dt);
       mueve(dt);
+      // Fin de la primera pantalla (cuando BriskaBird no está en medio de una visita): a por el árbol
+      if (!P.fin && P.pantalla < PANTALLAS.length - 1 && !P.bloques.length && !P.bb) siguientePantalla();
       // Se gana con los bloques fuera y todas las palabras cazadas (sin bloques se sigue jugando hasta cazarlas)
-      if (!P.fin && sinBloques() && !P.bb && !P.cola.length) ganar();
+      else if (!P.fin && sinBloques() && !P.bb && !P.cola.length) ganar();
       else if (!P.fin && sinBloques() && !P.avisoSin) { P.avisoSin = true; P.efectos.push({ tipo: 'palabra', x: W / 2, y: H * 0.45, texto: `¡Faltan ${P.cola.length + (P.bb ? 1 : 0)} palabras!`, t0: P.real, dur: 1800, peq: true }); }
     }
     dibujar();
@@ -298,14 +353,33 @@
     return s;
   }
   function dibujaBloque(b, r) {
-    const w = Math.round(r.w), h = Math.round(r.h);
-    const s = sprite(b.col + w + 'x' + h, w, h, c => {
+    const w = Math.round(r.w), h = Math.round(r.h), grietas = (b.max || 1) - (b.golpes || 1);
+    const s = sprite(b.col + w + 'x' + h + (b.estrella ? 'e' : '') + 'g' + grietas, w, h, c => {
       const gr = c.createLinearGradient(0, 0, 0, h);
       gr.addColorStop(0, aclara(b.col, 0.35)); gr.addColorStop(0.5, b.col); gr.addColorStop(1, oscurece(b.col, 0.25));
       c.fillStyle = gr; redondo(c, 0, 0, w, h, 6); c.fill();
       c.fillStyle = 'rgba(255,255,255,.35)'; redondo(c, 3, 2, w - 6, h * 0.3, 4); c.fill();
+      if (b.estrella) {
+        // Estrella de cinco puntas en el centro
+        const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.42, r2 = R * 0.45;
+        c.beginPath();
+        for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r2 : R; c.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); }
+        c.closePath(); c.fillStyle = '#fff7cc'; c.shadowColor = 'rgba(255,220,80,.9)'; c.shadowBlur = 6; c.fill(); c.shadowBlur = 0;
+      } else if ((b.max || 1) > 1) {
+        // Vetas de madera del tronco
+        c.strokeStyle = 'rgba(60,30,5,.35)'; c.lineWidth = 1.5;
+        for (const k of [0.35, 0.65]) { c.beginPath(); c.moveTo(4, h * k); c.bezierCurveTo(w * 0.3, h * k - 3, w * 0.7, h * k + 3, w - 4, h * k); c.stroke(); }
+      }
+      if (grietas > 0) {
+        c.strokeStyle = 'rgba(30,15,0,.75)'; c.lineWidth = 1.6; c.beginPath();
+        c.moveTo(w * 0.5, 0); c.lineTo(w * 0.42, h * 0.35); c.lineTo(w * 0.58, h * 0.55); c.lineTo(w * 0.47, h);
+        if (grietas > 1) { c.moveTo(w * 0.15, h * 0.2); c.lineTo(w * 0.32, h * 0.5); c.lineTo(w * 0.2, h * 0.85); c.moveTo(w * 0.85, h * 0.15); c.lineTo(w * 0.7, h * 0.5); }
+        c.stroke();
+      }
     });
+    const golpe = P.efectos.find(e => e.tipo === 'golpe' && e.b === b);
     ctx.drawImage(s, r.x, r.y, w, h);
+    if (golpe) { ctx.save(); ctx.globalAlpha = 0.55; ctx.fillStyle = '#fff'; redondo(ctx, r.x, r.y, w, h, 6); ctx.fill(); ctx.restore(); }
   }
   function dibujaPala() {
     const w = palaW(), h = AJ.palaAlto, x = P.pala.x - w / 2, y = palaTop();
@@ -355,7 +429,7 @@
     for (let i = P.efectos.length - 1; i >= 0; i--) {
       const e = P.efectos[i], f = (P.real - e.t0) / e.dur;
       if (f >= 1) { P.efectos.splice(i, 1); continue; }
-      if (e.tipo === 'pala') continue;
+      if (e.tipo === 'pala' || e.tipo === 'golpe') continue;
       ctx.save(); ctx.globalAlpha = 1 - f;
       if (e.tipo === 'trozo') {
         const s = (P.real - e.t0) / 1000;
@@ -427,4 +501,5 @@
   window.addEventListener('resize', () => { if (!pantalla.hidden) medir(); });
 
   $('gl-empezar').addEventListener('click', () => jugar(F.empezar));
+  window.akPrueba = () => { if (P) { P.rotos += P.bloques.length; P.bloques = []; } };   // para las capturas de prueba: salta a la pantalla siguiente
 })();
