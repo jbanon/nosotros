@@ -35,7 +35,7 @@ public class PingPong(IServiceScopeFactory scopes, ILogger<PingPong> log)
     readonly HashSet<int> guardadas = new();
 
     /// <summary>Castigos (de broma) para quien pierde: se sortea uno al acabar.</summary>
-    static readonly string[] Castigos =
+    public static readonly string[] Castigos =
     [
         "Quien pierde friega los cacharros de la cena 🍽️",
         "Quien pierde da un masaje de pies de cinco minutos 🦶",
@@ -46,6 +46,9 @@ public class PingPong(IServiceScopeFactory scopes, ILogger<PingPong> log)
         "Quien pierde lleva la manta y el chocolate al sofá 🍫",
         "Quien pierde tiene que decir «eres el mejor jugador del mundo» con voz de presentador 🎤",
     ];
+
+    /// <summary>Ya hay dos en la mesa y tú no eres ninguno.</summary>
+    public string? Ocupada(int yo) { lock (l) { Limpiar(); return sala.Count >= 2 && sala.All(c => c.J.Id != yo) ? string.Join(" y ", sala.Select(c => c.J.Nombre)) : null; } }
 
     /// <summary>Alguien espera en la sala y no eres tú (para el aviso en Juegos y Para ti).</summary>
     public string? EsperaPara(int yo)

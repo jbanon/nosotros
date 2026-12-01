@@ -1,0 +1,66 @@
+@page
+@model Love.Pages.Juegos.FlotaModel
+@{ ViewData["Title"] = "Hundir la flota"; }
+<div class="adviento dia" data-particulas="nieve">
+    <div class="cielo"></div>
+    <div class="particulas" id="particulas"></div>
+    <header class="adv-cab">
+        <a class="volver" href="/Juegos" aria-label="Volver">‹</a>
+        <div class="crece">
+            <p class="adv-sobre">Juegos · para dos móviles</p>
+            <h1>⚓ Hundir la flota</h1>
+        </div>
+        <button type="button" class="pp-mini fl-mudo" id="fl-mudo" aria-label="Sonido">🔊</button>
+    </header>
+    @if (Model.Ocupada != null)
+    {
+        <section class="adv-tarjeta cerrada-msg"><span class="grande">⚓</span><p class="msg">Ahora mismo están jugando @Model.Ocupada.</p><p class="suave2">Cuando acaben, la mesa queda libre.</p><a class="btn adv-btn" href="/Juegos">Volver a Juegos</a></section>
+    }
+    else
+    {
+    <section class="fl" id="fl" data-yo="@Model.MiId">
+        <div class="fl-cargando" id="fl-cargando">Conectando… 📡</div>
+        <!-- sala de espera -->
+        <div id="fl-sala" hidden>
+            <div class="pp-jugadores" id="fl-jugadores"></div>
+            <button type="button" class="btn pp-btn primario fl-ancho" id="fl-listo">¡Estoy listo!</button>
+            <p class="pp-estado" id="fl-estado-sala"></p>
+            <ul class="pp-reglas">
+                <li>Cada uno en su móvil, con esta página abierta. Primero colocáis vuestra flota y luego, ¡a disparar!</li>
+                <li>Flota navideña: 🛷 trineo (5), 🚢 barco turronero (4), 🚤 lancha croqueta (3), 🐾 submarino de Briska (3) y 🦆 patito de goma (2). No pueden tocarse.</li>
+                <li><b>Si tocas, repites.</b> Gana quien hunda antes toda la flota del otro.</li>
+                <li>Una vez por partida puedes usar el <b>olfato de Briska</b> 🐾: olfatea una zona de 3×3 y te dice cuántas casillas de barco hay (gasta el turno).</li>
+                <li>Y quien pierde… tiene castigo 😏</li>
+            </ul>
+        </div>
+        <!-- colocación -->
+        <div id="fl-colocar" hidden>
+            <p class="fl-titulo">Coloca tu flota</p>
+            <p class="fl-ayuda">Toca un barco para elegirlo: tócalo otra vez para girarlo, o toca otra casilla para llevarlo allí.</p>
+            <div class="fl-tablero mio grande" id="fl-tab-colocar"></div>
+            <div class="fl-botones">
+                <button type="button" class="btn pp-btn" id="fl-azar">🎲 Al azar</button>
+                <button type="button" class="btn pp-btn primario" id="fl-confirmar">¡Flota lista!</button>
+            </div>
+            <p class="pp-estado" id="fl-estado-colocar"></p>
+        </div>
+        <!-- batalla -->
+        <div id="fl-batalla" hidden>
+            <div class="fl-turno" id="fl-turno"></div>
+            <div class="fl-marcador" id="fl-marcador"></div>
+            <div class="fl-tablero suyo grande" id="fl-tab-suyo"></div>
+            <div class="fl-acciones">
+                <button type="button" class="fl-olfato" id="fl-olfato">🐾 Olfato de Briska</button>
+                <div class="pp-emojis fl-emojis" id="fl-emojis"><button type="button" data-e="😘">😘</button><button type="button" data-e="😂">😂</button><button type="button" data-e="😤">😤</button><button type="button" data-e="🔥">🔥</button></div>
+            </div>
+            <p class="fl-sub">Tu mar</p>
+            <div class="fl-tablero mio peque" id="fl-tab-mio"></div>
+        </div>
+        <div class="fl-aviso" id="fl-aviso" hidden></div>
+    </section>
+    }
+</div>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script src="/js/flota.js" asp-append-version="true"></script>
+}

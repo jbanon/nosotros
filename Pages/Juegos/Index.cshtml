@@ -4,6 +4,7 @@
 @inject Love.Services.LineaArte Linea
 @inject Love.Services.LineaHistoria Historia
 @inject Love.Services.PingPong PingPong
+@inject Love.Services.Flota Flota
 @{
     ViewData["Title"] = "Juegos";
     var yo = int.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
@@ -54,6 +55,14 @@
     <div class="jg-texto">
         <h2>Ping pong navideño @if (ppEspera != null) { <span class="jg-badge">¡te espera!</span> }</h2>
         <p>@(ppEspera != null ? $"{ppEspera} te espera en la mesa. ¡Coge el móvil!" : "Cada uno en su móvil. Con efecto, bola de fuego… y cacas de Briska para pringar la pala del otro 💩")</p>
+    </div>
+</a>
+@{ var flEspera = Flota.EsperaPara(yo); }
+<a class="jg-tarjeta jg-duelo jg-flota" href="/Juegos/Flota">
+    <div class="jg-vista" aria-hidden="true">⚓</div>
+    <div class="jg-texto">
+        <h2>Hundir la flota @if (flEspera != null) { <span class="jg-badge">¡te espera!</span> } else { <span class="jg-badge">nuevo</span> }</h2>
+        <p>@(flEspera != null ? $"{flEspera} te espera con su flota. ¡A los cañones!" : "Cada uno en su móvil: trineo, barco turronero, patito de goma… y el olfato de Briska para encontrarlos.")</p>
     </div>
 </a>
 <a class="jg-tarjeta jg-duelo" href="/Juegos/Duelo">

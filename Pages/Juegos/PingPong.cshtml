@@ -11,6 +11,12 @@
             <h1>🏓 Ping pong navideño</h1>
         </div>
     </header>
+    @if (Model.Ocupada != null)
+    {
+        <section class="adv-tarjeta cerrada-msg"><span class="grande">🏓</span><p class="msg">Ahora mismo están jugando @Model.Ocupada.</p><p class="suave2">Cuando acaben, la mesa queda libre.</p><a class="btn adv-btn" href="/Juegos">Volver a Juegos</a></section>
+    }
+    else
+    {
     <section class="pp-sala" id="pp-sala" data-yo="@Model.MiId">
         <div class="pp-jugadores" id="pp-jugadores"><p class="suave2">Conectando…</p></div>
         <p class="pp-historico" id="pp-historico" hidden></p>
@@ -23,6 +29,7 @@
             <li>Manda emojis para picar al otro. Gana quien llegue antes a <b>7 puntos</b>. Y quien pierde… tiene castigo.</li>
         </ul>
     </section>
+    }
 </div>
 <div class="pp-pantalla" id="pp-pantalla" hidden>
     <canvas id="pp-canvas"></canvas>

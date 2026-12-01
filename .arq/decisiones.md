@@ -552,3 +552,13 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   `tools/briskas/taller.js`), en WebP de 280 px (~20 KB cada una). Javier pidió que sean graciosas y bonitas, y una
   Briskageko porque les encantan las salamandras. Orden de desbloqueo: cachas, geko, filósofa, leona, astronauta,
   sirena, superheroína; luego (2026-12-01) axolote, reno, unicornio, chef, pirata y bailarina.
+
+## Hundir la flota (Javier, 2026-12-01)
+- Para dos móviles (`/Juegos/Flota`), mismo canal SSE + POST que el ping pong, pero aquí **el servidor es el árbitro**
+  (`Services/Flota.cs`): guarda los dos tableros, valida colocación y disparos y manda a cada uno solo su vista
+  (nadie puede ver los barcos del otro). Recargar la página no rompe la partida.
+- Tablero 10x10; flota navideña: trineo 5, barco turronero 4, lancha croqueta 3, submarino de Briska 3, patito de goma 2;
+  los barcos no se tocan. Colocación al azar y luego tocar para elegir/girar/mover. **Si tocas, repites.**
+- **Olfato de Briska** (1 por partida): cuenta las casillas de barco sin tocar en un 3x3 y pasa el turno.
+- Emojis, frases, castigo sorteado (lista común con el ping pong) e histórico por pareja (`Config["flota:{a}-{b}"]`).
+- Una sola mesa: si ya hay dos jugando, el tercero ve «Ahora mismo están jugando…» (también en el ping pong).

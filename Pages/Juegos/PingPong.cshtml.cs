@@ -13,7 +13,8 @@ public class PingPongModel(Services.PingPong pp) : PageModel
     Services.PingPong.Jugador Yo => new(int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!), User.FindFirstValue(ClaimTypes.Name) ?? "Alguien");
     public int MiId => Yo.Id;
 
-    public void OnGet() => ViewData["Tema"] = "navidad";
+    public string? Ocupada { get; set; }
+    public void OnGet() { ViewData["Tema"] = "navidad"; Ocupada = pp.Ocupada(Yo.Id); }
 
     /// <summary>Canal SSE: lo que manda el otro jugador y los avisos de la sala. Latido cada 15 s para que nginx no lo corte.</summary>
     public async Task<IActionResult> OnGetCanal(CancellationToken ct)

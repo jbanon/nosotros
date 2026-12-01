@@ -1795,3 +1795,67 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .bq-incognita { width: 72px; height: 72px; display: grid; place-items: center; font-size: 2.6rem; font-weight: 900; color: rgba(255,255,255,.35); border-radius: 50%; background: rgba(255,255,255,.06); }
 .bq-dado { font-size: 5rem; line-height: 1; margin: 10px auto; color: #fff; text-shadow: 0 0 18px rgba(253,224,71,.8); transition: transform .08s; display: inline-block; }
 .bq-dado.quieto { font-size: 4rem; opacity: .9; }
+
+/* ---------- Hundir la flota (js/flota.js) ---------- */
+.fl { position: relative; background: radial-gradient(120% 85% at 50% 0%, #0e7490 0%, #164e63 50%, #082f49 100%); color: #fff; border-radius: 26px; padding: 18px 12px 20px; margin-bottom: 14px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.14); text-align: center; overflow: hidden; }
+.fl-mudo { margin-left: auto; }
+.fl-cargando { padding: 30px 0; opacity: .85; }
+.fl-ancho { width: 100%; max-width: 300px; }
+.fl-titulo { font-size: 1.3rem; font-weight: 900; margin: 0 0 4px; }
+.fl-ayuda, .fl-sub { font-size: .85rem; opacity: .85; margin: 0 0 10px; }
+.fl-sub { margin: 14px 0 6px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; font-size: .72rem; }
+.fl-botones { display: flex; gap: 10px; justify-content: center; margin-top: 12px; }
+.fl-tablero { display: grid; grid-template-columns: 16px repeat(10, 1fr); gap: 2px; margin: 0 auto; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.fl-tablero.grande { max-width: 380px; }
+.fl-tablero.peque { max-width: 230px; grid-template-columns: 10px repeat(10, 1fr); gap: 1px; }
+.fl-tablero.peque .fl-et { font-size: .5rem; }
+.fl-et, .fl-esq { font-size: .62rem; font-weight: 800; opacity: .6; display: grid; place-items: center; }
+.fl-c { position: relative; aspect-ratio: 1; border: 0; padding: 0; border-radius: 4px; background: linear-gradient(160deg, rgba(56,189,248,.35), rgba(14,116,144,.55)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+  font-size: clamp(.7rem, 4vw, 1.1rem); line-height: 1; display: grid; place-items: center; color: #fff; -webkit-tap-highlight-color: transparent; }
+.fl-tablero.peque .fl-c { font-size: .6rem; border-radius: 2px; }
+.fl-tablero.suyo.activo .fl-c:not(.agua):not(.tocado):not(.hundido) { cursor: crosshair; }
+.fl-tablero.suyo.activo { filter: drop-shadow(0 0 10px rgba(250,204,21,.45)); }
+.fl-tablero.suyo.olfateando .fl-c:hover, .fl-tablero.suyo.olfateando .fl-c:active { box-shadow: 0 0 0 3px #fbbf24; }
+.fl-tablero.bloqueado { opacity: .75; }
+.fl-c.barco { background: linear-gradient(180deg, #e2e8f0, #94a3b8); box-shadow: inset 0 0 0 2px #1e293b; color: #111; }
+.fl-c.barco.h.ini { border-radius: 10px 3px 3px 10px; } .fl-c.barco.h.fin { border-radius: 3px 10px 10px 3px; }
+.fl-c.barco.v.ini { border-radius: 10px 10px 3px 3px; } .fl-c.barco.v.fin { border-radius: 3px 3px 10px 10px; }
+.fl-c.barco.sel { background: linear-gradient(180deg, #fef08a, #f59e0b); box-shadow: inset 0 0 0 2px #78350f, 0 0 10px #fbbf24; }
+.fl-c.barco.tocado { background: linear-gradient(180deg, #fca5a5, #b91c1c); }
+.fl-c.barco.hundido, .fl-c.hundido { background: linear-gradient(180deg, #7f1d1d, #450a0a); box-shadow: inset 0 0 0 2px #fca5a5; }
+.fl-c.tocado { background: linear-gradient(180deg, #fb923c, #c2410c); }
+.fl-c.revelado { background: linear-gradient(180deg, #cbd5e1, #64748b); opacity: .8; }
+.fl-c.agua { background: rgba(8,47,73,.65); }
+.fl-c.agua i { width: 30%; height: 30%; border-radius: 50%; background: #bae6fd; opacity: .8; }
+.fl-c.zona { box-shadow: inset 0 0 0 1px rgba(251,191,36,.55); }
+.fl-c.olfato { background: rgba(251,191,36,.35); box-shadow: inset 0 0 0 2px #fbbf24; }
+.fl-c.olfato b { font-size: .9rem; color: #fde68a; }
+.fl-c.olfateado { background: rgba(251,191,36,.25); }
+.fl-c.mal { animation: sq-temblor .4s; background: #b91c1c; }
+.fl-c.apuntado { animation: fl-apunta .5s ease-in-out infinite alternate; }
+@keyframes fl-apunta { to { box-shadow: inset 0 0 0 3px #fde047; } }
+.fl-c.fx-agua::after, .fl-c.fx-tocado::after, .fl-c.fx-hundido::after { content: ''; position: absolute; inset: -60%; border-radius: 50%; pointer-events: none; animation: fl-onda .8s ease-out forwards; }
+.fl-c.fx-agua::after { border: 3px solid #bae6fd; }
+.fl-c.fx-tocado::after { background: radial-gradient(circle, #fde047 0%, #f97316 40%, transparent 70%); }
+.fl-c.fx-hundido::after { background: radial-gradient(circle, #fff 0%, #f97316 35%, #b91c1c 55%, transparent 72%); inset: -120%; }
+@keyframes fl-onda { from { transform: scale(.2); opacity: 1; } to { transform: scale(1.2); opacity: 0; } }
+.fl-turno { margin: 0 auto 8px; padding: 10px 14px; border-radius: 16px; font-weight: 900; font-size: 1.05rem; max-width: 380px; }
+.fl-turno.mio { background: linear-gradient(180deg, #fde047, #f59e0b); color: #3b0a0a; animation: mi-late 1.4s ease-in-out infinite; }
+.fl-turno.suyo { background: rgba(0,0,0,.25); }
+.fl-turno.fin { background: rgba(253,224,71,.2); }
+.fl-marcador { display: flex; justify-content: space-between; max-width: 380px; margin: 0 auto 8px; font-size: .82rem; opacity: .95; }
+.fl-marcador b { color: #fde047; font-size: 1rem; }
+.fl-acciones { display: flex; align-items: center; justify-content: space-between; gap: 8px; max-width: 380px; margin: 10px auto 0; }
+.fl-olfato { border: 0; border-radius: 999px; padding: 10px 14px; font-weight: 800; background: rgba(251,191,36,.2); color: #fde68a; box-shadow: inset 0 0 0 2px rgba(251,191,36,.6); }
+.fl-olfato.activo { background: #fbbf24; color: #451a03; }
+.fl-olfato:disabled { opacity: .45; }
+.fl-emojis { position: static; }
+.fl-emojis button { width: 40px; height: 40px; font-size: 1.2rem; }
+.fl-aviso { position: absolute; z-index: 5; left: 12px; right: 12px; top: 40%; transform: translateY(-50%); background: rgba(8,20,40,.94); border-radius: 20px; padding: 18px 16px; box-shadow: 0 20px 60px rgba(0,0,0,.5); animation: sq-aparece .3s ease-out; }
+.fl-aviso[hidden] { display: none; }
+.fl-aviso p { margin: 0 0 8px; }
+.fl-frase { position: absolute; z-index: 4; left: 50%; top: 92px; transform: translateX(-50%); white-space: nowrap; background: rgba(15,23,42,.9); padding: 8px 14px; border-radius: 999px; font-weight: 800; font-size: .92rem; animation: fl-frase 2.2s ease-out forwards; pointer-events: none; }
+@keyframes fl-frase { 0% { opacity: 0; transform: translate(-50%, 10px) scale(.8); } 12% { opacity: 1; transform: translate(-50%, 0) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -14px); } }
+.fl-vuela { position: fixed; z-index: 70; }
+.fl-vuela.mio { bottom: 120px; } .fl-vuela.suyo { top: 80px; }
