@@ -167,4 +167,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-01 | Code review de lo de hoy: vista previa del misterio sin orden para Javi, sala del ping pong que no se queda colgada, migraciones de los días 5 y 13 una sola vez, guardado del rasca y de los récords con reintentos, sin gancho de trampa en el Arkanoid | 8dd8fb2 |
 | 2026-12-01 | Bloques: Aventura (las 3 pantallas seguidas, premios de BriskaBird 🦴🍪❤️), pantallas sueltas, pantalla 3 «El regalo de Briska» (plata de 2 golpes, oro irrompible) y Salón de la BriskaFama con dado (solo un 6 desbloquea Briska) | a47f845 |
 | 2026-12-01 | Salón de la BriskaFama: 7 Briskas dibujadas (cachas, geko, filósofa, leona, astronauta, sirena, superheroína) con la cabeza de BriskaBird y cuerpos en SVG | 0d0038c |
-| 2026-12-01 | Salón de la BriskaFama: 6 Briskas más (axolote, reno, unicornio, chef, pirata, bailarina); 13 en total | (este) |
+| 2026-12-01 | Salón de la BriskaFama: 6 Briskas más (axolote, reno, unicornio, chef, pirata, bailarina); 13 en total | 9889ea3 |
