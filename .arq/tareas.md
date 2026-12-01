@@ -169,4 +169,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-01 | Salón de la BriskaFama: 7 Briskas dibujadas (cachas, geko, filósofa, leona, astronauta, sirena, superheroína) con la cabeza de BriskaBird y cuerpos en SVG | 0d0038c |
 | 2026-12-01 | Salón de la BriskaFama: 6 Briskas más (axolote, reno, unicornio, chef, pirata, bailarina); 13 en total | 9889ea3 |
 | 2026-12-01 | Briskas rehechas como BriskaBird: sin cuello (cabeza apoyada en cuerpo redondo), sombreado, nada recortado y WebP sin pérdida a 460 px | 6d79c49 |
-| 2026-12-01 | Hundir la flota para dos móviles (servidor árbitro, flota navideña, si tocas repites, olfato de Briska, frases, castigo e histórico); aviso de «sala ocupada» en flota y ping pong | (este) |
+| 2026-12-01 | Hundir la flota para dos móviles (servidor árbitro, flota navideña, si tocas repites, olfato de Briska, frases, castigo e histórico); aviso de «sala ocupada» en flota y ping pong | f9fafbf |
