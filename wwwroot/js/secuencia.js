@@ -176,24 +176,31 @@
     for (let k = 0; k < 2; k++) { celdas[buena].classList.add('era'); await espera(330); celdas[buena].classList.remove('era'); await espera(200); }
     const puntos = nivel - 1;
     const nuevo = puntos > record && puntos > 0;
-    if (nuevo) { record = puntos; if (adviento) batidos++; }
+    let sinGuardar = false;
     if (adviento && nuevo) {
-      if (admin) try { sessionStorage.setItem(claveAdmin, JSON.stringify({ record, batidos })); } catch { }
+      if (admin) { record = puntos; batidos++; try { sessionStorage.setItem(claveAdmin, JSON.stringify({ record, batidos })); } catch { } }
       else {
-        try {
-          const r = await fetch(D.url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value || '' },
-            body: JSON.stringify({ nivel: puntos }),
-          });
-          if (r.ok) { const j = await r.json(); record = j.record; batidos = j.batidos; }
-        } catch { }
+        // Lo cuenta el servidor: si no se puede guardar, no se da por batido
+        sinGuardar = true;
+        for (let k = 0; k < 3 && sinGuardar; k++) {
+          try {
+            const r = await fetch(D.url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value || '' },
+              body: JSON.stringify({ nivel: puntos }),
+            });
+            if (r.ok) { const j = await r.json(); record = j.record; batidos = j.batidos; sinGuardar = false; }
+          } catch { }
+          if (sinGuardar) await espera(1200);
+        }
       }
     } else if (nuevo) {
+      record = puntos;
       try { localStorage.setItem(claveLocal, record); } catch { }
     }
     pintaMarcador();
-    mostrarFin(puntos, nuevo);
+    mostrarFin(puntos, nuevo && !sinGuardar);
+    if (sinGuardar) sub.textContent = 'No se ha podido guardar el récord (¿sin cobertura?). Vuelve a intentarlo.';
   }
 
   function mostrarFin(puntos, nuevo) {

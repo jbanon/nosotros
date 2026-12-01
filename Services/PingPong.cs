@@ -57,7 +57,17 @@ public class PingPong(IServiceScopeFactory scopes, ILogger<PingPong> log)
         }
     }
 
-    void Limpiar() => sala.RemoveAll(c => DateTime.UtcNow - c.Visto > TimeSpan.FromSeconds(45));
+    /// <summary>Echa a quien lleva 45 s sin dar señales (conexión colgada) y, si estaban jugando, anula la partida.</summary>
+    void Limpiar()
+    {
+        var viejos = sala.Where(c => DateTime.UtcNow - c.Visto > TimeSpan.FromSeconds(45)).ToList();
+        if (viejos.Count == 0) return;
+        foreach (var c in viejos) { sala.Remove(c); c.Canal.Writer.TryComplete(); }
+        if (jugando) foreach (var x in sala) Enviar(x, new { tipo = "seFue", nombre = viejos[0].J.Nombre });
+        jugando = false;
+        foreach (var x in sala) x.Listo = false;
+        EnviarSala();
+    }
 
     static string Msg(object o) => JsonSerializer.Serialize(o);
     void Enviar(Conexion c, object o) => c.Canal.Writer.TryWrite(Msg(o));

@@ -20,11 +20,11 @@ public class IndexModel(MensajeService mensajes, ConfigService config, AppDb db,
     public int NumLecturas { get; set; }
     public string Saludo { get; set; } = "";
     public bool Preview { get; set; }
-    /// <summary>Texto del aviso del calendario de adviento (null si no toca mostrarlo).</summary>
     /// <summary>El caso de la estrella robada: texto del aviso (null = no se enseña) y si hay capítulo nuevo.</summary>
     public string? MisterioAviso { get; set; }
     public string? MisterioSub { get; set; }
     public bool MisterioNuevo { get; set; }
+    /// <summary>Texto del aviso del calendario de adviento (null si no toca mostrarlo).</summary>
     public string? Adviento { get; set; }
     public string? AdvientoSub { get; set; }
     public bool AdvientoEnlace { get; set; }

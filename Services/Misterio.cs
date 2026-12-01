@@ -85,7 +85,7 @@ public class Misterio(AppDb db, IWebHostEnvironment env)
         return Publicados(hoy).FirstOrDefault(c => !Hecho(e, c));
     }
 
-    public Task<string> Carta() => db.Configs.Where(c => c.Clave == ClaveCarta).Select(c => c.Valor).FirstOrDefaultAsync().ContinueWith(t => t.Result ?? "");
+    public async Task<string> Carta() => await db.Configs.Where(c => c.Clave == ClaveCarta).Select(c => c.Valor).FirstOrDefaultAsync() ?? "";
 
     /// <summary>Mini-vales canjeados (para el aviso de Admin).</summary>
     public async Task<List<(string Texto, DateTime Cuando)>> Canjes()

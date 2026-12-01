@@ -299,7 +299,8 @@ public class SeedService(AppDb db, IWebHostEnvironment env, IConfiguration cfg, 
             log.LogInformation("Adviento: día 18 pasa a ser el mini comecocos");
         }
         // 2026-12-01: el día 13 pasa a ser las Bolas de Navidad (el Arkanoid ya lo ha jugado en Juegos); conserva la letra.
-        var b13 = await db.Adviento.FirstOrDefaultAsync(x => x.Anio == 2026 && x.Dia == 13 && x.Tipo == TipoCasilla.Arkanoid && x.ResueltaEl == null);
+        var b13 = await Hecha("migr:dia13-bolas") ? null : await db.Adviento.FirstOrDefaultAsync(x => x.Anio == 2026 && x.Dia == 13 && x.Tipo == TipoCasilla.Arkanoid && x.ResueltaEl == null);
+        await Marcar("migr:dia13-bolas");
         if (b13 != null && (await LeerSeedAdviento())?.Casillas.FirstOrDefault(x => x.Dia == 13) is { Tipo: TipoCasilla.Bolas } n13)
         {
             b13.Tipo = TipoCasilla.Bolas; b13.Titulo = n13.Titulo; b13.Intro = n13.Intro; b13.Datos = n13.Datos; b13.Estado = null; b13.Pistas = 0;
@@ -308,7 +309,8 @@ public class SeedService(AppDb db, IWebHostEnvironment env, IConfiguration cfg, 
         }
         // 2026-12-01: el vale del día 5 hay que ganárselo con el juego de la secuencia (batir el récord 5 veces).
         // Se añade "secuencia" a sus datos; la intro solo cambia si sigue siendo la original (no se pisa lo editado en Admin).
-        var v5 = await db.Adviento.FirstOrDefaultAsync(x => x.Anio == 2026 && x.Dia == 5 && x.Tipo == TipoCasilla.Vale && !x.Datos.Contains("secuencia"));
+        var v5 = await Hecha("migr:dia5-secuencia") ? null : await db.Adviento.FirstOrDefaultAsync(x => x.Anio == 2026 && x.Dia == 5 && x.Tipo == TipoCasilla.Vale && x.CanjeadoEl == null && !x.Datos.Contains("secuencia"));
+        await Marcar("migr:dia5-secuencia");
         if (v5 != null)
         {
             var datos = AdvientoService.Json(v5) as System.Text.Json.Nodes.JsonObject ?? new System.Text.Json.Nodes.JsonObject();
@@ -318,6 +320,15 @@ public class SeedService(AppDb db, IWebHostEnvironment env, IConfiguration cfg, 
             await db.SaveChangesAsync();
             log.LogInformation("Adviento: el vale del día 5 se gana con el juego de la secuencia");
         }
+    }
+
+    /// <summary>Migraciones de contenido que solo deben aplicarse una vez (marca en Config).</summary>
+    async Task<bool> Hecha(string clave) => await db.Configs.FindAsync(clave) != null;
+    async Task Marcar(string clave)
+    {
+        if (await db.Configs.FindAsync(clave) != null) return;
+        db.Configs.Add(new Config { Clave = clave, Valor = DateTime.UtcNow.ToString("o") });
+        await db.SaveChangesAsync();
     }
 
     /// <summary>La app empieza en noviembre de 2026: los meses anteriores quedan en blanco (sin fijos automáticos).</summary>

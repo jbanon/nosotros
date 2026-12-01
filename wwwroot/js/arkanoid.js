@@ -501,5 +501,4 @@
   window.addEventListener('resize', () => { if (!pantalla.hidden) medir(); });
 
   $('gl-empezar').addEventListener('click', () => jugar(F.empezar));
-  window.akPrueba = () => { if (P) { P.rotos += P.bloques.length; P.bloques = []; } };   // para las capturas de prueba: salta a la pantalla siguiente
 })();

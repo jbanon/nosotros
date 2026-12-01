@@ -75,8 +75,8 @@ public class IndexModel(Services.Misterio misterio) : PageModel
         var pub = misterio.Publicados(Hoy);
         var c = pub.FirstOrDefault(x => x.N == n);
         if (c == null) return null;
-        // En orden: los anteriores tienen que estar terminados
-        return pub.Where(x => x.N < n).All(x => Services.Misterio.Hecho(e, x)) ? c : null;
+        // En orden: los anteriores tienen que estar terminados (Javi, en la vista previa sin guardar, puede con todos)
+        return EsAdmin || pub.Where(x => x.N < n).All(x => Services.Misterio.Hecho(e, x)) ? c : null;
     }
 
     public async Task<IActionResult> OnPostElegir([FromBody] PeticionMisterio p, DateOnly? fecha)

@@ -203,7 +203,9 @@
       const res = R.querySelector('.mi-resultado');
       setTimeout(() => { res.hidden = false; res.classList.add('aparece'); }, 500);
       if (c.extra?.tipo === 'vale') { confeti(); const v = R.querySelector('.mi-extra.vale'); v.insertAdjacentHTML('beforeend', '<button type="button" class="mi-canjear">Canjear</button>'); v.querySelector('.mi-canjear').addEventListener('click', () => canjear(c)); }
-      try { await post('Rascar', { n: c.n }); } catch { }
+      let guardado = false;
+      for (let k = 0; k < 4 && !guardado; k++) { try { await post('Rascar', { n: c.n }); guardado = true; } catch { await new Promise(r => setTimeout(r, 1500)); } }
+      if (!guardado) { c.rascado = false; alert('No se ha podido guardar el rasca (¿sin cobertura?). Recarga la página cuando tengas conexión.'); return; }
       pintaLinea();
       setTimeout(() => { if (c.n === actual) { const art = R.querySelector('.mi-hoja'); const sig = caps.find(k => k.n === c.n + 1); art.insertAdjacentHTML('afterend', sig ? `<button type="button" class="btn mi-btn" id="mi-sig">Siguiente capítulo ›</button>` : D.siguiente ? `<p class="mi-proximo">🕵️‍♀️ El capítulo ${D.siguiente.n} llega el <b>${fechaLarga(D.siguiente.fecha)}</b>. Pista apuntada en tu cuaderno.</p>` : ''); R.querySelector('#mi-sig')?.addEventListener('click', () => { actual = c.n + 1; pintaLinea(); pintaCaso(); window.scrollTo({ top: 0, behavior: 'smooth' }); }); } }, 900);
     }
