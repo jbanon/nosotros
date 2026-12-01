@@ -1,4 +1,4 @@
-Salón de la BriskaFama: una imagen WebP (o PNG) por Briska, con fondo transparente (420x460). Las 13 primeras las dibujó Claude:
+Salón de la BriskaFama: una imagen WebP (o PNG) por Briska, con fondo transparente (460 de ancho, WebP sin pérdida). Las 13 primeras las dibujó Claude:
 cabeza recortada de briskabird.png + cuerpo en SVG, montadas en Chromium. Se pueden sustituir por otras con el mismo nombre.
 Nombre del fichero = id de Services/Briskas.cs: cachas.webp, geko.webp, filosofa.webp, leona.webp, astronauta.webp, sirena.webp, superheroina.webp, axolote.webp, reno.webp, unicornio.webp, chef.webp, pirata.webp, bailarina.webp
 Mientras no exista la imagen, en el salón sale una silueta con «Javi la está dibujando».

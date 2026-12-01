@@ -26,19 +26,20 @@ const defs = `<defs>
 
 const BRISKAS = {
   cachas: {
+    color: `${PIEL}`,
     detras: `
       <!-- brazos sacando bíceps -->
       <path d="M118,262 C80,250 48,262 40,292 C36,312 60,320 82,306 C100,296 116,290 128,292 Z" fill="${PIEL}" ${L}/>
       <path d="M44,296 C30,260 28,222 40,196 L74,200 C72,232 76,262 84,292 Z" fill="${PIEL}" ${L}/>
-      <ellipse cx="66" cy="262" rx="30" ry="22" fill="${PIEL2}" opacity=".9"/>
+      <path d="M48,252 C58,242 78,242 88,252" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="6" stroke-linecap="round"/>
       ${pata(56, 190, 24, -10)}
       <path d="M302,262 C340,250 372,262 380,292 C384,312 360,320 338,306 C320,296 304,290 292,292 Z" fill="${PIEL}" ${L}/>
       <path d="M376,296 C390,260 392,222 380,196 L346,200 C348,232 344,262 336,292 Z" fill="${PIEL}" ${L}/>
-      <ellipse cx="354" cy="262" rx="30" ry="22" fill="${PIEL2}" opacity=".9"/>
+      <path d="M332,252 C342,242 362,242 372,252" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="6" stroke-linecap="round"/>
       <!-- pesa de croquetas en la pata derecha -->
-      <rect x="318" y="181" width="96" height="9" rx="4" fill="#9ca3af" ${L4}/>
+      <rect x="318" y="181" width="80" height="9" rx="4" fill="#9ca3af" ${L4}/>
       <ellipse cx="322" cy="185" rx="15" ry="26" fill="url(#croqueta)" ${L4}/>
-      <ellipse cx="408" cy="185" rx="15" ry="26" fill="url(#croqueta)" ${L4}/>
+      <ellipse cx="394" cy="185" rx="15" ry="26" fill="url(#croqueta)" ${L4}/>
       ${pata(364, 190, 24, 10)}
       <!-- piernas y pies -->
       <path d="M170,400 L162,440 M250,400 L258,440" stroke="${PIEL}" stroke-width="34" stroke-linecap="round"/>
@@ -54,6 +55,7 @@ const BRISKAS = {
       <path d="M30,140 q-8,14 0,20 q8,-6 0,-20 Z M392,120 q-8,14 0,20 q8,-6 0,-20 Z" fill="#7dd3fc" ${L4}/>`,
   },
   geko: {
+    color: `#84cc16`,
     detras: `
       <!-- cola en espiral -->
       <path d="M250,420 C320,450 390,430 396,380 C402,336 360,318 336,338 C318,354 330,380 352,376" fill="none" stroke="#151515" stroke-width="40" stroke-linecap="round"/>
@@ -73,12 +75,13 @@ const BRISKAS = {
       <path d="M392,250 C370,240 380,214 360,206 C344,200 340,218 326,214" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="4 6"/>
       <g transform="translate(398,252)"><ellipse cx="-6" cy="-9" rx="9" ry="6" fill="#e0f2fe" opacity=".9" ${L4}/><ellipse cx="6" cy="-9" rx="9" ry="6" fill="#e0f2fe" opacity=".9" ${L4}/><ellipse cx="0" cy="0" rx="8" ry="10" fill="#334155" ${L4}/><circle cx="-3" cy="-4" r="2" fill="#ef4444"/><circle cx="3" cy="-4" r="2" fill="#ef4444"/></g>
       <!-- cuerpo con barriga y manchas -->
-      <ellipse cx="210" cy="362" rx="88" ry="76" fill="url(#verde)" ${L}/>
-      <ellipse cx="210" cy="378" rx="54" ry="52" fill="#fef08a" opacity=".9"/>
+      <ellipse cx="210" cy="350" rx="100" ry="96" fill="url(#verde)" ${L}/>
+      <ellipse cx="216" cy="372" rx="60" ry="62" fill="#fef08a" opacity=".9"/>
       <path d="M180,350 h60 M176,372 h68 M182,394 h56" stroke="#eab308" stroke-width="3" opacity=".6" stroke-linecap="round"/>
       <circle cx="140" cy="340" r="9" fill="#f97316"/><circle cx="282" cy="352" r="10" fill="#f97316"/><circle cx="150" cy="398" r="7" fill="#f97316"/><circle cx="276" cy="400" r="7" fill="#f97316"/>`,
   },
   filosofa: {
+    color: `#eef2f7`,
     detras: `
       <!-- pies con sandalias -->
       ${pata(170, 444, 21)} ${pata(250, 444, 21)}
@@ -107,17 +110,20 @@ const BRISKAS = {
       <circle cx="356" cy="40" r="6" fill="#fff" ${L4}/><circle cx="374" cy="22" r="9" fill="#fff" ${L4}/>`,
   },
   leona: {
-    detras: `
+    color: `#e7b66e`,
+    pelo: `
       <!-- melena -->
       <path d="${(() => { let d = ''; const cx = 212, cy = 150, n = 20; for (let i = 0; i <= n * 2; i++) { const a = i / (n * 2) * Math.PI * 2, r = i % 2 ? 150 : 196; d += (i ? 'L' : 'M') + (cx + Math.cos(a) * r).toFixed(1) + ',' + (cy + Math.sin(a) * r * 0.92).toFixed(1); } return d + 'Z'; })()}" fill="url(#melena)" ${L}/>
       <circle cx="212" cy="150" r="140" fill="#d97706" opacity=".55"/>
+`,
+    detras: `
       <!-- cola con borla -->
       <path d="M290,420 C350,430 380,380 372,330" fill="none" stroke="#151515" stroke-width="22" stroke-linecap="round"/>
       <path d="M290,420 C350,430 380,380 372,330" fill="none" stroke="#e0b067" stroke-width="12" stroke-linecap="round"/>
       <path d="M372,300 C392,306 398,326 384,338 C372,346 356,340 358,326 C356,312 362,302 372,300 Z" fill="#92400e" ${L4}/>
       <!-- cuerpo sentado -->
-      <ellipse cx="212" cy="370" rx="98" ry="80" fill="url(#leon)" ${L}/>
-      <ellipse cx="212" cy="388" rx="52" ry="50" fill="#fbe3b5" opacity=".9"/>
+      <ellipse cx="212" cy="356" rx="104" ry="96" fill="url(#leon)" ${L}/>
+      <ellipse cx="218" cy="380" rx="58" ry="60" fill="#fbe3b5" opacity=".9"/>
       <path d="M168,380 L164,440 M256,380 L260,440" stroke="#151515" stroke-width="40" stroke-linecap="round"/>
       <path d="M168,380 L164,440 M256,380 L260,440" stroke="#e7b66e" stroke-width="28" stroke-linecap="round"/>
       <g fill="#e7b66e" ${L4}><ellipse cx="160" cy="446" rx="24" ry="14"/><ellipse cx="264" cy="446" rx="24" ry="14"/></g>
@@ -125,6 +131,7 @@ const BRISKAS = {
     delante: `<g transform="rotate(18 340 40)"><path d="M306,56 L312,22 L328,42 L340,14 L352,42 L368,22 L374,56 Z" fill="url(#oro)" ${L4}/><circle cx="340" cy="44" r="5" fill="#ef4444"/><circle cx="320" cy="48" r="3.5" fill="#3b82f6"/><circle cx="360" cy="48" r="3.5" fill="#3b82f6"/></g>`,
   },
   astronauta: {
+    color: `#f1f5f9`,
     detras: `
       <!-- mochila -->
       <rect x="104" y="248" width="212" height="170" rx="26" fill="#9ca3af" ${L}/>
@@ -150,12 +157,13 @@ const BRISKAS = {
       <path d="M30,60 l5,12 l12,5 l-12,5 l-5,12 l-5,-12 l-12,-5 l12,-5 Z M396,300 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z" fill="#fde047"/>`,
     delante: `
       <!-- casco de cristal y cuello -->
-      <ellipse cx="210" cy="146" rx="176" ry="168" fill="url(#cristal)" stroke="#e5e7eb" stroke-width="10"/>
-      <ellipse cx="210" cy="146" rx="176" ry="168" fill="none" stroke="#151515" stroke-width="3"/>
+      <ellipse cx="210" cy="142" rx="176" ry="156" fill="url(#cristal)" stroke="#e5e7eb" stroke-width="10"/>
+      <ellipse cx="210" cy="142" rx="176" ry="156" fill="none" stroke="#151515" stroke-width="3"/>
       <path d="M90,80 C110,44 150,22 196,16" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/>
-      <ellipse cx="210" cy="288" rx="112" ry="22" fill="#d1d5db" ${L}/>`,
+      <path d="M96,282 C130,306 290,306 324,282 L320,300 C286,322 134,322 100,300 Z" fill="#d1d5db" ${L}/>`,
   },
   sirena: {
+    color: `${PIEL}`,
     detras: `
       <!-- burbujas -->
       <circle cx="44" cy="120" r="10" fill="#bae6fd" ${L4} opacity=".9"/><circle cx="30" cy="160" r="6" fill="#bae6fd" ${L4}/><circle cx="390" cy="90" r="8" fill="#bae6fd" ${L4}/>
@@ -179,6 +187,7 @@ const BRISKAS = {
       <path d="M96,400 l8,-20 l8,20 l20,2 l-16,12 l6,20 l-18,-12 l-18,12 l6,-20 l-16,-12 Z" fill="#fb923c" ${L4}/>`,
   },
   superheroina: {
+    color: `#2563eb`,
     detras: `
       <!-- capa -->
       <path d="M128,258 C90,330 50,400 30,450 C80,436 110,452 150,440 C190,452 230,440 270,452 C310,440 350,456 400,440 C380,390 340,320 292,258 Z" fill="url(#rojo)" ${L}/>
@@ -204,34 +213,40 @@ const BRISKAS = {
   },
 
   axolote: {
-    detras: `
+    color: `#f9a8d4`,
+    pelo: `
       <!-- branquias de axolote a los lados -->
       ${[0, 1, 2].map(k => { const y = 96 + k * 42; return `<path d="M108,${y + 14} C80,${y} 56,${y + 8} 30,${y - 10 + k * 6}" fill="none" stroke="#151515" stroke-width="20" stroke-linecap="round"/><path d="M108,${y + 14} C80,${y} 56,${y + 8} 30,${y - 10 + k * 6}" fill="none" stroke="#f472b6" stroke-width="10" stroke-linecap="round"/>${[[82, y + 4], [62, y + 4], [44, y - 2 + k * 3]].map(([x, yy]) => `<circle cx="${x}" cy="${yy - 9}" r="7" fill="#ec4899" ${L4}/><circle cx="${x + 4}" cy="${yy + 9}" r="6" fill="#ec4899" ${L4}/>`).join('')}`; }).join('')}
       ${[0, 1, 2].map(k => { const y = 36 + k * 38; return `<path d="M330,${y + 16} C356,${y} 378,${y + 6} 404,${y - 8 + k * 6}" fill="none" stroke="#151515" stroke-width="20" stroke-linecap="round"/><path d="M330,${y + 16} C356,${y} 378,${y + 6} 404,${y - 8 + k * 6}" fill="none" stroke="#f472b6" stroke-width="10" stroke-linecap="round"/>${[[356, y + 6], [376, y + 6], [394, y]].map(([x, yy]) => `<circle cx="${x}" cy="${yy - 9}" r="7" fill="#ec4899" ${L4}/><circle cx="${x - 4}" cy="${yy + 9}" r="6" fill="#ec4899" ${L4}/>`).join('')}`; }).join('')}
+`,
+    detras: `
       <!-- cola con aleta -->
       <path d="M270,410 C330,440 392,420 404,360 C410,330 396,316 384,322 C380,360 340,392 290,380 Z" fill="#fbcfe8" ${L}/>
       <path d="M268,404 C320,424 372,404 388,350" fill="none" stroke="url(#rosa)" stroke-width="26" stroke-linecap="round"/>
       <!-- patitas con cuatro deditos -->
       ${[[132, 330, -1], [288, 330, 1], [150, 424, -1], [270, 424, 1]].map(([x, y, s]) => `<path d="M${x},${y} l${s * 26},${10}" stroke="#151515" stroke-width="26" stroke-linecap="round"/><path d="M${x},${y} l${s * 26},${10}" stroke="#f9a8d4" stroke-width="15" stroke-linecap="round"/>${[-12, -4, 4, 12].map(d => `<circle cx="${x + s * 40}" cy="${y + 10 + d}" r="5" fill="#f9a8d4" ${L4}/>`).join('')}`).join('')}
       <!-- cuerpo -->
-      <ellipse cx="210" cy="372" rx="92" ry="74" fill="url(#rosa)" ${L}/>
-      <ellipse cx="210" cy="388" rx="56" ry="48" fill="#fdf2f8"/>
+      <ellipse cx="210" cy="356" rx="100" ry="94" fill="url(#rosa)" ${L}/>
+      <ellipse cx="216" cy="380" rx="60" ry="60" fill="#fdf2f8"/>
       <circle cx="150" cy="350" r="4" fill="#db2777"/><circle cx="268" cy="356" r="4" fill="#db2777"/><circle cx="160" cy="396" r="3" fill="#db2777"/><circle cx="262" cy="404" r="3" fill="#db2777"/>
       <path d="M24,300 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z" fill="#fde047"/>`,
   },
   reno: {
-    arriba: 50,
-    detras: `
+    color: `#a8692e`,
+    pelo: `
       <!-- cuernos -->
       ${[`M152,42 C134,6 116,-18 100,-44 M130,4 L98,0 M114,-20 L128,-46`, `M292,34 C312,-2 330,-20 344,-44 M314,0 L344,-6 M328,-20 L314,-46`].map(d => `<path d="${d}" fill="none" stroke="#151515" stroke-width="20" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#a16207" stroke-width="10" stroke-linecap="round"/>`).join('')}
+`,
+    arriba: 50,
+    detras: `
       <!-- cuerpo de reno -->
       <path d="M170,400 L166,440 M250,400 L254,440" stroke="#151515" stroke-width="34" stroke-linecap="round"/>
       <path d="M170,400 L166,440 M250,400 L254,440" stroke="#9a5b23" stroke-width="22" stroke-linecap="round"/>
       <g fill="#3f2a14" ${L4}><path d="M150,436 h32 v14 h-32 Z"/><path d="M238,436 h32 v14 h-32 Z"/></g>
       <path d="M166,437 v13 M254,437 v13" stroke="#151515" stroke-width="3"/>
       <ellipse cx="300" cy="352" rx="14" ry="10" fill="#fff" ${L4}/>
-      <ellipse cx="210" cy="362" rx="94" ry="76" fill="url(#marron)" ${L}/>
-      <ellipse cx="210" cy="382" rx="54" ry="50" fill="#fdf0d5" opacity=".95"/>
+      <ellipse cx="210" cy="350" rx="102" ry="96" fill="url(#marron)" ${L}/>
+      <ellipse cx="216" cy="374" rx="60" ry="62" fill="#fdf0d5" opacity=".95"/>
       <!-- collar con cascabel -->
       <path d="M128,292 C170,316 250,316 294,292" fill="none" stroke="#151515" stroke-width="20" stroke-linecap="round"/>
       <path d="M128,292 C170,316 250,316 294,292" fill="none" stroke="#dc2626" stroke-width="12" stroke-linecap="round"/>
@@ -243,11 +258,14 @@ const BRISKAS = {
       <ellipse cx="311" cy="145" rx="8" ry="5.5" fill="#fff" opacity=".85"/>`,
   },
   unicornio: {
-    arriba: 50,
-    detras: `
+    color: `#fdfbff`,
+    pelo: `
       <!-- crin arcoíris: primero todos los contornos, luego los colores (franjas pegadas, sin rayas negras entre ellas) -->
       ${(() => { const cs = ['#fda4af', '#fdba74', '#fde68a', '#86efac', '#93c5fd', '#c4b5fd']; const d = i => `M${206 - i * 15},${-26 + i * 7} C${128 - i * 12},${8 + i * 5} ${94 - i * 10},${78 + i * 5} ${104 - i * 10},${150 + i * 4} C${112 - i * 10},${200} ${84 - i * 9},${236} ${60 - i * 7},${268}`;
         return cs.map((c, i) => `<path d="${d(i)}" fill="none" stroke="#151515" stroke-width="26" stroke-linecap="round"/>`).join('') + cs.map((c, i) => `<path d="${d(i)}" fill="none" stroke="${c}" stroke-width="17" stroke-linecap="round"/>`).join(''); })()}
+`,
+    arriba: 50,
+    detras: `
       <!-- cola arcoíris -->
       ${(() => { const cs = ['#c4b5fd', '#93c5fd', '#86efac', '#fde68a', '#fdba74', '#fda4af']; const d = i => `M288,${400 + i * 5} C340,${418 + i * 5} ${396 - i * 7},${392} ${398 - i * 6},${326 + i * 9}`;
         return cs.map((c, i) => `<path d="${d(i)}" fill="none" stroke="#151515" stroke-width="20" stroke-linecap="round"/>`).join('') + cs.map((c, i) => `<path d="${d(i)}" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round"/>`).join(''); })()}
@@ -255,7 +273,7 @@ const BRISKAS = {
       <path d="M170,400 L166,440 M250,400 L254,440" stroke="#151515" stroke-width="34" stroke-linecap="round"/>
       <path d="M170,400 L166,440 M250,400 L254,440" stroke="#f8fafc" stroke-width="22" stroke-linecap="round"/>
       <g fill="#c4b5fd" ${L4}><path d="M150,434 h32 v16 h-32 Z"/><path d="M238,434 h32 v16 h-32 Z"/></g>
-      <ellipse cx="210" cy="362" rx="94" ry="76" fill="#fdfbff" ${L}/>
+      <ellipse cx="210" cy="350" rx="102" ry="96" fill="#fdfbff" ${L}/>
       <ellipse cx="236" cy="390" rx="40" ry="26" fill="#ede9fe" opacity=".9"/>
       <path d="M190,350 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z" fill="#f9a8d4"/>
       <path d="M20,40 l5,11 l11,5 l-11,5 l-5,11 l-5,-11 l-11,-5 l11,-5 Z M398,200 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z M40,380 l3,7 l7,3 l-7,3 l-3,7 l-3,-7 l-7,-3 l7,-3 Z" fill="#fde047"/>`,
@@ -266,6 +284,7 @@ const BRISKAS = {
       <path d="M272,-30 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z" fill="#fff"/>`,
   },
   chef: {
+    color: `#f1f5f9`,
     arriba: 50,
     detras: `
       <!-- sartén con croqueta volando -->
@@ -294,6 +313,7 @@ const BRISKAS = {
       <path d="M134,30 C180,16 266,10 314,20" fill="none" stroke="#e5e7eb" stroke-width="4"/>`,
   },
   pirata: {
+    color: `#1f2937`,
     arriba: 50,
     detras: `
       <!-- sable -->
@@ -323,6 +343,7 @@ const BRISKAS = {
       <ellipse cx="219" cy="96" rx="22" ry="18" fill="#111827" stroke="#4b5563" stroke-width="3"/>`,
   },
   bailarina: {
+    color: `${PIEL}`,
     arriba: 50,
     detras: `
       <!-- brazos de ballet -->
@@ -353,29 +374,46 @@ const CABEZA = [[90, 12], [120, 4], [165, 0], [215, 4], [236, 14], [254, 40], [2
 const cargar = src => new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = src; });
 // ARRIBA: espacio extra por encima de la cabeza (gorros, cuernos, tiaras); el lienzo crece hacia arriba
 let ARRIBA = 0;
-const svg = cuerpo => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${ANCHO}" height="${ALTO + ARRIBA}" viewBox="0 ${-ARRIBA} ${ANCHO} ${ALTO + ARRIBA}">${defs}${cuerpo}</svg>`);
+const MARGEN = 20;
+const svg = cuerpo => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${ANCHO + 2 * MARGEN}" height="${ALTO + ARRIBA}" viewBox="${-MARGEN} ${-ARRIBA} ${ANCHO + 2 * MARGEN} ${ALTO + ARRIBA}">${defs}${cuerpo}</svg>`);
 
+// El cuerpo se sube y se agranda para que la cabeza se apoye en él (como BriskaBird: sin cuello)
+const CUERPO = 'translate(210,205) scale(1.12) translate(-210,-250)';
 window.salida = async () => {
   const b = BRISKAS[window.B];
   ARRIBA = b.arriba || 0;
-  const c = document.createElement('canvas'); c.width = ANCHO; c.height = ALTO + ARRIBA; const g = c.getContext('2d');
-  const pon = async cuerpo => g.drawImage(await cargar(svg(cuerpo)), 0, 0);
-  g.translate(0, ARRIBA);
-  const dibuja = async cuerpo => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); await pon(cuerpo); g.restore(); };
-  // Cuello de pelo negro detrás de la cabeza (tapa el corte del recorte)
-  if (b.cuello !== false) await dibuja((`<path d="M150,196 C190,214 250,240 300,232 C318,250 318,286 300,300 C250,318 170,318 128,300 C116,270 124,226 150,196 Z" fill="${PIEL}" ${L}/><path d="M168,236 C200,252 240,262 280,258" fill="none" stroke="${PIEL2}" stroke-width="8" stroke-linecap="round"/>`));
-  await dibuja((b.detras || ''));
-  // Cabeza recortada
+  const H = ALTO + ARRIBA;
+  const lienzo = () => { const c = document.createElement('canvas'); c.width = ANCHO + 2 * MARGEN; c.height = H; return c; };
+  const c = lienzo(), g = c.getContext('2d');
+  const pon = async (ctx, cuerpo) => ctx.drawImage(await cargar(svg(cuerpo)), 0, 0);
+  // 1. Lo que va alrededor de la cabeza (melena, branquias, cuernos, crin)
+  if (b.pelo) await pon(g, b.pelo);
+  // 2. Cuerpo en su propia capa: relleno detrás de la cabeza + cuerpo, y luego sombreado solo sobre lo pintado
+  const cc = lienzo(), gc = cc.getContext('2d');
+  await pon(gc, `<path d="M104,236 C110,176 160,150 214,152 C272,154 322,180 330,236 C334,280 300,312 214,314 C130,312 100,284 104,236 Z" fill="${b.color || PIEL}" ${L}/>`);
+  await pon(gc, `<g transform="${CUERPO}">${b.detras || ''}</g>`);
+  gc.globalCompositeOperation = 'source-atop';
+  // luz desde arriba a la derecha: el lado izquierdo y la parte de abajo más oscuros
+  const sombra = gc.createRadialGradient(300 + MARGEN, 160 + ARRIBA, 60, 250 + MARGEN, 260 + ARRIBA, 330);
+  sombra.addColorStop(0, 'rgba(0,0,0,0)'); sombra.addColorStop(0.55, 'rgba(0,0,0,0.04)'); sombra.addColorStop(1, 'rgba(10,10,40,0.30)');
+  gc.fillStyle = sombra; gc.fillRect(0, 0, ANCHO + 2 * MARGEN, H);
+  // sombra de la cabeza sobre el cuerpo
+  gc.fillStyle = 'rgba(20,10,40,0.16)'; gc.beginPath(); gc.ellipse(246 + MARGEN, 262 + ARRIBA, 104, 26, -0.18, 0, Math.PI * 2); gc.fill();
+  gc.globalCompositeOperation = 'source-over';
+  g.drawImage(cc, 0, 0);
+  // 3. Cabeza recortada
+  g.save(); g.translate(MARGEN, ARRIBA);
   const cab = await cargar('briskabird.png');
-  g.save(); g.beginPath();
+  g.beginPath();
   CABEZA.forEach(([x, y], i) => { const X = 60 + (x - 36) * 1.3, Y = 10 + y * 1.3; i ? g.lineTo(X, Y) : g.moveTo(X, Y); });
   g.closePath(); g.clip();
+  g.imageSmoothingQuality = 'high';
   g.drawImage(cab, 60 - 36 * 1.3, 10, cab.width * 1.3, cab.height * 1.3);
   g.restore();
-  if (b.delante) await dibuja((b.delante));
-  // Coloretes (todas) y collar de perlas (sirena)
-  const extra = `<ellipse cx="226" cy="156" rx="17" ry="10" fill="#fb7185" opacity=".38"/>` + (window.B === 'sirena' ? Array.from({ length: 9 }, (_, i) => { const t = i / 8, x = 182 + t * 116, y = 262 + Math.sin(t * Math.PI) * 18; return `<circle cx="${x}" cy="${y}" r="7" fill="#fdf4ff" ${L4}/>`; }).join('') : '');
-  await dibuja((extra));
+  // 4. Adornos de delante y coloretes
+  if (b.delante) await pon(g, b.delante);
+  const extra = `<ellipse cx="226" cy="156" rx="17" ry="10" fill="#fb7185" opacity=".38"/>` + (window.B === 'sirena' ? `<g transform="${CUERPO}">` + Array.from({ length: 9 }, (_, i) => { const t = i / 8, x = 182 + t * 116, y = 262 + Math.sin(t * Math.PI) * 18; return `<circle cx="${x}" cy="${y}" r="7" fill="#fdf4ff" ${L4}/>`; }).join('') + '</g>' : '');
+  await pon(g, extra);
   document.body.appendChild(c);
   return c.toDataURL('image/png');
 };
