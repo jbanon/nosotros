@@ -168,4 +168,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-01 | Bloques: Aventura (las 3 pantallas seguidas, premios de BriskaBird 🦴🍪❤️), pantallas sueltas, pantalla 3 «El regalo de Briska» (plata de 2 golpes, oro irrompible) y Salón de la BriskaFama con dado (solo un 6 desbloquea Briska) | a47f845 |
 | 2026-12-01 | Salón de la BriskaFama: 7 Briskas dibujadas (cachas, geko, filósofa, leona, astronauta, sirena, superheroína) con la cabeza de BriskaBird y cuerpos en SVG | 0d0038c |
 | 2026-12-01 | Salón de la BriskaFama: 6 Briskas más (axolote, reno, unicornio, chef, pirata, bailarina); 13 en total | 9889ea3 |
-| 2026-12-01 | Briskas rehechas como BriskaBird: sin cuello (cabeza apoyada en cuerpo redondo), sombreado, nada recortado y WebP sin pérdida a 460 px | (este) |
+| 2026-12-01 | Briskas rehechas como BriskaBird: sin cuello (cabeza apoyada en cuerpo redondo), sombreado, nada recortado y WebP sin pérdida a 460 px | 6d79c49 |
