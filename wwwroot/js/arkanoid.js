@@ -379,8 +379,9 @@
         : P.bbPend.length && P.t - P.bbFin >= AJ.briskaPausa && (P.rotos >= P.bbPend[0] || P.t - P.bbFin >= AJ.briskaEspera))) empiezaBriska();
       siguePala(dt); mueveCacas(dt); muevePremios(dt);
       mueve(dt);
-      // Fin de la primera pantalla (cuando BriskaBird no está en medio de una visita): a por el árbol
-      if (!P.fin && P.pantalla < P.lista.length - 1 && !quedanEnPantalla() && !P.bb) siguientePantalla();
+      // Fin de la primera pantalla (cuando BriskaBird no está en medio de una visita): a por el árbol;
+      // con frase, si ya están todas las palabras cazadas, directo a escribirla (sin árbol de relleno)
+      if (!P.fin && P.pantalla < P.lista.length - 1 && !quedanEnPantalla() && !P.bb) { if (CON_FRASE && !P.cola.length) ganar(); else siguientePantalla(); }
       // Con frase se gana con los bloques fuera y todas las palabras cazadas (sin bloques se sigue hasta cazarlas); sin frase, con los bloques
       else if (!P.fin && sinBloques() && (CON_FRASE ? !P.bb && !P.cola.length : true)) ganar();
       else if (CON_FRASE && !P.fin && sinBloques() && !P.avisoSin) { P.avisoSin = true; P.efectos.push({ tipo: 'palabra', x: W / 2, y: H * 0.45, texto: `¡Faltan ${P.cola.length + (P.bb ? 1 : 0)} palabras!`, t0: P.real, dur: 1800, peq: true }); }
