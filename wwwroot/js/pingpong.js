@@ -228,6 +228,7 @@
       case 'seFue':
         if (P) { P.fin = true; avisar(`<p class="pp-grande">🚪</p><p class="gl-titulo">${esc(m.nombre)} se ha ido</p><p>La partida se queda sin terminar.</p>`, [['Volver', salirPartida, 'primario']]); }
         break;
+      case 'dado': setTimeout(() => window.dadoBriska?.(m.dado), 3000); break;
       case 'historico': if (P) { P.historico = m; pintaFinal(); } historicoDe = 0; break;
       case 'ping': enviar({ tipo: 'pong', t: m.t }); break;
       case 'pong': { const r = performance.now() - m.t; if (r > 0 && r < 5000) rtt = rtt * 0.7 + r * 0.3; red(); break; }

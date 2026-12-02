@@ -40,7 +40,7 @@
       if (letras(body.respuesta) !== letras(datos.vista.frase)) return { ok: false, mensaje: 'Todavía no…' };
       let palabras = 0;
       try { palabras = (JSON.parse(body.estado || '{}').palabras || []).length; } catch { }
-      enviar('Terminar', { gano: true, palabras }).catch(() => { });
+      enviar('Terminar', { gano: true, palabras }).then(r => r && r.dado && setTimeout(() => window.dadoBriska?.(r.dado), 1800)).catch(() => { });
       return { ok: true, solucion: datos.vista.frase };
     },
     ganado: () => {

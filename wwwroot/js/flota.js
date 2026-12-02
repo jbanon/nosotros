@@ -198,6 +198,7 @@
   // ---------- Mensajes ----------
   function recibir(m) {
     if (m.tipo === 'estado') { E = m; render(); return; }
+    if (m.tipo === 'dado') { setTimeout(() => window.dadoBriska?.(m.dado), 3500); return; }
     if (m.tipo === 'emoji') { vuela(m.e, false); popSon(); return; }
     if (m.tipo === 'error') { avisar(`<p>${esc(m.texto)}</p>`, null, 2500); return; }
     if (m.tipo === 'seFue') { avisar(`<p class="pp-grande">🚪</p><p class="gl-titulo">${esc(m.nombre)} se ha ido</p><p>La partida se queda sin terminar.</p>`, [['Vale', () => { avisoEl.hidden = true; }, 'primario']]); return; }

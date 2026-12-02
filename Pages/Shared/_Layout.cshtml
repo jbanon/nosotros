@@ -95,7 +95,9 @@
             })();
         </script>
     }
+    @if (User.Identity?.IsAuthenticated == true) { @Html.AntiForgeryToken() }
     <script src="/js/app.js" asp-append-version="true"></script>
+    <script src="/js/dado.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

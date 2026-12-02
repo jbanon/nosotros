@@ -1,0 +1,163 @@
+@page
+@model Love.Pages.Juegos.RecordsModel
+@using Love.Services
+@{
+    ViewData["Title"] = "Récords de la casa";
+    var podio = Model.Tabla.Take(3).ToList();
+    var orden = new[] { 1, 0, 2 };   // plata, oro, bronce
+    string Ini(string n) => string.IsNullOrEmpty(n) ? "?" : n[..1].ToUpperInvariant();
+    string Medalla(int i) => i switch { 0 => "🥇", 1 => "🥈", 2 => "🥉", _ => $"{i + 1}." };
+    string Que(string f) => f switch { "nivel" => "Mejor nivel", "seg" => "Mejor tiempo", "aciertos" => "Más aciertos en 60 s", _ => "Puntos de todas las semanas" };
+}
+<div class="adviento dia rc" data-particulas="nieve">
+    <div class="cielo"></div>
+    <div class="particulas" id="particulas"></div>
+    <header class="adv-cab">
+        <a class="volver" href="/Juegos" aria-label="Volver">‹</a>
+        <div class="crece">
+            <p class="adv-sobre">Juegos · récords</p>
+            <h1>🏆 Récords de la casa</h1>
+        </div>
+    </header>
+
+    @if (Model.Tabla.Count == 0)
+    {
+        <section class="adv-tarjeta cerrada-msg"><span class="grande">🏆</span><p class="msg">Aún no hay récords.</p><p class="suave2">Juega a cualquier cosa y aquí empezará la liga.</p></section>
+    }
+    else
+    {
+        <section class="rc-podio" aria-label="Podio">
+            @foreach (var k in orden)
+            {
+                if (k >= podio.Count) { <div class="rc-hueco"></div> continue; }
+                var t = podio[k];
+                <div class="rc-puesto p@(k + 1)" style="--c:@t.P.Color">
+                    @if (k == 0) { <span class="rc-corona">👑</span> }
+                    <span class="rc-avatar grande">@Ini(t.P.Nombre)</span>
+                    <b class="rc-nombre">@t.P.Nombre</b>
+                    <span class="rc-pts">@t.Puntos <small>pts</small></span>
+                    <div class="rc-pedestal"><span>@(k + 1)</span></div>
+                </div>
+            }
+        </section>
+        <p class="rc-leyenda">🥇 3 · 🥈 2 · 🥉 1 en cada juego · 👑 2 por ir ganando un duelo</p>
+
+        <h2 class="rc-titulo">👨‍👩‍👧 Cada uno</h2>
+        @foreach (var t in Model.Tabla)
+        {
+            var pct = (int)Math.Round(100.0 * t.NBriskas / Model.TotalBriskas);
+            <article class="rc-ficha @(t.P.Id == Model.YoId ? "yo" : "")" style="--c:@t.P.Color">
+                <header>
+                    <span class="rc-avatar">@Ini(t.P.Nombre)</span>
+                    <div class="crece"><b>@t.P.Nombre</b>@if (t.P.Id == Model.YoId) { <small class="rc-tu">tú</small> }
+                        <div class="rc-medallas">
+                            @if (t.Oros > 0) { <span>🥇@(t.Oros > 1 ? $"×{t.Oros}" : "")</span> }
+                            @if (t.Platas > 0) { <span>🥈@(t.Platas > 1 ? $"×{t.Platas}" : "")</span> }
+                            @if (t.Bronces > 0) { <span>🥉@(t.Bronces > 1 ? $"×{t.Bronces}" : "")</span> }
+                            @if (t.Coronas > 0) { <span>👑@(t.Coronas > 1 ? $"×{t.Coronas}" : "")</span> }
+                            @if (t.Puntos == 0) { <span class="suave2">sin medallas… todavía</span> }
+                        </div>
+                    </div>
+                    <span class="rc-pts">@t.Puntos<small>pts</small></span>
+                </header>
+                <div class="rc-briskas">
+                    <div class="rc-briskas-cab"><span>🐾 Briskas</span><b>@t.NBriskas <small>de @Model.TotalBriskas</small></b></div>
+                    <div class="rc-barra"><i style="width:@pct%"></i></div>
+                    <div class="rc-caras">
+                        @foreach (var (nombre, img) in t.Galeria)
+                        {
+                            <img src="@(img ?? "/img/briska/briskabird.png")" alt="@nombre" title="@nombre" loading="lazy" />
+                        }
+                    </div>
+                </div>
+                <dl class="rc-datos">
+                    <div><dt>🎮 Partidas</dt><dd>@t.Partidas</dd></div>
+                    <div><dt>🔥 Racha</dt><dd>@(t.Racha > 0 ? $"{t.Racha} {(t.Racha == 1 ? "día" : "días")}" : "—")@if (t.RachaMax > t.Racha && t.RachaMax > 1) { <small> (mejor: @t.RachaMax)</small> }</dd></div>
+                    <div><dt>🎲 Dados</dt><dd>@t.Tiradas</dd></div>
+                    <div><dt>❤️ Su juego</dt><dd>@(t.Favorito ?? "—")</dd></div>
+                </dl>
+            </article>
+        }
+    }
+
+    <h2 class="rc-titulo">⚔️ Duelos</h2>
+    @{ var hayDuelos = false; }
+    @foreach (var d in Marcas.Duelos)
+    {
+        var caras = Model.Duelos.GetValueOrDefault(d.Id) ?? new();
+        if (caras.Count == 0) { continue; }
+        hayDuelos = true;
+        <section class="rc-duelo">
+            <h3>@d.Emoji @d.Nombre <a href="@d.Url">jugar ›</a></h3>
+            @foreach (var c in caras)
+            {
+                var a = Model.Gente[c.A]; var b = Model.Gente[c.B];
+                var tot = Math.Max(1, c.VA + c.VB);
+                <div class="rc-cara">
+                    <div class="rc-lado @(c.VA > c.VB ? "gana" : "")" style="--c:@a.Color"><span class="rc-avatar">@Ini(a.Nombre)</span><b>@a.Nombre</b></div>
+                    <div class="rc-marcador"><span style="color:@a.Color">@c.VA</span><i>–</i><span style="color:@b.Color">@c.VB</span></div>
+                    <div class="rc-lado der @(c.VB > c.VA ? "gana" : "")" style="--c:@b.Color"><b>@b.Nombre</b><span class="rc-avatar">@Ini(b.Nombre)</span></div>
+                    <div class="rc-tira"><i style="width:@(100.0 * c.VA / tot)%;background:@a.Color"></i><i style="width:@(100.0 * c.VB / tot)%;background:@b.Color"></i></div>
+                    <small class="rc-nota">@(c.VA + c.VB + c.Empates) @(d.Id == "duelo" ? "rondas" : "partidas")@(c.Empates > 0 ? $" · {c.Empates} empates" : "")@(c.VA == c.VB ? " · ¡empatados!" : "")</small>
+                </div>
+            }
+        </section>
+    }
+    @if (!hayDuelos) { <p class="rc-vacio">Aún no hay duelos. Ping pong, flota o cifras: ¡reta a alguien! ⚔️</p> }
+
+    <h2 class="rc-titulo">🏅 Juego a juego</h2>
+    <div class="rc-juegos">
+        @foreach (var j in Marcas.Solos)
+        {
+            var l = Model.Clasif.GetValueOrDefault(j.Id) ?? new();
+            var mio = l.FindIndex(f => f.U == Model.YoId);
+            <section class="rc-juego">
+                <h3><span class="rc-emo">@j.Emoji</span><span class="crece">@j.Nombre<small>@Que(j.Formato)</small></span><a href="@j.Url" aria-label="Jugar a @j.Nombre">›</a></h3>
+                @if (l.Count == 0) { <p class="rc-vacio">Nadie todavía. ¡Estrénalo!</p> }
+                else
+                {
+                    <ol>
+                        @for (int i = 0; i < l.Count; i++)
+                        {
+                            if (i >= 5 && i != mio) { continue; }
+                            var f = l[i]; var p = Model.Gente[f.U];
+                            <li class="@(f.U == Model.YoId ? "yo" : "") @(i == 0 ? "lider" : "")" style="--c:@p.Color">
+                                <span class="rc-pos">@Medalla(i)</span><span class="rc-punto"></span><span class="crece">@p.Nombre</span><b>@RecordsModel.Valor(j.Formato, f.Valor)</b>
+                            </li>
+                        }
+                    </ol>
+                }
+                @if (j.Reto != null) { <p class="rc-reto">🎲 Dado del día: @j.Reto</p> }
+            </section>
+        }
+    </div>
+
+    @if (Model.Curiosidades.Count > 0)
+    {
+        <h2 class="rc-titulo">🤓 Curiosidades</h2>
+        <div class="rc-curiosas">
+            @foreach (var c in Model.Curiosidades)
+            {
+                <div class="rc-curiosa"><span class="rc-emo">@c.Emoji</span><small>@c.Titulo</small><b>@c.Dato</b>@if (c.Detalle != null) { <span>@c.Detalle</span> }</div>
+            }
+        </div>
+    }
+
+    @if (Model.Ultimas.Count > 0)
+    {
+        <h2 class="rc-titulo">📰 Últimas noticias</h2>
+        <ul class="rc-noticias">
+            @foreach (var u in Model.Ultimas)
+            {
+                <li class="@(u.Emoji == "🐾" ? "briska" : "")" style="--c:@u.P.Color"><span class="rc-avatar">@Ini(u.P.Nombre)</span><span class="crece"><b>@u.P.Nombre</b> · @u.Emoji @u.Texto</span><small>@u.Hace</small></li>
+            }
+        </ul>
+    }
+
+    <section class="adv-tarjeta rc-dado-info">
+        <p class="gl-titulo">🎲 El dado de la BriskaFama</p>
+        <p>Cada juego da <b>una tirada al día</b> al cumplir su reto (y ganar un duelo, también). Con un <b>6</b>, entra una Briska nueva en tu salón… pero <b>solo una al día</b>. Paciencia: coleccionarlas todas lleva unas semanas 😏</p>
+        <a class="btn adv-btn ancho" href="/Juegos/Bloques#salon">🏛️ Ver mi Salón de la BriskaFama</a>
+    </section>
+    @if (Model.SinEstrenar.Count > 0) { <p class="rc-vacio">Aún sin estrenarse: @string.Join(", ", Model.SinEstrenar) 👀</p> }
+</div>

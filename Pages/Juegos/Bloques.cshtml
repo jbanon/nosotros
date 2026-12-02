@@ -18,12 +18,12 @@
     <section class="adv-tarjeta bq-aventura">
         <div class="bq-mapa" aria-hidden="true"><span>🧱</span><i></i><span>🎄</span><i></i><span>🎁</span><i></i><span class="bq-premio">❓</span></div>
         <p>Pásate <b>todas las pantallas seguidas</b> sin perder todas las vidas. Si las pierdes, vuelta a la primera.</p>
-        <p class="suave2">BriskaBird suelta premios: 🦴 pala larga · 🍪 bola lenta · ❤️ vida extra. Al final se tira el <b>dado de la BriskaFama</b> 🎲: con un 6, entra una Briska nueva en el salón.</p>
+        <p class="suave2">BriskaBird suelta premios: 🦴 pala larga · 🍪 bola lenta · ❤️ vida extra. Al acabar, la tirada del día del <b>dado de la BriskaFama</b> 🎲: con un 6, entra una Briska nueva en el salón. Y tu tiempo va a los <a href="/Juegos/Records">récords</a> ⏱️.</p>
         <button type="button" class="btn adv-btn primario ancho" id="bq-aventura">¡Empezar la aventura!</button>
     </section>
     <h2 class="bq-titulo">Pantallas sueltas</h2>
     <div class="bq-pantallas" id="bq-pantallas"></div>
-    <h2 class="bq-titulo">🏛️ Salón de la BriskaFama <span class="suave2">@nMias de @Model.Galeria.Count</span></h2>
+    <h2 class="bq-titulo" id="salon">🏛️ Salón de la BriskaFama <span class="suave2">@nMias de @Model.Galeria.Count</span></h2>
     <div class="bq-galeria">
         @foreach (var (b, img, mia) in Model.Galeria)
         {
@@ -64,19 +64,23 @@
         };
         paso();
       });
-      D.alGanar = async () => {
-        const r = await fetch('/Juegos/Bloques?handler=Ganar', { method: 'POST', headers: { 'RequestVerificationToken': token } });
+      const reloj = s => s < 60 ? `${s} s` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      D.alGanar = async seg => {
+        const r = await fetch('/Juegos/Bloques?handler=Ganar', { method: 'POST', headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token }, body: JSON.stringify({ seg }) });
         if (!r.ok) throw new Error(r.status);
-        const j = await r.json();
-        if (j.todas) return { html: `<p class="gl-titulo">¡Aventura completada! 🏆</p><p>Ya tienes a todas las Briskas en el salón de la fama. Pronto habrá más pantallas… y más Briskas 😉</p>` };
+        const j = await r.json(), d = j.dado;
+        const cab = `<p class="gl-titulo">¡Aventura completada! 🏆</p><p class="suave2">⏱️ ${reloj(seg)}${j.record ? ' · ¡nuevo récord!' : j.mejor ? ` · tu récord: ${reloj(j.mejor)}` : ''}</p>`;
+        if (!d) return { html: `${cab}<p>El dado de la aventura ya ha rodado hoy. Mañana, otra tirada 🎲</p><p class="suave2">Los demás juegos también tienen su dado del día: mira los retos en Juegos › Récords.</p>` };
+        if (d.sinDado === 'todas') return { html: `${cab}<p>Ya tienes a todas las Briskas en el salón de la fama. Pronto habrá más pantallas… y más Briskas 😉</p>` };
+        if (d.sinDado) return { html: `${cab}<p>Hoy ya ha entrado una Briska nueva en tu salón 🐾</p><p class="suave2">Solo una al día: mañana, más dados.</p>` };
         // Primero se enseña el dado rodando (la ventana del juego ya muestra «Y ahora… tu premio»)
         document.getElementById('ak-aviso').innerHTML = `<p class="gl-titulo">Dado de la BriskaFama 🎲</p><p>Con un <b>6</b>, una Briska nueva entra en el salón.</p><div class="bq-dado" id="bq-dado">⚀</div>`;
-        await rueda(j.dado);
-        if (!j.nueva) return { html: `<p class="gl-titulo">¡Aventura completada! 🏆</p><div class="bq-dado quieto">${CARAS[j.dado - 1]}</div><p>Ha salido un <b>${j.dado}</b>… ¡casi! Necesitabas un 6.</p><p class="suave2">Otra aventura, otra tirada. Las Briskas no se dejan ver tan fácil 😏</p>` };
-        const b = j.briska;
+        await rueda(d.dado);
+        if (!d.nueva) return { html: `${cab}<div class="bq-dado quieto">${CARAS[d.dado - 1]}</div><p>Ha salido un <b>${d.dado}</b>… ¡casi! Necesitabas un 6.</p><p class="suave2">Mañana, otra tirada. Y hoy, los demás juegos también tienen su dado 😏</p>` };
+        const b = d.briska;
         const img = b.img ? `<img class="bq-revela" src="${b.img}" alt="" />` : `<span class="bq-revela bq-silueta"><img src="/img/briska/briskabird.png" alt="" /></span>`;
         window.adv.celebrar();
-        return { html: `<p class="gl-titulo">¡SEIS! 🎲 ¡Briska nueva en el salón!</p>${img}<p class="bq-nombre">${b.nombre}</p><p>${b.img ? b.frase : 'Javi la está dibujando… pronto la verás aquí 🎨'}</p>` };
+        return { html: `<p class="gl-titulo">¡SEIS! 🎲 ¡Briska nueva en el salón!</p>${img}<p class="bq-nombre">${b.nombre}</p><p>${b.img ? b.frase : 'Javi la está dibujando… pronto la verás aquí 🎨'}</p><p class="suave2">⏱️ ${reloj(seg)}${j.record ? ' · ¡nuevo récord!' : ''}</p>` };
       };
       D.alSalir = () => location.reload();
     })();

@@ -144,6 +144,7 @@
     const st = lee('cifras-stats', { jugadas: 0, exactas: 0, racha: 0, mejorSeg: null });
     st.jugadas++; if (exacta) { st.exactas++; st.racha++; if (st.mejorSeg == null || segs < st.mejorSeg) st.mejorSeg = segs; } else st.racha = 0;
     guarda('cifras-stats', st); pintaRecord();
+    window.marcaJuego?.('cifras', segs, exacta, 2500);   // récords de la casa (y dado del día si es exacta)
   }
 
   // Se acaba el reloj: cuenta como no conseguido, pero se puede seguir jugando hasta pedir la solución

@@ -179,7 +179,13 @@ public class Flota(IServiceScopeFactory scopes, ILogger<Flota> log)
         if (guardar is { } gd)
         {
             var hist = await GuardarResultado(gd.a, gd.b, gd.g);
-            lock (l) { final = new { victorias = hist, castigo = PingPong.Castigos[Random.Shared.Next(PingPong.Castigos.Length)] }; Difundir(); }
+            object? dado = null;
+            try { dado = await Marcas.DadoDuelo(scopes, gd.g, gd.g == gd.a ? gd.b : gd.a, "flota"); } catch (Exception e) { log.LogWarning("Flota: dado: {Msg}", e.Message); }
+            lock (l)
+            {
+                final = new { victorias = hist, castigo = PingPong.Castigos[Random.Shared.Next(PingPong.Castigos.Length)] }; Difundir();
+                if (dado != null) foreach (var j in sala.Where(j => j.Id == gd.g)) Enviar(j, new { tipo = "dado", dado });
+            }
         }
     }
 

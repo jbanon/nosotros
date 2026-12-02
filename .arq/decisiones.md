@@ -563,3 +563,12 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - **Olfato de Briska** (1 por partida): cuenta las casillas de barco sin tocar en un 3x3 y pasa el turno.
 - Emojis, frases, castigo sorteado (lista común con el ping pong) e histórico por pareja (`Config["flota:{a}-{b}"]`).
 - Una sola mesa: si ya hay dos jugando, el tercero ve «Ahora mismo están jugando…» (también en el ping pong).
+
+## Récords de la casa y dado diario (2026-12-02)
+- Juegos › Récords: podio y medallero (🥇3 🥈2 🥉1 por juego, 👑2 por ir ganando un duelo), ficha de cada uno
+  (Briskas x/15, partidas, racha, dados, juego favorito), duelos cara a cara, clasificación juego a juego, curiosidades y noticias.
+- Récords en el servidor (`Services/Marcas.cs`, `Config["marcas:{id}"]`); diarios/semanales salen de JuegoPartidas.
+  Lo que había en el móvil se importa una vez (se queda el mejor).
+- **Briskas también con otros juegos**: cada juego da **una tirada al día** al cumplir su reto (secuencia nivel 7, bolas nivel 4,
+  aventura completa, cifras exacta, tablas 20, frase acertada en los diarios, ganar ping pong o flota) y **como mucho una Briska
+  nueva al día** → coleccionarlas lleva semanas. La aventura pasa a ser una tirada al día como los demás.

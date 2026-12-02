@@ -1,0 +1,171 @@
+using System.Globalization;
+using System.Security.Claims;
+using System.Text.Json.Nodes;
+using Love.Data;
+using Love.Models;
+using Love.Services;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+
+namespace Love.Pages.Juegos;
+
+/// <summary>Récords de la casa: clasificación de cada juego, marcadores de los duelos, medallero (🥇3 🥈2 🥉1, 👑2 por
+/// ir ganando un duelo), Briskas de cada uno y curiosidades. Aquí también apuntan sus partidas los juegos del móvil.</summary>
+public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
+{
+    int Yo => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+    public int YoId => Yo;
+
+    public record Persona(int Id, string Nombre, string Color);
+    public record Tarjeta(Persona P, int Puntos, int Oros, int Platas, int Bronces, int Coronas, int NBriskas,
+        List<(string Nombre, string? Img)> Galeria, int Partidas, int Racha, int RachaMax, string? Favorito, int Tiradas);
+    public record Curiosidad(string Emoji, string Titulo, string Dato, string? Detalle = null);
+    public record Ultima(Persona P, string Emoji, string Texto, string Hace);
+
+    public Dictionary<int, Persona> Gente { get; set; } = new();
+    public List<Tarjeta> Tabla { get; set; } = new();
+    public List<string> SinEstrenar { get; set; } = new();
+    public Dictionary<string, List<Marcas.Fila>> Clasif { get; set; } = new();
+    public Dictionary<string, List<Marcas.Cara>> Duelos { get; set; } = new();
+    public List<Curiosidad> Curiosidades { get; set; } = new();
+    public List<Ultima> Ultimas { get; set; } = new();
+    public int TotalBriskas => Briskas.Fundadoras.Length + Briskas.Todas.Length;
+
+    static readonly Dictionary<Rol, string> Colores = new()
+    {
+        [Rol.Admin] = "#4d96ff", [Rol.Raquel] = "#ff5d8f", [Rol.Miranda] = "#2fbf71", [Rol.Aroa] = "#a26bff",
+        [Rol.Elsa] = "#f5a524", [Rol.Marcos] = "#ff7a45", [Rol.Naia] = "#1fb5c9",
+    };
+
+    public static string Valor(string formato, int v) => formato switch
+    {
+        "nivel" => $"nivel {v}",
+        "seg" => v < 60 ? $"{v} s" : v < 3600 ? $"{v / 60}:{v % 60:00}" : $"{v / 3600} h {v % 3600 / 60:00} min",
+        "aciertos" => $"{v} aciertos",
+        _ => $"{v} pts",
+    };
+
+    static string Hace(string f)
+    {
+        if (!DateTime.TryParseExact(f, "yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out var t)) return "";
+        var d = Reloj.Ahora - t;
+        if (d.TotalMinutes < 2) return "ahora mismo";
+        if (d.TotalMinutes < 60) return $"hace {(int)d.TotalMinutes} min";
+        if (d.TotalHours < 24 && t.Date == Reloj.Ahora.Date) return $"hace {(int)d.TotalHours} h";
+        var dias = (Reloj.Hoy.DayNumber - DateOnly.FromDateTime(t).DayNumber);
+        return dias <= 1 ? "ayer" : $"hace {dias} días";
+    }
+
+    public async Task OnGet()
+    {
+        ViewData["Tema"] = "navidad";
+        var usuarios = await db.Usuarios.OrderBy(u => u.Id).Select(u => new { u.Id, u.Nombre, u.Rol }).ToListAsync();
+        var todos = usuarios.ToDictionary(u => u.Id, u => new Persona(u.Id, u.Nombre, Colores.GetValueOrDefault(u.Rol, "#e8b84a")));
+        Clasif = await marcas.Clasificaciones(todos.Keys);
+        Duelos = await marcas.Marcadores();
+
+        // Medallas y coronas
+        var pts = todos.Keys.ToDictionary(k => k, _ => new int[4]);   // oro, plata, bronce, corona
+        foreach (var l in Clasif.Values)
+            for (int i = 0; i < Math.Min(3, l.Count); i++) pts[l[i].U][i]++;
+        foreach (var c in Duelos.Values.SelectMany(x => x))
+            if (c.VA != c.VB && pts.ContainsKey(c.A) && pts.ContainsKey(c.B)) pts[c.VA > c.VB ? c.A : c.B][3]++;
+
+        // Partidas y juego favorito: lo jugado en cada juego por persona
+        var jugadas = todos.Keys.ToDictionary(k => k, _ => new Dictionary<string, int>());
+        foreach (var (k, l) in Clasif) foreach (var f in l) jugadas[f.U][k] = f.Partidas;
+        foreach (var u in todos.Keys)
+        {
+            var fi = await marcas.FichaDe(u);
+            foreach (var (k, m) in fi.J) if (m.N > jugadas[u].GetValueOrDefault(k)) jugadas[u][k] = m.N;   // también las partidas sin récord
+        }
+        var diarias = await db.JuegoPartidas.Where(p => p.Fin != null).GroupBy(p => new { p.UsuarioId, p.Juego }).Select(g => new { g.Key.UsuarioId, g.Key.Juego, N = g.Count() }).ToListAsync();
+        foreach (var d in diarias) if (jugadas.ContainsKey(d.UsuarioId) && Marcas.Buscar(d.Juego) != null) jugadas[d.UsuarioId][d.Juego] = d.N;
+        foreach (var (k, l) in Duelos) foreach (var c in l)
+            foreach (var u in new[] { c.A, c.B }) if (jugadas.ContainsKey(u)) jugadas[u][k] = jugadas[u].GetValueOrDefault(k) + c.VA + c.VB + c.Empates;
+
+        string NombreJuego(string k) => Marcas.Buscar(k)?.Nombre ?? Marcas.Duelos.FirstOrDefault(d => d.Id == k)?.Nombre ?? k;
+        int tiradasCasa = 0, seisesCasa = 0;
+        foreach (var (u, p) in todos)
+        {
+            var fi = await marcas.FichaDe(u);
+            var da = await marcas.DadosDe(u);
+            var mias = await briskas.Desbloqueadas(u);
+            var gal = Briskas.Fundadoras.Concat(Briskas.Todas.Where(b => mias.Contains(b.Id))).Select(b => (b.Nombre, briskas.Imagen(b))).ToList();
+            var n = jugadas[u].Values.Sum();
+            tiradasCasa += da.T; seisesCasa += da.S;
+            if (n == 0 && mias.Count == 0) { SinEstrenar.Add(p.Nombre); continue; }
+            Gente[u] = p;
+            var fav = jugadas[u].Where(x => x.Value > 0).OrderByDescending(x => x.Value).Select(x => NombreJuego(x.Key)).FirstOrDefault();
+            var m = pts[u];
+            Tabla.Add(new Tarjeta(p, m[0] * 3 + m[1] * 2 + m[2] + m[3] * 2, m[0], m[1], m[2], m[3], gal.Count, gal, n,
+                fi.Ult == Reloj.Hoy.ToString("yyyy-MM-dd") || fi.Ult == Reloj.Hoy.AddDays(-1).ToString("yyyy-MM-dd") ? fi.Racha : 0, fi.RachaMax, fav, da.T));
+        }
+        Tabla = Tabla.OrderByDescending(t => t.Puntos).ThenByDescending(t => t.Oros).ThenByDescending(t => t.NBriskas).ThenByDescending(t => t.Partidas).ToList();
+        foreach (var (u, p) in todos) Gente.TryAdd(u, p);   // los duelos y noticias pueden nombrar a cualquiera
+
+        // Curiosidades
+        var total = Tabla.Sum(t => t.Partidas) - Duelos.Values.SelectMany(x => x).Sum(c => c.VA + c.VB + c.Empates);   // cada duelo cuenta una vez
+        if (total > 0) Curiosidades.Add(new("🎮", "Partidas en casa", total.ToString("N0", CultureInfo.GetCultureInfo("es-ES")), "contando todos los juegos y duelos"));
+        var racha = Tabla.Where(t => t.RachaMax > 1).OrderByDescending(t => t.RachaMax).FirstOrDefault();
+        if (racha != null) Curiosidades.Add(new("🔥", "Racha más larga", $"{racha.RachaMax} días", $"{racha.P.Nombre}, jugando sin fallar un día"));
+        var esDuelo = Marcas.Duelos.Select(d => d.Id).ToHashSet();
+        var porJuego = jugadas.Values.SelectMany(x => x).GroupBy(x => x.Key)
+            .Select(g => (k: g.Key, n: esDuelo.Contains(g.Key) ? g.Sum(x => x.Value) / 2 : g.Sum(x => x.Value))).OrderByDescending(x => x.n).FirstOrDefault();   // cada duelo, una vez
+        if (porJuego.n > 0) Curiosidades.Add(new(Marcas.Buscar(porJuego.k)?.Emoji ?? Marcas.Duelos.FirstOrDefault(d => d.Id == porJuego.k)?.Emoji ?? "🎲", "El juego de la casa", NombreJuego(porJuego.k), $"{porJuego.n} partidas"));
+        var rapida = new[] { "globos", "arkanoid", "comecocos", "cifras" }.SelectMany(k => Clasif[k].Take(1).Select(f => (k, f))).OrderBy(x => x.f.Valor).FirstOrDefault();
+        if (rapida.f != null) Curiosidades.Add(new("⚡", "Lo más rápido", Valor("seg", rapida.f.Valor), $"{todos[rapida.f.U].Nombre} en {NombreJuego(rapida.k)}"));
+        var renido = Duelos.SelectMany(kv => kv.Value.Select(c => (k: kv.Key, c))).Where(x => x.c.VA + x.c.VB >= 2 && Math.Abs(x.c.VA - x.c.VB) <= 1)
+            .OrderBy(x => Math.Abs(x.c.VA - x.c.VB)).ThenByDescending(x => x.c.VA + x.c.VB).FirstOrDefault();
+        if (renido.c != null) Curiosidades.Add(new("⚔️", "Duelo más reñido", $"{renido.c.VA} – {renido.c.VB}", $"{todos[renido.c.A].Nombre} y {todos[renido.c.B].Nombre} en {NombreJuego(renido.k)}"));
+        var paliza = Duelos.SelectMany(kv => kv.Value.Select(c => (k: kv.Key, c))).Where(x => Math.Abs(x.c.VA - x.c.VB) >= 3)
+            .OrderByDescending(x => Math.Abs(x.c.VA - x.c.VB)).FirstOrDefault();
+        if (paliza.c != null)
+        {
+            var (g, pe) = paliza.c.VA > paliza.c.VB ? (paliza.c.A, paliza.c.B) : (paliza.c.B, paliza.c.A);
+            Curiosidades.Add(new("😈", "La paliza", $"{Math.Max(paliza.c.VA, paliza.c.VB)} – {Math.Min(paliza.c.VA, paliza.c.VB)}", $"{todos[g].Nombre} a {todos[pe].Nombre} en {NombreJuego(paliza.k)}"));
+        }
+        if (tiradasCasa > 0) Curiosidades.Add(new("🎲", "Dados tirados", tiradasCasa.ToString(), seisesCasa == 0 ? "y ni un solo seis… todavía" : $"{seisesCasa} {(seisesCasa == 1 ? "seis" : "seises")}: {(seisesCasa == 1 ? "una Briska nueva" : $"{seisesCasa} Briskas nuevas")}"));
+        var colec = Tabla.Where(t => t.NBriskas > Briskas.Fundadoras.Length).OrderByDescending(t => t.NBriskas).FirstOrDefault();
+        if (colec != null) Curiosidades.Add(new("🐾", "Coleccionista", $"{colec.NBriskas} de {TotalBriskas}", $"{colec.P.Nombre} va a la cabeza en Briskas"));
+
+        // Últimos récords y Briskas nuevas
+        foreach (var no in (await marcas.Noticias()).DistinctBy(n => (n.U, n.J)).Take(8))   // la última de cada uno en cada juego
+        {
+            if (!todos.TryGetValue(no.U, out var p)) continue;
+            if (no.J.StartsWith("briska:"))
+            {
+                var b = Briskas.Todas.FirstOrDefault(x => x.Id == no.J[7..]);
+                if (b != null) Ultimas.Add(new(p, "🐾", $"¡Briska nueva! {b.Nombre}", Hace(no.F)));
+                continue;
+            }
+            var j = Marcas.Buscar(no.J); if (j == null) continue;
+            Ultimas.Add(new(p, j.Emoji, $"Récord en {j.Nombre}: {Valor(j.Formato, no.V)}", Hace(no.F)));
+        }
+    }
+
+    // ---------- Lo que mandan los juegos ----------
+    public async Task<IActionResult> OnPostApuntar([FromBody] JsonObject m)
+    {
+        var juego = m["juego"]?.GetValue<string>() ?? "";
+        int valor; try { valor = (int)Math.Round(m["valor"]?.GetValue<double>() ?? 0); } catch { return BadRequest(); }
+        var exito = m["exito"]?.GetValue<bool>() ?? false;
+        var (record, mejor, dado) = await marcas.Apuntar(Yo, juego, valor, exito);
+        return new JsonResult(new { record, mejor, dado });
+    }
+
+    public async Task<IActionResult> OnPostImportar([FromBody] JsonObject m)
+    {
+        int N(JsonNode? n) { try { return (int)Math.Round(n?.GetValue<double>() ?? 0); } catch { return 0; } }
+        var d = new Dictionary<string, (int, int, int)>
+        {
+            ["secuencia"] = (Math.Min(99, N(m["secuencia"])), 0, 0),
+            ["bolas"] = (Math.Min(60, N(m["bolas"])), 0, 0),
+            ["tablas"] = (Math.Min(300, N(m["tablas"])), 0, 0),
+            ["cifras"] = (Math.Min(45, N(m["cifras"]?["mejorSeg"])), N(m["cifras"]?["jugadas"]), N(m["cifras"]?["exactas"])),
+        };
+        await marcas.Importar(Yo, d);
+        return new NoContentResult();
+    }
+}

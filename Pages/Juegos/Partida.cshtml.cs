@@ -10,7 +10,7 @@ namespace Love.Pages.Juegos;
 
 /// <summary>Partida diaria de un juego del adviento (globos, bloques, comecocos) en la zona Juegos.
 /// Una al día por juego y persona (el admin, sin límite para probar), con la frase del día.</summary>
-public class PartidaModel(JuegosDiarios juegos, AppDb db) : PageModel
+public class PartidaModel(JuegosDiarios juegos, AppDb db, Marcas marcas) : PageModel
 {
     public JuegosDiarios.Juego Juego { get; set; } = null!;
     public TipoCasilla Tipo { get; set; }
@@ -68,11 +68,24 @@ public class PartidaModel(JuegosDiarios juegos, AppDb db) : PageModel
     public async Task<IActionResult> OnPostTerminar(string juego, [FromBody] Resultado r)
     {
         if (!await Cargar(juego)) return NotFound();
+        object? dado = null;
         if (Hoy != null && Hoy.Fin == null)
         {
             Hoy.Fin = DateTime.UtcNow; Hoy.Gano = r.Gano; Hoy.Palabras = Math.Clamp(r.Palabras, 0, Hoy.Total);
             await db.SaveChangesAsync();
+            // Récords de la casa: el tiempo sale de la partida; si acierta la frase, tirada del día del dado
+            await marcas.Actividad(Yo);
+            if (r.Gano)
+            {
+                var j = Marcas.Buscar(Juego.Clave)!;
+                var seg = (int)Math.Max(1, (Hoy.Fin.Value - Hoy.Inicio).TotalSeconds);
+                var yo = Yo; var clave = Juego.Clave; var id = Hoy.Id;
+                var antes = await db.JuegoPartidas.Where(p => p.UsuarioId == yo && p.Juego == clave && p.Gano && p.Fin != null && p.Id != id)
+                    .Select(p => new { p.Inicio, p.Fin }).ToListAsync();
+                if (antes.Count > 0 && antes.Min(p => (p.Fin!.Value - p.Inicio).TotalSeconds) > seg) await marcas.Anunciar(yo, clave, seg);
+                dado = await marcas.Tirar(yo, clave, $"Por {j.Reto} en {j.Nombre}");
+            }
         }
-        return new JsonResult(new { ok = true });
+        return new JsonResult(new { ok = true, dado });
     }
 }

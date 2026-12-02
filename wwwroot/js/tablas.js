@@ -253,6 +253,7 @@
     if (J.modo === 'relampago') {
       const record = J.bien > (E.relampago || 0);
       if (record) { E.relampago = J.bien; guarda(); }
+      window.marcaJuego?.('tablas', J.bien);   // récords de la casa (y dado del día con 20 aciertos)
       ico = record ? '🏆' : '⚡'; tit = `${J.bien} aciertos en 60 s`; sub = record ? '¡Nuevo récord! Las tablas tiemblan.' : `Tu récord está en ${E.relampago}. ¡A por él!`;
     } else if (pct >= 90) { ico = '🏆'; tit = '¡Nivel maestro!'; sub = 'Eso ha sido un concierto de multiplicaciones.'; }
     else if (pct >= 70) { ico = '🚀'; tit = '¡Muy bien!'; sub = 'Repasa las que se escaparon y la próxima es tuya.'; }

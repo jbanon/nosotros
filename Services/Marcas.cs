@@ -1,0 +1,266 @@
+using System.Text.Json;
+using Love.Data;
+using Love.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace Love.Services;
+
+/// <summary>
+/// Récords de la casa (Juegos › Récords) y dado diario de la BriskaFama.
+/// - Juegos que se juegan en el móvil (secuencia, bolas, aventura, cifras, tablas): el móvil manda cada partida y aquí se
+///   guarda lo mejor de cada uno en Config["marcas:{id}"] (mejor, partidas, éxitos, fecha del mejor, racha de días).
+/// - Las partidas diarias (globos, bloques, comecocos) y las semanales (línea, historia) salen de JuegoPartidas.
+/// - Duelos: ping pong y flota en Config["pingpong:a-b"] / ["flota:a-b"]; duelo de cifras en DueloRondas.
+/// Dado: cada juego da como mucho una tirada al día al cumplir su reto, y como mucho entra una Briska nueva al día
+/// (Config["dados:{id}"]): con ~10 juegos, coleccionarlas todas lleva unas semanas.
+/// </summary>
+public class Marcas(AppDb db, Briskas briskas)
+{
+    /// <param name="Formato">nivel · seg (menos es mejor) · aciertos · puntos (suma de todas las semanas)</param>
+    /// <param name="Reto">Qué hay que hacer para ganar la tirada del día (null: no da dado).</param>
+    public record Juego(string Id, string Nombre, string Emoji, string Formato, string? Reto, string Url);
+
+    public static readonly Juego[] Solos =
+    [
+        new("secuencia", "Secuencia navideña", "🎄", "nivel", "llegar al nivel 7", "/Juegos/Secuencia"),
+        new("bolas", "Bolas de Navidad", "🔴", "nivel", "superar el nivel 4", "/Juegos/Bolas"),
+        new("aventura", "Bloques: Aventura", "🗺️", "seg", "completar la aventura", "/Juegos/Bloques"),
+        new("cifras", "Cifras", "🔢", "seg", "clavar un número", "/Juegos/Cifras"),
+        new("tablas", "Tablas relámpago", "⚡", "aciertos", "20 aciertos en 60 s", "/Juegos/Tablas"),
+        new("globos", "Globos", "🎈", "seg", "acertar la frase", "/Juegos/Partida/globos"),
+        new("arkanoid", "Bloques del día", "🧱", "seg", "acertar la frase", "/Juegos/Partida/arkanoid"),
+        new("comecocos", "Comecocos", "🦘", "seg", "acertar la frase", "/Juegos/Partida/comecocos"),
+        new("linea", "Línea del tiempo", "🖼️", "puntos", null, "/Juegos/Linea"),
+        new("historia", "Historia con guasa", "🏛️", "puntos", null, "/Juegos/Historia"),
+    ];
+
+    public record Duelo(string Id, string Nombre, string Emoji, string Url);
+    public static readonly Duelo[] Duelos =
+    [
+        new("pingpong", "Ping pong", "🏓", "/Juegos/PingPong"),
+        new("flota", "Hundir la flota", "⚓", "/Juegos/Flota"),
+        new("duelo", "Duelo de Cifras", "⚔️", "/Juegos/Duelo"),
+    ];
+    /// <summary>Retos de los duelos (dado para quien gana).</summary>
+    public static readonly Dictionary<string, (string Nombre, string Reto)> RetosDuelo = new()
+    {
+        ["pingpong"] = ("Ping pong", "ganar una partida"),
+        ["flota"] = ("Hundir la flota", "ganar una batalla"),
+    };
+
+    public static Juego? Buscar(string id) => Solos.FirstOrDefault(j => j.Id == id);
+    public static bool MenosEsMejor(Juego j) => j.Formato == "seg";
+
+    // ---------- Lo guardado por persona ----------
+    public class Marca
+    {
+        public int M { get; set; }          // mejor (en «seg», segundos)
+        public int N { get; set; }          // partidas
+        public int E { get; set; }          // éxitos (reto cumplido / exacta)
+        public string? F { get; set; }      // fecha del mejor (yyyy-MM-dd HH:mm)
+    }
+    public class Ficha
+    {
+        public Dictionary<string, Marca> J { get; set; } = new();
+        public string? Ult { get; set; }    // último día con partida
+        public int Dias { get; set; }       // días distintos jugando
+        public int Racha { get; set; }
+        public int RachaMax { get; set; }
+    }
+    public class Dados
+    {
+        public string? D { get; set; }          // día de las tiradas de abajo
+        public List<string> J { get; set; } = new();   // juegos que ya han dado su tirada ese día
+        public bool Nueva { get; set; }         // ese día ya entró una Briska nueva
+        public int T { get; set; }              // tiradas en total
+        public int S { get; set; }              // seises (Briskas nuevas) en esas tiradas
+    }
+    public record Noticia(int U, string J, int V, string F);
+
+    static readonly JsonSerializerOptions Opc = new(JsonSerializerDefaults.Web);
+    async Task<T> Leer<T>(string clave) where T : new()
+    {
+        var v = (await db.Configs.FindAsync(clave))?.Valor;
+        if (string.IsNullOrEmpty(v)) return new T();
+        try { return JsonSerializer.Deserialize<T>(v, Opc) ?? new T(); } catch { return new T(); }
+    }
+    async Task Escribir(string clave, object o)
+    {
+        var v = JsonSerializer.Serialize(o, Opc);
+        var c = await db.Configs.FindAsync(clave);
+        if (c == null) db.Configs.Add(new Config { Clave = clave, Valor = v }); else c.Valor = v;
+        await db.SaveChangesAsync();
+    }
+    public Task<Ficha> FichaDe(int u) => Leer<Ficha>($"marcas:{u}");
+    public Task<Dados> DadosDe(int u) => Leer<Dados>($"dados:{u}");
+    public Task<List<Noticia>> Noticias() => Leer<List<Noticia>>("marcas:noticias");
+
+    static void Dia(Ficha f)
+    {
+        var hoy = Reloj.Hoy.ToString("yyyy-MM-dd");
+        if (f.Ult == hoy) return;
+        f.Racha = f.Ult == Reloj.Hoy.AddDays(-1).ToString("yyyy-MM-dd") ? f.Racha + 1 : 1;
+        f.RachaMax = Math.Max(f.RachaMax, f.Racha);
+        f.Dias++; f.Ult = hoy;
+    }
+
+    /// <summary>Cuenta el día para la racha (partidas que no pasan por Apuntar: diarias, duelos).</summary>
+    public async Task Actividad(int u)
+    {
+        var f = await FichaDe(u);
+        if (f.Ult == Reloj.Hoy.ToString("yyyy-MM-dd")) return;
+        Dia(f); await Escribir($"marcas:{u}", f);
+    }
+
+    public async Task Anunciar(int u, string juego, int valor)
+    {
+        var l = await Noticias();
+        l.Insert(0, new Noticia(u, juego, valor, Reloj.Ahora.ToString("yyyy-MM-dd HH:mm")));
+        await Escribir("marcas:noticias", l.Take(15).ToList());
+    }
+
+    static bool Mejor(Juego j, int v, Marca m) => m.N == 0 || m.F == null ? true : MenosEsMejor(j) ? v < m.M : v > m.M;
+
+    /// <summary>¿Cumple el reto del dado?</summary>
+    static bool Exito(string juego, int valor, bool exito) => juego switch
+    {
+        "secuencia" => valor >= 7,
+        "bolas" => valor >= 4,
+        "tablas" => valor >= 20,
+        _ => exito,
+    };
+
+    /// <summary>Apunta una partida de un juego del móvil. «valor»: nivel, aciertos o segundos (cifras/aventura, solo si «exito»).
+    /// Devuelve si es récord personal y, si cumple el reto, la tirada del dado (o por qué no la hay).</summary>
+    public async Task<(bool Record, int Mejor, object? Dado)> Apuntar(int u, string juego, int valor, bool exito)
+    {
+        var j = Buscar(juego);
+        if (j == null || j.Formato is "puntos" || juego is "globos" or "arkanoid" or "comecocos") return (false, 0, null);
+        var max = juego switch { "secuencia" => 99, "bolas" => 60, "tablas" => 300, _ => 24 * 3600 };
+        valor = Math.Clamp(valor, 0, max);
+        var cuenta = j.Formato != "seg" || exito;   // en los de tiempo solo cuentan las ganadas
+        exito = Exito(juego, valor, exito);
+        var f = await FichaDe(u);
+        var m = f.J.TryGetValue(juego, out var x) ? x : f.J[juego] = new Marca();
+        var record = cuenta && valor > 0 && Mejor(j, valor, m);
+        m.N++; if (exito) m.E++;
+        if (record) { m.M = valor; m.F = Reloj.Ahora.ToString("yyyy-MM-dd HH:mm"); }
+        Dia(f);
+        await Escribir($"marcas:{u}", f);
+        if (record) await Anunciar(u, juego, valor);
+        var dado = exito && j.Reto != null ? await Tirar(u, juego, $"Por {j.Reto} en {j.Nombre}") : null;
+        return (record, m.M, dado);
+    }
+
+    /// <summary>Récords que ya había en el móvil (antes de guardarlos aquí): se quedan los mejores. No da dado ni noticia.</summary>
+    public async Task Importar(int u, Dictionary<string, (int Mejor, int Partidas, int Exitos)> datos)
+    {
+        var f = await FichaDe(u); var cambia = false;
+        foreach (var (juego, d) in datos)
+        {
+            var j = Buscar(juego); if (j == null || d.Mejor <= 0) continue;
+            var m = f.J.TryGetValue(juego, out var x) ? x : f.J[juego] = new Marca();
+            if (Mejor(j, d.Mejor, m)) { m.M = d.Mejor; m.F ??= Reloj.Ahora.ToString("yyyy-MM-dd HH:mm"); cambia = true; }
+            if (d.Partidas > m.N) { m.N = d.Partidas; cambia = true; }
+            if (d.Exitos > m.E) { m.E = d.Exitos; cambia = true; }
+        }
+        if (cambia) await Escribir($"marcas:{u}", f);
+    }
+
+    // ---------- Dado de la BriskaFama ----------
+    /// <summary>Tirada del día de un juego. Null si ese juego ya dio su tirada hoy; {sinDado} si hoy ya entró una Briska
+    /// nueva o ya están todas (para poder decirlo).</summary>
+    public async Task<object?> Tirar(int u, string juego, string motivo)
+    {
+        var ya = await briskas.Desbloqueadas(u);
+        var total = Briskas.Fundadoras.Length + Briskas.Todas.Length;
+        var d = await DadosDe(u);
+        var hoy = Reloj.Hoy.ToString("yyyy-MM-dd");
+        if (d.D != hoy) { d.D = hoy; d.J = new(); d.Nueva = false; }
+        if (d.J.Contains(juego)) return null;   // la tirada de este juego ya se dio hoy (o ya se avisó de por qué no)
+        d.J.Add(juego);
+        string? sin = Briskas.Todas.All(b => ya.Contains(b.Id)) ? "todas" : d.Nueva ? "hoy" : null;
+        if (sin != null) { await Escribir($"dados:{u}", d); return new { sinDado = sin, motivo }; }
+        d.T++;
+        var (dado, b, nueva, _) = await briskas.TirarDado(u);
+        if (nueva) { d.Nueva = true; d.S++; }
+        await Escribir($"dados:{u}", d);
+        if (nueva && b != null) await Anunciar(u, "briska:" + b.Id, 0);
+        var tengo = Briskas.Fundadoras.Length + ya.Count + (nueva ? 1 : 0);
+        return new
+        {
+            dado, nueva, motivo, tengo, total,
+            briska = b == null ? null : new { id = b.Id, nombre = b.Nombre, frase = b.Frase, img = briskas.Imagen(b) },
+        };
+    }
+
+    /// <summary>Dado para quien gana un duelo (desde los servicios singleton, con su propio scope).</summary>
+    public static async Task<object?> DadoDuelo(IServiceScopeFactory scopes, int ganador, int perdedor, string duelo)
+    {
+        using var s = scopes.CreateScope();
+        var m = s.ServiceProvider.GetRequiredService<Marcas>();
+        await m.Actividad(ganador); await m.Actividad(perdedor);
+        var (nombre, reto) = RetosDuelo[duelo];
+        return await m.Tirar(ganador, duelo, $"Por {reto} en {nombre}");
+    }
+
+    // ---------- Lectura para la pantalla de récords ----------
+    public record Fila(int U, int Valor, int Partidas, string? Fecha);
+
+    /// <summary>Clasificación de cada juego (mejor primero).</summary>
+    public async Task<Dictionary<string, List<Fila>>> Clasificaciones(IEnumerable<int> usuarios)
+    {
+        var res = Solos.ToDictionary(j => j.Id, _ => new List<Fila>());
+        foreach (var u in usuarios)
+        {
+            var f = await FichaDe(u);
+            foreach (var (k, m) in f.J)
+                if (res.ContainsKey(k) && m.M > 0) res[k].Add(new Fila(u, m.M, m.N, m.F));
+        }
+        // Partidas diarias y semanales (en la base de datos)
+        var claves = new[] { "globos", "arkanoid", "comecocos", "linea", "historia" };
+        var filas = await db.JuegoPartidas.Where(p => claves.Contains(p.Juego) && p.Fin != null)
+            .Select(p => new { p.UsuarioId, p.Juego, p.Gano, p.Inicio, p.Fin, p.Palabras }).ToListAsync();
+        foreach (var g in filas.GroupBy(p => (p.UsuarioId, p.Juego)))
+        {
+            var (u, k) = g.Key;
+            if (k is "linea" or "historia")
+            {
+                var suma = g.Sum(p => p.Palabras);
+                if (suma > 0) res[k].Add(new Fila(u, suma, g.Count(), null));
+                continue;
+            }
+            var ganadas = g.Where(p => p.Gano).Select(p => new { Seg = (int)Math.Max(1, (p.Fin!.Value - p.Inicio).TotalSeconds), p.Fin }).OrderBy(p => p.Seg).ToList();
+            if (ganadas.Count > 0) res[k].Add(new Fila(u, ganadas[0].Seg, g.Count(), Reloj.Local(ganadas[0].Fin!.Value).ToString("yyyy-MM-dd HH:mm")));
+        }
+        foreach (var j in Solos)
+            res[j.Id] = (MenosEsMejor(j) ? res[j.Id].OrderBy(f => f.Valor) : res[j.Id].OrderByDescending(f => f.Valor))
+                .ThenBy(f => f.Fecha ?? "9").ToList();
+        return res;
+    }
+
+    public record Cara(int A, int B, int VA, int VB, int Empates);
+
+    /// <summary>Marcadores de cada duelo por pareja.</summary>
+    public async Task<Dictionary<string, List<Cara>>> Marcadores()
+    {
+        var res = Duelos.ToDictionary(d => d.Id, _ => new List<Cara>());
+        var cfg = await db.Configs.Where(c => c.Clave.StartsWith("pingpong:") || c.Clave.StartsWith("flota:")).ToListAsync();
+        foreach (var c in cfg)
+        {
+            var p = c.Clave.Split(':'); var ids = p[1].Split('-');
+            if (ids.Length != 2 || !int.TryParse(ids[0], out var a) || !int.TryParse(ids[1], out var b)) continue;
+            var v = c.Valor.Split(',').Select(x => int.TryParse(x, out var n) ? n : 0).ToArray();
+            if (v.Sum() > 0) res[p[0]].Add(new Cara(a, b, v.ElementAtOrDefault(0), v.ElementAtOrDefault(1), 0));
+        }
+        var rondas = await db.DueloRondas.Select(r => new { r.AId, r.BId, r.GanadorId }).ToListAsync();
+        foreach (var g in rondas.GroupBy(r => (Math.Min(r.AId, r.BId), Math.Max(r.AId, r.BId))))
+        {
+            var (a, b) = g.Key;
+            if (a == b) continue;
+            res["duelo"].Add(new Cara(a, b, g.Count(r => r.GanadorId == a), g.Count(r => r.GanadorId == b), g.Count(r => r.GanadorId == null)));
+        }
+        foreach (var k in res.Keys) res[k] = res[k].OrderByDescending(c => c.VA + c.VB + c.Empates).ToList();
+        return res;
+    }
+}

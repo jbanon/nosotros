@@ -228,6 +228,7 @@
   function finPartida() {
     fase = 'fin';
     const superados = nivel - 1;
+    window.marcaJuego?.('bolas', superados);   // récords de la casa (y dado del día si supera el nivel 4)
     const esRecord = superados > 0 && superados === record && superados > (+D.recordInicio || 0);
     titulo.textContent = esRecord ? '¡Nuevo récord! 🏆' : 'Fin de la partida';
     sub.textContent = superados ? `Superaste ${superados} ${superados === 1 ? 'nivel' : 'niveles'}` : 'Ningún nivel esta vez';

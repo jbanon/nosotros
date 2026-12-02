@@ -200,6 +200,7 @@
     }
     pintaMarcador();
     mostrarFin(puntos, nuevo && !sinGuardar);
+    window.marcaJuego?.('secuencia', puntos);   // récords de la casa (y dado del día si llega al nivel 7)
     if (sinGuardar) sub.textContent = 'No se ha podido guardar el récord (¿sin cobertura?). Vuelve a intentarlo.';
   }
 

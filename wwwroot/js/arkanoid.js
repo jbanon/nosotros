@@ -143,7 +143,7 @@
     const bloques = construir(lista[0]);
     // Visita k de BriskaBird: cuando se han tirado ⌊(k + ½)·bloques / visitas⌋ bloques entre todas las pantallas (o pasado briskaEspera desde la anterior)
     const bbPend = Array.from({ length: AJ.briskaVeces }, (_, k) => Math.floor((k + 0.5) * total / AJ.briskaVeces));
-    P = { t: 0, real: 0, vidas: AJ.vidas, lista, pantalla: 0, bloques, enPantalla: bloques.filter(b => !b.irrompible).length, total, rotos: 0, pala: { x: W / 2 }, bola: null, premios: [], larga: 0,
+    P = { t: 0, real: 0, inicioMs: performance.now(), vidas: AJ.vidas, lista, pantalla: 0, bloques, enPantalla: bloques.filter(b => !b.irrompible).length, total, rotos: 0, pala: { x: W / 2 }, bola: null, premios: [], larga: 0,
           cola: orden, cazadas: [], perdidas: 0, bb: null, bbPend, cacas: [], mancha: 0, visitas: 0,
           visitasCaca: cacasEn(),  bbFin: -AJ.briskaEspera + 2500, efectos: [], fin: false, intro: AJ.entradilla };
     reponer(); pintaHud();
@@ -533,7 +533,7 @@
     pantalla.hidden = false; document.body.classList.add('gl-jugando');
     medir(); nueva();
     if (CON_FRASE) avisar(`<img class="gl-bb-img" src="${bbImg.src}" alt="" /><p class="gl-titulo">¡Ahí anda BriskaBird!</p><p>Revolotea entre los bloques. Si le das con la pelota, suelta una palabra. Y ojo, que a veces se le escapa algo: si te cae en la pala, irá más lenta un rato 💩. Sin bloques se sigue hasta cazar todas las palabras.</p><p class="gl-bb-premio">Arrastra para mover la pala · toca para lanzar</p>`);
-    else avisar(`<img class="gl-bb-img" src="${bbImg.src}" alt="" /><p class="gl-titulo">${D.modo === 'aventura' ? `¡Aventura! ${P.lista.length} pantallas seguidas` : `Pantalla: ${PANTALLAS[P.lista[0]].nombre}`}</p><p>Si le das a BriskaBird suelta un premio: cógelo con la pala. 🦴 pala larga · 🍪 bola lenta · ❤️ vida extra. Cuidado con lo que se le escapa 💩.${D.modo === 'aventura' ? ' Si pierdes todas las vidas, vuelta a la primera pantalla. Al final te espera una Briska nueva 🎁' : ''}</p><p class="gl-bb-premio">Arrastra para mover la pala · toca para lanzar</p>`);
+    else avisar(`<img class="gl-bb-img" src="${bbImg.src}" alt="" /><p class="gl-titulo">${D.modo === 'aventura' ? `¡Aventura! ${P.lista.length} pantallas seguidas` : `Pantalla: ${PANTALLAS[P.lista[0]].nombre}`}</p><p>Si le das a BriskaBird suelta un premio: cógelo con la pala. 🦴 pala larga · 🍪 bola lenta · ❤️ vida extra. Cuidado con lo que se le escapa 💩.${D.modo === 'aventura' ? ' Si pierdes todas las vidas, vuelta a la primera pantalla. Al final, la tirada del día del dado de la BriskaFama 🎲' : ''}</p><p class="gl-bb-premio">Arrastra para mover la pala · toca para lanzar</p>`);
     S.guau(0.1); S.guau(0.32, 0.95);
     ultimo = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(paso);
   }
@@ -588,7 +588,7 @@
   async function cerrarAventura() {
     if (D.modo === 'aventura' && D.alGanar) {
       avisar(`<p class="gl-titulo">¡Aventura completada! 🏆</p><p>Las ${P.lista.length} pantallas, con ${P.vidas} ${P.vidas === 1 ? 'vida' : 'vidas'} de sobra. Y ahora… tu premio.</p>`);
-      const r = await D.alGanar().catch(() => null);
+      const r = await D.alGanar(Math.round((performance.now() - P.inicioMs) / 1000)).catch(() => null);
       avisar(r ? r.html : `<p class="gl-titulo">¡Aventura completada! 🏆</p><p>No se ha podido guardar el premio (¿sin cobertura?). Vuelve a intentarlo.</p>`, [['Salir', () => { cerrar(); if (r && D.alSalir) D.alSalir(); }, 'primario'], ['Otra aventura', () => jugar(alAcabar)]]);
       return;
     }

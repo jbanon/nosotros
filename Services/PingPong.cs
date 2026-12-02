@@ -181,7 +181,14 @@ public class PingPong(IServiceScopeFactory scopes, ILogger<PingPong> log)
         {
             var hist = await GuardarResultado(gd.a, gd.b, gd.g);
             var castigo = Castigos[Random.Shared.Next(Castigos.Length)];
-            lock (l) { foreach (var c in sala) Enviar(c, new { tipo = "historico", partida = gd.partida, victorias = hist, castigo }); EnviarSala(); }
+            object? dado = null;
+            if (gd.g is int g) try { dado = await Marcas.DadoDuelo(scopes, g, g == gd.a ? gd.b : gd.a, "pingpong"); } catch (Exception e) { log.LogWarning("Ping pong: dado: {Msg}", e.Message); }
+            lock (l)
+            {
+                foreach (var c in sala) Enviar(c, new { tipo = "historico", partida = gd.partida, victorias = hist, castigo });
+                if (dado != null) foreach (var c in sala.Where(c => c.J.Id == gd.g)) Enviar(c, new { tipo = "dado", dado });
+                EnviarSala();
+            }
         }
     }
 

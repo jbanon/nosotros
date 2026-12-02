@@ -37,6 +37,13 @@
         </a>
     }
 }
+<a class="jg-tarjeta jg-records" href="/Juegos/Records">
+    <div class="jg-vista" aria-hidden="true">🏆</div>
+    <div class="jg-texto">
+        <h2>Récords de la casa <span class="jg-badge">nuevo</span></h2>
+        <p>Podio, medallero, duelos cara a cara, quién lleva más Briskas… y el dado del día de cada juego 🎲</p>
+    </div>
+</a>
 @if (miranda) { TarjetaTablas(); }
 <a class="jg-tarjeta jg-cifras" href="/Juegos/Cifras">
     <div class="jg-vista" aria-hidden="true">
@@ -172,6 +179,15 @@
   if (elBo && bo) elBo.textContent = `Tu récord: ${bo} ${bo === 1 ? 'nivel' : 'niveles'}`;
   const tb = lee('tablas:@(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value)');
   const el3 = document.querySelector('[data-stats="tablas"]');
+  // Récords que había en este móvil antes de guardarlos en el servidor: se mandan una vez
+  try {
+    const k = 'marcas-importadas:@(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value)';
+    if (!localStorage.getItem(k) && (sq || bo || cf || (tb && tb.relampago))) {
+      fetch('/Juegos/Records?handler=Importar', { method: 'POST', headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value || '' },
+        body: JSON.stringify({ secuencia: sq, bolas: bo, tablas: tb ? tb.relampago || 0 : 0, cifras: cf || {} }) })
+        .then(r => { if (r.ok) localStorage.setItem(k, '1'); }).catch(() => { });
+    }
+  } catch { }
   if (tb && el3) { const est = [1,2,3,4,5,6,7,8,9,10].reduce((s, t) => s + [8, 20, 40].filter(u => (tb.dom[t] || 0) >= u).length, 0); if (est || tb.relampago) el3.textContent = `${est} de 30 ⭐` + (tb.relampago ? ` · récord relámpago: ${tb.relampago}` : ''); }
 })();
 </script>
