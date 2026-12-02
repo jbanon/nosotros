@@ -15,7 +15,8 @@ public class BloquesModel(Briskas briskas) : PageModel
     {
         ViewData["Tema"] = "navidad";
         var mias = await briskas.Desbloqueadas(Yo);
-        Galeria = Briskas.Todas.Select(b => (b, briskas.Imagen(b), mias.Contains(b.Id))).ToList();
+        Galeria = Briskas.Fundadoras.Select(b => (b, briskas.Imagen(b), true))
+            .Concat(Briskas.Todas.Select(b => (b, briskas.Imagen(b), mias.Contains(b.Id)))).ToList();
     }
 
     public async Task<IActionResult> OnPostGanar()

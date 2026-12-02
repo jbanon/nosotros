@@ -11,8 +11,17 @@ namespace Love.Services;
 /// </summary>
 public class Briskas(AppDb db, IWebHostEnvironment env)
 {
-    public record Briska(string Id, string Nombre, string Frase);
+    /// <param name="Fundadora">Ya está en el salón para todos desde el principio (sus imágenes son las de los juegos).</param>
+    public record Briska(string Id, string Nombre, string Frase, bool Fundadora = false, string? Img = null);
 
+    /// <summary>Las de los juegos (BriskaBird del Arkanoid, Briskanguro del comecocos): en el salón desde el principio.</summary>
+    public static readonly Briska[] Fundadoras =
+    [
+        new("briskabird", "BriskaBird", "La original. Revolotea entre los bloques y suelta palabras… y alguna cosa más 💩", true, "/img/briska/briskabird.png"),
+        new("briskanguro", "Briskanguro", "Salta por los pasillos del súper. Con zapatillas, porque tiene estilo.", true, "/img/briska/briskanguro.png"),
+    ];
+
+    /// <summary>Las que se ganan con el dado, en orden.</summary>
     public static readonly Briska[] Todas =
     [
         new("cachas", "Briska Cachas", "Levanta croquetas de veinte kilos. Sin calentar."),
@@ -33,8 +42,12 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
     static string Clave(int usuario) => $"briskas:{usuario}";
 
     /// <summary>Ruta web de su imagen (.webp o .png), o null si aún no está.</summary>
-    public string? Imagen(Briska b) =>
-        new[] { ".webp", ".png" }.FirstOrDefault(e => File.Exists(Path.Combine(env.WebRootPath, "img", "briska", "premios", b.Id + e))) is { } ext ? $"/img/briska/premios/{b.Id}{ext}" : null;
+    public string? Imagen(Briska b)
+    {
+        if (b.Img != null) return b.Img;
+        var ext = new[] { ".webp", ".png" }.FirstOrDefault(e => File.Exists(Path.Combine(env.WebRootPath, "img", "briska", "premios", b.Id + e)));
+        return ext == null ? null : $"/img/briska/premios/{b.Id}{ext}";
+    }
 
     public async Task<List<string>> Desbloqueadas(int usuario) =>
         ((await db.Configs.FindAsync(Clave(usuario)))?.Valor ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries).ToList();

@@ -1859,3 +1859,5 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 @keyframes fl-frase { 0% { opacity: 0; transform: translate(-50%, 10px) scale(.8); } 12% { opacity: 1; transform: translate(-50%, 0) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -14px); } }
 .fl-vuela { position: fixed; z-index: 70; }
 .fl-vuela.mio { bottom: 120px; } .fl-vuela.suyo { top: 80px; }
+.bq-briska.fundadora { border-color: rgba(251,191,36,.9); box-shadow: 0 0 14px rgba(251,191,36,.25); }
+.bq-briska.fundadora b::after { content: ' ⭐'; }

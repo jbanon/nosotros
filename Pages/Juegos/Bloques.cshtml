@@ -27,7 +27,7 @@
     <div class="bq-galeria">
         @foreach (var (b, img, mia) in Model.Galeria)
         {
-            <div class="bq-briska @(mia ? "mia" : "")">
+            <div class="bq-briska @(mia ? "mia" : "") @(b.Fundadora ? "fundadora" : "")">
                 @if (mia && img != null) { <img src="@img" alt="@b.Nombre" loading="lazy" /> }
                 else if (mia) { <span class="bq-silueta"><img src="/img/briska/briskabird.png" alt="" /></span> }
                 else { <span class="bq-incognita">?</span> }
