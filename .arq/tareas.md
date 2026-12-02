@@ -171,4 +171,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-01 | Briskas rehechas como BriskaBird: sin cuello (cabeza apoyada en cuerpo redondo), sombreado, nada recortado y WebP sin pérdida a 460 px | 6d79c49 |
 | 2026-12-01 | Hundir la flota para dos móviles (servidor árbitro, flota navideña, si tocas repites, olfato de Briska, frases, castigo e histórico); aviso de «sala ocupada» en flota y ping pong | f9fafbf |
 | 2026-12-02 | Salón de la BriskaFama: BriskaBird y Briskanguro, fundadoras desbloqueadas para todos (borde dorado ⭐); el dado sigue con las 13 | f73f776 |
-| 2026-12-02 | Récords de la casa (Juegos › Récords): podio, medallero, fichas con Briskas, duelos, juego a juego, curiosidades y noticias; récords en el servidor; dado de la BriskaFama una vez al día por juego (máx. una Briska nueva al día) | (este) |
+| 2026-12-02 | Récords de la casa (Juegos › Récords): podio, medallero, fichas con Briskas, duelos, juego a juego, curiosidades y noticias; récords en el servidor; dado de la BriskaFama una vez al día por juego (máx. una Briska nueva al día) | b3fe0d5 |
