@@ -16,52 +16,34 @@ public class GastoService(AppDb db, ConfigService config)
         if (anio * 100 + mes > hoy.Year * 100 + hoy.Month) return;
         if (anio * 100 + mes < InicioApp.Year * 100 + InicioApp.Month) return;
         if (!await db.MesesInicializados.AnyAsync(m => m.Anio == anio && m.Mes == mes)) await CrearFijos(anio, mes);
-        // la compra de este mes descuenta de la hipoteca del siguiente (y la del anterior, de esta)
-        await AjustarHipoteca(anio, mes);
-        var sig = new DateOnly(anio, mes, 1).AddMonths(1);
-        await AjustarHipoteca(sig.Year, sig.Month);
     }
 
-    /// <summary>Lo gastado en compra por encima del objetivo ese mes (0 si no se pasó).</summary>
-    public async Task<decimal> ExcesoCompra(int anio, int mes)
-    {
-        var ini = new DateOnly(anio, mes, 1);
-        if (ini < InicioApp) return 0;
-        var fin = ini.AddMonths(1);
-        var compra = await db.Gastos.Where(g => g.Tipo == TipoGasto.Compra && g.Fecha >= ini && g.Fecha < fin).SumAsync(g => g.Importe);
-        return Math.Max(0, compra - await config.GetDecimal(ConfigClaves.ObjetivoCompra, 350));
-    }
+    /// <summary>Lo acordado que pone Javi cada mes: asistenta + hipoteca + objetivo de compra (300 + 900 + 350 = 1.550).</summary>
+    public async Task<(decimal Veva, decimal Hipoteca, decimal Compra)> Acordado() =>
+        (await config.GetDecimal(ConfigClaves.ImporteVeva, 300), await config.GetDecimal(ConfigClaves.ImporteHipoteca, 900),
+         await config.GetDecimal(ConfigClaves.ObjetivoCompra, 350));
 
-    /// <summary>
-    /// Hipoteca fija del mes = importe de la hipoteca − lo que la compra del mes anterior pasó del objetivo
-    /// (ej.: 540 de compra con objetivo 350 → el mes siguiente 900 − 190 = 710). Nunca baja de 0. Se recalcula
-    /// cada vez, así que un ticket tardío del mes anterior también cuenta.
-    /// </summary>
-    public async Task AjustarHipoteca(int anio, int mes)
+    /// <summary>Un mes del balance: lo que ha puesto Javi (todos los movimientos) frente a lo acordado.</summary>
+    public record SaldoMes(DateOnly Mes, decimal Puesto, decimal Acordado, bool EnCurso)
     {
-        var ini = new DateOnly(anio, mes, 1);
-        var fijo = await db.Gastos.FirstOrDefaultAsync(g => g.EsFijo && g.Tipo == TipoGasto.Hipoteca && g.Fecha >= ini && g.Fecha < ini.AddMonths(1));
-        if (fijo == null) return;
-        var ant = ini.AddMonths(-1);
-        var exceso = await ExcesoCompra(ant.Year, ant.Month);
-        var base_ = await config.GetDecimal(ConfigClaves.ImporteHipoteca, 900);
-        var importe = Math.Max(0, base_ - exceso);
-        var nota = exceso > 0 ? $"Fijo del mes: {base_:N0} − {exceso:N2} € de compra de más en {ant:MMMM}" : "Fijo del mes";
-        if (fijo.Importe == importe && fijo.Nota == nota) return;
-        fijo.Importe = importe; fijo.Nota = nota;
-        await db.SaveChangesAsync();
+        /// <summary>Positivo: a favor de Javi (puso de más); negativo: en contra.</summary>
+        public decimal Diferencia => Puesto - Acordado;
     }
 
     /// <summary>
-    /// Previsión de los fijos de un mes que aún no ha empezado (no se guarda): Veva, hipoteca ya descontada
-    /// con el exceso de compra del mes anterior, y ese exceso.
+    /// Balance del año (Javier, 2026-12-03): lo que la compra suba o baje del objetivo se acumula y se liquida
+    /// a final de año. Se calcula como lo puesto menos lo acordado de cada mes ya empezado, así cuadra aunque un
+    /// fijo se haya editado (p. ej. la hipoteca de diciembre de 2026, que salió con el descuento antiguo).
     /// </summary>
-    public async Task<(decimal Veva, decimal Hipoteca, decimal Exceso)> PrevisionFijos(int anio, int mes)
+    public async Task<List<SaldoMes>> Balance(int anio)
     {
-        var ant = new DateOnly(anio, mes, 1).AddMonths(-1);
-        var exceso = await ExcesoCompra(ant.Year, ant.Month);
-        var hipo = await config.GetDecimal(ConfigClaves.ImporteHipoteca, 900);
-        return (await config.GetDecimal(ConfigClaves.ImporteVeva, 300), Math.Max(0, hipo - exceso), exceso);
+        var (v, h, c) = await Acordado();
+        var hoy = Reloj.Hoy; var mesHoy = new DateOnly(hoy.Year, hoy.Month, 1);
+        var ini = new DateOnly(anio, 1, 1); var fin = ini.AddYears(1);
+        var meses = await db.MesesInicializados.Where(m => m.Anio == anio).Select(m => m.Mes).ToListAsync();
+        var mov = await db.Gastos.Where(g => g.Fecha >= ini && g.Fecha < fin).Select(g => new { g.Fecha.Month, g.Importe }).ToListAsync();
+        return meses.Distinct().Select(m => new DateOnly(anio, m, 1)).Where(d => d >= InicioApp && d <= mesHoy).OrderBy(d => d)
+            .Select(d => new SaldoMes(d, mov.Where(x => x.Month == d.Month).Sum(x => x.Importe), v + h + c, d == mesHoy)).ToList();
     }
 
     async Task CrearFijos(int anio, int mes)
@@ -84,7 +66,6 @@ public class GastoService(AppDb db, ConfigService config)
     /// <summary>Un resumen por cada mes con movimientos, del más reciente al más antiguo.</summary>
     public async Task<List<ResumenMes>> Historico()
     {
-        foreach (var m in await db.MesesInicializados.ToListAsync()) await AjustarHipoteca(m.Anio, m.Mes);
         var todos = await db.Gastos.Select(g => new { g.Fecha.Year, g.Fecha.Month, g.Tipo, g.Importe }).ToListAsync();
         return todos.GroupBy(g => (g.Year, g.Month))
             .Select(gr => new ResumenMes(gr.Key.Year, gr.Key.Month,

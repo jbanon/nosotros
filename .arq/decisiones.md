@@ -24,16 +24,18 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   botón de empezar; hay "Cancelar" por si se marca algo en casa). Al apuntar el ticket (desde la lista o
   desde el formulario con `lunes`) se guarda `Gasto.DuracionMin` y se vacía el inicio. Si pasaron más de
   5 h se considera un olvido y no se guarda. Gastos muestra 🕒 por compra y total/media del mes.
-- Fijos: Veva 300, Hipoteca 900, objetivo de compra 350 (Config). Si la compra de un mes pasa del objetivo,
-  el exceso se descuenta de la hipoteca del mes siguiente (540 de compra → 900 − 190 = 710). Nunca baja de 0.
-  `GastoService.AjustarHipoteca` lo recalcula cada vez que se abre Gastos o el Histórico (un ticket tardío
-  también cuenta); por eso, si se edita a mano el importe del fijo de hipoteca, se sobrescribe.
-- Vista de contable (Javier, 2026-12-03; Raquel es contable): Gastos NO mezcla costes y pagos. Dos bloques:
-  **Costes** (asistenta Veva 300, hipoteca 900 completa, compra apuntada) con su total, y **Pagos** (Javi ·
-  asistenta, Javi · compra, Javi · transferencia hipoteca = 900 − compra de más del mes anterior, Raquel ·
-  hipoteca = esa compra de más) con su total; los dos cuadran. Fuera el «Total mes». El Histórico enseña costes.
-- El mes siguiente (aún sin fijos) se ve como **previsión**: Veva y hipoteca ya descontada con el exceso de
-  compra que lleva el mes actual; no se guarda nada hasta el día 1 (Javier, 2026-11-20).
+- Fijos: Veva (asistenta) 300, Hipoteca 900, objetivo de compra 350 (Config). Lo acordado que pone Javi al mes:
+  300 + 900 + 350 = 1.550. Desde 2026-12-03 la hipoteca ya NO se ajusta con la compra (fuera `AjustarHipoteca`):
+  lo que la compra suba o baje de 350 se ACUMULA y se liquida a final de año (Javier). La hipoteca de diciembre de
+  2026 se quedó con el ajuste antiguo (900 − exceso de noviembre); el balance la cuenta tal cual está apuntada.
+- Contabilidad pura y dura (Javier, 2026-12-03; Raquel es contable): Gastos enseña el **Libro diario** del mes y
+  el **Mayor de la 551 Cuenta corriente con Javi** del año. La casa es la empresa. Día 1: devengo de la aportación
+  acordada (551 a 118 Aportaciones de socios, 1.550). Cada movimiento: 629 Servicio doméstico / 170 Préstamo
+  hipotecario (cuota) / 600 Compras a 551 (lo paga Javi). Saldo acreedor de la 551 = a favor de Javi; deudor = en
+  contra. El mes en curso cuenta toda su aportación (la compra que falte sale en contra hasta apuntarla). El
+  Histórico enseña costes y el balance de cada año (`GastoService.Balance`).
+- El mes siguiente (aún sin fijos) se ve como **previsión**: avisa de los fijos que se asentarán el día 1;
+  no se guarda nada hasta entonces (Javier, 2026-11-20).
 
 ## Comida
 - La lista de la compra es SIEMPRE para 12 raciones ("somos una gran familia"), configurable en

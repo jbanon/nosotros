@@ -11,8 +11,8 @@
 
 @foreach (var anio in Model.Meses.GroupBy(m => m.Anio))
 {
-    var compraAnio = anio.Sum(m => m.Compra); var totalAnio = anio.Sum(m => Model.Costes(m));
-    <div class="hist-anio"><h2>@anio.Key</h2><span>compra @compraAnio.ToString("N0") € · costes @totalAnio.ToString("N0") €</span></div>
+    var compraAnio = anio.Sum(m => m.Compra); var totalAnio = anio.Sum(m => m.Total); var saldo = Model.Balance.GetValueOrDefault(anio.Key)?.Sum(b => b.Diferencia) ?? 0;
+    <div class="hist-anio"><h2>@anio.Key</h2><span>costes @totalAnio.ToString("N0") € · balance <b class="@(saldo > 0 ? "a-favor" : saldo < 0 ? "en-contra" : "")">@Math.Abs(saldo).ToString("N2") € @(saldo > 0 ? "a favor de Javi" : saldo < 0 ? "en contra de Javi" : "saldado")</b></span></div>
     @foreach (var m in anio)
     {
         var pct = Model.Objetivo > 0 ? (double)(m.Compra / Model.Objetivo) * 100 : 0;
@@ -22,13 +22,13 @@
             <div class="fila">
                 <span class="mes">@m.Inicio.ToString("MMMM")</span>
                 <span class="suave peq">· @m.Movimientos mov.</span>
-                <span class="total">@Model.Costes(m).ToString("N0") € <small class="suave">costes</small></span>
+                <span class="total">@m.Total.ToString("N0") € <small class="suave">costes</small></span>
             </div>
             <div class="progreso @clase"><i style="width:@(Math.Min(100, pct).ToString(inv))%"></i></div>
             <div class="detalle">
                 <span>Compra <b>@m.Compra.ToString("N0") €</b></span>
-                <span class="@(resto < 0 ? "mal" : "ok")">@(resto >= 0 ? $"+{resto:N0}" : $"{resto:N0}") €</span>
-                <span style="margin-left:auto">Veva <b>@m.Veva.ToString("N0")</b> · Hipoteca <b>@Model.CosteHipoteca(m).ToString("N0")</b></span>
+                @{ var sm = Model.SaldoDe(m); } @if (sm != null) { <span class="@(sm.Diferencia > 0 ? "a-favor" : sm.Diferencia < 0 ? "en-contra" : "")" title="Lo puesto menos lo acordado">@(sm.Diferencia > 0 ? "+" : sm.Diferencia < 0 ? "−" : "")@Math.Abs(sm.Diferencia).ToString("N2") €@(sm.EnCurso ? " · en curso" : "")</span> }
+                <span style="margin-left:auto">Veva <b>@m.Veva.ToString("N0")</b> · Hipoteca <b>@m.Hipoteca.ToString("N0")</b></span>
             </div>
         </a>
     }
