@@ -17,15 +17,11 @@ public class EditarModel(AppDb db, FileStorage files, ConfigService config, Recu
     [BindProperty] public List<string> LinProducto { get; set; } = new();
     [BindProperty] public List<string> LinImporte { get; set; } = new();
     public List<string> ProductosConocidos { get; set; } = new();
-    public decimal ImporteVeva { get; set; }
-    public decimal ImporteHipoteca { get; set; }
     public bool Nuevo => Gasto.Id == 0;
     public string? Error { get; set; }
 
     async Task Cargar()
     {
-        ImporteVeva = await config.GetDecimal(ConfigClaves.ImporteVeva, 300);
-        ImporteHipoteca = await config.GetDecimal(ConfigClaves.ImporteHipoteca, 900);
         ProductosConocidos = await recurrentes.Productos();
     }
 

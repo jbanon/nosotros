@@ -22,12 +22,7 @@ else if (Model.Lunes != null)
 <form method="post" enctype="multipart/form-data" id="fg">
     <input type="hidden" asp-for="Gasto.Id" />
     <input type="hidden" asp-for="Lunes" />
-    <span class="etiqueta">Tipo</span>
-    <div class="chips mb">
-        <label class="chip veva"><input type="radio" asp-for="Gasto.Tipo" value="Veva" data-importe="@Model.ImporteVeva.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)" /> Veva</label>
-        <label class="chip"><input type="radio" asp-for="Gasto.Tipo" value="Compra" data-importe="" /> Compra</label>
-        <label class="chip hipoteca"><input type="radio" asp-for="Gasto.Tipo" value="Hipoteca" data-importe="@Model.ImporteHipoteca.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)" /> Hipoteca</label>
-    </div>
+    <input type="hidden" name="Gasto.Tipo" value="Compra" />
     <label class="campo"><span>Importe (€)</span><input asp-for="ImporteTexto" inputmode="decimal" placeholder="0,00" autocomplete="off" style="font-size:1.6rem;font-weight:800" /></label>
     @if (Model.Error != null) { <p class="error">@Model.Error</p> }
     <details class="ticket fecha-caja" id="fecha-caja">
@@ -77,14 +72,10 @@ else if (Model.Lunes != null)
 </form>
 @if (!Model.Nuevo && (!g.EsFijo || User.EsAdmin()))
 {
-    <form method="post" asp-page-handler="Borrar" asp-route-id="@g.Id" data-confirm="¿Borrar este gasto?" class="mt"><button class="btn peligro ancho">Borrar</button></form>
+    <form method="post" asp-page-handler="Borrar" asp-route-id="@g.Id" data-confirm="¿Borrar esta compra?" class="mt"><button class="btn peligro ancho">Borrar</button></form>
 }
 @section Scripts {
 <script>
-document.querySelectorAll('input[name="Gasto.Tipo"]').forEach(r => r.addEventListener('change', () => {
-  const imp = document.getElementById('ImporteTexto');
-  if (r.dataset.importe) imp.value = r.dataset.importe; else { imp.value = ''; imp.focus(); }
-}));
 @if (Model.Nuevo) { <text>document.getElementById('ImporteTexto').focus();</text> }
 // Fecha: siempre en letras, aviso si no es hoy, atajos
 const fIn = document.getElementById('Gasto_Fecha'), fTxt = document.getElementById('fecha-texto'), hoyIso = '@Reloj.Hoy.ToString("yyyy-MM-dd")';
@@ -111,7 +102,5 @@ lineas.addEventListener('click', e => { if (e.target.classList.contains('quitar'
 lineas.addEventListener('input', e => { const ult = lineas.lastElementChild; if (ult && ult.contains(e.target) && ult.querySelector('input').value.trim()) nuevaLinea(false); });
 document.getElementById('mas-linea').addEventListener('click', () => nuevaLinea(true));
 if (!lineas.children.length) nuevaLinea(false);
-function tipoCompra() { const t = document.querySelector('input[name="Gasto.Tipo"]:checked'); ticket.style.display = (!t || t.value === 'Compra') ? '' : 'none'; }
-document.querySelectorAll('input[name="Gasto.Tipo"]').forEach(r => r.addEventListener('change', tipoCompra)); tipoCompra();
 </script>
 }

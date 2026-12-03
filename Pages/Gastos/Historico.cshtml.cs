@@ -4,20 +4,16 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Love.Pages.Gastos;
 
+/// <summary>Histórico de la compra: por año, cada mes con su diferencia frente al objetivo y el acumulado (Javier, 2026-12-03).</summary>
 public class HistoricoModel(GastoService gastos, ConfigService config) : PageModel
 {
-    public List<GastoService.ResumenMes> Meses { get; set; } = new();
     public decimal Objetivo { get; set; }
-    /// <summary>Balance de cada año (lo puesto menos lo acordado, mes a mes), por año.</summary>
-    public Dictionary<int, List<GastoService.SaldoMes>> Balance { get; } = new();
-    public GastoService.SaldoMes? SaldoDe(GastoService.ResumenMes m) => Balance.GetValueOrDefault(m.Anio)?.FirstOrDefault(b => b.Mes == m.Inicio);
+    /// <summary>Años con sus meses, del más reciente al más antiguo.</summary>
+    public List<(int Anio, List<GastoService.MesCompra> Meses)> Anios { get; } = new();
 
     public async Task OnGet()
     {
-        var hoy = Reloj.Hoy;
-        await gastos.AsegurarFijos(hoy.Year, hoy.Month);
-        Meses = await gastos.Historico();
         Objetivo = await config.GetDecimal(ConfigClaves.ObjetivoCompra, 350);
-        foreach (var a in Meses.Select(m => m.Anio).Distinct()) Balance[a] = await gastos.Balance(a);
+        for (var a = Reloj.Hoy.Year; a >= GastoService.InicioApp.Year; a--) Anios.Add((a, await gastos.MesesDelAnio(a)));
     }
 }

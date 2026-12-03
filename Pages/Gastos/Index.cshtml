@@ -22,61 +22,32 @@
     <div class="peq" style="font-weight:700;color:@(resto < 0 ? "var(--mal-texto)" : "var(--ok-texto)")">
         @(resto >= 0 ? $"Te quedan {resto:N2} €" : $"Te has pasado {(-resto):N2} €")
     </div>
-    @if (resto < 0) { <div class="peq suave">Esos @((-resto).ToString("N2")) € suman a favor de Javi en el balance de @Model.Anio.</div> }
-    @{ var conTiempo = Model.Lista.Where(g => g.Tipo == TipoGasto.Compra && g.DuracionMin != null).ToList(); }
+    @if (Model.Cerrado) { <div class="peq suave">Mes cerrado: @(resto < 0 ? $"+{-resto:N2}" : resto > 0 ? $"−{resto:N2}" : "0,00") € al acumulado de @Model.Anio.</div> }
+    else if (resto < 0) { <div class="peq suave">Al cerrar el mes, esos @((-resto).ToString("N2")) € suman al acumulado de @Model.Anio.</div> }
+    @{ var conTiempo = Model.Lista.Where(g => g.DuracionMin != null).ToList(); }
     @if (conTiempo.Any()) { <div class="peq suave" style="margin-top:4px">🕒 @conTiempo.Sum(g => g.DuracionMin!.Value) min en el súper este mes · media @((int)Math.Round(conTiempo.Average(g => g.DuracionMin!.Value))) min por compra</div> }
     <a class="btn primario ancho mt" href="/Gastos/Editar?fecha=@((Model.Inicio.Month == Reloj.Hoy.Month && Model.Inicio.Year == Reloj.Hoy.Year ? Reloj.Hoy : Model.Inicio).ToString("yyyy-MM-dd"))">+ Apuntar una compra</a>
 </div>
 
-@{
-    string Num(decimal d) => d == 0 ? "" : d.ToString("N2");
-    string Quien(decimal d) => d > 0 ? "acreedor · a favor de Javi" : d < 0 ? "deudor · en contra de Javi" : "saldado";
-    var sumaDebe = Model.Diario.Sum(a => a.Lineas.Sum(l => l.Debe));
-    var sumaHaber = Model.Diario.Sum(a => a.Lineas.Sum(l => l.Haber));
-}
-<div class="tarjeta cuentas">
-    <div class="etiqueta">Libro diario · @Model.Inicio.ToString("MMMM yyyy")</div>
-    @if (Model.Prevision) { <p class="peq suave" style="margin:0">🔮 Mes sin empezar: el día 1 se asientan asistenta (@Model.VevaPrev.ToString("N2")) e hipoteca (@Model.HipotecaPrev.ToString("N2")).</p> }
-    else if (Model.Diario.Count == 0) { <p class="peq suave" style="margin:0">Sin asientos este mes.</p> }
-    else
-    {
-        <div class="diario-cab"><span class="crece">Cuenta</span><span>Debe</span><span>Haber</span></div>
-        @foreach (var a in Model.Diario)
-        {
-            <div class="asiento">
-                <div class="asiento-cab">Nº @a.N · @a.Fecha.ToString("dd/MM") · @a.Concepto</div>
-                @foreach (var l in a.Lineas)
-                {
-                    <div class="apunte @(l.Haber > 0 ? "haber" : "")"><span class="crece">@l.Cuenta</span><b>@Num(l.Debe)</b><b>@Num(l.Haber)</b></div>
-                }
-            </div>
-        }
-        <div class="apunte sumas"><span class="crece">Sumas</span><b>@sumaDebe.ToString("N2")</b><b>@sumaHaber.ToString("N2")</b></div>
-        <p class="peq suave" style="margin:6px 0 0">Aportación acordada: asistenta @Model.AcordadoVeva.ToString("N0") + hipoteca @Model.AcordadoHipoteca.ToString("N0") + compra @Model.Objetivo.ToString("N0") = <b>@Model.Acordado.ToString("N2") €</b> al mes.</p>
-    }
-</div>
-
-@if (Model.Balance.Count > 0)
+@if (Model.Meses.Count > 0)
 {
-    var saldoAc = 0m;
+    string Dif(decimal d) => (d > 0 ? "+" : d < 0 ? "−" : "") + Math.Abs(d).ToString("N2");
+    string Color(decimal d) => d > 0 ? "a-favor" : d < 0 ? "en-contra" : "";
+    var acu = Model.Acumulado;
     <div class="tarjeta cuentas">
-        <div class="etiqueta">Mayor · @IndexModel.CtaJavi · @Model.Anio</div>
-        <div class="diario-cab"><span class="crece">Mes</span><span>Debe</span><span>Haber</span></div>
-        @foreach (var b in Model.Balance)
+        <div class="etiqueta">Acumulado @Model.Anio · objetivo @Model.Objetivo.ToString("N0") € al mes</div>
+        <div class="acu-cab"><span class="crece">Mes</span><span>Compra</span><span>Diferencia</span></div>
+        @foreach (var m in Model.Meses)
         {
-            var debe = b.Acordado;
-            saldoAc += b.Puesto - debe;
-            <div class="apunte"><span class="crece"><span class="mes-cap">@b.Mes.ToString("MMMM")</span>@if (b.EnCurso) { <small class="suave"> · en curso</small> }</span><b>@Num(debe)</b><b>@Num(b.Puesto)</b></div>
+            <div class="acu-fila @(m.EnCurso ? "curso" : "")"><span class="crece mes-cap">@m.Mes.ToString("MMMM")</span><span>@m.Compra.ToString("N2")</span><b class="@(m.EnCurso ? "suave" : Color(m.Diferencia))">@(m.EnCurso ? "en curso" : Dif(m.Diferencia))</b></div>
         }
-        @{ var tDebe = Model.Balance.Sum(b => b.Acordado); var tHaber = Model.Balance.Sum(b => b.Puesto); }
-        <div class="apunte sumas"><span class="crece">Sumas</span><b>@tDebe.ToString("N2")</b><b>@tHaber.ToString("N2")</b></div>
-        <div class="apunte saldo"><span class="crece">Saldo @(saldoAc >= 0 ? "acreedor" : "deudor")<small class="suave"><br />@Quien(saldoAc)</small></span><b class="@(saldoAc > 0 ? "a-favor" : saldoAc < 0 ? "en-contra" : "")">@Math.Abs(saldoAc).ToString("N2") €</b></div>
-        <p class="peq suave" style="margin:6px 0 0">Debe: aportación acordada de cada mes. Haber: lo que Javi ha pagado por la casa. @if (Model.Balance.Any(b => b.EnCurso)) { <text>El mes en curso cuenta ya toda su aportación, así que la compra que falte por hacer aparece en contra hasta que se apunte. </text>}Se liquida a 31 de diciembre.</p>
+        <div class="acu-total @Color(acu)">Javi lleva <b>@Dif(acu) €</b> este año</div>
+        <p class="peq suave" style="margin:4px 0 0">Cada mes cuenta al cerrarse: lo que la compra pasa de @Model.Objetivo.ToString("N0") € suma; lo que no llega, resta. El 1 de enero empieza de cero.</p>
     </div>
 }
 
-<p class="suave peq" style="margin:0 0 4px">Movimientos del mes · toca uno para <b>editarlo</b>; para una compra nueva usa el botón de arriba.</p>
-@if (!Model.Lista.Any() && !Model.Prevision) { <div class="vacio"><span class="ico">🧾</span>Sin movimientos este mes.</div> }
+<p class="suave peq" style="margin:0 0 4px">Compras del mes · toca una para <b>editarla</b>; para una nueva usa el botón de arriba.</p>
+@if (!Model.Lista.Any()) { <div class="vacio"><span class="ico">🧾</span>Sin compras este mes.</div> }
 @foreach (var dia in Model.Lista.GroupBy(g => g.Fecha))
 {
     <div class="dia-cab">@dia.Key.ToString("dddd d")</div>
@@ -87,7 +58,7 @@
                 <span class="punto @tipo(g.Tipo)"></span>
                 @if (g.AdjuntoMime?.StartsWith("image/") == true) { <img class="miniatura" src="/Gastos/Adjunto/@g.Id" alt="" loading="lazy" /> }
                 <div class="crece">
-                    <div class="nombre">@g.Tipo @if (g.EsFijo) { <span class="suave peq">· fijo</span> } @if (g.Lineas.Count > 0) { <span class="suave peq">· 🧾 @g.Lineas.Count</span> } @if (g.DuracionMin is int dm) { <span class="suave peq">· 🕒 @dm min</span> }</div>
+                    <div class="nombre">Compra @if (g.Lineas.Count > 0) { <span class="suave peq">· 🧾 @g.Lineas.Count</span> } @if (g.DuracionMin is int dm) { <span class="suave peq">· 🕒 @dm min</span> }</div>
                     @if (!string.IsNullOrWhiteSpace(g.Nota) || (g.AdjuntoPath != null && g.AdjuntoMime?.StartsWith("image/") != true))
                     { <div class="sub">@g.Nota @if (g.AdjuntoPath != null && g.AdjuntoMime?.StartsWith("image/") != true) { <span>📎 @g.AdjuntoNombre</span> }</div> }
                 </div>

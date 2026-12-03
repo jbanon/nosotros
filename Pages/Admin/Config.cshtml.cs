@@ -13,8 +13,6 @@ namespace Love.Pages.Admin;
 public class ConfigModel(ConfigService config, PinAuth auth, FileStorage files, SeedService seed, AppDb db) : PageModel
 {
     [BindProperty] public string Objetivo { get; set; } = "";
-    [BindProperty] public string Veva { get; set; } = "";
-    [BindProperty] public string Hipoteca { get; set; } = "";
     [BindProperty] public string Firma { get; set; } = "";
     [BindProperty] public string NombreElla { get; set; } = "";
     [BindProperty] public int RacionesLista { get; set; } = 12;
@@ -26,8 +24,6 @@ public class ConfigModel(ConfigService config, PinAuth auth, FileStorage files, 
     async Task Cargar()
     {
         Objetivo = (await config.GetDecimal(ConfigClaves.ObjetivoCompra, 350)).ToString("0.##", CultureInfo.InvariantCulture);
-        Veva = (await config.GetDecimal(ConfigClaves.ImporteVeva, 300)).ToString("0.##", CultureInfo.InvariantCulture);
-        Hipoteca = (await config.GetDecimal(ConfigClaves.ImporteHipoteca, 900)).ToString("0.##", CultureInfo.InvariantCulture);
         Firma = await config.Get(ConfigClaves.Firma, "Javier");
         NombreElla = await config.Get(ConfigClaves.NombreElla, "Raquel");
         RacionesLista = (int)await config.GetDecimal(ConfigClaves.RacionesLista, 12);
@@ -39,8 +35,6 @@ public class ConfigModel(ConfigService config, PinAuth auth, FileStorage files, 
     public async Task<IActionResult> OnPost()
     {
         await config.SetDecimal(ConfigClaves.ObjetivoCompra, D(Objetivo, 350));
-        await config.SetDecimal(ConfigClaves.ImporteVeva, D(Veva, 300));
-        await config.SetDecimal(ConfigClaves.ImporteHipoteca, D(Hipoteca, 900));
         await config.Set(ConfigClaves.Firma, Firma.Trim());
         await config.Set(ConfigClaves.NombreElla, NombreElla.Trim());
         await config.Set(ConfigClaves.RacionesLista, Math.Clamp(RacionesLista, 1, 50).ToString());

@@ -5,30 +5,31 @@
     var inv = System.Globalization.CultureInfo.InvariantCulture;
 }
 <div class="cab"><a class="volver" href="/Gastos">‹</a><h1>Histórico</h1></div>
-<p class="suave peq" style="margin-top:-6px">Un resumen por mes. Toca uno para ver sus movimientos. Objetivo de compra: @Model.Objetivo.ToString("N0") € al mes.</p>
+<p class="suave peq" style="margin-top:-6px">La compra de cada mes frente a @Model.Objetivo.ToString("N0") €: lo que pasa suma y lo que no llega resta, al cerrar el mes. Toca un mes para ver sus compras.</p>
 
-@if (!Model.Meses.Any()) { <div class="vacio"><span class="ico">📊</span>Todavía no hay meses con gastos.</div> }
-
-@foreach (var anio in Model.Meses.GroupBy(m => m.Anio))
+@{
+    string Dif(decimal d) => (d > 0 ? "+" : d < 0 ? "−" : "") + Math.Abs(d).ToString("N2");
+    string Color(decimal d) => d > 0 ? "a-favor" : d < 0 ? "en-contra" : "";
+}
+@foreach (var (anio, meses) in Model.Anios)
 {
-    var compraAnio = anio.Sum(m => m.Compra); var totalAnio = anio.Sum(m => m.Total); var saldo = Model.Balance.GetValueOrDefault(anio.Key)?.Sum(b => b.Diferencia) ?? 0;
-    <div class="hist-anio"><h2>@anio.Key</h2><span>costes @totalAnio.ToString("N0") € · balance <b class="@(saldo > 0 ? "a-favor" : saldo < 0 ? "en-contra" : "")">@Math.Abs(saldo).ToString("N2") € @(saldo > 0 ? "a favor de Javi" : saldo < 0 ? "en contra de Javi" : "saldado")</b></span></div>
-    @foreach (var m in anio)
+    var acu = GastoService.Acumulado(meses);
+    <div class="hist-anio"><h2>@anio</h2><span>compra @meses.Sum(m => m.Compra).ToString("N0") € · Javi lleva <b class="@Color(acu)">@Dif(acu) €</b></span></div>
+    var corrido = 0m;
+    var filas = meses.Select(m => { if (!m.EnCurso) corrido += m.Diferencia; return (m, corrido); }).Reverse().ToList();
+    @foreach (var (m, hasta) in filas)
     {
         var pct = Model.Objetivo > 0 ? (double)(m.Compra / Model.Objetivo) * 100 : 0;
         var clase = pct > 100 ? "mal" : pct >= 70 ? "aviso" : "";
-        var resto = Model.Objetivo - m.Compra;
-        <a class="hist-mes" href="/Gastos?anio=@m.Anio&mes=@m.Mes">
+        <a class="hist-mes" href="/Gastos?anio=@m.Mes.Year&mes=@m.Mes.Month">
             <div class="fila">
-                <span class="mes">@m.Inicio.ToString("MMMM")</span>
-                <span class="suave peq">· @m.Movimientos mov.</span>
-                <span class="total">@m.Total.ToString("N0") € <small class="suave">costes</small></span>
+                <span class="mes">@m.Mes.ToString("MMMM")</span>
+                <span class="total">@m.Compra.ToString("N2") €</span>
             </div>
             <div class="progreso @clase"><i style="width:@(Math.Min(100, pct).ToString(inv))%"></i></div>
             <div class="detalle">
-                <span>Compra <b>@m.Compra.ToString("N0") €</b></span>
-                @{ var sm = Model.SaldoDe(m); } @if (sm != null) { <span class="@(sm.Diferencia > 0 ? "a-favor" : sm.Diferencia < 0 ? "en-contra" : "")" title="Lo puesto menos lo acordado">@(sm.Diferencia > 0 ? "+" : sm.Diferencia < 0 ? "−" : "")@Math.Abs(sm.Diferencia).ToString("N2") €@(sm.EnCurso ? " · en curso" : "")</span> }
-                <span style="margin-left:auto">Veva <b>@m.Veva.ToString("N0")</b> · Hipoteca <b>@m.Hipoteca.ToString("N0")</b></span>
+                @if (m.EnCurso) { <span>En curso · aún no cuenta</span> }
+                else { <span>Diferencia <b class="@Color(m.Diferencia)">@Dif(m.Diferencia) €</b></span><span style="margin-left:auto">Acumulado <b class="@Color(hasta)">@Dif(hasta) €</b></span> }
             </div>
         </a>
     }

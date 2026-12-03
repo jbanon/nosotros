@@ -1959,7 +1959,7 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .dado-caja .btn.adv-btn { display: block; width: 100%; padding: 12px 14px; border-radius: 16px; font-weight: 800; font-size: 1rem; text-decoration: none; text-align: center; cursor: pointer;
   background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.4); }
 .dado-caja .btn.adv-btn.primario { background: linear-gradient(180deg, #fde68a, #f59e0b); color: #3b2a07; border: 0; box-shadow: 0 6px 18px rgba(245,158,11,.45); }
-/* Gastos: costes y pagos por separado, como los ve una contable */
+/* Gastos: acumulado de la compra frente al objetivo */
 .cuentas .etiqueta { margin: 0 0 4px; }
 .cuentas .a-favor { color: var(--ok-texto); } .cuentas .en-contra { color: var(--mal-texto); }
 .cuentas .mes-cap { text-transform: capitalize; }
@@ -1967,14 +1967,11 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .hist-anio { flex-wrap: wrap; gap: 4px 10px; }
 .hist-mes .detalle { flex-wrap: wrap; row-gap: 2px; }
 .hist-mes .detalle b, .hist-mes .detalle span { white-space: nowrap; }
-.cuentas .diario-cab, .cuentas .apunte { display: grid; grid-template-columns: 1fr 72px 72px; gap: 6px; align-items: baseline; }
-.cuentas .diario-cab { font-size: .72rem; font-weight: 700; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; padding-bottom: 4px; border-bottom: 2px solid var(--tinta); }
-.cuentas .diario-cab span:not(.crece), .cuentas .apunte b { text-align: right; font-variant-numeric: tabular-nums; }
-.cuentas .asiento { padding: 7px 0; border-bottom: 1px solid var(--linea); }
-.cuentas .asiento-cab { font-size: .75rem; color: var(--suave); font-weight: 700; margin-bottom: 2px; }
-.cuentas .apunte { font-size: .88rem; padding: 2px 0; }
-.cuentas .apunte b { font-weight: 600; white-space: nowrap; }
-.cuentas .apunte.haber .crece { padding-left: 16px; }   /* el que abona, sangrado, como en el diario en papel */
-.cuentas .apunte.sumas { border-top: 2px solid var(--tinta); margin-top: 4px; padding-top: 6px; font-weight: 800; }
-.cuentas .apunte.sumas b { font-weight: 800; }
-.cuentas .apunte.saldo { grid-template-columns: 1fr auto; font-weight: 800; padding-top: 6px; }
+.cuentas .acu-cab, .cuentas .acu-fila { display: grid; grid-template-columns: 1fr 84px 92px; gap: 6px; align-items: baseline; font-variant-numeric: tabular-nums; }
+.cuentas .acu-cab { font-size: .72rem; font-weight: 700; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; padding-bottom: 4px; border-bottom: 2px solid var(--tinta); }
+.cuentas .acu-cab span:not(.crece), .cuentas .acu-fila > span:not(.crece), .cuentas .acu-fila b { text-align: right; white-space: nowrap; }
+.cuentas .acu-fila { padding: 7px 0; border-bottom: 1px solid var(--linea); }
+.cuentas .acu-fila b.suave { font-weight: 600; font-size: .85rem; }
+.cuentas .acu-total { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--crema); text-align: center; font-size: 1.05rem; }
+.cuentas .acu-total b { font-size: 1.3rem; }
+.cuentas .acu-total.a-favor b { color: var(--ok-texto); } .cuentas .acu-total.en-contra b { color: var(--mal-texto); }

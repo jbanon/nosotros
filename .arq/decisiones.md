@@ -6,8 +6,7 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Raquel no ve Admin ni ningún enlace para cambiar de usuario. Para cambiar de Javi a Raquel
   (o al revés) se escribe `/Login` a mano y se mete el otro PIN; Javier borra el historial.
 - El usuario administrador se llama "Javi" (antes "Admin"). El rename se hace solo al arrancar.
-- Raquel registra y borra sus gastos y crea recetas. Los gastos fijos (Veva, Hipoteca) solo los
-  borra el admin; se crean solos cada mes y, si el admin borra uno, no se regenera ese mes.
+- Raquel registra y borra sus compras y crea recetas.
 - Los PIN nunca van al repo ni a la documentación: `appsettings.Local.json` en local,
   `/etc/love.env` en el servidor.
 
@@ -24,19 +23,13 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   botón de empezar; hay "Cancelar" por si se marca algo en casa). Al apuntar el ticket (desde la lista o
   desde el formulario con `lunes`) se guarda `Gasto.DuracionMin` y se vacía el inicio. Si pasaron más de
   5 h se considera un olvido y no se guarda. Gastos muestra 🕒 por compra y total/media del mes.
-- Fijos: Veva (asistenta) 300, Hipoteca 900, objetivo de compra 350 (Config). Lo acordado que pone Javi al mes:
-  300 + 900 + 350 = 1.550. Desde 2026-12-03 la hipoteca ya NO se ajusta con la compra (fuera `AjustarHipoteca`):
-  lo que la compra suba o baje de 350 se ACUMULA y se liquida a final de año (Javier). La hipoteca de diciembre de
-  2026 salió con el ajuste antiguo (900 − exceso de noviembre); Javier transfirió 900 y una migración única
-  (`migr:hipoteca-dic-2026`) la deja en 900.
-- Contabilidad pura y dura (Javier, 2026-12-03; Raquel es contable): Gastos enseña el **Libro diario** del mes y
-  el **Mayor de la 551 Cuenta corriente con Javi** del año. La casa es la empresa. Día 1: devengo de la aportación
-  acordada (551 a 118 Aportaciones de socios, 1.550). Cada movimiento: 629 Servicio doméstico / 170 Préstamo
-  hipotecario (cuota) / 600 Compras a 551 (lo paga Javi). Saldo acreedor de la 551 = a favor de Javi; deudor = en
-  contra. El mes en curso cuenta toda su aportación (la compra que falte sale en contra hasta apuntarla). El
-  Histórico enseña costes y el balance de cada año (`GastoService.Balance`).
-- El mes siguiente (aún sin fijos) se ve como **previsión**: avisa de los fijos que se asentarán el día 1;
-  no se guarda nada hasta entonces (Javier, 2026-11-20).
+- **Gastos = solo la compra** (Javier, 2026-12-03, tras probar costes/pagos y asientos contables: «mucho más
+  sencillo»). Fuera Veva, hipoteca y la contabilidad: ya no se crean fijos; los de noviembre y diciembre de 2026
+  siguen en la BD pero no se ven (Gastos, Histórico y el formulario solo trabajan con Compra).
+- Objetivo de compra 350 €/mes (Config). Diferencia del mes = compra − 350 (+ Javi puso de más, − de menos). El
+  cálculo se hace al CERRAR cada mes: el mes en curso se ve «en curso» y no suma. Acumulado del año = suma de los
+  meses cerrados («Javi lleva +X €»); empieza en 0 cada 1 de enero (`GastoService.MesesDelAnio`/`Acumulado`).
+  Se ve en cada mes de Gastos y en el Histórico (diferencia y acumulado por mes).
 
 ## Comida
 - La lista de la compra es SIEMPRE para 12 raciones ("somos una gran familia"), configurable en
