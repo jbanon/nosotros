@@ -178,3 +178,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-03 | Gastos como contabilidad de empresa: Libro diario del mes (Debe/Haber, aportación acordada de 1.550 devengada el día 1) y Mayor de la 551 Cuenta corriente con Javi; la compra que sube o baja de 350 se acumula y se liquida a fin de año (la hipoteca deja de ajustarse); Histórico con balance anual | f9cc05c |
 | 2026-12-03 | Gastos: la hipoteca de diciembre de 2026 vuelve a 900 (migración única al arrancar; salió con el descuento antiguo) | 8a561ab |
 | 2026-12-03 | Gastos solo con la compra: fuera Veva, hipoteca y asientos; diferencia de cada mes frente a 350 al cerrarlo y acumulado del año («Javi lleva ±X €») en Gastos y en el Histórico | 2010310 |
+| 2026-12-03 | Gastos: nota fija con los 1.200 € al mes de Javi (asistenta 300 + hipoteca 900, editables en Admin › Config), fuera del cálculo de la compra | (este) |

@@ -29,7 +29,8 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Objetivo de compra 350 €/mes (Config). Diferencia del mes = compra − 350 (+ Javi puso de más, − de menos). El
   cálculo se hace al CERRAR cada mes: el mes en curso se ve «en curso» y no suma. Acumulado del año = suma de los
   meses cerrados («Javi lleva +X €»); empieza en 0 cada 1 de enero (`GastoService.MesesDelAnio`/`Acumulado`).
-  Se ve en cada mes de Gastos y en el Histórico (diferencia y acumulado por mes).
+  Se ve en cada mes de Gastos y en el Histórico (diferencia y acumulado por mes). Debajo, una nota fija: aparte
+  de la compra, Javi da 1.200 al mes (asistenta 300 + hipoteca 900, editables en Admin › Config); no entra en el cálculo.
 
 ## Comida
 - La lista de la compra es SIEMPRE para 12 raciones ("somos una gran familia"), configurable en

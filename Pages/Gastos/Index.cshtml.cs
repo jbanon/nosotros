@@ -21,6 +21,9 @@ public class IndexModel(GastoService gastos, ConfigService config) : PageModel
     public decimal Acumulado => GastoService.Acumulado(Meses);
     /// <summary>El mes que se ve ya está cerrado (cuenta en el acumulado).</summary>
     public bool Cerrado => Meses.Any(m => m.Mes == Inicio && !m.EnCurso);
+    /// <summary>Nota (Javier, 2026-12-03): además de la compra, Javi da 1.200 al mes (asistenta 300 + hipoteca 900). No entra en el cálculo.</summary>
+    public decimal Asistenta { get; set; }
+    public decimal Hipoteca { get; set; }
 
     public async Task OnGet(int? anio, int? mes)
     {
@@ -29,5 +32,7 @@ public class IndexModel(GastoService gastos, ConfigService config) : PageModel
         Lista = await gastos.DelMes(Anio, Mes);
         Objetivo = await config.GetDecimal(ConfigClaves.ObjetivoCompra, 350);
         Meses = (await gastos.MesesDelAnio(Anio)).Where(m => m.Mes <= Inicio).ToList();
+        Asistenta = await config.GetDecimal(ConfigClaves.ImporteVeva, 300);
+        Hipoteca = await config.GetDecimal(ConfigClaves.ImporteHipoteca, 900);
     }
 }

@@ -42,6 +42,7 @@
             <div class="acu-fila @(m.EnCurso ? "curso" : "")"><span class="crece mes-cap">@m.Mes.ToString("MMMM")</span><span>@m.Compra.ToString("N2")</span><b class="@(m.EnCurso ? "suave" : Color(m.Diferencia))">@(m.EnCurso ? "en curso" : Dif(m.Diferencia))</b></div>
         }
         <div class="acu-total @Color(acu)">Javi lleva <b>@Dif(acu) €</b> este año</div>
+        <p class="nota-1200">📌 Aparte de la compra, Javi da cada mes <b>@((Model.Asistenta + Model.Hipoteca).ToString("N0")) €</b>: asistenta @Model.Asistenta.ToString("N0") + hipoteca @Model.Hipoteca.ToString("N0"). No entran en este cálculo.</p>
         <p class="peq suave" style="margin:4px 0 0">Cada mes cuenta al cerrarse: lo que la compra pasa de @Model.Objetivo.ToString("N0") € suma; lo que no llega, resta. El 1 de enero empieza de cero.</p>
     </div>
 }

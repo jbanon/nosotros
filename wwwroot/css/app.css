@@ -1975,3 +1975,4 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .cuentas .acu-total { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--crema); text-align: center; font-size: 1.05rem; }
 .cuentas .acu-total b { font-size: 1.3rem; }
 .cuentas .acu-total.a-favor b { color: var(--ok-texto); } .cuentas .acu-total.en-contra b { color: var(--mal-texto); }
+.cuentas .nota-1200 { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--linea); font-size: .88rem; } .cuentas .nota-1200 b { white-space: nowrap; }
