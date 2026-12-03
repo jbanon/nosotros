@@ -28,6 +28,10 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   el exceso se descuenta de la hipoteca del mes siguiente (540 de compra → 900 − 190 = 710). Nunca baja de 0.
   `GastoService.AjustarHipoteca` lo recalcula cada vez que se abre Gastos o el Histórico (un ticket tardío
   también cuenta); por eso, si se edita a mano el importe del fijo de hipoteca, se sobrescribe.
+- Vista de contable (Javier, 2026-12-03; Raquel es contable): Gastos NO mezcla costes y pagos. Dos bloques:
+  **Costes** (asistenta Veva 300, hipoteca 900 completa, compra apuntada) con su total, y **Pagos** (Javi ·
+  asistenta, Javi · compra, Javi · transferencia hipoteca = 900 − compra de más del mes anterior, Raquel ·
+  hipoteca = esa compra de más) con su total; los dos cuadran. Fuera el «Total mes». El Histórico enseña costes.
 - El mes siguiente (aún sin fijos) se ve como **previsión**: Veva y hipoteca ya descontada con el exceso de
   compra que lleva el mes actual; no se guarda nada hasta el día 1 (Javier, 2026-11-20).
 

@@ -22,19 +22,28 @@
     <div class="peq" style="font-weight:700;color:@(resto < 0 ? "var(--mal-texto)" : "var(--ok-texto)")">
         @(resto >= 0 ? $"Te quedan {resto:N2} €" : $"Te has pasado {(-resto):N2} €")
     </div>
-    @if (resto < 0) { <div class="peq suave">Esos @((-resto).ToString("N2")) € se descuentan de la hipoteca de @sig.ToString("MMMM").</div> }
+    @if (resto < 0) { <div class="peq suave">En @sig.ToString("MMMM"), la transferencia de hipoteca baja esos @((-resto).ToString("N2")) € y los pone Raquel.</div> }
     @{ var conTiempo = Model.Lista.Where(g => g.Tipo == TipoGasto.Compra && g.DuracionMin != null).ToList(); }
     @if (conTiempo.Any()) { <div class="peq suave" style="margin-top:4px">🕒 @conTiempo.Sum(g => g.DuracionMin!.Value) min en el súper este mes · media @((int)Math.Round(conTiempo.Average(g => g.DuracionMin!.Value))) min por compra</div> }
     <a class="btn primario ancho mt" href="/Gastos/Editar?fecha=@((Model.Inicio.Month == Reloj.Hoy.Month && Model.Inicio.Year == Reloj.Hoy.Year ? Reloj.Hoy : Model.Inicio).ToString("yyyy-MM-dd"))">+ Apuntar una compra</a>
 </div>
 
-<div class="tarjeta">
-    @if (Model.Prevision) { <p class="peq suave" style="margin:0 0 6px">🔮 Previsión: los fijos se apuntan el 1 de @Model.Inicio.ToString("MMMM"). La hipoteca ya lleva descontado lo que va de más en la compra de @ant.ToString("MMMM") y se actualiza con cada compra.</p> }
-    <div class="totales">
-        <div><span class="peq suave">Veva</span><b>@Model.Veva.ToString("N0") €</b></div>
-        <div><span class="peq suave">Hipoteca</span><b>@Model.Hipoteca.ToString("N0") €</b>@if (Model.DescuentoHipoteca > 0) { <span class="peq suave" style="display:block">−@Model.DescuentoHipoteca.ToString("N2") de la compra de @ant.ToString("MMMM")</span> }</div>
-        <div><span class="peq suave">Total mes</span><b>@Model.Total.ToString("N0") €</b></div>
-    </div>
+<div class="tarjeta cuentas">
+    @if (Model.Prevision) { <p class="peq suave" style="margin:0 0 8px">🔮 Previsión: los fijos se apuntan el 1 de @Model.Inicio.ToString("MMMM"). La compra se va sumando según la apuntes.</p> }
+    <div class="etiqueta">Costes · @Model.Inicio.ToString("MMMM")</div>
+    <div class="cta"><span class="crece">Asistenta (Veva)</span><b>@Model.Veva.ToString("N2") €</b></div>
+    <div class="cta"><span class="crece">Hipoteca</span><b>@Model.CosteHipoteca.ToString("N2") €</b></div>
+    <div class="cta"><span class="crece">Compra <small class="suave">· la que llevas apuntada</small></span><b>@Model.Compra.ToString("N2") €</b></div>
+    <div class="cta total"><span class="crece">Total costes</span><b>@Model.TotalCostes.ToString("N2") €</b></div>
+
+    <div class="etiqueta mt">Pagos · @Model.Inicio.ToString("MMMM")</div>
+    <div class="cta"><span class="crece">Javi · asistenta</span><b>@Model.Veva.ToString("N2") €</b></div>
+    <div class="cta"><span class="crece">Javi · compra</span><b>@Model.Compra.ToString("N2") €</b></div>
+    <div class="cta"><span class="crece">Javi · transferencia hipoteca @if (Model.PagoRaquel > 0) { <small class="suave"><br />@Model.HipotecaBase.ToString("N0") − @Model.PagoRaquel.ToString("N2") de compra de más en @ant.ToString("MMMM")</small> }</span><b>@Model.Hipoteca.ToString("N2") €</b></div>
+    @if (Model.PagoRaquel > 0) { <div class="cta"><span class="crece">Raquel · hipoteca<small class="suave"><br />la compra de más de @ant.ToString("MMMM")</small></span><b>@Model.PagoRaquel.ToString("N2") €</b></div> }
+    <div class="cta total"><span class="crece">Total pagos</span><b>@Model.TotalPagos.ToString("N2") €</b></div>
+    @if (Model.TotalPagos == Model.TotalCostes) { <p class="peq cuadra">✓ Costes y pagos cuadran</p> }
+    @if (resto < 0) { <p class="peq suave" style="margin:6px 0 0">Pendiente: la compra de @Model.Inicio.ToString("MMMM") va @((-resto).ToString("N2")) € por encima de @Model.Objetivo.ToString("N0") → se descuenta de la transferencia de @sig.ToString("MMMM").</p> }
 </div>
 
 <p class="suave peq" style="margin:0 0 4px">Movimientos del mes · toca uno para <b>editarlo</b>; para una compra nueva usa el botón de arriba.</p>

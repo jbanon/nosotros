@@ -1959,3 +1959,11 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .dado-caja .btn.adv-btn { display: block; width: 100%; padding: 12px 14px; border-radius: 16px; font-weight: 800; font-size: 1rem; text-decoration: none; text-align: center; cursor: pointer;
   background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.4); }
 .dado-caja .btn.adv-btn.primario { background: linear-gradient(180deg, #fde68a, #f59e0b); color: #3b2a07; border: 0; box-shadow: 0 6px 18px rgba(245,158,11,.45); }
+/* Gastos: costes y pagos por separado, como los ve una contable */
+.cuentas .etiqueta { margin: 0 0 4px; }
+.cuentas .etiqueta.mt { margin-top: 16px; }
+.cuentas .cta { display: flex; align-items: baseline; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--linea); }
+.cuentas .cta b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cuentas .cta small { font-size: .78rem; font-weight: 400; }
+.cuentas .cta.total { border-bottom: 0; border-top: 2px solid var(--tinta); margin-top: 2px; font-weight: 800; }
+.cuentas .cuadra { color: var(--ok-texto); font-weight: 700; margin: 4px 0 0; text-align: right; }
