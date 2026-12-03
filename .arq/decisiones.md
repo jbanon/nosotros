@@ -27,7 +27,8 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Fijos: Veva (asistenta) 300, Hipoteca 900, objetivo de compra 350 (Config). Lo acordado que pone Javi al mes:
   300 + 900 + 350 = 1.550. Desde 2026-12-03 la hipoteca ya NO se ajusta con la compra (fuera `AjustarHipoteca`):
   lo que la compra suba o baje de 350 se ACUMULA y se liquida a final de año (Javier). La hipoteca de diciembre de
-  2026 se quedó con el ajuste antiguo (900 − exceso de noviembre); el balance la cuenta tal cual está apuntada.
+  2026 salió con el ajuste antiguo (900 − exceso de noviembre); Javier transfirió 900 y una migración única
+  (`migr:hipoteca-dic-2026`) la deja en 900.
 - Contabilidad pura y dura (Javier, 2026-12-03; Raquel es contable): Gastos enseña el **Libro diario** del mes y
   el **Mayor de la 551 Cuenta corriente con Javi** del año. La casa es la empresa. Día 1: devengo de la aportación
   acordada (551 a 118 Aportaciones de socios, 1.550). Cada movimiento: 629 Servicio doméstico / 170 Préstamo

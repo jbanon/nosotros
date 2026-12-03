@@ -320,6 +320,21 @@ public class SeedService(AppDb db, IWebHostEnvironment env, IConfiguration cfg, 
             await db.SaveChangesAsync();
             log.LogInformation("Adviento: el vale del día 5 se gana con el juego de la secuencia");
         }
+        // 2026-12-03: la hipoteca ya no se ajusta con la compra (se acumula en el balance del año). La de diciembre de 2026
+        // salió con el ajuste antiguo (900 − exceso de noviembre): Javier transfirió los 900, así que vuelve al importe completo.
+        if (!await Hecha("migr:hipoteca-dic-2026"))
+        {
+            var ini = new DateOnly(2026, 12, 1);
+            var hipo = await db.Gastos.FirstOrDefaultAsync(g => g.EsFijo && g.Tipo == TipoGasto.Hipoteca && g.Fecha >= ini && g.Fecha < ini.AddMonths(1));
+            var base_ = decimal.TryParse((await db.Configs.FindAsync(ConfigClaves.ImporteHipoteca))?.Valor, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var b) ? b : 900m;
+            if (hipo != null && hipo.Importe != base_ && (hipo.Nota ?? "").StartsWith("Fijo del mes"))
+            {
+                hipo.Importe = base_; hipo.Nota = "Fijo del mes";
+                await db.SaveChangesAsync();
+                log.LogInformation("Gastos: hipoteca de diciembre de 2026 vuelve a {Base}", base_);
+            }
+            await Marcar("migr:hipoteca-dic-2026");
+        }
     }
 
     /// <summary>Migraciones de contenido que solo deben aplicarse una vez (marca en Config).</summary>
