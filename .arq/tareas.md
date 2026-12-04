@@ -179,4 +179,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-03 | Gastos: la hipoteca de diciembre de 2026 vuelve a 900 (migración única al arrancar; salió con el descuento antiguo) | 8a561ab |
 | 2026-12-03 | Gastos solo con la compra: fuera Veva, hipoteca y asientos; diferencia de cada mes frente a 350 al cerrarlo y acumulado del año («Javi lleva ±X €») en Gastos y en el Histórico | 2010310 |
 | 2026-12-03 | Gastos: nota fija con los 1.200 € al mes de Javi (asistenta 300 + hipoteca 900, editables en Admin › Config), fuera del cálculo de la compra | 45f2abf |
-| 2026-12-04 | Briska de bolsillo (Juegos): mascota virtual en una caseta con LCD de píxeles; huevo de 18-40 h, crece de bebé a adulta (perra guía, modelo, glotona o trasto), comer, jugar, bañar, cura, luz, educar; se gradúa a los 11 días con tirada del dado; Briskas de la casa | (este) |
+| 2026-12-04 | Briska de bolsillo (Juegos): mascota virtual en una caseta con LCD de píxeles; huevo de 18-40 h, crece de bebé a adulta (perra guía, modelo, glotona o trasto), comer, jugar, bañar, cura, luz, educar; se gradúa a los 11 días con tirada del dado; Briskas de la casa | 0dd6b04 |
