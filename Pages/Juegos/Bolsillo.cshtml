@@ -1,0 +1,63 @@
+@page
+@model Love.Pages.Juegos.BolsilloModel
+@{
+    ViewData["Title"] = "Briska de bolsillo";
+}
+<div class="adviento dia bz" data-particulas="nieve">
+    <div class="cielo"></div>
+    <div class="particulas" id="particulas"></div>
+    <header class="adv-cab">
+        <a class="volver" href="/Juegos" aria-label="Volver">‹</a>
+        <div class="crece">
+            <p class="adv-sobre">Juegos · mascota</p>
+            <h1>🏠 Briska de bolsillo</h1>
+        </div>
+        <button type="button" class="bz-son" id="bz-sonido" aria-label="Sonido">🔊</button>
+    </header>
+
+    <div class="bz-caseta">
+        <div class="bz-llavero" aria-hidden="true"><i></i><span></span></div>
+        <div class="bz-tejado" aria-hidden="true"><span class="bz-placa">Briska</span></div>
+        <div class="bz-frente">
+            <div class="bz-puerta">
+                <div class="bz-pantalla">
+                    <div class="bz-iconos" id="bz-arriba"></div>
+                    <div class="bz-lcd"><canvas id="bz-lcd" width="48" height="32" aria-label="Pantalla de Briska"></canvas></div>
+                    <div class="bz-iconos" id="bz-abajo"></div>
+                </div>
+            </div>
+            <div class="bz-botones">
+                <button type="button" class="bz-pata" data-b="A" aria-label="A: mover"><i></i><i></i><i></i><span></span><b>A</b></button>
+                <button type="button" class="bz-pata grande" data-b="B" aria-label="B: elegir"><i></i><i></i><i></i><span></span><b>B</b></button>
+                <button type="button" class="bz-pata" data-b="C" aria-label="C: volver"><i></i><i></i><i></i><span></span><b>C</b></button>
+            </div>
+        </div>
+    </div>
+    <p class="bz-dice" id="bz-dice" aria-live="polite"></p>
+
+    <section class="adv-tarjeta bz-ayuda">
+        <details>
+            <summary>🐾 Cómo se cuida a Briska</summary>
+            <p class="bz-teclas"><b>A</b> mueve por los iconos · <b>B</b> elige · <b>C</b> vuelve. También puedes tocar los iconos y la pantalla.</p>
+            <ul>
+                <li>🥚 <b>El huevo</b> tarda entre un día y casi dos en abrirse. Dale calor (B) cada 2 horas y lo adelantas un poco. Nace delante de ti: cuando esté a punto, abre el juego.</li>
+                <li>🍖 <b>Comer:</b> el pienso le quita el hambre; el premio 🦴 le sube el ánimo… pero engorda.</li>
+                <li>⚽ <b>Jugar:</b> atrapa la pelota moviéndote con A y C. Si coges 3 de 5, ánimo +1. Y adelgaza.</li>
+                <li>🛁 <b>Bañar:</b> limpia las cacas. Si se quedan mucho rato, se pone malita.</li>
+                <li>✚ <b>Cura:</b> si sale el termómetro, medicina (a veces hace falta más de una).</li>
+                <li>💡 <b>Luz:</b> por la noche se duerme sola, pero tú le apagas la luz.</li>
+                <li>☝️ <b>Educar:</b> a veces llama sin que le pase nada: es un capricho. Edúcala justo entonces; si no, solo la pones triste.</li>
+                <li>🔔 Si llama y no la atiendes en 15 minutos, cuenta como <b>descuido</b>.</li>
+                <li>🌱 <b>Crece:</b> bebé unas horas, cachorro hasta los 2 días, joven hasta los 5 y luego adulta. Con pocos descuidos y buena educación será <b>perra guía</b>; con muchos premios, glotona; si no, modelo o trasto.</li>
+                <li>🎓 A los 11 días se despide: si es perra guía se gradúa; si no, se va a vivir a la casita del campo. Te deja un huevo nuevo y la tirada del día del <a href="/Juegos/Records">dado de la BriskaFama</a> 🎲.</li>
+                <li>🧳 Si pasa 12 horas con hambre o aburrida, o un día entero malita, se va con la abuela.</li>
+            </ul>
+        </details>
+    </section>
+    <section class="adv-tarjeta bz-lista" id="bz-gens" hidden><p class="gl-titulo">📜 Tus Briskas</p><ul></ul></section>
+    <section class="adv-tarjeta bz-lista" id="bz-familia" hidden><p class="gl-titulo">🏡 Las Briskas de la casa</p><ul></ul></section>
+</div>
+<script type="application/json" id="bz-datos">@Html.Raw(Model.Datos)</script>
+@section Scripts {
+    <script src="/js/bolsillo.js" asp-append-version="true"></script>
+}

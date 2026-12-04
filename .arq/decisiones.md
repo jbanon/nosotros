@@ -573,3 +573,17 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - **Briskas también con otros juegos**: cada juego da **una tirada al día** al cumplir su reto (secuencia nivel 7, bolas nivel 4,
   aventura completa, cifras exacta, tablas 20, frase acertada en los diarios, ganar ping pong o flota) y **como mucho una Briska
   nueva al día** → coleccionarlas lleva semanas. La aventura pasa a ser una tirada al día como los demás.
+
+## Briska de bolsillo (Javier, 2026-12-04: «un juego tamagochi con Briska… completo»)
+- Mascota virtual del género clásico, pero con **diseño propio** (no copiamos el aparato ni los dibujos de ningún juego):
+  una caseta de madera con tejado rojo, placa «BRISKA», pantalla LCD de 48×32 dentro de la puerta, 8 iconos y tres
+  botones-huella A/B/C. Dibujos de píxeles hechos a mano en `js/bolsillo.js` (bebé de frente, cachorro, joven y adulta de lado).
+- Cada uno tiene su Briska (`Config["bolsillo:{id}"]` = {rev, e}). La simulación va en el móvil, minuto a minuto y con
+  semilla; el servidor solo guarda. «rev» evita que dos móviles se pisen (409 → se queda lo último).
+- Huevo de 18 a 40 h (dar calor cada 2 h lo adelanta 45 min); **nace y se despide delante de ti** (al abrir el juego).
+  Bebé 4 h, cachorro hasta 2 días, joven hasta 5, adulta hasta 11 días. Duerme de noche (luz que apagar). Hambre, ánimo,
+  cacas, enfermar, caprichos (educar), descuidos (llamada sin atender 15 min). Adulta según cuidados: perra guía, modelo,
+  glotona o trasto. Final: perra guía → se gradúa; si no → casita del campo; las dos dan la tirada del día del dado.
+  12 h con hambre/ánimo a cero o un día malita → se va con la abuela (sin muertes). Ajustes en la constante `AJ`.
+- Minijuego propio: atrapar la pelota en 3 carriles. La tarjeta de Juegos avisa «¡te llama!» / «¡está naciendo!» (el móvil
+  guarda en `prox` cuándo pedirá algo). Abajo: tus generaciones y las Briskas del resto de la casa.

@@ -5,6 +5,7 @@
 @inject Love.Services.LineaHistoria Historia
 @inject Love.Services.PingPong PingPong
 @inject Love.Services.Flota Flota
+@inject Love.Services.ConfigService Cfg
 @{
     ViewData["Title"] = "Juegos";
     var yo = int.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
@@ -115,6 +116,14 @@
     var sqBloq = !User.EsAdmin() && !miranda && Reloj.Hoy < Love.Pages.Shared.SecuenciaVista.Estreno;
 }
 <h2 class="jg-seccion">Con Briska <span class="suave peq" style="font-weight:600">· juega las veces que quieras</span></h2>
+@{ var bzAviso = Love.Pages.Juegos.BolsilloModel.Aviso(await Cfg.Get($"bolsillo:{yo}")); }
+<a class="jg-tarjeta jg-diario jg-bolsillo" href="/Juegos/Bolsillo">
+    <div class="jg-vista" aria-hidden="true">@(bzAviso == "nacer" ? "🐣" : "🏠")</div>
+    <div class="jg-texto">
+        <h2>Briska de bolsillo @if (bzAviso == "nacer") { <span class="jg-badge">¡está naciendo!</span> } else if (bzAviso == "llama") { <span class="jg-badge">¡te llama!</span> } else { <span class="jg-badge">nuevo</span> }</h2>
+        <p>Tu propia Briska en una caseta de bolsillo: nace de un huevo, come, juega, hace caca, duerme… y crece. ¿Llegará a perra guía?</p>
+    </div>
+</a>
 <a class="jg-tarjeta jg-diario @(sqBloq ? "bloqueado" : "")" href="@(sqBloq ? "#" : "/Juegos/Secuencia")">
     <div class="jg-vista" aria-hidden="true">@(sqBloq ? "🔒" : "🎄")</div>
     <div class="jg-texto">

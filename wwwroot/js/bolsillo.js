@@ -1,0 +1,925 @@
+// Briska de bolsillo: mascota virtual en una caseta con pantalla de cristal líquido de 48×32 puntos.
+// Diseño y dibujos propios. Toda la simulación va aquí, minuto a minuto y con semilla: al abrir la página se calcula lo
+// que ha pasado desde la última vez (hambre, ánimo, cacas, sueño, enfermar, crecer). El servidor solo guarda el estado.
+(() => {
+  const $ = id => document.getElementById(id);
+  const D = JSON.parse($('bz-datos').textContent);
+  const W = 48, H = 32, MIN = 60000, HORA = 60 * MIN, DIA = 24 * HORA;
+  const TICK = 125;   // ms por fotograma
+
+  // ---------- Ajustes ----------
+  const AJ = {
+    huevo: [18 * HORA, 40 * HORA],        // lo que tarda en abrirse el huevo (al azar)
+    calorCada: 2 * HORA, calorResta: 45 * MIN,
+    fin: { bebe: 4 * HORA, cachorro: 2 * DIA, joven: 5 * DIA },   // edad a la que acaba cada fase
+    vida: 11 * DIA,                       // a esta edad se despide (se gradúa o se va al campo)
+    hambre: { bebe: 30, cachorro: 60, joven: 90, adulta: 120 },  // minutos despierta por cada corazón que pierde
+    animo: { bebe: 35, cachorro: 70, joven: 100, adulta: 140 },
+    caca: { bebe: 60, cachorro: 150, joven: 180, adulta: 220 },
+    sueno: { bebe: [20, 0, 8, 0], cachorro: [20, 30, 8, 0], joven: [21, 30, 8, 0], adulta: [22, 0, 8, 30] },
+    aviso: 15 * MIN,                      // llamada sin atender en este tiempo = descuido
+    abandono: 12 * 60,                    // minutos despierta con hambre o ánimo a cero → se va con la abuela
+    enfermaMax: DIA,
+    capricho: [200, 420],                 // minutos despierta entre caprichos
+    peso: { bebe: 3, cachorro: 9, joven: 18, adulta: 28 },
+  };
+  const FASES = { bebe: 'Bebé', cachorro: 'Cachorro', joven: 'Joven' };
+  const FORMAS = { guia: 'Perra guía', modelo: 'Briska modelo', glotona: 'Briska glotona', trasto: 'Briska trasto' };
+  const FINES = { gradua: '🎓 Graduada', campo: '🏡 En la casita del campo', abuela: '🧳 Con la abuela' };
+
+  // ---------- Dibujos (‘#’ encendido, ‘-’ apagado a la fuerza, ‘.’ transparente). Todos miran a la derecha ----------
+  const sp = filas => { const w = Math.max(...filas.map(f => f.length)); return filas.map(f => f.padEnd(w, '.')); };
+  const unir = (base, otro, dx, dy) => {   // pone «otro» encima de «base» desplazado (puede crecer por arriba o la derecha)
+    const top = Math.min(0, dy), w = Math.max(base[0].length, dx + otro[0].length), h = Math.max(base.length, dy + otro.length) - top;
+    const g = Array.from({ length: h }, () => Array(w).fill('.'));
+    base.forEach((f, y) => [...f].forEach((c, x) => { if (c !== '.') g[y - top][x] = c; }));
+    otro.forEach((f, y) => [...f].forEach((c, x) => { if (c !== '.') g[y + dy - top][x + dx] = c; }));
+    return g.map(f => f.join(''));
+  };
+  const SP = {
+    huevo: sp([
+      '....####....',
+      '..##....##..',
+      '.#........#.',
+      '.#..##....#.',
+      '#...##.....#',
+      '#.......#..#',
+      '#......###.#',
+      '#.......#..#',
+      '#..#.......#',
+      '#.###......#',
+      '.#.#......#.',
+      '.#........#.',
+      '..##....##..',
+      '....####....']),
+    grieta1: sp(['.#.#', '#.#.']),
+    grieta2: sp(['.#.#.#.#.#', '#.#.#.#.#.']),
+    cama: sp([
+      '#....................#',
+      '##..................##',
+      '######################',
+      '.####################.']),
+    bebe: sp([
+      '....######....',
+      '..##########..',
+      '.############.',
+      '###-######-###',
+      '###-#-##-#-###',
+      '###-#-##-#-###',
+      '###-######-###',
+      '.##-##--##-##.',
+      '....#-##-#....',
+      '....######....',
+      '...##....##...']),
+    bebe2: sp([
+      '..............',
+      '....######....',
+      '..##########..',
+      '.############.',
+      '###-######-###',
+      '###-######-###',
+      '###-#-##-#-###',
+      '###-######-###',
+      '.##-##--##-##.',
+      '....######....',
+      '..##......##..']),
+    bebeZz: sp([
+      '....######....',
+      '..##########..',
+      '.############.',
+      '###-######-###',
+      '###-######-###',
+      '###-#-##-#-###',
+      '###-######-###',
+      '.##-##--##-##.',
+      '...########...',
+      '..##########..',
+      '..##########..']),
+    cach: sp([
+      '..........####..',
+      '.........######.',
+      '.........#-#-###',
+      '.........#-#####',
+      '##.......#-####.',
+      '.##...#########.',
+      '..############..',
+      '..###########...',
+      '..###########...',
+      '...##.....##....',
+      '...##.....##....']),
+    cach2: sp([
+      '..........####..',
+      '.........######.',
+      '.........#-#-###',
+      '.........#-#####',
+      '.........#-####.',
+      '###...#########.',
+      '..############..',
+      '..###########...',
+      '..###########...',
+      '..#..#...#..#...',
+      '.#....#.#....#..']),
+    cachZz: sp([
+      '........####..',
+      '.......######.',
+      '.......#-####.',
+      '#......#-#####',
+      '.###########-.',
+      '..############',
+      '..############']),
+    adulta: sp([
+      '...............####...',
+      '..............######..',
+      '.............########.',
+      '.............##-#-####',
+      '##...........##-######',
+      '.##..........##-####..',
+      '..###########-#####...',
+      '...################...',
+      '...################...',
+      '...###############....',
+      '....#############.....',
+      '....##.##....##.##....',
+      '....##.##....##.##....',
+      '....##.##....##.##....']),
+    adulta2: sp([
+      '...............####...',
+      '..............######..',
+      '.............########.',
+      '.............##-#-####',
+      '.............##-######',
+      '###..........##-####..',
+      '..###########-#####...',
+      '...################...',
+      '...################...',
+      '...###############....',
+      '....#############.....',
+      '...##..##...##..##....',
+      '..##....##.##....##...',
+      '..##....##.##....##...']),
+    adultaZz: sp([
+      '..............####....',
+      '.............######...',
+      '.............##-####..',
+      '##...........##-######',
+      '.###########-##-####..',
+      '..##################..',
+      '..###################.',
+      '..####################']),
+    // detalles de cada forma adulta
+    arnes: sp(['#######', '#.....#', '#.....#']),
+    lazo: sp(['##.##', '.###.', '##.##']),
+    zapatilla: sp(['.####.', '#....#', '.####.']),
+    caca: sp(['..#...', '.##...', '.####.', '######']),
+    humo: sp(['#..#', '.#..', '#..#']),
+    corazon: sp(['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...']),
+    corazonV: sp(['.##.##.', '#..#..#', '#.....#', '.#...#.', '..#.#..', '...#...']),
+    corazonP: sp(['.#.#.', '#####', '.###.', '..#..']),
+    pienso: sp(['.#.#.#.#.', '#########', '.#######.', '..#####..']),
+    hueso: sp(['##.....##', '.#######.', '.#######.', '##.....##']),
+    pastilla: sp(['.######.', '####...#', '####...#', '.######.']),
+    termo: sp(['.#.', '#.#', '#.#', '#.#', '###', '###', '.#.']),
+    pelota: sp(['.##.', '####', '####', '.##.']),
+    casita: sp([
+      '.......##.......',
+      '......####......',
+      '.....######.....',
+      '....########....',
+      '...##########...',
+      '..############..',
+      '.##############.',
+      '################',
+      '.#............#.',
+      '.#.##......##.#.',
+      '.#.##..##..##.#.',
+      '.#.....##.....#.',
+      '.#.....##.....#.',
+      '.##############.']),
+    maleta: sp(['...###...', '...#.#...', '#########', '#.......#', '#########', '#.......#', '#########']),
+    medalla: sp(['#.....#', '.#...#.', '..###..', '.#...#.', '#..#..#', '#.###.#', '#..#..#', '.#...#.', '..###..']),
+    brillo: sp(['.#.', '#.#', '.#.']),
+    exclama: sp(['#', '#', '#', '.', '#']),
+  };
+  SP.joven = SP.adulta.filter((_, i) => i !== 9);
+  SP.joven2 = SP.adulta2.filter((_, i) => i !== 9);
+  SP.glotona = sp([...SP.adulta.slice(0, 10), '...################...', '...################...', '....##############....', '....##.##....##.##....', '....##.##....##.##....']);
+  SP.glotona2 = sp([...SP.adulta2.slice(0, 10), '...################...', '...################...', '....##############....', '...##..##...##..##....', '..##....##.##....##...']);
+  SP.guia = unir(SP.adulta, SP.arnes, 6, 3); SP.guia2 = unir(SP.adulta2, SP.arnes, 6, 3);
+  SP.modelo = unir(SP.adulta, SP.lazo, 14, -3); SP.modelo2 = unir(SP.adulta2, SP.lazo, 14, -3);
+  SP.trasto = unir(SP.adulta, SP.zapatilla, 19, 4); SP.trasto2 = unir(SP.adulta2, SP.zapatilla, 19, 4);
+
+  // Letra de 3×5
+  const FUENTE = {
+    A: '010101111101101', B: '110101110101110', C: '011100100100011', D: '110101101101110', E: '111100110100111',
+    F: '111100110100100', G: '011100101101011', H: '101101111101101', I: '111010010010111', J: '001001001101010',
+    K: '101101110101101', L: '100100100100111', M: '101111111101101', N: '110101101101101', 'Ñ': '111000110101101',
+    O: '010101101101010', P: '110101110100100', Q: '010101101110011', R: '110101110101101', S: '011100010001110',
+    T: '111010010010010', U: '101101101101111', V: '101101101101010', W: '101101111111101', X: '101101010101101',
+    Y: '101101010010010', Z: '111001010100111', 0: '111101101101111', 1: '010110010010111', 2: '110001010100111',
+    3: '110001010001110', 4: '101101111001001', 5: '111100110001110', 6: '011100111101111', 7: '111001010010010',
+    8: '111101111101111', 9: '111101111001110', '!': '010010010000010', '¡': '010000010010010', '?': '110001010000010',
+    ':': '000010000010000', '.': '000000000000010', '/': '001001010100100', '-': '000000111000000', '+': '000010111010000',
+    '>': '100010001010100', ' ': '000000000000000',
+  };
+
+  // ---------- Pantalla ----------
+  const buf = new Uint8Array(W * H);
+  let antes = '';
+  const limpiar = () => buf.fill(0);
+  const punto = (x, y, v = 1) => { x |= 0; y |= 0; if (x >= 0 && y >= 0 && x < W && y < H) buf[y * W + x] = v; };
+  const llenar = (x, y, w, h, v = 1) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) punto(x + i, y + j, v); };
+  function dib(s, x, y, flip = false, inv = false) {
+    const w = s[0].length;
+    s.forEach((f, j) => { for (let i = 0; i < w; i++) { const c = f[flip ? w - 1 - i : i]; if (c === '#') punto(x + i, y + j, inv ? 0 : 1); else if (c === '-') punto(x + i, y + j, inv ? 1 : 0); } });
+  }
+  const plano = s => s.normalize('NFD').replace(/Ñ/g, 'Ñ').replace(/[̀-ͯ]/g, '');
+  function texto(s, x, y, v = 1) {
+    [...plano(String(s).toUpperCase())].forEach((c, k) => {
+      const g = FUENTE[c] || FUENTE['?'];
+      for (let j = 0; j < 5; j++) for (let i = 0; i < 3; i++) if (g[j * 3 + i] === '1') punto(x + k * 4 + i, y + j, v);
+    });
+  }
+  const centrado = (s, y, v = 1) => texto(s, Math.floor((W - (String(s).length * 4 - 1)) / 2), y, v);
+
+  const cv = $('bz-lcd'), cx = cv.getContext('2d');
+  const COL = { fondo: '#b4c29c', fantasma: 'rgba(30,44,32,.065)', sombra: 'rgba(30,44,32,.2)', tinta: '#1d2a20' };
+  let P = 6, dpr = 1;
+  function medir() {
+    const w = cv.parentElement.clientWidth; if (!w) return;
+    dpr = window.devicePixelRatio || 1; P = w / W;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(P * H * dpr); cv.style.height = P * H + 'px';
+    antes = '';
+  }
+  function pintar() {
+    const clave = buf.join(''); if (clave === antes) return; antes = clave;
+    const p = P * dpr, g = Math.max(1, p * .13), s = Math.max(1, p * .16), t = p - g;
+    cx.fillStyle = COL.fondo; cx.fillRect(0, 0, cv.width, cv.height);
+    cx.fillStyle = COL.fantasma;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) cx.fillRect(x * p + g / 2, y * p + g / 2, t, t);
+    cx.fillStyle = COL.sombra;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (buf[y * W + x]) cx.fillRect(x * p + g / 2 + s, y * p + g / 2 + s, t, t);
+    cx.fillStyle = COL.tinta;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (buf[y * W + x]) cx.fillRect(x * p + g / 2, y * p + g / 2, t, t);
+  }
+
+  // ---------- Estado y simulación ----------
+  let S = D.estado || null;
+  let rev = D.rev || 0;
+
+  function rnd() {   // mulberry32 sobre S.seed: dos móviles con el mismo estado calculan lo mismo
+    let t = (S.seed = (S.seed + 0x6D2B79F5) | 0);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  const rango = ([a, b]) => Math.round(a + rnd() * (b - a));
+  function aDormir(fase, ms) {
+    const [h1, m1, h2, m2] = AJ.sueno[fase] || AJ.sueno.adulta, d = new Date(ms), x = d.getHours() * 60 + d.getMinutes();
+    const a = h1 * 60 + m1, b = h2 * 60 + m2;
+    return a > b ? (x >= a || x < b) : (x >= a && x < b);
+  }
+  const faseDeEdad = e => e < AJ.fin.bebe ? 'bebe' : e < AJ.fin.cachorro ? 'cachorro' : e < AJ.fin.joven ? 'joven' : 'adulta';
+  function elegirForma() {
+    if (S.extra >= 8) return 'glotona';
+    if (S.err <= 6 && S.disc >= 3) return 'guia';
+    if (S.err <= 12 && S.disc >= 1) return 'modelo';
+    return 'trasto';
+  }
+  function llamar(t) {
+    let k = null;
+    if (S.duerme) k = S.luz ? 'luz' : null;
+    else if (S.hambre === 0) k = 'hambre';
+    else if (S.animo === 0) k = 'animo';
+    else if (S.ll?.k === 'capricho') k = 'capricho';
+    if (!k) S.ll = null;
+    else if (S.ll?.k !== k) S.ll = { k, d: t };
+  }
+  function revisarAviso(t) {
+    if (!S.ll || S.ll.c || t - S.ll.d < AJ.aviso) return;
+    if (S.ll.k === 'capricho') S.ll = null;
+    else { S.ll.c = 1; S.err++; }
+  }
+  function irse(m, t) {
+    S.hist = (S.hist || []).concat({ gen: S.gen, fase: S.fase, forma: S.forma || null, m, dias: Math.floor((t - S.nace) / DIA), err: S.err, f: t }).slice(-30);
+    S.fin = { m, t, fase: S.fase, forma: S.forma || null };
+    S.fase = 'fin'; S.ll = null; S.lista = null;
+    return true;
+  }
+  /** Un minuto de vida. Devuelve true si hay que parar (algo que debe pasar delante de ti, o se ha ido). */
+  function paso(t) {
+    if (S.lista || S.fase === 'fin') return true;
+    if (S.fase === 'huevo') { if (t >= S.nace) { S.lista = 'nacer'; return true; } return false; }
+    const edad = t - S.nace;
+    if (edad >= AJ.vida) { S.lista = 'fin'; return true; }
+    const nf = faseDeEdad(edad);
+    if (nf !== S.fase) { S.creceDe = S.creceDe || { fase: S.fase, forma: S.forma }; S.fase = nf; if (nf === 'adulta') S.forma = elegirForma(); S.crece = 1; }
+    const f = S.fase, dormir = aDormir(f, t);
+    if (dormir && !S.duerme) S.duerme = true;
+    else if (!dormir && S.duerme) { S.duerme = false; S.luz = true; }
+    if (S.duerme) { llamar(t); revisarAviso(t); return false; }
+    if (++S.mh >= AJ.hambre[f]) { S.mh = 0; if (S.hambre > 0) S.hambre--; }
+    if (++S.ma >= AJ.animo[f] * (S.enf ? .6 : 1)) { S.ma = 0; if (S.animo > 0) S.animo--; }
+    if (--S.pc <= 0) { if (S.cacas < 3) { if (!S.cacas) S.cacaD = t; S.cacas++; } S.pc = Math.round(AJ.caca[f] * (.75 + rnd() * .5)); }
+    if (++S.mp >= 360) { S.mp = 0; S.extra = Math.max(0, Math.round((S.extra - .5) * 10) / 10); }
+    if (!S.enf) {
+      let p = 1 / 9000;
+      if (S.cacas && t - S.cacaD > HORA) p += 1 / 300;
+      if (S.extra >= 10) p += 1 / 1500;
+      if (rnd() < p) { S.enf = f === 'bebe' ? 1 : 2 + (rnd() < .4 ? 1 : 0); S.enfD = t; }
+    } else if (t - S.enfD > AJ.enfermaMax) return irse('abuela', t);
+    if (f !== 'bebe' && --S.pcap <= 0) { S.pcap = rango(AJ.capricho); if (!S.ll && S.hambre && S.animo && !S.enf) S.ll = { k: 'capricho', d: t }; }
+    if (S.hambre === 0 || S.animo === 0) { if (++S.desc >= AJ.abandono) return irse('abuela', t); } else S.desc = 0;
+    llamar(t); revisarAviso(t);
+    return false;
+  }
+  function simular(hasta) {
+    if (!S || S.fase === 'fin' || S.lista) { if (S) S.t = Math.max(S.t, hasta); return; }
+    let t = Math.max(S.t, hasta - 30 * DIA);
+    while (t + MIN <= hasta) { t += MIN; if (paso(t)) { t = hasta; break; } }
+    if (S.fase === 'huevo' && hasta >= S.nace) S.lista = 'nacer';   // sin esperar al minuto siguiente
+    S.t = t;
+  }
+  /** Cuándo pedirá algo (para el aviso en la tarjeta de Juegos): simula hacia delante en una copia. */
+  function proximoAviso() {
+    if (!S || S.fase === 'fin') return 0;
+    if (S.lista || S.ll || S.enf) return S.t;
+    const real = S; S = JSON.parse(JSON.stringify(real));
+    let t = S.t, res = 0;
+    for (let i = 0; i < 36 * 60; i++) { t += MIN; if (paso(t) || S.ll || S.enf) { res = t; break; } }
+    S = real; return res;
+  }
+
+  function nuevoHuevo() {
+    const ahora = Date.now(), prev = S;
+    S = { v: 1, gen: (prev?.gen || 0) + 1, hist: prev?.hist || [], fase: 'huevo', creado: ahora, t: ahora, seed: (Math.random() * 2 ** 31) | 0, calor: 0, lista: null };
+    S.nace = ahora + rango(AJ.huevo);
+    guardar();
+  }
+  function nacer(t) {
+    Object.assign(S, {
+      fase: 'bebe', forma: null, nace: t, t, lista: null, hambre: 2, animo: 2, disc: 0, extra: 0, cacas: 0, cacaD: 0,
+      enf: 0, enfD: 0, duerme: false, luz: true, ll: null, err: 0, desc: 0, mh: 0, ma: 0, mp: 0, pc: AJ.caca.bebe,
+      pcap: rango(AJ.capricho), juegos: 0, crece: 0, creceDe: null,
+    });
+    llamar(t);
+  }
+
+  // ---------- Guardar ----------
+  const token = () => document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
+  let guardando = false, otraVez = false, sucio = false;
+  async function guardar() {
+    if (!S) return;
+    if (guardando) { otraVez = true; return; }
+    guardando = true; sucio = false;
+    S.prox = proximoAviso();
+    try {
+      const r = await fetch('/Juegos/Bolsillo?handler=Guardar', {
+        method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', RequestVerificationToken: token() },
+        body: JSON.stringify({ rev, estado: S }),
+      });
+      if (r.status === 409) {
+        const j = await r.json(); rev = j.rev;
+        if (j.estado) { S = j.estado; escena = { tipo: 'casa' }; ponerAlDia(); decir('Se ha puesto al día con lo que hiciste en otro móvil 📱', 6000); }
+      } else if (r.ok) rev = (await r.json()).rev;
+      else sucio = true;
+    } catch { sucio = true; }
+    guardando = false;
+    if (otraVez) { otraVez = false; guardar(); }
+  }
+
+  // ---------- Sonido ----------
+  let ac = null, sonido = true;
+  try { sonido = localStorage.getItem('bz-sonido') !== '0'; } catch { }
+  function tono(f, d, cuando = 0, vol = .045) {
+    if (!sonido) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + cuando;
+      o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d + .02);
+    } catch { }
+  }
+  const SON = {
+    clic: () => tono(2400, .03, 0, .03),
+    bien: () => [1047, 1319, 1568].forEach((f, i) => tono(f, .09, i * .09)),
+    mal: () => [330, 247].forEach((f, i) => tono(f, .14, i * .15)),
+    llamada: () => [0, .16, .32].forEach(t => tono(2093, .09, t)),
+    nacer: () => [784, 988, 1175, 1568, 1319, 1568].forEach((f, i) => tono(f, .12, i * .13)),
+    adios: () => [1568, 1319, 1175, 988, 784, 1047].forEach((f, i) => tono(f, .16, i * .2)),
+  };
+
+  // ---------- Iconos de la caseta ----------
+  const ICONOS = [
+    { id: 'comer', txt: 'Comer', px: ['.........', '...###...', '..#####..', '.........', '#########', '#.......#', '.#.....#.', '..#####..'] },
+    { id: 'luz', txt: 'Luz', px: ['...###...', '..#...#..', '.#.....#.', '.#.....#.', '..#...#..', '...#.#...', '...###...', '...###...', '....#....'] },
+    { id: 'jugar', txt: 'Jugar', px: ['..#####..', '.#.....#.', '#.#...#.#', '#..#.#..#', '#...#...#', '#..#.#..#', '#.#...#.#', '.#.....#.', '..#####..'] },
+    { id: 'cura', txt: 'Cura', px: ['...###...', '...###...', '#########', '#########', '#########', '...###...', '...###...'] },
+    { id: 'banar', txt: 'Bañar', px: ['....#....', '...###...', '..#####..', '.#######.', '.##.####.', '.#.#####.', '.#######.', '..#####..'] },
+    { id: 'estado', txt: 'Estado', px: ['.......##', '.......##', '....##.##', '....##.##', '.##.##.##', '.##.##.##', '#########'] },
+    { id: 'educar', txt: 'Educar', px: ['....#....', '....#....', '..#.#.#..', '..#.#.#.#', '#.#.#.#.#', '#########', '.########', '..######.', '...####..'] },
+    { id: 'aviso', txt: 'Aviso', px: ['....#....', '...###...', '..#####..', '..#####..', '..#####..', '.#######.', '#########', '.........', '....#....'] },
+  ];
+  const icoEls = [];
+  ICONOS.forEach((ic, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'bz-ico'; b.dataset.i = i;
+    b.innerHTML = `<canvas width="36" height="36"></canvas><small>${ic.txt}</small>`;
+    if (ic.id === 'aviso') { b.tabIndex = -1; b.setAttribute('aria-disabled', 'true'); }
+    b.setAttribute('aria-label', ic.txt);
+    (i < 4 ? $('bz-arriba') : $('bz-abajo')).appendChild(b);
+    const c = b.querySelector('canvas').getContext('2d');
+    const h = ic.px.length, oy = Math.floor((9 - h) / 2);
+    c.fillStyle = COL.tinta;
+    ic.px.forEach((f, y) => [...f].forEach((ch, x) => { if (ch === '#') c.fillRect(x * 4, (y + oy) * 4, 3.4, 3.4); }));
+    b.addEventListener('click', () => tocarIcono(i));
+    icoEls.push(b);
+  });
+  let sel = -1;
+  function pintarIconos() {
+    const huevo = !S || S.fase === 'huevo' || S.fase === 'fin';
+    icoEls.forEach((b, i) => {
+      b.classList.toggle('sel', i === sel);
+      if (i === 7) b.classList.toggle('on', !!(S && S.ll));
+      else b.disabled = huevo && i !== 5;
+    });
+  }
+
+  // ---------- Mensajes ----------
+  const dice = $('bz-dice');
+  let fijoHasta = 0, fraseIdx = 0, fraseCambio = 0;
+  function decir(txt, ms = 4500) { dice.textContent = txt; fijoHasta = Date.now() + ms; }
+  const FRASES = {
+    bebe: ['Briska bebé descubre el mundo 🍼', 'Briska mira la luz con los ojos como platos', 'Hace pis donde le parece 💦', 'Briska bebé estornuda. Muy fuerte. Muy pequeña.'],
+    cachorro: ['Briska muerde un calcetín 🧦', 'Persigue su propia cola… y no la alcanza', 'Ha visto una salamandra 🦎 y no sabe qué hacer', 'Briska ha descubierto que tiene orejas', 'Briska corre sin motivo aparente 💨'],
+    joven: ['Briska va a la escuela de perros guía 🦮', 'Hoy practica pararse en los bordillos', 'Ha aprendido «quieta». Más o menos.', 'Briska ya no muerde calcetines (casi nunca)', 'Briska espera en el paso de cebra como una señora'],
+    guia: ['Briska trabaja de maravilla 🦮', 'Briska se sabe el camino al súper mejor que nadie', 'Briska es la más formal de la casa', 'Briska no se distrae ni con una croqueta (bueno…)'],
+    modelo: ['Briska posa para una foto 📸', 'Briska presume de lazo', 'Briska saluda a todo el barrio 👋'],
+    glotona: ['Briska huele la cocina desde aquí 🍗', 'Briska pregunta si queda turrón', 'Briska se ha comido algo. No sabemos qué.'],
+    trasto: ['Briska ha escondido una zapatilla 🥿', 'Briska ha deshecho un cojín. Sin querer.', 'Briska ladra a una hoja 🍂'],
+    todas: ['Briska mueve la cola 🐾', 'Briska te mira con ojos de cordero', 'Briska bosteza', 'Briska olisquea el aire', 'Briska se rasca una oreja'],
+  };
+  function fraseLibre() {
+    const k = S.fase === 'adulta' ? S.forma : S.fase;
+    const l = (FRASES[k] || []).concat(FRASES.todas);
+    if (Date.now() > fraseCambio) { fraseIdx = Math.floor(Math.random() * l.length); fraseCambio = Date.now() + 20000; }
+    return l[fraseIdx % l.length];
+  }
+  function mensaje() {
+    if (Date.now() < fijoHasta) return;
+    let m;
+    if (!S) m = 'Pulsa B (la huella del centro) para recibir el huevo de Briska 🥚';
+    else if (S.fase === 'huevo') {
+      const p = (S.t - S.creado) / (S.nace - S.creado);
+      m = S.lista ? '¡Se está abriendo!' : p < .3 ? 'El huevo está calentito. Aún queda… pulsa B para darle calor 🔥'
+        : p < .6 ? '¡Se ha movido! Algo pasa ahí dentro 👀' : p < .85 ? 'Le ha salido una grieta… 🥚' : '¡Está a punto! No te vayas muy lejos';
+    } else if (S.fase === 'fin') {
+      const f = S.fin;
+      m = f.m === 'gradua' ? '¡Briska se ha graduado como perra guía! 🎓 Una familia la está esperando. Pulsa B para otro huevo.'
+        : f.m === 'campo' ? 'Briska se ha ido a vivir a la casita del campo 🏡, con despachito y barracón. Pulsa B para otro huevo.'
+          : 'Briska se ha ido con la abuela, que la mima mucho 🧳. La próxima vez, más cuidados. Pulsa B para otro huevo.';
+    } else if (S.duerme) m = S.luz ? 'Briska duerme… ¡apágale la luz! 💡' : `Briska duerme 😴 · se despierta a las ${AJ.sueno[S.fase][2]}:${String(AJ.sueno[S.fase][3]).padStart(2, '0')}`;
+    else if (S.enf) m = 'Briska está malita 🤒 Dale la cura';
+    else if (S.ll?.k === 'hambre') m = '¡Tiene hambre! Dale de comer 🍖';
+    else if (S.ll?.k === 'animo') m = 'Está aburrida. Juega con ella ⚽ o dale un premio 🦴';
+    else if (S.ll?.k === 'capricho') m = 'Te llama… pero no le pasa nada. Es un capricho: ¡edúcala! ☝️';
+    else if (S.cacas) m = 'Ha hecho caca 💩 ¡Báñala!';
+    else if (S.hambre <= 1) m = 'Le suenan las tripas…';
+    else m = fraseLibre();
+    if (dice.textContent !== m) dice.textContent = m;
+  }
+
+  // ---------- Escenas ----------
+  let escena = { tipo: 'casa' }, k = 0;
+  const mov = { x: 14, dir: 1, fr: 0 };
+  function petDe(fase, forma) {
+    if (fase === 'bebe') return { a: SP.bebe, b: SP.bebe2, zz: SP.bebeZz, frente: true };
+    if (fase === 'cachorro') return { a: SP.cach, b: SP.cach2, zz: SP.cachZz };
+    if (fase === 'joven') return { a: SP.joven, b: SP.joven2, zz: SP.adultaZz };
+    const f = forma && SP[forma] ? forma : 'adulta';
+    return { a: SP[f], b: SP[f + '2'] || SP.adulta2, zz: SP.adultaZz };
+  }
+  const SUELO = 30;
+  const anchoCacas = () => S.cacas ? S.cacas * 7 + 1 : 0;
+  function moverPet() {
+    const p = petDe(S.fase, S.forma), w = p.a[0].length, max = W - w - 1 - anchoCacas();
+    if (k % 4 === 0) {
+      mov.fr ^= 1;
+      if (!p.frente || Math.random() < .5) {
+        if (Math.random() < .12) mov.dir = -mov.dir;
+        mov.x += mov.dir * (p.frente ? 1 : 2);
+        if (mov.x < 1) { mov.x = 1; mov.dir = 1; }
+        if (mov.x > max) { mov.x = Math.max(1, max); mov.dir = -1; }
+      }
+    }
+  }
+  function dibCacas(hastaX = W) {
+    for (let i = 0; i < S.cacas; i++) {
+      const x = W - 7 - i * 7; if (x >= hastaX) continue;
+      dib(SP.caca, x, SUELO - 4);
+      if ((k >> 2) % 2 === i % 2) dib(SP.humo, x + 1, SUELO - 8);
+    }
+  }
+  function dibPet(x, y, fr, flip, inv = false) {
+    const p = petDe(S.fase, S.forma), s = fr ? p.b : p.a;
+    dib(s, x, y - s.length, p.frente ? false : flip, inv);
+    return s;
+  }
+  function casa() {
+    if (!S) {   // aún sin huevo: la cama vacía y una interrogación
+      dib(SP.cama, 13, 25);
+      if ((k >> 2) % 2) texto('?', 22, 14);
+      return;
+    }
+    if (S.fase === 'huevo') {
+      const p = (S.t - S.creado) / (S.nace - S.creado);
+      const temblor = S.lista ? (k % 2 ? 1 : -1) : (p > .3 && (k % 40) < (p > .6 ? 8 : 4) ? ((k >> 1) % 2 ? 1 : -1) : 0);
+      dib(SP.huevo, 18 + temblor, 12);
+      if (p > .6) dib(SP.grieta1, 21 + temblor, 18);
+      if (p > .85) dib(SP.grieta2, 19 + temblor, 18);
+      dib(SP.cama, 13, 24);
+      if (escena.calor && Date.now() < escena.calor) { dib(SP.corazonP, 10, 6 - (k % 4 < 2 ? 1 : 0)); dib(SP.corazonP, 33, 4 - (k % 4 < 2 ? 0 : 1)); }
+      return;
+    }
+    if (S.fase === 'fin') { final(); return; }
+    const oscuro = !S.luz;
+    if (oscuro) llenar(0, 0, W, H);
+    if (S.duerme) {
+      const p = petDe(S.fase, S.forma);
+      dib(p.zz, 8, SUELO - p.zz.length, false, oscuro);
+      const z = (k >> 3) % 3;
+      for (let i = 0; i <= z; i++) texto('Z', 30 + i * 5, 12 - i * 5, oscuro ? 0 : 1);
+    } else {
+      moverPet();
+      const s = dibPet(mov.x, SUELO - (petDe(S.fase).frente && mov.fr ? 1 : 0), mov.fr, mov.dir < 0, oscuro);
+      if (escena.mimo && Date.now() < escena.mimo) dib(SP.corazon, mov.x + Math.floor(s[0].length / 2) - 3, Math.max(0, SUELO - s.length - 9), false, oscuro);
+    }
+    if (!oscuro) dibCacas();
+    if (S.enf) dib(SP.termo, 1, 1, false, oscuro);
+  }
+  function final() {
+    const f = S.fin;
+    if (f.m === 'gradua') { dib(SP.medalla, 4, 4); texto('GRADUADA', 14, 6); texto('PERRA', 14, 14); texto('GUIA', 14, 21); }
+    else if (f.m === 'campo') { dib(SP.casita, 2, 10); texto('AL', 24, 10); texto('CAMPO', 24, 17); }
+    else { dib(SP.maleta, 4, 14); texto('CON LA', 18, 9); texto('ABUELA', 18, 17); }
+  }
+  function estado() {
+    const pg = escena.pg;
+    if (S.fase === 'huevo') {
+      const h = Math.floor((S.t - S.creado) / HORA);
+      centrado('HUEVO', 4); centrado('INCUBANDO', 13); centrado(h >= 24 ? `${Math.floor(h / 24)} D ${h % 24} H` : `${h} H`, 22);
+      return;
+    }
+    if (pg === 0) {
+      const edad = Math.floor((S.t - S.nace) / DIA);
+      const nom = S.fase === 'adulta' ? { guia: 'PERRA GUIA', modelo: 'MODELO', glotona: 'GLOTONA', trasto: 'TRASTO' }[S.forma] : plano(FASES[S.fase]);
+      texto(`BRISKA G${S.gen}`, 1, 1); texto(nom, 1, 9); texto(`${edad} ${edad === 1 ? 'AÑO' : 'AÑOS'}`, 1, 17);
+      texto(`${Math.round(AJ.peso[S.fase] + S.extra)} KG`, 1, 25);
+    } else if (pg === 1 || pg === 2) {
+      centrado(pg === 1 ? 'HAMBRE' : 'ANIMO', 4);
+      const v = pg === 1 ? S.hambre : S.animo;
+      for (let i = 0; i < 4; i++) dib(i < v ? SP.corazon : SP.corazonV, 7 + i * 9, 16);
+    } else if (pg === 3) {
+      centrado('EDUCACION', 4);
+      for (let i = 0; i < 4; i++) { llenar(6 + i * 9, 16, 8, 6); if (i >= S.disc) llenar(7 + i * 9, 17, 6, 4, 0); }
+    } else {
+      centrado('DESCUIDOS', 4); centrado(String(S.err), 16);
+    }
+  }
+  const PAGINAS = 5;
+  function menuComer() {
+    texto(escena.op === 0 ? '>' : ' ', 2, 6); texto('PIENSO', 8, 6); dib(SP.pienso, 36, 6);
+    texto(escena.op === 1 ? '>' : ' ', 2, 20); texto('PREMIO', 8, 20); dib(SP.hueso, 36, 20);
+  }
+  function animacion() {
+    const e = escena, n = k - e.t0, p = petDe(S.fase, S.forma), w = p.a[0].length;
+    const xp = Math.floor((W - w) / 2) + 6;
+    switch (e.tipo) {
+      case 'comer': {
+        const comida = e.op === 0 ? SP.pienso : SP.hueso, fw = comida[0].length;
+        dib(comida, xp - fw - 2, SUELO - comida.length);
+        const quita = Math.min(fw, Math.floor(n / 6) * 3);
+        llenar(xp - fw - 2, SUELO - comida.length, quita, comida.length, 0);
+        dibPet(xp - (n % 6 < 3 ? 1 : 0), SUELO, 0, true);
+        return n > 20;
+      }
+      case 'no': dibPet(xp, SUELO, 0, (n >> 1) % 2 === 0); return n > 14;
+      case 'feliz': {
+        const s = dibPet(xp, SUELO - ((n >> 1) % 2 ? 3 : 0), 1, false);
+        if ((n >> 1) % 2) { dib(SP.corazonP, xp - 6, SUELO - s.length - 4); dib(SP.corazonP, xp + w + 1, SUELO - s.length - 6); }
+        return n > 16;
+      }
+      case 'banar': {
+        const xw = W - Math.floor(n * 2.4);
+        dibPet(Math.min(mov.x, Math.max(1, xw - w - 1)), SUELO, 0, false);
+        for (let i = 0; i < e.cacas; i++) { const x = W - 7 - i * 7; if (x + 6 < xw) dib(SP.caca, x, SUELO - 4); }
+        for (let y = 0; y < H; y++) { punto(xw + Math.round(Math.sin((y + n) / 2) * 1.5), y); punto(xw + 3 + Math.round(Math.sin((y + n) / 2 + 1) * 1.5), y); }
+        if (xw > 0) llenar(xw + 5, 0, W, H, 0);
+        return xw < -6;
+      }
+      case 'cura': {
+        const xs = Math.min(xp - 10, Math.floor(n * 1.5) - 8);
+        dibPet(xp, SUELO, 0, true);
+        if (n < 14) dib(SP.pastilla, xs, SUELO - 10); else if ((n >> 1) % 2) dib(SP.brillo, xp + w + 1, SUELO - 14);
+        return n > 22;
+      }
+      case 'educar': {
+        const s = dibPet(xp, SUELO, 0, true);
+        if ((n >> 1) % 2) dib(SP.exclama, xp + Math.floor(w / 2), SUELO - s.length - 7);
+        return n > 16;
+      }
+      case 'nacer': {
+        if (n < 32) {
+          const tb = n < 24 ? (n % 2 ? 1 : -1) * (n > 12 ? 2 : 1) : 0;
+          dib(SP.huevo, 18 + tb, 12); dib(SP.cama, 13, 24);
+          if (n > 14) dib(SP.grieta1, 21 + tb, 18);
+          if (n > 20) dib(SP.grieta2, 19 + tb, 18);
+          if (n >= 24) { llenar(0, 0, W, 19, 0); dib(SP.huevo.slice(0, 7), 18 + (n - 24), 12 - (n - 24) * 2); dib(SP.bebe, 17, 9 + Math.max(0, 30 - n)); dib(SP.huevo.slice(7), 18, 19); dib(SP.cama, 13, 24); }
+        } else {
+          dib(SP.bebe, 17, SUELO - 10 - ((n >> 1) % 2 ? 2 : 0));
+          if ((n >> 1) % 2) { dib(SP.brillo, 8, 6); dib(SP.brillo, 37, 9); dib(SP.corazonP, 30, 3); } else { dib(SP.brillo, 12, 12); dib(SP.brillo, 33, 4); dib(SP.corazonP, 11, 3); }
+        }
+        return n > 56;
+      }
+      case 'crece': {
+        const de = e.de || { fase: 'bebe' }, sv = petDe(de.fase, de.forma).a, sn = p.a;
+        if (n < 24) { if ((n >> 1) % 2) llenar(0, 0, W, H); else dib(n < 12 ? sv : sn, Math.floor((W - (n < 12 ? sv : sn)[0].length) / 2), SUELO - (n < 12 ? sv : sn).length); }
+        else { dib(sn, Math.floor((W - sn[0].length) / 2), SUELO - sn.length - ((n >> 1) % 2 ? 2 : 0)); if ((n >> 1) % 2) { dib(SP.brillo, 3, 4); dib(SP.brillo, 42, 6); } }
+        return n > 44;
+      }
+      case 'despedida': {
+        const f = S.fin, pv = petDe(f.fase, f.forma).a, x = 6 + Math.floor(n / 2);
+        if (f.m === 'campo') dib(SP.casita, 31, SUELO - 14);
+        if (f.m !== 'campo' || x < 34) dib(f.m === 'campo' ? pv : pv, x, SUELO - pv.length - ((n >> 1) % 2 ? 1 : 0));
+        if (f.m === 'gradua' && (n >> 2) % 2) { dib(SP.brillo, 4, 3); dib(SP.brillo, 20, 1); dib(SP.brillo, 40, 4); }
+        return n > 80;
+      }
+    }
+    return true;
+  }
+
+  // ---------- Minijuego: ¡atrapa la pelota! ----------
+  const CARRILES = [2, 17, 32];
+  function juego() {
+    const j = escena;
+    for (let i = 0; i < 5; i++) { if (i < j.n) llenar(W - 4 - i * 4, 1, 3, 3, i < j.n ? 1 : 0); else { punto(W - 3 - i * 4, 2); } }
+    texto(String(j.ok), 1, 1);
+    if (j.fin) {
+      const gana = j.ok >= 3;
+      centrado(gana ? '¡BIEN!' : 'OTRA VEZ', 9);
+      dib(gana ? SP.corazon : SP.corazonV, 20, 19);
+      return;
+    }
+    dib(SP.bebe, CARRILES[j.pos], SUELO - 10);
+    if (j.bola) {
+      dib(SP.pelota, CARRILES[j.bola.c] + 4, Math.round(j.bola.y));
+      if (j.bola.res) { if ((k >> 1) % 2) dib(j.bola.res === 1 ? SP.corazonP : SP.exclama, CARRILES[j.bola.c] + (j.bola.res === 1 ? 4 : 6), 9); }
+    }
+  }
+  function pasoJuego() {
+    const j = escena;
+    if (j.fin) { if (k - j.fin > 22) terminarJuego(); return; }
+    if (!j.bola) { if (k - j.espera > 6) j.bola = { c: Math.floor(Math.random() * 3), y: 4, v: 1 + j.n * .28 }; return; }
+    const b = j.bola;
+    if (b.res) { if (k - b.t > 8) { j.bola = null; j.espera = k; j.n++; if (j.n >= 5) { j.fin = k; (j.ok >= 3 ? SON.bien : SON.mal)(); } } return; }
+    b.y += b.v;
+    if (b.y >= SUELO - 14) { b.res = b.c === j.pos ? 1 : 2; b.t = k; if (b.res === 1) { j.ok++; tono(1568, .06); } else tono(220, .12); }
+  }
+  function terminarJuego() {
+    const gana = escena.ok >= 3;
+    S.extra = Math.max(0, Math.round((S.extra - .5) * 10) / 10); S.juegos = (S.juegos || 0) + 1;
+    if (gana) S.animo = Math.min(4, S.animo + 1);
+    llamar(Date.now()); guardar();
+    anim(gana ? 'feliz' : 'no');
+    decir(gana ? '¡Qué bien lo pasa! Ánimo +1 ❤️' : 'Casi… a la próxima seguro que sí 💪');
+  }
+
+  // ---------- Acciones ----------
+  const anim = (tipo, extra = {}) => { escena = { tipo, t0: k, ...extra }; };
+  function ponerAlDia() {
+    if (!S) return;
+    const llAntes = S.ll?.k;
+    simular(Date.now());
+    if (escena.tipo === 'casa' && !document.hidden) {
+      if (S.lista === 'nacer') { anim('nacer'); SON.nacer(); decir('¡Está naciendo! 🐣', 8000); }
+      else if (S.lista === 'fin') despedir();
+      else if (S.crece) { const de = S.creceDe; S.crece = 0; S.creceDe = null; anim('crece', { de }); SON.nacer(); guardar(); decirCrece(); }
+    }
+    if (S.ll && S.ll.k !== llAntes && !document.hidden) { SON.llamada(); try { navigator.vibrate?.([80, 60, 80]); } catch { } }
+    if (S.ll?.k !== llAntes) sucio = true;
+  }
+  function decirCrece() {
+    const t = S.fase === 'adulta' ? { guia: '¡Briska es adulta y va para perra guía! 🦮 Lo has hecho genial.', modelo: '¡Briska ya es adulta! Una Briska modelo, con su lazo 🎀', glotona: '¡Briska ya es adulta… y glotona! Demasiados premios 🦴', trasto: '¡Briska ya es adulta! Un poco trasto… le faltó educación 🥿' }[S.forma]
+      : S.fase === 'cachorro' ? '¡Briska ha crecido! Ya es un cachorro 🐶' : '¡Briska ha crecido! Ahora es joven y empieza la escuela de perros guía 🦮';
+    decir(t, 9000);
+  }
+  function despedir() {
+    irse(S.forma === 'guia' ? 'gradua' : 'campo', Date.now());
+    anim('despedida'); SON.adios(); guardar();
+    decir(S.fin.m === 'gradua' ? '¡Briska se gradúa como perra guía! 🎓' : 'Briska ya es mayor… se va a vivir a la casita del campo 🏡', 12000);
+  }
+  async function dadoFinal() {
+    if (!S || S.fase !== 'fin' || S.dadoHecho || S.fin.m === 'abuela') return;
+    S.dadoHecho = true; guardar();
+    try {
+      const r = await fetch('/Juegos/Bolsillo?handler=Fin', { method: 'POST', headers: { 'Content-Type': 'application/json', RequestVerificationToken: token() }, body: JSON.stringify({ motivo: S.fin.m }) });
+      const j = await r.json();
+      if (j.dado && window.dadoBriska) window.dadoBriska(j.dado);
+    } catch { }
+    pintarHistoria();
+  }
+  function ejecutar(id) {
+    ponerAlDia();
+    if (id === 'estado' && S && S.fase === 'huevo') { escena = { tipo: 'estado', pg: 0 }; return; }
+    if (!S || S.fase === 'huevo' || S.fase === 'fin') return;
+    const dormida = S.duerme && id !== 'luz' && id !== 'estado';
+    if (dormida) { decir('Shhh… está durmiendo 😴'); SON.mal(); return; }
+    switch (id) {
+      case 'comer': escena = { tipo: 'menuComer', op: 0 }; break;
+      case 'luz': S.luz = !S.luz; llamar(Date.now()); guardar(); decir(S.luz ? 'Luz encendida 💡' : S.duerme ? 'Luz apagada. Que descanse 🌙' : 'Luz apagada'); break;
+      case 'jugar':
+        if (S.enf) { anim('no'); SON.mal(); decir('Está malita, no tiene ganas de jugar 🤒'); break; }
+        escena = { tipo: 'juego', pos: 1, n: 0, ok: 0, bola: null, espera: k, fin: 0 };
+        decir('¡Atrapa la pelota! A ◀ · ▶ C (o toca la pantalla)', 8000);
+        break;
+      case 'cura':
+        if (!S.enf) { anim('no'); SON.mal(); decir('No está malita: no necesita medicina'); break; }
+        S.enf--; anim('cura'); guardar();
+        decir(S.enf ? 'Le sienta bien… pero necesita otra dosis 💊' : '¡Curada! 🎉');
+        if (!S.enf) SON.bien();
+        break;
+      case 'banar': {
+        const c = S.cacas; S.cacas = 0; anim('banar', { cacas: c }); guardar();
+        decir(c ? '¡Todo limpio! ✨' : 'Ya estaba limpia, pero un bañito nunca viene mal 🛁');
+        break;
+      }
+      case 'estado': escena = { tipo: 'estado', pg: 0 }; break;
+      case 'educar':
+        if (S.ll?.k === 'capricho') { S.disc = Math.min(4, S.disc + 1); S.ll = null; anim('educar'); SON.bien(); decir('«¡Briska, sentada!» Y se sienta. ¡Buena chica! Educación +1'); }
+        else { S.animo = Math.max(0, S.animo - 1); anim('no'); SON.mal(); decir(S.ll ? 'No era un capricho: necesitaba algo 🥺' : 'Briska no estaba haciendo nada malo… 🥺'); llamar(Date.now()); }
+        guardar();
+        break;
+    }
+  }
+  function tocarIcono(i) {
+    if (ICONOS[i].id === 'aviso') return;
+    SON.clic();
+    if (escena.tipo !== 'casa' && escena.tipo !== 'menuComer' && escena.tipo !== 'estado') return;
+    sel = i; escena = { tipo: 'casa' }; ejecutar(ICONOS[i].id); dibujar();
+  }
+  function boton(b) {
+    SON.clic();
+    const e = escena;
+    if (e.tipo === 'juego') { if (!e.fin) { if (b === 'A') e.pos = Math.max(0, e.pos - 1); if (b === 'C') e.pos = Math.min(2, e.pos + 1); } return; }
+    if (e.tipo === 'menuComer') {
+      if (b === 'A') e.op ^= 1;
+      else if (b === 'C') escena = { tipo: 'casa' };
+      else comer(e.op);
+      return;
+    }
+    if (e.tipo === 'estado') {
+      if (b === 'C' || S.fase === 'huevo') { escena = { tipo: 'casa' }; return; }
+      e.pg++; if (e.pg >= PAGINAS) escena = { tipo: 'casa' };
+      return;
+    }
+    if (e.tipo !== 'casa') return;
+    if (!S) { if (b === 'B') { nuevoHuevo(); decir('¡Aquí está el huevo! 🥚 Tardará en abrirse entre un día y casi dos.', 9000); } return; }
+    if (S.fase === 'fin') { if (b === 'B') { nuevoHuevo(); decir('Un huevo nuevo 🥚 ¡Generación ' + S.gen + '!', 7000); pintarHistoria(); } return; }
+    if (S.fase === 'huevo') {
+      if (b === 'A') { escena = { tipo: 'estado', pg: 0 }; return; }
+      if (b === 'B') darCalor();
+      return;
+    }
+    if (b === 'A') sel = (sel + 1) % 7;
+    else if (b === 'C') sel = -1;
+    else if (b === 'B') { if (sel < 0) { sel = 0; } else ejecutar(ICONOS[sel].id); }
+  }
+  function comer(op) {
+    ponerAlDia();
+    if (op === 0) {
+      if (S.hambre >= 4) { anim('no'); SON.mal(); decir('No quiere más: ¡está llena! 😋'); return; }
+      S.hambre++; S.extra = Math.round((S.extra + .3) * 10) / 10; decir('Ñam, ñam… 🍖');
+    } else {
+      S.animo = Math.min(4, S.animo + 1); S.extra = Math.round((S.extra + 1) * 10) / 10;
+      decir(S.extra >= 6 ? 'Le encanta… pero ojo, que engorda 🦴' : '¡Un premio! Ánimo +1 🦴');
+    }
+    llamar(Date.now()); anim('comer', { op }); guardar();
+  }
+  function darCalor() {
+    const ahora = Date.now();
+    if (S.lista) return;
+    if (ahora - (S.calor || 0) < AJ.calorCada) {
+      const m = Math.ceil((AJ.calorCada - (ahora - S.calor)) / MIN);
+      decir(`Ya está calentito. Vuelve a darle calor dentro de ${m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : m + ' min'} 🔥`);
+      return;
+    }
+    S.calor = ahora; S.nace = Math.max(ahora + 5 * MIN, S.nace - AJ.calorResta);
+    escena.calor = ahora + 3000; tono(1319, .08); tono(1568, .1, .1);
+    decir('Le das calor al huevo 🔥 ¡Se mueve un poquito!');
+    guardar();
+  }
+  function tocarPantalla(ev) {
+    const r = cv.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+    const e = escena;
+    if (e.tipo === 'juego') { if (!e.fin) { SON.clic(); e.pos = x < 1 / 3 ? 0 : x < 2 / 3 ? 1 : 2; } return; }
+    if (e.tipo === 'menuComer') { SON.clic(); comer(y < .5 ? 0 : 1); return; }
+    if (e.tipo === 'estado') { boton('B'); return; }
+    if (e.tipo !== 'casa') return;
+    if (!S || S.fase === 'fin') { boton('B'); return; }
+    if (S.fase === 'huevo') { SON.clic(); darCalor(); return; }
+    if (!S.duerme && S.luz) { escena.mimo = Date.now() + 1500; tono(1760, .05); tono(2093, .06, .07); }
+  }
+
+  // ---------- Bucle ----------
+  function dibujar() {
+    limpiar();
+    const e = escena;
+    if (e.tipo === 'casa') casa();
+    else if (e.tipo === 'menuComer') menuComer();
+    else if (e.tipo === 'estado') estado();
+    else if (e.tipo === 'juego') juego();
+    else if (animacion()) {
+      const era = e.tipo;
+      if (era === 'nacer') { nacer(Date.now()); guardar(); decir('¡Hola, mundo! Briska ha nacido 🐶 Tiene hambre y ganas de jugar.', 9000); pintarHistoria(); }
+      escena = { tipo: 'casa' };
+      if (era === 'despedida') { dadoFinal(); pintarHistoria(); }
+      limpiar(); casa();
+    }
+    pintar(); pintarIconos(); mensaje();
+  }
+  setInterval(() => {
+    k++;
+    if (escena.tipo === 'juego') pasoJuego();
+    if (k % 80 === 0) { ponerAlDia(); if (sucio) guardar(); }
+    dibujar();
+  }, TICK);
+
+  document.querySelectorAll('.bz-pata').forEach(b => b.addEventListener('click', () => { boton(b.dataset.b); dibujar(); }));
+  cv.addEventListener('click', ev => { tocarPantalla(ev); dibujar(); });
+  document.addEventListener('keydown', ev => {
+    const m = { ArrowLeft: 'A', a: 'A', Enter: 'B', ' ': 'B', b: 'B', ArrowRight: 'C', c: 'C', Escape: 'C' }[ev.key];
+    if (m && !ev.target.closest('input,textarea')) { ev.preventDefault(); boton(m); dibujar(); }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) guardar(); else { ponerAlDia(); dibujar(); } });
+  window.addEventListener('resize', () => { medir(); dibujar(); });
+  const sonBtn = $('bz-sonido');
+  const pintarSon = () => { sonBtn.textContent = sonido ? '🔊' : '🔇'; sonBtn.setAttribute('aria-label', sonido ? 'Quitar sonido' : 'Poner sonido'); };
+  sonBtn.addEventListener('click', () => { sonido = !sonido; try { localStorage.setItem('bz-sonido', sonido ? '1' : '0'); } catch { } pintarSon(); SON.clic(); });
+  pintarSon();
+
+  // ---------- Generaciones y familia ----------
+  function mini(fase, forma, fin) {
+    const c = document.createElement('canvas'); c.width = 96; c.height = 64; c.className = 'bz-mini';
+    const g = c.getContext('2d'); g.fillStyle = COL.fondo; g.fillRect(0, 0, 96, 64);
+    let s;
+    if (fin) s = fin.m === 'gradua' ? SP.medalla : fin.m === 'campo' ? SP.casita : SP.maleta;
+    else if (fase === 'huevo') s = SP.huevo;
+    else { const p = petDe(fase, forma); s = p.a; }
+    const pw = Math.min(3, Math.floor(80 / s[0].length), Math.floor(52 / s.length)), ox = Math.floor((96 - s[0].length * pw) / 2), oy = Math.floor((64 - s.length * pw) / 2);
+    g.fillStyle = COL.tinta;
+    s.forEach((f, y) => [...f].forEach((ch, x) => { if (ch === '#') g.fillRect(ox + x * pw, oy + y * pw, pw - .4, pw - .4); }));
+    return c;
+  }
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const nombreDe = (fase, forma) => fase === 'adulta' ? FORMAS[forma] || 'Adulta' : fase === 'huevo' ? 'En el huevo' : FASES[fase] || '';
+  function hace(t) {
+    const m = Math.floor((Date.now() - t) / MIN);
+    return m < 2 ? 'ahora mismo' : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.floor(m / 60)} h` : `hace ${Math.floor(m / 1440)} días`;
+  }
+  function pintarHistoria() {
+    const caja = $('bz-gens'), l = (S?.hist || []).slice().reverse();
+    caja.hidden = !l.length;
+    const ul = caja.querySelector('ul'); ul.innerHTML = '';
+    l.forEach(h => {
+      const li = document.createElement('li');
+      li.appendChild(mini(h.fase, h.forma, null));
+      li.insertAdjacentHTML('beforeend', `<span class="crece"><b>Generación ${h.gen} · ${esc(nombreDe(h.fase, h.forma))}</b><small>${FINES[h.m]} · ${h.dias} ${h.dias === 1 ? 'año' : 'años'} · ${h.err} ${h.err === 1 ? 'descuido' : 'descuidos'}</small></span>`);
+      ul.appendChild(li);
+    });
+  }
+  function pintarFamilia() {
+    const caja = $('bz-familia'), l = D.familia || [];
+    caja.hidden = !l.length;
+    const ul = caja.querySelector('ul');
+    l.forEach(f => {
+      const li = document.createElement('li'); li.style.setProperty('--c', f.color);
+      li.appendChild(mini(f.fase, f.forma, f.fase === 'fin' ? f.fin : null));
+      const edad = f.fase !== 'huevo' && f.fase !== 'fin' ? Math.floor((Date.now() - f.nace) / DIA) : null;
+      const que = f.fase === 'fin' ? FINES[f.fin?.m] || 'Se despidió' : nombreDe(f.fase, f.forma) + (edad != null ? ` · ${edad} ${edad === 1 ? 'año' : 'años'}` : '');
+      li.insertAdjacentHTML('beforeend', `<span class="crece"><b>Briska de ${esc(f.nombre)}</b><small>${esc(que)} · gen. ${f.gen}${f.hist ? ` · ${f.hist} criada${f.hist === 1 ? '' : 's'}` : ''}</small><small class="suave2">Última visita ${hace(f.t)}</small></span>`);
+      ul.appendChild(li);
+    });
+  }
+
+  medir();
+  if (S) { const ultima = S.t; ponerAlDia(); if (Date.now() - ultima > 10 * MIN) decir(resumenAusencia(ultima), 7000); guardar(); }
+  function resumenAusencia(ultima) {
+    const h = Math.floor((Date.now() - ultima) / HORA);
+    if (S.fase === 'fin' || S.fase === 'huevo') return h >= 1 ? `Has vuelto después de ${h} h 👋` : '¡Hola otra vez! 👋';
+    return `¡Has vuelto! ${h >= 1 ? `Hace ${h} h que no venías.` : ''} ${S.ll ? 'Briska te estaba llamando 🔔' : 'Briska te esperaba 🐾'}`;
+  }
+  if (S?.fase === 'fin' && !S.dadoHecho) dadoFinal();
+  pintarHistoria(); pintarFamilia();
+  new ResizeObserver(() => { medir(); dibujar(); }).observe(cv.parentElement);
+  dibujar();
+})();
