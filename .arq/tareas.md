@@ -13,6 +13,7 @@
   decisiones → Comida); una skill propia de Alexa queda como opción si la piden.
 
 ## Hilos abiertos
+- **La Gran Fiesta de Briska** (juego para 3-8 en el móvil): plan y tareas por fases en `.arq/borradores/fiesta.md`. Pendiente que Javier dé el visto bueno para empezar la fase 1.
 - Inventar un juego nuevo para la casilla del día 13 del adviento (el Arkanoid ya está abierto en Juegos desde el 21-11).
 - **Arte por temas: trabajarlo la semana del 16 de noviembre de 2026** (Javier). El plan y el orden están en
   decisiones → "Arte por temas". Falta implementar:

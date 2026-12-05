@@ -17,7 +17,7 @@ Fechas clave: juntos desde 20/05/2024; cumpleaños de Raquel 03/09/1980.
   Sin frameworks CSS/JS: `wwwroot/css/app.css` y `wwwroot/js/app.js`, versionados por hash
   (`asp-append-version`).
 - Auth por cookie con PIN. Usuarios `Javi` (rol Admin), `Raquel` y los niños `Miranda` (hija de Javi, 11 años),
-  `Aroa` (10), `Elsa` (12), `Marcos` (13) y `Naia` (14), con su perfil en `Services/Ninas.cs`, e invitados (`Rol.Invitado`, PIN común + nombre, solo Juegos; `User.EsInvitado()`). `User.EsAdmin()`/`EsNina()` en `Services/PinAuth.cs`. La
+  `Aroa` (10), `Elsa` (12), `Marcos` (13) y `Naia` (14), con su perfil en `Services/Ninas.cs`, e invitados (`Rol.Invitado`, sin PIN: botón «Entrar como invitado» + nombre único, solo Juegos; `User.EsInvitado()`). `User.EsAdmin()`/`EsNina()` en `Services/PinAuth.cs`. La
   carpeta `/Admin` exige el rol Admin; las niñas solo pueden abrir `/Hola` y `/Juegos` (menos el Duelo): un
   middleware en `Program.cs` las redirige.
 - Migraciones EF en `Data/Migrations` (Postgres). `Data/MigracionesSqlite` + `AppDbSqlite` son de la base antigua:
