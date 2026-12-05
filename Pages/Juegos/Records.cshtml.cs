@@ -61,6 +61,7 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
     {
         ViewData["Tema"] = "navidad";
         var usuarios = await db.Usuarios.OrderBy(u => u.Id).Select(u => new { u.Id, u.Nombre, u.Rol }).ToListAsync();
+        var invitados = usuarios.Where(u => u.Rol == Rol.Invitado).Select(u => u.Id).ToHashSet();
         var todos = usuarios.ToDictionary(u => u.Id, u => new Persona(u.Id, u.Nombre, Colores.GetValueOrDefault(u.Rol, "#e8b84a")));
         Clasif = await marcas.Clasificaciones(todos.Keys);
         Duelos = await marcas.Marcadores();
@@ -95,7 +96,7 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
             var gal = Briskas.Fundadoras.Concat(Briskas.Todas.Where(b => mias.Contains(b.Id))).Select(b => (b.Nombre, briskas.Imagen(b))).ToList();
             var n = jugadas[u].Values.Sum();
             tiradasCasa += da.T; seisesCasa += da.S;
-            if (n == 0 && mias.Count == 0) { SinEstrenar.Add(p.Nombre); continue; }
+            if (n == 0 && mias.Count == 0) { if (!invitados.Contains(u)) SinEstrenar.Add(p.Nombre); continue; }
             Gente[u] = p;
             var fav = jugadas[u].Where(x => x.Value > 0).OrderByDescending(x => x.Value).Select(x => NombreJuego(x.Key)).FirstOrDefault();
             var m = pts[u];

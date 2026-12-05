@@ -31,16 +31,16 @@ public class PartidaModel(JuegosDiarios juegos, AppDb db, Marcas marcas) : PageM
         var j = JuegosDiarios.Buscar(juego);
         if (j == null || !Enum.TryParse<TipoCasilla>(j.Tipo, out var tipo)) return false;
         Juego = j; Tipo = tipo;
-        Frase = await juegos.FraseDe(j, Reloj.Hoy, Ninas.De(User));
-        Bloqueado = EsAdmin ? null : await juegos.BloqueadoPara(j, Reloj.Hoy, User.EsNina());
+        Frase = await juegos.FraseDe(j, Reloj.Hoy, Ninas.ParaJuegos(User));
+        Bloqueado = EsAdmin ? null : await juegos.BloqueadoPara(j, Reloj.Hoy, User.SinLimite());
         Hoy = await juegos.DeHoy(Yo, j, Reloj.Hoy);
-        Propia = await juegos.EsPropia(j, Reloj.Hoy, Ninas.De(User));
+        Propia = await juegos.EsPropia(j, Reloj.Hoy, Ninas.ParaJuegos(User));
         if (Hoy != null && !EsAdmin)   // tras la primera, frases sorpresa sin límite (Javier, 2026-11-25: todos, las que quieran)
         {
             Libre = true;
             var hoy = Reloj.Hoy; var clave = j.Clave; var yo = Yo;
             var n = await db.JuegoPartidas.CountAsync(p => p.UsuarioId == yo && p.Juego == clave && p.Fecha == hoy);
-            Frase = JuegosDiarios.FraseSorpresa(j, hoy, n, Frase, Ninas.De(User));
+            Frase = JuegosDiarios.FraseSorpresa(j, hoy, n, Frase, Ninas.ParaJuegos(User));
         }
         return true;
     }

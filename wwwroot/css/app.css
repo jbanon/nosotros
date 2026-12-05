@@ -2036,3 +2036,7 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .bz-mini { flex: 0 0 auto; width: 64px; height: 43px; border-radius: 9px; border: 3px solid var(--c, #6b4630); box-shadow: inset 0 2px 5px rgba(0,0,0,.3); }
 #bz-gens .bz-mini { border-color: #6b4630; }
 .jg-bolsillo .jg-vista { background: linear-gradient(160deg, #b83c30, #6b4630); font-size: 2.6rem; display: grid; place-items: center; }
+/* Login de invitados: nombre y nombres ya usados */
+.login-nombre { width: min(320px, 100%); display: grid; gap: 10px; margin: 8px 0 6px; }
+.login-nombre input { font-size: 1.15rem; padding: 12px 14px; border-radius: 14px; text-align: center; }
+.login-invitados { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 340px; }

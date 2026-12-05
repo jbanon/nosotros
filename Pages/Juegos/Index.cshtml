@@ -11,14 +11,14 @@
     var yo = int.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
     var reto = Duelo.RetoPara(yo);
     var lineaMia = await Linea.DeSemana(yo, LineaArte.Lunes(Reloj.Hoy));
-    var lineaJugada = lineaMia?.Fin != null && !User.EsAdmin() && !User.EsNina();
+    var lineaJugada = lineaMia?.Fin != null && !User.SinLimite();
     var historiaMia = await Historia.DeSemana(yo, Reloj.Lunes(Reloj.Hoy));
-    var historiaJugada = historiaMia?.Fin != null && !User.EsAdmin() && !User.EsNina();
+    var historiaJugada = historiaMia?.Fin != null && !User.SinLimite();
     var miranda = User.EsNina();
     var diarios = new List<(JuegosDiarios.Juego j, DateOnly? bloq, Love.Models.JuegoPartida? hoy)>();
     foreach (var j in JuegosDiarios.Todos)
     {
-        var bloq = User.EsAdmin() ? null : await Diarios.BloqueadoPara(j, Reloj.Hoy, User.EsNina());
+        var bloq = User.EsAdmin() ? null : await Diarios.BloqueadoPara(j, Reloj.Hoy, User.SinLimite());
         if (bloq == DateOnly.MaxValue) continue;   // juego aún sin hacer
         diarios.Add((j, bloq, await Diarios.DeHoy(yo, j, Reloj.Hoy)));
     }
@@ -113,7 +113,7 @@
     </div>
 </a>
 @{
-    var sqBloq = !User.EsAdmin() && !miranda && Reloj.Hoy < Love.Pages.Shared.SecuenciaVista.Estreno;
+    var sqBloq = !User.SinLimite() && Reloj.Hoy < Love.Pages.Shared.SecuenciaVista.Estreno;
 }
 <h2 class="jg-seccion">Con Briska <span class="suave peq" style="font-weight:600">· juega las veces que quieras</span></h2>
 @{ var bzAviso = Love.Pages.Juegos.BolsilloModel.Aviso(await Cfg.Get($"bolsillo:{yo}")); }
@@ -133,7 +133,7 @@
     </div>
 </a>
 @{
-    var boBloq = !User.EsAdmin() && !miranda && Reloj.Hoy < Love.Pages.Shared.BolasVista.Estreno;
+    var boBloq = !User.SinLimite() && Reloj.Hoy < Love.Pages.Shared.BolasVista.Estreno;
 }
 <a class="jg-tarjeta jg-diario @(boBloq ? "bloqueado" : "")" href="@(boBloq ? "#" : "/Juegos/Bolas")">
     <div class="jg-vista" aria-hidden="true">@(boBloq ? "🔒" : "🔴")</div>

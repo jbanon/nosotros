@@ -7,6 +7,11 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   (o al revés) se escribe `/Login` a mano y se mete el otro PIN; Javier borra el historial.
 - El usuario administrador se llama "Javi" (antes "Admin"). El rename se hace solo al arrancar.
 - Raquel registra y borra sus compras y crea recetas.
+- **Invitados** (Javier, 2026-12-05): un PIN común (hash en `Config["PinInvitado"]`, se pone en Admin › Config › Cambiar PIN ›
+  Invitados; nunca en el repo) y después «¿Cómo te llamas?». Cada nombre es un usuario `Rol.Invitado` sin PIN propio
+  (`PinHash` vacío): si vuelve con el mismo nombre, conserva sus récords; no vale el nombre de alguien de la casa. Solo ven
+  Juegos (todos, también los duelos y Récords), sin las esperas del calendario. Frases de los juegos diarios y crucigrama
+  propios de invitados (`Ninas.Invitado`, fuera de `Ninas.Todas`): las frases de Javi son para Raquel. Barra: Juegos, Récords, Salir.
 - Los PIN nunca van al repo ni a la documentación: `appsettings.Local.json` en local,
   `/etc/love.env` en el servidor.
 

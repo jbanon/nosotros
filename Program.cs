@@ -98,12 +98,14 @@ app.UseStaticFiles();
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
-// Las niñas solo ven su página y los Juegos: cualquier otra ruta las manda a su inicio
+// Las niñas solo ven su página y los Juegos, y los invitados solo los Juegos: cualquier otra ruta los manda a su inicio
 app.Use(async (ctx, next) =>
 {
-    if (ctx.User.EsNina() && !UserExt.PermitidoNina(ctx.Request.Path.Value ?? "/"))
+    var ruta = ctx.Request.Path.Value ?? "/";
+    var fuera = ctx.User.EsNina() ? !UserExt.PermitidoNina(ruta) : ctx.User.EsInvitado() && !UserExt.PermitidoInvitado(ruta);
+    if (fuera)
     {
-        if (HttpMethods.IsGet(ctx.Request.Method)) ctx.Response.Redirect("/Hola");
+        if (HttpMethods.IsGet(ctx.Request.Method)) ctx.Response.Redirect(ctx.User.Inicio());
         else ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
         return;
     }

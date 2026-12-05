@@ -4,6 +4,7 @@
     var esAdmin = User.EsAdmin();
     var nina = Love.Services.Ninas.De(User);
     var esNina = nina != null;
+    var esInvitado = User.EsInvitado();
     var path = Context.Request.Path.Value ?? "";
     string act(string p) => path.StartsWith(p, StringComparison.OrdinalIgnoreCase) ? "activo" : "";
     var tema = ViewData["Tema"] as string;
@@ -13,7 +14,7 @@
     var teaser = User.Identity?.IsAuthenticated == true && !sinNav
         && hoyT < new DateOnly(hoyT.Year, 12, 1) && hoyT.Month >= 11
         && System.IO.File.Exists(System.IO.Path.Combine(WebEnv.WebRootPath, "img", "teaser.mp4"))
-        && !esNina && (!esAdmin || Context.Request.Query.ContainsKey("teaser"));
+        && !esNina && !esInvitado && (!esAdmin || Context.Request.Query.ContainsKey("teaser"));
 }
 <!DOCTYPE html>
 <html lang="es"@Html.Raw(tema != null ? $" data-tema=\"{tema}\"" : "")>
@@ -36,7 +37,7 @@
 <body class="@(sinNav ? "sin-nav" : "")" data-quien="@(nina?.Slug ?? (User.IsInRole("Raquel") ? "raquel" : null))">
     <main class="contenido">
         @RenderBody()
-        @if (!sinNav && !esNina && User.Identity?.IsAuthenticated == true)
+        @if (!sinNav && !esNina && !esInvitado && User.Identity?.IsAuthenticated == true)
         {
             <p class="salir-pie"><a class="btn fantasma pequeno" href="/Login?salir=true" onclick="return confirm('¿Cerrar sesión? Para volver a entrar hará falta el PIN.')">🚪 Cerrar sesión</a></p>
         }
@@ -47,6 +48,14 @@
             <a href="/Hola" class="@act("/Hola")"><span class="ico">⭐</span><span>Para ti</span></a>
             <a href="/Juegos" class="@act("/Juegos")"><span class="ico">🎲</span><span>Juegos</span></a>
             <a href="/Login?salir=true" onclick="return confirm('¿Salir? Para volver a entrar hará falta el PIN.')"><span class="ico">🚪</span><span>Salir</span></a>
+        </nav>
+    }
+    else if (!sinNav && esInvitado)
+    {
+        <nav class="barra">
+            <a href="/Juegos" class="@(path.Equals("/Juegos", StringComparison.OrdinalIgnoreCase) ? "activo" : "")"><span class="ico">🎲</span><span>Juegos</span></a>
+            <a href="/Juegos/Records" class="@act("/Juegos/Records")"><span class="ico">🏆</span><span>Récords</span></a>
+            <a href="/Login?salir=true" onclick="return confirm('¿Salir? Para volver a entrar hará falta el PIN de invitados.')"><span class="ico">🚪</span><span>Salir</span></a>
         </nav>
     }
     else if (!sinNav && User.Identity?.IsAuthenticated == true)

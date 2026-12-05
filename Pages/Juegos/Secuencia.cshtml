@@ -5,7 +5,7 @@
     ViewData["Tema"] = "navidad";
     var uid = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "";
     // Raquel lo estrena con su casilla del adviento (día 5); Javi y las niñas, siempre
-    var bloqueado = !User.EsAdmin() && !User.EsNina() && Reloj.Hoy < Love.Pages.Shared.SecuenciaVista.Estreno;
+    var bloqueado = !User.SinLimite() && Reloj.Hoy < Love.Pages.Shared.SecuenciaVista.Estreno;
 }
 <div class="adviento dia" data-particulas="nieve">
     <div class="cielo"></div>

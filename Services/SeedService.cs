@@ -36,6 +36,10 @@ public class SeedService(AppDb db, IWebHostEnvironment env, IConfiguration cfg, 
                 PinHash = BCrypt.Net.BCrypt.HashPassword(string.IsNullOrWhiteSpace(pin) ? Guid.NewGuid().ToString() : pin) });
         }
 
+        // PIN común de invitados: de Pins:Invitado si está y aún no hay uno (se cambia en Admin › Config).
+        if (cfg["Pins:Invitado"] is { Length: >= 4 } pinInv && await db.Configs.FindAsync(ConfigClaves.PinInvitado) == null)
+            db.Configs.Add(new Config { Clave = ConfigClaves.PinInvitado, Valor = BCrypt.Net.BCrypt.HashPassword(pinInv) });
+
         // El usuario administrador se llama Javi (antes "Admin"); renombra en bases ya creadas.
         var adminViejo = await db.Usuarios.FirstOrDefaultAsync(u => u.Rol == Rol.Admin && u.Nombre == "Admin");
         if (adminViejo != null) adminViejo.Nombre = "Javi";

@@ -4,6 +4,27 @@
 <div class="login">
     <div class="login-logo">♥</div>
     <h1>Nosotros</h1>
+    @if (Model.PedirNombre)
+    {
+        <p class="suave">¡Hola, invitado! 🎲 ¿Cómo te llamas?</p>
+        <p class="suave peq">Con tu nombre saldrás en los récords de la casa.</p>
+        <form method="post" class="login-nombre">
+            <input type="hidden" name="pin" value="@Model.Pin" />
+            <input type="text" name="nombre" maxlength="20" autocomplete="off" autocapitalize="words" placeholder="Tu nombre" required autofocus />
+            @if (Model.Error != null) { <p class="error">@Model.Error</p> }
+            <button class="btn primario ancho">Entrar a jugar</button>
+        </form>
+        @if (Model.Invitados.Count > 0)
+        {
+            <p class="suave peq">¿Ya has jugado? Toca tu nombre:</p>
+            <form method="post" class="login-invitados">
+                <input type="hidden" name="pin" value="@Model.Pin" />
+                @foreach (var n in Model.Invitados) { <button class="chip" name="nombre" value="@n">@n</button> }
+            </form>
+        }
+    }
+    else
+    {
     <p class="suave">Escribe tu PIN</p>
     <form method="post" id="fpin">
         <input type="hidden" name="pin" id="pin" />
@@ -16,11 +37,13 @@
             <button type="button" data-k="ok" class="aux">→</button>
         </div>
     </form>
+    }
 </div>
 @section Scripts {
 <script>
 (() => {
   const pin = document.getElementById('pin'), puntos = document.getElementById('puntos'), f = document.getElementById('fpin');
+  if (!f) return;
   let v = '';
   const pinta = () => [...puntos.children].forEach((p, i) => p.classList.toggle('on', i < v.length));
   document.querySelectorAll('.teclado button').forEach(b => b.addEventListener('click', () => {

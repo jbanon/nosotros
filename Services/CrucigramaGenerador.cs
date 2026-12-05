@@ -17,7 +17,7 @@ public class CrucigramaGenerador(IWebHostEnvironment env)
     /// <summary>Las semillas de las niñas van aparte (banco infantil y partida propia, no compartida): cada una suma su
     /// <see cref="Nina.OffsetCruci"/> (desde 1e9).</summary>
     public const int OffsetNinas = 1_000_000_000;
-    public static int OffsetDe(int semilla) => Ninas.Todas.Where(n => semilla >= n.OffsetCruci).Select(n => n.OffsetCruci).DefaultIfEmpty(0).Max();
+    public static int OffsetDe(int semilla) => Ninas.Todas.Append(Ninas.Invitado).Where(n => semilla >= n.OffsetCruci).Select(n => n.OffsetCruci).DefaultIfEmpty(0).Max();
 
     List<(string palabra, string pista)>? banco, bancoMiranda;
 

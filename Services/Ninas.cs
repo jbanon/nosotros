@@ -275,7 +275,48 @@ public static class Ninas
         ],
         2_100_000_000);
 
+    /// <summary>Perfil de los invitados, solo para los juegos: frases propias (las de Javi son para Raquel) y su crucigrama aparte.
+    /// No está en <see cref="Todas"/>: los invitados no tienen página «Para ti».</summary>
+    public static readonly Nina Invitado = new(Rol.Invitado, "Invitado", "invitado", null, 30, "Javi", "",
+        [
+            "En esta casa Briska manda y los demás obedecen",
+            "Bienvenido a la casa donde nadie gana a las cifras",
+            "Aquí las croquetas desaparecen antes de llegar al plato",
+            "Briska te ha olido nada más entrar y le caes bien",
+            "Quien entra a jugar sale con ganas de revancha",
+            "Perder un duelo está permitido pero llorar se paga",
+            "La familia que juega unida discute unida",
+            "Si ganas a Javi a algo pide que conste en acta",
+            "El sofá de esta casa tiene más horas que un piloto",
+            "Briska es futura perra guía pero hoy guía hacia la nevera",
+            "Los récords están para romperlos y el turrón también",
+            "Una partida más y lo dejamos dijo nadie nunca",
+            "Aquí se juega limpio salvo cuando nadie mira",
+            "El que pierde al ping pong friega los platos",
+            "Las salamandras son las mascotas oficiales del jardín",
+            "En esta casa los calcetines desaparecen por arte de Briska",
+            "Hoy es un gran día para batir un récord de la casa",
+            "Ganar está bien pero ganar a un primo está mejor",
+            "Los invitados siempre tienen suerte de principiante",
+            "Cuidado con Briska que roba los bocadillos sin pestañear",
+            "Un buen invitado trae postre y se lleva medallas",
+            "La revancha se sirve fría y con chocolate caliente",
+            "El dado de la BriskaFama no tiene favoritos",
+            "Quien encuentra el patito de goma hunde la flota",
+            "Las cacas de Briska vuelan más rápido que la bola",
+            "Hoy has venido a jugar y a dejar el pabellón alto",
+            "Si te pierdes en la casa busca donde huela a croquetas",
+            "En la casita del campo habrá sitio para los campeones",
+            "Las mejores partidas son las que acaban en carcajada",
+            "Gracias por venir y por perder con tanta elegancia",
+        ],
+        [],
+        2_124_000_000);   // debe quedar por encima de las semillas de Naia (2.100.000.000 + días) y por debajo de int.MaxValue
+
     public static readonly Nina[] Todas = [Miranda, Aroa, Elsa, Marcos, Naia];
+
+    /// <summary>Perfil para los juegos: el de la niña, el de invitados o null (Javi y Raquel).</summary>
+    public static Nina? ParaJuegos(ClaimsPrincipal u) => De(u) ?? (u.IsInRole(nameof(Rol.Invitado)) ? Invitado : null);
 
     public static Nina? De(Rol rol) => Todas.FirstOrDefault(n => n.Rol == rol);
     public static Nina? PorSlug(string? slug) => Todas.FirstOrDefault(n => n.Slug == slug);

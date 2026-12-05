@@ -18,7 +18,7 @@ public class HistoriaModel(LineaHistoria linea, AppDb db) : PageModel
     public List<(string Nombre, int Puntos)> Otros { get; set; } = new();
     public bool EsAdmin => User.EsAdmin();
     /// <summary>Javi y los niños juegan las veces que quieran.</summary>
-    public bool SinLimite => EsAdmin || User.EsNina();
+    public bool SinLimite => User.SinLimite();
     public bool YaJugada => Mia?.Fin != null && !SinLimite;
     int Yo => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
