@@ -590,7 +590,7 @@
         </div>
         <div class="fi-barra-tiempo"><i id="fi-bt"></i></div>
         <div class="fi-juego" id="fi-juego"></div>
-        <div class="fi-cuenta" id="fi-cuenta"><span id="fi-cuenta-n"></span><small>${esc(j.nombre)}</small></div>
+        <div class="fi-cuentatras" id="fi-cuentatras"><span id="fi-cuenta-n"></span><small>${esc(j.nombre)}</small></div>
         <div class="fi-hecho-duelo" id="fi-hecho" hidden></div>
       </section>`);
       const crear = window.FiestaDuelos?.[j.id];
@@ -613,7 +613,7 @@
         const rv = E.duelo.marcas[rival];
         h.innerHTML = `<p class="fi-grande">🏁</p><p class="fi-titulo">¡Hecho! Tu marca: ${esc(fmt(v))}</p><p class="fi-suave">${rv?.fin ? `${esc(nombreDe(rival))} también ha acabado.` : `Esperando a ${esc(nombreDe(rival))}…`}</p>`;
       }
-      if (acabado) { $('fi-dc-yo').textContent = fmt(ya.v); mostrarHecho(ya.v); $('fi-cuenta').hidden = true; }
+      if (acabado) { $('fi-dc-yo').textContent = fmt(ya.v); mostrarHecho(ya.v); $('fi-cuentatras').hidden = true; }
       if (d.marcas[rival]) $('fi-dc-rival').textContent = fmt(d.marcas[rival].v) + (d.marcas[rival].fin ? ' ✓' : '');
       return {
         frame(t) {
@@ -625,7 +625,7 @@
               if (n !== ultN) { ultN = n; $('fi-cuenta-n').textContent = n; if (n <= 3) S.tic(); }
               return;
             }
-            empezado = true; $('fi-cuenta').hidden = true; S.zas();
+            empezado = true; $('fi-cuentatras').hidden = true; S.zas();
             // si se ha recargado a mitad, se juega lo que queda
             api.empezar(Math.max(0, t - d.inicio));
           }

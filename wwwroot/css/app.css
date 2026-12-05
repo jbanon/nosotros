@@ -2350,11 +2350,11 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .fi-barra-tiempo { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .12); overflow: hidden; margin-bottom: 12px; }
 .fi-barra-tiempo i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #fcd34d, #f59e0b); border-radius: 4px; }
 .fi-barra-tiempo i.urge { background: linear-gradient(90deg, #f87171, #dc2626); }
-.fi-cuenta { position: absolute; inset: 50px 0 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 22px;
+.fi-cuentatras { position: absolute; inset: 50px 0 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 22px;
   background: rgba(18, 8, 46, .88); backdrop-filter: blur(4px); min-height: 300px; }
-.fi-cuenta[hidden] { display: none; }
-.fi-cuenta span { font-size: 6rem; font-weight: 900; color: #fde68a; text-shadow: 0 0 30px rgba(252, 211, 77, .7); line-height: 1; animation: fi-pop .5s both; }
-.fi-cuenta small { font-weight: 900; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+.fi-cuentatras[hidden] { display: none; }
+.fi-cuentatras span { font-size: 6rem; font-weight: 900; color: #fde68a; text-shadow: 0 0 30px rgba(252, 211, 77, .7); line-height: 1; animation: fi-pop .5s both; }
+.fi-cuentatras small { font-weight: 900; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
 .fi-hecho-duelo { position: absolute; inset: 50px 0 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;
   border-radius: 22px; background: rgba(18, 8, 46, .9); backdrop-filter: blur(4px); animation: fi-aparece .4s both; }
 .fi-hecho-duelo[hidden] { display: none; }
