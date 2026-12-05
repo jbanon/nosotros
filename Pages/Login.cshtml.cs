@@ -8,37 +8,37 @@ namespace Love.Pages;
 public class LoginModel(PinAuth auth) : PageModel
 {
     public string? Error { get; set; }
-    /// <summary>Se ha metido el PIN de invitados: ahora toca escribir el nombre (el PIN viaja oculto en el formulario).</summary>
+    /// <summary>Ha tocado «Entrar como invitado»: se le pide el nombre (sin PIN).</summary>
     public bool PedirNombre { get; set; }
-    public string Pin { get; set; } = "";
-    public List<string> Invitados { get; set; } = new();
+    public string? Nombre { get; set; }
 
-    public IActionResult OnGet(bool salir = false)
+    public IActionResult OnGet(bool salir = false, bool invitado = false)
     {
         if (salir) { HttpContext.SignOutAsync().Wait(); return Page(); }
+        PedirNombre = invitado;
         return Page();
     }
 
-    public async Task<IActionResult> OnPost(string pin, string? nombre)
+    public async Task<IActionResult> OnPost(string pin)
     {
         var ip = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "?";
         if (PinAuth.Bloqueado(ip)) { Error = "Demasiados intentos. Espera un minuto."; return Page(); }
-        var (u, invitado) = await auth.Validar(pin ?? "", ip);
-        if (invitado)
-        {
-            Pin = pin!;
-            if (nombre != null)
-            {
-                var (g, error) = await auth.Invitado(nombre);
-                if (g != null) { await PinAuth.Entrar(HttpContext, g); return Redirect("/Juegos"); }
-                Error = error;
-            }
-            PedirNombre = true;
-            Invitados = await auth.Invitados();
-            return Page();
-        }
+        var u = await auth.Validar(pin ?? "", ip);
         if (u == null) { Error = "Ese PIN no es"; return Page(); }
         await PinAuth.Entrar(HttpContext, u);
         return Redirect(u.Rol == Models.Rol.Admin ? "/Gastos" : Ninas.De(u.Rol) != null ? "/Hola" : "/Amor");
+    }
+
+    /// <summary>Invitado: solo el nombre. Nombre repetido no vale (salvo el mismo móvil que lo creó, que recupera el suyo).</summary>
+    public async Task<IActionResult> OnPostInvitado(string? nombre)
+    {
+        var ip = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "?";
+        var (g, token, error) = await auth.Invitado(nombre, Request.Cookies[PinAuth.CookieInvitado], ip);
+        if (g == null) { PedirNombre = true; Nombre = nombre; Error = error; return Page(); }
+        if (token != null)
+            Response.Cookies.Append(PinAuth.CookieInvitado, token, new CookieOptions
+            { HttpOnly = true, Secure = Request.IsHttps, SameSite = SameSiteMode.Lax, IsEssential = true, Expires = DateTimeOffset.UtcNow.AddYears(2) });
+        await PinAuth.Entrar(HttpContext, g);
+        return Redirect("/Juegos");
     }
 }

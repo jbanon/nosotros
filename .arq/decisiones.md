@@ -7,11 +7,16 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   (o al revés) se escribe `/Login` a mano y se mete el otro PIN; Javier borra el historial.
 - El usuario administrador se llama "Javi" (antes "Admin"). El rename se hace solo al arrancar.
 - Raquel registra y borra sus compras y crea recetas.
-- **Invitados** (Javier, 2026-12-05): un PIN común (hash en `Config["PinInvitado"]`, se pone en Admin › Config › Cambiar PIN ›
-  Invitados; nunca en el repo) y después «¿Cómo te llamas?». Cada nombre es un usuario `Rol.Invitado` sin PIN propio
-  (`PinHash` vacío): si vuelve con el mismo nombre, conserva sus récords; no vale el nombre de alguien de la casa. Solo ven
-  Juegos (todos, también los duelos y Récords), sin las esperas del calendario. Frases de los juegos diarios y crucigrama
-  propios de invitados (`Ninas.Invitado`, fuera de `Ninas.Todas`): las frases de Javi son para Raquel. Barra: Juegos, Récords, Salir.
+- **Invitados** (Javier, 2026-12-05; sin PIN desde el mismo día): botón «Entrar como invitado» en el login y
+  «¿Cómo te llamas?». Cada nombre es un usuario `Rol.Invitado` sin PIN (`PinHash` vacío). **No se repiten nombres**
+  (ni de la casa ni de otro invitado); la excepción es el mismo móvil que lo creó (cookie `love-inv` con una contraseña
+  aleatoria, su SHA-256 en `Config["invitado:{id}"]`), que vuelve a entrar con él y conserva sus récords. Máximo 8 altas
+  por IP y hora. Solo ven Juegos (todos, también los duelos y Récords), sin las esperas del calendario. Frases de los
+  juegos diarios y crucigrama propios de invitados (`Ninas.Invitado`, fuera de `Ninas.Todas`): las frases de Javi son
+  para Raquel. Barra: Juegos, Récords, Salir.
+- **Teclado en los juegos** (Javier, 2026-12-05): en el ordenador se juega con las flechas (palas: ← →; casillas: cursor
+  con flechas + Intro, `cursorTeclas` en app.js) sin cambiar nada del móvil: solo escuchan teclas y los textos de ayuda
+  de teclado salen solo con ratón (`hover: hover`).
 - Los PIN nunca van al repo ni a la documentación: `appsettings.Local.json` en local,
   `/etc/love.env` en el servidor.
 

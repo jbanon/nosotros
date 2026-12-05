@@ -159,3 +159,50 @@ document.querySelectorAll('input[type=file][accept*="image"]:not([data-sin-reduc
   document.addEventListener('change', e => { if (e.target.matches && e.target.matches('.chip > input')) sync(); });
   addEventListener('load', sync);
 })();
+
+// Juegos en el ordenador: teclas pulsadas (palas con ← →) y cursor de casillas (flechas + Intro/espacio).
+(() => {
+  const pulsadas = new Set();
+  addEventListener('keydown', e => pulsadas.add(e.key));
+  addEventListener('keyup', e => pulsadas.delete(e.key));
+  addEventListener('blur', () => pulsadas.clear());
+  window.teclaDir = () => (pulsadas.has('ArrowRight') ? 1 : 0) - (pulsadas.has('ArrowLeft') ? 1 : 0);
+  // Que Intro/espacio en mitad de la partida no vuelva a pulsar el último botón tocado (p. ej. «Empezar»)
+  window.sueltaFoco = () => { const a = document.activeElement; if (a && a !== document.body && a.matches('button, a, summary')) a.blur(); };
+  // Cursor que salta a la casilla más cercana en la dirección de la flecha; Intro/espacio la «toca»
+  // (lanza el mismo evento que un dedo). Solo se ve al usar el teclado.
+  window.cursorTeclas = (sel, evento = 'pointerdown') => {
+    let cur = null;
+    // Atributo, no clase: hay juegos que repintan className en cada jugada
+    const marca = el => { cur?.removeAttribute('data-kb'); cur = el; el?.setAttribute('data-kb', ''); };
+    const visibles = () => [...document.querySelectorAll(sel)].filter(el => el.offsetParent !== null);
+    addEventListener('pointerdown', e => { if (e.isTrusted) marca(null); });
+    document.addEventListener('keydown', e => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, textarea, select')) return;
+      const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      const pulsa = e.key === 'Enter' || e.key === ' ';
+      if (!dir && !pulsa) return;
+      const els = visibles();
+      if (!els.length) return;
+      if (pulsa && (!(cur && els.includes(cur)) || (e.target.matches?.('button, a, summary') && !e.target.matches(sel)))) return;
+      e.preventDefault(); sueltaFoco();
+      if (pulsa) {
+        const r = cur.getBoundingClientRect(), o = { bubbles: true, cancelable: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, pointerId: 1, isPrimary: true, button: 0 };
+        cur.dispatchEvent(evento === 'click' ? new MouseEvent('click', o) : new PointerEvent('pointerdown', o));
+        return;
+      }
+      if (!cur || !els.includes(cur)) { marca(els[Math.floor(els.length / 2)]); return; }
+      const c = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+      const [x0, y0] = c(cur);
+      let mejor = null, md = Infinity;
+      for (const el of els) {
+        if (el === cur) continue;
+        const [x, y] = c(el), dx = x - x0, dy = y - y0, va = dx * dir[0] + dy * dir[1], de = Math.abs(dx * dir[1] - dy * dir[0]);
+        if (va < 4) continue;
+        const d = va + de * 2.5;
+        if (d < md) { md = d; mejor = el; }
+      }
+      if (mejor) marca(mejor);
+    });
+  };
+})();

@@ -117,7 +117,7 @@
     const mio = P.saca === YO;
     P.bola = { x: mio ? P.pala.x : P.rival.x, y: mio ? MI_Y - BOLA_R - 0.004 : SU_Y + BOLA_R + 0.004, vx: 0, vy: 0, efecto: 0 };
     P.espera = 0;
-    if (mio) texto('Toca para sacar', 0.5, LARGO * 0.62, 1.6, { peq: true, parpadea: true, hastaSaque: true });
+    if (mio) texto(matchMedia('(hover: hover) and (pointer: fine)').matches ? 'Espacio para sacar' : 'Toca para sacar', 0.5, LARGO * 0.62, 1.6, { peq: true, parpadea: true, hastaSaque: true });
   }
   function sacar() {
     if (!P || P.estado !== 'saque' || P.saca !== YO) return;
@@ -297,6 +297,8 @@
     }
     // Mi pala (pringada: va detrás del dedo despacito)
     const pala = P.pala, xAntes = pala.x, w = anchoPala(pala) / 2;
+    const tk = window.teclaDir?.() || 0;   // ordenador: ← →
+    if (tk) pala.obj = Math.max(w, Math.min(1 - w, pala.obj)) + tk * 1.25 * dt;
     pala.obj = Math.max(w, Math.min(1 - w, pala.obj));
     if (pala.pringado > 0) { pala.pringado -= dt; const max = 0.9 * dt; pala.x += Math.max(-max, Math.min(max, pala.obj - pala.x)); }
     else pala.x = pala.obj;
@@ -509,6 +511,14 @@
     if (P && P.estado === 'saque' && P.saca === YO) sacar();
   };
   cv.addEventListener('pointerup', suelta); cv.addEventListener('pointercancel', suelta);
+  // Ordenador: ← → mueven la pala; espacio o Intro sacan; ↑ tira la caca cargada
+  document.addEventListener('keydown', e => {
+    if (!P || pantalla.hidden || e.target.closest?.('input, textarea')) return;
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' ', 'Enter'].includes(e.key)) return;
+    e.preventDefault(); window.sueltaFoco?.(); audio();
+    if (e.key === 'ArrowUp') disparar();
+    else if ((e.key === ' ' || e.key === 'Enter') && P.estado === 'saque' && P.saca === YO) sacar();
+  });
   window.addEventListener('resize', () => { if (!pantalla.hidden) medir(); });
 
   // ---------- Sonido ----------

@@ -232,6 +232,7 @@
   }
 
   $('#sq-empezar').addEventListener('click', empezar);
+  window.cursorTeclas?.('.sq-celda');   // ordenador: flechas + Intro
   window.secuencia = { canguro };   // para las capturas de prueba
   document.addEventListener('visibilitychange', () => { try { if (document.hidden) AC?.suspend(); else AC?.resume(); } catch { } });
   pintaMarcador();

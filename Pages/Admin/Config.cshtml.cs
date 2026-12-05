@@ -53,10 +53,11 @@ public class ConfigModel(ConfigService config, PinAuth auth, FileStorage files, 
     public async Task<IActionResult> OnPostPin(string rol, string pin1, string pin2)
     {
         await Cargar();
+        if (!Enum.TryParse<Rol>(rol, out var r) || r == Rol.Invitado) return BadRequest();
         if (pin1 != pin2 || pin1.Length < 4 || !pin1.All(char.IsDigit)) { Mensaje = "Los PIN no coinciden o son demasiado cortos"; return Page(); }
         if (await auth.EnUso(Enum.Parse<Rol>(rol), pin1)) { Mensaje = "Ese PIN ya lo usa otra persona"; return Page(); }
         await auth.CambiarPin(Enum.Parse<Rol>(rol), pin1);
-        Mensaje = rol == "Invitado" ? "PIN de invitados cambiado" : $"PIN de {rol} cambiado";
+        Mensaje = $"PIN de {rol} cambiado";
         return Page();
     }
 

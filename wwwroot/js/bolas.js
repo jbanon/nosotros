@@ -250,6 +250,7 @@
 
   D.recordInicio = record;
   $('#bo-empezar').addEventListener('click', empezar);
+  window.cursorTeclas?.('.bo-bola');   // ordenador: flechas + Intro
   document.addEventListener('visibilitychange', () => { try { if (document.hidden) AC?.suspend(); else AC?.resume(); } catch { } });
   colocar(8); bolas.slice(0, 3).forEach(b => b.el.classList.add('dorada'));   // de adorno detrás de las reglas
   pintaMarcador();

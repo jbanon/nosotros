@@ -15,47 +15,61 @@ public class PinAuth(AppDb db)
     public static bool Bloqueado(string ip) =>
         Bloqueos.TryGetValue(ip, out var b) && b.fallos >= 5 && b.hasta > DateTime.UtcNow;
 
-    /// <summary>Usuarios con PIN propio (los invitados no tienen: entran con el PIN común de invitados).</summary>
+    /// <summary>Usuarios con PIN propio (los invitados no tienen: entran con el botón «Invitado» y su nombre).</summary>
     Task<List<Usuario>> ConPin() => db.Usuarios.Where(u => u.PinHash != "").ToListAsync();
 
-    async Task<bool> EsPinInvitado(string pin) =>
-        (await db.Configs.FindAsync(ConfigClaves.PinInvitado))?.Valor is { Length: > 0 } h && BCrypt.Net.BCrypt.Verify(pin, h);
-
-    /// <summary>¿De quién es el PIN? Una persona de la casa, el PIN de invitados (Invitado = true) o nadie.</summary>
-    public async Task<(Usuario? U, bool Invitado)> Validar(string pin, string ip)
+    public async Task<Usuario?> Validar(string pin, string ip)
     {
-        if (Bloqueado(ip)) return (null, false);
+        if (Bloqueado(ip)) return null;
         foreach (var u in await ConPin())
             if (BCrypt.Net.BCrypt.Verify(pin, u.PinHash))
             {
                 Bloqueos.TryRemove(ip, out _);
-                return (u, false);
+                return u;
             }
-        if (await EsPinInvitado(pin)) { Bloqueos.TryRemove(ip, out _); return (null, true); }
         Bloqueos.AddOrUpdate(ip, (1, DateTime.UtcNow.AddMinutes(1)),
             (_, b) => b.hasta < DateTime.UtcNow ? (1, DateTime.UtcNow.AddMinutes(1)) : (b.fallos + 1, DateTime.UtcNow.AddMinutes(1)));
-        return (null, false);
+        return null;
     }
 
-    /// <summary>El invitado con ese nombre (si ya jugó, el mismo: conserva sus récords) o uno nuevo. No vale el nombre de alguien de la casa.</summary>
-    public async Task<(Usuario? U, string? Error)> Invitado(string? nombre)
+    // Invitados nuevos por IP y hora (sin PIN, cualquiera con el enlace puede crearlos: que no sea a chorro).
+    static readonly ConcurrentDictionary<string, (int n, DateTime hasta)> Altas = new();
+    const int AltasPorHora = 8;
+    public const string CookieInvitado = "love-inv";
+    static string Huella(string token) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(token)));
+
+    /// <summary>
+    /// Entrar como invitado con un nombre que nadie tenga (ni de la casa ni otro invitado). La excepción: el mismo
+    /// móvil que lo creó (lleva su contraseña en una cookie) vuelve a entrar con él y conserva sus récords.
+    /// Devuelve el usuario y, si es nuevo, la contraseña del móvil para guardarla.
+    /// </summary>
+    public async Task<(Usuario? U, string? Token, string? Error)> Invitado(string? nombre, string? tokenMovil, string ip)
     {
         nombre = System.Text.RegularExpressions.Regex.Replace(nombre ?? "", @"\s+", " ").Trim();
         if (nombre.Length < 2 || nombre.Length > 20 || !nombre.All(c => char.IsLetter(c) || c is ' ' or '-' or '\''))
-            return (null, "Escribe tu nombre (de 2 a 20 letras)");
+            return (null, null, "Escribe tu nombre (de 2 a 20 letras)");
         nombre = char.ToUpper(nombre[0]) + nombre[1..];
+        var es = System.Globalization.CultureInfo.GetCultureInfo("es-ES");
         var igual = (await db.Usuarios.ToListAsync())
-            .FirstOrDefault(u => string.Compare(u.Nombre, nombre, System.Globalization.CultureInfo.GetCultureInfo("es-ES"), System.Globalization.CompareOptions.IgnoreCase | System.Globalization.CompareOptions.IgnoreNonSpace) == 0);
-        if (igual != null) return igual.Rol == Rol.Invitado ? (igual, null) : (null, "Ese nombre ya es de alguien de la casa. Prueba con otro (o añade tu apellido)");
+            .FirstOrDefault(u => string.Compare(u.Nombre, nombre, es, System.Globalization.CompareOptions.IgnoreCase | System.Globalization.CompareOptions.IgnoreNonSpace) == 0);
+        if (igual != null)
+        {
+            if (igual.Rol == Rol.Invitado && tokenMovil is { Length: > 0 }
+                && (await db.Configs.FindAsync($"invitado:{igual.Id}"))?.Valor == Huella(tokenMovil))
+                return (igual, null, null);
+            return (null, null, igual.Rol == Rol.Invitado ? "Ese nombre ya está cogido. Prueba con otro (o añade tu apellido)" : "Ese nombre es de alguien de la casa. Prueba con otro (o añade tu apellido)");
+        }
+        var ahora = DateTime.UtcNow;
+        var alta = Altas.AddOrUpdate(ip, (1, ahora.AddHours(1)), (_, x) => x.hasta < ahora ? (1, ahora.AddHours(1)) : (x.n + 1, x.hasta));
+        if (alta.n > AltasPorHora) return (null, null, "Demasiados invitados nuevos desde aquí. Prueba dentro de un rato");
         var nuevo = new Usuario { Nombre = nombre, Rol = Rol.Invitado, PinHash = "" };
         db.Usuarios.Add(nuevo);
         await db.SaveChangesAsync();
-        return (nuevo, null);
+        var token = Convert.ToHexString(System.Security.Cryptography.RandomNumberGenerator.GetBytes(24));
+        db.Configs.Add(new Config { Clave = $"invitado:{nuevo.Id}", Valor = Huella(token) });
+        await db.SaveChangesAsync();
+        return (nuevo, token, null);
     }
-
-    /// <summary>Nombres de los invitados que ya han jugado (los últimos primero), para entrar con un toque.</summary>
-    public Task<List<string>> Invitados() =>
-        db.Usuarios.Where(u => u.Rol == Rol.Invitado).OrderByDescending(u => u.Id).Select(u => u.Nombre).Take(12).ToListAsync();
 
     public static async Task Entrar(HttpContext ctx, Usuario u)
     {
@@ -72,18 +86,10 @@ public class PinAuth(AppDb db)
 
     /// <summary>¿Ese PIN ya es de otra persona? (el PIN es lo único que distingue a quién entra)</summary>
     public async Task<bool> EnUso(Rol rol, string pin) =>
-        (await ConPin()).Any(x => x.Rol != rol && BCrypt.Net.BCrypt.Verify(pin, x.PinHash)) || (rol != Rol.Invitado && await EsPinInvitado(pin));
+        (await ConPin()).Any(x => x.Rol != rol && BCrypt.Net.BCrypt.Verify(pin, x.PinHash));
 
     public async Task CambiarPin(Rol rol, string nuevoPin)
     {
-        if (rol == Rol.Invitado)
-        {
-            var c = await db.Configs.FindAsync(ConfigClaves.PinInvitado);
-            var h = BCrypt.Net.BCrypt.HashPassword(nuevoPin);
-            if (c == null) db.Configs.Add(new Config { Clave = ConfigClaves.PinInvitado, Valor = h }); else c.Valor = h;
-            await db.SaveChangesAsync();
-            return;
-        }
         var u = await db.Usuarios.FirstAsync(x => x.Rol == rol);
         u.PinHash = BCrypt.Net.BCrypt.HashPassword(nuevoPin);
         await db.SaveChangesAsync();
@@ -95,7 +101,7 @@ public static class UserExt
     public static bool EsAdmin(this ClaimsPrincipal u) => u.IsInRole("Admin");
     /// <summary>Miranda, Aroa o Elsa: su versión de la app (solo su página y los Juegos).</summary>
     public static bool EsNina(this ClaimsPrincipal u) => Ninas.De(u) != null;
-    /// <summary>Invitado: entra con el PIN común y su nombre; solo Juegos (también los duelos) y sus récords.</summary>
+    /// <summary>Invitado: entra sin PIN, con el botón «Invitado» y un nombre que nadie tenga; solo Juegos (también los duelos) y sus récords.</summary>
     public static bool EsInvitado(this ClaimsPrincipal u) => u.IsInRole(nameof(Rol.Invitado));
     /// <summary>Juegan sin las esperas del calendario ni el límite semanal (todos menos Raquel).</summary>
     public static bool SinLimite(this ClaimsPrincipal u) => u.EsAdmin() || u.EsNina() || u.EsInvitado();

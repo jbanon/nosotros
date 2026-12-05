@@ -2039,4 +2039,8 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 /* Login de invitados: nombre y nombres ya usados */
 .login-nombre { width: min(320px, 100%); display: grid; gap: 10px; margin: 8px 0 6px; }
 .login-nombre input { font-size: 1.15rem; padding: 12px 14px; border-radius: 14px; text-align: center; }
-.login-invitados { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 340px; }
+.login-invitado { margin-top: 18px; padding: 10px 22px; border-radius: 999px; font-weight: 600; }
+.login-otro { margin-top: 10px; text-decoration: none; }
+
+/* Cursor de teclado en los juegos de casillas (flechas + Intro) */
+[data-kb] { outline: 3px solid #fff !important; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(250, 204, 21, .75), 0 0 18px rgba(250, 204, 21, .6) !important; }

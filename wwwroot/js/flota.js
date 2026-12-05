@@ -303,6 +303,9 @@
     }
   }
 
+  // Ordenador: flechas + Intro por el tablero que toca (colocar o disparar)
+  window.cursorTeclas?.('#fl-tab-colocar .fl-c, #fl-tab-suyo .fl-c', 'click');
+
   // ---------- Conexión ----------
   const fuente = new EventSource('/Juegos/Flota?handler=Canal');
   fuente.onmessage = e => { try { recibir(JSON.parse(e.data)); } catch { } };

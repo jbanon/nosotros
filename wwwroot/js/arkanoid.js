@@ -10,6 +10,7 @@
   const CON_FRASE = !D.modo || D.modo === 'frase';
 
   // ---------- Ajustes (afinar probando en el móvil) ----------
+  const PC = matchMedia('(hover: hover) and (pointer: fine)').matches;   // ordenador: se juega con las flechas
   const AJ = {
     vidas: 3,                // pelotas que se pueden perder; sin vidas, vuelta a empezar (también sin bloques)
     filas: 6, cols: 7,       // rejilla de bloques (42)
@@ -37,6 +38,7 @@
     cacaVel: 0.42,           // velocidad de caída, en alturas por segundo
     cacaTam: 0.075,          // tamaño, fracción del ancho (máx. 480)
     manchaMs: 10000,         // lo que dura la pala manchada
+    palaVelTeclas: 1.15,     // con las flechas del ordenador (anchos de pantalla por segundo)
     palaVelManchada: 0.75,   // con la pala manchada, la pala sigue al dedo a esta velocidad (anchos de pantalla por segundo)
     entradilla: 3200,        // ms de la presentación de BriskaBird al empezar (un toque la salta)
     esfumaEspera: 1250,      // ms que se ven las palabras al acabar antes de empezar a esfumarse (igual que en globos)
@@ -377,6 +379,8 @@
       else if (P.cola.length && !P.bola.pegada && (sinBloques()
         ? P.t - P.bbFin >= AJ.briskaPausaSinBloques
         : P.bbPend.length && P.t - P.bbFin >= AJ.briskaPausa && (P.rotos >= P.bbPend[0] || P.t - P.bbFin >= AJ.briskaEspera))) empiezaBriska();
+      const tk = window.teclaDir?.() || 0;
+      if (tk) muevePala(P.pala.x + tk * AJ.palaVelTeclas * W * dt / 1000);
       siguePala(dt); mueveCacas(dt); muevePremios(dt);
       mueve(dt);
       // Fin de la primera pantalla (cuando BriskaBird no está en medio de una visita): a por el árbol;
@@ -502,7 +506,7 @@
     if (P.bola.pegada && P.intro <= 0 && !P.fin) {
       const tam = Math.round(anchoRef() * 0.05);
       ctx.save(); ctx.globalAlpha = 0.55 + 0.45 * Math.sin(P.real / 300); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = `700 ${tam}px system-ui, sans-serif`; ctx.fillText('Toca para lanzar', W / 2, palaTop() - tam * 2.2); ctx.restore();
+      ctx.font = `700 ${tam}px system-ui, sans-serif`; ctx.fillText(PC ? 'Espacio o clic para lanzar' : 'Toca para lanzar', W / 2, palaTop() - tam * 2.2); ctx.restore();
     }
     for (let i = P.efectos.length - 1; i >= 0; i--) {
       const e = P.efectos[i], f = (P.real - e.t0) / e.dur;
@@ -533,8 +537,8 @@
     alAcabar = fn; S.audio();
     pantalla.hidden = false; document.body.classList.add('gl-jugando');
     medir(); nueva();
-    if (CON_FRASE) avisar(`<img class="gl-bb-img" src="${bbImg.src}" alt="" /><p class="gl-titulo">¡Ahí anda BriskaBird!</p><p>Revolotea entre los bloques. Si le das con la pelota, suelta una palabra. Y ojo, que a veces se le escapa algo: si te cae en la pala, irá más lenta un rato 💩. Sin bloques se sigue hasta cazar todas las palabras.</p><p class="gl-bb-premio">Arrastra para mover la pala · toca para lanzar</p>`);
-    else avisar(`<img class="gl-bb-img" src="${bbImg.src}" alt="" /><p class="gl-titulo">${D.modo === 'aventura' ? `¡Aventura! ${P.lista.length} pantallas seguidas` : `Pantalla: ${PANTALLAS[P.lista[0]].nombre}`}</p><p>Si le das a BriskaBird suelta un premio: cógelo con la pala. 🦴 pala larga · 🍪 bola lenta · ❤️ vida extra. Cuidado con lo que se le escapa 💩.${D.modo === 'aventura' ? ' Si pierdes todas las vidas, vuelta a la primera pantalla. Al final, la tirada del día del dado de la BriskaFama 🎲' : ''}</p><p class="gl-bb-premio">Arrastra para mover la pala · toca para lanzar</p>`);
+    if (CON_FRASE) avisar(`<img class="gl-bb-img" src="${bbImg.src}" alt="" /><p class="gl-titulo">¡Ahí anda BriskaBird!</p><p>Revolotea entre los bloques. Si le das con la pelota, suelta una palabra. Y ojo, que a veces se le escapa algo: si te cae en la pala, irá más lenta un rato 💩. Sin bloques se sigue hasta cazar todas las palabras.</p><p class="gl-bb-premio">${PC ? '← → mueven la pala · espacio lanza' : 'Arrastra para mover la pala · toca para lanzar'}</p>`);
+    else avisar(`<img class="gl-bb-img" src="${bbImg.src}" alt="" /><p class="gl-titulo">${D.modo === 'aventura' ? `¡Aventura! ${P.lista.length} pantallas seguidas` : `Pantalla: ${PANTALLAS[P.lista[0]].nombre}`}</p><p>Si le das a BriskaBird suelta un premio: cógelo con la pala. 🦴 pala larga · 🍪 bola lenta · ❤️ vida extra. Cuidado con lo que se le escapa 💩.${D.modo === 'aventura' ? ' Si pierdes todas las vidas, vuelta a la primera pantalla. Al final, la tirada del día del dado de la BriskaFama 🎲' : ''}</p><p class="gl-bb-premio">${PC ? '← → mueven la pala · espacio lanza' : 'Arrastra para mover la pala · toca para lanzar'}</p>`);
     S.guau(0.1); S.guau(0.32, 0.95);
     ultimo = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(paso);
   }
@@ -583,6 +587,14 @@
   };
   cv.addEventListener('pointerup', suelta); cv.addEventListener('pointercancel', suelta);
   $('ak-salir').addEventListener('click', cerrar);
+  // Ordenador: ← → mueven la pala; espacio, Intro o ↑ lanzan la pelota
+  document.addEventListener('keydown', e => {
+    if (!P || P.fin || pantalla.hidden || e.target.closest?.('input, textarea')) return;
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' ', 'Enter'].includes(e.key)) return;
+    e.preventDefault(); window.sueltaFoco?.();
+    if (P.intro > 0) { if (P.intro < AJ.entradilla - 500) P.intro = 0.001; return; }
+    if (['ArrowUp', ' ', 'Enter'].includes(e.key) && P.bola.pegada) lanzar();
+  });
   window.addEventListener('resize', () => { if (!pantalla.hidden) medir(); });
 
   // Fin de aventura o pantalla suelta: lo cuenta la página (premio de Briska) vía D.alGanar

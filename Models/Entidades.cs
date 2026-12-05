@@ -228,8 +228,6 @@ public static class ConfigClaves
     public const string DeclaracionPorDefecto = "Eres el amor de mi vida.\nHasta que te conocí había perdido la esperanza.\nLlegaste tú, y volví a creer.\nEres completamente especial:\nno hay otra mujer como tú.";
 
     public const string ObjetivoCompra = "ObjetivoCompra";
-    /// <summary>Hash del PIN común de los invitados (cada invitado entra con él y escribe su nombre).</summary>
-    public const string PinInvitado = "PinInvitado";
     public const string ImporteVeva = "ImporteVeva";
     public const string ImporteHipoteca = "ImporteHipoteca";
     public const string Firma = "Firma";
