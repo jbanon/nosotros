@@ -1,0 +1,2048 @@
+[
+{
+"id": 1,
+"p": "¿Cómo se llama el muñeco de nieve de «Frozen»?",
+"o": [
+"Olaf",
+"Sven",
+"Kristoff",
+"Hans"
+],
+"d": 1
+},
+{
+"id": 2,
+"p": "¿Qué animal es Sven en «Frozen»?",
+"o": [
+"Un reno",
+"Un caballo",
+"Un alce",
+"Un lobo"
+],
+"d": 1
+},
+{
+"id": 3,
+"p": "¿Cómo se llama el padre de Nemo?",
+"o": [
+"Marlin",
+"Gill",
+"Bruce",
+"Crush"
+],
+"d": 1
+},
+{
+"id": 4,
+"p": "¿Qué pez tiene muy mala memoria en «Buscando a Nemo»?",
+"o": [
+"Dory",
+"Marlin",
+"Gill",
+"Nemo"
+],
+"d": 1
+},
+{
+"id": 5,
+"p": "¿Cómo se llama el vaquero de «Toy Story»?",
+"o": [
+"Woody",
+"Buzz",
+"Rex",
+"Hamm"
+],
+"d": 1
+},
+{
+"id": 6,
+"p": "¿Cuál es la frase famosa de Buzz Lightyear?",
+"o": [
+"«¡Hasta el infinito y más allá!»",
+"«¡Hakuna matata!»",
+"«¡Al agua, patos!»",
+"«¡Que la fuerza te acompañe!»"
+],
+"d": 1
+},
+{
+"id": 7,
+"p": "¿Qué significa «Hakuna matata»?",
+"o": [
+"Sin preocupaciones",
+"Buenos días",
+"Rey de la selva",
+"Corre, corre"
+],
+"d": 1
+},
+{
+"id": 8,
+"p": "En «El rey león», ¿cómo se llama el padre de Simba?",
+"o": [
+"Mufasa",
+"Scar",
+"Rafiki",
+"Zazú"
+],
+"d": 1
+},
+{
+"id": 9,
+"p": "¿Qué animal es Pumba?",
+"o": [
+"Un jabalí",
+"Una suricata",
+"Una hiena",
+"Un mandril"
+],
+"d": 1
+},
+{
+"id": 10,
+"p": "¿Qué animal es Timón?",
+"o": [
+"Una suricata",
+"Un mono",
+"Un jabalí",
+"Un lémur"
+],
+"d": 1
+},
+{
+"id": 11,
+"p": "¿Cómo se llama el villano de «El rey león»?",
+"o": [
+"Scar",
+"Jafar",
+"Hades",
+"Gastón"
+],
+"d": 1
+},
+{
+"id": 12,
+"p": "¿Qué pierde Cenicienta al salir corriendo del baile?",
+"o": [
+"Un zapato de cristal",
+"Un guante",
+"Su corona",
+"Su collar"
+],
+"d": 1
+},
+{
+"id": 13,
+"p": "¿A qué hora se rompe el hechizo de Cenicienta?",
+"o": [
+"A medianoche",
+"A las diez",
+"Al amanecer",
+"A la una"
+],
+"d": 1
+},
+{
+"id": 14,
+"p": "¿Qué fruta envenenada come Blancanieves?",
+"o": [
+"Una manzana",
+"Una pera",
+"Unas uvas",
+"Una ciruela"
+],
+"d": 1
+},
+{
+"id": 15,
+"p": "¿Cuántos enanitos acompañan a Blancanieves?",
+"o": [
+"7",
+"5",
+"6",
+"9"
+],
+"d": 1
+},
+{
+"id": 16,
+"p": "¿Qué es Sebastián en «La sirenita»?",
+"o": [
+"Un cangrejo",
+"Una langosta",
+"Un pez",
+"Una gaviota"
+],
+"d": 1
+},
+{
+"id": 17,
+"p": "¿Cómo se llama la bruja del mar de «La sirenita»?",
+"o": [
+"Úrsula",
+"Maléfica",
+"Cruella",
+"Gothel"
+],
+"d": 1
+},
+{
+"id": 18,
+"p": "¿Qué le da Ariel a Úrsula a cambio de tener piernas?",
+"o": [
+"Su voz",
+"Su pelo",
+"Su cola",
+"Su collar"
+],
+"d": 1
+},
+{
+"id": 19,
+"p": "¿Cómo se llama el pez amigo de Ariel?",
+"o": [
+"Flounder",
+"Nemo",
+"Dory",
+"Gill"
+],
+"d": 2
+},
+{
+"id": 20,
+"p": "¿Cómo se llama el príncipe de «La sirenita»?",
+"o": [
+"Eric",
+"Felipe",
+"Naveen",
+"Hans"
+],
+"d": 2
+},
+{
+"id": 21,
+"p": "¿Qué animal es Dumbo?",
+"o": [
+"Un elefante",
+"Un ratón",
+"Un hipopótamo",
+"Un rinoceronte"
+],
+"d": 1
+},
+{
+"id": 22,
+"p": "¿Qué le ayuda a Dumbo a volar?",
+"o": [
+"Sus enormes orejas",
+"Una capa",
+"Unos globos",
+"Un sombrero mágico"
+],
+"d": 1
+},
+{
+"id": 23,
+"p": "¿Qué le crece a Pinocho cuando miente?",
+"o": [
+"La nariz",
+"Las orejas",
+"El pelo",
+"Los pies"
+],
+"d": 1
+},
+{
+"id": 24,
+"p": "¿Cómo se llama el grillo que acompaña a Pinocho?",
+"o": [
+"Pepito Grillo",
+"Grillo Parlante",
+"Saltarín",
+"Cri-Kee"
+],
+"d": 1
+},
+{
+"id": 25,
+"p": "¿Qué animal es Bambi?",
+"o": [
+"Un ciervo",
+"Un conejo",
+"Un zorro",
+"Una mofeta"
+],
+"d": 1
+},
+{
+"id": 26,
+"p": "¿Cómo se llama el conejo amigo de Bambi?",
+"o": [
+"Tambor",
+"Flor",
+"Saltarín",
+"Orejitas"
+],
+"d": 1
+},
+{
+"id": 27,
+"p": "¿Qué animal es Flor, el amigo de Bambi?",
+"o": [
+"Una mofeta",
+"Un conejo",
+"Una ardilla",
+"Un zorro"
+],
+"d": 2
+},
+{
+"id": 28,
+"p": "En «101 dálmatas», ¿cómo se llama la villana?",
+"o": [
+"Cruella de Vil",
+"Úrsula",
+"Maléfica",
+"Lady Tremaine"
+],
+"d": 1
+},
+{
+"id": 29,
+"p": "¿De qué quiere hacerse un abrigo Cruella de Vil?",
+"o": [
+"De piel de cachorros dálmatas",
+"De plumas de avestruz",
+"De piel de leopardo",
+"De lana de oveja"
+],
+"d": 1
+},
+{
+"id": 30,
+"p": "¿De qué color es el pelo larguísimo de Rapunzel?",
+"o": [
+"Rubio",
+"Castaño",
+"Pelirrojo",
+"Negro"
+],
+"d": 1
+},
+{
+"id": 31,
+"p": "¿Cómo se llama el camaleón de Rapunzel en «Enredados»?",
+"o": [
+"Pascal",
+"Maximus",
+"Abu",
+"Meeko"
+],
+"d": 1
+},
+{
+"id": 32,
+"p": "¿Qué animal es Maximus en «Enredados»?",
+"o": [
+"Un caballo",
+"Un perro",
+"Un camaleón",
+"Un burro"
+],
+"d": 1
+},
+{
+"id": 33,
+"p": "¿Cómo se llama el reino de los padres de Rapunzel?",
+"o": [
+"Corona",
+"Arendelle",
+"Agrabah",
+"DunBroch"
+],
+"d": 3
+},
+{
+"id": 34,
+"p": "¿Cuántos deseos concede el Genio de la lámpara?",
+"o": [
+"3",
+"1",
+"5",
+"7"
+],
+"d": 1
+},
+{
+"id": 35,
+"p": "¿Cómo se llama el mono de Aladdín?",
+"o": [
+"Abu",
+"Rajá",
+"Iago",
+"Pascal"
+],
+"d": 1
+},
+{
+"id": 36,
+"p": "¿Qué animal es Iago en «Aladdín»?",
+"o": [
+"Un loro",
+"Un mono",
+"Un tigre",
+"Una serpiente"
+],
+"d": 1
+},
+{
+"id": 37,
+"p": "¿Qué animal es Rajá, la mascota de Jasmine?",
+"o": [
+"Un tigre",
+"Un león",
+"Un leopardo",
+"Un elefante"
+],
+"d": 1
+},
+{
+"id": 38,
+"p": "¿Cómo se llama el villano de «Aladdín»?",
+"o": [
+"Jafar",
+"Scar",
+"Hades",
+"Gastón"
+],
+"d": 1
+},
+{
+"id": 39,
+"p": "¿Cómo se llama la ciudad de Aladdín?",
+"o": [
+"Agrabah",
+"Arendelle",
+"Corona",
+"Motunui"
+],
+"d": 2
+},
+{
+"id": 40,
+"p": "¿Cómo se llama el pequeño dragón de «Mulán»?",
+"o": [
+"Mushu",
+"Cri-Kee",
+"Khan",
+"Elliott"
+],
+"d": 1
+},
+{
+"id": 41,
+"p": "¿Cómo se llama el grillo de la suerte de Mulán?",
+"o": [
+"Cri-Kee",
+"Pepito",
+"Mushu",
+"Saltarín"
+],
+"d": 2
+},
+{
+"id": 42,
+"p": "¿Por qué se disfraza Mulán de hombre?",
+"o": [
+"Para ir a la guerra en lugar de su padre",
+"Para casarse con el emperador",
+"Para buscar a su hermano",
+"Para ganar una carrera"
+],
+"d": 1
+},
+{
+"id": 43,
+"p": "¿Cuántos ojos tiene Mike Wazowski?",
+"o": [
+"1",
+"2",
+"3",
+"5"
+],
+"d": 1
+},
+{
+"id": 44,
+"p": "¿Cómo llama Sulley a la niña de «Monstruos, S.A.»?",
+"o": [
+"Boo",
+"Lola",
+"Mimí",
+"Kiki"
+],
+"d": 1
+},
+{
+"id": 45,
+"p": "¿Cómo se llama el monstruo grande, azul y peludo de «Monstruos, S.A.»?",
+"o": [
+"Sulley",
+"Mike",
+"Randall",
+"Waternoose"
+],
+"d": 1
+},
+{
+"id": 46,
+"p": "Al principio de «Monstruos, S.A.», ¿de dónde sacan la energía?",
+"o": [
+"De los gritos de los niños",
+"De las risas de los monstruos",
+"Del sol",
+"De unas pilas gigantes"
+],
+"d": 1
+},
+{
+"id": 47,
+"p": "¿Qué sabe hacer Randall, el malo de «Monstruos, S.A.»?",
+"o": [
+"Camuflarse y volverse invisible",
+"Volar",
+"Echar fuego",
+"Estirarse como un chicle"
+],
+"d": 2
+},
+{
+"id": 48,
+"p": "¿Qué tipo de coche es Rayo McQueen?",
+"o": [
+"Un coche de carreras",
+"Una grúa",
+"Un camión de bomberos",
+"Un taxi"
+],
+"d": 1
+},
+{
+"id": 49,
+"p": "¿Qué número lleva Rayo McQueen?",
+"o": [
+"95",
+"43",
+"86",
+"1"
+],
+"d": 2
+},
+{
+"id": 50,
+"p": "¿Cómo se llama la grúa amiga de Rayo McQueen?",
+"o": [
+"Mate",
+"Sally",
+"Doc",
+"Luigi"
+],
+"d": 1
+},
+{
+"id": 51,
+"p": "¿Cómo se llama el pueblo de «Cars» donde se queda Rayo McQueen?",
+"o": [
+"Radiador Springs",
+"Monstruópolis",
+"Villa Motor",
+"Ruta 66 City"
+],
+"d": 2
+},
+{
+"id": 52,
+"p": "¿Qué animal es el cocinero protagonista de «Ratatouille»?",
+"o": [
+"Una rata",
+"Un ratón",
+"Un hámster",
+"Una ardilla"
+],
+"d": 1
+},
+{
+"id": 53,
+"p": "¿Cómo se llama la rata cocinera de «Ratatouille»?",
+"o": [
+"Remy",
+"Emile",
+"Linguini",
+"Gusteau"
+],
+"d": 1
+},
+{
+"id": 54,
+"p": "¿En qué ciudad pasa «Ratatouille»?",
+"o": [
+"París",
+"Roma",
+"Londres",
+"Madrid"
+],
+"d": 1
+},
+{
+"id": 55,
+"p": "¿Qué es el ratatouille que da nombre a la película?",
+"o": [
+"Un guiso de verduras",
+"Una sopa de queso",
+"Un pastel de ratón",
+"Una tortilla"
+],
+"d": 2
+},
+{
+"id": 56,
+"p": "¿Cómo se llama la robot de la que se enamora WALL·E?",
+"o": [
+"EVA",
+"M-O",
+"AUTO",
+"Baymax"
+],
+"d": 1
+},
+{
+"id": 57,
+"p": "¿Qué levanta la casa del abuelo Carl en «Up»?",
+"o": [
+"Miles de globos",
+"Un cohete",
+"Una grúa",
+"Unas cometas"
+],
+"d": 1
+},
+{
+"id": 58,
+"p": "¿Cómo se llama el perro que habla en «Up»?",
+"o": [
+"Dug",
+"Kevin",
+"Russell",
+"Pluto"
+],
+"d": 1
+},
+{
+"id": 59,
+"p": "¿Cómo se llama el niño explorador de «Up»?",
+"o": [
+"Russell",
+"Carl",
+"Charles",
+"Andy"
+],
+"d": 1
+},
+{
+"id": 60,
+"p": "¿Qué es Kevin en «Up»?",
+"o": [
+"Un pájaro gigante",
+"Un perro",
+"Un dinosaurio",
+"Un avestruz"
+],
+"d": 2
+},
+{
+"id": 61,
+"p": "¿Qué emoción es azul en «Del revés»?",
+"o": [
+"Tristeza",
+"Alegría",
+"Miedo",
+"Asco"
+],
+"d": 1
+},
+{
+"id": 62,
+"p": "¿Qué emoción es roja en «Del revés»?",
+"o": [
+"Ira",
+"Alegría",
+"Miedo",
+"Asco"
+],
+"d": 1
+},
+{
+"id": 63,
+"p": "¿Qué emoción es verde en «Del revés»?",
+"o": [
+"Asco",
+"Miedo",
+"Ira",
+"Tristeza"
+],
+"d": 1
+},
+{
+"id": 64,
+"p": "¿Qué emoción es morada en «Del revés»?",
+"o": [
+"Miedo",
+"Asco",
+"Ira",
+"Alegría"
+],
+"d": 2
+},
+{
+"id": 65,
+"p": "¿Cómo se llama la niña de «Del revés»?",
+"o": [
+"Riley",
+"Mirabel",
+"Boo",
+"Wendy"
+],
+"d": 1
+},
+{
+"id": 66,
+"p": "¿Cómo se llama el amigo imaginario de Riley en «Del revés»?",
+"o": [
+"Bing Bong",
+"Dug",
+"Baymax",
+"Olaf"
+],
+"d": 2
+},
+{
+"id": 67,
+"p": "¿Cómo se llama el semidiós de «Vaiana»?",
+"o": [
+"Maui",
+"Tamatoa",
+"Hércules",
+"Kakamora"
+],
+"d": 1
+},
+{
+"id": 68,
+"p": "¿Qué animal es Heihei en «Vaiana»?",
+"o": [
+"Un gallo",
+"Un cerdo",
+"Un loro",
+"Una tortuga"
+],
+"d": 1
+},
+{
+"id": 69,
+"p": "¿Qué animal es Pua en «Vaiana»?",
+"o": [
+"Un cerdito",
+"Un gallo",
+"Un perro",
+"Un pez"
+],
+"d": 1
+},
+{
+"id": 70,
+"p": "¿Cómo se llama la isla donde vive Vaiana?",
+"o": [
+"Motunui",
+"Te Fiti",
+"Hawái",
+"Agrabah"
+],
+"d": 2
+},
+{
+"id": 71,
+"p": "¿Qué le robó Maui a Te Fiti?",
+"o": [
+"Su corazón",
+"Su collar",
+"Su anzuelo",
+"Su barca"
+],
+"d": 1
+},
+{
+"id": 72,
+"p": "¿Qué objeto mágico usa Maui para transformarse?",
+"o": [
+"Un anzuelo gigante",
+"Un martillo",
+"Una lanza",
+"Un remo"
+],
+"d": 1
+},
+{
+"id": 73,
+"p": "¿De qué país es la familia de «Coco»?",
+"o": [
+"México",
+"España",
+"Argentina",
+"Colombia"
+],
+"d": 1
+},
+{
+"id": 74,
+"p": "¿Qué quiere ser Miguel en «Coco»?",
+"o": [
+"Músico",
+"Futbolista",
+"Zapatero",
+"Pintor"
+],
+"d": 1
+},
+{
+"id": 75,
+"p": "¿Cómo se llama el perro de Miguel en «Coco»?",
+"o": [
+"Dante",
+"Pepita",
+"Héctor",
+"Chicharrón"
+],
+"d": 1
+},
+{
+"id": 76,
+"p": "¿Quién es Mamá Coco para Miguel?",
+"o": [
+"Su bisabuela",
+"Su abuela",
+"Su madre",
+"Su tía"
+],
+"d": 2
+},
+{
+"id": 77,
+"p": "¿Cómo se llama el cantante famoso de «Coco»?",
+"o": [
+"Ernesto de la Cruz",
+"Héctor Rivera",
+"Pedro Infante",
+"Miguel Ángel"
+],
+"d": 2
+},
+{
+"id": 78,
+"p": "¿Qué flor naranja guía a los muertos en «Coco»?",
+"o": [
+"El cempasúchil",
+"La rosa",
+"La margarita",
+"El girasol"
+],
+"d": 3
+},
+{
+"id": 79,
+"p": "«Recuérdame» es la canción de…",
+"o": [
+"«Coco»",
+"«Encanto»",
+"«Up»",
+"«Frozen»"
+],
+"d": 1
+},
+{
+"id": 80,
+"p": "¿Cómo se apellida la familia de «Encanto»?",
+"o": [
+"Madrigal",
+"Rivera",
+"Castillo",
+"Mendoza"
+],
+"d": 1
+},
+{
+"id": 81,
+"p": "¿En qué país pasa «Encanto»?",
+"o": [
+"Colombia",
+"México",
+"Perú",
+"Cuba"
+],
+"d": 1
+},
+{
+"id": 82,
+"p": "¿Qué don tiene Luisa en «Encanto»?",
+"o": [
+"Mucha fuerza",
+"Hablar con animales",
+"Oírlo todo",
+"Hacer flores"
+],
+"d": 1
+},
+{
+"id": 83,
+"p": "¿Qué don tiene Isabela en «Encanto»?",
+"o": [
+"Hacer crecer flores",
+"Cambiar de forma",
+"Controlar el tiempo",
+"Curar con comida"
+],
+"d": 1
+},
+{
+"id": 84,
+"p": "¿Qué don tiene Antonio en «Encanto»?",
+"o": [
+"Hablar con los animales",
+"Mucha fuerza",
+"Hacer flores",
+"Cambiar de cara"
+],
+"d": 1
+},
+{
+"id": 85,
+"p": "¿Qué don tiene Bruno en «Encanto»?",
+"o": [
+"Ver el futuro",
+"Controlar el tiempo",
+"Oírlo todo",
+"Ser invisible"
+],
+"d": 1
+},
+{
+"id": 86,
+"p": "En «Encanto», ¿qué pasa cuando Pepa se enfada o se pone triste?",
+"o": [
+"Le cae lluvia encima",
+"Nieva en toda la casa",
+"Hace muchísimo calor",
+"Sale un arcoíris"
+],
+"d": 1
+},
+{
+"id": 87,
+"p": "¿Qué don recibe Mirabel en «Encanto»?",
+"o": [
+"Ninguno",
+"Hacer flores",
+"Ver el futuro",
+"Mucha fuerza"
+],
+"d": 1
+},
+{
+"id": 88,
+"p": "«No se habla de Bruno» es de…",
+"o": [
+"«Encanto»",
+"«Coco»",
+"«Vaiana»",
+"«Luca»"
+],
+"d": 1
+},
+{
+"id": 89,
+"p": "En «La Bella y la Bestia», ¿qué objeto es Lumière?",
+"o": [
+"Un candelabro",
+"Un reloj",
+"Una tetera",
+"Un armario"
+],
+"d": 1
+},
+{
+"id": 90,
+"p": "¿Qué objeto es la Señora Potts?",
+"o": [
+"Una tetera",
+"Una taza",
+"Un plumero",
+"Un candelabro"
+],
+"d": 1
+},
+{
+"id": 91,
+"p": "¿Qué flor encantada tiene la Bestia?",
+"o": [
+"Una rosa",
+"Un tulipán",
+"Una margarita",
+"Un girasol"
+],
+"d": 1
+},
+{
+"id": 92,
+"p": "¿Cómo se llama el villano de «La Bella y la Bestia»?",
+"o": [
+"Gastón",
+"LeFou",
+"Maurice",
+"Jafar"
+],
+"d": 1
+},
+{
+"id": 93,
+"p": "¿Qué es lo que más le gusta hacer a Bella?",
+"o": [
+"Leer",
+"Cantar",
+"Bailar",
+"Cocinar"
+],
+"d": 1
+},
+{
+"id": 94,
+"p": "¿Cómo se llama el hada de Peter Pan?",
+"o": [
+"Campanilla",
+"Wendy",
+"Fauna",
+"Flora"
+],
+"d": 1
+},
+{
+"id": 95,
+"p": "¿Qué le falta al Capitán Garfio?",
+"o": [
+"Una mano",
+"Un ojo",
+"Una pierna",
+"Una oreja"
+],
+"d": 1
+},
+{
+"id": 96,
+"p": "¿Qué animal persigue al Capitán Garfio?",
+"o": [
+"Un cocodrilo",
+"Un tiburón",
+"Un pulpo",
+"Una ballena"
+],
+"d": 1
+},
+{
+"id": 97,
+"p": "¿Dónde vive Peter Pan?",
+"o": [
+"En el País de Nunca Jamás",
+"En Londres",
+"En Arendelle",
+"En el Bosque de los Cien Acres"
+],
+"d": 1
+},
+{
+"id": 98,
+"p": "¿Cómo se llama la chica que vuela con Peter Pan?",
+"o": [
+"Wendy",
+"Alicia",
+"Jane",
+"Aurora"
+],
+"d": 1
+},
+{
+"id": 99,
+"p": "¿Cómo se llama el oso de «El libro de la selva»?",
+"o": [
+"Baloo",
+"Bagheera",
+"Shere Khan",
+"Kaa"
+],
+"d": 1
+},
+{
+"id": 100,
+"p": "¿Qué animal es Bagheera?",
+"o": [
+"Una pantera negra",
+"Un tigre",
+"Un león",
+"Un lobo"
+],
+"d": 1
+},
+{
+"id": 101,
+"p": "¿Qué animal es Shere Khan?",
+"o": [
+"Un tigre",
+"Un león",
+"Una pantera",
+"Un lobo"
+],
+"d": 1
+},
+{
+"id": 102,
+"p": "«Busca lo más vital» es de…",
+"o": [
+"«El libro de la selva»",
+"«Tarzán»",
+"«El rey león»",
+"«Robin Hood»"
+],
+"d": 2
+},
+{
+"id": 103,
+"p": "¿Cómo se llama la novia de Mickey Mouse?",
+"o": [
+"Minnie",
+"Daisy",
+"Clarabella",
+"Campanilla"
+],
+"d": 1
+},
+{
+"id": 104,
+"p": "¿Qué animal es Goofy?",
+"o": [
+"Un perro",
+"Un caballo",
+"Una vaca",
+"Un oso"
+],
+"d": 1
+},
+{
+"id": 105,
+"p": "¿Qué animal es Pluto?",
+"o": [
+"Un perro",
+"Un gato",
+"Un ratón",
+"Un zorro"
+],
+"d": 1
+},
+{
+"id": 106,
+"p": "¿Cómo se llama el pato gruñón de Disney?",
+"o": [
+"Donald",
+"Gilito",
+"Lucas",
+"Daisy"
+],
+"d": 1
+},
+{
+"id": 107,
+"p": "¿En qué corto apareció Mickey Mouse por primera vez con sonido, en 1928?",
+"o": [
+"«Steamboat Willie»",
+"«Fantasía»",
+"«Los tres cerditos»",
+"«El aprendiz de brujo»"
+],
+"d": 3
+},
+{
+"id": 108,
+"p": "En «Fantasía», Mickey es el aprendiz de…",
+"o": [
+"Brujo",
+"Cocinero",
+"Pirata",
+"Músico"
+],
+"d": 2
+},
+{
+"id": 109,
+"p": "¿Cómo se llama la princesa de «La bella durmiente»?",
+"o": [
+"Aurora",
+"Ariel",
+"Blancanieves",
+"Elsa"
+],
+"d": 1
+},
+{
+"id": 110,
+"p": "¿Con qué se pincha Aurora en «La bella durmiente»?",
+"o": [
+"Con el huso de una rueca",
+"Con una rosa",
+"Con una aguja de coser",
+"Con una espada"
+],
+"d": 1
+},
+{
+"id": 111,
+"p": "¿Cómo se llama la villana de «La bella durmiente»?",
+"o": [
+"Maléfica",
+"Úrsula",
+"Cruella",
+"Gothel"
+],
+"d": 1
+},
+{
+"id": 112,
+"p": "¿Cómo se llama el príncipe de «La bella durmiente»?",
+"o": [
+"Felipe",
+"Eric",
+"Adam",
+"Naveen"
+],
+"d": 2
+},
+{
+"id": 113,
+"p": "¿Cómo se llama la hermana de Elsa?",
+"o": [
+"Anna",
+"Ariel",
+"Aurora",
+"Alicia"
+],
+"d": 1
+},
+{
+"id": 114,
+"p": "¿Qué poder tiene Elsa?",
+"o": [
+"Crear hielo y nieve",
+"Volar",
+"Hacerse invisible",
+"Hablar con animales"
+],
+"d": 1
+},
+{
+"id": 115,
+"p": "¿Cómo se llama el reino de «Frozen»?",
+"o": [
+"Arendelle",
+"Corona",
+"Agrabah",
+"Atlantis"
+],
+"d": 1
+},
+{
+"id": 116,
+"p": "¿Cómo se llama el príncipe que engaña a Anna en «Frozen»?",
+"o": [
+"Hans",
+"Kristoff",
+"Eric",
+"Felipe"
+],
+"d": 1
+},
+{
+"id": 117,
+"p": "¿Qué le gusta a Olaf, el muñeco de nieve?",
+"o": [
+"Los abrazos calentitos",
+"La nieve muy fría",
+"Los helados de chocolate",
+"La lluvia"
+],
+"d": 1
+},
+{
+"id": 118,
+"p": "¿Qué canción canta Elsa al subir a la montaña en «Frozen»?",
+"o": [
+"«Suéltalo»",
+"«Hakuna matata»",
+"«Bajo el mar»",
+"«Un mundo ideal»"
+],
+"d": 1
+},
+{
+"id": 119,
+"p": "¿Qué es Stitch?",
+"o": [
+"Un experimento alienígena",
+"Un perro",
+"Un koala",
+"Un conejo"
+],
+"d": 1
+},
+{
+"id": 120,
+"p": "¿Qué número de experimento es Stitch?",
+"o": [
+"626",
+"101",
+"007",
+"300"
+],
+"d": 2
+},
+{
+"id": 121,
+"p": "¿Dónde viven Lilo y Stitch?",
+"o": [
+"En Hawái",
+"En Tahití",
+"En Cuba",
+"En Mallorca"
+],
+"d": 1
+},
+{
+"id": 122,
+"p": "¿Qué animal es Judy Hopps en «Zootrópolis»?",
+"o": [
+"Una coneja",
+"Una zorra",
+"Una gata",
+"Una ardilla"
+],
+"d": 1
+},
+{
+"id": 123,
+"p": "¿Qué animal es Nick Wilde en «Zootrópolis»?",
+"o": [
+"Un zorro",
+"Un lobo",
+"Un perro",
+"Un mapache"
+],
+"d": 1
+},
+{
+"id": 124,
+"p": "¿Qué animal es Flash, el funcionario lentísimo de «Zootrópolis»?",
+"o": [
+"Un perezoso",
+"Una tortuga",
+"Un caracol",
+"Un koala"
+],
+"d": 1
+},
+{
+"id": 125,
+"p": "¿Quién es el padre de Hércules?",
+"o": [
+"Zeus",
+"Hades",
+"Poseidón",
+"Apolo"
+],
+"d": 1
+},
+{
+"id": 126,
+"p": "¿Quién es el villano de «Hércules»?",
+"o": [
+"Hades",
+"Zeus",
+"Jafar",
+"Scar"
+],
+"d": 1
+},
+{
+"id": 127,
+"p": "¿Cómo se llama el caballo alado de Hércules?",
+"o": [
+"Pegaso",
+"Maximus",
+"Sansón",
+"Khan"
+],
+"d": 1
+},
+{
+"id": 128,
+"p": "¿Cómo se llaman los dos ayudantes de Hades?",
+"o": [
+"Pena y Pánico",
+"Timón y Pumba",
+"Pin y Pon",
+"Flora y Fauna"
+],
+"d": 3
+},
+{
+"id": 129,
+"p": "¿Quién cría a Tarzán en la selva?",
+"o": [
+"Unos gorilas",
+"Unos lobos",
+"Unos elefantes",
+"Unos leopardos"
+],
+"d": 1
+},
+{
+"id": 130,
+"p": "En «Toy Story», ¿cómo se llama el niño dueño de Woody?",
+"o": [
+"Andy",
+"Sid",
+"Al",
+"Bonnie"
+],
+"d": 1
+},
+{
+"id": 131,
+"p": "¿Qué nombre tiene escrito Woody en la suela de la bota?",
+"o": [
+"Andy",
+"Woody",
+"Sheriff",
+"Buzz"
+],
+"d": 2
+},
+{
+"id": 132,
+"p": "¿Cómo se llama el dinosaurio de «Toy Story»?",
+"o": [
+"Rex",
+"Hamm",
+"Slinky",
+"Perdigón"
+],
+"d": 1
+},
+{
+"id": 133,
+"p": "¿Qué es Hamm en «Toy Story»?",
+"o": [
+"Una hucha de cerdito",
+"Un perro de muelle",
+"Un dinosaurio",
+"Un caballo"
+],
+"d": 1
+},
+{
+"id": 134,
+"p": "¿Cómo se llama el caballo de Woody?",
+"o": [
+"Perdigón",
+"Maximus",
+"Sansón",
+"Tornado"
+],
+"d": 2
+},
+{
+"id": 135,
+"p": "¿Cómo se llama el vecino que rompe juguetes en «Toy Story»?",
+"o": [
+"Sid",
+"Andy",
+"Al",
+"Lotso"
+],
+"d": 2
+},
+{
+"id": 136,
+"p": "«Hay un amigo en mí» es la canción de…",
+"o": [
+"«Toy Story»",
+"«Monstruos, S.A.»",
+"«Up»",
+"«Cars»"
+],
+"d": 1
+},
+{
+"id": 137,
+"p": "¿Cómo se llama la tortuga marina surfera de «Buscando a Nemo»?",
+"o": [
+"Crush",
+"Squirt",
+"Bruce",
+"Gill"
+],
+"d": 2
+},
+{
+"id": 138,
+"p": "¿Qué animal es Bruce en «Buscando a Nemo»?",
+"o": [
+"Un tiburón",
+"Una ballena",
+"Un pulpo",
+"Una raya"
+],
+"d": 1
+},
+{
+"id": 139,
+"p": "¿En qué ciudad acaba Nemo, en la pecera de un dentista?",
+"o": [
+"Sídney",
+"Londres",
+"Nueva York",
+"Lisboa"
+],
+"d": 2
+},
+{
+"id": 140,
+"p": "¿De qué color es Dory?",
+"o": [
+"Azul",
+"Roja",
+"Verde",
+"Naranja"
+],
+"d": 1
+},
+{
+"id": 141,
+"p": "¿Cómo se llama la superheroína elástica de «Los Increíbles»?",
+"o": [
+"Elastigirl",
+"Violeta",
+"Edna Moda",
+"Mirage"
+],
+"d": 1
+},
+{
+"id": 142,
+"p": "¿Qué poder tiene Dash en «Los Increíbles»?",
+"o": [
+"Supervelocidad",
+"Invisibilidad",
+"Elasticidad",
+"Superfuerza"
+],
+"d": 1
+},
+{
+"id": 143,
+"p": "¿Qué poder tiene Violeta en «Los Increíbles»?",
+"o": [
+"Hacerse invisible",
+"Volar",
+"Supervelocidad",
+"Lanzar fuego"
+],
+"d": 1
+},
+{
+"id": 144,
+"p": "¿Cómo se llama el bebé de «Los Increíbles»?",
+"o": [
+"Jack-Jack",
+"Dash",
+"Bob",
+"Síndrome"
+],
+"d": 1
+},
+{
+"id": 145,
+"p": "¿Quién dice «¡Nada de capas!» en «Los Increíbles»?",
+"o": [
+"Edna Moda",
+"Elastigirl",
+"Frozono",
+"Síndrome"
+],
+"d": 2
+},
+{
+"id": 146,
+"p": "¿Cómo se llama el robot hinchable de «Big Hero 6»?",
+"o": [
+"Baymax",
+"WALL·E",
+"EVA",
+"Tadashi"
+],
+"d": 1
+},
+{
+"id": 147,
+"p": "¿Cómo se llama la ciudad de «Big Hero 6»?",
+"o": [
+"San Fransokyo",
+"Zootrópolis",
+"Monstruópolis",
+"Radiador Springs"
+],
+"d": 3
+},
+{
+"id": 148,
+"p": "¿Qué sueña con tener Tiana?",
+"o": [
+"Su propio restaurante",
+"Una pastelería",
+"Un castillo",
+"Un barco"
+],
+"d": 1
+},
+{
+"id": 149,
+"p": "¿En qué ciudad vive Tiana?",
+"o": [
+"Nueva Orleans",
+"Nueva York",
+"Chicago",
+"Miami"
+],
+"d": 2
+},
+{
+"id": 150,
+"p": "¿Qué princesa usa arco y flechas y tiene el pelo rojo y rizado?",
+"o": [
+"Mérida",
+"Ariel",
+"Anna",
+"Rapunzel"
+],
+"d": 1
+},
+{
+"id": 151,
+"p": "¿En qué se convierte la madre de Mérida en «Brave»?",
+"o": [
+"En una osa",
+"En una loba",
+"En una cierva",
+"En un cuervo"
+],
+"d": 1
+},
+{
+"id": 152,
+"p": "¿Qué personajes cantan «Hakuna matata» con Simba?",
+"o": [
+"Timón y Pumba",
+"Baloo y Mowgli",
+"Genio y Abu",
+"Olaf y Sven"
+],
+"d": 1
+},
+{
+"id": 153,
+"p": "¿Cómo se llama el mandril sabio de «El rey león»?",
+"o": [
+"Rafiki",
+"Zazú",
+"Pumba",
+"Timón"
+],
+"d": 1
+},
+{
+"id": 154,
+"p": "¿Qué tipo de pájaro es Zazú en «El rey león»?",
+"o": [
+"Un cálao",
+"Un tucán",
+"Un loro",
+"Un pelícano"
+],
+"d": 3
+},
+{
+"id": 155,
+"p": "¿Qué canción canta Sebastián en «La sirenita»?",
+"o": [
+"«Bajo el mar»",
+"«Un mundo ideal»",
+"«Hay un amigo en mí»",
+"«Colores en el viento»"
+],
+"d": 1
+},
+{
+"id": 156,
+"p": "«Un mundo ideal» es la canción de…",
+"o": [
+"«Aladdín»",
+"«La sirenita»",
+"«Mulán»",
+"«Hércules»"
+],
+"d": 1
+},
+{
+"id": 157,
+"p": "«Colores en el viento» es la canción de…",
+"o": [
+"«Pocahontas»",
+"«Mulán»",
+"«Vaiana»",
+"«Tarzán»"
+],
+"d": 2
+},
+{
+"id": 158,
+"p": "¿Qué animal es Meeko en «Pocahontas»?",
+"o": [
+"Un mapache",
+"Un colibrí",
+"Un perro",
+"Una ardilla"
+],
+"d": 2
+},
+{
+"id": 159,
+"p": "¿Qué sale de la lámpara de Aladdín?",
+"o": [
+"Un genio",
+"Un dragón",
+"Un hada",
+"Un mono"
+],
+"d": 1
+},
+{
+"id": 160,
+"p": "¿Qué es la Bestia antes del hechizo?",
+"o": [
+"Un príncipe",
+"Un leñador",
+"Un brujo",
+"Un lobo"
+],
+"d": 1
+},
+{
+"id": 161,
+"p": "¿En qué se convierte la calabaza de Cenicienta?",
+"o": [
+"En una carroza",
+"En un caballo",
+"En un vestido",
+"En un palacio"
+],
+"d": 1
+},
+{
+"id": 162,
+"p": "¿Cómo se llama el gato malo de «Cenicienta»?",
+"o": [
+"Lucifer",
+"Félix",
+"Tom",
+"Silvestre"
+],
+"d": 3
+},
+{
+"id": 163,
+"p": "¿Quién dice «Espejito, espejito…» en «Blancanieves»?",
+"o": [
+"La reina malvada",
+"Maléfica",
+"Úrsula",
+"Cruella"
+],
+"d": 1
+},
+{
+"id": 164,
+"p": "¿Cuál de estos NO es uno de los siete enanitos?",
+"o": [
+"Risitas",
+"Gruñón",
+"Dormilón",
+"Mudito"
+],
+"d": 2
+},
+{
+"id": 165,
+"p": "¿Qué animal persigue Alicia al entrar en el País de las Maravillas?",
+"o": [
+"Un conejo blanco",
+"Un gato",
+"Una oruga",
+"Un ratón"
+],
+"d": 1
+},
+{
+"id": 166,
+"p": "¿Cómo se llama el gato que sonríe en «Alicia en el País de las Maravillas»?",
+"o": [
+"El gato de Cheshire",
+"El gato con botas",
+"Lucifer",
+"Berlioz"
+],
+"d": 2
+},
+{
+"id": 167,
+"p": "¿Qué comen los perros de «La dama y el vagabundo» en su famosa cena?",
+"o": [
+"Espaguetis",
+"Pizza",
+"Hamburguesas",
+"Salchichas"
+],
+"d": 1
+},
+{
+"id": 168,
+"p": "¿En qué ciudad viven «Los Aristogatos»?",
+"o": [
+"París",
+"Londres",
+"Roma",
+"Viena"
+],
+"d": 2
+},
+{
+"id": 169,
+"p": "¿Cómo se llama la gata mamá de «Los Aristogatos»?",
+"o": [
+"Duquesa",
+"Marie",
+"Berlioz",
+"Princesa"
+],
+"d": 3
+},
+{
+"id": 170,
+"p": "¿Qué animal es Robin Hood en la película de Disney?",
+"o": [
+"Un zorro",
+"Un lobo",
+"Un león",
+"Un oso"
+],
+"d": 1
+},
+{
+"id": 171,
+"p": "¿Cómo se llama el protagonista de «El jorobado de Notre Dame»?",
+"o": [
+"Quasimodo",
+"Frollo",
+"Febo",
+"Clopin"
+],
+"d": 2
+},
+{
+"id": 172,
+"p": "¿Cómo se llama la dragona de «Raya y el último dragón»?",
+"o": [
+"Sisu",
+"Mushu",
+"Elliott",
+"Namaari"
+],
+"d": 3
+},
+{
+"id": 173,
+"p": "¿Qué son en realidad Luca y Alberto?",
+"o": [
+"Monstruos marinos",
+"Sirenas",
+"Tortugas",
+"Pulpos"
+],
+"d": 1
+},
+{
+"id": 174,
+"p": "¿En qué país pasa «Luca»?",
+"o": [
+"Italia",
+"Grecia",
+"España",
+"Francia"
+],
+"d": 1
+},
+{
+"id": 175,
+"p": "¿Qué sueñan con tener Luca y Alberto?",
+"o": [
+"Una Vespa",
+"Un barco",
+"Un coche",
+"Una bici"
+],
+"d": 2
+},
+{
+"id": 176,
+"p": "¿En qué animal se convierte Mei en «Red»?",
+"o": [
+"Un panda rojo",
+"Un oso",
+"Un zorro",
+"Un tigre"
+],
+"d": 1
+},
+{
+"id": 177,
+"p": "¿Cómo se llama la niña piloto de carreras de «¡Rompe Ralph!»?",
+"o": [
+"Vanellope",
+"Calhoun",
+"Sugar",
+"Felix"
+],
+"d": 2
+},
+{
+"id": 178,
+"p": "¿En qué ciudad europea hay un parque Disneyland?",
+"o": [
+"París",
+"Madrid",
+"Londres",
+"Roma"
+],
+"d": 1
+},
+{
+"id": 179,
+"p": "¿Qué le pasa a Anna cuando Elsa le alcanza el corazón con su hielo?",
+"o": [
+"Se va congelando",
+"Se queda dormida",
+"Se hace invisible",
+"Pierde la voz"
+],
+"d": 2
+},
+{
+"id": 181,
+"p": "¿Cómo se llama el padre de Ariel?",
+"o": [
+"Tritón",
+"Poseidón",
+"Neptuno",
+"Zeus"
+],
+"d": 2
+},
+{
+"id": 183,
+"p": "¿Cómo se llama la lámpara saltarina que sale al principio de las películas de Pixar?",
+"o": [
+"Luxo Jr.",
+"Lumière",
+"Wally",
+"Pixie"
+],
+"d": 3
+},
+{
+"id": 184,
+"p": "¿Cómo se llama el muñeco astronauta de «Toy Story»?",
+"o": [
+"Buzz Lightyear",
+"Woody",
+"Zurg",
+"Rex"
+],
+"d": 1
+},
+{
+"id": 185,
+"p": "¿Cómo se llama el enemigo de Buzz Lightyear?",
+"o": [
+"Zurg",
+"Sid",
+"Lotso",
+"Síndrome"
+],
+"d": 2
+},
+{
+"id": 186,
+"p": "¿Qué juguete es Lotso en «Toy Story 3»?",
+"o": [
+"Un oso de peluche",
+"Un mono",
+"Un payaso",
+"Un bebé"
+],
+"d": 2
+},
+{
+"id": 187,
+"p": "¿Cómo se llama la vaquera de «Toy Story 2»?",
+"o": [
+"Jessie",
+"Bo Peep",
+"Bonnie",
+"Daisy"
+],
+"d": 1
+},
+{
+"id": 188,
+"p": "¿Cómo se llama la chica a la que salva Quasimodo?",
+"o": [
+"Esmeralda",
+"Aurora",
+"Jasmine",
+"Bella"
+],
+"d": 2
+}
+]

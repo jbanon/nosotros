@@ -13,7 +13,7 @@
   decisiones → Comida); una skill propia de Alexa queda como opción si la piden.
 
 ## Hilos abiertos
-- **La Gran Fiesta de Briska**: fase 1 hecha (sala, anfitrión, «¿Quién ha dicho qué?», marcador, podio). Siguen las fases 2-6 de `.arq/borradores/fiesta.md` (Disney, duelos por parejas, ruleta…).
+- **La Gran Fiesta de Briska**: fases 1-5 hechas. Queda la fase 6 opcional (modo tele, preguntas propias en Admin) de `.arq/borradores/fiesta.md`. Pendiente probarla en móviles reales con duelos y Disney.
 - Inventar un juego nuevo para la casilla del día 13 del adviento (el Arkanoid ya está abierto en Juegos desde el 21-11).
 - **Arte por temas: trabajarlo la semana del 16 de noviembre de 2026** (Javier). El plan y el orden están en
   decisiones → "Arte por temas". Falta implementar:
@@ -184,3 +184,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-05 | Acceso de invitados: PIN común (Admin › Config) + su nombre; solo Juegos con duelos y récords a su nombre, frases y crucigrama propios | 108e94d |
 | 2026-12-05 | Invitados sin PIN (botón «Entrar como invitado», nombre único; el mismo móvil recupera el suyo) y flechas del teclado en ping pong, bloques, flota, secuencia y bolas | 433d159 |
 | 2026-12-05 | La Gran Fiesta de Briska, fase 1: sala de 3-8 con anfitrión, gala exprés/normal, «¿Quién ha dicho qué?» (escribir, emparejar, desvelado con suspense), marcador, podio con premios y dado; Briska presentadora | da9276f |
+| 2026-12-05 | La Gran Fiesta, fases 2-5: gala alterna ¿Quién ha dicho qué? (3 por gala), duelos por parejas con ruleta, efectos y apuestas (cifras, globos, secuencia, ¡Desenfunda!, ¿Dónde está Briska?), Disney (186 preguntas) y final «Todo o nada»; sección en Récords | (este) |

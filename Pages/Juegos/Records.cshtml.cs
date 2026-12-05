@@ -30,6 +30,10 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
     public Dictionary<string, List<Marcas.Cara>> Duelos { get; set; } = new();
     public List<Curiosidad> Curiosidades { get; set; } = new();
     public List<Ultima> Ultimas { get; set; } = new();
+    public record FilaFiesta(Persona P, int Galas, int Ganadas, int Mejor);
+    /// <summary>La Gran Fiesta de Briska: galas jugadas y ganadas por cada uno.</summary>
+    public List<FilaFiesta> Fiestas { get; set; } = new();
+    public int TotalGalas { get; set; }
     public int TotalBriskas => Briskas.Fundadoras.Length + Briskas.Todas.Length;
 
     public static string Valor(string formato, int v) => formato switch
@@ -59,6 +63,12 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
         var todos = usuarios.ToDictionary(u => u.Id, u => new Persona(u.Id, u.Nombre, Marcas.ColorDe(u.Rol)));
         Clasif = await marcas.Clasificaciones(todos.Keys);
         Duelos = await marcas.Marcadores();
+        var galas = Fiesta.LeerGalas((await db.Configs.FindAsync(Fiesta.ClaveGalas))?.Valor);
+        TotalGalas = galas.Count;
+        Fiestas = galas.SelectMany(g => g.Ranking.Select(r => (r.Id, r.Puntos, Gana: g.Ganadores.Contains(r.Id))))
+            .Where(x => todos.ContainsKey(x.Id)).GroupBy(x => x.Id)
+            .Select(g => new FilaFiesta(todos[g.Key], g.Count(), g.Count(x => x.Gana), g.Max(x => x.Puntos)))
+            .OrderByDescending(f => f.Ganadas).ThenByDescending(f => f.Mejor).ToList();
 
         // Medallas y coronas
         var pts = todos.Keys.ToDictionary(k => k, _ => new int[4]);   // oro, plata, bronce, corona

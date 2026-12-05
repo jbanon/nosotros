@@ -4,17 +4,12 @@ Juego para 3-8 personas, cada uno en su móvil, en la misma sala. Formato de con
 por Briska: ~20 min, varias pruebas que se van alternando, ruleta sorpresa entre pruebas y podio final.
 Diseño original (nada copiado de ningún concurso o juego). Ligero: memoria + SSE, como Flota y Ping pong.
 
-## La gala (partida normal ≈ 20 min; «exprés» ≈ 10 min)
+## La gala (hecha así, 2026-12-05)
 
-| # | Prueba | Quién | Duración |
-|---|---|---|---|
-| 1 | ¿Quién ha dicho qué? (2 preguntas) | todos | 5 min |
-| 2 | 🎡 Ruleta → Duelo relámpago por parejas | 2 a 2 | 2 min |
-| 3 | Disney: 4 opciones (6 preguntas) | todos | 3 min |
-| 4 | 🎡 Ruleta → Duelo relámpago (otras parejas) | 2 a 2 | 2 min |
-| 5 | ¿Quién ha dicho qué? (2 preguntas) | todos | 5 min |
-| 6 | Gran final: «Todo o nada» Disney (cada uno apuesta puntos) | todos | 2 min |
-| — | Podio, premios y tirada del dado de la BriskaFama al ganador | | |
+- **Normal (≈ 20 min):** título · Quién 1/3 · Duelo 1/2 · Quién 2/3 · Disney (6) · Duelo 2/2 · Quién 3/3 · Final · Podio.
+- **Exprés (≈ 10 min):** título · Quién 1/2 · Duelo · Disney (4) · Quién 2/2 · Final · Podio.
+- Marcador tras cada prueba (salvo antes del podio). Javier: solo 3 preguntas de «¿Quién ha dicho qué?»
+  por gala (antes eran 5 seguidas). El plan está en `Fiesta.Plan()`.
 
 ### 1. ¿Quién ha dicho qué?
 - Sale una pregunta para todos: «Si fueras un postre, ¿cuál serías?», «Lo peor que te puede pasar en una
@@ -69,23 +64,23 @@ Gira en todos los móviles a la vez y decide el duelo; a veces, además, un efec
 - [x] 120 preguntas de «¿Quién ha dicho qué?» aptas para 10-14 años y adultos.
 
 **Fase 2 — Disney 4 opciones**
-- [ ] Banco de 150 preguntas comprobadas; sin repetir entre galas (historial en Config).
-- [ ] Prueba con reloj, puntos por rapidez, «¿quién acertó?» tras cada pregunta.
-- [ ] Final «Todo o nada» con apuesta.
+- [x] Banco de 150 preguntas comprobadas; sin repetir entre galas (historial en Config).
+- [x] Prueba con reloj, puntos por rapidez, «¿quién acertó?» tras cada pregunta.
+- [x] Final «Todo o nada» con apuesta.
 
 **Fase 3 — Duelos por parejas**
-- [ ] Emparejar (sin repetir, impar espera) y apuesta del que espera.
-- [ ] Marco común de duelo: semilla, cuenta atrás, envío de puntuación, comparación y desvelado.
-- [ ] Primer duelo: Cifras relámpago.
-- [ ] Ruleta sorpresa (animación) que elige el duelo.
+- [x] Emparejar (sin repetir, impar espera) y apuesta del que espera.
+- [x] Marco común de duelo: semilla, cuenta atrás, envío de puntuación, comparación y desvelado.
+- [x] Primer duelo: Cifras relámpago.
+- [x] Ruleta sorpresa (animación) que elige el duelo.
 
 **Fase 4 — Más duelos**
-- [ ] Globos relámpago · Secuencia a muerte · ¡Desenfunda! · ¿Dónde está Briska?
+- [x] Globos relámpago · Secuencia a muerte · ¡Desenfunda! · ¿Dónde está Briska?
 
 **Fase 5 — Sorpresas y remate**
-- [ ] Efectos de la ruleta (dobles, robo, exprés).
-- [ ] Récords: «Fiestas ganadas», noticias en Récords, dado de la BriskaFama al ganador.
-- [ ] Flechas e Intro en el ordenador, sonido, vibración.
+- [x] Efectos de la ruleta (dobles, robo, exprés).
+- [x] Récords: «Fiestas ganadas» (sección en Récords) y dado de la BriskaFama al ganador. (Sin noticias.)
+- [x] Sonido y vibración; en el ordenador: Intro para enviar, teclas 1-4 en Secuencia, espacio en ¡Desenfunda!, ratón en el resto.
 
 **Fase 6 — Opcional**
 - [ ] Modo tele: un móvil/tablet/portátil como pantalla grande (preguntas, ruleta y podio en grande).

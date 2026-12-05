@@ -597,3 +597,11 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   12 h con hambre/ánimo a cero o un día malita → se va con la abuela (sin muertes). Ajustes en la constante `AJ`.
 - Minijuego propio: atrapar la pelota en 3 carriles. La tarjeta de Juegos avisa «¡te llama!» / «¡está naciendo!» (el móvil
   guarda en `prox` cuándo pedirá algo). Abajo: tus generaciones y las Briskas del resto de la casa.
+
+## La Gran Fiesta de Briska (Javier, 2026-12-05)
+- Concurso de 3-8 móviles, una sola sala en memoria (`Services/Fiesta*.cs`, `js/fiesta.js`, `js/fiesta-duelos.js`).
+  Alterna «¿Quién ha dicho qué?» (solo 3 por gala), duelos por parejas (impares: uno mira y apuesta), Disney y final
+  «Todo o nada». Los duelos son el mismo reto con la misma semilla en los dos móviles; el servidor solo compara.
+- Preguntas en `Seed/fiesta-quien.json` y `Seed/fiesta-disney.json` (títulos de España; la primera opción es la buena).
+  No se repiten hasta agotarse (`Config["fiesta:usadas*"]`). Galas en `Config["fiesta:galas"]` para Récords.
+

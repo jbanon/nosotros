@@ -11,22 +11,14 @@ namespace Love.Services;
 /// El servidor lleva la gala entera: quién está, quién es el anfitrión, el plan de pruebas, el reloj de cada etapa
 /// (con un temporizador propio) y los puntos. Cada cambio manda a cada jugador su vista completa ("estado") por SSE,
 /// con la hora del servidor para que los relojes de todos los móviles vayan a la par.
-/// Fase 1: «¿Quién ha dicho qué?» (todos escriben, se emparejan respuestas y autores, se desvela con suspense).
-/// Plan completo en .arq/borradores/fiesta.md.
+/// Pruebas (cada una en su fichero): «¿Quién ha dicho qué?» (Fiesta.Quien.cs), duelos por parejas con ruleta
+/// (Fiesta.Duelo.cs), preguntas Disney y la gran final «Todo o nada» (Fiesta.Disney.cs). Plan en .arq/borradores/fiesta.md.
 /// </summary>
-public sealed class Fiesta : IDisposable
+public sealed partial class Fiesta : IDisposable
 {
     public const int Max = 8, Min = 3;
-    public const int LargoRespuesta = 60;
-
-    // Tiempos de cada etapa (ms)
-    const int TTitulo = 6500, TPresenta = 6000, TPresentaPrimera = 9000, TEscribir = 75_000, TMarcador = 8000;
-    const int TEmparejarBase = 30_000, TEmparejarPorRespuesta = 10_000, TEmparejarMax = 100_000;
-    public const int TDesvelarPaso = 6500, TDesvelarFin = 2500;
-    const int TGracia = 1200;   // cuando ya han contestado todos, un respiro antes de seguir
-
-    // Puntos
-    const int PAcierto = 100, PEngano = 50, PTeConozco = 100;
+    const int TTitulo = 6500, TMarcador = 8000;
+    const int TGracia = 1200;   // cuando ya han acabado todos, un respiro antes de seguir
 
     static readonly string[] Paleta = ["#e8b84a", "#ef4444", "#22c55e", "#06b6d4", "#f472b6", "#a3e635", "#f97316", "#8b5cf6", "#4d96ff", "#14b8a6"];
     static readonly HashSet<string> Reacciones = ["😂", "😱", "👏", "🤔", "😍", "🙈"];
@@ -40,59 +32,44 @@ public sealed class Fiesta : IDisposable
         public bool Conectado = true;
         public DateTime Desde = DateTime.UtcNow;      // desde cuándo está (des)conectado
         public int Puntos;
-        public int Aciertos, Enganos, Respondidas;    // para los premios del podio
-        public long MsEscribir;                       // suma de lo que tarda en escribir
+        // para los premios del podio
+        public int Aciertos, Enganos, Respondidas, DuelosGanados, Disney;
+        public long MsEscribir;
+        public int Esperas;                           // duelos que le ha tocado mirar (impares)
         public DateTime UltReaccion;
+        public void Limpiar() { Puntos = 0; Aciertos = 0; Enganos = 0; Respondidas = 0; DuelosGanados = 0; Disney = 0; MsEscribir = 0; Esperas = 0; }
     }
-    static Channel<string> NuevoCanal() => Channel.CreateBounded<string>(new BoundedChannelOptions(200) { FullMode = BoundedChannelFullMode.DropOldest });
+    static Channel<string> NuevoCanal() => Channel.CreateBounded<string>(new BoundedChannelOptions(300) { FullMode = BoundedChannelFullMode.DropOldest });
 
-    record Pregunta(int Id, string Texto);
-
-    /// <summary>Una pregunta de «¿Quién ha dicho qué?».</summary>
-    class Ronda
-    {
-        public required int Num;            // 1, 2, …
-        public required string Texto;       // ya con {alguien} cambiado
-        public HashSet<int> Juegan = new(); // quién estaba al empezar a escribir
-        public long Inicio;                 // ms en que empieza a escribirse
-        public Dictionary<int, (string Texto, long Ms)> Respuestas = new();
-        public List<(string K, int Autor)> Orden = new();          // respuestas barajadas (K: clave opaca)
-        public Dictionary<int, Dictionary<string, int>> Votos = new();   // quién → (respuesta → autor que cree)
-        public HashSet<int> Listos = new();
-        public object? Resultado;           // lo que se desvela (calculado al cerrar el emparejado)
-        public Dictionary<int, int> Delta = new();
-        public bool NoCuenta;               // menos de 2 respuestas: no hay nada que emparejar
-    }
+    /// <summary>Una prueba del plan: tipo, cuál es de las de su tipo y cuántas hay.</summary>
+    record Prueba(string Tipo, int N, int De);
 
     readonly IServiceScopeFactory scopes;
     readonly ILogger<Fiesta> log;
-    readonly string rutaPreguntas;
+    readonly string seed;
     readonly Lock l = new();
     readonly List<Jugador> sala = new();
     readonly Timer reloj;
-    List<Pregunta>? preguntas;
 
     string fase = "sala";        // sala | gala
     string duracion = "normal";  // expres | normal
     int anfitrion;
     int gala;                    // número de gala (para el cliente)
-    List<string> plan = new();   // titulo, quien, quien…, podio
+    List<Prueba> plan = new();
     int iPlan;
-    string etapa = "";           // titulo | presenta | escribir | emparejar | desvelar | marcador | podio
+    string etapa = "";           // titulo | marcador | podio | las de cada prueba
     long hasta;                  // ms (hora del servidor) en que acaba la etapa; 0 = sin límite
-    long desde;                  // ms en que empezó (las animaciones de desvelar y podio van con este reloj)
+    long desde;                  // ms en que empezó (las animaciones van con este reloj)
     int nEtapa;                  // sube con cada etapa (el cliente lo usa para saber que ha cambiado)
-    Ronda? ronda;
-    int numRonda, totalRondas;
+    string cartel = "";          // lo que pone arriba: «Pregunta 2/3», «Duelo 1/2», «Disney 4/6», «Gran final»
     Dictionary<int, int> puntosAntes = new();
     object? podio;
-    readonly Queue<int> usadasGala = new();
 
     public Fiesta(IServiceScopeFactory scopes, IWebHostEnvironment env, ILogger<Fiesta> log)
     {
         this.scopes = scopes; this.log = log;
-        rutaPreguntas = Path.Combine(env.ContentRootPath, "Seed", "fiesta-quien.json");
-        reloj = new Timer(_ => Tic(), null, 500, 400);
+        seed = Path.Combine(env.ContentRootPath, "Seed");
+        reloj = new Timer(_ => Tic(), null, 500, 300);
     }
     public void Dispose() => reloj.Dispose();
 
@@ -155,6 +132,7 @@ public sealed class Fiesta : IDisposable
             if (j == null || !j.Conectado) return;
             j.Conectado = false; j.Desde = DateTime.UtcNow;
             CambiaAnfitrionSiHaceFalta();
+            AlDesconectar();
             Difundir();
         }
     });
@@ -169,6 +147,7 @@ public sealed class Fiesta : IDisposable
             if (fase == "sala") { sala.Remove(j); j.Canal.Writer.TryComplete(); }
             else { j.Conectado = false; j.Desde = DateTime.UtcNow; j.Canal.Writer.TryComplete(); }
             CambiaAnfitrionSiHaceFalta();
+            AlDesconectar();
             Difundir();
         }
     }
@@ -180,6 +159,18 @@ public sealed class Fiesta : IDisposable
         if (!SinAnfitrionActivo()) return;
         var otro = sala.FirstOrDefault(x => x.Conectado);
         if (otro != null) anfitrion = otro.Id;
+    }
+
+    /// <summary>Alguien se ha ido: si era al único que se esperaba, la etapa no se queda colgada.</summary>
+    void AlDesconectar()
+    {
+        if (fase != "gala") return;
+        switch (etapa)
+        {
+            case "escribir" or "emparejar": QuienComprobarTodos(); break;
+            case "duelo": DueloComprobarTodos(); break;
+            case "disney" or "final" or "final-apuesta": DisneyComprobarTodos(); break;
+        }
     }
 
     // ---------- Reloj ----------
@@ -216,29 +207,36 @@ public sealed class Fiesta : IDisposable
     }
 
     /// <summary>Acorta la etapa si ya han acabado todos (con un respiro).</summary>
-    void AcortarSiTodos(bool todos)
+    void AcortarSiTodos(bool todos, int gracia = TGracia)
     {
         if (!todos) return;
-        var pronto = Ahora + TGracia;
+        var pronto = Ahora + gracia;
         if (hasta == 0 || hasta > pronto) hasta = pronto;
     }
 
     IEnumerable<Jugador> Conectados => sala.Where(j => j.Conectado);
+    Jugador? J(int id) => sala.FirstOrDefault(j => j.Id == id);
 
     // ---------- La gala ----------
+    /// <summary>
+    /// Exprés (≈10 min): 2 preguntas, 1 duelo, Disney (4) y final. Normal (≈20 min): 3 preguntas, 2 duelos, Disney (6) y final.
+    /// Las pruebas se alternan para que no haya dos iguales seguidas.
+    /// </summary>
+    static List<Prueba> Plan(string duracion) => duracion == "expres"
+        ? [new("titulo", 1, 1), new("quien", 1, 2), new("duelo", 1, 1), new("disney", 1, 1), new("quien", 2, 2), new("final", 1, 1), new("podio", 1, 1)]
+        : [new("titulo", 1, 1), new("quien", 1, 3), new("duelo", 1, 2), new("quien", 2, 3), new("disney", 1, 1), new("duelo", 2, 2), new("quien", 3, 3), new("final", 1, 1), new("podio", 1, 1)];
+
     void Empezar()
     {
-        var n = Conectados.Count();
-        totalRondas = duracion == "expres" ? 3 : 5;
-        plan = ["titulo", .. Enumerable.Repeat("quien", totalRondas), "podio"];
-        iPlan = -1; numRonda = 0; ronda = null; podio = null; gala++;
-        foreach (var j in sala) { j.Puntos = 0; j.Aciertos = 0; j.Enganos = 0; j.Respondidas = 0; j.MsEscribir = 0; }
+        plan = Plan(duracion);
+        iPlan = -1; podio = null; gala++;
         // Quien se había ido antes de empezar, fuera
         sala.RemoveAll(j => !j.Conectado);
+        foreach (var j in sala) j.Limpiar();
         puntosAntes = sala.ToDictionary(j => j.Id, _ => 0);
-        usadasGala.Clear();
+        NuevaGalaQuien(); NuevaGalaDuelo(); NuevaGalaDisney();
         fase = "gala";
-        log.LogInformation("Fiesta: empieza la gala {Gala} con {N} jugadores", gala, n);
+        log.LogInformation("Fiesta: empieza la gala {Gala} ({Duracion}) con {N} jugadores", gala, duracion, sala.Count);
         SiguientePaso();
     }
 
@@ -246,16 +244,23 @@ public sealed class Fiesta : IDisposable
     {
         iPlan++;
         if (iPlan >= plan.Count) { VolverASala(); return; }
-        switch (plan[iPlan])
+        var p = plan[iPlan];
+        switch (p.Tipo)
         {
-            case "titulo": Etapa("titulo", TTitulo); break;
-            case "quien":
-                numRonda++;
-                ronda = new Ronda { Num = numRonda, Texto = ElegirPregunta() };
-                Etapa("presenta", numRonda == 1 ? TPresentaPrimera : TPresenta);
-                break;
-            case "podio": Podio(); break;
+            case "titulo": cartel = ""; Etapa("titulo", TTitulo); break;
+            case "quien": cartel = $"Pregunta {p.N}/{p.De}"; EmpezarQuien(p); break;
+            case "duelo": cartel = $"Duelo {p.N}/{p.De}"; EmpezarDuelo(p); break;
+            case "disney": EmpezarDisney(); break;
+            case "final": cartel = "Gran final"; EmpezarFinal(); break;
+            case "podio": cartel = ""; Podio(); break;
         }
+    }
+
+    /// <summary>Se ha acabado una prueba: marcador (o, si ya toca, el podio).</summary>
+    void FinPrueba()
+    {
+        if (iPlan + 1 < plan.Count && plan[iPlan + 1].Tipo == "podio") SiguientePaso();
+        else Etapa("marcador", TMarcador);
     }
 
     /// <summary>La etapa actual se ha acabado (por tiempo, porque han terminado todos o porque el anfitrión la salta).</summary>
@@ -264,75 +269,18 @@ public sealed class Fiesta : IDisposable
         switch (etapa)
         {
             case "titulo": SiguientePaso(); break;
-            case "presenta":
-                ronda!.Juegan = Conectados.Select(j => j.Id).ToHashSet();
-                ronda.Inicio = Ahora;
-                Etapa("escribir", TEscribir);
-                break;
-            case "escribir":
-                Barajar();
-                if (ronda!.NoCuenta) { CerrarRonda(); break; }
-                Etapa("emparejar", Math.Min(TEmparejarMax, TEmparejarBase + TEmparejarPorRespuesta * ronda.Orden.Count));
-                break;
-            case "emparejar":
-                CerrarRonda();
-                break;
-            case "desvelar":
-                if (iPlan + 1 < plan.Count && plan[iPlan + 1] == "podio") SiguientePaso();
-                else Etapa("marcador", TMarcador);
-                break;
             case "marcador":
                 puntosAntes = sala.ToDictionary(j => j.Id, j => j.Puntos);
                 SiguientePaso();
                 break;
             case "podio": break;
+            case "presenta" or "escribir" or "emparejar" or "desvelar": AvanzarQuien(); break;
+            case "ruleta" or "duelo" or "resultado": AvanzarDuelo(); break;
+            default: AvanzarDisney(); break;   // disney-intro, disney, disney-sol, final-*
         }
     }
 
-    void Barajar()
-    {
-        var r = ronda!;
-        r.Orden = r.Respuestas.Select(kv => (K: Convert.ToHexString(Guid.NewGuid().ToByteArray())[..8], Autor: kv.Key))
-            .OrderBy(_ => Random.Shared.Next()).ToList();
-        r.NoCuenta = r.Orden.Count < 2;
-    }
-
-    /// <summary>Corrige el emparejado, reparte puntos y prepara lo que se desvela.</summary>
-    void CerrarRonda()
-    {
-        var r = ronda!;
-        var delta = sala.ToDictionary(j => j.Id, _ => 0);
-        var aciertosDe = sala.ToDictionary(j => j.Id, _ => 0);
-        var desvelar = new List<object>();
-        foreach (var (k, autor) in r.Orden)
-        {
-            var votos = new List<object>();
-            int pillado = 0, engano = 0;
-            foreach (var (quien, v) in r.Votos)
-            {
-                if (quien == autor || !v.TryGetValue(k, out var dijo)) continue;
-                var bien = dijo == autor;
-                votos.Add(new { de = quien, dijo, bien });
-                if (bien) { pillado++; delta[quien] += PAcierto; aciertosDe[quien]++; }
-                else engano++;
-            }
-            delta[autor] = delta.GetValueOrDefault(autor) + engano * PEngano;
-            var a = sala.FirstOrDefault(j => j.Id == autor);
-            if (a != null) a.Enganos += engano;
-            desvelar.Add(new { k, texto = r.Respuestas[autor].Texto, autor, votos, pillado, engano, puntosAutor = engano * PEngano });
-        }
-        // ¡Te conozco!: todas bien (si había al menos dos que emparejar)
-        var conozco = new List<int>();
-        foreach (var (quien, n) in aciertosDe)
-        {
-            var aEmparejar = r.Orden.Count(o => o.Autor != quien);
-            if (aEmparejar >= 2 && n == aEmparejar) { delta[quien] += PTeConozco; conozco.Add(quien); }
-        }
-        foreach (var j in sala) { j.Puntos += delta.GetValueOrDefault(j.Id); j.Aciertos += aciertosDe.GetValueOrDefault(j.Id); }
-        r.Delta = delta;
-        r.Resultado = new { respuestas = desvelar, conozco, delta };
-        Etapa("desvelar", r.NoCuenta ? 3500 : TDesvelarFin + TDesvelarPaso * r.Orden.Count);
-    }
+    void Sumar(int id, int puntos) { var j = J(id); if (j != null) j.Puntos += puntos; }
 
     void Podio()
     {
@@ -343,10 +291,12 @@ public sealed class Fiesta : IDisposable
             return c.Count > 0 && f(c[0]) > 0 && (c.Count == 1 || f(c[0]) > f(c[1])) ? c[0].Id : null;
         }
         var premios = new List<object>();
-        if (Mejor(j => j.Aciertos) is int conoce) premios.Add(new { id = conoce, emoji = "🎯", titulo = "Te conozco", texto = $"{sala.First(j => j.Id == conoce).Aciertos} aciertos emparejando" });
-        if (Mejor(j => j.Enganos) is int misterio) premios.Add(new { id = misterio, emoji = "🎭", titulo = "Imprevisible", texto = $"Despistó {sala.First(j => j.Id == misterio).Enganos} veces" });
-        if (Mejor(j => j.Respondidas > 0 ? 1e9 / Math.Max(1, j.MsEscribir / j.Respondidas) : 0, j => j.Respondidas >= Math.Max(1, totalRondas - 1)) is int rayo)
-            premios.Add(new { id = rayo, emoji = "⚡", titulo = "Dedos de rayo", texto = "El que antes escribe" });
+        if (Mejor(j => j.Aciertos) is int conoce) premios.Add(new { id = conoce, emoji = "🎯", titulo = "Te conozco", texto = $"{J(conoce)!.Aciertos} aciertos emparejando" });
+        if (Mejor(j => j.Enganos) is int misterio) premios.Add(new { id = misterio, emoji = "🎭", titulo = "Imprevisible", texto = $"Despistó {J(misterio)!.Enganos} veces" });
+        if (Mejor(j => j.DuelosGanados) is int duelista) premios.Add(new { id = duelista, emoji = "⚔️", titulo = "Rey de los duelos", texto = $"{J(duelista)!.DuelosGanados} duelos ganados" });
+        if (Mejor(j => j.Disney) is int disney) premios.Add(new { id = disney, emoji = "🏰", titulo = "Corazón Disney", texto = $"{J(disney)!.Disney} aciertos Disney" });
+        if (premios.Count < 3 && Mejor(j => j.Respondidas > 0 ? 1e9 / Math.Max(1, j.MsEscribir / j.Respondidas) : 0, j => j.Respondidas >= 2) is int rayo)
+            premios.Add(new { id = rayo, emoji = "⚡", titulo = "Dedos de rayo", texto = "Quien antes escribe" });
         var max = orden.FirstOrDefault()?.Puntos ?? 0;
         var ganadores = orden.Where(j => j.Puntos == max && max > 0).Select(j => j.Id).ToList();
         podio = new { ranking = orden.Select(j => new { id = j.Id, puntos = j.Puntos }), ganadores, premios };
@@ -366,7 +316,7 @@ public sealed class Fiesta : IDisposable
             var db = s.ServiceProvider.GetRequiredService<AppDb>();
             foreach (var id in ids) await m.Actividad(id);
             // Historial de galas (las últimas 50) para Récords
-            var c = await db.Configs.FindAsync("fiesta:galas");
+            var c = await db.Configs.FindAsync(ClaveGalas);
             var lista = c == null ? new JsonArray() : (JsonNode.Parse(c.Valor) as JsonArray ?? new JsonArray());
             lista.Insert(0, new JsonObject
             {
@@ -375,7 +325,7 @@ public sealed class Fiesta : IDisposable
                 ["r"] = new JsonArray(ranking.Select(r => (JsonNode)new JsonArray(r.Id, r.Puntos)).ToArray()),
             });
             while (lista.Count > 50) lista.RemoveAt(lista.Count - 1);
-            if (c == null) db.Configs.Add(new Config { Clave = "fiesta:galas", Valor = lista.ToJsonString() }); else c.Valor = lista.ToJsonString();
+            if (c == null) db.Configs.Add(new Config { Clave = ClaveGalas, Valor = lista.ToJsonString() }); else c.Valor = lista.ToJsonString();
             await db.SaveChangesAsync();
             foreach (var g in ganadores)
             {
@@ -387,67 +337,79 @@ public sealed class Fiesta : IDisposable
         catch (Exception e) { log.LogWarning(e, "Fiesta: no se pudo guardar la gala"); }
     }
 
+    public const string ClaveGalas = "fiesta:galas";
+    public record Gala(DateTime Fecha, List<int> Ganadores, List<(int Id, int Puntos)> Ranking);
+
+    /// <summary>Historial de galas (para Récords).</summary>
+    public static List<Gala> LeerGalas(string? valor)
+    {
+        var res = new List<Gala>();
+        if (string.IsNullOrEmpty(valor)) return res;
+        try
+        {
+            foreach (var g in JsonNode.Parse(valor)!.AsArray())
+            {
+                if (g == null) continue;
+                var f = DateTime.TryParse(g["f"]?.GetValue<string>(), out var d) ? d : DateTime.MinValue;
+                var gan = g["g"]!.AsArray().Select(x => x!.GetValue<int>()).ToList();
+                var rk = g["r"]!.AsArray().Select(x => (x![0]!.GetValue<int>(), x[1]!.GetValue<int>())).ToList();
+                res.Add(new Gala(f, gan, rk));
+            }
+        }
+        catch { }
+        return res;
+    }
+
     void VolverASala()
     {
-        fase = "sala"; etapa = ""; hasta = 0; ronda = null; podio = null; plan = new(); nEtapa++;
+        fase = "sala"; etapa = ""; hasta = 0; podio = null; plan = new(); nEtapa++; cartel = "";
+        ronda = null; duelo = null; disney = null; final = null;
         sala.RemoveAll(j => { if (j.Conectado) return false; j.Canal.Writer.TryComplete(); return true; });
-        foreach (var j in sala) j.Puntos = 0;
+        foreach (var j in sala) j.Limpiar();
         CambiaAnfitrionSiHaceFalta();
     }
 
-    // ---------- Preguntas ----------
-    List<Pregunta> Preguntas()
+    // ---------- Bancos de preguntas (sin repetir hasta agotarlas) ----------
+    readonly Dictionary<string, HashSet<int>> usadas = new();
+
+    /// <summary>Elige n ids de «todos» que no hayan salido (las usadas se guardan en Config).</summary>
+    List<int> ElegirSinRepetir(string banco, IReadOnlyCollection<int> todos, int n, Func<int, bool>? valido = null)
     {
-        if (preguntas != null) return preguntas;
-        try
-        {
-            using var doc = JsonDocument.Parse(File.ReadAllText(rutaPreguntas));
-            preguntas = doc.RootElement.EnumerateArray().Select(e => new Pregunta(e.GetProperty("id").GetInt32(), e.GetProperty("t").GetString()!)).ToList();
-        }
-        catch (Exception e) { log.LogError(e, "Fiesta: no se pudieron leer las preguntas"); preguntas = [new(0, "¿Qué es lo primero que harías si fueras invisible un día?")]; }
-        return preguntas;
+        if (!usadas.TryGetValue(banco, out var us)) usadas[banco] = us = LeerUsadas(banco);
+        var pool = todos.Where(i => valido?.Invoke(i) ?? true).ToList();
+        var libres = pool.Where(i => !us.Contains(i)).ToList();
+        if (libres.Count < n) { us.ExceptWith(pool); libres = pool; }
+        var elegidos = libres.OrderBy(_ => Random.Shared.Next()).Take(n).ToList();
+        us.UnionWith(elegidos);
+        var copia = us.ToList();
+        _ = Task.Run(() => GuardarUsadas(banco, copia));
+        return elegidos;
     }
 
-    HashSet<int>? usadas;   // preguntas ya salidas (se leen una vez y se guardan al cambiar)
+    static string ClaveUsadas(string banco) => banco == "quien" ? "fiesta:usadas" : $"fiesta:usadas:{banco}";
 
-    /// <summary>Una pregunta que no haya salido hace poco (las usadas se guardan en Config["fiesta:usadas"]).</summary>
-    string ElegirPregunta()
-    {
-        var todas = Preguntas();
-        usadas ??= LeerUsadas();
-        var libres = todas.Where(p => !usadas.Contains(p.Id) && !usadasGala.Contains(p.Id)).ToList();
-        if (libres.Count == 0) { usadas.Clear(); libres = todas.Where(p => !usadasGala.Contains(p.Id)).ToList(); }
-        if (libres.Count == 0) libres = todas;
-        var p = libres[Random.Shared.Next(libres.Count)];
-        usadasGala.Enqueue(p.Id);
-        usadas.Add(p.Id);
-        var copia = usadas.ToList();
-        _ = Task.Run(() => GuardarUsadas(copia));
-        var nombres = Conectados.Select(j => j.Nombre).ToList();
-        return p.Texto.Replace("{alguien}", nombres.Count > 0 ? nombres[Random.Shared.Next(nombres.Count)] : "Briska");
-    }
-
-    HashSet<int> LeerUsadas()
+    HashSet<int> LeerUsadas(string banco)
     {
         try
         {
             using var s = scopes.CreateScope();
             var db = s.ServiceProvider.GetRequiredService<AppDb>();
-            var c = db.Configs.Find("fiesta:usadas");
+            var c = db.Configs.Find(ClaveUsadas(banco));
             return c == null ? new() : JsonSerializer.Deserialize<HashSet<int>>(c.Valor) ?? new();
         }
         catch { return new(); }
     }
 
-    async Task GuardarUsadas(List<int> usadas)
+    async Task GuardarUsadas(string banco, List<int> ids)
     {
         try
         {
             using var s = scopes.CreateScope();
             var db = s.ServiceProvider.GetRequiredService<AppDb>();
-            var c = await db.Configs.FindAsync("fiesta:usadas");
-            var v = JsonSerializer.Serialize(usadas);
-            if (c == null) db.Configs.Add(new Config { Clave = "fiesta:usadas", Valor = v }); else c.Valor = v;
+            var clave = ClaveUsadas(banco);
+            var c = await db.Configs.FindAsync(clave);
+            var v = JsonSerializer.Serialize(ids);
+            if (c == null) db.Configs.Add(new Config { Clave = clave, Valor = v }); else c.Valor = v;
             await db.SaveChangesAsync();
         }
         catch (Exception e) { log.LogWarning("Fiesta: no se pudieron guardar las preguntas usadas: {Msg}", e.Message); }
@@ -459,7 +421,7 @@ public sealed class Fiesta : IDisposable
         var tipo = m["tipo"]?.GetValue<string>() ?? "";
         lock (l)
         {
-            var yo = sala.FirstOrDefault(j => j.Id == id);
+            var yo = J(id);
             if (yo == null) return;
             yo.Visto = DateTime.UtcNow;
             var esAnfitrion = id == anfitrion;
@@ -486,36 +448,6 @@ public sealed class Fiesta : IDisposable
                     if (!esAnfitrion || fase != "gala" || etapa != "podio") return;
                     VolverASala();
                     break;
-                case "respuesta":
-                {
-                    if (fase != "gala" || etapa != "escribir" || ronda == null || !ronda.Juegan.Contains(id)) return;
-                    var t = Limpia(m["texto"]?.GetValue<string>());
-                    if (t.Length == 0) { ronda.Respuestas.Remove(id); break; }
-                    var primera = !ronda.Respuestas.ContainsKey(id);
-                    var ms = Ahora - ronda.Inicio;
-                    ronda.Respuestas[id] = (t, primera ? ms : ronda.Respuestas[id].Ms);
-                    if (primera) { yo.Respondidas++; yo.MsEscribir += ms; }
-                    AcortarSiTodos(ronda.Juegan.Where(j => sala.Any(x => x.Id == j && x.Conectado)).All(ronda.Respuestas.ContainsKey));
-                    break;
-                }
-                case "emparejar":
-                {
-                    if (fase != "gala" || etapa != "emparejar" || ronda == null) return;
-                    var votos = new Dictionary<string, int>();
-                    var autores = ronda.Orden.Where(o => o.Autor != id).ToDictionary(o => o.K, o => o.Autor);
-                    var usados = new HashSet<int>();
-                    if (m["votos"] is JsonObject vs)
-                        foreach (var (k, v) in vs)
-                        {
-                            if (!autores.ContainsKey(k) || v == null || !int.TryParse(v.ToString(), out var quien)) continue;
-                            if (quien == id || !autores.ContainsValue(quien) || !usados.Add(quien)) continue;
-                            votos[k] = quien;
-                        }
-                    ronda.Votos[id] = votos;
-                    if (m["listo"]?.GetValue<bool>() == true) ronda.Listos.Add(id); else ronda.Listos.Remove(id);
-                    AcortarSiTodos(Conectados.All(j => ronda.Listos.Contains(j.Id) || ronda.Orden.All(o => o.Autor == j.Id)));
-                    break;
-                }
                 case "reaccion":
                 {
                     var e = m["e"]?.GetValue<string>() ?? "";
@@ -524,17 +456,21 @@ public sealed class Fiesta : IDisposable
                     Evento(new { tipo = "reaccion", de = id, e });
                     return;
                 }
-                default: return;
+                default:
+                    if (fase != "gala") return;
+                    // Mensajes de cada prueba; devuelven false si no hay que repintar a todos
+                    var repinta = tipo switch
+                    {
+                        "respuesta" or "emparejar" => RecibirQuien(yo, tipo, m),
+                        "marca" or "progreso" or "apuesta" => RecibirDuelo(yo, tipo, m),
+                        "disney" or "apuesta-final" => RecibirDisney(yo, tipo, m),
+                        _ => false,
+                    };
+                    if (!repinta) return;
+                    break;
             }
             Difundir();
         }
-    }
-
-    static string Limpia(string? t)
-    {
-        t = new string((t ?? "").Where(c => !char.IsControl(c)).ToArray());
-        t = System.Text.RegularExpressions.Regex.Replace(t, @"\s+", " ").Trim();
-        return t.Length > LargoRespuesta ? t[..LargoRespuesta].TrimEnd() : t;
     }
 
     // ---------- Envío ----------
@@ -543,44 +479,20 @@ public sealed class Fiesta : IDisposable
 
     void Difundir() { foreach (var j in sala) Enviar(j, Vista(j)); }
 
-    /// <summary>Lo que ve cada uno: nunca las respuestas de otros con su autor antes de desvelarlas.</summary>
+    /// <summary>Lo que ve cada uno (nunca lo que aún no debe saber: autores, respuesta buena…).</summary>
     object Vista(Jugador yo)
     {
-        object? r = null;
-        if (fase == "gala" && ronda != null && etapa is "presenta" or "escribir" or "emparejar" or "desvelar")
-        {
-            var juego = ronda.Juegan.Contains(yo.Id);
-            r = etapa switch
-            {
-                "presenta" => new { num = ronda.Num, total = totalRondas, pregunta = ronda.Texto },
-                "escribir" => new
-                {
-                    num = ronda.Num, total = totalRondas, pregunta = ronda.Texto, juego,
-                    mia = ronda.Respuestas.TryGetValue(yo.Id, out var mia) ? mia.Texto : null,
-                    hechos = ronda.Respuestas.Keys, juegan = ronda.Juegan,
-                },
-                "emparejar" => new
-                {
-                    num = ronda.Num, total = totalRondas, pregunta = ronda.Texto,
-                    mia = ronda.Respuestas.TryGetValue(yo.Id, out var mia2) ? mia2.Texto : null,
-                    respuestas = ronda.Orden.Where(o => o.Autor != yo.Id).Select(o => new { k = o.K, texto = ronda.Respuestas[o.Autor].Texto }),
-                    candidatos = ronda.Orden.Where(o => o.Autor != yo.Id).Select(o => o.Autor).OrderBy(x => x),
-                    misVotos = ronda.Votos.GetValueOrDefault(yo.Id) ?? new(),
-                    listos = ronda.Listos,
-                    // los que tienen algo que emparejar (para la lista de «ya está»)
-                    emparejan = sala.Where(j => j.Conectado && ronda.Orden.Any(o => o.Autor != j.Id)).Select(j => j.Id),
-                },
-                _ => new { num = ronda.Num, total = totalRondas, pregunta = ronda.Texto, noCuenta = ronda.NoCuenta, paso = TDesvelarPaso, fin = TDesvelarFin, resultado = ronda.Resultado },
-            };
-        }
+        var enGala = fase == "gala";
         return new
         {
             tipo = "estado", ahora = Ahora, yo = yo.Id, anfitrion, fase, duracion, gala, min = Min, max = Max,
             jugadores = sala.Select(j => new { id = j.Id, nombre = j.Nombre, color = j.Color, puntos = j.Puntos, conectado = j.Conectado }),
-            etapa = new { tipo = etapa, n = nEtapa, desde, hasta, ronda = numRonda, rondas = totalRondas },
-            // durante el desvelado y el marcador, los puntos de antes de la ronda (para no destripar el resultado)
-            antes = etapa is "desvelar" or "marcador" ? puntosAntes : null,
-            ronda = r,
+            etapa = new { tipo = etapa, n = nEtapa, desde, hasta, cartel },
+            // durante el desvelado y el marcador, los puntos de antes (para no destripar el resultado y animar el cambio)
+            antes = enGala && etapa is "desvelar" or "marcador" ? puntosAntes : null,
+            ronda = enGala ? VistaQuien(yo) : null,
+            duelo = enGala ? VistaDuelo(yo) : null,
+            disney = enGala ? VistaDisney(yo) : null,
             podio = etapa == "podio" ? podio : null,
         };
     }

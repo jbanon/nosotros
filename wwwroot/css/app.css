@@ -2121,7 +2121,7 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .fi-ava.grande { width: 54px; height: 54px; font-size: 1.45rem; border-width: 3px; }
 .fi-ava.enorme { width: 96px; height: 96px; font-size: 2.6rem; border-width: 4px; }
 .fi-ava.fuera { filter: grayscale(1); opacity: .45; }
-.fi-ava.vacio { background: transparent; border: 2px dashed rgba(255, 255, 255, .45); box-shadow: none; color: rgba(255, 255, 255, .6); }
+.fi-ava.vacio { padding: 0; background: transparent; border: 2px dashed rgba(255, 255, 255, .45); box-shadow: none; color: rgba(255, 255, 255, .6); }
 
 /* Botones */
 .fi-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 22px; border: 0; border-radius: 999px; cursor: pointer; text-decoration: none;
@@ -2200,7 +2200,9 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .fi-resp.pum .fi-hueco { animation: fi-pop .4s both; }
 .fi-letra { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 8px; background: rgba(252, 211, 77, .2); color: #fde68a; font-weight: 900; font-size: .85rem; }
 .fi-resp-txt { flex: 1; min-width: 0; font-weight: 800; font-size: 1.04rem; line-height: 1.3; overflow-wrap: anywhere; }
-.fi-hueco { flex: none; }
+.fi-hueco { flex: none; display: flex; align-items: center; height: 36px; }
+.fi-hueco .fi-ava { height: 34px; width: 34px; }
+.fi-respuestas li { margin: 0; padding: 0; }
 .fi-emparejar.cerrado .fi-resp { cursor: default; border-color: transparent; }
 .fi-mia { margin: 8px 0 0; text-align: center; font-size: .85rem; opacity: .7; font-style: italic; overflow-wrap: anywhere; }
 .fi-bandeja { position: sticky; bottom: 0; z-index: 3; margin: 14px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0;
@@ -2305,3 +2307,167 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .fi-focos i { animation: none; } .fi-cartel::after { animation: none; } }
 .jg-fiesta .jg-vista { background: radial-gradient(120% 90% at 50% 0%, #7c3aed, #2e1065 70%); overflow: hidden; }
 .jg-fiesta .jg-vista img { width: 118%; margin-top: 10%; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .4)); }
+
+/* Fiesta · ruleta de duelos */
+.fi-ruleta-esc { text-align: center; }
+.fi-rueda-caja { position: relative; width: 230px; height: 230px; margin: 6px auto 10px; }
+.fi-rueda-flecha { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); z-index: 2; font-size: 1.6rem; color: #fde68a; text-shadow: 0 2px 6px rgba(0, 0, 0, .6); }
+.fi-rueda { --n: 5; position: absolute; inset: 0; border-radius: 50%; transition: transform 4s cubic-bezier(.12, .7, .14, 1);
+  background: conic-gradient(#7c3aed 0 20%, #db2777 0 40%, #f59e0b 0 60%, #0ea5e9 0 80%, #16a34a 0);
+  box-shadow: 0 0 0 6px #fcd34d, 0 0 0 10px #3b0f6e, 0 0 40px rgba(252, 211, 77, .45); }
+.fi-rueda span { position: absolute; inset: 0; transform: rotate(calc(360deg / var(--n) * (var(--k) + .5))); }
+.fi-rueda i { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 2.1rem; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .5)); }
+.fi-rueda-centro { position: absolute; inset: 72px; border-radius: 50%; background: radial-gradient(#4c1d95, #1e0b3d); border: 4px solid #fcd34d; overflow: hidden; display: grid; place-items: center; z-index: 1; }
+.fi-rueda-centro img { width: 130%; margin-top: 30%; }
+.fi-sale { opacity: 0; transform: translateY(14px) scale(.96); transition: opacity .5s, transform .5s cubic-bezier(.2, 1.4, .4, 1); pointer-events: none; }
+.fi-sale.ver { opacity: 1; transform: none; pointer-events: auto; }
+.fi-sale-nombre { margin: 4px 0; font-size: 1.6rem; font-weight: 900; color: #fde68a; text-shadow: 0 0 18px rgba(252, 211, 77, .6); }
+.fi-efecto { display: inline-block; margin: 4px 0 8px; padding: 6px 14px; border-radius: 999px; background: linear-gradient(90deg, #db2777, #f59e0b); font-weight: 900; font-size: .9rem; animation: fi-late .6s ease-in-out infinite alternate; }
+.fi-reglas-duelo { margin: 6px 0 12px; font-size: .92rem; line-height: 1.4; opacity: .9; }
+.fi-parejas { display: grid; gap: 8px; }
+.fi-pareja { display: grid; grid-template-columns: auto 1fr auto 1fr auto; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 16px; background: rgba(255, 255, 255, .08); }
+.fi-pareja b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .92rem; }
+.fi-pareja b:first-of-type { text-align: left; } .fi-pareja b:last-of-type { text-align: right; }
+.fi-pareja i, .fi-vivo-pareja > i, .fi-apuesta > i { font-style: normal; font-weight: 900; color: #fde68a; font-size: .85rem; }
+.fi-pareja.mia { background: rgba(252, 211, 77, .16); box-shadow: inset 0 0 0 2px rgba(252, 211, 77, .5); }
+.fi-tu-duelo { margin: 12px 0 8px; font-weight: 800; }
+.fi-tu-duelo b { color: #fde68a; }
+.fi-apuesta { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 8px 0; padding: 8px; border-radius: 16px; background: rgba(0, 0, 0, .22); flex-wrap: wrap; }
+.fi-apuesta small { width: 100%; opacity: .7; font-size: .75rem; }
+.fi-apuesta button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 4px; border-radius: 999px; border: 2px solid transparent; background: rgba(255, 255, 255, .12); color: #fff; font: inherit; cursor: pointer; }
+.fi-apuesta button.elegida { border-color: #fcd34d; background: rgba(252, 211, 77, .22); box-shadow: 0 0 14px rgba(252, 211, 77, .4); }
+
+/* Fiesta · duelo en juego */
+.fi-duelo-esc { position: relative; }
+.fi-duelo-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.fi-dc { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.fi-dc:last-child { flex-direction: row-reverse; text-align: right; }
+.fi-dc > span { display: flex; flex-direction: column; min-width: 0; }
+.fi-dc small { font-size: .72rem; opacity: .75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fi-dc b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.fi-dc.yo b { color: #fde68a; }
+.fi-dc-vs { font-size: 1.6rem; }
+.fi-barra-tiempo { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .12); overflow: hidden; margin-bottom: 12px; }
+.fi-barra-tiempo i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #fcd34d, #f59e0b); border-radius: 4px; }
+.fi-barra-tiempo i.urge { background: linear-gradient(90deg, #f87171, #dc2626); }
+.fi-cuenta { position: absolute; inset: 50px 0 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 22px;
+  background: rgba(18, 8, 46, .88); backdrop-filter: blur(4px); min-height: 300px; }
+.fi-cuenta[hidden] { display: none; }
+.fi-cuenta span { font-size: 6rem; font-weight: 900; color: #fde68a; text-shadow: 0 0 30px rgba(252, 211, 77, .7); line-height: 1; animation: fi-pop .5s both; }
+.fi-cuenta small { font-weight: 900; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+.fi-hecho-duelo { position: absolute; inset: 50px 0 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;
+  border-radius: 22px; background: rgba(18, 8, 46, .9); backdrop-filter: blur(4px); animation: fi-aparece .4s both; }
+.fi-hecho-duelo[hidden] { display: none; }
+
+/* Fiesta · mirando un duelo */
+.fi-mirar { text-align: center; }
+.fi-vivo { display: grid; gap: 10px; margin: 8px 0 14px; }
+.fi-vivo-pareja { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 12px 10px; border-radius: 18px; background: rgba(255, 255, 255, .08); }
+.fi-vivo-lado { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.fi-vivo-lado b { font-size: .9rem; }
+.fi-vivo-lado span { font-weight: 900; color: #fde68a; font-variant-numeric: tabular-nums; }
+
+/* Fiesta · resultado del duelo */
+.fi-resultado { text-align: center; }
+.fi-res-parejas { display: grid; gap: 12px; margin-top: 8px; }
+.fi-res-pareja { padding: 12px; border-radius: 20px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .12); opacity: 0; transform: translateY(16px) scale(.95); transition: opacity .4s, transform .5s cubic-bezier(.2, 1.4, .4, 1); }
+.fi-res-pareja.ver { opacity: 1; transform: none; }
+.fi-res-lado { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 14px; text-align: left; }
+.fi-res-lado span { font-weight: 900; font-variant-numeric: tabular-nums; }
+.fi-res-lado em { font-style: normal; font-weight: 900; color: #3b1a02; background: #fcd34d; border-radius: 999px; padding: 1px 8px; font-size: .8rem; }
+.fi-res-lado.gana { background: rgba(252, 211, 77, .16); box-shadow: inset 0 0 0 2px rgba(252, 211, 77, .55); }
+.fi-res-txt { margin: 8px 0 0; font-weight: 900; }
+.fi-res-apuestas { margin: 6px 0 0; font-size: .85rem; opacity: .9; line-height: 1.5; }
+.fi-res-apuestas b { color: #86efac; }
+
+/* Fiesta · Disney */
+.fi-disney .fi-tarjeta { margin-bottom: 14px; }
+.fi-tarjeta.entra-ya { animation: fi-volteo .5s cubic-bezier(.2, 1.2, .4, 1) both; }
+.fi-opciones { display: grid; gap: 10px; }
+.fi-op { --oc: #3b82f6; position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 10px 14px; border: 0; border-radius: 16px; cursor: pointer; text-align: left;
+  font: inherit; font-weight: 900; font-size: 1.05rem; color: #fff; background: var(--oc); box-shadow: 0 5px 0 color-mix(in srgb, var(--oc) 60%, #000); transition: transform .08s, opacity .3s, filter .3s; }
+.fi-op:active { transform: translateY(3px); box-shadow: 0 2px 0 color-mix(in srgb, var(--oc) 60%, #000); }
+.fi-op > span { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 10px; background: rgba(0, 0, 0, .2); font-size: 1rem; }
+.fi-op em { flex: 1; font-style: normal; }
+.fi-disney.respondida .fi-op { cursor: default; }
+.fi-disney.respondida .fi-op:not(.mia) { opacity: .35; filter: grayscale(.5); }
+.fi-op.mia { box-shadow: 0 0 0 4px #fff, 0 0 24px var(--oc); transform: scale(1.02); }
+.fi-disney.sol .fi-op { cursor: default; }
+.fi-op.otra { opacity: .35; filter: grayscale(.6); }
+.fi-op.buena { background: #16a34a; box-shadow: 0 0 0 4px #bbf7d0, 0 0 30px rgba(34, 197, 94, .6); animation: fi-pop .5s both; }
+.fi-op.mala { background: #7f1d1d; box-shadow: inset 0 0 0 3px #f87171; }
+.fi-op-quien { display: flex; gap: 3px; flex-wrap: wrap; justify-content: flex-end; max-width: 45%; }
+.fi-op-quien .fi-ava { width: 26px; height: 26px; font-size: .75rem; }
+.fi-veredicto-disney { margin: 16px 0 0; text-align: center; font-weight: 900; font-size: 1.2rem; }
+.fi-veredicto-disney.bien b { color: #fde68a; font-size: 1.5rem; }
+
+/* Fiesta · gran final */
+.fi-mini-ranking { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 6px; text-align: left; }
+.fi-mini-ranking li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; background: rgba(255, 255, 255, .07); animation: fi-aparece .4s both; }
+.fi-mini-ranking li b { flex: 1; } .fi-mini-ranking li span { font-weight: 900; color: #fde68a; }
+.fi-apuesta-final { text-align: center; }
+.fi-ap-num { margin: 10px 0 4px; font-size: 3.6rem; font-weight: 900; color: #fde68a; font-variant-numeric: tabular-nums; text-shadow: 0 0 24px rgba(252, 211, 77, .5); }
+.fi-ap-num.todo { color: #fca5a5; animation: fi-late .4s ease-in-out infinite alternate; }
+.fi-ap-num[hidden], .fi-ap-rango[hidden], .fi-ap-rapidas[hidden], #fi-ap-ok[hidden] { display: none; }
+.fi-ap-rango { width: 100%; accent-color: #f59e0b; height: 34px; }
+.fi-ap-rapidas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 14px; }
+.fi-ap-rapidas button { padding: 10px; border-radius: 14px; border: 0; background: rgba(255, 255, 255, .12); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.fi-final-res { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+.fi-final-res li { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "a n p" "a s p"; column-gap: 10px; align-items: center; padding: 8px 12px; border-radius: 14px; background: rgba(255, 255, 255, .07); animation: fi-aparece .4s both; text-align: left; }
+.fi-final-res li .fi-ava { grid-area: a; }
+.fi-final-res li b { grid-area: n; }
+.fi-final-res li small { grid-area: s; opacity: .75; font-size: .78rem; }
+.fi-final-res li span { grid-area: p; font-weight: 900; font-size: 1.15rem; }
+.fi-final-res li.bien span { color: #86efac; } .fi-final-res li.mal span { color: #fca5a5; }
+.fi-disney .fi-op.buena.ver { margin-top: 4px; }
+
+/* Minijuegos de duelo */
+.fd-mal { animation: fd-tiembla .35s; }
+@keyframes fd-tiembla { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.fd-cifras { text-align: center; }
+.fd-obj { display: inline-flex; flex-direction: column; padding: 8px 26px; border-radius: 16px; background: #0f172a; box-shadow: inset 0 0 0 2px #fcd34d; margin-bottom: 12px; }
+.fd-obj small { font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; opacity: .7; }
+.fd-obj b { font-size: 2.4rem; color: #fde68a; font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+.fd-fichas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.fd-ficha { padding: 14px 4px; border-radius: 14px; border: 0; background: #fff; color: #1e1b4b; font: inherit; font-size: 1.5rem; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #a5b4fc; }
+.fd-ficha.sel { background: #fde68a; box-shadow: 0 4px 0 #d97706, 0 0 16px rgba(252, 211, 77, .6); }
+.fd-ficha.mejor:not(.sel) { box-shadow: 0 4px 0 #22c55e; }
+.fd-ops { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+.fd-ops button { padding: 12px 0; border-radius: 14px; border: 0; background: rgba(255, 255, 255, .15); color: #fff; font: inherit; font-size: 1.5rem; font-weight: 900; cursor: pointer; }
+.fd-ops button.sel { background: #f59e0b; color: #3b1a02; }
+.fd-fila { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fd-sec { padding: 9px 12px; border-radius: 999px; border: 0; background: rgba(255, 255, 255, .12); color: #fff; font: inherit; font-weight: 800; font-size: .85rem; cursor: pointer; }
+.fd-mejor { font-size: .85rem; } .fd-mejor b { color: #fde68a; }
+.fd-globos { position: relative; height: min(62vh, 470px); border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #1e3a8a, #312e81 60%, #4c1d95); touch-action: none; }
+.fd-globos canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fd-globos-pts { position: absolute; top: 8px; right: 12px; font-size: 1.6rem; font-weight: 900; color: #fde68a; text-shadow: 0 2px 6px rgba(0, 0, 0, .5); pointer-events: none; }
+.fd-sec-juego { text-align: center; }
+.fd-sec-txt { margin: 0 0 12px; font-weight: 900; font-size: 1.1rem; min-height: 1.4em; }
+.fd-pads { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 380px; margin: 0 auto; }
+.fd-pad { --c: #16a34a; position: relative; aspect-ratio: 1; border: 0; border-radius: 24px; cursor: pointer; background: color-mix(in srgb, var(--c) 35%, #111); box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--c) 60%, #000);
+  transition: transform .1s, background .1s, box-shadow .1s; touch-action: manipulation; }
+.fd-pad span { font-size: 3rem; opacity: .55; }
+.fd-pad small { position: absolute; right: 10px; bottom: 6px; font-size: .7rem; opacity: .4; color: #fff; font-weight: 800; }
+.fd-pad.luz { background: var(--c); transform: scale(1.05); box-shadow: 0 0 0 4px #fff, 0 0 30px var(--c); }
+.fd-pad.luz span { opacity: 1; }
+.fd-pad.mal { background: #7f1d1d; }
+.fd-oeste { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: min(60vh, 440px); border-radius: 24px; text-align: center; padding: 16px; cursor: pointer;
+  background: #334155; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: background .08s; }
+.fd-oeste.espera { background: #b91c1c; }
+.fd-oeste.ya { background: #16a34a; }
+.fd-oeste.entre { background: #1e293b; }
+.fd-oeste-ronda { margin: 0; font-weight: 800; opacity: .8; }
+.fd-oeste-txt { margin: 8px 0; font-size: 2.6rem; font-weight: 900; }
+.fd-oeste.ya .fd-oeste-txt { font-size: 4.5rem; }
+.fd-oeste-sub { margin: 0; font-weight: 800; font-size: 1.1rem; min-height: 1.3em; }
+.fd-oeste-tiempos { display: flex; gap: 8px; margin-top: 14px; }
+.fd-oeste-tiempos span { padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .14); font-weight: 800; font-size: .85rem; }
+.fd-briska { position: relative; text-align: center; }
+.fd-briska-txt { margin: 0 0 10px; font-weight: 900; }
+.fd-rejilla { --c: 5; display: grid; grid-template-columns: repeat(var(--c), 1fr); gap: 3px; padding: 6px; border-radius: 18px; background: rgba(255, 255, 255, .08); }
+.fd-celda { aspect-ratio: 1; padding: 0; border: 0; border-radius: 8px; background: rgba(255, 255, 255, .06); cursor: pointer; display: grid; place-items: center; overflow: hidden; touch-action: manipulation; }
+.fd-celda span { font-size: clamp(1rem, 6.4vw, 1.9rem); line-height: 1; }
+.fd-celda img { width: 86%; }
+.fd-celda.bien { background: #16a34a; box-shadow: 0 0 0 3px #bbf7d0; animation: fi-pop .4s both; }
+.fd-congelado { position: absolute; inset: 30px 0 0; display: grid; place-items: center; border-radius: 18px; background: rgba(147, 197, 253, .35); backdrop-filter: blur(2px); font-weight: 900; font-size: 1.3rem; }
+.fd-congelado[hidden] { display: none; }

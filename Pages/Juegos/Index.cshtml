@@ -51,7 +51,7 @@
     <div class="jg-vista" aria-hidden="true"><img src="/img/briska/presentadora.webp" alt="" loading="lazy" /></div>
     <div class="jg-texto">
         <h2>La Gran Fiesta de Briska @if (fiGente > 0) { <span class="jg-badge">@(fiFase == "gala" ? "¡en marcha!" : $"¡{fiGente} en la sala!")</span> } else { <span class="jg-badge">nuevo</span> }</h2>
-        <p>@(fiGente > 0 && fiFase == "sala" ? $"{fiAnf} te espera en la sala. ¡Entra, que empieza la fiesta!" : fiFase == "gala" ? "Hay una gala en marcha: entra y te unes en la siguiente pregunta." : "Un concurso de 3 a 8, cada uno en su móvil. ¿Quién ha dicho qué? Adivina quién ha escrito cada respuesta 🎤")</p>
+        <p>@(fiGente > 0 && fiFase == "sala" ? $"{fiAnf} te espera en la sala. ¡Entra, que empieza la fiesta!" : fiFase == "gala" ? "Hay una gala en marcha: entra y te unes en la siguiente pregunta." : "Un concurso de 3 a 8, cada uno en su móvil: ¿quién ha dicho qué?, duelos por parejas con ruleta, preguntas Disney y gran final 🎤")</p>
     </div>
 </a>
 @if (miranda) { TarjetaTablas(); }
