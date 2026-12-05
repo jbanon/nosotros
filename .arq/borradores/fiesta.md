@@ -61,12 +61,12 @@ Gira en todos los móviles a la vez y decide el duelo; a veces, además, un efec
 ## Tareas por fases (cada fase se puede jugar ya)
 
 **Fase 1 — Núcleo + ¿Quién ha dicho qué?**
-- [ ] `Fiesta.cs`: sala, entrar/salir/reconectar, anfitrión, máquina de fases con reloj del servidor, puntos.
-- [ ] Página y canal SSE; tarjeta en Juegos («Para 3 a 8»); permisos (también invitados).
-- [ ] Lobby: caras de los que están, elegir duración, empezar.
-- [ ] Prueba «¿Quién ha dicho qué?»: escribir, emparejar, desvelado con suspense, puntos.
-- [ ] Marcador entre pruebas y podio final (con confeti y sonido).
-- [ ] 120 preguntas de «¿Quién ha dicho qué?» aptas para 10-14 años y adultos.
+- [x] `Fiesta.cs`: sala, entrar/salir/reconectar, anfitrión, máquina de fases con reloj del servidor, puntos.
+- [x] Página y canal SSE; tarjeta en Juegos («Para 3 a 8»); permisos (también invitados).
+- [x] Lobby: caras de los que están, elegir duración, empezar.
+- [x] Prueba «¿Quién ha dicho qué?»: escribir, emparejar, desvelado con suspense, puntos.
+- [x] Marcador entre pruebas y podio final (con confeti y sonido).
+- [x] 120 preguntas de «¿Quién ha dicho qué?» aptas para 10-14 años y adultos.
 
 **Fase 2 — Disney 4 opciones**
 - [ ] Banco de 150 preguntas comprobadas; sin repetir entre galas (historial en Config).

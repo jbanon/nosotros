@@ -1,0 +1,494 @@
+[
+{
+"id": 1,
+"t": "Si fueras un postre, ¿cuál serías?"
+},
+{
+"id": 2,
+"t": "¿Qué superpoder elegirías… aunque fuera un poco inútil?"
+},
+{
+"id": 3,
+"t": "Lo primero que harías si fueras invisible un día"
+},
+{
+"id": 4,
+"t": "¿Qué llevarías a una isla desierta (aparte de comida)?"
+},
+{
+"id": 5,
+"t": "El peor regalo de cumpleaños que se te ocurre"
+},
+{
+"id": 6,
+"t": "¿Qué haría Briska con un millón de euros?"
+},
+{
+"id": 7,
+"t": "Un nombre buenísimo para un grupo de música"
+},
+{
+"id": 8,
+"t": "¿Qué animal sería el peor profesor?"
+},
+{
+"id": 9,
+"t": "Si pudieras cenar con cualquier persona del mundo, ¿con quién?"
+},
+{
+"id": 10,
+"t": "La comida que más odias del mundo"
+},
+{
+"id": 11,
+"t": "Una excusa genial para no hacer los deberes"
+},
+{
+"id": 12,
+"t": "¿Qué inventarías para no tener que hacer nunca más la cama?"
+},
+{
+"id": 13,
+"t": "El trabajo más raro que te gustaría probar un día"
+},
+{
+"id": 14,
+"t": "¿Qué le dirías a un extraterrestre que aterriza en el salón?"
+},
+{
+"id": 15,
+"t": "Si Briska hablara, ¿qué sería lo primero que diría?"
+},
+{
+"id": 16,
+"t": "Tu plan perfecto para un domingo"
+},
+{
+"id": 17,
+"t": "Una canción que te sabes entera (aunque no lo admitas)"
+},
+{
+"id": 18,
+"t": "¿Qué harías si te tocara la lotería mañana?"
+},
+{
+"id": 19,
+"t": "El mejor sabor de helado que todavía no existe"
+},
+{
+"id": 20,
+"t": "¿Qué te llevarías a Marte?"
+},
+{
+"id": 21,
+"t": "Un título para la película de tu vida"
+},
+{
+"id": 22,
+"t": "¿A qué época viajarías con una máquina del tiempo?"
+},
+{
+"id": 23,
+"t": "La palabra más bonita que conoces"
+},
+{
+"id": 24,
+"t": "¿Qué le pedirías a un genio de la lámpara (sin pedir más deseos)?"
+},
+{
+"id": 25,
+"t": "Si fueras un mueble, ¿cuál serías?"
+},
+{
+"id": 26,
+"t": "Lo más raro que has comido nunca"
+},
+{
+"id": 27,
+"t": "¿Qué animal tendrías de mascota si no hubiera límites?"
+},
+{
+"id": 28,
+"t": "Un consejo para sobrevivir a un lunes"
+},
+{
+"id": 29,
+"t": "El peor nombre para un perro"
+},
+{
+"id": 30,
+"t": "¿Qué haría {alguien} si fuera presidente del Gobierno por un día?"
+},
+{
+"id": 31,
+"t": "¿Qué superpoder le pega a {alguien}?"
+},
+{
+"id": 32,
+"t": "Si {alguien} fuera un personaje de dibujos, ¿cuál sería?"
+},
+{
+"id": 33,
+"t": "¿Qué canción pondría {alguien} a todo volumen en el coche?"
+},
+{
+"id": 34,
+"t": "Un regalo perfecto para {alguien}"
+},
+{
+"id": 35,
+"t": "¿Qué haría {alguien} con un día entero sin nadie en casa?"
+},
+{
+"id": 36,
+"t": "La mejor cualidad de {alguien}"
+},
+{
+"id": 37,
+"t": "Si {alguien} tuviera un programa de la tele, ¿de qué sería?"
+},
+{
+"id": 38,
+"t": "¿Qué comida le pegaría a {alguien} si fuera una comida?"
+},
+{
+"id": 39,
+"t": "¿Qué estaría haciendo {alguien} si ahora mismo no estuviera aquí?"
+},
+{
+"id": 40,
+"t": "Un mote cariñoso para {alguien}"
+},
+{
+"id": 41,
+"t": "¿Qué deporte inventarías?"
+},
+{
+"id": 42,
+"t": "El sitio más chulo en el que has estado"
+},
+{
+"id": 43,
+"t": "¿Qué harías si fueras Briska un día entero?"
+},
+{
+"id": 44,
+"t": "Lo que más le gusta a Briska de esta casa"
+},
+{
+"id": 45,
+"t": "Un nombre para la próxima mascota de la familia"
+},
+{
+"id": 46,
+"t": "¿Qué escondería Briska debajo del sofá?"
+},
+{
+"id": 47,
+"t": "La travesura más gorda que podría hacer Briska"
+},
+{
+"id": 48,
+"t": "Si Briska tuviera un trabajo, ¿cuál sería?"
+},
+{
+"id": 49,
+"t": "Lo que pediría Briska en su carta a los Reyes"
+},
+{
+"id": 50,
+"t": "El villancico que cantarías en un concurso"
+},
+{
+"id": 51,
+"t": "El peor regalo que podrían traerte los Reyes"
+},
+{
+"id": 52,
+"t": "¿Qué le pondrías a Papá Noel en vez de galletas?"
+},
+{
+"id": 53,
+"t": "Tu tradición favorita de Navidad"
+},
+{
+"id": 54,
+"t": "Un propósito de Año Nuevo que nunca vas a cumplir"
+},
+{
+"id": 55,
+"t": "¿Cómo sería el turrón más raro del mundo?"
+},
+{
+"id": 56,
+"t": "¿Qué harías si nevara un metro esta noche?"
+},
+{
+"id": 57,
+"t": "¿Qué le preguntarías a tu yo de dentro de 20 años?"
+},
+{
+"id": 58,
+"t": "Una cosa que te da miedo y no tiene ningún sentido"
+},
+{
+"id": 59,
+"t": "La mejor forma de despertar a alguien"
+},
+{
+"id": 60,
+"t": "¿Qué asignatura nueva pondrías en el colegio?"
+},
+{
+"id": 61,
+"t": "Un invento que haría el mundo mejor"
+},
+{
+"id": 62,
+"t": "Lo que nunca debes decir en una primera cita"
+},
+{
+"id": 63,
+"t": "¿Qué harías con un dragón de mascota?"
+},
+{
+"id": 64,
+"t": "Un nombre para una tienda de calcetines"
+},
+{
+"id": 65,
+"t": "La peor canción para una boda"
+},
+{
+"id": 66,
+"t": "Si tu vida tuviera banda sonora, ¿qué sonaría ahora?"
+},
+{
+"id": 67,
+"t": "¿Qué olor te recuerda a tu infancia?"
+},
+{
+"id": 68,
+"t": "La mejor merienda de la historia"
+},
+{
+"id": 69,
+"t": "¿Qué harías si te quedaras encerrado en un supermercado por la noche?"
+},
+{
+"id": 70,
+"t": "Tu personaje de película favorito"
+},
+{
+"id": 71,
+"t": "¿Qué cambiarías de las reglas del fútbol?"
+},
+{
+"id": 72,
+"t": "Un sitio donde nunca irías de vacaciones"
+},
+{
+"id": 73,
+"t": "Lo primero que harías si fueras gigante"
+},
+{
+"id": 74,
+"t": "Lo primero que harías si midieras dos centímetros"
+},
+{
+"id": 75,
+"t": "El peor superhéroe posible"
+},
+{
+"id": 76,
+"t": "¿Cómo se llamaría tu restaurante y qué serviría?"
+},
+{
+"id": 77,
+"t": "La frase que más dices"
+},
+{
+"id": 78,
+"t": "¿Qué le dirías a tu profe si fueras el director por un día?"
+},
+{
+"id": 79,
+"t": "Algo que te encanta y a todo el mundo le parece raro"
+},
+{
+"id": 80,
+"t": "¿Qué harías si los perros pudieran hablar?"
+},
+{
+"id": 81,
+"t": "El mejor mote para un pez"
+},
+{
+"id": 82,
+"t": "Un nuevo emoji que hace falta"
+},
+{
+"id": 83,
+"t": "¿Qué palabra inventarías y qué significaría?"
+},
+{
+"id": 84,
+"t": "Lo más valiente que has hecho"
+},
+{
+"id": 85,
+"t": "Lo que harías con un robot que hace todo lo que le pides"
+},
+{
+"id": 86,
+"t": "¿Qué haría un pingüino de vacaciones en la playa?"
+},
+{
+"id": 87,
+"t": "La mejor manera de gastar 10 euros"
+},
+{
+"id": 88,
+"t": "Un nombre para un caballo de carreras"
+},
+{
+"id": 89,
+"t": "¿Qué personaje histórico invitarías a la cena de Nochebuena?"
+},
+{
+"id": 90,
+"t": "La pizza más horrible que se te ocurre"
+},
+{
+"id": 91,
+"t": "¿Qué harías si fueras el alcalde de tu ciudad un día?"
+},
+{
+"id": 92,
+"t": "Algo que deberían enseñar en el cole y no enseñan"
+},
+{
+"id": 93,
+"t": "¿Qué te llevarías si la casa se inundara (sin contar personas ni Briska)?"
+},
+{
+"id": 94,
+"t": "Tu desayuno ideal"
+},
+{
+"id": 95,
+"t": "Un libro, peli o serie que recomendarías a todo el mundo"
+},
+{
+"id": 96,
+"t": "La cosa más aburrida del mundo"
+},
+{
+"id": 97,
+"t": "El mejor sitio para esconderse jugando al escondite"
+},
+{
+"id": 98,
+"t": "¿Qué dirías en tu discurso al ganar un Óscar?"
+},
+{
+"id": 99,
+"t": "Lo que haría un gato si fuera el jefe de la casa"
+},
+{
+"id": 100,
+"t": "¿Qué parte de tu cuerpo cambiarías por la de un animal?"
+},
+{
+"id": 101,
+"t": "Una regla nueva para esta casa"
+},
+{
+"id": 102,
+"t": "Si pudieras vivir dentro de una película, ¿cuál?"
+},
+{
+"id": 103,
+"t": "El peor sitio para quedarse dormido"
+},
+{
+"id": 104,
+"t": "¿Qué harías si encontraras una puerta secreta en tu cuarto?"
+},
+{
+"id": 105,
+"t": "Un concurso de la tele que te gustaría ganar"
+},
+{
+"id": 106,
+"t": "Lo que nunca le pondrías a una tortilla de patata"
+},
+{
+"id": 107,
+"t": "El mejor día de tu vida (hasta ahora) en pocas palabras"
+},
+{
+"id": 108,
+"t": "¿Qué le dirías a Briska si te entendiera?"
+},
+{
+"id": 109,
+"t": "La mascota más rara que podrías tener en un piso"
+},
+{
+"id": 110,
+"t": "¿Qué harías con un día extra a la semana?"
+},
+{
+"id": 111,
+"t": "Un postre para conquistar a cualquiera"
+},
+{
+"id": 112,
+"t": "¿Qué grito pegarías al ganar esta fiesta?"
+},
+{
+"id": 113,
+"t": "El sitio más raro donde has perdido algo"
+},
+{
+"id": 114,
+"t": "Lo que harías si fueras un fantasma (simpático)"
+},
+{
+"id": 115,
+"t": "¿Qué juguete o juego te gustaría que volviera?"
+},
+{
+"id": 116,
+"t": "El mejor truco para no tener frío"
+},
+{
+"id": 117,
+"t": "Algo que harías si no te diera nada de vergüenza"
+},
+{
+"id": 118,
+"t": "Un súper plan para una tarde de lluvia"
+},
+{
+"id": 119,
+"t": "¿Qué animal sería el mejor portero de fútbol?"
+},
+{
+"id": 120,
+"t": "Lo que le falta a esta casa"
+},
+{
+"id": 121,
+"t": "¿Qué le dirías a {alguien} para hacerle reír ahora mismo?"
+},
+{
+"id": 122,
+"t": "Una palabra que describa a {alguien}"
+},
+{
+"id": 123,
+"t": "¿Qué dibujo animado vería {alguien} a escondidas?"
+}
+]

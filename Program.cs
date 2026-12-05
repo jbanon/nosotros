@@ -53,6 +53,7 @@ builder.Services.AddSingleton<CrucigramaGenerador>();
 builder.Services.AddSingleton<DueloCifras>();
 builder.Services.AddSingleton<PingPong>();
 builder.Services.AddSingleton<Flota>();
+builder.Services.AddSingleton<Fiesta>();
 builder.Services.AddSingleton<CruciCompartido>();
 builder.Services.AddScoped<GastoService>();
 builder.Services.AddScoped<SugerenciaService>();

@@ -1,0 +1,28 @@
+@page
+@model Love.Pages.Juegos.FiestaModel
+@{ ViewData["Title"] = "La Gran Fiesta de Briska"; }
+<div class="fi" id="fi" data-yo="@Model.MiId">
+    <div class="fi-focos" aria-hidden="true"><i></i><i></i></div>
+    <header class="fi-cab">
+        <a class="fi-volver" href="/Juegos" id="fi-volver" aria-label="Volver a Juegos">‹</a>
+        <div class="fi-hud" id="fi-hud" hidden></div>
+        <p class="fi-marca" id="fi-marca">La Gran Fiesta <b>de Briska</b></p>
+        <button type="button" class="fi-mini" id="fi-mudo" aria-label="Sonido">🔊</button>
+    </header>
+    @if (Model.Completa != null)
+    {
+        <main class="fi-escena"><section class="fi-panel fi-centro"><img class="fi-presentadora" src="/img/briska/presentadora.webp" alt="" /><p class="fi-titulo">@Model.Completa</p><p class="fi-suave">Cuando acabe esta gala, a lo mejor queda un sitio.</p><a class="fi-btn" href="/Juegos">Volver a Juegos</a></section></main>
+    }
+    else
+    {
+        <main class="fi-escena" id="fi-escena"><section class="fi-panel fi-centro fi-cargando"><img class="fi-presentadora salta" src="/img/briska/presentadora.webp" alt="" /><p>Encendiendo los focos… 💡</p></section></main>
+        <div class="fi-reacciones" id="fi-reacciones" hidden>
+            @foreach (var e in new[] { "😂", "😱", "👏", "🤔", "😍", "🙈" }) { <button type="button" data-e="@e">@e</button> }
+        </div>
+    }
+    <div class="fi-aviso" id="fi-aviso" hidden></div>
+</div>
+@Html.AntiForgeryToken()
+@section Scripts {
+    @if (Model.Completa == null) { <script src="/js/fiesta.js" asp-append-version="true"></script> }
+}

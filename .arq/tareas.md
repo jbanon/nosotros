@@ -13,7 +13,7 @@
   decisiones → Comida); una skill propia de Alexa queda como opción si la piden.
 
 ## Hilos abiertos
-- **La Gran Fiesta de Briska** (juego para 3-8 en el móvil): plan y tareas por fases en `.arq/borradores/fiesta.md`. Pendiente que Javier dé el visto bueno para empezar la fase 1.
+- **La Gran Fiesta de Briska**: fase 1 hecha (sala, anfitrión, «¿Quién ha dicho qué?», marcador, podio). Siguen las fases 2-6 de `.arq/borradores/fiesta.md` (Disney, duelos por parejas, ruleta…).
 - Inventar un juego nuevo para la casilla del día 13 del adviento (el Arkanoid ya está abierto en Juegos desde el 21-11).
 - **Arte por temas: trabajarlo la semana del 16 de noviembre de 2026** (Javier). El plan y el orden están en
   decisiones → "Arte por temas". Falta implementar:
@@ -183,3 +183,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-04 | Briska de bolsillo (Juegos): mascota virtual en una caseta con LCD de píxeles; huevo de 18-40 h, crece de bebé a adulta (perra guía, modelo, glotona o trasto), comer, jugar, bañar, cura, luz, educar; se gradúa a los 11 días con tirada del dado; Briskas de la casa | 0dd6b04 |
 | 2026-12-05 | Acceso de invitados: PIN común (Admin › Config) + su nombre; solo Juegos con duelos y récords a su nombre, frases y crucigrama propios | 108e94d |
 | 2026-12-05 | Invitados sin PIN (botón «Entrar como invitado», nombre único; el mismo móvil recupera el suyo) y flechas del teclado en ping pong, bloques, flota, secuencia y bolas | 433d159 |
+| 2026-12-05 | La Gran Fiesta de Briska, fase 1: sala de 3-8 con anfitrión, gala exprés/normal, «¿Quién ha dicho qué?» (escribir, emparejar, desvelado con suspense), marcador, podio con premios y dado; Briska presentadora | (este) |

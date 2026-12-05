@@ -5,6 +5,7 @@
 @inject Love.Services.LineaHistoria Historia
 @inject Love.Services.PingPong PingPong
 @inject Love.Services.Flota Flota
+@inject Love.Services.Fiesta Fiesta
 @inject Love.Services.ConfigService Cfg
 @{
     ViewData["Title"] = "Juegos";
@@ -43,6 +44,14 @@
     <div class="jg-texto">
         <h2>Récords de la casa <span class="jg-badge">nuevo</span></h2>
         <p>Podio, medallero, duelos cara a cara, quién lleva más Briskas… y el dado del día de cada juego 🎲</p>
+    </div>
+</a>
+@{ var (fiFase, fiGente, fiAnf) = Fiesta.Resumen(); }
+<a class="jg-tarjeta jg-fiesta" href="/Juegos/Fiesta">
+    <div class="jg-vista" aria-hidden="true"><img src="/img/briska/presentadora.webp" alt="" loading="lazy" /></div>
+    <div class="jg-texto">
+        <h2>La Gran Fiesta de Briska @if (fiGente > 0) { <span class="jg-badge">@(fiFase == "gala" ? "¡en marcha!" : $"¡{fiGente} en la sala!")</span> } else { <span class="jg-badge">nuevo</span> }</h2>
+        <p>@(fiGente > 0 && fiFase == "sala" ? $"{fiAnf} te espera en la sala. ¡Entra, que empieza la fiesta!" : fiFase == "gala" ? "Hay una gala en marcha: entra y te unes en la siguiente pregunta." : "Un concurso de 3 a 8, cada uno en su móvil. ¿Quién ha dicho qué? Adivina quién ha escrito cada respuesta 🎤")</p>
     </div>
 </a>
 @if (miranda) { TarjetaTablas(); }

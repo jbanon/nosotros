@@ -48,6 +48,14 @@ public class Marcas(AppDb db, Briskas briskas)
         ["flota"] = ("Hundir la flota", "ganar una batalla"),
     };
 
+    /// <summary>Color de cada uno en Récords y en la Fiesta (invitados: dorado).</summary>
+    public static readonly Dictionary<Rol, string> Colores = new()
+    {
+        [Rol.Admin] = "#4d96ff", [Rol.Raquel] = "#ff5d8f", [Rol.Miranda] = "#2fbf71", [Rol.Aroa] = "#a26bff",
+        [Rol.Elsa] = "#f5a524", [Rol.Marcos] = "#ff7a45", [Rol.Naia] = "#1fb5c9",
+    };
+    public static string ColorDe(Rol r) => Colores.GetValueOrDefault(r, "#e8b84a");
+
     public static Juego? Buscar(string id) => Solos.FirstOrDefault(j => j.Id == id);
     public static bool MenosEsMejor(Juego j) => j.Formato == "seg";
 

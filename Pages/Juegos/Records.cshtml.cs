@@ -32,12 +32,6 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
     public List<Ultima> Ultimas { get; set; } = new();
     public int TotalBriskas => Briskas.Fundadoras.Length + Briskas.Todas.Length;
 
-    static readonly Dictionary<Rol, string> Colores = new()
-    {
-        [Rol.Admin] = "#4d96ff", [Rol.Raquel] = "#ff5d8f", [Rol.Miranda] = "#2fbf71", [Rol.Aroa] = "#a26bff",
-        [Rol.Elsa] = "#f5a524", [Rol.Marcos] = "#ff7a45", [Rol.Naia] = "#1fb5c9",
-    };
-
     public static string Valor(string formato, int v) => formato switch
     {
         "nivel" => $"nivel {v}",
@@ -62,7 +56,7 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
         ViewData["Tema"] = "navidad";
         var usuarios = await db.Usuarios.OrderBy(u => u.Id).Select(u => new { u.Id, u.Nombre, u.Rol }).ToListAsync();
         var invitados = usuarios.Where(u => u.Rol == Rol.Invitado).Select(u => u.Id).ToHashSet();
-        var todos = usuarios.ToDictionary(u => u.Id, u => new Persona(u.Id, u.Nombre, Colores.GetValueOrDefault(u.Rol, "#e8b84a")));
+        var todos = usuarios.ToDictionary(u => u.Id, u => new Persona(u.Id, u.Nombre, Marcas.ColorDe(u.Rol)));
         Clasif = await marcas.Clasificaciones(todos.Keys);
         Duelos = await marcas.Marcadores();
 
