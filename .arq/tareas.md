@@ -181,4 +181,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-03 | Gastos: nota fija con los 1.200 € al mes de Javi (asistenta 300 + hipoteca 900, editables en Admin › Config), fuera del cálculo de la compra | 45f2abf |
 | 2026-12-04 | Briska de bolsillo (Juegos): mascota virtual en una caseta con LCD de píxeles; huevo de 18-40 h, crece de bebé a adulta (perra guía, modelo, glotona o trasto), comer, jugar, bañar, cura, luz, educar; se gradúa a los 11 días con tirada del dado; Briskas de la casa | 0dd6b04 |
 | 2026-12-05 | Acceso de invitados: PIN común (Admin › Config) + su nombre; solo Juegos con duelos y récords a su nombre, frases y crucigrama propios | 108e94d |
-| 2026-12-05 | Invitados sin PIN (botón «Entrar como invitado», nombre único; el mismo móvil recupera el suyo) y flechas del teclado en ping pong, bloques, flota, secuencia y bolas | (este) |
+| 2026-12-05 | Invitados sin PIN (botón «Entrar como invitado», nombre único; el mismo móvil recupera el suyo) y flechas del teclado en ping pong, bloques, flota, secuencia y bolas | 433d159 |
