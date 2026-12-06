@@ -131,7 +131,7 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
             var (g, pe) = paliza.c.VA > paliza.c.VB ? (paliza.c.A, paliza.c.B) : (paliza.c.B, paliza.c.A);
             Curiosidades.Add(new("😈", "La paliza", $"{Math.Max(paliza.c.VA, paliza.c.VB)} – {Math.Min(paliza.c.VA, paliza.c.VB)}", $"{todos[g].Nombre} a {todos[pe].Nombre} en {NombreJuego(paliza.k)}"));
         }
-        if (tiradasCasa > 0) Curiosidades.Add(new("🎲", "Dados tirados", tiradasCasa.ToString(), seisesCasa == 0 ? "y ni un solo seis… todavía" : $"{seisesCasa} {(seisesCasa == 1 ? "seis" : "seises")}: {(seisesCasa == 1 ? "una Briska nueva" : $"{seisesCasa} Briskas nuevas")}"));
+        if (tiradasCasa > 0) Curiosidades.Add(new("🎲", "Dados tirados", tiradasCasa.ToString(), seisesCasa == 0 ? "y ni una Briska nueva… todavía" : seisesCasa == 1 ? "una Briska nueva" : $"{seisesCasa} Briskas nuevas"));
         var colec = Tabla.Where(t => t.NBriskas > Briskas.Fundadoras.Length).OrderByDescending(t => t.NBriskas).FirstOrDefault();
         if (colec != null) Curiosidades.Add(new("🐾", "Coleccionista", $"{colec.NBriskas} de {TotalBriskas}", $"{colec.P.Nombre} va a la cabeza en Briskas"));
 

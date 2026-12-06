@@ -1,6 +1,7 @@
 // Dado de la BriskaFama y récords de la casa, para cualquier juego.
 // · window.marcaJuego(juego, valor, exito): apunta la partida en Juegos › Récords; si cumple el reto del día, ofrece el dado.
-// · window.dadoBriska(d): enseña la tirada que ya hizo el servidor ({dado, nueva, briska, motivo, tengo, total} o {sinDado, motivo}).
+// · window.dadoBriska(d): enseña la tirada que ya hizo el servidor ({dado, nueva, briska, motivo, tengo, total, nivel, hoy, pruebas} o {sinDado, motivo}).
+//   La escalera de Briska: hasta 3 Briskas nuevas al día; la 2ª pide además que Briska no se coma el dado y la 3ª, que no llame el cartero.
 (() => {
   const CARAS = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -17,23 +18,55 @@
     }
   }
 
+  // La escalera de Briska: hasta 3 Briskas nuevas al día, cada una más difícil (lo decide el servidor; aquí se cuenta con gracia)
+  const RETOS = [
+    { e: '🎲', t: 'Sacar un <b>6</b>' },
+    { e: '🐶', t: 'Que Briska <b>no se coma el dado</b>' },
+    { e: '📬', t: 'Que <b>no llame el cartero</b>' },
+  ];
+  const PRUEBAS = {
+    mordisco: {
+      antes: ['🐶 Briska ha visto el dado…', '👃 Lo olfatea…', '👅 Se relame…'],
+      bien: ['😮‍💨 No es una croqueta. Se aburre y se va. ¡Salvado!', '😮‍💨 Lo lame un poco… y lo deja. ¡Por los pelos!'],
+      mal: ['🤤 ¡ÑAM! Se ha comido el dado. Lo escupe todo babeado… eso no cuenta 🤢', '🤤 ¡Zas! Dado en la boca y salió corriendo al jardín. Ni rastro.'],
+    },
+    cartero: {
+      antes: ['🏠 Silencio en casa…', '🤫 Nadie respira…', '⏳ …'],
+      bien: ['🤫 Ni un timbre. ¡El cartero hoy libra!', '🤫 Silencio absoluto. Briska ni se entera.'],
+      mal: ['🔔 ¡DING DONG! El cartero. Briska sale a ladrar como loca… y la Briska nueva se escapa por la puerta 📬', '🔔 ¡RIIING! Un paquete. Briska corre a la puerta y se olvida de todo lo demás 📦'],
+    },
+  };
+  const azar = a => a[Math.floor(Math.random() * a.length)];
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+  const escalera = (hoy, nivel, max = 3) => `<div class="dado-escalera">${Array.from({ length: max }, (_, i) =>
+    `<span class="${i < hoy ? 'ya' : i === nivel ? 'toca' : ''}">${i < hoy ? '🐾' : i + 1}</span>`).join('<i></i>')}</div>`;
+  const retos = nivel => `<ul class="dado-retos">${RETOS.slice(0, nivel + 1).map(r => `<li><span>${r.e}</span>${r.t}</li>`).join('')}</ul>`;
+  const siguiente = hoy => hoy >= 3 ? '¡Y ya van tres! Mañana, más dados.'
+    : `La ${hoy + 1}ª de hoy será más difícil: ${RETOS.slice(0, hoy + 1).map(r => r.e).join(' + ')}`;
+
   function mostrar(d) {
     return new Promise(listo => {
       const capa = document.createElement('div'); capa.className = 'dado-capa';
       const caja = document.createElement('div'); caja.className = 'dado-caja'; capa.appendChild(caja);
       const cerrar = () => { capa.remove(); listo(); };
       const botones = (html) => { caja.insertAdjacentHTML('beforeend', html); caja.querySelector('[data-cerrar]')?.addEventListener('click', cerrar); };
+      const nivel = d.nivel ?? 0, max = d.max ?? 3;
       if (d.sinDado) {
         caja.innerHTML = `<p class="gl-titulo">🎯 ¡Reto cumplido!</p><p class="dado-motivo">${esc(d.motivo)}</p>`
           + (d.sinDado === 'todas'
             ? `<p>Ya tienes <b>todas</b> las Briskas en tu salón 🏆. Pronto habrá más…</p>`
-            : `<p>Pero hoy ya ha entrado una Briska nueva en tu salón 🐾</p><p class="suave2">Solo una al día: mañana, más dados.</p>`);
+            : `${escalera(max, -1, max)}<p>¡Hoy ya han entrado <b>tres</b> Briskas nuevas! El salón está lleno de pelos 🐾</p><p class="suave2">Briska dice que basta por hoy. Mañana, más dados.</p>`);
         botones(`<button type="button" class="btn adv-btn primario ancho" data-cerrar>Vale</button>`);
       } else {
         caja.innerHTML = `<p class="gl-titulo">🎯 ¡Reto cumplido!</p><p class="dado-motivo">${esc(d.motivo)}</p>
-          <p>Te has ganado la <b>tirada del día</b> del dado de la BriskaFama. Con un <b>6</b>, Briska nueva.</p>
+          ${escalera(d.hoy - (d.nueva ? 1 : 0), nivel, max)}
+          <p>Te has ganado una <b>tirada</b> del dado de la BriskaFama. Para la <b>${nivel + 1}ª Briska de hoy</b> necesitas:</p>
+          ${retos(nivel)}
           <div class="dado-cara">🎲</div>
+          <div class="dado-log" id="dado-log"></div>
           <button type="button" class="btn adv-btn primario ancho" id="dado-tirar">¡Tirar el dado!</button>`;
+        const log = caja.querySelector('#dado-log');
+        const linea = (t, cls = '') => { log.insertAdjacentHTML('beforeend', `<p class="${cls}">${t}</p>`); return log.lastElementChild; };
         caja.querySelector('#dado-tirar').addEventListener('click', e => {
           e.currentTarget.remove();
           const el = caja.querySelector('.dado-cara');
@@ -41,22 +74,47 @@
           const paso = () => {
             n++; el.textContent = n < vueltas ? CARAS[Math.floor(Math.random() * 6)] : CARAS[d.dado - 1];
             el.style.transform = `rotate(${(Math.random() - .5) * 60}deg) scale(${n < vueltas ? 1 : 1.3})`;
-            if (n < vueltas) setTimeout(paso, 40 + n * n * 1.2); else setTimeout(resultado, 650);
+            if (n < vueltas) setTimeout(paso, 40 + n * n * 1.2); else setTimeout(pruebas, 650);
           };
           paso();
         });
+        // Tras el 6, las pruebas de la escalera, una a una y con suspense
+        const pruebas = async () => {
+          if (d.dado !== 6) { resultado(); return; }
+          if (nivel > 0) {
+            linea('¡SEIS! 🎲 Pero aún no está hecho…', 'dado-bien');
+            await espera(900);
+            for (const p of d.pruebas || []) {
+              const t = PRUEBAS[p.id]; if (!t) continue;
+              const l = linea(t.antes[0], 'dado-suspense');
+              for (const x of t.antes.slice(1)) { await espera(800); l.textContent = x; }
+              await espera(900);
+              l.className = p.ok ? 'dado-bien' : 'dado-mal';
+              l.textContent = azar(p.ok ? t.bien : t.mal);
+              await espera(p.ok ? 1300 : 2400);
+              if (!p.ok) break;
+            }
+          }
+          resultado();
+        };
         const resultado = () => {
+          const llevo = `<p class="suave2">Hoy llevas ${d.hoy} de ${max} · en total ${d.tengo} de ${d.total} Briskas.</p>`;
           if (!d.nueva) {
-            caja.innerHTML = `<p class="gl-titulo">Ha salido un ${d.dado}… ¡casi!</p><div class="dado-cara" style="font-size:4rem">${CARAS[d.dado - 1]}</div>
-              <p>Necesitabas un 6. Mañana, otra tirada en este juego… y hoy aún puedes probar suerte en otros 😉</p>
-              <p class="suave2">Llevas ${d.tengo} de ${d.total} Briskas.</p>`;
+            const fallo = (d.pruebas || []).find(p => !p.ok);
+            caja.innerHTML = d.dado !== 6
+              ? `<p class="gl-titulo">Ha salido un ${d.dado}… ¡casi!</p><div class="dado-cara" style="font-size:4rem">${CARAS[d.dado - 1]}</div>
+                 <p>Necesitabas un 6. Hoy aún puedes probar suerte en otros juegos 😉</p>${llevo}`
+              : `<p class="gl-titulo">${fallo?.id === 'mordisco' ? '¡Briska se ha comido el dado! 🤤' : '¡El cartero! 📬'}</p>
+                 <p>${fallo?.id === 'mordisco' ? 'Sacaste un 6… pero el dado acabó en su tripa. Ese 6 no vale.' : 'Seis, dado a salvo… y justo llaman a la puerta. La Briska nueva se ha escapado.'}</p>
+                 <p class="suave2">¡Qué mala suerte! Prueba en otro juego 😅</p>${llevo}`;
             botones(`<button type="button" class="btn adv-btn primario ancho" data-cerrar>Seguir</button>`);
             return;
           }
           const b = d.briska || {};
           const img = b.img ? `<img class="bq-revela" src="${esc(b.img)}" alt="" />` : `<span class="bq-revela bq-silueta"><img src="/img/briska/briskabird.png" alt="" /></span>`;
-          caja.innerHTML = `<p class="gl-titulo">¡SEIS! 🎲 ¡Briska nueva!</p>${img}<p class="bq-nombre">${esc(b.nombre)}</p><p>${b.img ? esc(b.frase) : 'Javi la está dibujando… pronto la verás 🎨'}</p>
-            <p class="suave2">Ya tienes ${d.tengo} de ${d.total} en tu salón.</p>`;
+          caja.innerHTML = `<p class="gl-titulo">${nivel === 0 ? '¡SEIS! 🎲' : nivel === 1 ? '¡Seis y dado a salvo! 🐶' : '¡Seis, dado a salvo y sin cartero! 🏆'} ¡Briska nueva!</p>
+            ${escalera(d.hoy, -1, max)}${img}<p class="bq-nombre">${esc(b.nombre)}</p><p>${b.img ? esc(b.frase) : 'Javi la está dibujando… pronto la verás 🎨'}</p>
+            ${llevo}<p class="dado-sig">${siguiente(d.hoy)}</p>`;
           botones(`<div class="dado-botones"><a class="btn adv-btn ancho" href="/Juegos/Bloques#salon">🏛️ Ver el salón</a><button type="button" class="btn adv-btn primario ancho" data-cerrar>Seguir</button></div>`);
           confeti();
         };

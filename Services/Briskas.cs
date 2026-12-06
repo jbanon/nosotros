@@ -53,19 +53,35 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         ((await db.Configs.FindAsync(Clave(usuario)))?.Valor ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries).ToList();
 
     public const int CaraPremio = 6;
+    /// <summary>Hasta tres Briskas nuevas al día, cada una más difícil.</summary>
+    public const int MaxAlDia = 3;
 
-    /// <summary>Tira el dado: con un 6 desbloquea la siguiente (B, nueva = true). Si ya las tiene todas, no se tira.</summary>
-    public async Task<(int Dado, Briska? B, bool Nueva, bool Todas)> TirarDado(int usuario)
+    public record Prueba(string Id, bool Ok);
+
+    /// <summary>
+    /// La escalera de Briska: la 1ª Briska del día sale con un 6 (1 de 6). Para la 2ª, además, Briska no se tiene que
+    /// comer el dado (1 de 12). Para la 3ª, además, no puede llamar el cartero, que Briska sale a ladrar y la nueva se
+    /// escapa (1 de 24). Las pruebas se hacen en orden y en cuanto una falla ya no se sigue.
+    /// Si ya las tiene todas, no se tira.
+    /// </summary>
+    public async Task<(int Dado, Briska? B, bool Nueva, bool Todas, List<Prueba> Pruebas)> TirarDado(int usuario, int nivel = 0)
     {
         var ya = await Desbloqueadas(usuario);
+        var pruebas = new List<Prueba>();
         var sig = Todas.FirstOrDefault(b => !ya.Contains(b.Id));
-        if (sig == null) return (0, null, false, true);
+        if (sig == null) return (0, null, false, true, pruebas);
         var dado = Random.Shared.Next(1, 7);
-        if (dado != CaraPremio) return (dado, null, false, false);
+        if (dado != CaraPremio) return (dado, null, false, false, pruebas);
+        foreach (var id in new[] { "mordisco", "cartero" }.Take(Math.Clamp(nivel, 0, 2)))
+        {
+            var ok = Random.Shared.Next(2) == 0;
+            pruebas.Add(new(id, ok));
+            if (!ok) return (dado, null, false, false, pruebas);
+        }
         ya.Add(sig.Id);
         var c = await db.Configs.FindAsync(Clave(usuario));
         if (c == null) db.Configs.Add(new Config { Clave = Clave(usuario), Valor = string.Join(",", ya) }); else c.Valor = string.Join(",", ya);
         await db.SaveChangesAsync();
-        return (dado, sig, true, false);
+        return (dado, sig, true, false, pruebas);
     }
 }

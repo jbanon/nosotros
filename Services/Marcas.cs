@@ -79,7 +79,8 @@ public class Marcas(AppDb db, Briskas briskas)
     {
         public string? D { get; set; }          // día de las tiradas de abajo
         public List<string> J { get; set; } = new();   // juegos que ya han dado su tirada ese día
-        public bool Nueva { get; set; }         // ese día ya entró una Briska nueva
+        public bool Nueva { get; set; }         // (antiguo) ese día ya entró una Briska nueva
+        public int N { get; set; }              // Briskas nuevas ese día (máximo Briskas.MaxAlDia)
         public int T { get; set; }              // tiradas en total
         public int S { get; set; }              // seises (Briskas nuevas) en esas tiradas
     }
@@ -176,28 +177,32 @@ public class Marcas(AppDb db, Briskas briskas)
     }
 
     // ---------- Dado de la BriskaFama ----------
-    /// <summary>Tirada del día de un juego. Null si ese juego ya dio su tirada hoy; {sinDado} si hoy ya entró una Briska
-    /// nueva o ya están todas (para poder decirlo).</summary>
+    /// <summary>Tirada del día de un juego. Null si ese juego ya dio su tirada hoy; {sinDado} si hoy ya entraron las
+    /// tres Briskas del día o ya están todas (para poder decirlo). La escalera de Briska: cada Briska del día cuesta más
+    /// (ver <see cref="Briskas.TirarDado"/>).</summary>
     public async Task<object?> Tirar(int u, string juego, string motivo)
     {
         var ya = await briskas.Desbloqueadas(u);
         var total = Briskas.Fundadoras.Length + Briskas.Todas.Length;
         var d = await DadosDe(u);
         var hoy = Reloj.Hoy.ToString("yyyy-MM-dd");
-        if (d.D != hoy) { d.D = hoy; d.J = new(); d.Nueva = false; }
+        if (d.D != hoy) { d.D = hoy; d.J = new(); d.Nueva = false; d.N = 0; }
+        if (d.Nueva && d.N == 0) d.N = 1;   // días guardados con la regla de antes (una al día)
         if (d.J.Contains(juego)) return null;   // la tirada de este juego ya se dio hoy (o ya se avisó de por qué no)
         d.J.Add(juego);
-        string? sin = Briskas.Todas.All(b => ya.Contains(b.Id)) ? "todas" : d.Nueva ? "hoy" : null;
-        if (sin != null) { await Escribir($"dados:{u}", d); return new { sinDado = sin, motivo }; }
+        string? sin = Briskas.Todas.All(b => ya.Contains(b.Id)) ? "todas" : d.N >= Briskas.MaxAlDia ? "hoy" : null;
+        if (sin != null) { await Escribir($"dados:{u}", d); return new { sinDado = sin, motivo, hoy = d.N }; }
         d.T++;
-        var (dado, b, nueva, _) = await briskas.TirarDado(u);
-        if (nueva) { d.Nueva = true; d.S++; }
+        var nivel = d.N;
+        var (dado, b, nueva, _, pruebas) = await briskas.TirarDado(u, nivel);
+        if (nueva) { d.N++; d.Nueva = true; d.S++; }
         await Escribir($"dados:{u}", d);
         if (nueva && b != null) await Anunciar(u, "briska:" + b.Id, 0);
         var tengo = Briskas.Fundadoras.Length + ya.Count + (nueva ? 1 : 0);
         return new
         {
-            dado, nueva, motivo, tengo, total,
+            dado, nueva, motivo, tengo, total, nivel, hoy = d.N, max = Briskas.MaxAlDia,
+            pruebas = pruebas.Select(x => new { id = x.Id, ok = x.Ok }),
             briska = b == null ? null : new { id = b.Id, nombre = b.Nombre, frase = b.Frase, img = briskas.Imagen(b) },
         };
     }

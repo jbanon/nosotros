@@ -564,6 +564,10 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   `tools/briskas/taller.js`), en WebP de 280 px (~20 KB cada una). Javier pidió que sean graciosas y bonitas, y una
   Briskageko porque les encantan las salamandras. Orden de desbloqueo: cachas, geko, filósofa, leona, astronauta,
   sirena, superheroína; luego (2026-12-01) axolote, reno, unicornio, chef, pirata y bailarina.
+- **La escalera de Briska** (Javier, 2026-12-06): hasta **3 Briskas nuevas al día** (antes 1), cada una más difícil.
+  1ª: un 6 (1/6). 2ª: un 6 y que Briska no se coma el dado (1/12). 3ª: además, que no llame el cartero, porque Briska
+  sale a ladrar y la nueva se escapa (1/24). Lo decide el servidor (`Briskas.TirarDado(usuario, nivel)`, contador
+  `Dados.N` del día) y `dado.js` lo cuenta con suspense, prueba a prueba. Bloques usa la misma ventana del dado.
 
 ## Hundir la flota (Javier, 2026-12-01)
 - Para dos móviles (`/Juegos/Flota`), mismo canal SSE + POST que el ping pong, pero aquí **el servidor es el árbitro**

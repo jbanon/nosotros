@@ -2471,3 +2471,18 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .fd-celda.bien { background: #16a34a; box-shadow: 0 0 0 3px #bbf7d0; animation: fi-pop .4s both; }
 .fd-congelado { position: absolute; inset: 30px 0 0; display: grid; place-items: center; border-radius: 18px; background: rgba(147, 197, 253, .35); backdrop-filter: blur(2px); font-weight: 900; font-size: 1.3rem; }
 .fd-congelado[hidden] { display: none; }
+/* Dado de la BriskaFama: la escalera de Briska (3 al día, cada una más difícil) */
+.dado-escalera { display: flex; align-items: center; justify-content: center; gap: 0; margin: 10px 0 6px; }
+.dado-escalera span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.12); font-weight: 900; font-size: .95rem; border: 2px solid rgba(255,255,255,.2); }
+.dado-escalera span.ya { background: #fde68a; border-color: #f59e0b; }
+.dado-escalera span.toca { border-color: #fde68a; box-shadow: 0 0 14px rgba(253,224,71,.6); animation: fi-late .6s ease-in-out infinite alternate; }
+.dado-escalera i { width: 22px; height: 3px; background: rgba(255,255,255,.25); }
+.dado-retos { list-style: none; margin: 8px auto; padding: 0; display: inline-flex; flex-direction: column; gap: 4px; text-align: left; }
+.dado-retos li { display: flex; align-items: center; gap: 8px; font-size: .92rem; }
+.dado-retos li span { font-size: 1.2rem; }
+.dado-log { min-height: 0; }
+.dado-log p { margin: 6px 0; font-weight: 800; animation: dado-aparece .3s; }
+.dado-log .dado-suspense { opacity: .9; }
+.dado-log .dado-bien { color: #86efac; }
+.dado-log .dado-mal { color: #fca5a5; }
+.dado-sig { font-size: .85rem; color: #fde68a; }
