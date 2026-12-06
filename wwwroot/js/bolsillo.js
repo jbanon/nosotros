@@ -884,7 +884,8 @@
   const nombreDe = (fase, forma) => fase === 'adulta' ? FORMAS[forma] || 'Adulta' : fase === 'huevo' ? 'En el huevo' : FASES[fase] || '';
   function hace(t) {
     const m = Math.floor((Date.now() - t) / MIN);
-    return m < 2 ? 'ahora mismo' : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.floor(m / 60)} h` : `hace ${Math.floor(m / 1440)} días`;
+    const d = Math.floor(m / 1440);
+    return m < 2 ? 'ahora mismo' : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.floor(m / 60)} h` : d === 1 ? 'ayer' : `hace ${d} días`;
   }
   function pintarHistoria() {
     const caja = $('bz-gens'), l = (S?.hist || []).slice().reverse();
