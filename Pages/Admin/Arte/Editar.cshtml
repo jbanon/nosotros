@@ -2,7 +2,7 @@
 @model Love.Pages.Admin.Arte.EditarModel
 @{ var o = Model.O; ViewData["Title"] = Model.Nueva ? "Nueva obra" : o.Titulo; }
 <div class="cab"><a class="volver" href="/Admin/Arte">‹</a><h1>@(Model.Nueva ? "Nueva obra" : "Obra")</h1>@if (!Model.Nueva) { <a class="accion" href="/Arte/Ver/@o.Id">Ver recorrido</a> }</div>
-@if (Model.Fecha != null) { <p class="suave peq" style="margin-top:-6px">Sale el domingo @Model.Fecha.Value.ToString("d 'de' MMMM yyyy")@(Model.Fecha <= Reloj.Hoy ? " (ya publicada)" : "")</p> }
+@if (Model.Fecha != null) { <p class="suave peq cab-sub">Sale el domingo @Model.Fecha.Value.ToString("d 'de' MMMM yyyy")@(Model.Fecha <= Reloj.Hoy ? " (ya publicada)" : "")</p> }
 <form method="post" enctype="multipart/form-data" id="form-obra">
     <input type="hidden" asp-for="O.Id" /><input type="hidden" asp-for="ParadasJson" id="paradas-json" />
     @if (Model.Error != null) { <p class="error">@Model.Error</p> }

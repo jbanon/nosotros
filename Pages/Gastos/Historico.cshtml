@@ -5,7 +5,7 @@
     var inv = System.Globalization.CultureInfo.InvariantCulture;
 }
 <div class="cab"><a class="volver" href="/Gastos">‹</a><h1>Histórico</h1></div>
-<p class="suave peq" style="margin-top:-6px">La compra de cada mes frente a @Model.Objetivo.ToString("N0") €: lo que pasa suma y lo que no llega resta, al cerrar el mes. Toca un mes para ver sus compras.</p>
+<p class="suave peq cab-sub">La compra de cada mes frente a @Model.Objetivo.ToString("N0") €: lo que pasa suma y lo que no llega resta, al cerrar el mes. Toca un mes para ver sus compras.</p>
 
 @{
     string Dif(decimal d) => (d > 0 ? "+" : d < 0 ? "−" : "") + Math.Abs(d).ToString("N2");
