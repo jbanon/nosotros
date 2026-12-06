@@ -1,0 +1,652 @@
+{
+  "casos": [
+    {
+      "id": "guante-nieve",
+      "titulo": "El caso del guante de la nieve",
+      "dificultad": "fácil",
+      "protagonistas": [
+        "Marcos",
+        "Aroa",
+        "Miranda",
+        "Briska"
+      ],
+      "caso": "Marcos tiene el viaje de la nieve a la vuelta de la esquina y ha prometido probarlo todo: esquí, trineo, snow y hasta la sopa del albergue. Pero al hacer la mochila falta un guante. Uno. El izquierdo. Tres sospechosas lo tuvieron en las manos (o en la boca) a lo largo del día, cada una en un sitio distinto y para una cosa distinta. El último sitio donde estuvo el guante delata a la culpable.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Miranda",
+            "Aroa",
+            "Briska"
+          ]
+        },
+        {
+          "nombre": "¿Dónde?",
+          "items": [
+            "En el libro de Historia",
+            "En el baño",
+            "En la caseta de Briska"
+          ],
+          "cortos": [
+            "Libro",
+            "Baño",
+            "Caseta"
+          ]
+        },
+        {
+          "nombre": "¿Para qué?",
+          "items": [
+            "De marcapáginas",
+            "De micrófono",
+            "De almohada"
+          ],
+          "cortos": [
+            "Marcapáginas",
+            "Micrófono",
+            "Almohada"
+          ]
+        }
+      ],
+      "pistas": [
+        "Briska no pisa el baño desde el día del champú antipulgas, y en el libro de Historia no ha metido el hocico jamás. De momento.",
+        "Quien usó el guante de micrófono buscaba eco. En la caseta no hay eco: hay babas.",
+        "Miranda lo tiene claro: ella no canta con guantes, canta con el cepillo del pelo.",
+        "Briska no sabe leer. Lo del marcapáginas, con ella, no cuela.",
+        "En el libro de Historia no cabe un concierto. Ahí solo cabe… estudiar."
+      ],
+      "remate": "El guante apareció húmedo, oliendo a champú y con un hilo de música dentro. Último sitio: el baño.",
+      "solucion": [
+        1,
+        1,
+        1
+      ],
+      "explicacion": "Briska no estuvo ni en el baño ni en el libro, así que estuvo en su caseta, y en la caseta nadie cantó. Miranda tampoco cantó con el guante, luego el micrófono fue cosa de Aroa. Como en el libro de Historia no cabe un concierto, Aroa cantaba en el baño (la acústica, dicen las guerreras del k-pop, lo es todo). A Miranda le queda el libro; y como Briska no sabe leer, el marcapáginas fue de Miranda y la almohada, de Briska. Último sitio: el baño. Culpable: Aroa, que ya ensayaba el concierto para sus amigas nuevas. Marcos recuperó el guante y, de paso, el libro de Historia: dos cosas que piensa llevarse a la nieve. Una de ellas, seguro."
+    },
+    {
+      "id": "pelicula-inventada",
+      "titulo": "El caso de la película inventada",
+      "dificultad": "media",
+      "protagonistas": [
+        "Naia",
+        "Javi",
+        "Raquel",
+        "Elsa"
+      ],
+      "caso": "Para explicar un 3 en Francés, Naia no dio una excusa: dio una película. Entera. Con protagonista, giro de guion y final. El problema es que la contó tres veces, a tres personas distintas, y cada vez cambió el protagonista y el final. Solo una de las tres versiones tenía un detalle verdadero: el final «Continuará…», porque la recuperación es en enero. Averigua a quién le contó esa versión y con qué protagonista.",
+      "categorias": [
+        {
+          "nombre": "¿A quién se la contó?",
+          "items": [
+            "A Javi",
+            "A Raquel",
+            "A Elsa"
+          ],
+          "cortos": [
+            "Javi",
+            "Raquel",
+            "Elsa"
+          ]
+        },
+        {
+          "nombre": "¿Protagonista?",
+          "items": [
+            "Un croissant detective",
+            "Una torre Eiffel que habla",
+            "Un mimo con hipo"
+          ],
+          "cortos": [
+            "Croissant",
+            "Torre",
+            "Mimo"
+          ]
+        },
+        {
+          "nombre": "¿Final?",
+          "items": [
+            "Todo era un sueño",
+            "Boda en la Luna",
+            "Continuará…"
+          ],
+          "cortos": [
+            "Sueño",
+            "Boda",
+            "Continuará"
+          ]
+        }
+      ],
+      "pistas": [
+        "A Javi no le tocó la torre Eiffel que habla: Javi preguntó «¿y con qué boca habla?» y Naia prefirió cambiar de tema. Y de protagonista.",
+        "Elsa pidió datos: ¿a cuántos kilómetros por hora persigue un croissant a un sospechoso? Naia no tenía la cifra, así que a Elsa, croissant no.",
+        "La boda en la Luna no la protagonizó el mimo con hipo: para una ceremonia hacía demasiado ruido.",
+        "Javi dijo que la boda en la Luna «ya la había visto en otra», y a Raquel el mimo no: Raquel se pone nerviosa con la gente que no habla.",
+        "El croissant detective no se despertó de ningún sueño: los croissants no duermen, se hornean.",
+        "La torre Eiffel no dijo «Continuará…»: dijo «au revoir», que es más de torre. Y a Elsa le tocó un final feliz: a Elsa no se le cuentan sueños, que los analiza."
+      ],
+      "remate": "La versión que cuenta es la del final «Continuará…»: ahí estaba la única verdad de toda la película.",
+      "solucion": [
+        1,
+        0,
+        2
+      ],
+      "explicacion": "A Javi no le tocó la torre, así que tuvo el croissant o el mimo. Si hubiera tenido el croissant, el mimo habría sido de Elsa (a Raquel, mimos no) y la torre de Raquel; el croissant no acaba en sueño y Javi no acaba en boda, así que Javi diría «Continuará…», la torre de Raquel no puede decirlo y acabaría en boda, y a Elsa le quedaría el sueño… pero a Elsa no se le cuentan sueños. Imposible. Luego a Javi le tocó el mimo con hipo, que ni se casa (demasiado ruido) ni dice nada: Javi, el sueño. El croissant no fue para Elsa, así que fue para Raquel, y la torre para Elsa; la torre no dice «Continuará…», luego Elsa tuvo la boda en la Luna y Raquel, el croissant detective con el «Continuará…». Naia no sacó un 3 en Francés: sacó un 10 en guion. Javi ya le ha propuesto el trato: la secuela, en enero, con subtítulos en francés."
+    },
+    {
+      "id": "maquina-cifras",
+      "titulo": "El caso de la máquina de cifras",
+      "dificultad": "difícil",
+      "protagonistas": [
+        "Elsa",
+        "Marcos",
+        "Naia",
+        "Javi",
+        "Raquel"
+      ],
+      "caso": "Elsa ha ganado cuatro Duelos de Cifras seguidos. Cuatro. Clavados. Los perdedores (Marcos, Naia, Javi y Raquel) juraron que no había sido justo y cada uno dio una excusa distinta desde un sitio distinto de la casa. Elsa, que lo apunta todo, quiere saber quién dijo qué y desde dónde, para enmarcarlo junto a sus notas.",
+      "categorias": [
+        {
+          "nombre": "¿Quién perdió?",
+          "items": [
+            "Marcos",
+            "Naia",
+            "Javi",
+            "Raquel"
+          ]
+        },
+        {
+          "nombre": "¿Desde dónde jugaba?",
+          "items": [
+            "Desde la cocina",
+            "Desde el sofá",
+            "Desde la cama",
+            "Desde el coche"
+          ],
+          "cortos": [
+            "Cocina",
+            "Sofá",
+            "Cama",
+            "Coche"
+          ]
+        },
+        {
+          "nombre": "¿Qué excusa dio?",
+          "items": [
+            "«Se me ha pillado el móvil»",
+            "«Briska me ha pisado la pantalla»",
+            "«Me ha entrado una llamada»",
+            "«La estaba dejando ganar»"
+          ],
+          "cortos": [
+            "Móvil pillado",
+            "Pisada",
+            "Llamada",
+            "Dejar ganar"
+          ]
+        }
+      ],
+      "pistas": [
+        "Marcos jugaba tumbado. Totalmente horizontal. Eso descarta la cocina y el coche (parado, pero con cinturón).",
+        "La llamada le entró a quien jugaba desde el coche. No conducía nadie, que conste: esperaban a que alguien saliera del dentista.",
+        "Naia no fue la del móvil pillado ni la de la llamada: su móvil nunca se pilla (se «toma un respiro») y las llamadas no las coge, las contesta por mensaje.",
+        "Javi no jugaba ni en el sofá ni en la cocina: en el sofá había una manta con alguien debajo y en la cocina, alguien con delantal.",
+        "Desde la cama nadie dijo que estuviera dejando ganar a nadie: desde la cama se dicen cosas más sinceras.",
+        "En la pantalla del sofá quedaron pelos negros. La pisada de Briska fue ahí.",
+        "Raquel no tenía a Briska cerca, y Naia no pisó la cocina en toda la mañana."
+      ],
+      "remate": "La excusa que ha hecho fortuna en casa desde entonces es «la estaba dejando ganar». ¿Quién la estrenó y desde dónde?",
+      "solucion": [
+        3,
+        0,
+        3
+      ],
+      "explicacion": "La llamada fue en el coche y la pisada de Briska, en el sofá. Marcos estaba tumbado, así que en el sofá o en la cama; Javi no estaba ni en el sofá ni en la cocina, luego estaba en la cama o en el coche. Naia no fue la de la llamada, así que no estaba en el coche; tampoco en la cocina: Naia estaba en el sofá (con Briska encima) o en la cama. Si Naia estuviera en la cama, Marcos estaría en el sofá con la pisada, Javi en el coche con la llamada y Raquel en la cocina con el móvil pillado o dejándola ganar… y Naia, en la cama, con la otra: pero desde la cama no se deja ganar a nadie y el móvil pillado no es de Naia. Imposible. Así que Naia estaba en el sofá con Briska, Marcos en la cama, Javi en el coche con la llamada y Raquel en la cocina. Desde la cama no se deja ganar a nadie, luego a Marcos se le pilló el móvil y Raquel, con delantal, «la estaba dejando ganar». Elsa ya lo ha enmarcado. Debajo pone: «4-0». Con cariño."
+    },
+    {
+      "id": "ensayo-secreto",
+      "titulo": "El caso del ensayo secreto",
+      "dificultad": "fácil",
+      "protagonistas": [
+        "Aroa",
+        "Miranda",
+        "Marcos",
+        "Javi"
+      ],
+      "caso": "Aroa ha cambiado de clase, tiene amigas nuevas y una coreografía secreta para el recreo del lunes. Secretísima. Pues alguien la grabó ensayando en el salón y el vídeo ha aparecido en el grupo de la familia con el título «Guerrera en acción». Tres sospechosos, tres escondites desde donde se grabó y tres aparatos. Quien tenía el aparato que grabó el vídeo es el culpable.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Miranda",
+            "Marcos",
+            "Javi"
+          ]
+        },
+        {
+          "nombre": "¿Desde dónde?",
+          "items": [
+            "Desde la puerta",
+            "Desde detrás del sofá",
+            "Desde el balcón"
+          ],
+          "cortos": [
+            "Puerta",
+            "Tras el sofá",
+            "Balcón"
+          ]
+        },
+        {
+          "nombre": "¿Con qué?",
+          "items": [
+            "Con el móvil de Raquel",
+            "Con la tablet",
+            "Con el reloj inteligente"
+          ],
+          "cortos": [
+            "Móvil",
+            "Tablet",
+            "Reloj"
+          ]
+        }
+      ],
+      "pistas": [
+        "Javi no se esconde detrás de sofás desde que se quedó atascado en uno. Larga historia.",
+        "En el balcón hacía un frío que pela: quien estaba allí llevaba guantes, y con guantes no hay quien maneje una tablet.",
+        "El móvil de Raquel no salió al balcón ni de broma: Raquel lo tenía controlado con la mirada desde la cocina.",
+        "Marcos no tocó el móvil de Raquel: dice que tiene demasiados grupos de madres y le da miedo.",
+        "Miranda no estaba en el balcón: Miranda con frío no graba, Miranda con frío baila.",
+        "El móvil de Raquel tiene PIN, y Miranda tiene paciencia cero. Así que de Miranda, ese móvil, no."
+      ],
+      "remate": "El vídeo está grabado desde abajo y temblando de la risa: eso es la tablet, y la tablet delata a quien la tenía.",
+      "solucion": [
+        0,
+        1,
+        1
+      ],
+      "explicacion": "En el balcón no hubo ni tablet ni móvil de Raquel, así que quien pasaba frío llevaba el reloj. Miranda no estaba en el balcón ni usó el móvil, luego Miranda tenía la tablet. Marcos tampoco tocó el móvil, así que Marcos tenía el reloj (y el frío del balcón) y Javi se quedó con el móvil de Raquel. Javi no se esconde detrás de sofás: estaba en la puerta. A Miranda le queda el escondite de detrás del sofá, que es justo desde donde se graba desde abajo y temblando de risa. Culpable: Miranda, con la tablet, agachada y aguantándose la carcajada. Aroa la ha perdonado con una condición: Miranda será la cámara oficial del estreno. Las amigas nuevas ya han pedido entradas."
+    },
+    {
+      "id": "partida-1000",
+      "titulo": "El caso de la partida 1000",
+      "dificultad": "media",
+      "protagonistas": [
+        "Raquel",
+        "Javi",
+        "Miranda",
+        "Naia"
+      ],
+      "caso": "El contador de la app ha pasado de las mil partidas. ¡Mil! Entre cifras, ping pong, flotas hundidas, pulgas saltarinas y dados. Y nadie sabe quién jugó la número 1000, que tiene premio: elegir la película del viernes. Cuatro sospechosos, cuatro juegos y cuatro horas del día: cada uno jugó un juego distinto a una hora distinta, y la partida 1000 fue la última del día.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Javi",
+            "Raquel",
+            "Miranda",
+            "Naia"
+          ]
+        },
+        {
+          "nombre": "¿A qué jugó?",
+          "items": [
+            "Al ping pong",
+            "A hundir la flota",
+            "A Bripulgosa",
+            "Al Duelo de Cifras"
+          ],
+          "cortos": [
+            "Ping pong",
+            "Flota",
+            "Bripulgosa",
+            "Cifras"
+          ]
+        },
+        {
+          "nombre": "¿Cuándo?",
+          "items": [
+            "A las siete de la mañana",
+            "A media tarde",
+            "Después de cenar",
+            "A medianoche"
+          ],
+          "cortos": [
+            "7:00",
+            "Tarde",
+            "Tras cenar",
+            "Medianoche"
+          ]
+        }
+      ],
+      "pistas": [
+        "La partida de medianoche fue en silencio absoluto y sin rival: una sola persona huyendo de un champú.",
+        "El Duelo de Cifras no fue de noche: después de cenar, en esta casa, no se suma, se digiere.",
+        "Las de 11 y 14 años no han visto las siete de la mañana en su vida, salvo en Nochebuena y por error.",
+        "Naia no juega al ping pong (dice que la pala es «muy de padres») y a medianoche estaba dormida. Según Naia. Según Briska, no, pero Briska no declara.",
+        "Después de cenar, Miranda estaba en la ducha cantando (se oía desde el portal); a medianoche su móvil se apaga solo, a las diez, y todavía no ha aprendido a despertarlo; y al Duelo de Cifras no juega: a ella las cifras le hacen caras y ella se las devuelve.",
+        "Raquel no madruga para jugar. Raquel madruga para que madruguen los demás."
+      ],
+      "remate": "La partida 1000 fue la última del día. Quien la jugó elige la película del viernes… y ya ha avisado de que será francesa, subtitulada y de tres horas.",
+      "solucion": [
+        1,
+        2,
+        3
+      ],
+      "explicacion": "A medianoche solo se huye de un champú: Bripulgosa. Miranda no madruga, no estaba después de cenar y a medianoche tiene el móvil dormido: jugó a media tarde. Naia tampoco madruga, y a medianoche «dormía»: jugó después de cenar. De los dos que quedan, Raquel no madruga para jugar, así que a las siete jugó Javi y a medianoche, en silencio, huyendo del champú… Raquel. ¿A qué jugó cada uno? Las cifras no fueron de noche, así que Naia, después de cenar, hundió flotas; Miranda no juega a las cifras y Naia no juega al ping pong: Miranda al ping pong a media tarde y Javi al Duelo de las siete (contra el café, seguramente). Raquel dijo que era «para comprobar que funcionaba». Funcionaba. La partida 1000 es suya, y la película del viernes también: francesa, subtitulada y de tres horas. Naia ya ha dicho que esa la vio."
+    },
+    {
+      "id": "tres-seises",
+      "titulo": "El caso de los tres seises",
+      "dificultad": "fácil",
+      "protagonistas": [
+        "Miranda",
+        "Elsa",
+        "Marcos",
+        "Briska"
+      ],
+      "caso": "El dado de la BriskaFama ha sacado tres seises en una misma tarde, en tres móviles distintos: tres Briskas nuevas de golpe. Las probabilidades dicen que eso no pasa; Briska dice que ella de probabilidades no sabe, pero que invita quien haya sacado a la chef. Tres afortunados, tres Briskas y tres sitios de la casa donde se tiró el dado. Encuentra a quien le toca invitar a croquetas.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Marcos",
+            "Elsa",
+            "Miranda"
+          ]
+        },
+        {
+          "nombre": "¿Qué Briska salió?",
+          "items": [
+            "Briska pirata",
+            "Briska astronauta",
+            "Briska chef"
+          ],
+          "cortos": [
+            "Pirata",
+            "Astronauta",
+            "Chef"
+          ]
+        },
+        {
+          "nombre": "¿Dónde se tiró el dado?",
+          "items": [
+            "En el pasillo",
+            "En la cocina",
+            "En el baño"
+          ],
+          "cortos": [
+            "Pasillo",
+            "Cocina",
+            "Baño"
+          ]
+        }
+      ],
+      "pistas": [
+        "La Briska astronauta no salió en el baño: en el baño no hay cobertura ni para llegar a la Luna ni para nada.",
+        "Elsa tiró el dado sin dejar de hacer abdominales. En el pasillo no se puede: pasa gente y Briska se te tumba encima.",
+        "A la pirata la sacó alguien que gritó «¡al abordaje!» tan fuerte que Briska se escondió. En el baño ese grito habría tenido eco, y no lo tuvo.",
+        "Ni Miranda ni Marcos sacaron a la astronauta: Miranda ya la tenía (y el dado no repite) y Marcos dijo que «la astronauta es para empollonas». Con cariño.",
+        "Quien tiró el dado en el baño lo hizo entre canción y canción. Marcos no canta ni en la ducha: silba."
+      ],
+      "remate": "La única Briska que le faltaba al salón de la casa era la chef. Quien la sacó invita a croquetas: es lo que haría una chef.",
+      "solucion": [
+        2,
+        2,
+        2
+      ],
+      "explicacion": "En el baño no salió ni la astronauta ni la pirata, así que en el baño salió la chef. La astronauta no fue de Miranda ni de Marcos: fue de Elsa, que por tanto no estaba en el baño, y como tampoco estaba en el pasillo (abdominales), estaba en la cocina. Marcos no estaba en el baño (silba), así que estaba en el pasillo, con la pirata y el grito. Y en el baño, entre canción y canción, Miranda sacó a la chef. Le toca invitar a croquetas. Briska ya está sentada en la cocina. Desde ayer."
+    },
+    {
+      "id": "olor-coche",
+      "titulo": "El caso del olor del coche",
+      "dificultad": "fácil",
+      "protagonistas": [
+        "Miranda",
+        "Briska",
+        "Marcos",
+        "Javi"
+      ],
+      "caso": "Camino del cole, en el coche, apareció un olor. Un olor con personalidad. Miranda levantó la mano al instante: «¡He sido yo!», con orgullo de artista. Pero Javi, que conducía y es muy de pruebas, no se fía: tres sospechosos, tres asientos y tres desayunos. El olor venía del asiento con el desayuno más peligroso.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Miranda",
+            "Briska",
+            "Marcos"
+          ]
+        },
+        {
+          "nombre": "¿Asiento?",
+          "items": [
+            "De copiloto",
+            "Atrás a la izquierda",
+            "Atrás a la derecha"
+          ],
+          "cortos": [
+            "Copiloto",
+            "Atrás izq.",
+            "Atrás dcha."
+          ]
+        },
+        {
+          "nombre": "¿Desayuno?",
+          "items": [
+            "Tostada con mantequilla",
+            "Cuatro croquetas de ayer",
+            "Batido de plátano"
+          ],
+          "cortos": [
+            "Tostada",
+            "Croquetas",
+            "Batido"
+          ]
+        }
+      ],
+      "pistas": [
+        "De copiloto no se desayunan ni croquetas ni tostadas: migas en el salpicadero, bronca asegurada. De copiloto, como mucho, se bebe.",
+        "Marcos no iba atrás a la derecha: esa ventanilla no baja y Marcos sin ventanilla se marea.",
+        "Miranda no desayunó tostada: dice que la mantequilla le quita gracia a los chistes.",
+        "Briska no iba de copiloto. Lo ha pedido muchas veces. La respuesta siempre es la misma.",
+        "Briska no desayuna tostadas: las roba, que no es lo mismo. Y hoy no robó ninguna."
+      ],
+      "remate": "El olor venía del asiento donde se habían desayunado las croquetas de ayer. Cuatro.",
+      "solucion": [
+        1,
+        2,
+        1
+      ],
+      "explicacion": "De copiloto solo se bebe: el batido iba delante. Delante no iba Briska, así que iba Miranda o Marcos. Si hubiera ido Marcos, la tostada tendría que ser de Miranda o de Briska, y ninguna de las dos la tocó: imposible. Luego delante iba Miranda con su batido. Marcos no iba a la derecha, así que iba a la izquierda, y Briska, a la derecha. Briska no desayuna tostadas, así que la tostada era de Marcos y las croquetas, de Briska. Culpable: Briska, atrás a la derecha, cuatro croquetas de ayer. Miranda se había apuntado el tanto por amor al arte. Javi bajó las ventanillas y propuso una norma: croquetas en el coche, no. Briska votó en contra."
+    },
+    {
+      "id": "jamon-encogido",
+      "titulo": "El caso del jamón que encogió",
+      "dificultad": "difícil",
+      "protagonistas": [
+        "Javi",
+        "Raquel",
+        "Marcos",
+        "Briska"
+      ],
+      "caso": "El jamón de Navidad ha aparecido con cuatro lonchas menos, y eso que Raquel lo pesa cada noche (sí, lo pesa). Cuatro sospechosos pasaron por la cocina a lo largo del día: Javi, Raquel, Marcos y Briska, cada uno a una hora distinta y con una coartada distinta. Solo una coartada es falsa: la de quien estaba en la cocina cuando el jamón perdió peso.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Javi",
+            "Raquel",
+            "Marcos",
+            "Briska"
+          ]
+        },
+        {
+          "nombre": "¿Cuándo pasó por la cocina?",
+          "items": [
+            "Al desayuno",
+            "A media mañana",
+            "A la merienda",
+            "De madrugada"
+          ],
+          "cortos": [
+            "Desayuno",
+            "Media mañana",
+            "Merienda",
+            "Madrugada"
+          ]
+        },
+        {
+          "nombre": "¿Coartada?",
+          "items": [
+            "«Solo venía a por agua»",
+            "«Estaba vaciando el lavavajillas»",
+            "«Buscaba el cargador»",
+            "«Pasaba por aquí»"
+          ],
+          "cortos": [
+            "Agua",
+            "Lavavajillas",
+            "Cargador",
+            "Pasaba"
+          ]
+        }
+      ],
+      "pistas": [
+        "Briska no vacía el lavavajillas (lo lame, que es distinto), no busca cargadores (no tiene nada que cargar salvo la barriga) y no viene a por agua (tiene su cuenco y lo defiende).",
+        "De madrugada no se vació ningún lavavajillas (hace ruido) ni se buscó ningún cargador: de madrugada el móvil se carga solo, en la mesilla.",
+        "Marcos no buscaba el cargador (el suyo vive pegado a la pared desde septiembre) y tampoco venía a por agua: Marcos no bebe agua, bebe «lo que haya».",
+        "A la hora del desayuno nadie dijo «pasaba por aquí» ni buscaba cargador: a esa hora todo el mundo llega tarde y los móviles aún tienen batería.",
+        "A la hora de la merienda, Briska estaba en el parque huyendo de Berto, y Raquel detrás de ella, huyendo de la dueña de Berto.",
+        "A media mañana en la cocina no se oyó ni una palabra. Ni «agua», ni «cargador», ni nada. Alguien con cuatro patas, seguramente."
+      ],
+      "remate": "La báscula del jamón marcó el cambio justo después de la merienda.",
+      "solucion": [
+        0,
+        2,
+        2
+      ],
+      "explicacion": "Briska no vacía, no carga y no bebe del grifo: Briska «pasaba por aquí», y pasaba a media mañana, en silencio. El cargador no se buscó ni al desayuno ni de madrugada, así que se buscó a la merienda. A la merienda no estaban ni Briska ni Raquel, y Marcos no busca cargadores: el de la merienda fue Javi. Marcos ni bebe agua ni busca cargadores: Marcos vaciaba el lavavajillas (sí, de verdad; nadie se lo creyó y era cierto), y como de madrugada no se vacía nada, lo hizo al desayuno. A Raquel le quedan la madrugada y el vaso de agua. ¿Y el jamón? La báscula habló después de la merienda: Javi, «buscando el cargador». El cargador estaba en su bolsillo. Las lonchas, también."
+    },
+    {
+      "id": "collar-cambiado",
+      "titulo": "El caso del collar cambiado",
+      "dificultad": "media",
+      "protagonistas": [
+        "Briska",
+        "Javi",
+        "Elsa",
+        "Naia"
+      ],
+      "caso": "Briska ha vuelto del parque con la cara llena de babas, el collar de otro perro y cara de felicidad absoluta. Berto, el bóxer baboso, ha vuelto a su casa con el collar de Briska. Alguien se despistó. Hoy la sacaron tres personas, cada una por una zona del parque y cada una pendiente de otra cosa. El cambiazo ocurrió en la zona donde manda Berto.",
+      "categorias": [
+        {
+          "nombre": "¿Quién la paseaba?",
+          "items": [
+            "Naia",
+            "Elsa",
+            "Javi"
+          ]
+        },
+        {
+          "nombre": "¿Por dónde?",
+          "items": [
+            "Por la fuente",
+            "Por los columpios",
+            "Por el pipicán"
+          ],
+          "cortos": [
+            "Fuente",
+            "Columpios",
+            "Pipicán"
+          ]
+        },
+        {
+          "nombre": "¿Pendiente de qué?",
+          "items": [
+            "Del móvil",
+            "Del cronómetro",
+            "De un podcast"
+          ],
+          "cortos": [
+            "Móvil",
+            "Cronómetro",
+            "Podcast"
+          ]
+        }
+      ],
+      "pistas": [
+        "Elsa no paseó a Briska: la entrenó. Dieron vueltas y vueltas alrededor de algo redondo, y los columpios no son redondos.",
+        "Quien llevaba el cronómetro no pasó por el pipicán: en el pipicán se para todo el mundo a saludar, y el cronómetro no perdona.",
+        "Naia no escucha podcasts: «eso es de padres».",
+        "El móvil no entró en el pipicán. Ahí, dice quien lo llevaba, «no se toca nada».",
+        "Elsa, cuando corre, no escucha nada ni mira nada: cuenta. Zancadas, respiraciones y, si se tercia, cifras."
+      ],
+      "remate": "Berto manda en el pipicán: es su reino, su baba y sus normas. Quien pasó por allí con Briska firmó el cambiazo sin enterarse.",
+      "solucion": [
+        2,
+        2,
+        2
+      ],
+      "explicacion": "En el pipicán no hubo ni cronómetro ni móvil: quien pasó por allí iba con un podcast. Naia no escucha podcasts y Elsa, cuando corre, no escucha nada: el podcast era de Javi, y Javi pasó por el pipicán. Elsa iba con el cronómetro (ni móvil ni podcast) dando vueltas a la fuente, que es lo único redondo del parque. Y Naia, por los columpios, con el móvil. Culpable: Javi, que iba tan metido en un capítulo sobre «cómo educar a tu perro» que no vio a Berto cambiarle el collar a Briska con la lengua. Briska no piensa devolverlo."
+    },
+    {
+      "id": "respuesta-anonima",
+      "titulo": "El caso de la respuesta anónima",
+      "dificultad": "media",
+      "protagonistas": [
+        "Naia",
+        "Elsa",
+        "Aroa",
+        "Briska"
+      ],
+      "caso": "En la Gran Fiesta de Briska, en la ronda de «¿Quién ha dicho qué?», apareció una respuesta tan buena que nadie supo de quién era: «Mi superpoder sería que Briska hablara, pero solo para chivarse de los demás». Hubo tres sospechosas en el sofá, cada una en un sitio y cada una haciendo algo distinto mientras escribía. Averigua quién la escribió: se ha ganado el aplauso y una croqueta de la perra.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Elsa",
+            "Naia",
+            "Aroa"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En el brazo del sofá",
+            "En el cojín del medio",
+            "En el suelo con Briska"
+          ],
+          "cortos": [
+            "Brazo",
+            "Cojín medio",
+            "Suelo"
+          ]
+        },
+        {
+          "nombre": "¿Qué hacía al escribir?",
+          "items": [
+            "Se reía sola",
+            "Tapaba la pantalla con la mano",
+            "Miraba al techo como si nada"
+          ],
+          "cortos": [
+            "Se reía",
+            "Tapaba",
+            "Al techo"
+          ]
+        }
+      ],
+      "pistas": [
+        "Aroa no se sienta en el brazo del sofá: lo intentó una vez y ganó el sofá.",
+        "La que se reía sola no estaba en el suelo: Briska se habría reído con ella, y Briska no se rio.",
+        "En el cojín del medio nadie tapó la pantalla: en el medio no hace falta, ya te tapan las de los lados.",
+        "Elsa no miraba al techo: Elsa miraba el marcador.",
+        "En el suelo nadie tapó la pantalla: Briska no sabe leer. O eso creemos.",
+        "Aroa tampoco miraba al techo: Aroa, cuando escribe, saca la lengua y mira la pantalla fijamente."
+      ],
+      "remate": "Briska, que estaba tumbada al lado de la autora, movió el rabo al leer la frase: se lo tomó como un cumplido.",
+      "solucion": [
+        1,
+        2,
+        2
+      ],
+      "explicacion": "En el suelo nadie se rio ni tapó la pantalla: la del suelo miraba al techo como si nada. Al techo no miraban ni Elsa ni Aroa, así que la del suelo, con Briska y cara de inocente, era Naia. Aroa no cabe en el brazo del sofá: estaba en el cojín del medio, donde nadie tapa la pantalla, luego Aroa se reía sola. Y Elsa, en el brazo, tapando la pantalla con la mano como si fuera un examen. Autora de la frase: Naia, mirando al techo, que es como se escriben las mejores ironías. Briska ha aceptado el cargo de chivata oficial, pero solo a cambio de croquetas."
+    }
+  ]
+}

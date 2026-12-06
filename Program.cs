@@ -17,6 +17,7 @@ builder.Services.AddRazorPages(o =>
     o.Conventions.AuthorizeFolder("/");
     o.Conventions.AllowAnonymousToPage("/Login");
     o.Conventions.AuthorizeFolder("/Admin", "Admin");
+    o.Conventions.AddPageRoute("/Juegos/Murdoku", "Juegos/Murdoku/casa/{id}");   // «Casos de la casa» (además de /Juegos/Murdoku/{dia})
 });
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(o =>
@@ -64,6 +65,7 @@ builder.Services.AddScoped<SeedService>();
 builder.Services.AddScoped<AdvientoService>();
 builder.Services.AddScoped<JuegosDiarios>();
 builder.Services.AddSingleton<BriskaImagenes>();
+builder.Services.AddSingleton<MurdokusCasa>();
 builder.Services.AddScoped<VinetaService>();
 builder.Services.AddScoped<ArteService>();
 builder.Services.AddHttpClient();

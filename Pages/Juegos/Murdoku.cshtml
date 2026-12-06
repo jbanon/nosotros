@@ -1,8 +1,11 @@
 @page "{dia:int?}"
 @model Love.Pages.Juegos.MurdokuModel
 @{
-    var c = Model.Casilla;
+    var c = Model.Casilla; var k = Model.Casa;
     ViewData["Title"] = c == null ? "Murdokus" : c.Titulo;
+    string Estrellas(string d) => d == "difícil" ? "★★★" : d == "media" ? "★★" : "★";
+    string Lista(string[] p) => p.Length == 0 ? "" : p.Length == 1 ? p[0] : string.Join(", ", p[..^1]) + " y " + p[^1];
+    var sinNada = Model.CasosCasa.Count == 0 && Model.Casos.Count == 0;
 }
 <div class="adviento dia" data-particulas="nieve">
     <div class="cielo"></div>
@@ -10,35 +13,53 @@
     <header class="adv-cab">
         <a class="volver" href="@(c == null ? "/Juegos" : "/Juegos/Murdoku")" aria-label="Volver">‹</a>
         <div class="crece">
-            <p class="adv-sobre">@(c == null ? "Juegos · casos de detectives" : $"Murdoku · {c.Dia} de diciembre")</p>
+            <p class="adv-sobre">@(c == null ? "Juegos · casos de detectives" : k != null ? $"Caso de la casa · {k.Dificultad} {Estrellas(k.Dificultad)}" : $"Murdoku · {c.Dia} de diciembre")</p>
             <h1>@(c == null ? "🔍 Murdokus" : c.Titulo)</h1>
         </div>
     </header>
     @if (c == null)
     {
-        <section class="adv-intro"><p>Los casos de detectives del calendario de adviento de Raquel, ahora para vosotros. Lee las pistas, tacha en las rejillas lo que no puede ser y acusa: quién, dónde y con qué.</p></section>
-        @if (Model.Casos.Count == 0)
+        <section class="adv-intro"><p>Casos de detectives de esta casa@(Model.Casos.Count > 0 || Love.Pages.Juegos.MurdokuModel.Puede(User) ? " y del calendario de adviento de Raquel" : ""). Lee las pistas, tacha en las rejillas lo que no puede ser y acusa: quién, dónde y con qué.</p></section>
+        @if (sinNada)
         {
             <section class="adv-tarjeta cerrada-msg"><span class="grande">🔍</span><p class="msg">Todavía no hay casos.</p><p class="suave2">Aparecerán aquí cuando Raquel los resuelva en su calendario.</p></section>
         }
-        else
+        @if (Model.CasosCasa.Count > 0)
         {
+            <h2 class="mk-sec">🏠 Casos de la casa <small>@Model.CasosCasa.Count(x => x.Mio) de @Model.CasosCasa.Count resueltos</small></h2>
             <div class="mk-lista">
-                @foreach (var k in Model.Casos)
+                @foreach (var x in Model.CasosCasa)
                 {
-                    <a class="mk-caso @(k.Mio ? "hecho" : "")" href="/Juegos/Murdoku/@k.Dia">
-                        <span class="mk-dia">@k.Dia<small>dic</small></span>
-                        <span class="crece"><b>@k.Titulo</b><small>@(k.Mio ? "✓ Caso resuelto" : "Sin resolver")</small></span>
+                    <a class="mk-caso @(x.Mio ? "hecho" : "")" href="/Juegos/Murdoku/casa/@x.Id">
+                        <span class="mk-dia mk-dif @x.Dificultad.Replace("í", "i").Replace("á", "a")">@Estrellas(x.Dificultad)<small>@x.Dificultad</small></span>
+                        <span class="crece"><b>@x.Titulo</b><small>@(x.Mio ? "✓ Caso resuelto" : $"Con {Lista(x.Protagonistas)}")</small></span>
                         <span class="mk-ir">›</span>
                     </a>
                 }
             </div>
+        }
+        @if (Model.Casos.Count > 0)
+        {
+            <h2 class="mk-sec">🎄 Del calendario de Raquel <small>@Model.Casos.Count(x => x.Mio) de @Model.Casos.Count resueltos</small></h2>
+            <div class="mk-lista">
+                @foreach (var x in Model.Casos)
+                {
+                    <a class="mk-caso @(x.Mio ? "hecho" : "")" href="/Juegos/Murdoku/@x.Dia">
+                        <span class="mk-dia">@x.Dia<small>dic</small></span>
+                        <span class="crece"><b>@x.Titulo</b><small>@(x.Mio ? "✓ Caso resuelto" : "Sin resolver")</small></span>
+                        <span class="mk-ir">›</span>
+                    </a>
+                }
+            </div>
+        }
+        @if (!sinNada)
+        {
             <p class="suave2 centrado">Resolver un caso da la tirada del día del dado de la BriskaFama 🎲</p>
         }
     }
     else
     {
-        @* La presentación (Intro) no se enseña: la escribió Javi para Raquel. *@
+        @* La presentación (Intro) de las casillas del adviento no se enseña: la escribió Javi para Raquel. *@
         <section class="adv-tarjeta juego" id="juego" data-tipo="Murdoku"></section>
         <div class="adv-acciones" id="acciones">
             <button class="btn adv-btn primario" id="comprobar" type="button">Comprobar</button>

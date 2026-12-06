@@ -8,6 +8,7 @@
 @inject Love.Services.Fiesta Fiesta
 @inject Love.Services.ConfigService Cfg
 @inject Love.Data.AppDb Db
+@inject Love.Services.MurdokusCasa MkCasa
 @{
     ViewData["Title"] = "Juegos";
     var yo = int.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
@@ -90,19 +91,21 @@
         <p>@(reto != null ? $"{reto} te ha retado. Mismos números, a la vez: ¿quién se acerca más?" : "Los dos a la vez con los mismos números. Gana quien más se acerque.")</p>
     </div>
 </a>
-@if (Love.Pages.Juegos.MurdokuModel.Puede(User))
+@{
+    var mkAdv = Love.Pages.Juegos.MurdokuModel.Puede(User) ? (await Love.Pages.Juegos.MurdokuModel.Disponibles(Db)).Count : 0;
+    var mkCasa = Love.Pages.Juegos.MurdokuModel.PuedeCasa(User) ? MkCasa.Casos.Count : 0;
+}
+@if (mkAdv + mkCasa > 0)
 {
-    var mkCasos = (await Love.Pages.Juegos.MurdokuModel.Disponibles(Db)).Count;
-    if (mkCasos > 0)
-    {
-        <a class="jg-tarjeta jg-murdoku" href="/Juegos/Murdoku">
-            <div class="jg-vista" aria-hidden="true">🔍</div>
-            <div class="jg-texto">
-                <h2>Murdokus <span class="jg-badge">nuevo</span></h2>
-                <p>@mkCasos @(mkCasos == 1 ? "caso" : "casos") de detectives del calendario de Raquel: ¿quién fue, dónde y con qué?</p>
-            </div>
-        </a>
-    }
+    <a class="jg-tarjeta jg-murdoku" href="/Juegos/Murdoku">
+        <div class="jg-vista" aria-hidden="true">🔍</div>
+        <div class="jg-texto">
+            <h2>Murdokus <span class="jg-badge">nuevo</span></h2>
+            <p>@(mkCasa > 0 && mkAdv > 0 ? $"{mkCasa} casos de la casa y {mkAdv} del calendario de Raquel"
+               : mkCasa > 0 ? $"{mkCasa} casos de detectives de esta familia"
+               : $"{mkAdv} {(mkAdv == 1 ? "caso" : "casos")} de detectives del calendario de Raquel"): ¿quién fue, dónde y con qué?</p>
+        </div>
+    </a>
 }
 <a class="jg-tarjeta jg-cruci" href="/Juegos/Crucigrama">
     <div class="jg-vista" aria-hidden="true">

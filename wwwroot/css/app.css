@@ -2555,3 +2555,8 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .mk-dia { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 12px; background: rgba(0,0,0,.25); font-weight: 900; font-size: 1.2rem; line-height: 1; }
 .mk-dia small { font-size: .6rem; font-weight: 700; text-transform: uppercase; opacity: .8; }
 .mk-ir { font-size: 1.4rem; opacity: .7; }
+.mk-sec { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 1.05rem; margin: 18px 0 10px; }
+.mk-sec small { font-size: .78rem; font-weight: 700; opacity: .75; white-space: nowrap; }
+.mk-dif { font-size: .95rem; letter-spacing: -.05em; color: #ffd166; }
+.mk-dif.facil { background: rgba(110,231,183,.22); } .mk-dif.media { background: rgba(255,209,102,.22); } .mk-dif.dificil { background: rgba(255,107,107,.26); }
+.mk-dif small { color: #fff; letter-spacing: 0; }

@@ -11,29 +11,38 @@ using Microsoft.EntityFrameworkCore;
 namespace Love.Pages.Juegos;
 
 /// <summary>
-/// Murdokus para los niños: los casos del calendario de adviento que Raquel ya ha resuelto (casillas Murdoku con
-/// ResueltaEl). Cada uno juega con su propio progreso (Config["murdoku:{u}:{año}-{día}"]), sin tocar el calendario de
-/// Raquel. Mismo tablero que en el adviento (js/adviento.js, que llama a Estado, Resolver y Pista de esta página).
-/// Resolver uno da la tirada del día del dado de la BriskaFama («murdoku»).
+/// Murdokus en Juegos, con dos fuentes:
+///  - «Casos de la casa» (/Juegos/Murdoku/casa/{id}): los de Seed/murdokus-casa.json, para toda la familia menos los invitados.
+///  - Los del calendario de adviento que Raquel ya ha resuelto (/Juegos/Murdoku/{dia}), solo para los niños y Javi.
+/// Cada uno juega con su propio progreso (Config["murdoku:{u}:{año}-{día}"] o "murdoku:{u}:casa-{id}"), sin tocar el
+/// calendario de Raquel. Mismo tablero que en el adviento (js/adviento.js, que llama a Estado, Resolver y Pista de esta
+/// página). Resolver uno da la tirada del día del dado de la BriskaFama («murdoku»).
 /// </summary>
-public class MurdokuModel(AppDb db, AdvientoService adv, ConfigService cfg, Marcas marcas) : PageModel
+public class MurdokuModel(AppDb db, AdvientoService adv, ConfigService cfg, Marcas marcas, MurdokusCasa casa) : PageModel
 {
     int Yo => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+    /// <summary>Los murdokus del adviento de Raquel: niños y Javi.</summary>
     public static bool Puede(ClaimsPrincipal u) => u.EsNina() || u.EsAdmin();
+    /// <summary>Los casos de la casa: toda la familia, invitados no.</summary>
+    public static bool PuedeCasa(ClaimsPrincipal u) => MurdokusCasa.Puede(u);
 
     public record Caso(int Dia, string Titulo, bool Mio);
+    public record CasoCasa(string Id, string Titulo, string Dificultad, string[] Protagonistas, bool Mio);
     public List<Caso> Casos { get; set; } = new();
+    public List<CasoCasa> CasosCasa { get; set; } = new();
     public AdvientoCasilla? Casilla { get; set; }
+    public MurdokusCasa.Caso? Casa { get; set; }
     public string DatosJson { get; set; } = "{}";
 
     class Progreso { public string? Estado { get; set; } public bool Resuelta { get; set; } }
-    string Clave(AdvientoCasilla c) => $"murdoku:{Yo}:{c.Anio}-{c.Dia}";
-    async Task<Progreso> Leer(AdvientoCasilla c)
+    async Task<Progreso> Leer(string clave)
     {
-        var v = await cfg.Get(Clave(c));
+        var v = await cfg.Get(clave);
         try { return v == "" ? new() : JsonSerializer.Deserialize<Progreso>(v) ?? new(); } catch { return new(); }
     }
-    Task Guardar(AdvientoCasilla c, Progreso p) => cfg.Set(Clave(c), JsonSerializer.Serialize(p));
+    Task Guardar(string clave, Progreso p) => cfg.Set(clave, JsonSerializer.Serialize(p));
+    string ClaveAdviento(AdvientoCasilla c) => $"murdoku:{Yo}:{c.Anio}-{c.Dia}";
+    string ClaveCasa(MurdokusCasa.Caso c) => $"murdoku:{Yo}:casa-{c.Id}";
 
     /// <summary>Los murdokus de este adviento que Raquel ya ha resuelto.</summary>
     public static Task<List<AdvientoCasilla>> Disponibles(AppDb db)
@@ -42,62 +51,82 @@ public class MurdokuModel(AppDb db, AdvientoService adv, ConfigService cfg, Marc
         return db.Adviento.Where(c => c.Anio == anio && c.Tipo == TipoCasilla.Murdoku && c.ResueltaEl != null).OrderBy(c => c.Dia).ToListAsync();
     }
 
-    Task<AdvientoCasilla?> Buscar(int dia)
+    Task<AdvientoCasilla?> BuscarAdviento(int dia)
     {
         var anio = AdvientoService.AnioDe(Reloj.Hoy);
         return db.Adviento.FirstOrDefaultAsync(c => c.Anio == anio && c.Dia == dia && c.Tipo == TipoCasilla.Murdoku && c.ResueltaEl != null);
     }
 
-    public async Task<IActionResult> OnGet(int? dia)
+    /// <summary>El caso pedido (por id de la casa o por día del adviento), si quien pregunta puede jugarlo, con su clave de progreso.</summary>
+    async Task<(AdvientoCasilla? casilla, string clave)> Resolver(int? dia, string? id)
     {
-        if (!Puede(User)) return Redirect("/Juegos");
-        ViewData["Tema"] = "navidad";
-        if (dia == null)
+        if (id != null)
         {
-            foreach (var c in await Disponibles(db)) Casos.Add(new(c.Dia, c.Titulo, (await Leer(c)).Resuelta));
+            var k = PuedeCasa(User) ? casa.Buscar(id) : null;
+            return k == null ? (null, "") : (k.Casilla, ClaveCasa(k));
+        }
+        if (dia != null)
+        {
+            var c = Puede(User) ? await BuscarAdviento(dia.Value) : null;
+            return c == null ? (null, "") : (c, ClaveAdviento(c));
+        }
+        return (null, "");
+    }
+
+    public async Task<IActionResult> OnGet(int? dia, string? id)
+    {
+        if (!Puede(User) && !PuedeCasa(User)) return Redirect("/Juegos");
+        ViewData["Tema"] = "navidad";
+        if (dia == null && id == null)
+        {
+            if (PuedeCasa(User))
+                foreach (var k in casa.Casos) CasosCasa.Add(new(k.Id, k.Titulo, k.Dificultad, k.Protagonistas, (await Leer(ClaveCasa(k))).Resuelta));
+            if (Puede(User))
+                foreach (var c in await Disponibles(db)) Casos.Add(new(c.Dia, c.Titulo, (await Leer(ClaveAdviento(c))).Resuelta));
             return Page();
         }
-        Casilla = await Buscar(dia.Value);
-        if (Casilla == null) return Redirect("/Juegos/Murdoku");
-        var p = await Leer(Casilla);
+        var (casilla, clave) = await Resolver(dia, id);
+        if (casilla == null) return Redirect("/Juegos/Murdoku");
+        Casilla = casilla; Casa = id != null ? casa.Buscar(id) : null;
+        var p = await Leer(clave);
         DatosJson = AdvientoService.Serializar(new
         {
-            tipo = "Murdoku", vista = adv.VistaMurdoku(Casilla), estado = p.Estado, resuelta = p.Resuelta,
-            solucion = p.Resuelta ? new { eleccion = AdvientoService.Json(Casilla)["solucion"], explicacion = adv.ExplicacionMurdoku(Casilla) } : null,
+            tipo = "Murdoku", vista = adv.VistaMurdoku(casilla), estado = p.Estado, resuelta = p.Resuelta,
+            solucion = p.Resuelta ? new { eleccion = AdvientoService.Json(casilla)["solucion"], explicacion = adv.ExplicacionMurdoku(casilla) } : null,
         });
         return Page();
     }
 
-    public async Task<IActionResult> OnPostEstado(int dia, [FromBody] PeticionJuego p)
+    public async Task<IActionResult> OnPostEstado(int? dia, string? id, [FromBody] PeticionJuego p)
     {
-        var c = Puede(User) ? await Buscar(dia) : null;
+        var (c, clave) = await Resolver(dia, id);
         if (c == null || p?.Estado is not { Length: <= 20000 }) return BadRequest();
-        var pr = await Leer(c);
+        var pr = await Leer(clave);
         if (pr.Resuelta) return new JsonResult(new { ok = true });
-        pr.Estado = p.Estado; await Guardar(c, pr);
+        pr.Estado = p.Estado; await Guardar(clave, pr);
         return new JsonResult(new { ok = true });
     }
 
-    public async Task<IActionResult> OnPostResolver(int dia, [FromBody] PeticionJuego p)
+    public async Task<IActionResult> OnPostResolver(int? dia, string? id, [FromBody] PeticionJuego p)
     {
-        var c = Puede(User) ? await Buscar(dia) : null;
+        var (c, clave) = await Resolver(dia, id);
         if (c == null || p == null) return BadRequest();
         if (!adv.ComprobarMurdoku(c, p.Eleccion ?? [])) return new JsonResult(new { ok = false, mensaje = "Mmm, no. Alguien tiene coartada. Revisa las pistas." });
-        var pr = await Leer(c);
+        var pr = await Leer(clave);
         object? dado = null;
         if (!pr.Resuelta)
         {
             pr.Resuelta = true; if (p.Estado is { Length: <= 20000 }) pr.Estado = p.Estado;
-            await Guardar(c, pr);
+            await Guardar(clave, pr);
             await marcas.Actividad(Yo);
-            dado = await marcas.Tirar(Yo, "murdoku", "Por resolver un murdoku");
+            dado = await marcas.Tirar(Yo, "murdoku", id != null ? "Por resolver un caso de la casa" : "Por resolver un murdoku");
         }
         return new JsonResult(new { ok = true, solucion = new { eleccion = AdvientoService.Json(c)["solucion"], explicacion = adv.ExplicacionMurdoku(c) }, dado });
     }
 
-    public async Task<IActionResult> OnPostPista(int dia, [FromBody] PeticionJuego p)
+    public async Task<IActionResult> OnPostPista(int? dia, string? id, [FromBody] PeticionJuego p)
     {
-        var c = Puede(User) ? await Buscar(dia) : null;
+        var (c, _) = await Resolver(dia, id);
         if (c == null || p == null) return BadRequest();
         return new JsonResult(new { pista = adv.PistaMurdoku(c, p.Eleccion ?? []) });
     }

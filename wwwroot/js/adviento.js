@@ -228,10 +228,10 @@
         const t = document.createElement('div'); t.className = 'mtit'; t.textContent = `${cats[a].nombre} × ${cats[b].nombre}`; g.appendChild(t);
         const tabla = document.createElement('table');
         const cab = document.createElement('tr'); cab.appendChild(document.createElement('th'));
-        cats[b].items.forEach(it => { const th = document.createElement('th'); th.textContent = corto(it); cab.appendChild(th); });
+        cats[b].items.forEach((it, j) => { const th = document.createElement('th'); th.textContent = corto(cats[b], j); cab.appendChild(th); });
         tabla.appendChild(cab);
         cats[a].items.forEach((ia, i) => {
-          const tr = document.createElement('tr'); const th = document.createElement('th'); th.textContent = corto(ia); tr.appendChild(th);
+          const tr = document.createElement('tr'); const th = document.createElement('th'); th.textContent = corto(cats[a], i); tr.appendChild(th);
           cats[b].items.forEach((ib, j) => {
             const td = document.createElement('td'); const k = `${a}${b}-${i}${j}`; const m = estado.marcas[k] || '';
             td.className = m; td.textContent = m === 'x' ? '✗' : m === 'v' ? '✓' : '';
@@ -258,7 +258,8 @@
       juego.appendChild(acus);
       if (datos.resuelta && datos.solucion?.explicacion) { const p = document.createElement('p'); p.className = 'murdoku-explica'; p.textContent = datos.solucion.explicacion; juego.appendChild(p); }
     };
-    const corto = s => s.replace(/^(En |Junto al |Un |Una |Las |Los |La |El )/i, '').replace(/^(el |la |su |al |a )/i, '').split(' ').slice(0, 2).join(' ');
+    // Cabecera de la rejilla: el «corto» de la categoría si lo trae (casos de la casa) o las dos primeras palabras sin artículos
+    const corto = (cat, i) => cat.cortos?.[i] || cat.items[i].replace(/^(En |Junto al |Un |Una |Las |Los |La |El )/i, '').replace(/^(el |la |su |al |a )/i, '').split(' ').slice(0, 2).join(' ');
     if (datos.resuelta && datos.solucion?.eleccion) estado.eleccion = datos.solucion.eleccion;
     render();
     if (datos.resuelta) document.getElementById('acciones')?.classList.add('oculto');

@@ -640,6 +640,19 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   progreso en `Config["murdoku:{u}:{año}-{día}"]`, sin tocar la casilla de Raquel; mismo tablero (`adviento.js`).
   No se enseña la presentación de la casilla (la escribió Javi para Raquel). Resolver da la tirada del día «murdoku».
 
+## Murdokus «Casos de la casa» (Javier, 2026-12-06)
+- Casos propios de la familia en `Seed/murdokus-casa.json` (id estable, título, dificultad fácil/media/difícil, protagonistas,
+  caso, 3 categorías de 3 o 4 opciones con `cortos` para las cabeceras de las rejillas, 4-8 pistas indirectas, remate, solución,
+  explicación). Los lee `Services/MurdokusCasa.cs` (singleton) y se juegan en `/Juegos/Murdoku/casa/{id}` (ruta añadida con
+  `AddPageRoute`) con el mismo tablero y los mismos handlers que los del adviento; progreso en `Config["murdoku:{u}:casa-{id}"]`.
+- Los puede jugar **toda la familia (Javi, Raquel y los chavales), nunca los invitados**: son detalles privados de la casa. Los del
+  adviento siguen siendo solo para niños y Javi. Resolver da la tirada «murdoku» del dado (una al día, compartida con los del adviento).
+- Tono: humor blanco y de familia; las notas y las anécdotas se mencionan con complicidad, nadie queda en ridículo y todos ganan.
+  Nada de nombres de colegios ni datos que no nos hayan dado. Diseños propios.
+- **Cada caso se comprueba con `tools/murdokus/comprobar.py`** (fuerza bruta sobre todas las asignaciones, pistas traducidas en
+  `restricciones.py`): solución única, la del JSON, ninguna pista sola lo resuelve (deja ≥ 1/8 de las asignaciones) y todas hacen
+  falta. Al añadir un caso hay que traducir sus pistas allí.
+
 ## Cifras de los niños por edad (Javier, 2026-12-06)
 - Sin reloj y siempre clavable, pero la dificultad sube con la edad (`NIVELES` en `js/cifras.js`, nivel desde `Cifras.cshtml`
   con `Nina.EdadEn`): ≤9 años 11-99; 10 (Aroa) 40-199 con 25/50/75; 11, 100-399; 12, 100-599; 13, 150-799; 14+, 200-999.
