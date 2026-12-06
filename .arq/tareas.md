@@ -191,4 +191,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-06 | Récords: las noticias de «¡Briska nueva!» flotaban encima de todo (usaban la clase global `.briska` de la Briska que se asoma); ahora `rc-nueva` | b64f708 |
 | 2026-12-06 | Duelos (ping pong, flota y cifras) con varias mesas: hasta 3 parejas a la vez, ver las otras mesas y cambiarse | 309d7d7 |
 | 2026-12-06 | Duelo de Cifras: al acabar, quien lo clava enseña cómo (cada número recuerda sus operaciones; el servidor las valida) | 1135a42 |
-| 2026-12-06 | Bripulgosa: juego de salto cargado por el pelo de Briska huyendo del champú (récord y dado) y Briska regalo de domingo para todos, con su dibujo | (este) |
+| 2026-12-06 | Bripulgosa: juego de salto cargado por el pelo de Briska huyendo del champú (récord y dado) y Briska regalo de domingo para todos, con su dibujo | 678ca57 |
