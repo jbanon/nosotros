@@ -215,12 +215,12 @@
 
   // ---------- Controles: mantener para cargar, soltar para saltar ----------
   const dirDe = clientX => { const r = cv.getBoundingClientRect(), k = (clientX - r.left) / r.width; return k < 0.36 ? -1 : k > 0.64 ? 1 : 0; };
-  function cargar(dir) { if (!J || J.estado !== 'juego' || J.carga) return; audio(); J.carga = { dir, t0: performance.now() }; }
+  function cargar(dir) { if (!J || J.estado !== 'juego' || J.carga || J.p.aplastada > 0) return; audio(); J.carga = { dir, t0: performance.now() }; }
   function soltar() {
     if (!J || !J.carga) return;
     const c = J.carga; J.carga = null;
     const p = J.p;
-    if (J.estado !== 'juego' || !p.suelo) return;
+    if (J.estado !== 'juego' || !p.suelo || p.aplastada > 0) return;
     const k = Math.max(0.12, Math.min(1, (performance.now() - c.t0) / AJ.cargaMs));
     saltar(p, c.dir, k);
     S.boing(k); vibra(8);
@@ -376,13 +376,16 @@
     // charco → sacudida
     const c = J.charco; c.t -= dt;
     if (c.t <= 0) {
-      if (c.fase === 'espera') { c.fase = 'aviso'; c.t = 2; avisar('💦 ¡Charco! Agárrate a un mechón fuerte', 2000); S.aviso(); }
+      if (c.fase === 'espera') { c.fase = 'aviso'; c.t = 2.4; avisar('💦 ¡Charco! Salta a un mechón dorado ✋ o al collar', 2200); S.aviso(); }
       else if (c.fase === 'aviso') { c.fase = 'sacude'; c.t = 1.1; S.sacude(); vibra([40, 30, 40, 30, 40]); temblor = 1.1; }
       else { c.fase = 'espera'; c.t = 10 + Math.random() * 5; }
     }
-    if (c.fase === 'sacude' && suelo && suelo.tipo !== 'fuerte' && suelo.tipo !== 'collar') {
-      p.suelo = null; p.vx = -42; p.vy = 52; avisar('🫨 ¡Sacudida! Sales volando', 1000); vibra(60);
+    if (c.fase === 'sacude' && suelo) {
+      if (suelo.tipo === 'fuerte' || suelo.tipo === 'collar') { if (!c.agarrada) { c.agarrada = true; avisar('✋ ¡Bien agarrada!', 1000); S.refugio(); } }
+      else { p.suelo = null; p.vx = -42; p.vy = 52; avisar('🫨 ¡Sacudida! Sales volando', 1000); vibra(60); }
     }
+    if (c.fase !== 'sacude') c.agarrada = false;
+    if (p.aplastada > 0) p.aplastada -= dt;
     // la mano que acaricia
     const m = J.mano; m.t -= dt;
     if (m.t <= 0) {
@@ -394,7 +397,11 @@
     }
     if (m.fase === 'baja' || m.fase === 'posa') {
       const base = perfil3(m.x) + 2, alto = m.fase === 'posa' ? base : base + 60 * (m.t / 0.55);
-      if (Math.abs(p.x - m.x) < m.w / 2 && p.y < alto - 6 && !m.aplasto) { m.aplasto = true; p.suelo = null; p.vx = -30; p.vy = 32; S.golpe(); avisar('🫓 ¡Aplastada!', 900); vibra(50); }
+      if (Math.abs(p.x - m.x) < m.w / 2 && p.y < alto - 6 && !m.aplasto) {
+        m.aplasto = true; p.aplastada = 1.6; J.carga = null; p.vx = 0;
+        if (!p.suelo) p.vy = Math.min(p.vy, -60);   // en el aire: la mano la clava contra el lomo
+        S.golpe(); avisar('🫓 ¡Aplastada! Te quedas plana un momento…', 1600); vibra([80, 40, 80]); temblor = 0.4;
+      }
     } else m.aplasto = false;
     if (hueco < 30 && Math.random() < dt * 1.5) S.burbuja();
   }
@@ -758,8 +765,8 @@
     }
     // mechón de pelo: una base y varios pelos curvados hacia arriba
     const n = Math.max(3, Math.round(m.w / 4.5)), fuerte = m.tipo === 'fuerte';
-    const base = m.tipo === 'coronilla' ? '#3f3f46' : m.tipo === 'mueve' ? '#57463d' : fuerte ? '#4a1d1d' : '#2f2f36';
-    const luz = m.tipo === 'mueve' ? '#8a6f5f' : fuerte ? '#9f3f3f' : '#5b5b66';
+    const base = m.tipo === 'coronilla' ? '#3f3f46' : m.tipo === 'mueve' ? '#57463d' : fuerte ? '#a16207' : '#2f2f36';
+    const luz = m.tipo === 'mueve' ? '#8a6f5f' : fuerte ? '#fde047' : '#5b5b66';
     g.fillStyle = base;
     g.beginPath(); g.ellipse(cx, y + e * 1.4, w / 2, e * 2, 0, 0, 7); g.fill();
     g.lineCap = 'round';
@@ -771,8 +778,11 @@
     g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 2;
     g.beginPath(); g.moveTo(x0 + w * 0.12, y + e * 0.4); g.quadraticCurveTo(cx, y - e * 0.6, x0 + w * 0.88, y + e * 0.4); g.stroke();
     if (fuerte) {   // el nudo que lo hace fuerte
-      g.fillStyle = '#7f1d1d'; g.beginPath(); g.ellipse(cx, y - e * 0.6, e * 2.2, e * 1.5, 0, 0, 7); g.fill();
-      g.strokeStyle = '#fca5a5'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(cx, y - e * 0.6, e * 1.2, e * 0.7, 0, 0, 7); g.stroke();
+      const aviso = J.charco && (J.charco.fase === 'aviso' || J.charco.fase === 'sacude'), pulso = aviso ? 0.5 + 0.5 * Math.sin(ts * 10) : 0.25 + 0.15 * Math.sin(ts * 3);
+      g.save(); g.shadowColor = '#fde047'; g.shadowBlur = (aviso ? 16 : 6) * (0.6 + pulso);
+      g.fillStyle = '#facc15'; g.beginPath(); g.ellipse(cx, y - e * 0.6, e * 2.2, e * 1.5, 0, 0, 7); g.fill(); g.restore();
+      g.strokeStyle = '#a16207'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(cx, y - e * 0.6, e * 1.2, e * 0.7, 0, 0, 7); g.stroke();
+      if (aviso) { g.font = `${Math.round(e * 4.2)}px system-ui`; g.textAlign = 'center'; g.fillText('✋', cx, y - e * 4 - pulso * e * 2); }
     }
     if (m.tipo === 'coronilla') { g.fillStyle = '#ec4899'; g.font = `${Math.round(e * 4)}px system-ui`; g.textAlign = 'center'; g.fillText('🎀', cx, y - e * 2.5); }
   }
@@ -848,11 +858,14 @@
     if (J.carga && p.suelo) { sy = 1 - 0.28 * k; sx = 1 + 0.16 * k; }
     else if (!p.suelo) { sy = 1.12; sx = 0.92; }
     if (p.aterriza > 0) { p.aterriza -= 1 / 60; sy *= 0.85; sx *= 1.12; }
+    const plana = p.aplastada > 0;
+    if (plana) { const r = Math.min(1, p.aplastada / 0.25); sy = 0.3 + 0.7 * (1 - r); sx = 1.55 - 0.55 * (1 - r); }
     const t = AJ.tam * esc;
     g.save(); g.translate(x, y); g.scale((J.carga?.dir || p.mira) < 0 ? -sx : sx, sy);
     if (img.complete && img.naturalWidth) g.drawImage(img, -t / 2, -t * 1.02, t, t * img.naturalHeight / img.naturalWidth);
     else { g.fillStyle = '#c2410c'; g.beginPath(); g.arc(0, -t / 2, t / 3, 0, 7); g.fill(); }
     g.restore();
+    if (plana) { g.font = `${Math.round(t * 0.5)}px system-ui`; g.textAlign = 'center'; g.fillText('💫', x + Math.sin(ts * 9) * t * 0.35, y - t * 0.55); g.fillText('⭐', x - Math.sin(ts * 7) * t * 0.35, y - t * 0.75); }
     // carga: arco y flecha de dirección
     if (J.carga && p.suelo) {
       const r = t * 0.75;

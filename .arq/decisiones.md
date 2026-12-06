@@ -674,3 +674,8 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 ## Bripulgosa 2: primer obstáculo (2026-12-06)
 - El sofa (altura 24) exige un salto de ≥77 % de carga con la distancia justa; a quien jugaba sin práctica no le dejaba pasar de ahí.
   Se añade un **puf** (x 44, altura 11) como escalón: suelo → puf → sofa. Regla para próximos niveles: el primer obstáculo no debe pedir más del ~50 % de carga.
+
+## Bripulgosa 3: charco y mano más claros (2026-12-06)
+- «Mechón fuerte» no se entendía: ahora es el **mechón dorado** (siempre brilla un poco; en el aviso del charco palpita y lleva ✋). Agarrarse da «¡Bien agarrada!».
+- La mano antes solo empujaba y parecía no hacer nada: ahora **aplasta** (la pulga queda plana ~1,6 s, sin cargar ni saltar, con la espuma subiendo). En el aire, la clava contra el lomo.
+- Regla general: cada peligro debe notarse en pantalla (aviso + efecto visible), no solo en el código.
