@@ -1955,7 +1955,7 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 @keyframes dado-aparece { from { opacity: 0; } }
 .jg-records .jg-vista { background: radial-gradient(circle at 50% 30%, #fde68a, #f59e0b 55%, #b45309); font-size: 2.6rem; }
 .jg-records { border: 2px solid color-mix(in srgb, #f59e0b 55%, transparent); }
-.rc-noticias li.briska { background: linear-gradient(90deg, rgba(253,224,71,.35), rgba(253,224,71,.08)); border: 1px solid rgba(253,224,71,.5); }
+.rc-noticias li.rc-nueva { background: linear-gradient(90deg, rgba(253,224,71,.35), rgba(253,224,71,.08)); border: 1px solid rgba(253,224,71,.5); }
 .dado-caja .btn.adv-btn { display: block; width: 100%; padding: 12px 14px; border-radius: 16px; font-weight: 800; font-size: 1rem; text-decoration: none; text-align: center; cursor: pointer;
   background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.4); }
 .dado-caja .btn.adv-btn.primario { background: linear-gradient(180deg, #fde68a, #f59e0b); color: #3b2a07; border: 0; box-shadow: 0 6px 18px rgba(245,158,11,.45); }

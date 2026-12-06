@@ -166,7 +166,7 @@
         <ul class="rc-noticias">
             @foreach (var u in Model.Ultimas)
             {
-                <li class="@(u.Emoji == "🐾" ? "briska" : "")" style="--c:@u.P.Color"><span class="rc-avatar">@Ini(u.P.Nombre)</span><span class="crece"><b>@u.P.Nombre</b> · @u.Emoji @u.Texto</span><small>@u.Hace</small></li>
+                <li class="@(u.Emoji == "🐾" ? "rc-nueva" : "")" style="--c:@u.P.Color"><span class="rc-avatar">@Ini(u.P.Nombre)</span><span class="crece"><b>@u.P.Nombre</b> · @u.Emoji @u.Texto</span><small>@u.Hace</small></li>
             }
         </ul>
     }
