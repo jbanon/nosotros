@@ -15,7 +15,7 @@
 
     <header class="amor-cab">
         <p class="saludo">@Model.Saludo, @Model.Nombre</p>
-        <p class="fecha">@Model.Fecha.ToString("dddd d 'de' MMMM")</p>
+        <p class="fecha">@Love.Services.Texto.Capitaliza(Model.Fecha.ToString("dddd d 'de' MMMM"))</p>
     </header>
 
     <article class="tarjeta-amor @(Model.Msg.Tipo == TipoMensaje.Poema ? "poema" : "frase") @(Model.Msg.Especial != null ? "especial" : "")">

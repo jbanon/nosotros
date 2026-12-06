@@ -2,7 +2,7 @@
 @model Love.Pages.Lecturas.IndexModel
 @{ ViewData["Title"] = "Lecturas"; }
 <div class="cab"><a class="volver" href="/Amor">‹</a><h1>Lecturas 📖</h1>@if (User.EsAdmin()) { <a class="accion" href="/Admin/Lecturas">Gestionar</a> }</div>
-<p class="suave peq" style="margin-top:-6px">Cosas que he leído y quiero que leas tú. Sin prisa.</p>
+<p class="suave peq" style="margin-top:2px">Cosas que he leído y quiero que leas tú. Sin prisa.</p>
 @if (!Model.Lecturas.Any()) { <div class="vacio"><span class="ico">📖</span>Todavía no hay lecturas.</div> }
 <div class="lista">
 @foreach (var l in Model.Lecturas)

@@ -293,7 +293,7 @@ html[data-tema] body .contenido { padding: 0; max-width: none; }
 .declaracion p:last-of-type { font-weight: 700; margin-top: 6px; }
 .amor-cab { text-align: center; }
 .saludo { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 600; }
-.fecha { margin: 2px 0 0; font-size: .85rem; opacity: .85; text-transform: capitalize; letter-spacing: .04em; }
+.fecha { margin: 2px 0 0; font-size: .85rem; opacity: .85; letter-spacing: .04em; }
 .tarjeta-amor { background: var(--tarjeta-amor); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255,255,255,.55); border-radius: 28px; padding: 30px 26px 22px; box-shadow: 0 20px 60px rgba(0,0,0,.12);
   animation: aparecer .9s ease both; }
@@ -1320,8 +1320,9 @@ body.sin-nav .briska-bocadillo { bottom: calc(env(safe-area-inset-bottom) + 72px
 .tb-mapa { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
 .tb-t { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0 6px; border-radius: 14px; cursor: pointer; font: inherit;
   border: 2px solid hsl(var(--h) 70% 60% / .45); background: hsl(var(--h) 80% 60% / .12); color: var(--tinta); transition: transform .12s; }
-.tb-t b { font-size: 1.35rem; font-weight: 900; color: hsl(var(--h) 65% 45%); }
-.tb-t span { font-size: .72rem; letter-spacing: -1px; color: #e0a800; }
+.tb-t b { font-size: 1.35rem; font-weight: 900; color: hsl(var(--h) 70% 34%); }
+.tb-t span { font-size: .72rem; letter-spacing: -1px; color: #a16207; }
+@media (prefers-color-scheme: dark) { .tb-t b { color: hsl(var(--h) 85% 72%); } .tb-t span { color: #fcd34d; } }
 .tb-t.sel { background: hsl(var(--h) 75% 55%); border-color: hsl(var(--h) 75% 45%); transform: translateY(-2px); box-shadow: 0 6px 14px hsl(var(--h) 70% 40% / .35); }
 .tb-t.sel b, .tb-t.sel span { color: #fff; }
 .tb-t.oro { box-shadow: 0 0 0 2px #ffd84d inset; }
@@ -2258,9 +2259,9 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .fi-barra { flex: 0 0 26%; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .1); overflow: hidden; }
 .fi-barra i { display: block; height: 100%; border-radius: 4px; background: var(--c); transition: width .9s ease-out; }
 .fi-num { min-width: 42px; text-align: right; font-weight: 900; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
-.fi-mas { position: absolute; right: -4px; top: -10px; padding: 1px 8px; border-radius: 999px; background: #fcd34d; color: #3b1a02; font-weight: 900; font-size: .75rem; opacity: 0; }
+.fi-mas { flex: none; padding: 1px 8px; border-radius: 999px; background: #fcd34d; color: #3b1a02; font-weight: 900; font-size: .75rem; opacity: 0; }
 .fi-fila-pts.movida .fi-mas { animation: fi-sube 1.6s both; }
-@keyframes fi-sube { 15% { opacity: 1; transform: translateY(-4px) scale(1.15); } 80% { opacity: 1; } to { opacity: 0; transform: translateY(-14px); } }
+@keyframes fi-sube { 15% { opacity: 1; transform: scale(1.2); } to { opacity: 1; transform: none; } }
 
 /* Podio */
 .fi-podio { text-align: center; }

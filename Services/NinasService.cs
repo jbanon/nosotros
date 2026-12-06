@@ -50,7 +50,7 @@ public class NinasService(AppDb db, AgenteService agente)
     {
         var notas = $"{n.Slug}|";
         return db.TareasAgente.AnyAsync(t => t.Tipo == TipoTareaAgente.FrasesNina && (t.Estado == EstadoTarea.Pendiente || t.Estado == EstadoTarea.EnCurso)
-            && (t.Notas!.StartsWith(notas) || (n.Slug == "miranda" && !t.Notas!.Contains('|'))));
+            && (t.Notas!.StartsWith(notas) || (n.Slug == "miranda" && !t.Notas!.Contains("|"))));
     }
 
     /// <summary>Si a alguna niña le falta alguna frase de los próximos 7 días, encarga una tanda (de una en una; lo llama el programador cada hora).</summary>

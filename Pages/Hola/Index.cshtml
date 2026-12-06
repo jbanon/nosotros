@@ -9,7 +9,7 @@
 
     <header class="amor-cab">
         <p class="saludo">@Model.Saludo, @Model.Nina.Nombre</p>
-        <p class="fecha">@Model.Fecha.ToString("dddd d 'de' MMMM")</p>
+        <p class="fecha">@Love.Services.Texto.Capitaliza(Model.Fecha.ToString("dddd d 'de' MMMM"))</p>
     </header>
 
     <article class="tarjeta-amor frase @(Model.Cumple != null ? "especial" : "")">
@@ -44,9 +44,9 @@
             <input type="hidden" name="fecha" value="@Model.Fecha.ToString("yyyy-MM-dd")" />
             <textarea name="frase" rows="3">@Model.Frase</textarea>
             <div class="fila mt">
-                <a class="btn crece" href="/Hola?nina=@Model.Nina.Slug&fecha=@Model.Fecha.AddDays(-1).ToString("yyyy-MM-dd")">‹ Anterior</a>
+                <a class="btn crece" href="/Hola?nina=@Model.Nina.Slug&fecha=@Model.Fecha.AddDays(-1).ToString("yyyy-MM-dd")" style="white-space:nowrap">‹ Anterior</a>
                 <button class="btn primario crece">Guardar</button>
-                <a class="btn crece" href="/Hola?nina=@Model.Nina.Slug&fecha=@Model.Fecha.AddDays(1).ToString("yyyy-MM-dd")">Siguiente ›</a>
+                <a class="btn crece" href="/Hola?nina=@Model.Nina.Slug&fecha=@Model.Fecha.AddDays(1).ToString("yyyy-MM-dd")" style="white-space:nowrap">Siguiente ›</a>
             </div>
         </form>
     }

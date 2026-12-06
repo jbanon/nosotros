@@ -98,7 +98,8 @@
                     <div class="rc-marcador"><span style="color:@a.Color">@c.VA</span><i>–</i><span style="color:@b.Color">@c.VB</span></div>
                     <div class="rc-lado der @(c.VB > c.VA ? "gana" : "")" style="--c:@b.Color"><b>@b.Nombre</b><span class="rc-avatar">@Ini(b.Nombre)</span></div>
                     <div class="rc-tira"><i style="width:@(100.0 * c.VA / tot)%;background:@a.Color"></i><i style="width:@(100.0 * c.VB / tot)%;background:@b.Color"></i></div>
-                    <small class="rc-nota">@(c.VA + c.VB + c.Empates) @(d.Id == "duelo" ? "rondas" : "partidas")@(c.Empates > 0 ? $" · {c.Empates} empates" : "")@(c.VA == c.VB ? " · ¡empatados!" : "")</small>
+                    @{ var nPart = c.VA + c.VB + c.Empates; }
+                    <small class="rc-nota">@nPart @(d.Id == "duelo" ? (nPart == 1 ? "ronda" : "rondas") : (nPart == 1 ? "partida" : "partidas"))@(c.Empates > 0 ? $" · {c.Empates} {(c.Empates == 1 ? "empate" : "empates")}" : "")@(c.VA == c.VB ? " · ¡empatados!" : "")</small>
                 </div>
             }
         </section>

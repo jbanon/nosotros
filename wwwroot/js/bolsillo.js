@@ -893,7 +893,10 @@
     l.forEach(h => {
       const li = document.createElement('li');
       li.appendChild(mini(h.fase, h.forma, null));
-      li.insertAdjacentHTML('beforeend', `<span class="crece"><b>Generación ${h.gen} · ${esc(nombreDe(h.fase, h.forma))}</b><small>${FINES[h.m]} · ${h.dias} ${h.dias === 1 ? 'año' : 'años'} · ${h.err} ${h.err === 1 ? 'descuido' : 'descuidos'}</small></span>`);
+      // las generaciones guardadas con versiones antiguas pueden no traer todos los datos: se omite lo que falte
+      const datos = [FINES[h.m], h.dias != null ? `${h.dias} ${h.dias === 1 ? 'año' : 'años'}` : null, h.err != null ? `${h.err} ${h.err === 1 ? 'descuido' : 'descuidos'}` : null].filter(Boolean);
+      const nom = h.fase ? esc(nombreDe(h.fase, h.forma)) : '';
+      li.insertAdjacentHTML('beforeend', `<span class="crece"><b>Generación ${h.gen}${nom ? ' · ' + nom : ''}</b>${datos.length ? `<small>${datos.join(' · ')}</small>` : ''}</span>`);
       ul.appendChild(li);
     });
   }
