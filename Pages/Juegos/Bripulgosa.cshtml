@@ -13,17 +13,48 @@
     </header>
     <section class="adv-tarjeta bp-inicio">
         <img class="bp-retrato" src="/img/briska/premios/bripulgosa.webp" alt="Bripulgosa" />
-        <p class="gl-titulo">¡Que la bañan!</p>
-        <p>Bripulgosa vive tan a gusto en el lomo de Briska… hasta que llega la hora del <b>baño con champú antipulgas</b>. Ayúdala a subir por el pelo hasta esconderse en la <b>oreja</b> antes de que la alcance la espuma.</p>
-        <ul class="bp-reglas">
-            <li><b>Mantén pulsado</b> para cargar el salto y <b>suelta</b> para saltar. Cuanto más cargues, más alto.</li>
-            <li>Pulsa en la parte <b>izquierda</b> de la pantalla para saltar a la izquierda, en la <b>derecha</b> para la derecha y en el <b>centro</b> para saltar recto.</li>
-            <li>El <b>collar</b> y la <b>coronilla</b> son refugios: si la espuma te pilla, vuelves al último (y +8 s).</li>
-            <li>Arriba caen <b>gotas</b> que te tiran del pelo. ¡Ojo!</li>
-            <li>En el ordenador: mantén ← ↑ → y suelta.</li>
-        </ul>
-        <p class="bp-record">@(Model.Record is int r ? $"Tu récord: {r / 60}:{r % 60:00}" : "Aún sin récord. ¡Estrénalo!")</p>
+        <p>Bripulgosa vive tan a gusto en el lomo de Briska… pero la vida de una pulga está llena de peligros. <b>Mantén pulsado</b> para cargar el salto y <b>suelta</b> para saltar; la parte de la pantalla que pulses (izquierda, centro o derecha) da la dirección.</p>
+        <div class="bp-tarjetas" role="tablist">
+            @foreach (var p in Model.Lista)
+            {
+                <button type="button" class="bp-tarj @(p.Abierta ? "" : "cerrada")" data-n="@p.N" data-id="@p.Id" data-nombre="@p.Nombre" data-abierta="@(p.Abierta ? "1" : "")" role="tab" aria-selected="false">
+                    <span class="bp-tarj-n">@(p.Abierta ? p.Emoji : "🔒")</span>
+                    <span class="bp-tarj-t">@p.N · @p.Nombre</span>
+                    <span class="bp-tarj-r">@(p.Abierta ? (p.Record is int r ? $"🏆 {r / 60}:{r % 60:00}" : "sin récord") : $"termina la {p.N - 1}")</span>
+                </button>
+            }
+        </div>
+        <div class="bp-reglas-caja" data-reglas="1" hidden>
+            <p class="gl-titulo">¡Que la bañan!</p>
+            <p>Llega la hora del <b>baño con champú antipulgas</b>. Sube por el pelo hasta esconderte en la <b>oreja</b> antes de que te alcance la espuma.</p>
+            <ul class="bp-reglas">
+                <li>Cuanto más cargues, más alto y más lejos saltas.</li>
+                <li>El <b>collar</b> y la <b>coronilla</b> son refugios: si la espuma te pilla, vuelves al último (y +8 s).</li>
+                <li>Arriba caen <b>gotas</b> que te tiran del pelo. ¡Ojo!</li>
+            </ul>
+        </div>
+        <div class="bp-reglas-caja" data-reglas="2" hidden>
+            <p class="gl-titulo">¡La aspiradora!</p>
+            <p>Alguien enciende la <b>aspiradora</b> en el salón. Cruza el salón de izquierda a derecha, sube por la pata de la mesa y escóndete en el <b>plato de Briska</b>.</p>
+            <ul class="bp-reglas">
+                <li>Los <b>cojines</b> son trampolines y el <b>hueso que chirría</b> te lanza por los aires. Las <b>mantas</b> ondulan y la <b>pelota</b> rueda: súbete o te tira.</li>
+                <li>Cada <b>miga de galleta</b> 🍪 descuenta 1 s. Cuando Briska <b>bosteza</b>, no saltes: el viento te empuja hacia atrás.</li>
+                <li>El <b>calcetín perdido</b> es refugio: si la aspiradora te pilla, vuelves al último (y +8 s).</li>
+            </ul>
+        </div>
+        <div class="bp-reglas-caja" data-reglas="3" hidden>
+            <p class="gl-titulo">El paseo</p>
+            <p>Briska sale de paseo y el lomo <b>sube y baja a cada paso</b>. Ve de la cola a la <b>cabeza</b>… antes de que te alcance la lengua de <b>Berto, el bóxer baboso</b>, que viene detrás saludando a lametones.</p>
+            <ul class="bp-reglas">
+                <li>Pasan <b>ramas</b> que barren el pelo: sáltalas o súbete a un mechón.</li>
+                <li>Cuando se avisa un <b>charco</b>, Briska se sacude: agárrate a un <b>mechón fuerte</b> (los oscuros con nudo) o al collar, o sales volando hacia atrás.</li>
+                <li>Si ves la <b>sombra de una mano</b>, sal de ahí: viene a acariciar… y aplasta.</li>
+                <li>El <b>collar</b> es refugio: si Berto te lame, vuelves al último (y +8 s).</li>
+            </ul>
+        </div>
+        <p class="bp-record" id="bp-record"></p>
         <button type="button" class="btn adv-btn primario ancho" id="bp-empezar">¡A saltar!</button>
+        <p class="suave2 peq">En el ordenador: mantén ← ↑ → (o espacio) y suelta.</p>
     </section>
 </div>
 <div class="bp-pantalla" id="bp-pantalla" hidden>

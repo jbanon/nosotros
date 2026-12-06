@@ -2541,3 +2541,27 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .mk-dia { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 12px; background: rgba(0,0,0,.25); font-weight: 900; font-size: 1.2rem; line-height: 1; }
 .mk-dia small { font-size: .6rem; font-weight: 700; text-transform: uppercase; opacity: .8; }
 .mk-ir { font-size: 1.4rem; opacity: .7; }
+/* Bripulgosa: selector de pantallas y barra de progreso horizontal (pantallas 2 y 3) */
+.bp-tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 10px; }
+.bp-tarj { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px 8px; border: 2px solid rgba(255,255,255,.22); border-radius: 16px; background: rgba(255,255,255,.08); color: inherit; font: inherit; cursor: pointer; transition: transform .15s, border-color .15s; }
+.bp-tarj.activa { border-color: var(--acento-amor); background: rgba(255,255,255,.16); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+.bp-tarj.cerrada { opacity: .55; cursor: not-allowed; }
+.bp-tarj-n { font-size: 1.6rem; line-height: 1; }
+.bp-tarj-t { font-weight: 800; font-size: .78rem; line-height: 1.15; text-align: center; }
+.bp-tarj-r { font-size: .72rem; opacity: .85; font-variant-numeric: tabular-nums; }
+.bp-reglas-caja[hidden] { display: none; }
+.bp-reglas-caja > p:not(.gl-titulo) { font-size: .92rem; }
+.bp-pantalla.bp-h .bp-altura { top: auto; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); width: auto; height: 8px; }
+.bp-pantalla.bp-h .bp-altura i { top: 0; bottom: 0; right: auto; width: 0; background: linear-gradient(90deg, #9ca3af, #f472b6); }
+.bp-pantalla.bp-h .bp-altura b { top: 50%; left: 0; margin: -7px 0 0 -7px; }
+.bp-pantalla.bp-h .bp-aviso { top: 32%; }
+/* Murdokus para los niños (Juegos) */
+.jg-murdoku .jg-vista { background: linear-gradient(160deg, #1e3a5f, #3b5b8a); font-size: 2.6rem; }
+.mk-lista { display: grid; gap: 10px; margin-bottom: 14px; }
+.mk-caso { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: rgba(255,255,255,.12); color: inherit; text-decoration: none; border: 1px solid rgba(255,255,255,.18); }
+.mk-caso b { display: block; }
+.mk-caso small { opacity: .8; font-size: .8rem; }
+.mk-caso.hecho { background: rgba(110,231,183,.14); border-color: rgba(110,231,183,.4); }
+.mk-dia { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 12px; background: rgba(0,0,0,.25); font-weight: 900; font-size: 1.2rem; line-height: 1; }
+.mk-dia small { font-size: .6rem; font-weight: 700; text-transform: uppercase; opacity: .8; }
+.mk-ir { font-size: 1.4rem; opacity: .7; }
