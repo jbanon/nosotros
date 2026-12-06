@@ -30,6 +30,7 @@ public class Marcas(AppDb db, Briskas briskas)
         new("globos", "Globos", "🎈", "seg", "acertar la frase", "/Juegos/Partida/globos"),
         new("arkanoid", "Bloques del día", "🧱", "seg", "acertar la frase", "/Juegos/Partida/arkanoid"),
         new("comecocos", "Comecocos", "🦘", "seg", "acertar la frase", "/Juegos/Partida/comecocos"),
+        new("bripulgosa", "Bripulgosa", "🫧", "seg", "llegar a la oreja", "/Juegos/Bripulgosa"),
         new("linea", "Línea del tiempo", "🖼️", "puntos", null, "/Juegos/Linea"),
         new("historia", "Historia con guasa", "🏛️", "puntos", null, "/Juegos/Historia"),
     ];

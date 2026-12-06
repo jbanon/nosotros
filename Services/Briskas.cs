@@ -14,11 +14,13 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
     /// <param name="Fundadora">Ya está en el salón para todos desde el principio (sus imágenes son las de los juegos).</param>
     public record Briska(string Id, string Nombre, string Frase, bool Fundadora = false, string? Img = null);
 
-    /// <summary>Las de los juegos (BriskaBird del Arkanoid, Briskanguro del comecocos): en el salón desde el principio.</summary>
+    /// <summary>Las de los juegos (BriskaBird del Arkanoid, Briskanguro del comecocos, Bripulgosa): en el salón de todos desde el principio.</summary>
     public static readonly Briska[] Fundadoras =
     [
         new("briskabird", "BriskaBird", "La original. Revolotea entre los bloques y suelta palabras… y alguna cosa más 💩", true, "/img/briska/briskabird.png"),
         new("briskanguro", "Briskanguro", "Salta por los pasillos del súper. Con zapatillas, porque tiene estilo.", true, "/img/briska/briskanguro.png"),
+        // Regalo de domingo para todos (2026-12-06), con su juego en /Juegos/Bripulgosa
+        new("bripulgosa", "Bripulgosa", "Se escapó del baño saltando por el lomo de Briska. ¿Champú antipulgas? Ni en pintura.", true, "/img/briska/premios/bripulgosa.webp"),
     ];
 
     /// <summary>Las que se ganan con el dado, en orden.</summary>

@@ -615,3 +615,12 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   con «Jugar con X» para irte con alguien que espera solo en otra (`Cambiar`, solo si nadie está en partida).
   Cifras: el reto lo acepta el primero que entra; con 3 duelos en marcha avisa de que esperes.
 
+## Bripulgosa (Javier, 2026-12-06)
+- Juego nuevo inspirado en el **salto cargado** de los juegos clásicos de pulgas, con diseño propio (no copiamos pantallas,
+  enemigos ni aspecto de ninguno): Bripulgosa sube por el pelo de Briska (lomo → collar → coronilla → oreja) antes de que la
+  alcance la espuma del champú antipulgas. Mantener = cargar, soltar = saltar; la zona pulsada (izq./centro/dcha.) da la
+  dirección. Collar y coronilla son refugios (+8 s si te pilla la espuma). Gotas en la cabeza. Nivel fijo (semilla 2026).
+- Juego libre con récord de tiempo (`Marcas.Solos` «bripulgosa», reto «llegar a la oreja» → dado). `js/bripulgosa.js`.
+- **Regalo de domingo**: Bripulgosa es «fundadora» (en el salón de todos) y a cada uno le sale una vez un aviso de regalo
+  (`Services/Regalos.cs`, `Config["regalo:bripulgosa:{id}"]`, del 6 al 20 de diciembre de 2026).
+

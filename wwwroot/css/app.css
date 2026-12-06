@@ -2495,3 +2495,33 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .dm-otras li span { opacity: .85; }
 .dm-ir { padding: 4px 12px; border-radius: 999px; border: 0; background: #fde68a; color: #3b2a07; font: inherit; font-weight: 800; font-size: .8rem; cursor: pointer; }
 .dl-clavado { border: 1px solid rgba(34,197,94,.45); background: rgba(34,197,94,.1); border-radius: 14px; padding: 8px 12px; margin: 10px 0; }
+
+/* Bripulgosa: salto cargado por el pelo de Briska */
+.bp-inicio { text-align: center; }
+.bp-retrato { width: 150px; display: block; margin: -6px auto 2px; filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); animation: bp-bota 1.4s ease-in-out infinite; }
+@keyframes bp-bota { 0%, 100% { transform: translateY(0) scale(1, 1); } 40% { transform: translateY(-14px) scale(.96, 1.05); } 55% { transform: translateY(0) scale(1.06, .92); } }
+.bp-reglas { text-align: left; margin: 10px 0 12px; padding-left: 20px; font-size: .9rem; line-height: 1.45; }
+.bp-reglas li { margin-bottom: 5px; }
+.bp-record { font-weight: 800; margin: 6px 0 10px; }
+.bp-pantalla { position: fixed; inset: 0; z-index: 60; background: #1f1f23; touch-action: none; user-select: none; -webkit-user-select: none; overscroll-behavior: none; }
+.bp-pantalla[hidden] { display: none; }
+.bp-pantalla canvas { position: absolute; inset: 0; display: block; }
+.bp-hud { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 8px; padding: calc(10px + env(safe-area-inset-top)) 12px 8px; color: #fff; pointer-events: none; }
+.bp-hud > * { pointer-events: auto; }
+.bp-tiempo { padding: 5px 12px; border-radius: 999px; background: rgba(0,0,0,.45); font-weight: 900; font-variant-numeric: tabular-nums; }
+.bp-tramo { flex: 1; font-weight: 800; font-size: .9rem; opacity: .9; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.bp-mini { width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; font-size: 1rem; cursor: pointer; }
+.bp-altura { position: absolute; right: 8px; top: calc(64px + env(safe-area-inset-top)); bottom: 90px; width: 8px; border-radius: 4px; background: rgba(255,255,255,.14); pointer-events: none; }
+.bp-altura i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 4px; background: linear-gradient(180deg, #fff, #93c5fd); }
+.bp-altura b { position: absolute; left: 50%; width: 14px; height: 14px; margin: 0 0 -7px -7px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 0 2px #fff; }
+.bp-aviso { position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); width: min(86vw, 340px); padding: 16px; border-radius: 22px; text-align: center; color: #fff;
+  background: rgba(18, 14, 30, .88); backdrop-filter: blur(6px); box-shadow: 0 16px 40px rgba(0,0,0,.5); animation: dado-aparece .25s; }
+.bp-aviso[hidden] { display: none; }
+.bp-aviso b { display: block; font-size: 1.3rem; }
+.bp-aviso small { display: block; margin-top: 4px; opacity: .85; }
+.bp-aviso .btn { margin-top: 10px; width: 100%; }
+.bp-nuevo { margin: 0 0 6px; color: #fde047; font-weight: 900; }
+.jg-bripulgosa .jg-vista { background: radial-gradient(120% 90% at 50% 100%, #e0f2fe 0 18%, #3f3f46 40%, #18181b 100%); overflow: hidden; }
+.jg-bripulgosa .jg-vista img { width: 104%; margin-top: -6%; filter: drop-shadow(0 4px 6px rgba(0,0,0,.45)); }
+/* Regalo de domingo */
+.regalo-cinta { display: inline-block; margin-bottom: 6px; padding: 3px 12px; border-radius: 999px; background: linear-gradient(90deg, #f472b6, #f59e0b); color: #fff; font-weight: 900; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }

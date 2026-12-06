@@ -1,0 +1,43 @@
+@page
+@model Love.Pages.Juegos.BripulgosaModel
+@{ ViewData["Title"] = "Bripulgosa"; }
+<div class="adviento dia bp" data-particulas="nieve">
+    <div class="cielo"></div>
+    <div class="particulas" id="particulas"></div>
+    <header class="adv-cab">
+        <a class="volver" href="/Juegos" aria-label="Volver">‹</a>
+        <div class="crece">
+            <p class="adv-sobre">Juegos · con Briska</p>
+            <h1>🫧 Bripulgosa</h1>
+        </div>
+    </header>
+    <section class="adv-tarjeta bp-inicio">
+        <img class="bp-retrato" src="/img/briska/premios/bripulgosa.webp" alt="Bripulgosa" />
+        <p class="gl-titulo">¡Que la bañan!</p>
+        <p>Bripulgosa vive tan a gusto en el lomo de Briska… hasta que llega la hora del <b>baño con champú antipulgas</b>. Ayúdala a subir por el pelo hasta esconderse en la <b>oreja</b> antes de que la alcance la espuma.</p>
+        <ul class="bp-reglas">
+            <li><b>Mantén pulsado</b> para cargar el salto y <b>suelta</b> para saltar. Cuanto más cargues, más alto.</li>
+            <li>Pulsa en la parte <b>izquierda</b> de la pantalla para saltar a la izquierda, en la <b>derecha</b> para la derecha y en el <b>centro</b> para saltar recto.</li>
+            <li>El <b>collar</b> y la <b>coronilla</b> son refugios: si la espuma te pilla, vuelves al último (y +8 s).</li>
+            <li>Arriba caen <b>gotas</b> que te tiran del pelo. ¡Ojo!</li>
+            <li>En el ordenador: mantén ← ↑ → y suelta.</li>
+        </ul>
+        <p class="bp-record">@(Model.Record is int r ? $"Tu récord: {r / 60}:{r % 60:00}" : "Aún sin récord. ¡Estrénalo!")</p>
+        <button type="button" class="btn adv-btn primario ancho" id="bp-empezar">¡A saltar!</button>
+    </section>
+</div>
+<div class="bp-pantalla" id="bp-pantalla" hidden>
+    <canvas id="bp-canvas"></canvas>
+    <div class="bp-hud">
+        <span class="bp-tiempo" id="bp-tiempo">0:00</span>
+        <span class="bp-tramo" id="bp-tramo">El lomo</span>
+        <button type="button" class="bp-mini" id="bp-mudo" aria-label="Sonido">🔊</button>
+        <button type="button" class="bp-mini" id="bp-salir" aria-label="Salir">✕</button>
+    </div>
+    <div class="bp-altura" aria-hidden="true"><i id="bp-alt-espuma"></i><b id="bp-alt-pulga"></b></div>
+    <div class="bp-aviso" id="bp-aviso" hidden></div>
+</div>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script src="/js/bripulgosa.js" asp-append-version="true"></script>
+}

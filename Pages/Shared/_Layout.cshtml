@@ -1,5 +1,6 @@
 @using System.Security.Claims
 @inject IWebHostEnvironment WebEnv
+@inject Love.Services.Regalos Regalos
 @{
     var esAdmin = User.EsAdmin();
     var nina = Love.Services.Ninas.De(User);
@@ -15,6 +16,9 @@
         && hoyT < new DateOnly(hoyT.Year, 12, 1) && hoyT.Month >= 11
         && System.IO.File.Exists(System.IO.Path.Combine(WebEnv.WebRootPath, "img", "teaser.mp4"))
         && !esNina && !esInvitado && (!esAdmin || Context.Request.Query.ContainsKey("teaser"));
+    // Regalo de domingo (Bripulgosa): una vez a cada uno, fuera de las pantallas de juego a pantalla completa
+    var regalo = User.Identity?.IsAuthenticated == true && !sinNav
+        && int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var uidRegalo) && await Regalos.Pendiente(uidRegalo);
 }
 <!DOCTYPE html>
 <html lang="es"@Html.Raw(tema != null ? $" data-tema=\"{tema}\"" : "")>
@@ -107,6 +111,10 @@
     @if (User.Identity?.IsAuthenticated == true) { @Html.AntiForgeryToken() }
     <script src="/js/app.js" asp-append-version="true"></script>
     <script src="/js/dado.js" asp-append-version="true"></script>
+    @if (regalo)
+    {
+        <script>addEventListener('load', () => setTimeout(() => window.regaloBriska?.({ nombre: 'Bripulgosa', img: '/img/briska/premios/bripulgosa.webp', frase: 'Se escapó del baño saltando por el lomo de Briska. ¿Champú antipulgas? Ni en pintura.', url: '/Juegos/Bripulgosa', visto: '/Juegos/Bripulgosa?handler=Visto' }), 900));</script>
+    }
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

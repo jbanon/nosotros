@@ -54,6 +54,7 @@ builder.Services.AddSingleton<DueloCifras>();
 builder.Services.AddSingleton<PingPong>();
 builder.Services.AddSingleton<Flota>();
 builder.Services.AddSingleton<Fiesta>();
+builder.Services.AddScoped<Regalos>();
 builder.Services.AddSingleton<CruciCompartido>();
 builder.Services.AddScoped<GastoService>();
 builder.Services.AddScoped<SugerenciaService>();

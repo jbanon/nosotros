@@ -123,6 +123,21 @@
     });
   }
 
+  // Regalo para todos (p. ej. Bripulgosa el domingo 6-12-2026): se enseña una vez y se apunta como visto
+  window.regaloBriska = r => {
+    cola = cola.then(() => new Promise(listo => {
+      const capa = document.createElement('div'); capa.className = 'dado-capa';
+      capa.innerHTML = `<div class="dado-caja"><span class="regalo-cinta">🎁 Regalo de domingo</span>
+        <p class="gl-titulo">¡Una Briska nueva para todos!</p>
+        <img class="bq-revela" src="${esc(r.img)}" alt="" /><p class="bq-nombre">${esc(r.nombre)}</p>
+        <p>${esc(r.frase)}</p><p class="suave2">Ya está en tu Salón de la BriskaFama… y trae juego nuevo.</p>
+        <div class="dado-botones"><a class="btn adv-btn primario ancho" href="${esc(r.url)}">🫧 ¡A jugar!</a><button type="button" class="btn adv-btn ancho" data-cerrar>Gracias</button></div></div>`;
+      capa.querySelector('[data-cerrar]').addEventListener('click', () => { capa.remove(); listo(); });
+      document.body.appendChild(capa); confeti();
+      fetch(r.visto, { method: 'POST', headers: { 'RequestVerificationToken': token() } }).catch(() => { });
+    }));
+  };
+
   window.dadoBriska = d => { if (!d) return Promise.resolve(); cola = cola.then(() => mostrar(d)); return cola; };
 
   window.marcaJuego = async (juego, valor, exito, espera = 1200) => {

@@ -22,7 +22,10 @@ const defs = `<defs>
   <linearGradient id="marron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2803a"/><stop offset="1" stop-color="#7c4a1a"/></linearGradient>
   <radialGradient id="naricita" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fecaca"/><stop offset=".35" stop-color="#ef4444"/><stop offset="1" stop-color="#991b1b"/></radialGradient>
   <radialGradient id="cristal" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e0f2fe" stop-opacity=".45"/><stop offset=".6" stop-color="#bae6fd" stop-opacity=".12"/><stop offset="1" stop-color="#7dd3fc" stop-opacity=".3"/></radialGradient>
-</defs>`;
+  <linearGradient id="pulga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset=".45" stop-color="#c2410c"/><stop offset="1" stop-color="#7c2d12"/></linearGradient>
+  <linearGradient id="lentejuela" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
+  <radialGradient id="rejilla" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#f8fafc"/><stop offset=".5" stop-color="#cbd5e1"/><stop offset="1" stop-color="#64748b"/></radialGradient>
+</defs>`
 
 const BRISKAS = {
   cachas: {
@@ -341,6 +344,73 @@ const BRISKAS = {
       <!-- parche en el ojo -->
       <path d="M196,72 L120,46 M240,84 L330,52" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
       <ellipse cx="219" cy="96" rx="22" ry="18" fill="#111827" stroke="#4b5563" stroke-width="3"/>`,
+  },
+  presentadora: {
+    color: `${PIEL}`,
+    arriba: 10,
+    detras: `
+      <!-- brazo izquierdo saludando al público -->
+      <path d="M150,282 C112,270 88,236 84,192" fill="none" stroke="#151515" stroke-width="40" stroke-linecap="round"/><path d="M150,282 C112,270 88,236 84,192" fill="none" stroke="url(#lentejuela)" stroke-width="28" stroke-linecap="round"/>
+      <path d="M92,214 l-14,-10" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      ${pata(84, 180, 20, -12)}
+      <!-- piernas con zapatos de charol -->
+      <path d="M186,392 L180,440 M234,392 L240,440" stroke="#151515" stroke-width="34" stroke-linecap="round"/>
+      <path d="M186,392 L180,440 M234,392 L240,440" stroke="#1e1b4b" stroke-width="22" stroke-linecap="round"/>
+      <g fill="#111" ${L4}><ellipse cx="172" cy="448" rx="22" ry="11"/><ellipse cx="248" cy="448" rx="22" ry="11"/></g>
+      <path d="M160,444 q10,-6 20,-2 M236,444 q10,-6 20,-2" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none"/>
+      <!-- chaqueta de lentejuelas -->
+      <path d="M142,262 C170,244 250,244 278,262 C292,312 286,362 268,404 L152,404 C134,362 128,312 142,262 Z" fill="url(#lentejuela)" ${L}/>
+      <!-- camisa y solapas -->
+      <path d="M186,252 L210,332 L234,252 Z" fill="#fff" ${L4}/>
+      <path d="M180,252 L210,336 L172,300 L182,286 L166,268 Z" fill="url(#oro)" ${L4}/>
+      <path d="M240,252 L210,336 L248,300 L238,286 L254,268 Z" fill="url(#oro)" ${L4}/>
+      <circle cx="210" cy="352" r="5" fill="url(#oro)" ${L4}/><circle cx="210" cy="376" r="5" fill="url(#oro)" ${L4}/>
+      <!-- brillos de las lentejuelas -->
+      <g fill="#fff" opacity=".85"><circle cx="160" cy="300" r="3"/><circle cx="262" cy="320" r="3"/><circle cx="170" cy="372" r="2.5"/><circle cx="252" cy="378" r="2.5"/><circle cx="150" cy="336" r="2"/><circle cx="270" cy="352" r="2"/></g>
+      <!-- pajarita -->
+      <path d="M210,262 L184,248 L184,278 Z M210,262 L236,248 L236,278 Z" fill="url(#rojo)" ${L4}/><circle cx="210" cy="262" r="8" fill="#be123c" ${L4}/>
+      <!-- destellos de plató -->
+      <path d="M40,320 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z M388,140 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z M372,360 l3,7 l7,3 l-7,3 l-3,7 l-3,-7 l-7,-3 l7,-3 Z" fill="#fde047"/>`,
+    delante: `
+      <!-- pajarita (asoma bajo la barbilla) -->
+      <g transform="translate(204,258) rotate(-6)"><path d="M0,0 L-26,-13 L-26,15 Z M0,0 L26,-13 L26,15 Z" fill="url(#rojo)" ${L4}/><circle cx="0" cy="1" r="8" fill="#be123c" ${L4}/></g>
+      <!-- brazo derecho con el micrófono -->
+      <path d="M292,290 C318,292 338,280 346,262" fill="none" stroke="#151515" stroke-width="38" stroke-linecap="round"/><path d="M292,290 C318,292 338,280 346,262" fill="none" stroke="url(#lentejuela)" stroke-width="26" stroke-linecap="round"/>
+      <rect x="331" y="206" width="13" height="58" rx="6" fill="#1f2937" ${L4} transform="rotate(-18 337 235)"/>
+      <circle cx="328" cy="204" r="17" fill="url(#rejilla)" ${L4}/>
+      <path d="M318,198 q8,-8 18,-4" stroke="#fff" stroke-opacity=".7" stroke-width="3" fill="none"/>
+      ${pata(346, 256, 18, -20)}`,
+  },
+  bripulgosa: {
+    color: `#9a3412`,
+    arriba: 60,
+    detras: `
+      <!-- patas traseras de saltadora (grandes y dobladas) -->
+      <path d="M150,360 C110,350 92,392 70,430 L52,448" fill="none" stroke="#151515" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M150,360 C110,350 92,392 70,430 L52,448" fill="none" stroke="url(#pulga)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M270,360 C310,350 328,392 350,430 L368,448" fill="none" stroke="#151515" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M270,360 C310,350 328,392 350,430 L368,448" fill="none" stroke="url(#pulga)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#3f1d0b" ${L4}><ellipse cx="46" cy="450" rx="16" ry="8"/><ellipse cx="374" cy="450" rx="16" ry="8"/></g>
+      <!-- patas del medio y de delante, finitas -->
+      <path d="M160,320 C120,318 104,340 96,372 M260,320 C300,318 316,340 324,372" fill="none" stroke="#151515" stroke-width="16" stroke-linecap="round"/>
+      <path d="M160,320 C120,318 104,340 96,372 M260,320 C300,318 316,340 324,372" fill="none" stroke="url(#pulga)" stroke-width="8" stroke-linecap="round"/>
+      <path d="M168,286 C136,272 112,280 96,300 M252,286 C284,272 308,280 324,300" fill="none" stroke="#151515" stroke-width="14" stroke-linecap="round"/>
+      <path d="M168,286 C136,272 112,280 96,300 M252,286 C284,272 308,280 324,300" fill="none" stroke="url(#pulga)" stroke-width="7" stroke-linecap="round"/>
+      <!-- abdomen de pulga: ovalado, a segmentos y brillante -->
+      <path d="M140,270 C150,240 270,240 280,270 C300,320 292,388 250,412 C230,424 190,424 170,412 C128,388 120,320 140,270 Z" fill="url(#pulga)" ${L}/>
+      <path d="M150,300 C180,312 240,312 270,300 M146,336 C178,350 242,350 274,336 M154,370 C182,384 238,384 266,370" fill="none" stroke="#431407" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+      <path d="M178,268 C190,262 206,262 214,266" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="248" cy="300" rx="10" ry="18" fill="#fff" opacity=".28" transform="rotate(-18 248 300)"/>
+      <!-- pelillos de pulga -->
+      <path d="M140,300 l-12,-4 M136,340 l-12,0 M282,300 l12,-4 M286,340 l12,0" stroke="#151515" stroke-width="3" stroke-linecap="round"/>
+      <!-- rayas de salto -->
+      <path d="M30,220 l-18,6 M26,250 l-22,2 M392,220 l18,6 M396,250 l22,2" stroke="#fde047" stroke-width="5" stroke-linecap="round"/>`,
+    delante: `
+      <!-- antenitas -->
+      <path d="M196,24 C188,-6 170,-22 150,-30" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round"/>
+      <path d="M236,22 C248,-8 266,-24 288,-28" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="148" cy="-32" r="10" fill="url(#pulga)" ${L4}/><circle cx="290" cy="-30" r="10" fill="url(#pulga)" ${L4}/>
+      <circle cx="145" cy="-35" r="3" fill="#fff" opacity=".7"/><circle cx="287" cy="-33" r="3" fill="#fff" opacity=".7"/>`,
   },
   bailarina: {
     color: `${PIEL}`,
