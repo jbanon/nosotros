@@ -55,7 +55,7 @@
         <nav class="barra">
             <a href="/Juegos" class="@(path.Equals("/Juegos", StringComparison.OrdinalIgnoreCase) ? "activo" : "")"><span class="ico">🎲</span><span>Juegos</span></a>
             <a href="/Juegos/Records" class="@act("/Juegos/Records")"><span class="ico">🏆</span><span>Récords</span></a>
-            <a href="/Login?salir=true" onclick="return confirm('¿Salir? Para volver a entrar hará falta el PIN de invitados.')"><span class="ico">🚪</span><span>Salir</span></a>
+            <a href="/Login?salir=true" onclick="return confirm('¿Salir? Para volver a entrar bastará con escribir tu nombre otra vez.')"><span class="ico">🚪</span><span>Salir</span></a>
         </nav>
     }
     else if (!sinNav && User.Identity?.IsAuthenticated == true)

@@ -153,15 +153,22 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
     // ---------- Lo que mandan los juegos ----------
     public async Task<IActionResult> OnPostApuntar([FromBody] JsonObject m)
     {
-        var juego = m["juego"]?.GetValue<string>() ?? "";
-        int valor; try { valor = (int)Math.Round(m["valor"]?.GetValue<double>() ?? 0); } catch { return BadRequest(); }
-        var exito = m["exito"]?.GetValue<bool>() ?? false;
+        if (m == null) return BadRequest();
+        string juego; int valor; bool exito;
+        try
+        {
+            juego = m["juego"]?.GetValue<string>() ?? "";
+            valor = (int)Math.Round(m["valor"]?.GetValue<double>() ?? 0);
+            exito = m["exito"]?.GetValue<bool>() ?? false;
+        }
+        catch (Exception e) when (e is InvalidOperationException or FormatException) { return BadRequest(); }
         var (record, mejor, dado) = await marcas.Apuntar(Yo, juego, valor, exito);
         return new JsonResult(new { record, mejor, dado });
     }
 
     public async Task<IActionResult> OnPostImportar([FromBody] JsonObject m)
     {
+        if (m == null) return BadRequest();
         int N(JsonNode? n) { try { return (int)Math.Round(n?.GetValue<double>() ?? 0); } catch { return 0; } }
         var d = new Dictionary<string, (int, int, int)>
         {

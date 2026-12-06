@@ -54,7 +54,7 @@ public class PingPongModel(Services.PingPong pp) : PageModel
 
     public async Task<IActionResult> OnPostEnviar([FromBody] JsonObject m)
     {
-        if (m.ToJsonString().Length > 2000) return BadRequest();
+        if (m == null || m.ToJsonString().Length > 2000) return BadRequest();
         await pp.Recibir(Yo.Id, m);
         return new NoContentResult();
     }

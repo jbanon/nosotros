@@ -56,7 +56,7 @@ public class FiestaModel(Services.Fiesta fiesta) : PageModel
 
     public IActionResult OnPostEnviar([FromBody] JsonObject m)
     {
-        if (m.ToJsonString().Length > 4000) return BadRequest();
+        if (m == null || m.ToJsonString().Length > 4000) return BadRequest();
         fiesta.Recibir(Yo, m);
         return new NoContentResult();
     }
