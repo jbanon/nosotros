@@ -9,6 +9,7 @@
   if (!salaEl) return;
   const $ = id => document.getElementById(id);
   const YO = +salaEl.dataset.yo;
+  const BOT = !!salaEl.dataset.bot;   // contra Briskabot (js/pingpong-bot.js): no hay red, el otro lado lo juega el bot
   const token = document.querySelector('input[name=__RequestVerificationToken]')?.value || '';
 
   // ---------- Ajustes ----------
@@ -29,14 +30,14 @@
   let fuente = null, conectado = false;
   const LOG = [];   // últimos mensajes (sin palas ni pings), para depurar
   const apunta = (dir, m) => { if (!['pala', 'ping', 'pong'].includes(m.tipo)) { LOG.push(`${(performance.now() / 1000).toFixed(2)} ${dir} ${m.tipo}${m.rally != null ? ' r' + m.rally : ''}${P ? ' [' + P.estado + ']' : ''}`); if (LOG.length > 40) LOG.shift(); } };
-  const enviar = m => (apunta('→', m), fetch('/Juegos/PingPong?handler=Enviar', { method: 'POST', headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token }, body: JSON.stringify(m) }).catch(() => apunta('✗', m)));
+  const enviar = m => BOT ? (window.PPBot?.enviado(m), Promise.resolve()) : (apunta('→', m), fetch('/Juegos/PingPong?handler=Enviar', { method: 'POST', headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token }, body: JSON.stringify(m) }).catch(() => apunta('✗', m)));
   function conectar() {
     fuente = new EventSource('/Juegos/PingPong?handler=Canal');
     fuente.onopen = () => { conectado = true; red(); };
     fuente.onerror = () => { conectado = false; red(); };
     fuente.onmessage = e => { try { const m = JSON.parse(e.data); apunta('←', m); recibir(m); } catch (err) { LOG.push('error ' + err); } };
   }
-  let rtt = 150;
+  let rtt = BOT ? 0 : 150;
   const latencia = () => Math.min(0.3, rtt / 2000);
   function red() {
     const el = $('pp-red'); if (!el) return;
@@ -47,6 +48,7 @@
   // ---------- Sala ----------
   let sala = { jugadores: [], jugando: false }, listo = false;
   function pintaSala() {
+    if (BOT) return;
     const js = sala.jugadores, otro = js.find(j => j.id !== YO), yo = js.find(j => j.id === YO);
     window.pintaMesas?.($('pp-mesas'), sala, YO, n => fetch(`/Juegos/PingPong?handler=Cambiar&mesa=${n}`, { method: 'POST', headers: { 'RequestVerificationToken': token } }).catch(() => { }));
     $('pp-jugadores').innerHTML = `
@@ -70,7 +72,7 @@
     el.hidden = false;
     el.innerHTML = a + b === 0 ? `Primer duelo entre vosotros. ¡Que empiece la leyenda!` : `Histórico: <b>Tú ${a}</b> – <b>${b} ${esc(otro.nombre)}</b>`;
   }
-  $('pp-listo').addEventListener('click', () => { audio(); listo = !listo; enviar({ tipo: 'listo', listo }); pintaSala(); });
+  $('pp-listo')?.addEventListener('click', () => { audio(); listo = !listo; enviar({ tipo: 'listo', listo }); pintaSala(); });
   const esc = s => (s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // ---------- Partida ----------
@@ -206,6 +208,7 @@
     P.fin = true; P.estado = 'fin'; P.latido = false;
     const gano = gana === YO;
     if (gano) { victoriaSon(); confeti(); } else derrotaSon();
+    if (BOT) { window.PPBot.fin(gano, P); return; }
     avisar(`<p class="pp-grande">${gano ? '🏆' : '🥈'}</p><p class="gl-titulo">${gano ? '¡Has ganado!' : `Ha ganado ${esc(P.otro.nombre)}`}</p>
       <p class="pp-final">${P.marcador[YO]} – ${P.marcador[P.otro.id]}</p><p class="pp-castigo" id="pp-castigo">Sorteando castigo… 🎲</p><p class="suave2" id="pp-hist"></p>`,
       [['Revancha', () => { audio(); listo = true; enviar({ tipo: 'listo', listo: true }); avisoEl.querySelector('.pp-revancha').textContent = 'Esperando al otro…'; }, 'primario pp-revancha'], ['Salir', salirPartida]]);
@@ -290,6 +293,7 @@
     dibujar(ahora);
   }
   function actualizar(dt, ahora) {
+    if (BOT) window.PPBot.tick(dt);
     // Cuenta atrás inicial
     if (P.estado === 'cuenta') {
       const antes = Math.ceil(P.reloj); P.reloj -= dt;
@@ -479,11 +483,13 @@
   function salirPartida() {
     pantalla.hidden = true; document.body.classList.remove('gl-jugando'); avisoEl.hidden = true;
     try { P?.wake?.release(); } catch { }
+    if (BOT) { P = null; window.PPBot.lobby(); return; }
     enviar({ tipo: 'listo', listo: false });
     P = null; listo = false; pintaSala();
   }
   $('pp-salir').addEventListener('click', () => {
     if (P && !P.fin && !confirm('¿Abandonar la partida?')) return;
+    if (BOT) { if (P) P.fin = true; salirPartida(); return; }
     if (P && !P.fin) { fetch('/Juegos/PingPong?handler=Irse', { method: 'POST', headers: { 'RequestVerificationToken': token } }).finally(() => location.reload()); return; }
     salirPartida();
   });
@@ -581,6 +587,9 @@
   }
   document.addEventListener('visibilitychange', () => { try { if (document.hidden) AC?.suspend(); else AC?.resume(); } catch { } });
 
-  conectar();
+  if (BOT) {
+    window.PPInt = { P: () => P, paso: pasoBola, ancho: anchoPala, recibir, empieza, avisar, salirPartida, texto, audio, K: { LARGO, PALA_Y, PALA_H, BOLA_R, V_SAQUE, V_MAX, ACELERA, ANG_MAX, EFECTO, EFECTO_MAX, V_CACA, PRINGADO, CARGA, PASO } };
+    window.PPBot?.listo();
+  } else conectar();
   window.pingpong = { estado: () => P, log: LOG };   // para las pruebas
 })();

@@ -2560,3 +2560,15 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .mk-dif { font-size: .95rem; letter-spacing: -.05em; color: #ffd166; }
 .mk-dif.facil { background: rgba(110,231,183,.22); } .mk-dif.media { background: rgba(255,209,102,.22); } .mk-dif.dificil { background: rgba(255,107,107,.26); }
 .mk-dif small { color: #fff; letter-spacing: 0; }
+
+/* ---------- Ping pong contra Briskabot (js/pingpong-bot.js) ---------- */
+.pp-bot-lobby { margin-bottom: 14px; }
+.pp-bot-resumen { margin: 0 0 12px; font-size: .98rem; }
+.pp-bot-lista { display: grid; gap: 8px; }
+.pp-bot-rival { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px; border-radius: 16px; border: 2px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color: #fff; font: inherit; text-align: left; cursor: pointer; }
+.pp-bot-rival:disabled { opacity: .45; cursor: default; }
+.pp-bot-rival.hecho { border-color: rgba(134,239,172,.55); }
+.pp-bot-rival.toca { border-color: #fde047; background: rgba(253,224,71,.16); box-shadow: 0 0 18px rgba(253,224,71,.3); }
+.pp-bot-e { font-size: 1.9rem; line-height: 1; width: 2.2rem; text-align: center; }
+.pp-bot-t { display: flex; flex-direction: column; }
+.pp-bot-t small { opacity: .75; }

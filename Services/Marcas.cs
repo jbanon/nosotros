@@ -30,6 +30,7 @@ public class Marcas(AppDb db, Briskas briskas)
         new("globos", "Globos", "🎈", "seg", "acertar la frase", "/Juegos/Partida/globos"),
         new("arkanoid", "Bloques del día", "🧱", "seg", "acertar la frase", "/Juegos/Partida/arkanoid"),
         new("comecocos", "Comecocos", "🦘", "seg", "acertar la frase", "/Juegos/Partida/comecocos"),
+        new("pingpongbot", "Ping pong contra Briskabot", "🏓", "nivel", "vencer a Papá Noel en forma (el 5.º)", "/Juegos/PingPongBot"),
         new("bripulgosa", "Bripulgosa: el baño", "🫧", "seg", "llegar a la oreja", "/Juegos/Bripulgosa"),
         new("bripulgosa2", "Bripulgosa: la aspiradora", "🧹", "seg", "llegar al plato", "/Juegos/Bripulgosa#2"),
         new("bripulgosa3", "Bripulgosa: el paseo", "🌳", "seg", "llegar a la cabeza", "/Juegos/Bripulgosa#3"),
@@ -139,6 +140,7 @@ public class Marcas(AppDb db, Briskas briskas)
         "secuencia" => valor >= 7,
         "bolas" => valor >= 4,
         "tablas" => valor >= 20,
+        "pingpongbot" => valor >= 5,
         _ => exito,
     };
 
@@ -148,7 +150,7 @@ public class Marcas(AppDb db, Briskas briskas)
     {
         var j = Buscar(juego);
         if (j == null || j.Formato is "puntos" || juego is "globos" or "arkanoid" or "comecocos") return (false, 0, null);
-        var max = juego switch { "secuencia" => 99, "bolas" => 60, "tablas" => 300, _ => 24 * 3600 };
+        var max = juego switch { "secuencia" => 99, "bolas" => 60, "pingpongbot" => 10, "tablas" => 300, _ => 24 * 3600 };
         valor = Math.Clamp(valor, 0, max);
         var cuenta = j.Formato != "seg" || exito;   // en los de tiempo solo cuentan las ganadas
         exito = Exito(juego, valor, exito);

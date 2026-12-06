@@ -1,0 +1,42 @@
+@page
+@model Love.Pages.Juegos.PingPongBotModel
+@{ ViewData["Title"] = "Ping pong contra Briskabot"; }
+<div class="adviento dia" data-particulas="nieve">
+    <div class="cielo"></div>
+    <div class="particulas" id="particulas"></div>
+    <header class="adv-cab">
+        <a class="volver" href="/Juegos" aria-label="Volver">‹</a>
+        <div class="crece">
+            <p class="adv-sobre">Juegos · tú solo</p>
+            <h1>🏓 Ping pong contra Briskabot</h1>
+        </div>
+    </header>
+    <section class="pp-sala" id="pp-sala" data-yo="@Model.MiId" data-bot="1" data-mejor="@Model.Superados">
+        <div class="pp-bot-lobby" id="pp-bot-lobby"><p class="suave2">Cargando rivales…</p></div>
+        <ul class="pp-reglas">
+            <li>Diez rivales, cada uno más rápido y más listo. Ganas a uno y se abre el siguiente. Si pierdes, revancha.</li>
+            <li>Arrastra el dedo para mover tu pala (la de abajo) y toca para sacar. En el ordenador: ← → para la pala, espacio para sacar y ↑ para la caca.</li>
+            <li>Si mueves la pala al golpear, la bola sale <b>con efecto</b>. Cuanto más dura el peloteo, más rápido va… y a partir de 8 golpes, ¡bola de fuego! 🔥</li>
+            <li>Cada 10 segundos se carga una <b>caca de Briska</b> 💩. Si le das, su pala se queda pequeña y lenta. Ojo: los rivales listos también las tiran… y las esquivan.</li>
+            <li>Los resultados cuentan para Récords. Si llegas al nivel 5, ¡tirada del dado de Briska!</li>
+        </ul>
+    </section>
+</div>
+<div class="pp-pantalla" id="pp-pantalla" hidden>
+    <canvas id="pp-canvas"></canvas>
+    <div class="pp-hud">
+        <div class="pp-marcador"><span id="pp-nombre-rival">Rival</span> <b id="pp-puntos-rival">0</b><i>:</i><b id="pp-puntos-yo">0</b> <span>Tú</span></div>
+        <button type="button" class="pp-mini" id="pp-mudo" aria-label="Sonido">🔊</button>
+        <button type="button" class="pp-mini" id="pp-salir" aria-label="Salir">✕</button>
+    </div>
+    <div class="pp-emojis" id="pp-emojis">
+        <button type="button" data-e="😘">😘</button><button type="button" data-e="😂">😂</button><button type="button" data-e="😤">😤</button><button type="button" data-e="🔥">🔥</button>
+    </div>
+    <button type="button" class="pp-caca" id="pp-caca" aria-label="Disparar caca"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" class="pp-caca-fondo" /><circle cx="32" cy="32" r="29" class="pp-caca-carga" id="pp-caca-carga" /></svg><span>💩</span></button>
+    <div class="pp-aviso" id="pp-aviso" hidden></div>
+</div>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script src="/js/pingpong-bot.js" asp-append-version="true"></script>
+    <script src="/js/pingpong.js" asp-append-version="true"></script>
+}

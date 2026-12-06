@@ -658,3 +658,15 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   con `Nina.EdadEn`): ≤9 años 11-99; 10 (Aroa) 40-199 con 25/50/75; 11, 100-399; 12, 100-599; 13, 150-799; 14+, 200-999.
   Desde los 10 no vale sacarlo en un paso y desde los 12 hacen falta al menos 3 operaciones.
 
+
+## Ping pong contra Briskabot (Javier, 2026-12-06)
+- Un solo jugador, para todos (también invitados), en `/Juegos/PingPongBot`. Reutiliza la mesa, la física y el dibujo del duelo:
+  `pingpong.js` con `data-bot="1"` no abre red, manda lo que enviaría a `window.PPBot.enviado` y recibe las respuestas del bot
+  como si vinieran del otro móvil (`golpe`, `punto`, `caca`, `pringado`, `emoji`). El bot (`js/pingpong-bot.js`) juega siempre arriba (lado B), en coordenadas de mesa.
+- **Diez rivales** (tabla `NIV`): Muñeco de nieve → Elfo becario → Rodolfo → Turrón con patas → Papá Noel en forma → Grinch → Reina de las Nieves → Berto → Briskabot 3000 → Briska Suprema.
+  Suben la velocidad de pala, el tiempo de reacción, el despiste al apuntar, la intención de mandarla lejos de la pala del jugador, las ganas de tirar cacas y de esquivar las del jugador; del 7.º en adelante se juega a 7 puntos (los demás, a 5).
+  Ningún rival es perfecto: la pala nunca supera ~1,9 mesas/s (la bola llega a 2,3) y su despiste es aleatorio, así que se le gana con ángulos y efecto.
+- El bot predice la bola con la misma `pasoBola` que el cliente (rebotes y efecto), coloca la pala con su despiste tras su tiempo de reacción y,
+  si llega, devuelve con la misma fórmula que el jugador; si no, manda `punto`.
+- **Récord** = rivales superados (formato «nivel», máximo 10). Cada victoria llama a `marcaJuego('pingpongbot', n)`; vencer al 5.º cumple el reto del dado.
+  Solo se puede jugar contra los ya desbloqueados (superados + 1); si pierdes, revancha.
