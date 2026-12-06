@@ -670,3 +670,7 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   si llega, devuelve con la misma fórmula que el jugador; si no, manda `punto`.
 - **Récord** = rivales superados (formato «nivel», máximo 10). Cada victoria llama a `marcaJuego('pingpongbot', n)`; vencer al 5.º cumple el reto del dado.
   Solo se puede jugar contra los ya desbloqueados (superados + 1); si pierdes, revancha.
+
+## Bripulgosa 2: primer obstáculo (2026-12-06)
+- El sofa (altura 24) exige un salto de ≥77 % de carga con la distancia justa; a quien jugaba sin práctica no le dejaba pasar de ahí.
+  Se añade un **puf** (x 44, altura 11) como escalón: suelo → puf → sofa. Regla para próximos niveles: el primer obstáculo no debe pedir más del ~50 % de carga.

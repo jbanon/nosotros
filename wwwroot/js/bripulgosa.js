@@ -15,7 +15,7 @@
   // ---------- Ajustes comunes (la física del salto es la misma en las tres pantallas) ----------
   const AJ = { grav: 170, cargaMs: 850, vyMin: 42, vyMax: 104, vxMin: 14, vxMax: 46, castigo: 8, tam: 15 };
   const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const SOLIDOS = new Set(['sofa', 'brazo', 'caja', 'cama', 'taburete']);   // bloques con lado: no se atraviesan
+  const SOLIDOS = new Set(['puf', 'sofa', 'brazo', 'caja', 'cama', 'taburete']);   // bloques con lado: no se atraviesan
   const RELANZA = { cojin: p => { p.vy = 118; p.vx = (p.mira || 1) * Math.max(Math.abs(p.vx), 34); }, chirria: p => { p.vy = 116; p.vx = (p.mira || 1) * 22; } };
 
   // ---------- Nivel 1: el baño (semilla 2026; no se toca para que los récords sigan valiendo) ----------
@@ -52,6 +52,8 @@
   function crearNivel2() {
     const P = [{ x: 350, y: 0, w: 700, tipo: 'suelo' }];
     const add = o => P.push(o);
+    // un puf como escalón: el sofá solo se alcanza con un salto casi a tope, y el puf lo deja a mano
+    add({ x: 44, y: 11, w: 24, h: 11, tipo: 'puf' });
     // sofá: respaldo detrás, asiento sólido, brazos y dos cojines trampolín
     add({ x: 130, y: 46, w: 112, tipo: 'respaldo' });
     add({ x: 130, y: 24, w: 120, h: 24, tipo: 'sofa' });
@@ -735,6 +737,7 @@
         g.fillStyle = '#fde68a'; g.font = `800 ${Math.round(e * 2.6)}px system-ui`; g.textAlign = 'center'; g.fillText('refugio', cx, y - e * 2.5 + Math.sin(ts * 3) * 2);
         return;
       }
+      case 'puf': g.fillStyle = '#7c3aed'; rrect(x0, y, w, m.h * e + e, e * 4); g.fill(); g.fillStyle = '#a78bfa'; rrect(x0 + e, y + e * 0.6, w - e * 2, e * 2.4, e * 1.5); g.fill(); g.fillStyle = '#5b21b6'; g.beginPath(); g.arc(cx, y + e * 2.2, e * 0.9, 0, 7); g.fill(); return;
       case 'cama': g.fillStyle = '#9a3412'; rrect(x0, y, w, m.h * e + e, e * 3); g.fill(); g.fillStyle = '#c2410c'; rrect(x0 + e, y + e, w - e * 2, e * 3, e * 2); g.fill(); return;
       case 'taburete': g.fillStyle = '#a16207'; rrect(x0, y, w, e * 4, e); g.fill(); g.fillStyle = '#854d0e'; [x0 + e * 2, x0 + w - e * 4].forEach(px => g.fillRect(px, y + e * 4, e * 2.5, m.h * e - e * 4)); g.fillRect(x0 + e * 2, y + e * 14, w - e * 4, e * 1.5); return;
       case 'nudo': g.fillStyle = '#8b5a2b'; g.beginPath(); g.ellipse(cx, y + e * 1, w / 2 + e, e * 2, 0, 0, 7); g.fill(); g.fillStyle = '#5b3a1e'; g.beginPath(); g.ellipse(cx, y + e * 1, e * 2, e * 1, 0, 0, 7); g.fill(); return;
