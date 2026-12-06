@@ -13,7 +13,7 @@
   decisiones → Comida); una skill propia de Alexa queda como opción si la piden.
 
 ## Hilos abiertos
-- **Revisión de Nosotros-Fable** (agente en un worktree aparte): code review y mejoras visuales; pendiente integrar su rama y revisarla con capturas.
+- Riesgos apuntados por la revisión (sin tocar, poco probables): mensajes de la Fiesta con tipos raros dan 500; `Marcas.Importar` sin acotar; dos tiradas del dado a la vez; invitados comparten crucigrama.
 - **La Gran Fiesta de Briska**: fases 1-5 hechas. Queda la fase 6 opcional (modo tele, preguntas propias en Admin) de `.arq/borradores/fiesta.md`. Pendiente probarla en móviles reales con duelos y Disney.
 - Inventar un juego nuevo para la casilla del día 13 del adviento (el Arkanoid ya está abierto en Juegos desde el 21-11).
 - **Arte por temas: trabajarlo la semana del 16 de noviembre de 2026** (Javier). El plan y el orden están en
@@ -192,3 +192,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-06 | Duelos (ping pong, flota y cifras) con varias mesas: hasta 3 parejas a la vez, ver las otras mesas y cambiarse | 309d7d7 |
 | 2026-12-06 | Duelo de Cifras: al acabar, quien lo clava enseña cómo (cada número recuerda sus operaciones; el servidor las valida) | 1135a42 |
 | 2026-12-06 | Bripulgosa: juego de salto cargado por el pelo de Briska huyendo del champú (récord y dado) y Briska regalo de domingo para todos, con su dibujo | 678ca57 |
+| 2026-12-06 | Repaso con dos agentes Fable: QA (500 en /Hola de Miranda, «undefined» en Bolsillo, fecha, plurales, solapes del marcador) y code review + visuales integrados (JSON vacío → 400, tarjetas en fila, subtítulos, contraste) | (este) |
