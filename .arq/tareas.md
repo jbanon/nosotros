@@ -187,4 +187,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-05 | La Gran Fiesta, fases 2-5: gala alterna ¿Quién ha dicho qué? (3 por gala), duelos por parejas con ruleta, efectos y apuestas (cifras, globos, secuencia, ¡Desenfunda!, ¿Dónde está Briska?), Disney (186 preguntas) y final «Todo o nada»; sección en Récords | 7e71e6c |
 | 2026-12-05 | Fiesta: no dejaba escribir la respuesta (la capa de cuenta atrás de los duelos usaba la misma clase CSS que el contador de letras y tapaba la caja); «?» del emparejado y lista de la final bien maquetados | 57dcf34 |
 | 2026-12-06 | La escalera de Briska: hasta 3 Briskas al día, cada una más difícil (6 · 6 y que Briska no se coma el dado · y que no llame el cartero), con su animación en el dado | e511fdc |
-| 2026-12-06 | Récords: las noticias de «¡Briska nueva!» flotaban encima de todo (usaban la clase global `.briska` de la Briska que se asoma); ahora `rc-nueva` | (este) |
+| 2026-12-06 | Récords: las noticias de «¡Briska nueva!» flotaban encima de todo (usaban la clase global `.briska` de la Briska que se asoma); ahora `rc-nueva` | b64f708 |
