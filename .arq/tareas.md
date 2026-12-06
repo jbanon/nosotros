@@ -201,4 +201,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-06 | Bripulgosa 2: un puf antes del sofa como escalón (el sofa pedía un salto de ≥77 % de carga y alguien no pasaba del primer obstáculo) | daebb8e |
 | 2026-12-06 | Bripulgosa 3 más clara: mechones fuertes ahora **dorados** con ✋ que parpadea en el aviso del charco y «¡Bien agarrada!» al agarrarse; la mano ahora **aplasta de verdad** (plana ~1,6 s con estrellitas, sin poder saltar, y la espuma sigue) | f76a0e4 |
 | 2026-12-06 | Briska rascándose el culo: cada 5 min (en punto, igual para toda la casa) cruza la pantalla del tamaño de BriskaBird, sentada, a empujoncitos, con patita meneándose, polvo, «¡ñic!» y una parada a mitad con frase (`js/briska-rasca.js`; cuerpo `img/briska/rasca-cuerpo.webp` + cabeza `cabeza.png`) | 91f6452 |
-| 2026-12-06 | Briska rascándose: también sale durante las partidas (que moleste un poco), sin bloquear toques | (este) |
+| 2026-12-06 | Briska rascándose: también sale durante las partidas (que moleste un poco), sin bloquear toques | f2e0205 |
