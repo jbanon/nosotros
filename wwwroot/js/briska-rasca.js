@@ -30,7 +30,7 @@
   </svg>`;
 
   function lanza() {
-    if (activa || document.hidden || document.body.classList.contains('gl-jugando') || document.querySelector('.dado-capa, .pp-pantalla:not([hidden])')) return;
+    if (activa || document.hidden) return;   // también sale en plena partida (Javier: «que moleste un poco»); no recibe toques, así que no bloquea nada
     try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch { }
     activa = true;
     const W = innerWidth, ancho = Math.min(120, Math.round(W * 0.3)), k = ancho / VW, alto = VH * k;
@@ -38,7 +38,7 @@
     const suelo = navH + 6;
     const dir = Math.random() < 0.5 ? 1 : -1;   // 1: de izquierda a derecha (el dibujo mira a la izquierda: se voltea)
     const raiz = document.createElement('div');
-    raiz.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:70;overflow:hidden';
+    raiz.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9000;overflow:hidden';
     const rastro = document.createElement('div');
     rastro.style.cssText = `position:absolute;bottom:${suelo + 2}px;height:${Math.max(3, 8 * k)}px;border-radius:4px;background:rgba(60,40,20,.22);width:0;transition:opacity 1.2s`;
     const dog = document.createElement('div');

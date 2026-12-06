@@ -685,4 +685,4 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   **Tamaño de BriskaBird** (~120 px), sentada, a empujoncitos pequeños (1 s), patita levantada meneándose, polvo, «¡ñic!», rastro y parada a mitad con frase. Dirección al azar.
 - **Cuerpo = recorte del cartoon que dio Javier** (`tools/briskas/rasca-corta.html` lo saca de la imagen de referencia, que NO está en el repo; se quita la cabeza) + la cabeza habitual (`cabeza.png`, de BriskaBird, `tools/briskas/cabeza.html`).
   Un cuerpo dibujado a mano en SVG salió «horrible»: para estas poses, partir siempre de una imagen buena.
-- No sale en partidas (`body.gl-jugando`), con el dado abierto, con la pestaña oculta ni con «reducir movimiento». No recibe toques. Prueba: `?rasca=1` o `window.briskaRasca()`.
+- **También sale durante las partidas** (Javier: «que moleste un poco»), por encima de todo pero sin recibir toques. Solo se salta con la pestaña oculta o con «reducir movimiento». Prueba: `?rasca=1` o `window.briskaRasca()`.
