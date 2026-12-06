@@ -189,3 +189,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-06 | La escalera de Briska: hasta 3 Briskas al día, cada una más difícil (6 · 6 y que Briska no se coma el dado · y que no llame el cartero), con su animación en el dado | e511fdc |
 | 2026-12-06 | Récords: las noticias de «¡Briska nueva!» flotaban encima de todo (usaban la clase global `.briska` de la Briska que se asoma); ahora `rc-nueva` | b64f708 |
 | 2026-12-06 | Duelos (ping pong, flota y cifras) con varias mesas: hasta 3 parejas a la vez, ver las otras mesas y cambiarse | 309d7d7 |
+| 2026-12-06 | Duelo de Cifras: al acabar, quien lo clava enseña cómo (cada número recuerda sus operaciones; el servidor las valida) | (este) |

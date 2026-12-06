@@ -15,7 +15,7 @@
 
   function nueva(r) {
     if (r) {
-      objetivo = r.objetivo; fichas = r.nums.map((v, i) => ({ v, usado: false, k: i }));
+      objetivo = r.objetivo; fichas = r.nums.map((v, i) => ({ v, usado: false, k: i, cam: [] }));
       vistos = new Set(r.nums); pasos = []; sel = null; op = null; fin = false; agotado = false; return;
     }
     let nums;
@@ -28,7 +28,7 @@
       objetivo = 11 + Math.floor(Math.random() * 89);
       if (intento > 30 || (!nums.includes(objetivo) && resolver(nums, objetivo).d === 0)) break;
     }
-    fichas = nums.map((v, i) => ({ v, usado: false, k: i }));
+    fichas = nums.map((v, i) => ({ v, usado: false, k: i, cam: [] }));
     vistos = new Set(nums); pasos = []; sel = null; op = null; fin = false; agotado = false;
   }
 
@@ -85,10 +85,12 @@
     else { if (a % b) return sacude(i, `${a} ÷ ${b} no es exacta`); r = a / b; }
     pasos.push({ a, b, op, r, antes: fichas.map(f => ({ ...f })) });
     const k = Date.now();
-    fichas[sel].usado = true; fichas[i] = { v: r, usado: false, k };
+    // cada número recuerda las operaciones con las que se ha hecho (para enseñar cómo se clavó en el duelo)
+    const cam = [...(fichas[sel].cam || []), ...(fichas[i].cam || []), `${a} ${OPS[op]} ${b} = ${r}`];
+    fichas[sel].usado = true; fichas[i] = { v: r, usado: false, k, cam };
     vistos.add(r); sel = null; op = null;
     pinta(k);
-    if (D) { D.valor(r, segsJugados()); if (r === objetivo) { parar(); confeti(); } return; }
+    if (D) { D.valor(r, segsJugados(), cam); if (r === objetivo) { parar(); confeti(); } return; }
     if (r === objetivo) terminar();
   }
 

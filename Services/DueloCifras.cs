@@ -15,7 +15,7 @@ public class DueloCifras(IServiceScopeFactory scopes)
     static readonly TimeSpan Cuenta = TimeSpan.FromSeconds(4), Caduca = TimeSpan.FromHours(3);
     public record Jugador(int Id, string Nombre);
 
-    class Res { public int? Valor; public double? Seg; }
+    class Res { public int? Valor; public double? Seg; public string? Pasos; }
     class Ronda
     {
         public int N; public int[] Nums = []; public int Objetivo; public DateTime Inicio;
@@ -86,7 +86,8 @@ public class DueloCifras(IServiceScopeFactory scopes)
         }
     }
 
-    public void Jugada(Jugador yo, int valor)
+    /// <summary>Un número nuevo; «pasos»: las operaciones con que se ha hecho («25 × 4 = 100 | 100 + 7 = 107»), para enseñarlas si lo clava.</summary>
+    public void Jugada(Jugador yo, int valor, string? pasos = null)
     {
         lock (l)
         {
@@ -96,10 +97,19 @@ public class DueloCifras(IServiceScopeFactory scopes)
             if (res.Valor == null || Math.Abs(valor - r.Objetivo) < Math.Abs(res.Valor.Value - r.Objetivo))
             {
                 res.Valor = valor; res.Seg = Math.Round((DateTime.UtcNow - r.Inicio).TotalSeconds, 1);
+                res.Pasos = PasosValidos(pasos, valor);
             }
             s.Toque = DateTime.UtcNow;
             Revisar(s);
         }
+    }
+
+    /// <summary>Las operaciones solo se guardan si tienen buena pinta (cortas, solo números y signos, y acaban en el valor).</summary>
+    static string? PasosValidos(string? pasos, int valor)
+    {
+        if (string.IsNullOrWhiteSpace(pasos) || pasos.Length > 240) return null;
+        if (!System.Text.RegularExpressions.Regex.IsMatch(pasos, @"^\d+ [+−×÷] \d+ = \d+( \| \d+ [+−×÷] \d+ = \d+){0,4}$")) return null;
+        return pasos.EndsWith("= " + valor) ? pasos : null;
     }
 
     void NuevaRonda(Sala s)
@@ -193,9 +203,9 @@ public class DueloCifras(IServiceScopeFactory scopes)
                 {
                     n = r.N, nums = r.Nums, objetivo = r.Objetivo,
                     msParaInicio = (int)(r.Inicio - ahora).TotalMilliseconds,
-                    yo = new { valor = mio.Valor, d = Dist(mio, r.Objetivo), seg = mio.Seg },
+                    yo = new { valor = mio.Valor, d = Dist(mio, r.Objetivo), seg = mio.Seg, pasos = fin ? mio.Pasos : null },
                     // durante la ronda solo se ve lo cerca que va el otro, no su número
-                    rival = new { valor = fin ? suyo.Valor : null, d = Dist(suyo, r.Objetivo), seg = suyo.Seg },
+                    rival = new { valor = fin ? suyo.Valor : null, d = Dist(suyo, r.Objetivo), seg = suyo.Seg, pasos = fin ? suyo.Pasos : null },
                     ganador = !fin ? null : r.Ganador == null ? "empate" : r.Ganador == yo.Id ? "yo" : "rival",
                 },
             };

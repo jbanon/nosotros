@@ -15,5 +15,5 @@ public class DueloModel(DueloCifras duelo) : PageModel
     public async Task<IActionResult> OnPostAceptar() { duelo.Aceptar(Yo); return await OnGetEstado(); }
     public async Task<IActionResult> OnPostNueva() { duelo.Nueva(Yo); return await OnGetEstado(); }
     public async Task<IActionResult> OnPostSalir() { duelo.Salir(Yo); return await OnGetEstado(); }
-    public async Task<IActionResult> OnPostJugada(int valor) { duelo.Jugada(Yo, valor); return await OnGetEstado(); }
+    public async Task<IActionResult> OnPostJugada(int valor, string? pasos) { duelo.Jugada(Yo, valor, pasos); return await OnGetEstado(); }
 }

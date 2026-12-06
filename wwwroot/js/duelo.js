@@ -14,7 +14,7 @@
   };
 
   // cifras.js avisa de cada número nuevo
-  window.cifrasDuelo = { valor: v => post('Jugada', '&valor=' + v) };
+  window.cifrasDuelo = { valor: (v, seg, cam) => post('Jugada', '&valor=' + v + '&pasos=' + encodeURIComponent((cam || []).join(' | '))) };
 
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-accion]'); if (!b) return;
@@ -67,6 +67,8 @@
     el.innerHTML = `<div class="cf-res ${r.ganador === 'yo' ? 'ok' : r.ganador === 'rival' ? 'tiempo' : ''}"><h2>${tit}</h2>
       <p class="suave peq">Objetivo <b>${r.objetivo}</b></p>
       <div class="dl-tabla">${linea('Tú', r.yo)}${linea(e.rival.nombre, r.rival)}</div>
+      ${[['Tú', r.yo, 'Así lo has clavado'], [e.rival.nombre, r.rival, `Así lo ha clavado ${e.rival.nombre}`]].filter(([, x]) => x.d === 0 && x.pasos).map(([, x, t]) =>
+        `<div class="cf-sol dl-clavado"><p class="peq">🎯 <b>${t}:</b></p><ol>${x.pasos.split(' | ').map(p => `<li>${p.replace(/= (\d+)$/, '= <b>$1</b>')}</li>`).join('')}</ol></div>`).join('')}
       <div class="cf-sol" id="dl-sol"><span class="suave peq">Buscando la mejor solución…</span></div>
       <button type="button" class="btn primario ancho" data-accion="Nueva">Nueva partida</button></div>`;
     el.hidden = false;
@@ -75,7 +77,8 @@
       const s = window.cifras.resolver(r.nums, r.objetivo);
       const OPS = { '+': '+', '-': '−', '*': '×', '/': '÷' };
       const lista = s.pasos.map(p => `<li>${p.a} ${OPS[p.op]} ${p.b} = <b>${p.r}</b></li>`).join('');
-      $('dl-sol').innerHTML = s.d === 0 ? `<p class="suave peq">Se podía clavar así:</p><ol>${lista}</ol>` : `<p class="suave peq">Imposible clavarlo: lo más cerca era <b>${s.v}</b></p><ol>${lista}</ol>`;
+      const alguien = r.yo.d === 0 || r.rival.d === 0;
+      $('dl-sol').innerHTML = s.d === 0 ? `<p class="suave peq">${alguien ? 'Otra forma de clavarlo:' : 'Se podía clavar así:'}</p><ol>${lista}</ol>` : `<p class="suave peq">Imposible clavarlo: lo más cerca era <b>${s.v}</b></p><ol>${lista}</ol>`;
     }, 300);
     setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 200);
   }
