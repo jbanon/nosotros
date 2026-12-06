@@ -111,6 +111,7 @@
     @if (User.Identity?.IsAuthenticated == true) { @Html.AntiForgeryToken() }
     <script src="/js/app.js" asp-append-version="true"></script>
     <script src="/js/dado.js" asp-append-version="true"></script>
+    <script src="/js/briska-rasca.js" asp-append-version="true" defer></script>
     @if (regalo)
     {
         <script>addEventListener('load', () => setTimeout(() => window.regaloBriska?.({ nombre: 'Bripulgosa', img: '/img/briska/premios/bripulgosa.webp', frase: 'Se escapó del baño saltando por el lomo de Briska. ¿Champú antipulgas? Ni en pintura.', url: '/Juegos/Bripulgosa', visto: '/Juegos/Bripulgosa?handler=Visto' }), 900));</script>

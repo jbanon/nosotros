@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><body style="background:#888">
+<script>
+const CORTE = [[0,790],[350,740],[400,650],[470,590],[600,520],[1050,500],[1050,0],[0,0]];   // se quita todo lo de arriba (la cabeza)
+window.salida = () => new Promise(ok => {
+  const im = new Image();
+  im.onload = () => {
+    const W = im.width, H = im.height, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0);
+    const d = g.getImageData(0, 0, W, H), p = d.data, m = new Uint8Array(W * H);
+    for (let i = 0; i < W * H; i++) { const r = p[i*4], gg = p[i*4+1], b = p[i*4+2]; m[i] = (Math.max(r, gg, b) < 112 && r - b < 24 && gg - b < 24) ? 1 : 0; }
+    // componente conexa del perro (semilla en el torso)
+    const comp = new Uint8Array(W * H), cola = [[640, 900]]; comp[900 * W + 640] = 1;
+    while (cola.length) { const [x, y] = cola.pop(); for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const k = Y * W + X; if (m[k] && !comp[k] && X < 1040 && Y < 1360 && X > 100) { comp[k] = 1; cola.push([X, Y]); } } }
+    // rellenar agujeros: todo lo que no se alcanza desde fuera
+    const fuera = new Uint8Array(W * H), q = [];
+    for (let x = 0; x < W; x++) { q.push([x, 0], [x, H - 1]); } for (let y = 0; y < H; y++) { q.push([0, y], [W - 1, y]); }
+    for (const [x, y] of q) fuera[y * W + x] = 1;
+    while (q.length) { const [x, y] = q.pop(); for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const k = Y * W + X; if (!comp[k] && !fuera[k]) { fuera[k] = 1; q.push([X, Y]); } } }
+    // agujeros encerrados: los pequeños (almohadillas, ojos) se rellenan; los grandes (huecos entre patas) quedan transparentes
+    const lleno = new Uint8Array(W * H); for (let i = 0; i < W * H; i++) lleno[i] = comp[i];
+    const vis = new Uint8Array(W * H);
+    for (let i = 0; i < W * H; i++) { if (comp[i] || fuera[i] || vis[i]) continue; const pila = [i], celdas = []; vis[i] = 1;
+      while (pila.length) { const k = pila.pop(); celdas.push(k); const x = k % W, y = (k - x) / W; for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const kk = Y * W + X; if (!comp[kk] && !fuera[kk] && !vis[kk]) { vis[kk] = 1; pila.push(kk); } } }
+      if (celdas.length < 2500) for (const k of celdas) lleno[k] = 1; }
+    const out = document.createElement('canvas'); out.width = W; out.height = H; const o = out.getContext('2d');
+    const al = o.createImageData(W, H);
+    for (let i = 0; i < W * H; i++) { if (lleno[i]) { al.data[i*4] = p[i*4]; al.data[i*4+1] = p[i*4+1]; al.data[i*4+2] = p[i*4+2]; al.data[i*4+3] = 255; } }
+    o.putImageData(al, 0, 0);
+    o.globalCompositeOperation = 'destination-out'; o.beginPath(); CORTE.forEach(([x, y], k) => k ? o.lineTo(x, y) : o.moveTo(x, y)); o.closePath(); o.fill();
+    // bordes suaves
+    const suave = document.createElement('canvas'); suave.width = W; suave.height = H; const s = suave.getContext('2d');
+    s.filter = 'blur(1.2px)'; s.drawImage(out, 0, 0);
+    s.filter = 'none'; s.globalCompositeOperation = 'destination-in'; s.drawImage(out, 0, 0);
+    // recorte a su caja y reducción
+    const a = s.getImageData(0, 0, W, H).data; let x0 = W, y0 = H, x1 = 0, y1 = 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (a[(y*W+x)*4+3] > 20) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    const E = 0.46, f = document.createElement('canvas'); f.width = Math.round((x1 - x0 + 1) * E); f.height = Math.round((y1 - y0 + 1) * E);
+    const fg = f.getContext('2d'); fg.imageSmoothingQuality = 'high'; fg.drawImage(suave, x0, y0, x1 - x0 + 1, y1 - y0 + 1, 0, 0, f.width, f.height);
+    window.info = { x0, y0, x1, y1, E, w: f.width, h: f.height };
+    document.body.appendChild(f); document.title = JSON.stringify(window.info);
+    ok(f.toDataURL('image/webp', 0.92));
+  };
+  im.src = 'ref.jpg';   // la imagen de referencia de Javier NO está en el repo
+});
+</script>
