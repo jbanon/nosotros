@@ -26,7 +26,7 @@ else if (Model.Lunes != null)
     <label class="campo"><span>Importe (€)</span><input asp-for="ImporteTexto" inputmode="decimal" placeholder="0,00" autocomplete="off" style="font-size:1.6rem;font-weight:800" /></label>
     @if (Model.Error != null) { <p class="error">@Model.Error</p> }
     <details class="ticket fecha-caja" id="fecha-caja">
-        <summary>Fecha: <b id="fecha-texto"></b> <span class="suave peq" style="font-weight:600">· cambiar</span></summary>
+        <summary><span>Fecha: <b id="fecha-texto"></b> <span class="suave peq" style="font-weight:600">· cambiar</span></span></summary>
         <div class="chips mb mt">
             <button type="button" class="chip" data-dias="0">Hoy</button>
             <button type="button" class="chip" data-dias="1">Ayer</button>
@@ -37,7 +37,7 @@ else if (Model.Lunes != null)
     </details>
     <label class="campo"><span>Nota (opcional)</span><input asp-for="Gasto.Nota" placeholder="Mercadona, frutería…" /></label>
     <details class="ticket" id="ticket" @(Model.LinProducto.Any(x => !string.IsNullOrWhiteSpace(x)) ? "open" : "")>
-        <summary>Detalle del ticket <span class="suave peq" style="font-weight:600">· opcional, para detectar compras recurrentes</span></summary>
+        <summary><span>Detalle del ticket <span class="suave peq" style="font-weight:600">· opcional, para detectar compras recurrentes</span></span></summary>
         <div id="lineas">
             @for (int i = 0; i < Model.LinProducto.Count; i++)
             {
