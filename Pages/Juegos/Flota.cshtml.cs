@@ -60,4 +60,5 @@ public class FlotaModel(Services.Flota flota) : PageModel
     }
 
     public IActionResult OnPostIrse() { flota.Irse(Yo); return new NoContentResult(); }
+    public IActionResult OnPostCambiar(int mesa) { flota.Cambiar(Yo, mesa); return new NoContentResult(); }
 }

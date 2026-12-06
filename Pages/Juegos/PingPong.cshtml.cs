@@ -60,6 +60,7 @@ public class PingPongModel(Services.PingPong pp) : PageModel
     }
 
     public IActionResult OnPostIrse() { pp.Irse(Yo.Id); return new NoContentResult(); }
+    public IActionResult OnPostCambiar(int mesa) { pp.Cambiar(Yo.Id, mesa); return new NoContentResult(); }
 
     public async Task<IActionResult> OnGetHistorico(int otro) => new JsonResult(await pp.Historico(Yo.Id, otro));
 }

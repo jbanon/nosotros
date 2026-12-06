@@ -206,3 +206,20 @@ document.querySelectorAll('input[type=file][accept*="image"]:not([data-sin-reduc
     });
   };
 })();
+
+// Duelos con varias mesas (ping pong, flota): en qué mesa estás, qué pasa en las demás y botón para irte con quien
+// espera solo en otra. m = { mesa, mesas: [{ n, jugadores: [{id, nombre}], jugando }] }; alCambiar(n) hace el cambio.
+window.pintaMesas = (el, m, yo, alCambiar) => {
+  if (!el) return;
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const mias = (m.mesas || []).find(x => x.n === m.mesa);
+  const otras = (m.mesas || []).filter(x => x.n !== m.mesa);
+  const puedo = mias && !mias.jugando;
+  el.hidden = !m.mesa;
+  el.innerHTML = `<p class="dm-mia">Mesa ${m.mesa}</p>` + (otras.length ? `<ul class="dm-otras">${otras.map(x => {
+    const nombres = x.jugadores.map(j => esc(j.nombre)).join(' y ');
+    return `<li><b>Mesa ${x.n}</b> <span>${x.jugando ? `${nombres} · jugando` : x.jugadores.length === 2 ? `${nombres} · a punto` : `${nombres} espera`}</span>${
+      puedo && x.jugadores.length === 1 && !x.jugando ? `<button type="button" class="dm-ir" data-mesa="${x.n}">Jugar con ${esc(x.jugadores[0].nombre)}</button>` : ''}</li>`;
+  }).join('')}</ul>` : '');
+  el.querySelectorAll('[data-mesa]').forEach(b => b.addEventListener('click', () => alCambiar(+b.dataset.mesa)));
+};

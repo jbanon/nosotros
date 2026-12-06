@@ -609,3 +609,9 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Preguntas en `Seed/fiesta-quien.json` y `Seed/fiesta-disney.json` (títulos de España; la primera opción es la buena).
   No se repiten hasta agotarse (`Config["fiesta:usadas*"]`). Galas en `Config["fiesta:galas"]` para Récords.
 
+## Duelos con varias mesas (Javier, 2026-12-06)
+- Ping pong, Hundir la flota y Duelo de Cifras admiten **hasta 3 parejas a la vez** (`MaxMesas`/`MaxSalas` = 3).
+  Al entrar te sientas con quien espere solo; si no hay nadie, se abre otra mesa. En la sala se ve tu mesa y las demás,
+  con «Jugar con X» para irte con alguien que espera solo en otra (`Cambiar`, solo si nadie está en partida).
+  Cifras: el reto lo acepta el primero que entra; con 3 duelos en marcha avisa de que esperes.
+

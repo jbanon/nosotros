@@ -13,12 +13,13 @@
     </header>
     @if (Model.Ocupada != null)
     {
-        <section class="adv-tarjeta cerrada-msg"><span class="grande">🏓</span><p class="msg">Ahora mismo están jugando @Model.Ocupada.</p><p class="suave2">Cuando acaben, la mesa queda libre.</p><a class="btn adv-btn" href="/Juegos">Volver a Juegos</a></section>
+        <section class="adv-tarjeta cerrada-msg"><span class="grande">🏓</span><p class="msg">Todas las mesas están ocupadas: @Model.Ocupada.</p><p class="suave2">Cuando acabe alguna, queda sitio.</p><a class="btn adv-btn" href="/Juegos">Volver a Juegos</a></section>
     }
     else
     {
     <section class="pp-sala" id="pp-sala" data-yo="@Model.MiId">
         <div class="pp-jugadores" id="pp-jugadores"><p class="suave2">Conectando…</p></div>
+        <div class="dm-mesas" id="pp-mesas" hidden></div>
         <p class="pp-historico" id="pp-historico" hidden></p>
         <button type="button" class="btn pp-btn primario" id="pp-listo" disabled>¡Estoy listo!</button>
         <p class="pp-estado" id="pp-estado"></p>

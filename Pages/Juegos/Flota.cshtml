@@ -14,7 +14,7 @@
     </header>
     @if (Model.Ocupada != null)
     {
-        <section class="adv-tarjeta cerrada-msg"><span class="grande">⚓</span><p class="msg">Ahora mismo están jugando @Model.Ocupada.</p><p class="suave2">Cuando acaben, la mesa queda libre.</p><a class="btn adv-btn" href="/Juegos">Volver a Juegos</a></section>
+        <section class="adv-tarjeta cerrada-msg"><span class="grande">⚓</span><p class="msg">Todas las mesas están ocupadas: @Model.Ocupada.</p><p class="suave2">Cuando acabe alguna, queda sitio.</p><a class="btn adv-btn" href="/Juegos">Volver a Juegos</a></section>
     }
     else
     {
@@ -22,6 +22,7 @@
         <div class="fl-cargando" id="fl-cargando">Conectando… 📡</div>
         <!-- sala de espera -->
         <div id="fl-sala" hidden>
+            <div class="dm-mesas" id="fl-mesas" hidden></div>
             <div class="pp-jugadores" id="fl-jugadores"></div>
             <button type="button" class="btn pp-btn primario fl-ancho" id="fl-listo">¡Estoy listo!</button>
             <p class="pp-estado" id="fl-estado-sala"></p>

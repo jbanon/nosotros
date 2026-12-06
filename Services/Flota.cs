@@ -7,7 +7,7 @@ using Love.Models;
 namespace Love.Services;
 
 /// <summary>
-/// Hundir la flota para dos móviles. Una sola sala en memoria. Aquí el servidor sí es el árbitro: guarda los dos
+/// Hundir la flota para dos móviles. Hasta tres mesas a la vez en memoria (dos o tres parejas). Aquí el servidor sí es el árbitro: guarda los dos
 /// tableros, valida la colocación y los disparos y decide agua / tocado / hundido (nadie ve los barcos del otro).
 /// Tras cada cambio manda a cada jugador su vista completa ("estado") por SSE, más un "evento" para animarlo.
 /// Reglas: tablero 10x10, 5 barcos que no se tocan, si tocas repites, un «olfato de Briska» por partida (cuenta las
@@ -40,37 +40,65 @@ public class Flota(IServiceScopeFactory scopes, ILogger<Flota> log)
         public List<(int c, int n)> Olfatos = new();
     }
 
+    /// <summary>Una mesa: dos jugadores y su partida.</summary>
+    class Mesa
+    {
+        public required int N;
+        public readonly List<Jugador> sala = new();
+        public string fase = "espera";   // espera | colocar | batalla | fin
+        public int partida, turno;
+        public int? ganador;
+        public object? final;            // {victorias, castigo} al acabar
+    }
+
+    /// <summary>Hasta 3 mesas a la vez (dos o tres parejas jugando al mismo tiempo).</summary>
+    public const int MaxMesas = 3;
     readonly Lock l = new();
-    readonly List<Jugador> sala = new();
-    string fase = "espera";   // espera | colocar | batalla | fin
-    int partida, turno;
-    int? ganador;
-    object? final;            // {victorias, castigo} al acabar
+    readonly List<Mesa> mesas = new();
+    Mesa? MesaDe(int id) => mesas.FirstOrDefault(m => m.sala.Any(j => j.Id == id));
 
-    /// <summary>Ya hay dos jugando y tú no eres ninguno.</summary>
-    public string? Ocupada(int yo) { lock (l) { Limpiar(); return sala.Count >= 2 && sala.All(j => j.Id != yo) ? string.Join(" y ", sala.Select(j => j.Nombre)) : null; } }
+    /// <summary>Todas las mesas llenas y tú no estás en ninguna: quiénes juegan (para el aviso).</summary>
+    public string? Ocupada(int yo)
+    {
+        lock (l)
+        {
+            Limpiar();
+            if (MesaDe(yo) != null || mesas.Count < MaxMesas || mesas.Any(m => m.sala.Count < 2)) return null;
+            return string.Join(", ", mesas.Select(m => string.Join(" y ", m.sala.Select(j => j.Nombre))));
+        }
+    }
 
+    /// <summary>Alguien espera solo en una mesa y no eres tú.</summary>
     public string? EsperaPara(int yo)
     {
-        lock (l) { Limpiar(); return sala.Count == 1 && sala[0].Id != yo ? sala[0].Nombre : null; }
+        lock (l)
+        {
+            Limpiar();
+            if (MesaDe(yo) is { sala.Count: 2 }) return null;
+            return mesas.FirstOrDefault(m => m.sala.Count == 1 && m.sala[0].Id != yo)?.sala[0].Nombre;
+        }
     }
 
     void Limpiar()
     {
-        var viejos = sala.Where(j => DateTime.UtcNow - j.Visto > TimeSpan.FromSeconds(45)).ToList();
-        if (viejos.Count == 0) return;
-        foreach (var j in viejos) { sala.Remove(j); j.Canal.Writer.TryComplete(); }
-        Reiniciar(viejos[0].Nombre);
+        foreach (var m in mesas.ToList())
+        {
+            var viejos = m.sala.Where(j => DateTime.UtcNow - j.Visto > TimeSpan.FromSeconds(45)).ToList();
+            if (viejos.Count == 0) continue;
+            foreach (var j in viejos) { m.sala.Remove(j); j.Canal.Writer.TryComplete(); }
+            Reiniciar(m, viejos[0].Nombre);
+        }
     }
 
-    /// <summary>Alguien se ha ido: se vuelve a la sala de espera.</summary>
-    void Reiniciar(string? seFue)
+    /// <summary>Alguien se ha ido: su mesa vuelve a la sala de espera (y desaparece si se queda vacía).</summary>
+    void Reiniciar(Mesa m, string? seFue)
     {
-        var enJuego = fase is "colocar" or "batalla";
-        fase = "espera"; ganador = null; final = null;
-        foreach (var j in sala) { j.Listo = false; j.Flota = null; j.Recibidos.Clear(); j.OlfatoUsado = false; j.Olfatos.Clear(); }
-        if (seFue != null && enJuego) Evento(new { tipo = "seFue", nombre = seFue });
-        Difundir();
+        var enJuego = m.fase is "colocar" or "batalla";
+        m.fase = "espera"; m.ganador = null; m.final = null;
+        foreach (var j in m.sala) { j.Listo = false; j.Flota = null; j.Recibidos.Clear(); j.OlfatoUsado = false; j.Olfatos.Clear(); }
+        if (seFue != null && enJuego) Evento(m, new { tipo = "seFue", nombre = seFue });
+        if (m.sala.Count == 0) mesas.Remove(m);
+        DifundirTodas();
     }
 
     public (ChannelReader<string>, Guid)? Entrar(int id, string nombre)
@@ -78,18 +106,43 @@ public class Flota(IServiceScopeFactory scopes, ILogger<Flota> log)
         lock (l)
         {
             Limpiar();
-            var i = sala.FindIndex(j => j.Id == id);
-            if (i < 0 && sala.Count >= 2) return null;
+            var m = MesaDe(id);
             Jugador nuevo;
-            if (i >= 0)
+            if (m != null)
             {   // reconexión: conserva su tablero y su sitio
-                var viejo = sala[i]; viejo.Canal.Writer.TryComplete();
+                var viejo = m.sala.First(j => j.Id == id); viejo.Canal.Writer.TryComplete();
                 viejo.Canal = Channel.CreateBounded<string>(new BoundedChannelOptions(200) { FullMode = BoundedChannelFullMode.DropOldest });
                 viejo.Token = Guid.NewGuid(); viejo.Visto = DateTime.UtcNow; nuevo = viejo;
             }
-            else { nuevo = new Jugador { Id = id, Nombre = nombre }; sala.Add(nuevo); }
-            Difundir();
+            else
+            {
+                m = mesas.Where(x => x.sala.Count == 1 && x.fase is "espera" or "fin").OrderBy(x => x.N).FirstOrDefault();
+                if (m == null)
+                {
+                    if (mesas.Count >= MaxMesas) return null;
+                    m = new Mesa { N = Enumerable.Range(1, MaxMesas).First(n => mesas.All(x => x.N != n)) };
+                    mesas.Add(m);
+                }
+                nuevo = new Jugador { Id = id, Nombre = nombre }; m.sala.Add(nuevo);
+            }
+            DifundirTodas();
             return (nuevo.Canal.Reader, nuevo.Token);
+        }
+    }
+
+    /// <summary>Se cambia a otra mesa donde alguien espera solo (si ninguna de las dos está en partida).</summary>
+    public void Cambiar(int id, int n)
+    {
+        lock (l)
+        {
+            var de = MesaDe(id); var a = mesas.FirstOrDefault(x => x.N == n);
+            if (de == null || a == null || de == a || de.fase is "colocar" or "batalla" || a.fase is "colocar" or "batalla" || a.sala.Count != 1) return;
+            var j = de.sala.First(x => x.Id == id);
+            de.sala.Remove(j); a.sala.Add(j);
+            foreach (var x in a.sala.Concat(de.sala)) { x.Listo = false; x.Flota = null; x.Recibidos.Clear(); x.OlfatoUsado = false; x.Olfatos.Clear(); }
+            a.fase = "espera"; a.final = null; a.ganador = null; de.fase = "espera"; de.final = null; de.ganador = null;
+            if (de.sala.Count == 0) mesas.Remove(de);
+            DifundirTodas();
         }
     }
 
@@ -97,76 +150,80 @@ public class Flota(IServiceScopeFactory scopes, ILogger<Flota> log)
     {
         lock (l)
         {
-            var j = sala.FirstOrDefault(x => x.Id == id && x.Token == token);
-            if (j == null) return;
-            sala.Remove(j); j.Canal.Writer.TryComplete(); Reiniciar(j.Nombre);
+            var m = MesaDe(id);
+            var j = m?.sala.FirstOrDefault(x => x.Id == id && x.Token == token);
+            if (m == null || j == null) return;
+            m.sala.Remove(j); j.Canal.Writer.TryComplete(); Reiniciar(m, j.Nombre);
         }
     });
 
     public void Irse(int id)
     {
-        lock (l) { var j = sala.FirstOrDefault(x => x.Id == id); if (j == null) return; sala.Remove(j); j.Canal.Writer.TryComplete(); Reiniciar(j.Nombre); }
+        lock (l) { var m = MesaDe(id); var j = m?.sala.FirstOrDefault(x => x.Id == id); if (m == null || j == null) return; m.sala.Remove(j); j.Canal.Writer.TryComplete(); Reiniciar(m, j.Nombre); }
     }
 
-    public void Latido(int id) { lock (l) { var j = sala.FirstOrDefault(x => x.Id == id); if (j != null) j.Visto = DateTime.UtcNow; } }
+    public void Latido(int id) { lock (l) { var j = MesaDe(id)?.sala.FirstOrDefault(x => x.Id == id); if (j != null) j.Visto = DateTime.UtcNow; } }
 
     // ---------- Mensajes ----------
     public async Task Recibir(int id, JsonObject m)
     {
         var tipo = m["tipo"]?.GetValue<string>() ?? "";
         (int a, int b, int g)? guardar = null;
+        Mesa? mesa;
         lock (l)
         {
-            var yo = sala.FirstOrDefault(j => j.Id == id); if (yo == null) return;
+            mesa = MesaDe(id);
+            var yo = mesa?.sala.FirstOrDefault(j => j.Id == id); if (mesa == null || yo == null) return;
+            var sala = mesa.sala;
             yo.Visto = DateTime.UtcNow;
             var otro = sala.FirstOrDefault(j => j.Id != id);
             switch (tipo)
             {
                 case "listo":
-                    if (fase is not ("espera" or "fin")) return;
+                    if (mesa.fase is not ("espera" or "fin")) return;
                     yo.Listo = m["listo"]?.GetValue<bool>() ?? true;
                     if (otro != null && sala.All(j => j.Listo))
                     {
-                        fase = "colocar"; partida++; ganador = null; final = null;
+                        mesa.fase = "colocar"; mesa.partida++; mesa.ganador = null; mesa.final = null;
                         foreach (var j in sala) { j.Listo = false; j.Flota = null; j.Recibidos.Clear(); j.OlfatoUsado = false; j.Olfatos.Clear(); }
-                        Evento(new { tipo = "colocar" });
+                        Evento(mesa, new { tipo = "colocar" });
                     }
                     break;
                 case "flota":
-                    if (fase != "colocar") return;
+                    if (mesa.fase != "colocar") return;
                     var flota = Validar(m["barcos"] as JsonArray);
                     if (flota == null) { Enviar(yo, new { tipo = "error", texto = "Esa colocación no vale: los barcos no pueden salirse ni tocarse." }); return; }
                     yo.Flota = flota;
-                    if (otro?.Flota != null) { fase = "batalla"; turno = sala[Random.Shared.Next(2)].Id; Evento(new { tipo = "batalla", turno }); }
+                    if (otro?.Flota != null) { mesa.fase = "batalla"; mesa.turno = sala[Random.Shared.Next(2)].Id; Evento(mesa, new { tipo = "batalla", turno = mesa.turno }); }
                     break;
                 case "recolocar":   // quiere cambiar su flota antes de que empiece la batalla
-                    if (fase == "colocar") yo.Flota = null;
+                    if (mesa.fase == "colocar") yo.Flota = null;
                     break;
                 case "disparo":
                 {
-                    if (fase != "batalla" || turno != id || otro?.Flota == null) return;
+                    if (mesa.fase != "batalla" || mesa.turno != id || otro?.Flota == null) return;
                     var c = m["celda"]?.GetValue<int>() ?? -1;
                     if (c < 0 || c >= N * N || otro.Recibidos.ContainsKey(c)) return;
                     var barco = otro.Flota.FirstOrDefault(b => b.Celdas.Contains(c));
                     otro.Recibidos[c] = barco == null ? "agua" : "tocado";
                     var hundido = barco != null && barco.Celdas.All(otro.Recibidos.ContainsKey);
                     var res = barco == null ? "agua" : hundido ? "hundido" : "tocado";
-                    if (barco == null) turno = otro.Id;   // si tocas, repites
+                    if (barco == null) mesa.turno = otro.Id;   // si tocas, repites
                     var fin = otro.Flota.All(b => b.Celdas.All(otro.Recibidos.ContainsKey));
-                    if (fin) { fase = "fin"; ganador = id; guardar = (sala[0].Id, sala[1].Id, id); }
-                    Evento(new { tipo = "tiro", de = id, celda = c, res, barco = hundido ? new { nombre = barco!.Tipo.Nombre, emoji = barco.Tipo.Emoji } : null, fin });
+                    if (fin) { mesa.fase = "fin"; mesa.ganador = id; guardar = (sala[0].Id, sala[1].Id, id); }
+                    Evento(mesa, new { tipo = "tiro", de = id, celda = c, res, barco = hundido ? new { nombre = barco!.Tipo.Nombre, emoji = barco.Tipo.Emoji } : null, fin });
                     break;
                 }
                 case "olfato":
                 {
-                    if (fase != "batalla" || turno != id || yo.OlfatoUsado || otro?.Flota == null) return;
+                    if (mesa.fase != "batalla" || mesa.turno != id || yo.OlfatoUsado || otro?.Flota == null) return;
                     var c = m["celda"]?.GetValue<int>() ?? -1;
                     if (c < 0 || c >= N * N) return;
                     int f0 = c / N, c0 = c % N, n = 0;
                     for (int f = f0 - 1; f <= f0 + 1; f++) for (int k = c0 - 1; k <= c0 + 1; k++)
                         if (f >= 0 && f < N && k >= 0 && k < N && otro.Flota.Any(b => b.Celdas.Contains(f * N + k)) && !otro.Recibidos.ContainsKey(f * N + k)) n++;
-                    yo.OlfatoUsado = true; yo.Olfatos.Add((c, n)); turno = otro.Id;
-                    Evento(new { tipo = "olfato", de = id, celda = c, n });
+                    yo.OlfatoUsado = true; yo.Olfatos.Add((c, n)); mesa.turno = otro.Id;
+                    Evento(mesa, new { tipo = "olfato", de = id, celda = c, n });
                     break;
                 }
                 case "emoji":
@@ -174,7 +231,7 @@ public class Flota(IServiceScopeFactory scopes, ILogger<Flota> log)
                     return;
                 default: return;
             }
-            if (guardar == null) Difundir();
+            if (guardar == null) DifundirTodas();
         }
         if (guardar is { } gd)
         {
@@ -183,8 +240,8 @@ public class Flota(IServiceScopeFactory scopes, ILogger<Flota> log)
             try { dado = await Marcas.DadoDuelo(scopes, gd.g, gd.g == gd.a ? gd.b : gd.a, "flota"); } catch (Exception e) { log.LogWarning("Flota: dado: {Msg}", e.Message); }
             lock (l)
             {
-                final = new { victorias = hist, castigo = PingPong.Castigos[Random.Shared.Next(PingPong.Castigos.Length)] }; Difundir();
-                if (dado != null) foreach (var j in sala.Where(j => j.Id == gd.g)) Enviar(j, new { tipo = "dado", dado });
+                mesa.final = new { victorias = hist, castigo = PingPong.Castigos[Random.Shared.Next(PingPong.Castigos.Length)] }; DifundirTodas();
+                if (dado != null) foreach (var j in mesa.sala.Where(j => j.Id == gd.g)) Enviar(j, new { tipo = "dado", dado });
             }
         }
     }
@@ -216,17 +273,25 @@ public class Flota(IServiceScopeFactory scopes, ILogger<Flota> log)
     // ---------- Envío ----------
     static string Json(object o) => JsonSerializer.Serialize(o);
     static void Enviar(Jugador j, object o) => j.Canal.Writer.TryWrite(Json(o));
-    void Evento(object e) { foreach (var j in sala) Enviar(j, e); }
+    static void Evento(Mesa m, object e) { foreach (var j in m.sala) Enviar(j, e); }
+
+    void DifundirTodas()
+    {
+        var resumen = mesas.OrderBy(m => m.N).Select(m => new { n = m.N, jugadores = m.sala.Select(j => new { id = j.Id, nombre = j.Nombre }), jugando = m.fase is "colocar" or "batalla" }).ToList();
+        foreach (var m in mesas) Difundir(m, resumen);
+    }
 
     /// <summary>Manda a cada uno su vista: sus barcos, lo que sabe del mar del otro y en qué punto está la partida.</summary>
-    void Difundir()
+    static void Difundir(Mesa m, object resumen)
     {
+        var sala = m.sala; var fase = m.fase;
         foreach (var j in sala)
         {
             var o = sala.FirstOrDefault(x => x.Id != j.Id);
             Enviar(j, new
             {
-                tipo = "estado", fase, partida, yo = j.Id, turno, ganador, final,
+                tipo = "estado", fase, partida = m.partida, yo = j.Id, turno = m.turno, ganador = m.ganador, final = m.final,
+                mesa = m.N, mesas = resumen,
                 jugadores = sala.Select(x => new { id = x.Id, nombre = x.Nombre, listo = x.Listo }),
                 otro = o == null ? null : new { id = o.Id, nombre = o.Nombre, colocado = o.Flota != null },
                 flotaTipos = Barcos.Select(b => new { largo = b.Largo, nombre = b.Nombre, emoji = b.Emoji }),

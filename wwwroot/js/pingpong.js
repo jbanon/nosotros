@@ -48,6 +48,7 @@
   let sala = { jugadores: [], jugando: false }, listo = false;
   function pintaSala() {
     const js = sala.jugadores, otro = js.find(j => j.id !== YO), yo = js.find(j => j.id === YO);
+    window.pintaMesas?.($('pp-mesas'), sala, YO, n => fetch(`/Juegos/PingPong?handler=Cambiar&mesa=${n}`, { method: 'POST', headers: { 'RequestVerificationToken': token } }).catch(() => { }));
     $('pp-jugadores').innerHTML = `
       <div class="pp-jug yo ${yo?.listo ? 'listo' : ''}"><span class="pp-ava">🎅</span><b>Tú</b><small>${yo?.listo ? '¡Listo!' : 'Aquí'}</small></div>
       <span class="pp-vs">VS</span>
@@ -223,7 +224,7 @@
   // ---------- Mensajes del otro ----------
   function recibir(m) {
     switch (m.tipo) {
-      case 'sala': sala = m; if (!m.jugando && P && !P.fin && P.estado !== 'cuenta') { /* partida anulada */ } pintaSala(); break;
+      case 'sala': sala = m; listo = !!m.jugadores.find(j => j.id === YO)?.listo; if (!m.jugando && P && !P.fin && P.estado !== 'cuenta') { /* partida anulada */ } pintaSala(); break;
       case 'empieza': empieza(m); break;
       case 'seFue':
         if (P) { P.fin = true; avisar(`<p class="pp-grande">🚪</p><p class="gl-titulo">${esc(m.nombre)} se ha ido</p><p>La partida se queda sin terminar.</p>`, [['Volver', salirPartida, 'primario']]); }

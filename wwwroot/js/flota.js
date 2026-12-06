@@ -159,6 +159,7 @@
   // ---------- Sala y final ----------
   function pintaSala() {
     const js = E.jugadores, otro = js.find(j => j.id !== YO), yo = js.find(j => j.id === YO);
+    window.pintaMesas?.($('fl-mesas'), E, YO, n => fetch(`/Juegos/Flota?handler=Cambiar&mesa=${n}`, { method: 'POST', headers: { 'RequestVerificationToken': token } }).catch(() => { }));
     $('fl-jugadores').innerHTML = `
       <div class="pp-jug yo ${yo?.listo ? 'listo' : ''}"><span class="pp-ava">⚓</span><b>Tú</b><small>${yo?.listo ? '¡Listo!' : 'Aquí'}</small></div>
       <span class="pp-vs">VS</span>
