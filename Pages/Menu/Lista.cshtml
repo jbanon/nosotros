@@ -18,7 +18,7 @@
     <div class="titulo">@Model.Lunes.ToString("d MMM") – @Model.Lunes.AddDays(6).ToString("d MMM")</div>
     <a href="?lunes=@Model.Lunes.AddDays(7).ToString("yyyy-MM-dd")">›</a>
 </div>
-<p class="suave peq fila" style="margin-top:-6px">
+<p class="suave peq fila cab-sub">
     <span class="crece">@Model.Semana.Recetas.Count recetas · @pendientes por comprar · para @Model.Raciones raciones</span>
     <a href="/Menu/Semana?lunes=@l">Cambiar recetas →</a>
 </p>

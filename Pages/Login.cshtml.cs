@@ -12,9 +12,9 @@ public class LoginModel(PinAuth auth) : PageModel
     public bool PedirNombre { get; set; }
     public string? Nombre { get; set; }
 
-    public IActionResult OnGet(bool salir = false, bool invitado = false)
+    public async Task<IActionResult> OnGet(bool salir = false, bool invitado = false)
     {
-        if (salir) { HttpContext.SignOutAsync().Wait(); return Page(); }
+        if (salir) { await HttpContext.SignOutAsync(); return Page(); }
         PedirNombre = invitado;
         return Page();
     }
