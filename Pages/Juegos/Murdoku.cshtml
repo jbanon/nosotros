@@ -1,0 +1,54 @@
+@page "{dia:int?}"
+@model Love.Pages.Juegos.MurdokuModel
+@{
+    var c = Model.Casilla;
+    ViewData["Title"] = c == null ? "Murdokus" : c.Titulo;
+}
+<div class="adviento dia" data-particulas="nieve">
+    <div class="cielo"></div>
+    <div class="particulas" id="particulas"></div>
+    <header class="adv-cab">
+        <a class="volver" href="@(c == null ? "/Juegos" : "/Juegos/Murdoku")" aria-label="Volver">‹</a>
+        <div class="crece">
+            <p class="adv-sobre">@(c == null ? "Juegos · casos de detectives" : $"Murdoku · {c.Dia} de diciembre")</p>
+            <h1>@(c == null ? "🔍 Murdokus" : c.Titulo)</h1>
+        </div>
+    </header>
+    @if (c == null)
+    {
+        <section class="adv-intro"><p>Los casos de detectives del calendario de adviento de Raquel, ahora para vosotros. Lee las pistas, tacha en las rejillas lo que no puede ser y acusa: quién, dónde y con qué.</p></section>
+        @if (Model.Casos.Count == 0)
+        {
+            <section class="adv-tarjeta cerrada-msg"><span class="grande">🔍</span><p class="msg">Todavía no hay casos.</p><p class="suave2">Aparecerán aquí cuando Raquel los resuelva en su calendario.</p></section>
+        }
+        else
+        {
+            <div class="mk-lista">
+                @foreach (var k in Model.Casos)
+                {
+                    <a class="mk-caso @(k.Mio ? "hecho" : "")" href="/Juegos/Murdoku/@k.Dia">
+                        <span class="mk-dia">@k.Dia<small>dic</small></span>
+                        <span class="crece"><b>@k.Titulo</b><small>@(k.Mio ? "✓ Caso resuelto" : "Sin resolver")</small></span>
+                        <span class="mk-ir">›</span>
+                    </a>
+                }
+            </div>
+            <p class="suave2 centrado">Resolver un caso da la tirada del día del dado de la BriskaFama 🎲</p>
+        }
+    }
+    else
+    {
+        @* La presentación (Intro) no se enseña: la escribió Javi para Raquel. *@
+        <section class="adv-tarjeta juego" id="juego" data-tipo="Murdoku"></section>
+        <div class="adv-acciones" id="acciones">
+            <button class="btn adv-btn primario" id="comprobar" type="button">Comprobar</button>
+            <button class="btn adv-btn fantasma" id="pista" type="button">Una pista</button>
+        </div>
+        <p class="adv-msg" id="msg"></p>
+        <script id="datos" type="application/json">@Html.Raw(Model.DatosJson)</script>
+    }
+</div>
+@Html.AntiForgeryToken()
+@section Scripts {
+    @if (c != null) { <script src="/js/adviento.js" asp-append-version="true"></script> }
+}

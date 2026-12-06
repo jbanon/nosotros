@@ -623,4 +623,20 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Juego libre con récord de tiempo (`Marcas.Solos` «bripulgosa», reto «llegar a la oreja» → dado). `js/bripulgosa.js`.
 - **Regalo de domingo**: Bripulgosa es «fundadora» (en el salón de todos) y a cada uno le sale una vez un aviso de regalo
   (`Services/Regalos.cs`, `Config["regalo:bripulgosa:{id}"]`, del 6 al 20 de diciembre de 2026).
+- **Tres pantallas** (2026-12-06) con el mismo motor (`js/bripulgosa.js`: tabla `PANT`, nivel + cámara vertical u horizontal +
+  perseguidor + extras por pantalla; la física del salto es la misma en las tres y la pantalla 1 no cambia: semilla 2026 y ajustes):
+  1 «El baño» (`bripulgosa`), 2 «¡La aspiradora!» (`bripulgosa2`, reto «llegar al plato»: salón con sofá y cojines trampolín,
+  mantas que ondulan, pelota que rueda, hueso que chirría, migas −1 s, bostezo de Briska = viento hacia atrás, calcetín = refugio,
+  tramo final vertical por la pata de la mesa; nivel fijo a mano) y 3 «El paseo» (`bripulgosa3`, reto «llegar a la cabeza»: el
+  lomo se mece a cada paso, ramas que barren, charco → sacudida (solo salvan los mechones fuertes y el collar), mano que acaricia
+  con sombra de aviso, collar = refugio; persigue la lengua de **Berto, el bóxer baboso** del parque; semilla 2027).
+- Selector de pantallas en la portada: la 2 se abre al tener récord en la 1 y la 3 al tener récord en la 2 (lo decide el
+  servidor con `marcas.FichaDe`); Javi las ve todas. Récord y dado por pantalla; en Récords salen como juegos separados.
+- Cada pantalla se comprueba terminable simulando todos los saltos posibles desde cada plataforma con la misma física
+  (`window.bripulgosa.salto`/`fijar`, plataformas móviles en sus dos extremos); guion en el scratchpad (`bp2/alcanza.js`).
+
+## Murdokus para los niños (Javier, 2026-12-06)
+- En Juegos (solo niños y Javi): los murdokus del adviento que Raquel ya ha resuelto (`ResueltaEl`). Cada uno juega con su
+  progreso en `Config["murdoku:{u}:{año}-{día}"]`, sin tocar la casilla de Raquel; mismo tablero (`adviento.js`).
+  No se enseña la presentación de la casilla (la escribió Javi para Raquel). Resolver da la tirada del día «murdoku».
 

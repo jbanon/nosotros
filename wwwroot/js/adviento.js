@@ -36,6 +36,7 @@
   const ganado = res => {
     datos.resuelta = true;
     celebrar();
+    if (res.dado) setTimeout(() => window.dadoBriska?.(res.dado), 1600);   // murdokus de los niños (Juegos)
     document.getElementById('acciones')?.classList.add('oculto');
     const premio = document.getElementById('premio');
     if (premio) { premio.classList.remove('oculto'); const n = document.getElementById('n-letras'); if (n && res.letras != null) n.textContent = res.letras; setTimeout(() => premio.scrollIntoView({ behavior: 'smooth', block: 'center' }), 600); }

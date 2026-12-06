@@ -2483,7 +2483,7 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .dado-escalera span.ya { background: #fde68a; border-color: #f59e0b; }
 .dado-escalera span.toca { border-color: #fde68a; box-shadow: 0 0 14px rgba(253,224,71,.6); animation: fi-late .6s ease-in-out infinite alternate; }
 .dado-escalera i { width: 22px; height: 3px; background: rgba(255,255,255,.25); }
-.dado-retos { list-style: none; margin: 8px auto; padding: 0; display: inline-flex; flex-direction: column; gap: 4px; text-align: left; }
+.dado-retos { list-style: none; margin: 8px auto; padding: 0; display: flex; width: fit-content; flex-direction: column; gap: 4px; text-align: left; }
 .dado-retos li { display: flex; align-items: center; gap: 8px; font-size: .92rem; }
 .dado-retos li span { font-size: 1.2rem; }
 .dado-log { min-height: 0; }
@@ -2531,3 +2531,13 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .jg-bripulgosa .jg-vista img { width: 104%; margin-top: -6%; filter: drop-shadow(0 4px 6px rgba(0,0,0,.45)); }
 /* Regalo de domingo */
 .regalo-cinta { display: inline-block; margin-bottom: 6px; padding: 3px 12px; border-radius: 999px; background: linear-gradient(90deg, #f472b6, #f59e0b); color: #fff; font-weight: 900; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+/* Murdokus para los niños (Juegos) */
+.jg-murdoku .jg-vista { background: linear-gradient(160deg, #1e3a5f, #3b5b8a); font-size: 2.6rem; }
+.mk-lista { display: grid; gap: 10px; margin-bottom: 14px; }
+.mk-caso { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: rgba(255,255,255,.12); color: inherit; text-decoration: none; border: 1px solid rgba(255,255,255,.18); }
+.mk-caso b { display: block; }
+.mk-caso small { opacity: .8; font-size: .8rem; }
+.mk-caso.hecho { background: rgba(110,231,183,.14); border-color: rgba(110,231,183,.4); }
+.mk-dia { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 12px; background: rgba(0,0,0,.25); font-weight: 900; font-size: 1.2rem; line-height: 1; }
+.mk-dia small { font-size: .6rem; font-weight: 700; text-transform: uppercase; opacity: .8; }
+.mk-ir { font-size: 1.4rem; opacity: .7; }
