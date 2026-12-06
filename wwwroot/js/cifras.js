@@ -7,6 +7,30 @@
         elBarra = $('cf-barra'), elSeg = $('cf-seg'), elInicio = $('cf-inicio'), raiz = $('cf');
   // Modo fácil (Miranda): objetivo de dos cifras que siempre se puede clavar, sin reloj y con botón de rendirse
   const FACIL = raiz.dataset.facil === '1';
+  // Niños: nivel según la edad (lo pone la página). Siempre se puede clavar; los mayores necesitan más pasos.
+  const NIVELES = {
+    1: { obj: [11, 99], grandes: [25, 50], minPasos: 1 },          // hasta 9 años
+    2: { obj: [40, 199], grandes: [25, 50, 75], minPasos: 2 },     // 10 años
+    3: { obj: [100, 399], grandes: [25, 50, 75, 100], minPasos: 2 },  // 11
+    4: { obj: [100, 599], grandes: [25, 50, 75, 100], minPasos: 3 },  // 12
+    5: { obj: [150, 799], grandes: [25, 50, 75, 100], minPasos: 3 },  // 13
+    6: { obj: [200, 999], grandes: [25, 50, 75, 100], minPasos: 3 },  // 14
+  };
+  const NIVEL = FACIL ? NIVELES[+raiz.dataset.nivel || 1] || NIVELES[1] : null;
+  // Valores que se pueden sacar con como mucho «k» operaciones (para descartar objetivos demasiado fáciles)
+  function alcanzables(nums, k) {
+    const res = new Set(nums);
+    const rec = (arr, n) => {
+      if (n === 0) return;
+      for (let i = 0; i < arr.length; i++) for (let j = 0; j < arr.length; j++) {
+        if (i === j) continue;
+        const a = arr[i], b = arr[j], resto = arr.filter((_, x) => x !== i && x !== j);
+        for (const r of [a + b, a * b, a - b, b !== 0 && a % b === 0 ? a / b : 0]) if (r > 0) { res.add(r); rec([...resto, r], n - 1); }
+      }
+    };
+    rec(nums, k);
+    return res;
+  }
   const lee = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? d; } catch { return d; } };
   const guarda = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } };
   const zumba = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch { } };
@@ -20,13 +44,17 @@
     }
     let nums;
     for (let intento = 0; ; intento++) {
-      const bolsa = FACIL ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 25, 50]
-                          : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 25, 50, 75, 100];
+      const bolsa = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, ...(FACIL ? NIVEL.grandes : [25, 50, 75, 100])];
       nums = [];
       for (let i = 0; i < 6; i++) nums.push(bolsa.splice(Math.floor(Math.random() * bolsa.length), 1)[0]);
       if (!FACIL) { objetivo = 101 + Math.floor(Math.random() * 899); break; }
-      objetivo = 11 + Math.floor(Math.random() * 89);
-      if (intento > 30 || (!nums.includes(objetivo) && resolver(nums, objetivo).d === 0)) break;
+      const [lo, hi] = NIVEL.obj;
+      objetivo = lo + Math.floor(Math.random() * (hi - lo + 1));
+      if (intento > 60) break;
+      if (nums.includes(objetivo) || resolver(nums, objetivo).d !== 0) continue;
+      // que no salga con menos pasos de los que tocan para su edad (se relaja si cuesta encontrarlo)
+      if (NIVEL.minPasos > 1 && intento < 40 && alcanzables(nums, NIVEL.minPasos - 1).has(objetivo)) continue;
+      break;
     }
     fichas = nums.map((v, i) => ({ v, usado: false, k: i, cam: [] }));
     vistos = new Set(nums); pasos = []; sel = null; op = null; fin = false; agotado = false;
@@ -38,7 +66,7 @@
     raiz.classList.add('rodando');
     let n = 0;
     const t = setInterval(() => {
-      pintaObjetivo(String(FACIL ? 11 + Math.floor(Math.random() * 89) : 101 + Math.floor(Math.random() * 899)));
+      pintaObjetivo(String(FACIL ? NIVEL.obj[0] + Math.floor(Math.random() * (NIVEL.obj[1] - NIVEL.obj[0] + 1)) : 101 + Math.floor(Math.random() * 899)));
       if (++n > 12) { clearInterval(t); pintaObjetivo(objetivo); raiz.classList.remove('rodando'); elObj.classList.add('fijado'); cb(); }
     }, 55);
   }
@@ -224,7 +252,7 @@
     b.addEventListener('click', terminar);
     document.querySelector('.cf-acciones').after(b);
   }
-  pintaObjetivo(FACIL ? '??' : '???'); pintaRecord();
+  pintaObjetivo(FACIL && NIVEL.obj[1] < 100 ? '??' : '???'); pintaRecord();
   if (D) window.cifras = { empezar, parar, resolver, confeti, valores: () => [...vistos] };
   else $('cf-empezar').addEventListener('click', () => empezar());
 })();

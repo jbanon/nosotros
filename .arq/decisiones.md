@@ -640,3 +640,8 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   progreso en `Config["murdoku:{u}:{año}-{día}"]`, sin tocar la casilla de Raquel; mismo tablero (`adviento.js`).
   No se enseña la presentación de la casilla (la escribió Javi para Raquel). Resolver da la tirada del día «murdoku».
 
+## Cifras de los niños por edad (Javier, 2026-12-06)
+- Sin reloj y siempre clavable, pero la dificultad sube con la edad (`NIVELES` en `js/cifras.js`, nivel desde `Cifras.cshtml`
+  con `Nina.EdadEn`): ≤9 años 11-99; 10 (Aroa) 40-199 con 25/50/75; 11, 100-399; 12, 100-599; 13, 150-799; 14+, 200-999.
+  Desde los 10 no vale sacarlo en un paso y desde los 12 hacen falta al menos 3 operaciones.
+

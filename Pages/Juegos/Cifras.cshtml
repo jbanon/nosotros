@@ -1,17 +1,21 @@
 @page
 @{
     ViewData["Title"] = "Cifras";
-    // Las niñas: números fáciles (objetivo de dos cifras que siempre se puede clavar) y sin reloj
-    var facil = User.EsNina();
+    // Los niños: sin reloj y siempre se puede clavar; la dificultad sube con la edad (niveles en js/cifras.js)
+    var nina = Love.Services.Ninas.De(User);
+    var facil = nina != null;
+    var edad = nina?.EdadEn(Love.Services.Reloj.Hoy) ?? 0;
+    var nivel = edad <= 9 ? 1 : edad == 10 ? 2 : edad == 11 ? 3 : edad == 12 ? 4 : edad == 13 ? 5 : 6;
+    var tope = nivel switch { 1 => "de dos cifras", 2 => "de hasta 199", 3 => "de hasta 399", 4 => "de hasta 599", 5 => "de hasta 799", _ => "de tres cifras" };
 }
 <div class="cab"><a class="volver" href="/Juegos">‹</a><h1>Cifras</h1><span class="jg-record suave peq" id="cf-record"></span></div>
 <a class="cf-retar" href="/Juegos/Duelo">⚔️ Duelo a dos: retar al otro</a>
-<div class="cf @(facil ? "facil" : "")" id="cf" data-facil="@(facil ? "1" : "")">
+<div class="cf @(facil ? "facil" : "")" id="cf" data-facil="@(facil ? "1" : "")" data-nivel="@(facil ? nivel : 0)">
     <partial name="_CifrasTablero" />
     <div class="cf-inicio" id="cf-inicio">
         @if (facil)
         {
-            <p>Seis números y un objetivo.<br />Combínalos con + − × ÷ (cada número, una vez) hasta clavarlo. Sin reloj: piensa todo lo que quieras.</p>
+            <p>Seis números y un objetivo @tope.<br />Combínalos con + − × ÷ (cada número, una vez) hasta clavarlo: siempre se puede. Sin reloj: piensa todo lo que quieras.</p>
             <button type="button" class="btn primario ancho" id="cf-empezar">¡Vamos!</button>
         }
         else
