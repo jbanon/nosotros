@@ -19,7 +19,7 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
 
     public record Persona(int Id, string Nombre, string Color);
     public record Tarjeta(Persona P, int Puntos, int Oros, int Platas, int Bronces, int Coronas, int NBriskas,
-        List<(string Nombre, string? Img)> Galeria, int Partidas, int Racha, int RachaMax, string? Favorito, int Tiradas);
+        List<(string Nombre, string? Img)> Galeria, int Partidas, int Racha, int RachaMax, string? Favorito, int Tiradas, int Murdokus = 0);
     public record Curiosidad(string Emoji, string Titulo, string Dato, string? Detalle = null);
     public record Ultima(Persona P, string Emoji, string Texto, string Hace);
 
@@ -90,6 +90,11 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
         foreach (var (k, l) in Duelos) foreach (var c in l)
             foreach (var u in new[] { c.A, c.B }) if (jugadas.ContainsKey(u)) jugadas[u][k] = jugadas[u].GetValueOrDefault(k) + c.VA + c.VB + c.Empates;
 
+        // Murdokus resueltos por cada uno (casos de la casa y del calendario de Raquel): Config «murdoku:{usuario}:…» con Resuelta
+        var murdokus = new Dictionary<int, int>();
+        foreach (var clave in await db.Configs.Where(c => c.Clave.StartsWith("murdoku:") && c.Valor.Contains("\"Resuelta\":true")).Select(c => c.Clave).ToListAsync())
+            if (int.TryParse(clave.Split(':')[1], out var uid)) murdokus[uid] = murdokus.GetValueOrDefault(uid) + 1;
+
         string NombreJuego(string k) => Marcas.Buscar(k)?.Nombre ?? Marcas.Duelos.FirstOrDefault(d => d.Id == k)?.Nombre ?? k;
         int tiradasCasa = 0, seisesCasa = 0;
         foreach (var (u, p) in todos)
@@ -100,12 +105,13 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
             var gal = Briskas.Fundadoras.Concat(Briskas.Todas.Where(b => mias.Contains(b.Id))).Select(b => (b.Nombre, briskas.Imagen(b))).ToList();
             var n = jugadas[u].Values.Sum();
             tiradasCasa += da.T; seisesCasa += da.S;
-            if (n == 0 && mias.Count == 0) { if (!invitados.Contains(u)) SinEstrenar.Add(p.Nombre); continue; }
+            var mm = murdokus.GetValueOrDefault(u);
+            if (n == 0 && mias.Count == 0 && mm == 0) { if (!invitados.Contains(u)) SinEstrenar.Add(p.Nombre); continue; }
             Gente[u] = p;
             var fav = jugadas[u].Where(x => x.Value > 0).OrderByDescending(x => x.Value).Select(x => NombreJuego(x.Key)).FirstOrDefault();
             var m = pts[u];
             Tabla.Add(new Tarjeta(p, m[0] * 3 + m[1] * 2 + m[2] + m[3] * 2, m[0], m[1], m[2], m[3], gal.Count, gal, n,
-                fi.Ult == Reloj.Hoy.ToString("yyyy-MM-dd") || fi.Ult == Reloj.Hoy.AddDays(-1).ToString("yyyy-MM-dd") ? fi.Racha : 0, fi.RachaMax, fav, da.T));
+                fi.Ult == Reloj.Hoy.ToString("yyyy-MM-dd") || fi.Ult == Reloj.Hoy.AddDays(-1).ToString("yyyy-MM-dd") ? fi.Racha : 0, fi.RachaMax, fav, da.T, mm));
         }
         Tabla = Tabla.OrderByDescending(t => t.Puntos).ThenByDescending(t => t.Oros).ThenByDescending(t => t.NBriskas).ThenByDescending(t => t.Partidas).ToList();
         foreach (var (u, p) in todos) Gente.TryAdd(u, p);   // los duelos y noticias pueden nombrar a cualquiera
@@ -132,6 +138,8 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
             Curiosidades.Add(new("😈", "La paliza", $"{Math.Max(paliza.c.VA, paliza.c.VB)} – {Math.Min(paliza.c.VA, paliza.c.VB)}", $"{todos[g].Nombre} a {todos[pe].Nombre} en {NombreJuego(paliza.k)}"));
         }
         if (tiradasCasa > 0) Curiosidades.Add(new("🎲", "Dados tirados", tiradasCasa.ToString(), seisesCasa == 0 ? "y ni una Briska nueva… todavía" : seisesCasa == 1 ? "una Briska nueva" : $"{seisesCasa} Briskas nuevas"));
+        var detective = Tabla.Where(t => t.Murdokus > 0).OrderByDescending(t => t.Murdokus).FirstOrDefault();
+        if (detective != null) Curiosidades.Add(new("🔍", "Detective de la casa", $"{detective.Murdokus} {(detective.Murdokus == 1 ? "caso" : "casos")}", $"{detective.P.Nombre} va a la cabeza resolviendo murdokus"));
         var colec = Tabla.Where(t => t.NBriskas > Briskas.Fundadoras.Length).OrderByDescending(t => t.NBriskas).FirstOrDefault();
         if (colec != null) Curiosidades.Add(new("🐾", "Coleccionista", $"{colec.NBriskas} de {TotalBriskas}", $"{colec.P.Nombre} va a la cabeza en Briskas"));
 

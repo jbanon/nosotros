@@ -19,7 +19,7 @@
     </header>
     @if (c == null)
     {
-        <section class="adv-intro"><p>Casos de detectives de esta casa@(Model.Casos.Count > 0 || Love.Pages.Juegos.MurdokuModel.Puede(User) ? " y del calendario de adviento de Raquel" : ""). Lee las pistas, tacha en las rejillas lo que no puede ser y acusa: quién, dónde y con qué.</p></section>
+        <section class="adv-intro"><p>Cada caso resuelto abre el siguiente. Casos de detectives de esta casa@(Model.Casos.Count > 0 || Love.Pages.Juegos.MurdokuModel.Puede(User) ? " y del calendario de adviento de Raquel" : ""). Lee las pistas, tacha en las rejillas lo que no puede ser y acusa: quién, dónde y con qué.</p></section>
         @if (sinNada)
         {
             <section class="adv-tarjeta cerrada-msg"><span class="grande">🔍</span><p class="msg">Todavía no hay casos.</p><p class="suave2">Aparecerán aquí cuando Raquel los resuelva en su calendario.</p></section>
@@ -30,6 +30,11 @@
             <div class="mk-lista">
                 @foreach (var x in Model.CasosCasa)
                 {
+                    if (!x.Abierto)
+                    {
+                        <div class="mk-caso cerrado"><span class="mk-dia">🔒</span><span class="crece"><b>Caso secreto</b><small>Se abre al resolver el anterior</small></span></div>
+                        continue;
+                    }
                     <a class="mk-caso @(x.Mio ? "hecho" : "")" href="/Juegos/Murdoku/casa/@x.Id">
                         <span class="mk-dia mk-dif @x.Dificultad.Replace("í", "i").Replace("á", "a")">@Estrellas(x.Dificultad)<small>@x.Dificultad</small></span>
                         <span class="crece"><b>@x.Titulo</b><small>@(x.Mio ? "✓ Caso resuelto" : $"Con {Lista(x.Protagonistas)}")</small></span>
@@ -44,6 +49,11 @@
             <div class="mk-lista">
                 @foreach (var x in Model.Casos)
                 {
+                    if (!x.Abierto)
+                    {
+                        <div class="mk-caso cerrado"><span class="mk-dia">🔒</span><span class="crece"><b>Caso secreto</b><small>Se abre al resolver el anterior</small></span></div>
+                        continue;
+                    }
                     <a class="mk-caso @(x.Mio ? "hecho" : "")" href="/Juegos/Murdoku/@x.Dia">
                         <span class="mk-dia">@x.Dia<small>dic</small></span>
                         <span class="crece"><b>@x.Titulo</b><small>@(x.Mio ? "✓ Caso resuelto" : "Sin resolver")</small></span>

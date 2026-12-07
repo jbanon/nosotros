@@ -75,6 +75,7 @@
                     <div><dt>🔥 Racha</dt><dd>@(t.Racha > 0 ? $"{t.Racha} {(t.Racha == 1 ? "día" : "días")}" : "—")@if (t.RachaMax > t.Racha && t.RachaMax > 1) { <small> (mejor: @t.RachaMax)</small> }</dd></div>
                     <div><dt>🎲 Dados</dt><dd>@t.Tiradas</dd></div>
                     <div><dt>❤️ Su juego</dt><dd>@(t.Favorito ?? "—")</dd></div>
+                    @if (t.Murdokus > 0) { <div><dt>🔍 Murdokus resueltos</dt><dd>@t.Murdokus</dd></div> }
                 </dl>
             </article>
         }

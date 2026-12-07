@@ -206,3 +206,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-07 | Briska rascándose, cuerpo bien dibujado: silueta y luces del cartoon de referencia en 4 tonos y trazo grueso (estilo BriskaBird) + cabeza habitual y rabo alargado; sustituye al cuerpo de SVG hecho a mano | c809ee6 |
 | 2026-12-07 | Briska rascándose: la cabeza, más adelantada sobre el pecho (`rasca.html`, +80 en lugar de +28) | e94981c |
 | 2026-12-07 | Briska rascándose definitiva: cabeza de perfil mirando al frente, salida aleatoria entre 2 y 8 min (guardada en el móvil), tránsito de ~8 s, ~180 px, sin frases: handicap de los juegos | 8eca90a |
+| 2026-12-07 | Murdokus que se abren por usuario según los va resolviendo (casos de la casa fácil→difícil y calendario por día; los demás, «🔒 caso secreto»; Javi los tiene todos) y salen en Récords: murdokus resueltos por persona + «Detective de la casa» | (este) |

@@ -26,8 +26,8 @@ public class MurdokuModel(AppDb db, AdvientoService adv, ConfigService cfg, Marc
     /// <summary>Los casos de la casa: toda la familia, invitados no.</summary>
     public static bool PuedeCasa(ClaimsPrincipal u) => MurdokusCasa.Puede(u);
 
-    public record Caso(int Dia, string Titulo, bool Mio);
-    public record CasoCasa(string Id, string Titulo, string Dificultad, string[] Protagonistas, bool Mio);
+    public record Caso(int Dia, string Titulo, bool Mio, bool Abierto);
+    public record CasoCasa(string Id, string Titulo, string Dificultad, string[] Protagonistas, bool Mio, bool Abierto);
     public List<Caso> Casos { get; set; } = new();
     public List<CasoCasa> CasosCasa { get; set; } = new();
     public AdvientoCasilla? Casilla { get; set; }
@@ -41,6 +41,14 @@ public class MurdokuModel(AppDb db, AdvientoService adv, ConfigService cfg, Marc
         try { return v == "" ? new() : JsonSerializer.Deserialize<Progreso>(v) ?? new(); } catch { return new(); }
     }
     Task Guardar(string clave, Progreso p) => cfg.Set(clave, JsonSerializer.Serialize(p));
+
+    /// <summary>Los casos de la casa en el orden en que se van abriendo: de fácil a difícil (y, dentro de cada dificultad, como están en el JSON).</summary>
+    public static IEnumerable<MurdokusCasa.Caso> Escalera(MurdokusCasa casa) =>
+        casa.Casos.OrderBy(k => k.Dificultad == "fácil" ? 0 : k.Dificultad == "media" ? 1 : 2);
+
+    /// <summary>Cada uno va abriendo sus murdokus según los resuelve: está abierto el primero y cada uno cuando se han resuelto todos los anteriores.
+    /// Javi (admin) los tiene todos abiertos, para poder revisarlos.</summary>
+    bool SinCandado => User.EsAdmin();
     string ClaveAdviento(AdvientoCasilla c) => $"murdoku:{Yo}:{c.Anio}-{c.Dia}";
     string ClaveCasa(MurdokusCasa.Caso c) => $"murdoku:{Yo}:casa-{c.Id}";
 
@@ -63,11 +71,15 @@ public class MurdokuModel(AppDb db, AdvientoService adv, ConfigService cfg, Marc
         if (id != null)
         {
             var k = PuedeCasa(User) ? casa.Buscar(id) : null;
+            if (k != null && !SinCandado)
+                foreach (var x in Escalera(casa)) { if (x.Id == k.Id) break; if (!(await Leer(ClaveCasa(x))).Resuelta) { k = null; break; } }
             return k == null ? (null, "") : (k.Casilla, ClaveCasa(k));
         }
         if (dia != null)
         {
             var c = Puede(User) ? await BuscarAdviento(dia.Value) : null;
+            if (c != null && !SinCandado)
+                foreach (var x in await Disponibles(db)) { if (x.Dia == c.Dia) break; if (!(await Leer(ClaveAdviento(x))).Resuelta) { c = null; break; } }
             return c == null ? (null, "") : (c, ClaveAdviento(c));
         }
         return (null, "");
@@ -80,9 +92,25 @@ public class MurdokuModel(AppDb db, AdvientoService adv, ConfigService cfg, Marc
         if (dia == null && id == null)
         {
             if (PuedeCasa(User))
-                foreach (var k in casa.Casos) CasosCasa.Add(new(k.Id, k.Titulo, k.Dificultad, k.Protagonistas, (await Leer(ClaveCasa(k))).Resuelta));
+            {
+                var abierto = true;
+                foreach (var k in Escalera(casa))
+                {
+                    var hecho = (await Leer(ClaveCasa(k))).Resuelta;
+                    CasosCasa.Add(new(k.Id, k.Titulo, k.Dificultad, k.Protagonistas, hecho, abierto || SinCandado));
+                    if (!hecho) abierto = false;
+                }
+            }
             if (Puede(User))
-                foreach (var c in await Disponibles(db)) Casos.Add(new(c.Dia, c.Titulo, (await Leer(ClaveAdviento(c))).Resuelta));
+            {
+                var abierto = true;
+                foreach (var c in await Disponibles(db))
+                {
+                    var hecho = (await Leer(ClaveAdviento(c))).Resuelta;
+                    Casos.Add(new(c.Dia, c.Titulo, hecho, abierto || SinCandado));
+                    if (!hecho) abierto = false;
+                }
+            }
             return Page();
         }
         var (casilla, clave) = await Resolver(dia, id);

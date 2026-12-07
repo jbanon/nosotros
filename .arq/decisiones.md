@@ -687,3 +687,8 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Dibujo estilo BriskaBird: perro sentado, patas traseras estiradas, patita levantada, **cabeza de perfil mirando al frente** (la del cartoon de referencia: la cara habitual de BriskaBird solo existe de tres cuartos, mirando al espectador), adelantada y baja, como empujando. Se genera con `tools/briskas/rasca.html` → `img/briska/rasca.webp`: silueta y luces del cartoon de referencia de Javier (imagen que NO está en el repo) en 4 tonos con trazo grueso; ojos y nariz conservan su color; rabo alargado en curva.
 - Descartados: cuerpo dibujado a mano en SVG (dos veces: «horrible», «muy malo»), recorte tal cual con lengua/frases/rastro. **Para dibujar cuerpos, partir siempre de una referencia buena; el SVG a mano no da la talla.**
 - Solo se salta con «reducir movimiento». Prueba: `?rasca=1` o `window.briskaRasca()`.
+
+## Murdokus que se van abriendo (Javier, 2026-12-07)
+- **Por usuario**: cada uno tiene abierto el primer caso y cada siguiente cuando ha resuelto todos los anteriores; los demás salen como «🔒 Caso secreto». Se aplica a los casos de la casa (orden: fácil → media → difícil, y dentro de cada una, como en el JSON) y, aparte, a los del calendario de Raquel (por día). El servidor también lo exige (un caso cerrado redirige a la lista).
+- **Javi (admin) los tiene todos abiertos** para poder revisarlos.
+- **Salen en el resumen de logros** (Juegos › Récords): cada ficha de «Cada uno» enseña «🔍 Murdokus resueltos» y hay una curiosidad «Detective de la casa» con quien más lleva. Se cuentan de las Config `murdoku:{usuario}:…` con `Resuelta`.

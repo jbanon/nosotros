@@ -2572,3 +2572,7 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .pp-bot-e { font-size: 1.9rem; line-height: 1; width: 2.2rem; text-align: center; }
 .pp-bot-t { display: flex; flex-direction: column; }
 .pp-bot-t small { opacity: .75; }
+
+/* Murdokus que se van abriendo uno a uno; el último dato de la ficha ocupa todo el ancho si queda solo */
+.mk-caso.cerrado { opacity: .55; cursor: default; }
+.rc-datos div:last-child:nth-child(odd) { grid-column: 1 / -1; }
