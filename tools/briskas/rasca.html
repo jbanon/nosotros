@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><body style="background:#888">
 <script>
-// Briska rascándose, estilo BriskaBird: el cuerpo sale de un cartoon de referencia (solo la silueta y las zonas de luz/sombra, en 4 tonos y con
-// trazo grueso) y lleva la cabeza de siempre. Entradas junto a este HTML: ref.jpg (referencia, NO va al repo) y briskabird.png.
+// Briska rascándose, estilo BriskaBird: sale de un cartoon de referencia (silueta y zonas de luz/sombra en 4 tonos, con trazo grueso; ojos y nariz
+// conservan su color). Mira al frente, no al espectador. Entrada junto a este HTML: ref.jpg (referencia, NO va al repo).
 const CORTE = [[0,790],[350,740],[400,650],[470,590],[600,520],[1050,500],[1050,0],[0,0]];
 const CABEZA = [[90, 12], [120, 4], [165, 0], [215, 4], [236, 14], [254, 40], [268, 64], [269, 100], [267, 125], [266, 160], [248, 168], [232, 172], [222, 178], [206, 196], [196, 196], [170, 186], [140, 172], [128, 163], [118, 152], [104, 141], [90, 137], [80, 126], [66, 108], [48, 94], [38, 74], [44, 56], [60, 44], [80, 22]];
 const carga = s => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.src = s; });
@@ -29,23 +29,18 @@ window.salida = async () => {
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let s = 0, n = 0; for (let k = -R; k <= R; k++) { const Y = y + k; if (Y >= 0 && Y < H) { s += tmp[Y * W + x]; n++; } } bl[y * W + x] = s / n; }
   const cuerpo = document.createElement('canvas'); cuerpo.width = W; cuerpo.height = H; const cg = cuerpo.getContext('2d');
   const im2 = cg.createImageData(W, H);
-  for (let i = 0; i < W * H; i++) { if (!lleno[i]) continue; const l = bl[i]; const t = TONOS.find(([u]) => l < u)[1]; im2.data[i*4] = t[0]; im2.data[i*4+1] = t[1]; im2.data[i*4+2] = t[2]; im2.data[i*4+3] = 255; }
+  for (let i = 0; i < W * H; i++) { if (!lleno[i]) continue; const l = bl[i], r = p[i*4], gg = p[i*4+1], b = p[i*4+2], sat = Math.max(r, gg, b) - Math.min(r, gg, b), conserva = sat > 26 || lum[i] > 118; const t = conserva ? [r, gg, b] : TONOS.find(([u]) => l < u)[1]; im2.data[i*4] = t[0]; im2.data[i*4+1] = t[1]; im2.data[i*4+2] = t[2]; im2.data[i*4+3] = 255; }
   cg.putImageData(im2, 0, 0);
-  cg.globalCompositeOperation = 'destination-out'; cg.beginPath(); CORTE.forEach(([x, y], k) => k ? cg.lineTo(x, y) : cg.moveTo(x, y)); cg.closePath(); cg.fill();
   // caja del cuerpo
   const a = cg.getImageData(0, 0, W, H).data; let x0 = W, y0 = H, x1 = 0, y1 = 0;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (a[(y*W+x)*4+3] > 20) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
   const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
-  // posición del cuello (franja más alta del cuerpo)
-  let tx0 = W, tx1 = 0; for (let y = y0; y < y0 + 4; y++) for (let x = x0; x <= x1; x++) if (a[(y*W+x)*4+3] > 20) { tx0 = Math.min(tx0, x); tx1 = Math.max(tx1, x); }
-  // lienzo final (mira a la derecha): cuerpo volteado + trazo grueso + cabeza
-  const E = 0.52, HS = 1.55, PAD = 40, hw = 240 * HS, hh = 200 * HS;
-  const cw = Math.round(bw * E + PAD * 2 + 150), solape = 70, ch = Math.round(bh * E + hh - solape + PAD * 2);
+  // lienzo final (mira a la derecha): todo volteado + trazo grueso + rabo alargado
+  const E = 0.46, PAD = 40, cw = Math.round(bw * E + PAD * 2 + 110), ch = Math.round(bh * E + PAD * 2);
   const out = document.createElement('canvas'); out.width = cw; out.height = ch; const o = out.getContext('2d');
   o.imageSmoothingQuality = 'high';
-  const ox = PAD + 70, oy = PAD + hh - solape;   // esquina superior izquierda del cuerpo
+  const ox = PAD + 70, oy = PAD;
   const pintaCuerpo = (ctx, dx, dy) => { ctx.save(); ctx.translate(ox + bw * E + dx, oy + dy); ctx.scale(-E, E); ctx.drawImage(cuerpo, x0, y0, bw, bh, 0, 0, bw, bh); ctx.restore(); };
-  // trazo: la silueta en negro desplazada alrededor
   const sil = document.createElement('canvas'); sil.width = cw; sil.height = ch; const sg = sil.getContext('2d');
   pintaCuerpo(sg, 0, 0); sg.globalCompositeOperation = 'source-in'; sg.fillStyle = '#151515'; sg.fillRect(0, 0, cw, ch);
   const GR = 6; for (let k = 0; k < 24; k++) { const an = k / 24 * Math.PI * 2; o.drawImage(sil, Math.cos(an) * GR, Math.sin(an) * GR); }
@@ -57,11 +52,6 @@ window.salida = async () => {
   o.strokeStyle = 'rgb(43,43,48)'; o.lineWidth = rg; colaPath(); o.stroke();
   o.strokeStyle = 'rgba(255,255,255,.2)'; o.lineWidth = 3; o.beginPath(); o.moveTo(rx - 16, ry - rg * 0.25); o.bezierCurveTo(rx - 36, ry - 4, rx - 52, ry - 6, rx - 62, ry - 26); o.stroke();
   pintaCuerpo(o, 0, 0);
-  // cabeza: centro sobre el cuello (volteado), apoyada con algo de solape
-  const cx = ox + bw * E - ((tx0 + tx1) / 2 - x0) * E + 80;
-  o.save(); o.translate(cx - hw / 2 - 20, PAD); 
-  o.beginPath(); CABEZA.forEach(([x, y], k) => { const X = (x - 34) * HS, Y = y * HS; k ? o.lineTo(X, Y) : o.moveTo(X, Y); }); o.closePath(); o.clip();
-  o.drawImage(bb, -34 * HS, 0, bb.width * HS, bb.height * HS); o.restore();
   const info = { cw, ch, bw, bh, x0, y0 }; document.title = JSON.stringify(info);
   // salida: 380 px de ancho
   const f = document.createElement('canvas'); f.width = 380; f.height = Math.round(ch * 380 / cw); const fg = f.getContext('2d'); fg.imageSmoothingQuality = 'high'; fg.drawImage(out, 0, 0, f.width, f.height);
