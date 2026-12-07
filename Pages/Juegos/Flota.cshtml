@@ -24,13 +24,15 @@
         <div id="fl-sala" hidden>
             <div class="dm-mesas" id="fl-mesas" hidden></div>
             <div class="pp-jugadores" id="fl-jugadores"></div>
+            <h2 class="fl-esc-titulo">Escenario</h2>
+            <div class="fl-esc-lista" id="fl-escenarios"></div>
+            <section class="fl-historia" id="fl-historia"></section>
             <button type="button" class="btn pp-btn primario fl-ancho" id="fl-listo">¡Estoy listo!</button>
             <p class="pp-estado" id="fl-estado-sala"></p>
-            <ul class="pp-reglas">
+            <ul class="pp-reglas" id="fl-reglas">
                 <li>Cada uno en su móvil, con esta página abierta. Primero colocáis vuestra flota y luego, ¡a disparar!</li>
-                <li>Flota navideña: 🛷 trineo (5), 🚢 barco turronero (4), 🚤 lancha croqueta (3), 🐾 submarino de Briska (3) y 🦆 patito de goma (2). No pueden tocarse.</li>
-                <li><b>Si tocas, repites.</b> Gana quien hunda antes toda la flota del otro.</li>
-                <li>Una vez por partida puedes usar el <b>olfato de Briska</b> 🐾: olfatea una zona de 3×3 y te dice cuántas casillas de barco hay (gasta el turno).</li>
+                <li>Los barcos no pueden tocarse. <b>Si tocas, repites.</b> Gana quien hunda antes toda la flota del otro.</li>
+                <li>Cada escenario tiene sus <b>trucos</b>, una vez por partida cada uno. Los de información gastan el turno; los de bombas, solo si no das en barco.</li>
                 <li>En el ordenador: flechas para moverte por el tablero e Intro para tocar.</li>
                 <li>Y quien pierde… tiene castigo 😏</li>
             </ul>
@@ -38,6 +40,7 @@
         <!-- colocación -->
         <div id="fl-colocar" hidden>
             <p class="fl-titulo">Coloca tu flota</p>
+            <p class="fl-briefing" id="fl-briefing"></p>
             <p class="fl-ayuda">Toca un barco para elegirlo: tócalo otra vez para girarlo, o toca otra casilla para llevarlo allí.</p>
             <div class="fl-tablero mio grande" id="fl-tab-colocar"></div>
             <div class="fl-botones">
@@ -50,9 +53,10 @@
         <div id="fl-batalla" hidden>
             <div class="fl-turno" id="fl-turno"></div>
             <div class="fl-marcador" id="fl-marcador"></div>
+            <p class="fl-relato" id="fl-relato" hidden></p>
             <div class="fl-tablero suyo grande" id="fl-tab-suyo"></div>
             <div class="fl-acciones">
-                <button type="button" class="fl-olfato" id="fl-olfato">🐾 Olfato de Briska</button>
+                <div class="fl-poderes" id="fl-poderes"></div>
                 <div class="pp-emojis fl-emojis" id="fl-emojis"><button type="button" data-e="😘">😘</button><button type="button" data-e="😂">😂</button><button type="button" data-e="😤">😤</button><button type="button" data-e="🔥">🔥</button></div>
             </div>
             <p class="fl-sub">Tu mar</p>

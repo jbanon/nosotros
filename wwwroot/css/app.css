@@ -2576,3 +2576,28 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 /* Murdokus que se van abriendo uno a uno; el último dato de la ficha ocupa todo el ancho si queda solo */
 .mk-caso.cerrado { opacity: .55; cursor: default; }
 .rc-datos div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* ---------- Hundir la flota: escenarios, historia y trucos ---------- */
+.fl-esc-titulo { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; opacity: .8; margin: 14px 0 6px; text-align: center; }
+.fl-esc-lista { display: grid; gap: 8px; max-width: 420px; margin: 0 auto 10px; }
+.fl-esc { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 14px; border-radius: 16px; border: 2px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color: inherit; font: inherit; cursor: pointer; }
+.fl-esc.on { border-color: #fde047; background: rgba(253,224,71,.14); box-shadow: 0 0 16px rgba(253,224,71,.25); }
+.fl-esc-e { font-size: 1.8rem; line-height: 1; width: 2.2rem; text-align: center; }
+.fl-esc-t { display: flex; flex-direction: column; min-width: 0; }
+.fl-esc-t small { opacity: .8; font-size: .76rem; }
+.fl-historia { max-width: 420px; margin: 0 auto 14px; padding: 14px 16px; border-radius: 18px; background: rgba(0,0,0,.22); text-align: left; font-size: .92rem; line-height: 1.45; }
+.fl-historia h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.fl-historia p { margin: 0 0 8px; }
+.fl-ficha { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.14); font-size: .84rem; }
+.fl-ficha ul { margin: 4px 0 0; padding-left: 18px; }
+.fl-ficha li { margin-bottom: 3px; }
+.fl-briefing { margin: 0 auto 8px; max-width: 380px; font-style: italic; opacity: .92; font-size: .9rem; }
+.fl-relato { max-width: 380px; margin: 0 auto 8px; padding: 8px 12px; border-radius: 14px; background: rgba(255,255,255,.1); font-size: .82rem; font-style: italic; line-height: 1.35; transition: background .4s; }
+.fl-relato.nuevo { background: rgba(253,224,71,.22); }
+.fl-poderes { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; }
+.fl-poder { border: 0; border-radius: 999px; padding: 8px 12px; font-weight: 800; font-size: .8rem; background: rgba(251,191,36,.2); color: #fde68a; box-shadow: inset 0 0 0 2px rgba(251,191,36,.6); cursor: pointer; }
+.fl-poder.activo { background: #fbbf24; color: #451a03; }
+.fl-poder:disabled { opacity: .45; cursor: default; }
+.fl-epilogo { font-style: italic; font-size: .9rem; line-height: 1.4; margin: 6px 0; }
+.fl-frase-hundido { font-style: italic; font-size: .9rem; opacity: .95; }
+.fl-acciones { flex-wrap: wrap; }

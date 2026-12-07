@@ -67,6 +67,7 @@
       const [i, j] = x, b = flota[i];
       return { cls: `barco ${b.vert ? 'v' : 'h'} ${j === 0 ? 'ini' : ''} ${j === b.celdas.length - 1 ? 'fin' : ''} ${sel === i ? 'sel' : ''}`, html: j === Math.floor(b.celdas.length / 2) ? tipos()[i].emoji : '' };
     });
+    $('fl-briefing').textContent = `${ESC().emoji} ${ESC().colocar}`;
     const puesta = E && E.colocado;
     $('fl-confirmar').textContent = puesta ? 'Cambiar mi flota' : '¡Flota lista!';
     $('fl-azar').disabled = !!puesta;
@@ -100,25 +101,26 @@
   });
 
   // ---------- Batalla ----------
-  let modoOlfato = false;
+  let modoPoder = null;   // el truco que se está apuntando (objeto del escenario) o null
+  const ESC = () => E.escenario;
   function pintaBatalla() {
     const suyo = $('fl-tab-suyo'), mio = $('fl-tab-mio'); crearTablero(suyo); crearTablero(mio);
     const disp = new Map(E.disparos.map(d => [d.c, d.r]));
     const hund = new Map(); E.hundidos.forEach(b => b.celdas.forEach((c, j) => hund.set(c, [b, j])));
     const resto = new Map(); (E.restoOtro || []).forEach(b => b.celdas.forEach((c, j) => resto.set(c, [b, j])));
-    const olf = new Map(E.olfatos.map(o => [o.c, o.n]));
-    const zonas = new Set(E.olfatos.flatMap(o => vecinas(o.c)));
+    const olf = new Map(E.pistas.map(o => [o.c, o]));
+    const zonas = new Set(E.pistas.flatMap(o => o.zona));
     pinta(suyo, c => {
       if (hund.has(c)) { const [b, j] = hund.get(c); return { cls: 'hundido', html: j === Math.floor(b.celdas.length / 2) ? b.emoji : '🔥' }; }
       if (disp.get(c) === 'tocado') return { cls: 'tocado', html: '🔥' };
       if (disp.get(c) === 'agua') return { cls: 'agua', html: '<i></i>' };
       if (resto.has(c)) { const [b, j] = resto.get(c); return { cls: 'revelado', html: j === Math.floor(b.celdas.length / 2) ? b.emoji : '' }; }
-      if (olf.has(c)) return { cls: 'olfato', html: `<b>${olf.get(c)}</b>` };
+      if (olf.has(c)) return { cls: 'olfato', html: `<b>${olf.get(c).n}</b>` };
       return { cls: zonas.has(c) ? 'zona' : '' };
     });
     const rec = new Map(E.recibidos.map(d => [d.c, d.r]));
     const mios = new Map(); (E.misBarcos || []).forEach(b => b.celdas.forEach((c, j) => mios.set(c, [b, j])));
-    const olfateado = new Set(E.olfateado);
+    const olfateado = new Map(E.olfateado.map(o => [o.c, o.e]));
     pinta(mio, c => {
       const m = mios.get(c), r = rec.get(c);
       if (m) { const [b, j] = m; return { cls: `barco ${b.hundido ? 'hundido' : ''} ${r ? 'tocado' : ''}`, html: r ? '🔥' : j === Math.floor(b.celdas.length / 2) ? b.emoji : '' }; }
@@ -128,28 +130,41 @@
     const mia = E.turno === YO && E.fase === 'batalla';
     const t = $('fl-turno');
     t.className = 'fl-turno ' + (E.fase === 'fin' ? 'fin' : mia ? 'mio' : 'suyo');
-    t.innerHTML = E.fase === 'fin' ? (E.ganador === YO ? '🏆 ¡Has ganado!' : `⚓ Ha ganado ${esc(E.otro?.nombre)}`) : E.turno === -1 ? '💣 Disparando…' : mia ? (modoOlfato ? '🐾 Elige dónde olfatea Briska' : '🎯 ¡Te toca! Dispara en su mar') : `⏳ Dispara ${esc(E.otro?.nombre || 'el otro')}…`;
+    t.innerHTML = E.fase === 'fin' ? (E.ganador === YO ? '🏆 ¡Has ganado!' : `⚓ Ha ganado ${esc(E.otro?.nombre)}`) : E.turno === -1 ? '💣 Disparando…' : mia ? (modoPoder ? `${modoPoder.emoji} ${esc(modoPoder.nombre)}: toca dónde` : '🎯 ¡Te toca! Dispara en su mar') : `⏳ Dispara ${esc(E.otro?.nombre || 'el otro')}…`;
     suyo.classList.toggle('activo', mia);
-    suyo.classList.toggle('olfateando', mia && modoOlfato);
+    suyo.classList.toggle('olfateando', mia && !!modoPoder);
     const vivos = b => b.filter(x => !x.hundido).length;
     const mis = vivos(E.misBarcos || []), suyos = E.flotaTipos.length - E.hundidos.length;
     $('fl-marcador').innerHTML = `<span>Tu flota: <b>${mis}</b> ${'🚢'.repeat(0)}</span><span>${esc(E.otro?.nombre || 'Rival')}: <b>${suyos}</b> barcos</span>`;
-    const ob = $('fl-olfato');
-    ob.disabled = E.olfatoUsado || !mia; ob.classList.toggle('activo', modoOlfato);
-    ob.textContent = E.olfatoUsado ? '🐾 Olfato gastado' : modoOlfato ? '🐾 Cancelar olfato' : '🐾 Olfato de Briska';
+    pintaPoderes(mia);
   }
+  // Los trucos del escenario: un botón por cada uno (se gasta al usarlo)
+  function pintaPoderes(mia) {
+    const cont = $('fl-poderes');
+    const clave = ESC().poderes.map(p => p.id + (p.usado ? 'x' : '')).join('|') + '|' + (mia ? 1 : 0) + '|' + (modoPoder?.id || '');
+    if (cont.dataset.clave === clave) return;
+    cont.dataset.clave = clave;
+    cont.innerHTML = ESC().poderes.map(p => `<button type="button" class="fl-poder ${modoPoder?.id === p.id ? 'activo' : ''}" data-id="${p.id}" title="${esc(p.desc)}" ${p.usado || !mia ? 'disabled' : ''}>${p.emoji} ${esc(p.nombre)}${p.usado ? ' · gastado' : modoPoder?.id === p.id ? ' · cancelar' : ''}</button>`).join('');
+  }
+  $('fl-poderes').addEventListener('click', e => {
+    const b = e.target.closest('.fl-poder'); if (!b || !E || E.turno !== YO || E.fase !== 'batalla') return;
+    audio();
+    const p = ESC().poderes.find(x => x.id === b.dataset.id); if (!p || p.usado) return;
+    if (p.tipo === 'azar') { modoPoder = null; E.turno = -1; pintaTurno(); enviar({ tipo: 'poder', poder: p.id }); return; }   // no hace falta apuntar
+    modoPoder = modoPoder?.id === p.id ? null : p;
+    $('fl-poderes').dataset.clave = ''; pintaBatalla();
+  });
   const vecinas = c => { const f = Math.floor(c / N), k = c % N, r = []; for (let df = -1; df <= 1; df++) for (let dk = -1; dk <= 1; dk++) { const ff = f + df, kk = k + dk; if (ff >= 0 && ff < N && kk >= 0 && kk < N) r.push(ff * N + kk); } return r; };
   $('fl-tab-suyo').addEventListener('click', e => {
     const b = e.target.closest('.fl-c'); if (!b || !E || E.fase !== 'batalla' || E.turno !== YO) return;
     audio();
     const c = +b.dataset.c;
-    if (modoOlfato) { modoOlfato = false; enviar({ tipo: 'olfato', celda: c }); olisqueo(); return; }
+    if (modoPoder) { const p = modoPoder; modoPoder = null; $('fl-poderes').dataset.clave = ''; enviar({ tipo: 'poder', poder: p.id, celda: c }); (p.tipo === 'olfato' || p.tipo === 'bombardero' ? olisqueo : silbido)(); return; }
     if (E.disparos.some(d => d.c === c)) { noCabe(b); return; }
     E.turno = -1;   // hasta que conteste el servidor, no se puede volver a disparar
     b.classList.add('apuntado'); silbido(); pintaTurno();
     enviar({ tipo: 'disparo', celda: c });
   });
-  $('fl-olfato').addEventListener('click', () => { audio(); modoOlfato = !modoOlfato; pintaBatalla(); });
   let ultEmoji = 0;
   $('fl-emojis').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || performance.now() - ultEmoji < 1200) return;
@@ -164,11 +179,29 @@
       <div class="pp-jug yo ${yo?.listo ? 'listo' : ''}"><span class="pp-ava">⚓</span><b>Tú</b><small>${yo?.listo ? '¡Listo!' : 'Aquí'}</small></div>
       <span class="pp-vs">VS</span>
       <div class="pp-jug ${otro ? '' : 'falta'} ${otro?.listo ? 'listo' : ''}"><span class="pp-ava">${otro ? '🏴‍☠️' : '⏳'}</span><b>${otro ? esc(otro.nombre) : '¿Quién?'}</b><small>${otro ? (otro.listo ? '¡Listo!' : 'Aquí') : 'Esperando…'}</small></div>`;
+    pintaEscenarios();
     const b = $('fl-listo');
     b.textContent = yo?.listo ? 'Esperando al otro… (cancelar)' : '¡Estoy listo!';
     b.classList.toggle('esperando', !!yo?.listo);
     $('fl-estado-sala').textContent = !otro ? 'Dile al otro que abra Juegos › Hundir la flota en su móvil.' : yo?.listo && !otro.listo ? `Esperando a que ${otro.nombre} pulse «listo»…` : !yo?.listo && otro.listo ? `${otro.nombre} ya está listo. ¡Te toca!` : '';
   }
+  // Elegir escenario (los dos lo ven; al cambiarlo hay que volver a decir «listo») y leer su historia
+  function pintaEscenarios() {
+    const lista = $('fl-escenarios'), sel = ESC().id;
+    const clave = sel + (E.escenarios || []).map(x => x.id).join();
+    if (lista.dataset.clave !== clave) {
+      lista.dataset.clave = clave;
+      lista.innerHTML = (E.escenarios || []).map(x => `<button type="button" class="fl-esc ${x.id === sel ? 'on' : ''}" data-id="${x.id}"><span class="fl-esc-e">${x.emoji}</span><span class="fl-esc-t"><b>${esc(x.nombre)}</b><small>${esc(x.lema)}</small></span></button>`).join('');
+      const e = ESC();
+      $('fl-historia').innerHTML = `<h3>${e.emoji} ${esc(e.nombre)}</h3>${e.historia.map(p => `<p>${esc(p)}</p>`).join('')}
+        <div class="fl-ficha"><b>Tu flota</b><ul>${E.flotaTipos.map(t => `<li>${t.emoji} ${esc(t.nombre)} <small>(${t.largo})</small></li>`).join('')}</ul></div>
+        <div class="fl-ficha"><b>Trucos (una vez por partida)</b><ul>${e.poderes.map(p => `<li>${p.emoji} <b>${esc(p.nombre)}</b>: ${esc(p.desc)}</li>`).join('')}</ul></div>`;
+    }
+  }
+  $('fl-escenarios').addEventListener('click', e => {
+    const b = e.target.closest('.fl-esc'); if (!b || !E || b.classList.contains('on')) return;
+    audio(); tic(700); enviar({ tipo: 'escenario', id: b.dataset.id });
+  });
   $('fl-listo').addEventListener('click', () => { audio(); const yo = E.jugadores.find(j => j.id === YO); enviar({ tipo: 'listo', listo: !yo?.listo }); });
 
   const avisoEl = $('fl-aviso');
@@ -191,6 +224,7 @@
     finPintado = clave;
     if (!f) { if (gano) { victoria(); confeti(); } else derrota(); }
     avisar(`<p class="pp-grande">${gano ? '🏆' : '⚓'}</p><p class="gl-titulo">${gano ? '¡Has hundido toda su flota!' : `${esc(E.otro?.nombre)} ha hundido tu flota`}</p>
+      <p class="fl-epilogo">${esc(gano ? ESC().gana : ESC().pierde)}</p>
       <p class="pp-castigo">${f ? (gano ? '😏 ' : '😬 ') + esc(f.castigo) : 'Sorteando castigo… 🎲'}</p>
       <p class="suave2">${f ? `Histórico: Tú ${f.victorias[YO] || 0} – ${f.victorias[E.otro?.id] || 0} ${esc(E.otro?.nombre)}` : ''}</p>`,
       [['Revancha', () => { audio(); enviar({ tipo: 'listo', listo: true }); avisoEl.querySelector('.pp-revancha').textContent = 'Esperando al otro…'; }, 'primario pp-revancha'], ['Ver tableros', () => { avisoEl.hidden = true; }]]);
@@ -214,36 +248,69 @@
       if (vistaFase !== 'colocar' || !flota.length) { avisoEl.hidden = true; if (E.misBarcos) { flota = E.misBarcos.map(b => ({ celdas: b.celdas, vert: b.celdas.length > 1 && b.celdas[1] - b.celdas[0] === N })); } else alAzar(); }
       pintaColocar();
     }
-    if (fase === 'batalla') { if (E.turno !== YO) modoOlfato = false; pintaBatalla(); }
+    if (fase === 'batalla') { if (E.turno !== YO) modoPoder = null; pintaBatalla(); }
     vistaFase = fase;
     for (const ev of pendiente.splice(0)) animar(ev);
     if (E.fase === 'fin') setTimeout(pintaFin, 900);
   }
+  // La historia va saliendo mientras se juega: una línea de narrador que se queda hasta el siguiente hito
+  let relatoT = 0;
+  function relato(t) {
+    if (!t) return;
+    const el = $('fl-relato'); el.textContent = '📖 ' + t; el.hidden = false;
+    el.classList.remove('nuevo'); void el.offsetWidth; el.classList.add('nuevo');
+    clearTimeout(relatoT); relatoT = setTimeout(() => { el.classList.remove('nuevo'); }, 6000);
+  }
+  const frases = k => ESC().frases[k] || [];
+  // Resultado de un disparo en una celda (con animación y sonido); devuelve true si ha hundido algo
+  function efectoTiro(mio, celdaN, res) {
+    const el = mio ? $('fl-tab-suyo') : $('fl-tab-mio'), b = celda(el, celdaN);
+    if (b) { b.classList.add('fx-' + res); setTimeout(() => b.classList.remove('fx-' + res), 900); }
+    if (res === 'agua') splash(); else boom(res === 'hundido');
+  }
   function animar(ev) {
     if (ev.tipo === 'colocar') { campanas(); return; }
-    if (ev.tipo === 'batalla') { campanas(); avisar(`<p class="pp-grande">⚔️</p><p class="gl-titulo">¡Empieza la batalla!</p><p>${ev.turno === YO ? 'Empiezas tú. ¡Apunta bien!' : `Empieza ${esc(E.otro?.nombre)}.`}</p>`, null, 2200); return; }
-    if (ev.tipo === 'olfato') {
-      if (ev.de === YO) avisar(`<p class="pp-grande">🐾</p><p class="gl-titulo">Briska olfatea…</p><p>${ev.n ? `¡Huele <b>${ev.n}</b> ${ev.n === 1 ? 'casilla' : 'casillas'} de barco por ahí!` : 'Nada. Solo huele a mar (y a croqueta, pero eso es ella).'}</p>`, null, 2600);
-      else { avisar(`<p class="pp-grande">👃</p><p>La Briska de ${esc(E.otro?.nombre)} ha olfateado tu mar…</p>`, null, 2200); olisqueo(); }
-      return;
+    if (ev.tipo === 'batalla') {
+      campanas();
+      relato(ev.relato);
+      avisar(`<p class="pp-grande">${ESC().emoji}</p><p class="gl-titulo">¡Empieza la batalla!</p><p>${ev.turno === YO ? 'Empiezas tú. ¡Apunta bien!' : `Empieza ${esc(E.otro?.nombre)}.`}</p>`, null, 2600); return;
     }
+    if (ev.tipo === 'poder') { animaPoder(ev); return; }
     if (ev.tipo !== 'tiro') return;
-    const mio = ev.de === YO, el = mio ? $('fl-tab-suyo') : $('fl-tab-mio'), b = celda(el, ev.celda);
-    if (b) { b.classList.add('fx-' + ev.res); setTimeout(() => b.classList.remove('fx-' + ev.res), 900); }
-    if (ev.res === 'agua') {
-      splash();
-      if (mio) frase(azar(['¡Agua! Ni los peces se han enterado 🐟', 'Plof. Al agua patos 🦆', 'Agua… Briska dice que ahí solo hay algas', 'Fallo. El mar es muy grande 🌊']));
-      else frase(azar(['¡Agua! Uf, por los pelos 😅', 'Ha dado en el agua. ¡Te toca!', 'Fallo suyo 😏 ¡Te toca!']));
-    } else if (ev.res === 'tocado') {
-      boom(false);
+    const mio = ev.de === YO;
+    efectoTiro(mio, ev.celda, ev.res);
+    if (ev.res === 'agua') frase(azar(frases(mio ? 'aguaMio' : 'aguaSuyo')));
+    else if (ev.res === 'tocado') {
       if (navigator.vibrate) navigator.vibrate(mio ? 20 : [60, 40, 60]);
-      frase(mio ? azar(['¡Tocado! 🔥 ¡Repites!', '¡Le has dado! Sigue, sigue 🎯', '¡Pum! Algo arde por ahí 🔥']) : azar(['¡Ay! Te han tocado 🔥', 'Tocado… y repite 😬', '¡Te han dado!']));
+      frase(azar(frases(mio ? 'tocadoMio' : 'tocadoSuyo')));
     } else if (ev.res === 'hundido') {
-      boom(true);
       if (navigator.vibrate) navigator.vibrate(mio ? [20, 40, 20] : [100, 50, 100]);
-      const n = ev.barco ? `${ev.barco.emoji} ${esc(ev.barco.nombre)}` : 'un barco';
-      if (!ev.fin) avisar(`<p class="pp-grande">${ev.barco?.emoji || '💥'}</p><p class="gl-titulo">${mio ? '¡Hundido!' : '¡Te han hundido!'}</p><p>${mio ? `Adiós a su ${n}. ${azar(['Glu, glu, glu 🫧', 'Que descanse en el fondo del mar', 'Briska aplaude con las patas 👏'])}` : `Tu ${n} se va a pique 🫧`}</p>`, null, 2200);
+      if (!ev.fin) avisar(avisoHundido(mio, ev.barco), null, 3200);
     }
+    relato(ev.relato);
+  }
+  const avisoHundido = (mio, b) => `<p class="pp-grande">${b?.emoji || '💥'}</p><p class="gl-titulo">${mio ? '¡Hundido!' : '¡Te han hundido!'}</p><p><b>${esc(b?.nombre || 'Un barco')}</b></p><p class="fl-frase-hundido">${esc(b?.frase || '')}</p>`;
+  // Un truco: avisa de qué se ha usado y anima, una a una, las casillas que ha alcanzado
+  function animaPoder(ev) {
+    const mio = ev.de === YO, p = ev.poder, otro = esc(E.otro?.nombre);
+    const info = p.tipo === 'olfato' || p.tipo === 'fila';
+    if (info || p.tipo === 'bombardero') olisqueo();
+    const hundidos = ev.tiros.filter(t => t.res === 'hundido'), tocados = ev.tiros.filter(t => t.res !== 'agua');
+    let texto;
+    if (info) texto = mio
+      ? (ev.n ? `¡Hay <b>${ev.n}</b> ${ev.n === 1 ? 'casilla' : 'casillas'} de barco por ahí!` : 'Nada. Solo agua (y, con suerte, una pista de lo que no hay).')
+      : `${p.emoji} ${otro} ha usado <b>${esc(p.nombre)}</b> en tu mar…`;
+    else if (p.tipo === 'bombardero' && !ev.tiros.length) texto = mio ? 'Briska huele… y no huele nada. Se queda sin bomba.' : `${p.emoji} ${otro} ha olfateado tu mar y no ha encontrado nada. ¡Uf!`;
+    else texto = tocados.length
+      ? `${mio ? '¡Han dado' : `${otro} ha dado`} en <b>${tocados.length}</b> de ${ev.tiros.length}${hundidos.length ? ` y ${hundidos.length === 1 ? 'ha hundido un barco' : 'ha hundido ' + hundidos.length}` : ''}!`
+      : `Todo agua. ${mio ? 'Qué desperdicio de bombas 😅' : '¡Respira!'}`;
+    avisar(`<p class="pp-grande">${p.emoji}</p><p class="gl-titulo">${esc(p.nombre)}</p><p>${texto}</p>`, null, 2800);
+    ev.tiros.forEach((t, i) => setTimeout(() => {
+      efectoTiro(mio, t.celda, t.res);
+      if (t.res === 'hundido' && !ev.fin) setTimeout(() => avisar(avisoHundido(mio, t.barco), null, 3200), 700);
+    }, 500 + i * 450));
+    if (tocados.length && navigator.vibrate) navigator.vibrate(mio ? [20, 30, 20] : [80, 40, 80]);
+    relato(ev.relato);
   }
   function pintaTurno() { const t = $('fl-turno'); t.className = 'fl-turno suyo'; t.innerHTML = '💣 Disparando…'; }
   function frase(t) {
