@@ -680,9 +680,8 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - La mano antes solo empujaba y parecía no hacer nada: ahora **aplasta** (la pulga queda plana ~1,6 s, sin cargar ni saltar, con la espuma subiendo). En el aire, la clava contra el lomo.
 - Regla general: cada peligro debe notarse en pantalla (aviso + efecto visible), no solo en el código.
 
-## Briska rascándose el culo (Javier, 2026-12-06)
-- Cruza la pantalla **cada 5 minutos en punto** (reloj del móvil, múltiplos de 5 min: toda la casa la ve a la vez), en todas las páginas con layout.
-  **Tamaño de BriskaBird** (~120 px), sentada, a empujoncitos pequeños (1 s), patita levantada meneándose, polvo, «¡ñic!», rastro y parada a mitad con frase. Dirección al azar.
-- **Cuerpo = recorte del cartoon que dio Javier** (`tools/briskas/rasca-corta.html` lo saca de la imagen de referencia, que NO está en el repo; se quita la cabeza) + la cabeza habitual (`cabeza.png`, de BriskaBird, `tools/briskas/cabeza.html`).
-  Un cuerpo dibujado a mano en SVG salió «horrible»: para estas poses, partir siempre de una imagen buena.
-- **También sale durante las partidas** (Javier: «que moleste un poco»), por encima de todo pero sin recibir toques. Solo se salta con la pestaña oculta o con «reducir movimiento». Prueba: `?rasca=1` o `window.briskaRasca()`.
+## Briska rascándose el culo (Javier, 2026-12-06/07)
+- Cruza la pantalla **por el medio cada 5 minutos en punto** (reloj del móvil, múltiplos de 5 min: toda la casa la ve a la vez), en todas las páginas con layout y **también durante las partidas** (que moleste un poco; no recibe toques).
+- **Es un dibujo al estilo BriskaBird/Briskanguro, sin más** (cabeza habitual sobre un cuerpo redondito, trazo grueso): sentada, patas traseras estiradas hacia delante, patita levantada, rabo, un poco de polvo. Avanza a empujoncitos de 1 s con un balanceo pequeño. Sin frases, sin onomatopeyas, sin rastro.
+- Se genera con el taller (`tools/briskas/taller.js`, entrada `rasca`; `tools/briskas/rasca.html` la deja en `img/briska/rasca.webp`). Descartados: cuerpo dibujado a mano en SVG («horrible») y recorte de una imagen externa («no me gusta»). Dirección al azar (el dibujo mira a la derecha y se voltea).
+- Solo se salta con la pestaña oculta o con «reducir movimiento». Prueba: `?rasca=1` o `window.briskaRasca()`.

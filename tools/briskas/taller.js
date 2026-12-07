@@ -381,6 +381,44 @@ const BRISKAS = {
       <path d="M318,198 q8,-8 18,-4" stroke="#fff" stroke-opacity=".7" stroke-width="3" fill="none"/>
       ${pata(346, 256, 18, -20)}`,
   },
+  rasca: {
+    // Briska sentada rascándose el culo contra el suelo: cuerpo redondito, patas traseras estiradas hacia delante y una patita levantada
+    color: `${PIEL}`,
+    detras: `
+      <!-- rabo, a la izquierda, curvado sobre el suelo -->
+      <path d="M128,418 C74,432 36,404 46,352" fill="none" stroke="#151515" stroke-width="26" stroke-linecap="round"/>
+      <path d="M128,418 C74,432 36,404 46,352" fill="none" stroke="${PIEL}" stroke-width="15" stroke-linecap="round"/>
+      <path d="M52,372 C56,388 66,398 80,404" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="4" stroke-linecap="round"/>
+      <!-- pata trasera de atrás (más oscura), estirada hacia delante -->
+      <path d="M200,420 C240,434 290,438 326,434" fill="none" stroke="#151515" stroke-width="44" stroke-linecap="round"/>
+      <path d="M200,420 C240,434 290,438 326,434" fill="none" stroke="#202024" stroke-width="33" stroke-linecap="round"/>
+      <ellipse cx="338" cy="434" rx="24" ry="16" fill="#202024" ${L}/>
+      <path d="M332,424 v18 M342,424 v18 M352,428 v14" stroke="#151515" stroke-width="3" stroke-linecap="round"/>
+      <!-- barriga y espalda -->
+      <path d="M142,258 C96,310 88,388 118,426 C148,452 262,452 296,424 C328,388 322,312 282,258 C250,238 176,238 142,258 Z" fill="${PIEL}" ${L}/>
+      <path d="M130,300 C122,340 126,380 140,408" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="9" stroke-linecap="round"/>
+      <path d="M236,270 C290,300 300,370 270,420" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="16" stroke-linecap="round"/>
+      <!-- muslo grande, apoyado en el suelo -->
+      <ellipse cx="162" cy="394" rx="58" ry="46" fill="${PIEL2}" ${L}/>
+      <path d="M124,382 C136,360 168,354 192,364" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="6" stroke-linecap="round"/>
+      <!-- pata trasera de delante, estirada hacia delante -->
+      <path d="M176,410 C220,420 276,420 316,412" fill="none" stroke="#151515" stroke-width="46" stroke-linecap="round"/>
+      <path d="M176,410 C220,420 276,420 316,412" fill="none" stroke="${PIEL}" stroke-width="35" stroke-linecap="round"/>
+      <path d="M200,398 C240,404 280,404 306,400" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="330" cy="410" rx="26" ry="18" fill="${PIEL}" ${L}/>
+      <path d="M322,400 v20 M332,399 v21 M342,402 v16" stroke="#151515" stroke-width="3" stroke-linecap="round"/>
+      <!-- brazo apoyado: baja del hombro y la patita toca el suelo -->
+      <path d="M262,300 C282,330 296,362 312,392" fill="none" stroke="#151515" stroke-width="36" stroke-linecap="round"/>
+      <path d="M262,300 C282,330 296,362 312,392" fill="none" stroke="${PIEL}" stroke-width="25" stroke-linecap="round"/>
+      <ellipse cx="318" cy="396" rx="22" ry="14" fill="${PIEL}" ${L}/>
+      <!-- brazo levantado, doblado, con la patita en alto y las almohadillas a la vista -->
+      <path d="M250,306 C292,320 330,312 356,282" fill="none" stroke="#151515" stroke-width="34" stroke-linecap="round"/>
+      <path d="M250,306 C292,320 330,312 356,282" fill="none" stroke="${PIEL2}" stroke-width="23" stroke-linecap="round"/>
+      <g transform="translate(366,262) rotate(-24)"><ellipse cx="0" cy="0" rx="25" ry="22" fill="${PIEL}" ${L}/><ellipse cx="2" cy="4" rx="11" ry="9" fill="#8a5a44"/><circle cx="-12" cy="-9" r="5" fill="#8a5a44"/><circle cx="-3" cy="-14" r="5" fill="#8a5a44"/><circle cx="8" cy="-13" r="5" fill="#8a5a44"/><circle cx="16" cy="-6" r="4.5" fill="#8a5a44"/></g>
+      <!-- rayitas de movimiento y polvo detrás -->
+      <path d="M96,452 l-34,2 M110,466 l-40,6 M84,436 l-30,-6" stroke="#fde047" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#e7d9b8" opacity=".85"><circle cx="64" cy="440" r="9"/><circle cx="48" cy="452" r="6"/><circle cx="76" cy="456" r="5"/></g>`,
+  },
   bripulgosa: {
     color: `#9a3412`,
     arriba: 60,

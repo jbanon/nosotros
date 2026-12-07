@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><body style="background:#888">
+<script>window.B = "rasca"</script><script src="taller.js"></script>
+<script>
+// Igual que el taller, pero la salida se reduce a 300 px de ancho y va en WebP (ligero)
+const s0 = window.salida;
+window.salida = async () => {
+  const u = await s0(), i = new Image(); await new Promise(ok => { i.onload = ok; i.src = u; });
+  const c = document.createElement('canvas'); c.width = 300; c.height = Math.round(i.height * 300 / i.width);
+  const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(i, 0, 0, c.width, c.height);
+  return c.toDataURL('image/webp', 0.95);
+};
+</script>
