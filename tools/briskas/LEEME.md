@@ -2,9 +2,24 @@
 
 `taller.js` monta cada Briska como BriskaBird (sin cuello: la cabeza apoyada en un cuerpo redondo): pelo/cuernos
 (`pelo`), relleno del color del cuerpo detrás de la cabeza (`color`), cuerpo en SVG (`detras`, subido y agrandado con
-`CUERPO`) con sombreado, cabeza recortada de `wwwroot/img/briska/briskabird.png`
-(polígono `CABEZA`), adornos (delante) y coloretes. Salida: PNG de 460 de ancho con fondo transparente; en la app van en WebP sin pérdida (`-lossless 1`).
+`CUERPO`) con una luz general suave, cabeza recortada de `wwwroot/img/briska/briskabird.png`
+(polígono `CABEZA`), adornos (delante) y coloretes. Salida: PNG de 460 de ancho con fondo transparente; en la app van en
+WebP (460 px, calidad 0,95 desde el canvas: 30-50 KB cada una).
+
+## Cómo se dibuja (repaso de calidad, 2026-12-07; vara de medir: briskabird y briskanguro)
+Nada de elipses planas ni trazos gordos con punta redonda como brazos. Cada pieza se hace con las ayudas del taller, que
+ya ponen trazo grueso, sombra de celda (izquierda/abajo) y luz (arriba a la derecha):
+- `forma(d, color, {sombra, luz, dentro, borde})`: forma cerrada con sombra y luz recortadas a la propia forma.
+- `miembro(puntos, ancho0, ancho1, color)`: brazo/pierna/cola/cuerno que sigue una curva (con codo o rodilla), afilado.
+- `cinta(puntos, ancho0, ancho1, colores)`: franjas de colores en cinta (crin y cola del unicornio).
+- `patita(x, y, r, giro, color)`: pata con cuatro dedos y luz en el dorso; `zapato(x, y, color)`: zapatilla con suela.
+- `sentada(color, {barriga, cola, pies, manos})`: cuerpo de animal sentado como Briskanguro (pecho, barriga clara,
+  muslos, pies hacia delante, patas delanteras); `TORSO` + `piernas()` para los disfraces de pie.
+Proporciones: el cuerpo es tan ancho como la cabeza; los adornos llevan su volumen y reflejo; lo que sobresalga por
+arriba pide `arriba` (margen extra) y nada debe pasar de x=420 (se recorta).
 
 Para regenerar una: un HTML con `<script>window.B="geko"</script><script src="taller.js"></script>` junto a
-`briskabird.png`, abierto en Chromium; `window.salida()` devuelve el PNG como data URL.
+`briskabird.png`, abierto en Chromium; `window.salida()` devuelve el PNG como data URL (para WebP, envolverlo
+recodificando por canvas con `toDataURL('image/webp', 0.95)`, como hace `rasca.html`). Comprobar siempre una hoja de
+contacto con briskabird y briskanguro al lado, sobre fondo claro y oscuro.
 Para añadir una nueva: una entrada en `BRISKAS` (aquí) y otra en `Services/Briskas.cs` con el mismo id.

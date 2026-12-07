@@ -1,441 +1,524 @@
 // Taller de Briskas: cabeza recortada de briskabird.png + cuerpo dibujado en SVG (detrás) + adornos (delante).
 // Lienzo 420x460. Cabeza: X = 60 + (x-36)*1.3, Y = 10 + y*1.3 (coordenadas de la imagen original).
+// Criterios (repaso 2026-12-07, vara de medir: briskabird y briskanguro): nada de blobs ni salchichas; cada forma lleva
+// trazo grueso, sombra de celda en el lado izquierdo/abajo y luz arriba a la derecha; miembros con codos y rodillas,
+// patas con dedos, torsos con barriga, adornos con volumen y reflejos. Ayudas: forma(), miembro(), cinta(), patita(), zapato().
 const ANCHO = 420, ALTO = 460;
 const L = 'stroke="#151515" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"';
 const L4 = 'stroke="#151515" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
-const PIEL = '#2b2b2e', PIEL2 = '#3d3d42';
-// Pata negra con almohadillas (para manos y pies)
-const pata = (x, y, r = 22, rot = 0) => `<g transform="translate(${x},${y}) rotate(${rot})"><ellipse cx="0" cy="0" rx="${r}" ry="${r * 0.85}" fill="${PIEL}" ${L}/><path d="M${-r * 0.45},${-r * 0.2} v${r * 0.5} M0,${-r * 0.3} v${r * 0.55} M${r * 0.45},${-r * 0.2} v${r * 0.5}" stroke="#151515" stroke-width="3" stroke-linecap="round"/></g>`;
+const L8 = 'stroke="#151515" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"';
+const PIEL = '#2b2b2e', PIEL2 = '#3d3d42', PIELUZ = '#6b6b78';
+let nid = 0; const uid = p => p + (++nid);
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const mez = (a, b, t) => { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+const osc = (c, t = .3) => mez(c, '#1a1030', t);
+const cla = (c, t = .4) => mez(c, '#ffffff', t);
+const f1 = n => (+n).toFixed(1);
+
+// Forma cerrada con sombra de celda y luz, recortadas a la propia forma
+const forma = (d, color, o = {}) => {
+  const id = uid('f');
+  const negro = color === PIEL;
+  const cS = o.colorSombra || '#1a1030', oS = o.opSombra ?? .2;
+  const cL = o.colorLuz || (negro ? PIELUZ : '#fff'), oL = o.opLuz ?? (negro ? .6 : .35);
+  return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${color}"/><g clip-path="url(#${id})">` +
+    (o.sombra ? `<path d="${o.sombra}" fill="${cS}" opacity="${oS}"/>` : '') +
+    (o.luz ? `<path d="${o.luz}" fill="none" stroke="${cL}" stroke-opacity="${oL}" stroke-width="${o.anchoLuz || 9}" stroke-linecap="round"/>` : '') +
+    (o.dentro || '') + `</g>` + (o.sinBorde ? '' : `<path d="${d}" fill="none" ${o.borde || L}/>`);
+};
+// Curva suave (Catmull-Rom) por los puntos dados
+const curva = (p, n = 28) => {
+  const P = [p[0], ...p, p[p.length - 1]], r = [], segs = p.length - 1;
+  for (let i = 0; i <= n; i++) {
+    const t = i / n * segs, k = Math.min(Math.floor(t), segs - 1), u = t - k, [p0, p1, p2, p3] = [P[k], P[k + 1], P[k + 2], P[k + 3]];
+    const f = j => 0.5 * ((2 * p1[j]) + (-p0[j] + p2[j]) * u + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * u * u + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * u * u * u);
+    r.push([f(0), f(1)]);
+  }
+  return r;
+};
+const normales = c => c.map((p, i) => { const a = c[Math.max(i - 1, 0)], b = c[Math.min(i + 1, c.length - 1)]; const tx = b[0] - a[0], ty = b[1] - a[1], m = Math.hypot(tx, ty) || 1; return [-ty / m, tx / m]; });
+// Miembro (brazo, pierna, cola, cuerno): tubo que sigue la curva, de ancho w0 a w1, con sombra en el lado de abajo/izquierda y luz en el otro
+const miembro = (pts, w0, w1, color, o = {}) => {
+  const c = curva(pts), N = c.length, nor = normales(c);
+  const w = i => w0 + (w1 - w0) * i / (N - 1);
+  const off = (k, i) => `${f1(c[i][0] + nor[i][0] * w(i) * k)},${f1(c[i][1] + nor[i][1] * w(i) * k)}`;
+  const nm = nor.reduce((s, n) => [s[0] + n[0], s[1] + n[1]], [0, 0]);
+  const lado = o.lado || (nm[0] * -0.6 + nm[1] * 0.8 >= 0 ? 1 : -1);
+  const d = `M${c.map((_, i) => off(.5, i)).join('L')}L${c.map((_, i) => off(-.5, i)).reverse().join('L')}Z`;
+  const caps = `<circle cx="${f1(c[0][0])}" cy="${f1(c[0][1])}" r="${w0 / 2}"/><circle cx="${f1(c[N - 1][0])}" cy="${f1(c[N - 1][1])}" r="${w1 / 2}"/>`;
+  const id = uid('m'), sw = (w0 + w1) / 2, negro = color === PIEL;
+  const sombraD = 'M' + c.map((_, i) => off(lado * .3, i)).join('L');
+  const luzD = 'M' + c.slice(4, N - 4).map((_, i) => off(-lado * .27, i + 4)).join('L');
+  return `<g ${o.borde || L8} fill="#151515"><path d="${d}"/>${caps}</g><g fill="${color}"><path d="${d}"/>${caps}</g>` +
+    `<clipPath id="${id}"><path d="${d}"/>${caps}</clipPath><g clip-path="url(#${id})">` +
+    (o.sombra === false || negro ? '' : `<path d="${sombraD}" fill="none" stroke="${o.colorSombra || '#1a1030'}" stroke-opacity="${o.opSombra ?? .2}" stroke-width="${sw * .45}" stroke-linecap="round"/>`) +
+    (o.luz === false ? '' : `<path d="${luzD}" fill="none" stroke="${o.colorLuz || (negro ? PIELUZ : '#fff')}" stroke-opacity="${o.opLuz ?? (negro ? .6 : .32)}" stroke-width="${sw * .14}" stroke-linecap="round"/>`) +
+    (o.dentro || '') + `</g>`;
+};
+// Cinta de franjas de colores (crin, cola de unicornio) con contorno y luz; acaba en punta si w1 es pequeño
+const cinta = (pts, w0, w1, colores, o = {}) => {
+  const c = curva(pts, 36), N = c.length, nor = normales(c), n = colores.length;
+  const w = i => w0 + (w1 - w0) * i / (N - 1);
+  const off = (k, i) => `${f1(c[i][0] + nor[i][0] * w(i) * k)},${f1(c[i][1] + nor[i][1] * w(i) * k)}`;
+  const banda = (a, b) => `M${c.map((_, i) => off(a, i)).join('L')}L${c.map((_, i) => off(b, i)).reverse().join('L')}Z`;
+  const id = uid('c');
+  return `<path d="${banda(.5, -.5)}" fill="#151515" ${o.borde || L8}/>` + colores.map((col, j) => `<path d="${banda(-.5 + j / n, -.5 + (j + 1) / n)}" fill="${col}"/>`).join('') +
+    `<clipPath id="${id}"><path d="${banda(.5, -.5)}"/></clipPath><g clip-path="url(#${id})"><path d="M${c.map((_, i) => off(.3, i)).join('L')}" fill="none" stroke="#1a1030" stroke-opacity=".14" stroke-width="${w0 * .3}"/><path d="M${c.slice(3, N - 6).map((_, i) => off(-.25, i + 3)).join('L')}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="${w0 * .1}" stroke-linecap="round"/></g>`;
+};
+// Pata con cuatro dedos (abajo, hacia donde apunte rot) y luz en el dorso
+const patita = (x, y, r, rot = 0, color = PIEL, o = {}) => {
+  const dedos = [22, 68, 112, 158].map(a => { const t = a * Math.PI / 180; return [Math.cos(t) * r * .74, Math.sin(t) * r * .6 + r * .12, r * .36]; });
+  const cs = dedos.map(([cx, cy, rr]) => `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(rr)}"/>`).join('');
+  const base = `<ellipse cx="0" cy="0" rx="${r}" ry="${r * .82}"/>`;
+  const negro = color === PIEL;
+  const seps = dedos.slice(0, -1).map((d, i) => { const e = dedos[i + 1], mx = (d[0] + e[0]) / 2, my = (d[1] + e[1]) / 2; return `M${f1(mx)},${f1(my - r * .22)} L${f1(mx)},${f1(my + r * .3)}`; }).join(' ');
+  return `<g transform="translate(${x},${y}) rotate(${rot})"><g ${L8} fill="#151515">${base}${cs}</g><g fill="${color}">${base}${cs}</g>` +
+    `<path d="${seps}" stroke="#151515" stroke-width="3" stroke-linecap="round"/>` +
+    (negro ? '' : `<path d="M${f1(-r * .8)},${f1(r * .3)} Q0,${f1(r * .95)} ${f1(r * .8)},${f1(r * .3)}" fill="#1a1030" opacity=".16"/>`) +
+    `<ellipse cx="${f1(-r * .22)}" cy="${f1(-r * .32)}" rx="${f1(r * .4)}" ry="${f1(r * .18)}" fill="${o.colorLuz || (negro ? PIELUZ : '#fff')}" opacity="${o.opLuz ?? (negro ? .6 : .45)}" transform="rotate(-18)"/></g>`;
+};
+// Zapatilla vista de tres cuartos (punta a la derecha; flip para el otro pie), con suela y luz
+const zapato = (x, y, color, o = {}) => {
+  const d = `M-28,-4 C-28,-18 -8,-22 6,-19 L18,-14 C30,-9 38,-2 38,6 L38,10 C38,14 34,16 28,16 L-22,16 C-30,16 -32,8 -30,2 Z`;
+  return `<g transform="translate(${x},${y}) scale(${o.flip ? -1 : 1},1)">${forma(d, color, { sombra: 'M-34,4 L42,4 L42,20 L-34,20 Z', luz: 'M-18,-13 C-8,-16 2,-15 10,-12', anchoLuz: 6 })}` +
+    `<path d="M-30,6 C-10,10 20,10 38,6" fill="none" stroke="#151515" stroke-width="3"/>` +
+    `<path d="M-6,-10 l8,-5 M-4,-3 l9,-5" stroke="${o.cordones || '#f8fafc'}" stroke-width="3" stroke-linecap="round"/><path d="M-6,-10 l8,-5 M-4,-3 l9,-5" stroke="#151515" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>` +
+    `<path d="M-28,10 C-10,14 18,14 36,10" fill="none" stroke="${o.suela || '#f1f5f9'}" stroke-width="4"/></g>`;
+};
+const estrella = (x, y, r, color = '#fde047') => `<path d="${Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4 - Math.PI / 2, rr = i % 2 ? r * .4 : r; return (i ? 'L' : 'M') + f1(x + Math.cos(a) * rr) + ',' + f1(y + Math.sin(a) * rr); }).join('')}Z" fill="${color}"/>`;
+
+// Torso de pie (con ropa): hombros ocultos tras la cabeza, cintura en 412
+const TORSO = 'M116,262 C150,238 270,238 304,262 C324,330 318,380 294,412 L126,412 C102,380 96,330 116,262 Z';
+const TORSO_SOMBRA = 'M90,250 L160,250 C142,320 146,372 196,420 L330,420 L330,460 L90,460 Z';
+const TORSO_LUZ = 'M298,288 C308,320 308,352 300,384';
+// Piernas de pie, de la cintura a los pies
+const piernas = (color, o = {}) => miembro([[o.x0 ?? 176, 398], [o.x0 ?? 176, 440]], 38, 32, color, o) + miembro([[o.x1 ?? 244, 398], [o.x1 ?? 244, 440]], 38, 32, color, o);
+const piesPerro = (y = 446, r = 24) => patita(166, y, r, 0) + patita(254, y, r, 0);
+// Cuerpo de animal sentado (como Briskanguro): pecho/barriga, muslos, patas traseras hacia delante y patas delanteras
+const sentada = (color, o = {}) => {
+  const barriga = o.barriga || cla(color, .55), oscuro = osc(color, .25);
+  const tronco = 'M110,262 C150,236 270,236 310,262 C336,320 330,390 290,420 C250,440 170,440 130,420 C90,390 84,320 110,262 Z';
+  const muslo = (x, s) => forma(`M${x},330 C${x + s * 70},318 ${x + s * 72},392 ${x + s * 40},424 C${x + s * 14},444 ${x - s * 26},436 ${x - s * 24},400 C${x - s * 22},370 ${x - s * 14},340 ${x},330 Z`, color,
+    { sombra: s > 0 ? `M${x + s * 10},380 C${x + s * 30},420 ${x + s * 50},430 ${x + s * 80},450 L${x - s * 40},450 L${x - s * 40},380 Z` : `M${x - 40},360 C${x - 50},400 ${x - 20},440 ${x + 20},450 L${x - 80},450 L${x - 80},360 Z`, luz: `M${x + s * 36},338 C${x + s * 52},352 ${x + s * 56},372 ${x + s * 54},392` });
+  return (o.cola || '') +
+    forma(tronco, color, { sombra: 'M80,250 L150,250 C128,320 136,380 196,430 L340,430 L340,470 L80,470 Z', luz: 'M304,300 C320,330 322,364 310,396', anchoLuz: 10, dentro: o.dentro || '' }) +
+    forma('M162,330 C180,302 240,302 258,330 C276,370 270,412 236,428 C210,438 184,432 172,418 C150,392 146,360 162,330 Z', barriga, { sombra: 'M120,400 C160,430 240,436 300,400 L300,460 L120,460 Z', opSombra: .14, luz: 'M250,330 C268,348 276,374 272,398', opLuz: .55, borde: `stroke="${oscuro}" stroke-width="2" opacity=".5"` }) +
+    (o.vientre || '') +
+    muslo(138, -1) + muslo(282, 1) +
+    (o.pies || (patita(114, 442, 26, 0, o.colorPies || color) + patita(306, 442, 26, 0, o.colorPies || color))) +
+    miembro([[150, 300], [142, 346], [150, 392]], 38, 30, color, { lado: 1 }) + miembro([[270, 300], [278, 346], [270, 392]], 38, 30, color, { lado: 1 }) +
+    (o.manos || (patita(150, 404, 22, 0, o.colorManos || color) + patita(270, 404, 22, 0, o.colorManos || color)));
+};
+
 const defs = `<defs>
   <linearGradient id="rojo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fb7185"/><stop offset="1" stop-color="#be123c"/></linearGradient>
   <linearGradient id="azul" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
   <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient>
   <linearGradient id="croqueta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#b45309"/></linearGradient>
-  <linearGradient id="verde" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3e635"/><stop offset="1" stop-color="#4d7c0f"/></linearGradient>
   <linearGradient id="turquesa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
-  <linearGradient id="melena" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#b45309"/></linearGradient>
-  <linearGradient id="leon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c77f"/><stop offset="1" stop-color="#c58b3a"/></linearGradient>
-  <linearGradient id="toga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6dbe3"/></linearGradient>
-  <pattern id="rayas" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="#fff"/><rect y="12" width="24" height="12" fill="#ef4444"/></pattern>
+  <pattern id="rayas" width="24" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)"><rect width="24" height="11" fill="#f8fafc"/><rect y="11" width="24" height="11" fill="#dc2626"/></pattern>
   <pattern id="cuadros" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#f8fafc"/><rect width="8" height="8" fill="#1f2937"/><rect x="8" y="8" width="8" height="8" fill="#1f2937"/></pattern>
-  <linearGradient id="rosa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbcfe8"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
-  <linearGradient id="marron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2803a"/><stop offset="1" stop-color="#7c4a1a"/></linearGradient>
+  <pattern id="escamas" width="22" height="18" patternUnits="userSpaceOnUse"><rect width="22" height="18" fill="#2dd4bf"/><path d="M0,0 a11,11 0 0 0 22,0" fill="#14b8a6"/><path d="M-11,9 a11,11 0 0 0 22,0 M11,9 a11,11 0 0 0 22,0" fill="#14b8a6"/><path d="M0,0 a11,11 0 0 0 22,0 M-11,9 a11,11 0 0 0 22,0 M11,9 a11,11 0 0 0 22,0" fill="none" stroke="#0f766e" stroke-width="1.5"/></pattern>
+  <pattern id="lentejuelas" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#6d28d9"/><circle cx="3" cy="3" r="2.6" fill="#8b5cf6"/><circle cx="9" cy="9" r="2.6" fill="#8b5cf6"/><circle cx="2" cy="2" r="1" fill="#e9d5ff"/><circle cx="8" cy="8" r="1" fill="#e9d5ff"/></pattern>
   <radialGradient id="naricita" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fecaca"/><stop offset=".35" stop-color="#ef4444"/><stop offset="1" stop-color="#991b1b"/></radialGradient>
   <radialGradient id="cristal" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e0f2fe" stop-opacity=".45"/><stop offset=".6" stop-color="#bae6fd" stop-opacity=".12"/><stop offset="1" stop-color="#7dd3fc" stop-opacity=".3"/></radialGradient>
   <linearGradient id="pulga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset=".45" stop-color="#c2410c"/><stop offset="1" stop-color="#7c2d12"/></linearGradient>
-  <linearGradient id="lentejuela" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
   <radialGradient id="rejilla" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#f8fafc"/><stop offset=".5" stop-color="#cbd5e1"/><stop offset="1" stop-color="#64748b"/></radialGradient>
+  <radialGradient id="cromo" cx=".3" cy=".3" r=".8"><stop offset="0" stop-color="#f8fafc"/><stop offset=".5" stop-color="#9ca3af"/><stop offset="1" stop-color="#4b5563"/></radialGradient>
+  <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f87171" stop-opacity=".45"/><stop offset="1" stop-color="#f87171" stop-opacity="0"/></radialGradient>
 </defs>`
+
+const croqueta = (x, y, rot = 0, r = 22) => `<g transform="translate(${x},${y}) rotate(${rot})">${forma(`M${-r},0 C${-r},${-r * .55} ${-r * .5},${-r * .7} 0,${-r * .7} C${r * .5},${-r * .7} ${r},${-r * .55} ${r},0 C${r},${r * .55} ${r * .5},${r * .7} 0,${r * .7} C${-r * .5},${r * .7} ${-r},${r * .55} ${-r},0 Z`, '#e59a2a', { sombra: `M${-r},${r * .15} L${r},${r * .15} L${r},${r} L${-r},${r} Z`, luz: `M${-r * .6},${-r * .3} C${-r * .2},${-r * .45} ${r * .2},${-r * .45} ${r * .6},${-r * .3}`, anchoLuz: 5, borde: L4 })}<circle cx="${-r * .3}" cy="${r * .2}" r="2" fill="#a16207"/><circle cx="${r * .35}" cy="${-r * .05}" r="2" fill="#a16207"/></g>`;
 
 const BRISKAS = {
   cachas: {
     color: `${PIEL}`,
     detras: `
-      <!-- brazos sacando bíceps -->
-      <path d="M118,262 C80,250 48,262 40,292 C36,312 60,320 82,306 C100,296 116,290 128,292 Z" fill="${PIEL}" ${L}/>
-      <path d="M44,296 C30,260 28,222 40,196 L74,200 C72,232 76,262 84,292 Z" fill="${PIEL}" ${L}/>
-      <path d="M48,252 C58,242 78,242 88,252" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="6" stroke-linecap="round"/>
-      ${pata(56, 190, 24, -10)}
-      <path d="M302,262 C340,250 372,262 380,292 C384,312 360,320 338,306 C320,296 304,290 292,292 Z" fill="${PIEL}" ${L}/>
-      <path d="M376,296 C390,260 392,222 380,196 L346,200 C348,232 344,262 336,292 Z" fill="${PIEL}" ${L}/>
-      <path d="M332,252 C342,242 362,242 372,252" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="6" stroke-linecap="round"/>
-      <!-- pesa de croquetas en la pata derecha -->
-      <rect x="318" y="181" width="80" height="9" rx="4" fill="#9ca3af" ${L4}/>
-      <ellipse cx="322" cy="185" rx="15" ry="26" fill="url(#croqueta)" ${L4}/>
-      <ellipse cx="394" cy="185" rx="15" ry="26" fill="url(#croqueta)" ${L4}/>
-      ${pata(364, 190, 24, 10)}
-      <!-- piernas y pies -->
-      <path d="M170,400 L162,440 M250,400 L258,440" stroke="${PIEL}" stroke-width="34" stroke-linecap="round"/>
-      ${pata(160, 445, 22)} ${pata(260, 445, 22)}
-      <!-- torso en V con camiseta de tirantes -->
-      <path d="M108,262 C150,236 270,236 312,262 C320,320 290,370 268,405 L152,405 C130,370 100,320 108,262 Z" fill="${PIEL}" ${L}/>
-      <path d="M150,262 C160,300 260,300 270,262 L276,300 C282,340 266,380 258,404 L162,404 C154,380 138,340 144,300 Z" fill="url(#rojo)" ${L}/>
-      <text x="210" y="352" font-family="Arial Black, Arial, sans-serif" font-size="22" font-weight="900" fill="#fff" text-anchor="middle" transform="rotate(-4 210 352)">BRISKA</text>
-      <text x="210" y="374" font-family="Arial Black, Arial, sans-serif" font-size="14" font-weight="900" fill="#fde68a" text-anchor="middle" transform="rotate(-4 210 374)">GYM</text>
-      <!-- pantalón corto -->
-      <path d="M150,396 L270,396 L276,426 L216,428 L210,414 L204,428 L144,426 Z" fill="url(#azul)" ${L}/>
+      <!-- piernas, pantalón corto y patas -->
+      ${piernas(PIEL)}
+      ${piesPerro()}
+      <!-- torso negro musculoso -->
+      ${forma(TORSO, PIEL, { luz: 'M292,290 C304,324 302,360 290,392', anchoLuz: 10 })}
+      <!-- camiseta de tirantes -->
+      ${forma('M150,262 C162,300 258,300 270,262 L278,300 C286,340 272,380 262,412 L158,412 C148,380 134,340 142,300 Z', '#e11d48', { sombra: 'M120,250 L166,250 C150,330 160,380 200,420 L300,420 L300,460 L120,460 Z', luz: 'M262,300 C270,330 270,360 264,390', anchoLuz: 7 })}
+      <path d="M176,330 C190,318 230,318 244,330" fill="none" stroke="#9f1239" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <text x="210" y="356" font-family="Arial Black, Arial, sans-serif" font-size="22" font-weight="900" fill="#fff" text-anchor="middle" transform="rotate(-3 210 356)">BRISKA</text>
+      <text x="210" y="378" font-family="Arial Black, Arial, sans-serif" font-size="14" font-weight="900" fill="#fde68a" text-anchor="middle" transform="rotate(-3 210 378)">GYM</text>
+      ${forma('M150,398 L270,398 L278,434 L218,436 L210,420 L202,436 L142,434 Z', '#2563eb', { sombra: 'M130,416 L300,416 L300,450 L130,450 Z', luz: 'M160,404 L262,404', anchoLuz: 5 })}
+      <path d="M150,398 L270,398" stroke="#1e3a8a" stroke-width="5"/>
+      <!-- brazos sacando bíceps (codo abajo, puño arriba) -->
+      ${miembro([[130, 286], [76, 304], [58, 262], [64, 210]], 48, 36, PIEL, { lado: 1 })}
+      ${forma('M70,300 C52,290 50,262 62,246 C76,236 94,250 96,272 C96,292 84,304 70,300 Z', PIEL, { luz: 'M70,254 C84,250 92,260 92,276', anchoLuz: 7, sinBorde: true })}
+      ${patita(64, 196, 27, 180)}
+      ${miembro([[290, 286], [348, 308], [376, 266], [384, 214]], 48, 36, PIEL, { lado: 1 })}
+      ${forma('M352,304 C372,296 376,268 366,250 C352,238 332,250 330,274 C330,294 338,308 352,304 Z', PIEL, { luz: 'M338,258 C352,254 360,264 360,280', anchoLuz: 7, sinBorde: true })}
+      <!-- pesa de croquetas en alto, en la pata derecha (vertical, junto a la cabeza) -->
+      <path d="M386,150 L386,246" stroke="#151515" stroke-width="16" stroke-linecap="round"/><path d="M386,150 L386,246" stroke="url(#cromo)" stroke-width="8" stroke-linecap="round"/>
+      ${croqueta(386, 148, 0, 26)} ${croqueta(386, 248, 0, 26)}
+      ${patita(386, 200, 26, 180)}
       <!-- gotitas de esfuerzo -->
       <path d="M30,140 q-8,14 0,20 q8,-6 0,-20 Z M392,120 q-8,14 0,20 q8,-6 0,-20 Z" fill="#7dd3fc" ${L4}/>`,
+    delante: `
+      <!-- cinta de sudor en la frente -->
+      ${forma('M104,62 C150,34 240,26 332,48 L336,68 C240,48 150,56 108,84 Z', '#dc2626', { sombra: 'M100,70 L340,56 L340,96 L100,96 Z', luz: 'M120,60 C170,44 240,40 300,50', anchoLuz: 5, borde: L4 })}
+      <path d="M110,72 C160,48 240,42 332,58" fill="none" stroke="#fff" stroke-width="4" opacity=".9"/>`,
   },
   geko: {
     color: `#84cc16`,
     detras: `
-      <!-- cola en espiral -->
-      <path d="M250,420 C320,450 390,430 396,380 C402,336 360,318 336,338 C318,354 330,380 352,376" fill="none" stroke="#151515" stroke-width="40" stroke-linecap="round"/>
-      <path d="M250,420 C320,450 390,430 396,380 C402,336 360,318 336,338 C318,354 330,380 352,376" fill="none" stroke="url(#verde)" stroke-width="28" stroke-linecap="round"/>
-      <circle cx="380" cy="420" r="5" fill="#f97316"/><circle cx="396" cy="372" r="5" fill="#f97316"/><circle cx="350" cy="336" r="4" fill="#f97316"/>
-      <!-- patas abiertas con deditos de ventosa -->
-      <path d="M140,320 C110,310 82,296 66,278" fill="none" stroke="#151515" stroke-width="34" stroke-linecap="round"/>
-      <path d="M140,320 C110,310 82,296 66,278" fill="none" stroke="#84cc16" stroke-width="22" stroke-linecap="round"/>
-      <path d="M280,320 C310,310 338,296 354,278" fill="none" stroke="#151515" stroke-width="34" stroke-linecap="round"/>
-      <path d="M280,320 C310,310 338,296 354,278" fill="none" stroke="#84cc16" stroke-width="22" stroke-linecap="round"/>
-      <path d="M160,410 C130,425 104,432 86,446" fill="none" stroke="#151515" stroke-width="34" stroke-linecap="round"/>
-      <path d="M160,410 C130,425 104,432 86,446" fill="none" stroke="#65a30d" stroke-width="22" stroke-linecap="round"/>
-      <path d="M262,412 C288,428 300,438 312,450" fill="none" stroke="#151515" stroke-width="34" stroke-linecap="round"/>
-      <path d="M262,412 C288,428 300,438 312,450" fill="none" stroke="#65a30d" stroke-width="22" stroke-linecap="round"/>
-      ${[[66, 278, -150], [354, 278, -30], [86, 446, 160], [312, 450, 20]].map(([x, y, a]) => [-40, 0, 40].map(d => { const r = (a + d) * Math.PI / 180, fx = x + Math.cos(r) * 26, fy = y + Math.sin(r) * 26; return `<line x1="${x}" y1="${y}" x2="${fx}" y2="${fy}" stroke="#151515" stroke-width="13" stroke-linecap="round"/><line x1="${x}" y1="${y}" x2="${fx}" y2="${fy}" stroke="#84cc16" stroke-width="6" stroke-linecap="round"/><circle cx="${fx}" cy="${fy}" r="8" fill="#d9f99d" ${L4}/>`; }).join('')).join('')}
-      <!-- una mosca que le tiene loca -->
-      <path d="M392,250 C370,240 380,214 360,206 C344,200 340,218 326,214" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="4 6"/>
-      <g transform="translate(398,252)"><ellipse cx="-6" cy="-9" rx="9" ry="6" fill="#e0f2fe" opacity=".9" ${L4}/><ellipse cx="6" cy="-9" rx="9" ry="6" fill="#e0f2fe" opacity=".9" ${L4}/><ellipse cx="0" cy="0" rx="8" ry="10" fill="#334155" ${L4}/><circle cx="-3" cy="-4" r="2" fill="#ef4444"/><circle cx="3" cy="-4" r="2" fill="#ef4444"/></g>
+      <!-- cola en espiral con anillos -->
+      ${miembro([[260, 400], [330, 438], [392, 406], [396, 350], [354, 330], [336, 362], [360, 376]], 44, 12, '#65a30d', { lado: -1, dentro: '<path d="M300,414 l6,-30 M330,436 l10,-26 M366,428 l-6,-26 M390,396 l-24,-8 M384,352 l-18,12" stroke="#3f6212" stroke-width="3" stroke-linecap="round" opacity=".6"/>' })}
+      <circle cx="310" cy="426" r="5" fill="#f97316" stroke="#9a3412" stroke-width="1.5"/><circle cx="356" cy="432" r="5" fill="#f97316" stroke="#9a3412" stroke-width="1.5"/><circle cx="388" cy="376" r="4.5" fill="#f97316" stroke="#9a3412" stroke-width="1.5"/>
+      <!-- patas traseras en ángulo, con dedos de ventosa -->
+      ${miembro([[150, 392], [96, 384], [66, 432]], 38, 24, '#65a30d')} ${miembro([[270, 392], [326, 388], [352, 436]], 38, 24, '#65a30d')}
+      ${[[66, 432, 150], [352, 436, 30]].map(([x, y, a]) => [-42, 0, 42].map(d => { const r = (a + d) * Math.PI / 180, fx = x + Math.cos(r) * 30, fy = y + Math.sin(r) * 30; return miembro([[x, y], [fx, fy]], 12, 9, '#84cc16', { luz: false }) + `<circle cx="${f1(fx)}" cy="${f1(fy)}" r="9" fill="#d9f99d" ${L4}/><circle cx="${f1(fx - 2)}" cy="${f1(fy - 2)}" r="3" fill="#fff" opacity=".7"/>`; }).join('')).join('')}
       <!-- cuerpo con barriga y manchas -->
-      <ellipse cx="210" cy="350" rx="100" ry="96" fill="url(#verde)" ${L}/>
-      <ellipse cx="216" cy="372" rx="60" ry="62" fill="#fef08a" opacity=".9"/>
-      <path d="M180,350 h60 M176,372 h68 M182,394 h56" stroke="#eab308" stroke-width="3" opacity=".6" stroke-linecap="round"/>
-      <circle cx="140" cy="340" r="9" fill="#f97316"/><circle cx="282" cy="352" r="10" fill="#f97316"/><circle cx="150" cy="398" r="7" fill="#f97316"/><circle cx="276" cy="400" r="7" fill="#f97316"/>`,
+      ${forma('M110,262 C150,236 270,236 310,262 C338,320 330,392 286,424 C246,446 174,446 134,424 C90,392 82,320 110,262 Z', '#84cc16', { sombra: 'M80,250 L150,250 C128,320 136,380 196,436 L340,436 L340,470 L80,470 Z', luz: 'M304,300 C320,330 322,364 310,396', anchoLuz: 10, dentro: '<circle cx="138" cy="326" r="9" fill="#f97316"/><circle cx="286" cy="340" r="10" fill="#f97316"/><circle cx="146" cy="392" r="7" fill="#f97316"/><circle cx="282" cy="398" r="8" fill="#f97316"/><circle cx="300" cy="296" r="6" fill="#f97316"/>' })}
+      ${forma('M156,326 C176,300 250,300 268,326 C290,366 280,410 240,426 C208,438 178,432 164,418 C140,392 138,360 156,326 Z', '#fef08a', { sombra: 'M120,400 C160,432 240,440 300,400 L300,460 L120,460 Z', opSombra: .14, luz: 'M250,326 C268,344 276,372 272,396', opLuz: .6, borde: 'stroke="#ca8a04" stroke-width="2" opacity=".5"', dentro: '<path d="M176,352 h66 M172,376 h74 M178,400 h62" stroke="#eab308" stroke-width="3" opacity=".55" stroke-linecap="round"/>' })}
+      <!-- patas delanteras abiertas, con codo -->
+      ${miembro([[148, 300], [92, 316], [62, 282]], 36, 24, '#84cc16')} ${miembro([[272, 300], [328, 316], [358, 282]], 36, 24, '#84cc16')}
+      ${[[62, 282, -140], [358, 282, -40]].map(([x, y, a]) => [-42, 0, 42].map(d => { const r = (a + d) * Math.PI / 180, fx = x + Math.cos(r) * 30, fy = y + Math.sin(r) * 30; return miembro([[x, y], [fx, fy]], 12, 9, '#84cc16', { luz: false }) + `<circle cx="${f1(fx)}" cy="${f1(fy)}" r="9" fill="#d9f99d" ${L4}/><circle cx="${f1(fx - 2)}" cy="${f1(fy - 2)}" r="3" fill="#fff" opacity=".7"/>`; }).join('')).join('')}
+      <!-- una mosca que le tiene loca -->
+      <path d="M382,250 C362,240 372,214 352,206 C338,200 334,218 322,214" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="4 6"/>
+      <g transform="translate(388,252)"><ellipse cx="-7" cy="-9" rx="10" ry="6" fill="#e0f2fe" opacity=".9" ${L4}/><ellipse cx="7" cy="-9" rx="10" ry="6" fill="#e0f2fe" opacity=".9" ${L4}/><ellipse cx="0" cy="0" rx="8" ry="10" fill="#334155" ${L4}/><circle cx="-3" cy="-4" r="2.4" fill="#ef4444"/><circle cx="3" cy="-4" r="2.4" fill="#ef4444"/><circle cx="-2" cy="3" r="2" fill="#64748b"/></g>`,
   },
   filosofa: {
     color: `#eef2f7`,
     detras: `
-      <!-- pies con sandalias -->
-      ${pata(170, 444, 21)} ${pata(250, 444, 21)}
-      <path d="M152,440 h36 M232,440 h36" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
-      <!-- toga -->
-      <path d="M118,262 C160,240 260,240 302,262 C318,330 322,390 316,436 L104,436 C98,390 102,330 118,262 Z" fill="url(#toga)" ${L}/>
-      <path d="M132,262 C190,300 250,350 300,436" fill="none" stroke="#9ca3af" stroke-width="4"/>
-      <path d="M150,300 C170,350 160,400 150,434 M200,330 C214,370 210,410 206,434 M260,330 C258,380 268,410 272,434" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
-      <path d="M104,428 L316,428" stroke="#f59e0b" stroke-width="8"/>
-      <!-- pergamino en la pata -->
-      <g transform="rotate(-14 330 320)">
-        <rect x="292" y="290" width="86" height="64" fill="#fef3c7" ${L4}/>
-        <path d="M304,306 h60 M304,318 h52 M304,330 h58 M304,342 h40" stroke="#a16207" stroke-width="3" stroke-linecap="round"/>
-        <rect x="282" y="282" width="16" height="80" rx="8" fill="#fde68a" ${L4}/>
-        <rect x="372" y="282" width="16" height="80" rx="8" fill="#fde68a" ${L4}/>
+      <!-- piernas y sandalias -->
+      ${piernas(PIEL)}
+      ${piesPerro()}
+      <path d="M150,440 C160,432 172,432 182,440 M238,440 C248,432 260,432 270,440 M166,430 v12 M254,430 v12" fill="none" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+      <!-- toga con pliegues -->
+      ${forma('M112,262 C150,236 270,236 308,262 C328,330 330,390 322,436 L98,436 C90,390 92,330 112,262 Z', '#f8fafc', {
+        sombra: 'M80,250 L150,250 C138,320 142,380 180,440 L340,440 L340,470 L80,470 Z M196,270 C206,330 198,380 186,440 L228,440 C236,380 232,330 226,270 Z',
+        luz: 'M300,300 C312,340 314,380 308,420', anchoLuz: 10,
+        dentro: '<path d="M146,300 C166,350 156,400 148,436 M244,290 C262,340 272,390 282,436" fill="none" stroke="#94a3b8" stroke-width="3" opacity=".7" stroke-linecap="round"/>' })}
+      <!-- pliegue cruzado y cenefa dorada -->
+      ${forma('M130,262 C186,296 250,350 304,436 L270,436 C224,360 172,312 118,276 Z', '#e2e8f0', { sombra: 'M100,300 L300,300 L300,440 L250,440 Z', opSombra: .1, luz: 'M150,290 C200,330 240,370 270,410', opLuz: .8, anchoLuz: 4, borde: 'stroke="#94a3b8" stroke-width="2.5"' })}
+      <path d="M98,428 L322,428" stroke="#f59e0b" stroke-width="9"/><path d="M98,428 L322,428" stroke="#fde68a" stroke-width="3" stroke-dasharray="8 8"/>
+      <!-- fíbula en el hombro -->
+      <circle cx="132" cy="268" r="11" fill="url(#oro)" ${L4}/><circle cx="129" cy="265" r="3" fill="#fff" opacity=".8"/>
+      <!-- brazo izquierdo con el pergamino -->
+      ${miembro([[130, 290], [92, 322], [84, 362]], 36, 28, PIEL)}
+      <g transform="rotate(-8 90 376)">
+        ${forma('M52,352 L128,352 L128,404 L52,404 Z', '#fef3c7', { sombra: 'M40,384 L140,384 L140,420 L40,420 Z', opSombra: .12, borde: L4 })}
+        <path d="M64,366 h52 M64,378 h44 M64,390 h50" stroke="#a16207" stroke-width="3" stroke-linecap="round"/>
+        ${forma('M44,344 h18 a9,9 0 0 1 9,9 v50 a9,9 0 0 1 -9,9 h-18 a9,9 0 0 1 -9,-9 v-50 a9,9 0 0 1 9,-9 Z', '#fde68a', { sombra: 'M30,340 L50,340 L50,420 L30,420 Z', opSombra: .15, luz: 'M54,350 v56', anchoLuz: 4, borde: L4 })}
+        ${forma('M118,344 h18 a9,9 0 0 1 9,9 v50 a9,9 0 0 1 -9,9 h-18 a9,9 0 0 1 -9,-9 v-50 a9,9 0 0 1 9,-9 Z', '#fde68a', { sombra: 'M104,340 L124,340 L124,420 L104,420 Z', opSombra: .15, luz: 'M128,350 v56', anchoLuz: 4, borde: L4 })}
       </g>
-      ${pata(286, 330, 20, 20)}`,
+      ${patita(86, 372, 21, 10)}`,
     delante: `
-      <!-- corona de laurel -->
-      <path d="M96,96 C110,46 160,18 214,16 C268,16 318,40 336,86" fill="none" stroke="#65a30d" stroke-width="7" stroke-linecap="round"/>
-      ${Array.from({ length: 14 }, (_, i) => { const t = i / 13, a = Math.PI * (1.05 - t * 1.1), x = 216 + Math.cos(a) * 128, y = 100 - Math.sin(a) * 84; const g = (a * 180 / Math.PI) + 90 + (i % 2 ? 35 : -35); return `<ellipse cx="${x}" cy="${y}" rx="15" ry="7" transform="rotate(${g} ${x} ${y})" fill="#84cc16" ${L4}/>`; }).join('')}
-      <!-- barba de sabia griega -->
-      <path d="M248,222 C262,232 300,236 330,222 C338,240 336,262 324,276 C330,292 318,306 302,304 C298,318 280,322 270,310 C256,318 242,306 246,292 C232,286 232,266 244,256 C238,244 240,232 248,222 Z" fill="#f8fafc" ${L4}/>
-      <path d="M266,250 q8,8 0,18 M290,252 q8,10 0,22 M312,248 q6,8 0,16" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+      <!-- pata derecha pensativa, en la barbilla -->
+      ${miembro([[292, 298], [334, 300], [322, 268]], 34, 28, PIEL, { lado: 1 })}
+      ${patita(308, 258, 21, 160)}
+      <!-- corona de laurel con hojas en dos tonos -->
+      <path d="M96,96 C110,46 160,18 214,16 C268,16 318,40 336,86" fill="none" stroke="#4d7c0f" stroke-width="7" stroke-linecap="round"/>
+      ${Array.from({ length: 16 }, (_, i) => { const t = i / 15, a = Math.PI * (1.06 - t * 1.12), x = 216 + Math.cos(a) * 128, y = 100 - Math.sin(a) * 84; const g = (a * 180 / Math.PI) + 90 + (i % 2 ? 38 : -38); return `<g transform="rotate(${f1(g)} ${f1(x)} ${f1(y)})"><path d="M${f1(x - 16)},${f1(y)} Q${f1(x)},${f1(y - 11)} ${f1(x + 16)},${f1(y)} Q${f1(x)},${f1(y + 11)} ${f1(x - 16)},${f1(y)} Z" fill="${i % 2 ? '#84cc16' : '#65a30d'}" ${L4}/><path d="M${f1(x - 10)},${f1(y)} L${f1(x + 10)},${f1(y)}" stroke="#3f6212" stroke-width="1.5"/></g>`; }).join('')}
       <!-- bocadillo pensante -->
-      <circle cx="356" cy="40" r="6" fill="#fff" ${L4}/><circle cx="374" cy="22" r="9" fill="#fff" ${L4}/>`,
+      <circle cx="352" cy="44" r="6" fill="#fff" ${L4}/><circle cx="370" cy="24" r="10" fill="#fff" ${L4}/><circle cx="366" cy="20" r="3" fill="#e5e7eb"/>`,
   },
   leona: {
     color: `#e7b66e`,
+    arriba: 50,
     pelo: `
-      <!-- melena -->
-      <path d="${(() => { let d = ''; const cx = 212, cy = 150, n = 20; for (let i = 0; i <= n * 2; i++) { const a = i / (n * 2) * Math.PI * 2, r = i % 2 ? 150 : 196; d += (i ? 'L' : 'M') + (cx + Math.cos(a) * r).toFixed(1) + ',' + (cy + Math.sin(a) * r * 0.92).toFixed(1); } return d + 'Z'; })()}" fill="url(#melena)" ${L}/>
-      <circle cx="212" cy="150" r="140" fill="#d97706" opacity=".55"/>
-`,
+      <!-- melena esponjosa: anillo exterior de mechones redondos (oscuro) y anillo interior (claro), con luz arriba a la derecha -->
+      ${[[140, 52, 14, '#b45309', 0], [100, 46, 12, '#d97706', 13]].map(([R, r, n, col, giro]) => { const cs = Array.from({ length: n }, (_, i) => { const a = (i / n * 360 + giro) * Math.PI / 180; return [212 + Math.cos(a) * R, 152 + Math.sin(a) * R * .94]; }); const lobo = ([x, y], i) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}"/>` + (giro ? '' : `<path d="M${f1(-r * .62)},${f1(-r * .5)} Q${f1(-r * .1)},${f1(-r * 1.1)} 0,${f1(-r * 1.28)} Q${f1(r * .1)},${f1(-r * 1.1)} ${f1(r * .62)},${f1(-r * .5)} Z" transform="translate(${f1(x)},${f1(y)}) rotate(${f1(i / n * 360 + giro + 90)})"/>`); return `<g fill="#151515" ${L8}>${cs.map(lobo).join('')}</g><g fill="${col}">${cs.map(lobo).join('')}</g>` + cs.map(([x, y]) => { const lado = (x - 212) * .6 - (y - 152) * .8; return lado > 60 ? `<path d="M${f1(x - r * .35)},${f1(y - r * .55)} C${f1(x)},${f1(y - r * .75)} ${f1(x + r * .4)},${f1(y - r * .55)} ${f1(x + r * .55)},${f1(y - r * .25)}" fill="none" stroke="#fcd34d" stroke-opacity=".6" stroke-width="6" stroke-linecap="round"/>` : lado < -80 ? `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r - 3}" fill="#1a1030" opacity=".16"/>` : ''; }).join(''); }).join('')}
+      <circle cx="212" cy="150" r="118" fill="#e7b66e"/>`,
     detras: `
-      <!-- cola con borla -->
-      <path d="M290,420 C350,430 380,380 372,330" fill="none" stroke="#151515" stroke-width="22" stroke-linecap="round"/>
-      <path d="M290,420 C350,430 380,380 372,330" fill="none" stroke="#e0b067" stroke-width="12" stroke-linecap="round"/>
-      <path d="M372,300 C392,306 398,326 384,338 C372,346 356,340 358,326 C356,312 362,302 372,300 Z" fill="#92400e" ${L4}/>
-      <!-- cuerpo sentado -->
-      <ellipse cx="212" cy="356" rx="104" ry="96" fill="url(#leon)" ${L}/>
-      <ellipse cx="218" cy="380" rx="58" ry="60" fill="#fbe3b5" opacity=".9"/>
-      <path d="M168,380 L164,440 M256,380 L260,440" stroke="#151515" stroke-width="40" stroke-linecap="round"/>
-      <path d="M168,380 L164,440 M256,380 L260,440" stroke="#e7b66e" stroke-width="28" stroke-linecap="round"/>
-      <g fill="#e7b66e" ${L4}><ellipse cx="160" cy="446" rx="24" ry="14"/><ellipse cx="264" cy="446" rx="24" ry="14"/></g>
-      <path d="M150,446 v-6 M160,447 v-8 M170,446 v-6 M254,446 v-6 M264,447 v-8 M274,446 v-6" stroke="#151515" stroke-width="3" stroke-linecap="round"/>`,
-    delante: `<g transform="rotate(18 340 40)"><path d="M306,56 L312,22 L328,42 L340,14 L352,42 L368,22 L374,56 Z" fill="url(#oro)" ${L4}/><circle cx="340" cy="44" r="5" fill="#ef4444"/><circle cx="320" cy="48" r="3.5" fill="#3b82f6"/><circle cx="360" cy="48" r="3.5" fill="#3b82f6"/></g>`,
+      ${sentada('#e7b66e', {
+        barriga: '#fbe3b5', colorPies: '#e7b66e',
+        cola: miembro([[270, 404], [346, 430], [384, 384], [372, 326]], 20, 12, '#e0b067', { lado: -1 }) + forma('M374,296 C398,300 406,326 392,342 C378,352 358,344 356,326 C354,310 362,296 374,296 Z', '#92400e', { luz: 'M372,306 C384,306 392,316 392,328', anchoLuz: 6, sombra: 'M340,330 L410,330 L410,360 L340,360 Z', borde: L4 }) })}`,
+    delante: `
+      <!-- corona con pedrería -->
+      <g transform="rotate(16 340 36)">${forma('M298,60 L306,16 L326,44 L340,6 L354,44 L374,16 L382,60 Z', '#f59e0b', { sombra: 'M290,46 L390,46 L390,70 L290,70 Z', luz: 'M308,28 L314,48 M340,18 L340,40 M372,28 L366,48', anchoLuz: 4, borde: L4 })}
+      <path d="M298,60 L382,60" stroke="#b45309" stroke-width="5"/><circle cx="340" cy="48" r="6" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/><circle cx="318" cy="52" r="4" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.5"/><circle cx="362" cy="52" r="4" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.5"/><circle cx="338" cy="46" r="2" fill="#fff" opacity=".8"/></g>`,
   },
   astronauta: {
     color: `#f1f5f9`,
+    arriba: 30,
     detras: `
-      <!-- mochila -->
-      <rect x="104" y="248" width="212" height="170" rx="26" fill="#9ca3af" ${L}/>
-      <!-- traje -->
-      <path d="M126,262 C160,244 260,244 294,262 C310,320 308,380 296,420 L124,420 C112,380 110,320 126,262 Z" fill="#f8fafc" ${L}/>
-      <!-- brazos: uno saludando -->
-      <path d="M126,280 C96,300 84,334 92,362" fill="none" stroke="#151515" stroke-width="40" stroke-linecap="round"/>
-      <path d="M126,280 C96,300 84,334 92,362" fill="none" stroke="#f8fafc" stroke-width="28" stroke-linecap="round"/>
-      <circle cx="92" cy="370" r="18" fill="#fb923c" ${L4}/>
-      <path d="M294,280 C330,266 352,236 356,204" fill="none" stroke="#151515" stroke-width="40" stroke-linecap="round"/>
-      <path d="M294,280 C330,266 352,236 356,204" fill="none" stroke="#f8fafc" stroke-width="28" stroke-linecap="round"/>
-      <circle cx="357" cy="194" r="18" fill="#fb923c" ${L4}/>
-      <path d="M100,330 h24 M330,250 l14,10" stroke="#9ca3af" stroke-width="5" stroke-linecap="round"/>
-      <!-- panel del pecho y parche -->
-      <rect x="180" y="318" width="70" height="44" rx="8" fill="#e5e7eb" ${L4}/>
-      <circle cx="198" cy="340" r="7" fill="#ef4444"/><circle cx="216" cy="340" r="7" fill="#facc15"/><circle cx="234" cy="340" r="7" fill="#3b82f6"/>
-      <circle cx="152" cy="300" r="15" fill="#1d4ed8" ${L4}/><circle cx="152" cy="302" r="4" fill="#fff"/><circle cx="146" cy="296" r="2.2" fill="#fff"/><circle cx="152" cy="294" r="2.2" fill="#fff"/><circle cx="158" cy="296" r="2.2" fill="#fff"/>
+      <!-- mochila con tubos -->
+      ${forma('M124,262 h172 a22,22 0 0 1 22,22 v120 a22,22 0 0 1 -22,22 h-172 a22,22 0 0 1 -22,-22 v-120 a22,22 0 0 1 22,-22 Z', '#9ca3af', { sombra: 'M60,330 L360,330 L360,460 L60,460 Z', luz: 'M130,274 L290,274', anchoLuz: 8 })}
+      ${miembro([[112, 300], [92, 340], [110, 376]], 14, 12, '#e5e7eb', { sombra: false })} ${miembro([[308, 300], [328, 340], [310, 376]], 14, 12, '#e5e7eb', { sombra: false })}
       <!-- piernas y botas -->
-      <path d="M172,410 L170,438 M248,410 L250,438" stroke="#151515" stroke-width="40" stroke-linecap="round"/>
-      <path d="M172,410 L170,438 M248,410 L250,438" stroke="#f8fafc" stroke-width="28" stroke-linecap="round"/>
-      <g fill="#6b7280" ${L4}><rect x="146" y="432" width="50" height="22" rx="10"/><rect x="226" y="432" width="50" height="22" rx="10"/></g>
+      ${piernas('#f8fafc', { x0: 172, x1: 248 })}
+      <path d="M156,414 h32 M232,414 h32" stroke="#9ca3af" stroke-width="5" stroke-linecap="round"/>
+      ${[[166, 1], [254, -1]].map(([x, s]) => `<g transform="translate(${x},440) scale(${s},1)">${forma('M-26,-10 C-26,-20 -14,-22 0,-22 C14,-22 26,-20 26,-10 L30,8 C32,16 26,20 18,20 L-20,20 C-28,20 -32,14 -30,8 Z', '#6b7280', { sombra: 'M-40,2 L40,2 L40,30 L-40,30 Z', luz: 'M-14,-14 C-4,-16 6,-16 14,-14', anchoLuz: 6, borde: L4 })}<path d="M-30,10 C-10,13 14,13 30,10" fill="none" stroke="#374151" stroke-width="4"/></g>`).join('')}
+      <!-- traje -->
+      ${forma(TORSO, '#f8fafc', { sombra: TORSO_SOMBRA, luz: TORSO_LUZ, anchoLuz: 10, dentro: '<path d="M132,330 C170,342 250,342 290,330" fill="none" stroke="#cbd5e1" stroke-width="4"/><path d="M140,392 C180,402 240,402 282,392" fill="none" stroke="#cbd5e1" stroke-width="4"/>' })}
+      <!-- panel del pecho y parche -->
+      ${forma('M176,346 h68 a8,8 0 0 1 8,8 v34 a8,8 0 0 1 -8,8 h-68 a8,8 0 0 1 -8,-8 v-34 a8,8 0 0 1 8,-8 Z', '#d1d5db', { sombra: 'M160,370 L260,370 L260,400 L160,400 Z', borde: L4 })}
+      <circle cx="192" cy="366" r="7" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/><circle cx="210" cy="366" r="7" fill="#facc15" stroke="#854d0e" stroke-width="1.5"/><circle cx="228" cy="366" r="7" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.5"/><circle cx="190" cy="364" r="2" fill="#fff" opacity=".8"/><circle cx="208" cy="364" r="2" fill="#fff" opacity=".8"/><circle cx="226" cy="364" r="2" fill="#fff" opacity=".8"/>
+      <path d="M186,386 h48" stroke="#6b7280" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="150" cy="322" r="16" fill="#1d4ed8" ${L4}/><circle cx="150" cy="324" r="5" fill="#fff"/><circle cx="144" cy="317" r="2.4" fill="#fff"/><circle cx="150" cy="315" r="2.4" fill="#fff"/><circle cx="156" cy="317" r="2.4" fill="#fff"/><path d="M140,314 a14,14 0 0 1 16,-6" fill="none" stroke="#93c5fd" stroke-width="2" opacity=".8"/>
+      <!-- brazos: uno saludando, otro abajo; guantes naranja -->
+      ${miembro([[132, 290], [96, 330], [92, 372]], 40, 32, '#f8fafc')}
+      <path d="M104,330 l14,8" stroke="#9ca3af" stroke-width="5" stroke-linecap="round"/>
+      ${patita(90, 384, 22, 0, '#fb923c')}
+      ${miembro([[292, 290], [346, 262], [360, 212]], 40, 32, '#f8fafc', { lado: 1 })}
+      <path d="M330,262 l12,-10" stroke="#9ca3af" stroke-width="5" stroke-linecap="round"/>
+      ${patita(362, 200, 22, 180, '#fb923c')}
       <!-- estrellitas -->
-      <path d="M30,60 l5,12 l12,5 l-12,5 l-5,12 l-5,-12 l-12,-5 l12,-5 Z M396,300 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z" fill="#fde047"/>`,
+      ${estrella(30, 60, 14)} ${estrella(396, 300, 10)} ${estrella(386, 110, 6, '#fff')}`,
     delante: `
       <!-- casco de cristal y cuello -->
-      <ellipse cx="210" cy="142" rx="176" ry="156" fill="url(#cristal)" stroke="#e5e7eb" stroke-width="10"/>
-      <ellipse cx="210" cy="142" rx="176" ry="156" fill="none" stroke="#151515" stroke-width="3"/>
-      <path d="M90,80 C110,44 150,22 196,16" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/>
-      <path d="M96,282 C130,306 290,306 324,282 L320,300 C286,322 134,322 100,300 Z" fill="#d1d5db" ${L}/>`,
+      <ellipse cx="210" cy="142" rx="178" ry="158" fill="url(#cristal)" stroke="#e5e7eb" stroke-width="10"/>
+      <ellipse cx="210" cy="142" rx="178" ry="158" fill="none" stroke="#151515" stroke-width="3"/>
+      <ellipse cx="210" cy="142" rx="166" ry="146" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/>
+      <path d="M86,86 C106,48 148,22 196,16" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".85"/><path d="M70,130 C72,116 76,104 82,96" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+      ${forma('M92,280 C130,308 290,308 328,280 L324,302 C290,326 130,326 96,302 Z', '#d1d5db', { sombra: 'M80,296 L340,296 L340,340 L80,340 Z', luz: 'M120,292 C180,300 240,300 300,292', anchoLuz: 5 })}
+      ${[120, 165, 210, 255, 300].map(x => `<circle cx="${x}" cy="${304 - Math.abs(x - 210) * .08}" r="4" fill="#9ca3af" stroke="#151515" stroke-width="2"/>`).join('')}`,
   },
   sirena: {
     color: `${PIEL}`,
     detras: `
       <!-- burbujas -->
-      <circle cx="44" cy="120" r="10" fill="#bae6fd" ${L4} opacity=".9"/><circle cx="30" cy="160" r="6" fill="#bae6fd" ${L4}/><circle cx="390" cy="90" r="8" fill="#bae6fd" ${L4}/>
-      <!-- cola -->
-      <path d="M150,330 C140,400 200,440 270,430 C320,424 346,396 350,370 L330,366 C320,392 290,404 256,400 C220,396 238,350 264,330 Z" fill="url(#turquesa)" ${L}/>
-      ${Array.from({ length: 12 }, (_, i) => { const x = 170 + (i % 4) * 26 + (Math.floor(i / 4) % 2) * 13, y = 350 + Math.floor(i / 4) * 24; return `<path d="M${x - 11},${y} q11,12 22,0" fill="none" stroke="#99f6e4" stroke-width="3" stroke-linecap="round"/>`; }).join('')}
-      <!-- aleta -->
-      <path d="M336,368 C350,330 392,318 404,334 C392,350 380,362 360,372 C384,378 400,398 396,420 C374,418 350,400 338,378 Z" fill="#2dd4bf" ${L}/>
-      <path d="M356,350 L388,334 M356,384 L384,410" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+      ${[[44, 120, 10], [30, 160, 6], [390, 90, 8], [60, 70, 5]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#bae6fd" opacity=".9" ${L4}/><circle cx="${x - r * .35}" cy="${y - r * .35}" r="${r * .3}" fill="#fff"/>`).join('')}
+      <!-- aleta caudal (detrás de la cola) -->
+      ${forma('M346,350 C352,318 386,300 408,312 C398,334 382,350 362,360 C390,364 408,386 406,410 C382,410 356,396 342,374 Z', '#2dd4bf', { sombra: 'M330,370 L420,370 L420,420 L330,420 Z', luz: 'M362,324 C376,316 390,316 398,320', anchoLuz: 5, dentro: '<path d="M352,352 L394,320 M352,364 L392,400 M356,358 L404,344 M350,370 L402,384" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>' })}
+      <!-- cola de escamas con brillo -->
+      ${forma('M136,338 C122,386 142,434 206,446 C270,458 326,440 350,398 C360,382 364,366 366,350 L340,340 C336,360 330,380 310,400 C282,428 232,422 212,398 C194,380 196,356 284,338 Z', '#2dd4bf', { sombra: 'M100,380 C160,440 260,450 330,420 L330,470 L100,470 Z M120,330 L160,330 C150,360 150,390 170,410 L120,410 Z', opSombra: .22, luz: 'M300,352 C312,372 308,392 294,408', anchoLuz: 8, dentro: '<path d="M100,330 L380,330 L380,460 L100,460 Z" fill="url(#escamas)" opacity=".75"/>' })}
       <!-- torso y brazos -->
-      <path d="M164,262 C186,250 236,250 258,262 C266,296 262,324 250,340 L172,340 C160,324 156,296 164,262 Z" fill="${PIEL}" ${L}/>
-      <path d="M176,270 C186,262 236,262 246,270" fill="none" stroke="${PIEL2}" stroke-width="10" stroke-linecap="round"/>
+      ${forma('M150,262 C178,246 242,246 270,262 C284,300 282,328 272,350 L148,350 C138,328 136,300 150,262 Z', PIEL, { luz: 'M262,290 C270,310 270,330 264,346', anchoLuz: 8 })}
+      <!-- cinturón de alga -->
+      ${forma('M136,332 C170,346 250,346 284,332 L288,350 C250,366 170,366 132,350 Z', '#eab308', { sombra: 'M120,348 L300,348 L300,380 L120,380 Z', luz: 'M150,340 C200,350 240,350 272,340', anchoLuz: 4, borde: L4 })}
       <!-- top de conchas -->
-      <path d="M172,304 C172,282 206,282 208,304 Z M214,304 C216,282 250,282 250,304 Z" fill="#f0abfc" ${L4}/>
-      <path d="M180,300 l9,-13 M190,302 l0,-16 M200,300 l-6,-13 M222,300 l9,-13 M232,302 l0,-16 M242,300 l-6,-13" stroke="#a21caf" stroke-width="2.5"/>
-      <path d="M168,336 C186,344 236,344 254,336" fill="none" stroke="#facc15" stroke-width="8" stroke-linecap="round"/>
-      ${pata(152, 318, 18, -20)} ${pata(270, 318, 18, 20)}
-      <circle cx="270" cy="300" r="11" fill="#fdf4ff" ${L4}/><circle cx="267" cy="297" r="3" fill="#fff"/>
-      <!-- collar de perlas (sobre el cuello) va delante -->
-      <!-- estrella de mar -->
-      <path d="M96,400 l8,-20 l8,20 l20,2 l-16,12 l6,20 l-18,-12 l-18,12 l6,-20 l-16,-12 Z" fill="#fb923c" ${L4}/>`,
+      ${[[190, 1], [230, -1]].map(([x, s]) => `<g transform="translate(${x},306) scale(${s},1)">${forma('M-20,0 C-22,-16 -10,-26 0,-26 C10,-26 22,-16 20,0 Z', '#f0abfc', { sombra: 'M-30,-6 L30,-6 L30,10 L-30,10 Z', opSombra: .18, luz: 'M-10,-14 C-6,-20 2,-22 8,-18', anchoLuz: 4, borde: L4 })}<path d="M-8,0 l-6,-14 M0,0 l0,-18 M8,0 l6,-14" stroke="#a21caf" stroke-width="2.5" stroke-linecap="round"/></g>`).join('')}
+      <path d="M174,306 C190,296 230,296 246,306" fill="none" stroke="#151515" stroke-width="3"/>
+      ${miembro([[150, 288], [112, 322], [96, 368]], 34, 26, PIEL)}
+      ${patita(92, 380, 20, 20)}
+      ${miembro([[270, 288], [310, 310], [338, 292]], 34, 26, PIEL, { lado: 1 })}
+      ${patita(348, 282, 20, 160)}
+      <!-- estrella de mar en la pata -->
+      <g transform="rotate(-20 360 266)">${forma('M360,236 l8,20 l22,2 l-17,13 l6,21 l-19,-12 l-19,12 l6,-21 l-17,-13 l22,-2 Z', '#fb923c', { sombra: 'M330,266 L400,266 L400,300 L330,300 Z', luz: 'M352,250 L362,248', anchoLuz: 4, borde: L4, dentro: '<circle cx="360" cy="262" r="2" fill="#c2410c"/><circle cx="360" cy="250" r="1.6" fill="#c2410c"/><circle cx="370" cy="270" r="1.6" fill="#c2410c"/><circle cx="350" cy="270" r="1.6" fill="#c2410c"/>' })}</g>`,
   },
   superheroina: {
     color: `#2563eb`,
     detras: `
-      <!-- capa -->
-      <path d="M128,258 C90,330 50,400 30,450 C80,436 110,452 150,440 C190,452 230,440 270,452 C310,440 350,456 400,440 C380,390 340,320 292,258 Z" fill="url(#rojo)" ${L}/>
-      <path d="M140,300 C110,370 90,410 80,440 M210,300 L208,446 M280,300 C310,370 330,410 350,440" fill="none" stroke="#9f1239" stroke-width="3" opacity=".6"/>
-      <!-- brazo en alto y otro en la cadera -->
-      <path d="M290,276 C326,250 346,214 352,174" fill="none" stroke="#151515" stroke-width="38" stroke-linecap="round"/>
-      <path d="M290,276 C326,250 346,214 352,174" fill="none" stroke="#2563eb" stroke-width="26" stroke-linecap="round"/>
-      ${pata(352, 158, 24, 0)}
-      <path d="M134,282 C110,306 112,334 138,344" fill="none" stroke="#151515" stroke-width="38" stroke-linecap="round"/>
-      <path d="M134,282 C110,306 112,334 138,344" fill="none" stroke="#2563eb" stroke-width="26" stroke-linecap="round"/>
-      <!-- traje -->
-      <path d="M134,262 C164,246 256,246 286,262 C298,320 292,370 280,410 L140,410 C128,370 122,320 134,262 Z" fill="url(#azul)" ${L}/>
-      <path d="M210,286 L246,306 L238,350 L210,370 L182,350 L174,306 Z" fill="#facc15" ${L4}/>
-      <text x="210" y="344" font-family="Arial Black, Arial, sans-serif" font-size="34" font-weight="900" fill="#dc2626" text-anchor="middle">B</text>
-      <rect x="138" y="378" width="144" height="16" rx="6" fill="#facc15" ${L4}/>
-      <!-- piernas y botas -->
-      <path d="M176,404 L172,430 M244,404 L248,430" stroke="#151515" stroke-width="38" stroke-linecap="round"/>
-      <path d="M176,404 L172,430 M244,404 L248,430" stroke="#2563eb" stroke-width="26" stroke-linecap="round"/>
-      <g fill="#dc2626" ${L4}><path d="M150,424 h44 v18 c0,8 -6,12 -14,12 h-30 c-8,0 -10,-8 -6,-14 Z"/><path d="M226,424 h44 l6,16 c2,8 -2,14 -10,14 h-30 c-8,0 -10,-6 -10,-12 Z"/></g>`,
+      <!-- capa con pliegues -->
+      ${forma('M124,258 C86,330 48,400 28,452 C78,436 110,454 150,440 C190,454 230,440 270,452 C310,440 352,458 402,440 C382,390 342,320 296,258 Z', '#dc2626', { sombra: 'M60,250 L150,250 C120,320 100,380 90,460 L20,460 Z M250,300 C290,380 330,420 400,460 L420,460 L420,300 Z', opSombra: .22, luz: 'M300,300 C330,350 350,390 366,430', anchoLuz: 7, dentro: '<path d="M150,290 C116,370 96,420 86,446 M210,300 L208,446 M274,296 C306,370 330,420 346,446" fill="none" stroke="#9f1239" stroke-width="3" opacity=".6"/>' })}
+      <!-- piernas, botas -->
+      ${piernas('#2563eb')}
+      ${[[166, 1], [254, -1]].map(([x, s]) => `<g transform="translate(${x},440) scale(${s},1)">${forma('M-24,-18 C-24,-26 -12,-28 0,-28 C12,-28 24,-26 24,-18 L28,8 C30,16 24,20 16,20 L-20,20 C-28,20 -30,14 -28,8 Z', '#dc2626', { sombra: 'M-40,0 L40,0 L40,30 L-40,30 Z', luz: 'M-12,-20 C-4,-22 6,-22 14,-20', anchoLuz: 6, borde: L4 })}<path d="M-26,-18 C-10,-10 12,-10 26,-18" fill="none" stroke="#fde047" stroke-width="4"/></g>`).join('')}
+      <!-- traje con emblema y cinturón -->
+      ${forma(TORSO, '#2563eb', { sombra: TORSO_SOMBRA, luz: TORSO_LUZ, anchoLuz: 10 })}
+      ${forma('M210,300 L250,322 L242,366 L210,386 L178,366 L170,322 Z', '#facc15', { sombra: 'M160,340 L260,340 L260,400 L160,400 Z', luz: 'M186,322 L210,310', anchoLuz: 5, borde: L4 })}
+      <text x="210" y="360" font-family="Arial Black, Arial, sans-serif" font-size="34" font-weight="900" fill="#dc2626" text-anchor="middle">B</text>
+      ${forma('M126,394 L294,394 L292,412 L128,412 Z', '#facc15', { sombra: 'M100,404 L320,404 L320,420 L100,420 Z', borde: L4 })}
+      <rect x="196" y="392" width="28" height="22" rx="4" fill="#fde68a" ${L4}/>
+      <!-- brazo en la cadera y brazo en alto, guantes rojos -->
+      ${miembro([[130, 292], [96, 340], [132, 370]], 38, 30, '#2563eb')}
+      ${patita(136, 376, 20, -70, '#dc2626')}
+      ${miembro([[292, 288], [338, 240], [350, 186]], 38, 30, '#2563eb', { lado: 1 })}
+      <path d="M322,254 l16,12" stroke="#dc2626" stroke-width="8" stroke-linecap="round"/>
+      ${patita(352, 172, 24, 180, '#dc2626')}`,
     delante: `
       <!-- antifaz -->
-      <path fill-rule="evenodd" d="M172,92 C190,66 250,72 262,86 C276,72 330,64 344,86 C350,104 338,122 316,122 C296,122 278,110 262,104 C246,112 226,124 204,124 C182,122 166,110 172,92 Z M219,96 m-17,0 a17,14 0 1,0 34,0 a17,14 0 1,0 -34,0 Z M307,90 m-16,0 a16,13 0 1,0 32,0 a16,13 0 1,0 -32,0 Z" fill="#dc2626" ${L4}/>`,
+      ${forma('M172,92 C190,66 250,72 262,86 C276,72 330,64 344,86 C350,104 338,122 316,122 C296,122 278,110 262,104 C246,112 226,124 204,124 C182,122 166,110 172,92 Z M219,96 m-17,0 a17,14 0 1,0 34,0 a17,14 0 1,0 -34,0 Z M307,90 m-16,0 a16,13 0 1,0 32,0 a16,13 0 1,0 -32,0 Z', '#dc2626', { sombra: 'M160,104 L360,96 L360,130 L160,130 Z', luz: 'M186,80 C200,72 220,72 236,78 M276,76 C292,70 314,70 330,78', anchoLuz: 4, borde: L4 }).replace('<path d=', '<path fill-rule="evenodd" d=').replace('<clipPath', '<clipPath clip-rule="evenodd"')}`,
   },
 
   axolote: {
     color: `#f9a8d4`,
     pelo: `
-      <!-- branquias de axolote a los lados -->
-      ${[0, 1, 2].map(k => { const y = 96 + k * 42; return `<path d="M108,${y + 14} C80,${y} 56,${y + 8} 30,${y - 10 + k * 6}" fill="none" stroke="#151515" stroke-width="20" stroke-linecap="round"/><path d="M108,${y + 14} C80,${y} 56,${y + 8} 30,${y - 10 + k * 6}" fill="none" stroke="#f472b6" stroke-width="10" stroke-linecap="round"/>${[[82, y + 4], [62, y + 4], [44, y - 2 + k * 3]].map(([x, yy]) => `<circle cx="${x}" cy="${yy - 9}" r="7" fill="#ec4899" ${L4}/><circle cx="${x + 4}" cy="${yy + 9}" r="6" fill="#ec4899" ${L4}/>`).join('')}`; }).join('')}
-      ${[0, 1, 2].map(k => { const y = 36 + k * 38; return `<path d="M330,${y + 16} C356,${y} 378,${y + 6} 404,${y - 8 + k * 6}" fill="none" stroke="#151515" stroke-width="20" stroke-linecap="round"/><path d="M330,${y + 16} C356,${y} 378,${y + 6} 404,${y - 8 + k * 6}" fill="none" stroke="#f472b6" stroke-width="10" stroke-linecap="round"/>${[[356, y + 6], [376, y + 6], [394, y]].map(([x, yy]) => `<circle cx="${x}" cy="${yy - 9}" r="7" fill="#ec4899" ${L4}/><circle cx="${x - 4}" cy="${yy + 9}" r="6" fill="#ec4899" ${L4}/>`).join('')}`; }).join('')}
-`,
+      <!-- branquias a los lados, plumosas -->
+      ${[0, 1, 2].map(k => { const y = 100 + k * 40, p = [[110, y + 14], [78, y + 2], [52, y + 4 + k * 4], [28, y - 8 + k * 8]]; return [[82, 2], [62, 4], [44, k * 3 - 2], [34, k * 6 - 8]].map(([x, dy]) => `<circle cx="${x}" cy="${y + dy - 10}" r="7" fill="#ec4899" ${L4}/><circle cx="${x + 3}" cy="${y + dy + 10}" r="6" fill="#ec4899" ${L4}/>`).join('') + miembro(p, 14, 8, '#f472b6', { lado: 1 }); }).join('')}
+      ${[0, 1, 2].map(k => { const y = 40 + k * 38, p = [[328, y + 16], [358, y + 4], [382, y + 2 + k * 4], [404, y - 10 + k * 8]]; return [[356, 4], [376, 4], [392, k * 3 - 2], [402, k * 6 - 8]].map(([x, dy]) => `<circle cx="${x}" cy="${y + dy - 10}" r="7" fill="#ec4899" ${L4}/><circle cx="${x - 3}" cy="${y + dy + 10}" r="6" fill="#ec4899" ${L4}/>`).join('') + miembro(p, 14, 8, '#f472b6', { lado: 1 }); }).join('')}`,
     detras: `
-      <!-- cola con aleta -->
-      <path d="M270,410 C330,440 392,420 404,360 C410,330 396,316 384,322 C380,360 340,392 290,380 Z" fill="#fbcfe8" ${L}/>
-      <path d="M268,404 C320,424 372,404 388,350" fill="none" stroke="url(#rosa)" stroke-width="26" stroke-linecap="round"/>
-      <!-- patitas con cuatro deditos -->
-      ${[[132, 330, -1], [288, 330, 1], [150, 424, -1], [270, 424, 1]].map(([x, y, s]) => `<path d="M${x},${y} l${s * 26},${10}" stroke="#151515" stroke-width="26" stroke-linecap="round"/><path d="M${x},${y} l${s * 26},${10}" stroke="#f9a8d4" stroke-width="15" stroke-linecap="round"/>${[-12, -4, 4, 12].map(d => `<circle cx="${x + s * 40}" cy="${y + 10 + d}" r="5" fill="#f9a8d4" ${L4}/>`).join('')}`).join('')}
-      <!-- cuerpo -->
-      <ellipse cx="210" cy="356" rx="100" ry="94" fill="url(#rosa)" ${L}/>
-      <ellipse cx="216" cy="380" rx="60" ry="60" fill="#fdf2f8"/>
-      <circle cx="150" cy="350" r="4" fill="#db2777"/><circle cx="268" cy="356" r="4" fill="#db2777"/><circle cx="160" cy="396" r="3" fill="#db2777"/><circle cx="262" cy="404" r="3" fill="#db2777"/>
-      <path d="M24,300 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z" fill="#fde047"/>`,
+      ${sentada('#f9a8d4', {
+        barriga: '#fdf2f8',
+        cola: forma('M270,402 C320,440 388,428 404,370 C412,340 404,318 390,316 C390,350 350,392 296,384 Z', '#fbcfe8', { sombra: 'M260,400 L420,400 L420,460 L260,460 Z', opSombra: .12, luz: 'M330,420 C360,420 384,400 394,370', anchoLuz: 5, borde: 'stroke="#151515" stroke-width="4" stroke-linejoin="round"' }) + miembro([[266, 398], [320, 418], [372, 392], [388, 350]], 36, 12, '#f9a8d4', { lado: -1 }),
+        pies: [[114, 442, -1], [306, 442, 1]].map(([x, y, s]) => `<g transform="translate(${x},${y})">${[-15, -5, 5, 15].map(d => miembro([[0, 0], [s * 24, d]], 12, 9, '#f9a8d4', { luz: false })).join('')}<circle r="18" fill="#f9a8d4"/><circle r="18" fill="none" ${L}/><ellipse cx="-4" cy="-6" rx="7" ry="3.5" fill="#fff" opacity=".45"/></g>`).join(''),
+        manos: [[150, 404, -1], [270, 404, 1]].map(([x, y, s]) => `<g transform="translate(${x},${y})">${[-15, -5, 5, 15].map(d => miembro([[0, 0], [d * .8, 24]], 11, 8, '#f9a8d4', { luz: false })).join('')}<circle r="17" fill="#f9a8d4"/><circle r="17" fill="none" ${L}/><ellipse cx="-4" cy="-6" rx="7" ry="3.5" fill="#fff" opacity=".45"/></g>`).join(''),
+        dentro: '<circle cx="146" cy="326" r="4" fill="#db2777"/><circle cx="276" cy="330" r="4" fill="#db2777"/><circle cx="130" cy="366" r="3" fill="#db2777"/><circle cx="296" cy="372" r="3" fill="#db2777"/>' })}
+      ${estrella(24, 300, 10)}`,
   },
   reno: {
     color: `#a8692e`,
     pelo: `
-      <!-- cuernos -->
-      ${[`M152,42 C134,6 116,-18 100,-44 M130,4 L98,0 M114,-20 L128,-46`, `M292,34 C312,-2 330,-20 344,-44 M314,0 L344,-6 M328,-20 L314,-46`].map(d => `<path d="${d}" fill="none" stroke="#151515" stroke-width="20" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#a16207" stroke-width="10" stroke-linecap="round"/>`).join('')}
-`,
+      <!-- cuernos con volumen -->
+      ${[[[152, 44], [134, 6], [118, -24], [100, -48]], [[292, 36], [312, -2], [330, -24], [346, -48]]].map(p => miembro(p, 22, 12, '#b07a3a', { lado: p[0][0] < 210 ? 1 : -1 })).join('')}
+      ${[[[132, 6], [110, -4], [92, 0]], [[118, -22], [122, -40], [130, -52]], [[314, -2], [336, -10], [354, -4]], [[328, -22], [322, -40], [314, -52]]].map(p => miembro(p, 14, 8, '#b07a3a')).join('')}`,
     arriba: 50,
     detras: `
-      <!-- cuerpo de reno -->
-      <path d="M170,400 L166,440 M250,400 L254,440" stroke="#151515" stroke-width="34" stroke-linecap="round"/>
-      <path d="M170,400 L166,440 M250,400 L254,440" stroke="#9a5b23" stroke-width="22" stroke-linecap="round"/>
-      <g fill="#3f2a14" ${L4}><path d="M150,436 h32 v14 h-32 Z"/><path d="M238,436 h32 v14 h-32 Z"/></g>
-      <path d="M166,437 v13 M254,437 v13" stroke="#151515" stroke-width="3"/>
-      <ellipse cx="300" cy="352" rx="14" ry="10" fill="#fff" ${L4}/>
-      <ellipse cx="210" cy="350" rx="102" ry="96" fill="url(#marron)" ${L}/>
-      <ellipse cx="216" cy="374" rx="60" ry="62" fill="#fdf0d5" opacity=".95"/>
+      ${sentada('#a8692e', {
+        barriga: '#fdf0d5',
+        cola: forma('M286,372 C306,352 332,356 334,378 C334,396 314,404 300,394 Z', '#fdf0d5', { sombra: 'M280,386 L340,386 L340,410 L280,410 Z', opSombra: .15, borde: L4 }),
+        pies: [[114, 442, -1], [306, 442, 1]].map(([x, y, s]) => `<g transform="translate(${x},${y})">${forma('M-26,-10 C-26,-20 -14,-24 0,-24 C14,-24 26,-20 26,-10 L26,6 C26,16 14,20 0,20 C-14,20 -26,16 -26,6 Z', '#3f2a14', { sombra: 'M-30,2 L30,2 L30,30 L-30,30 Z', luz: 'M-14,-16 C-6,-18 6,-18 14,-16', anchoLuz: 5, colorLuz: '#a16207', opLuz: .8, borde: L4 })}<path d="M0,-22 L0,16" stroke="#151515" stroke-width="3"/></g>`).join(''),
+        manos: [[150, 404, -1], [270, 404, 1]].map(([x, y, s]) => `<g transform="translate(${x},${y})">${forma('M-20,-10 C-20,-18 -10,-22 0,-22 C10,-22 20,-18 20,-10 L20,6 C20,14 10,18 0,18 C-10,18 -20,14 -20,6 Z', '#3f2a14', { sombra: 'M-30,2 L30,2 L30,30 L-30,30 Z', luz: 'M-10,-14 C-4,-16 4,-16 10,-14', anchoLuz: 4, colorLuz: '#a16207', opLuz: .8, borde: L4 })}<path d="M0,-20 L0,14" stroke="#151515" stroke-width="3"/></g>`).join('') })}
       <!-- collar con cascabel -->
-      <path d="M128,292 C170,316 250,316 294,292" fill="none" stroke="#151515" stroke-width="20" stroke-linecap="round"/>
-      <path d="M128,292 C170,316 250,316 294,292" fill="none" stroke="#dc2626" stroke-width="12" stroke-linecap="round"/>
-      <circle cx="210" cy="322" r="15" fill="url(#oro)" ${L4}/><path d="M200,324 h20 M210,324 v8" stroke="#151515" stroke-width="3"/>
-      <path d="M30,120 l5,11 l11,5 l-11,5 l-5,11 l-5,-11 l-11,-5 l11,-5 Z M392,250 l4,8 l8,4 l-8,4 l-4,8 l-4,-8 l-8,-4 l8,-4 Z" fill="#fde047"/>`,
+      ${forma('M118,284 C160,316 260,316 302,284 L310,302 C260,338 160,338 110,302 Z', '#dc2626', { sombra: 'M100,300 L320,300 L320,350 L100,350 Z', luz: 'M140,296 C180,312 240,312 280,296', anchoLuz: 5, borde: L4 })}
+      <circle cx="210" cy="334" r="17" fill="#f59e0b" ${L4}/><circle cx="210" cy="334" r="17" fill="none" stroke="#b45309" stroke-width="3" stroke-dasharray="4 50" transform="rotate(120 210 334)"/><path d="M198,338 h24 M210,338 v9" stroke="#151515" stroke-width="3" stroke-linecap="round"/><circle cx="204" cy="328" r="4" fill="#fde68a"/>
+      ${estrella(30, 120, 14)} ${estrella(392, 250, 9)}`,
     delante: `
-      <circle cx="320" cy="154" r="42" fill="#f87171" opacity=".22"/>
+      <circle cx="320" cy="154" r="46" fill="url(#halo)"/>
       <circle cx="320" cy="154" r="27" fill="url(#naricita)" ${L4}/>
       <ellipse cx="311" cy="145" rx="8" ry="5.5" fill="#fff" opacity=".85"/>`,
   },
   unicornio: {
     color: `#fdfbff`,
     pelo: `
-      <!-- crin arcoíris: primero todos los contornos, luego los colores (franjas pegadas, sin rayas negras entre ellas) -->
-      ${(() => { const cs = ['#fda4af', '#fdba74', '#fde68a', '#86efac', '#93c5fd', '#c4b5fd']; const d = i => `M${206 - i * 15},${-26 + i * 7} C${128 - i * 12},${8 + i * 5} ${94 - i * 10},${78 + i * 5} ${104 - i * 10},${150 + i * 4} C${112 - i * 10},${200} ${84 - i * 9},${236} ${60 - i * 7},${268}`;
-        return cs.map((c, i) => `<path d="${d(i)}" fill="none" stroke="#151515" stroke-width="26" stroke-linecap="round"/>`).join('') + cs.map((c, i) => `<path d="${d(i)}" fill="none" stroke="${c}" stroke-width="17" stroke-linecap="round"/>`).join(''); })()}
-`,
+      <!-- crin arcoíris en cinta ondulada, acabada en punta -->
+      ${cinta([[196, -10], [120, 30], [84, 110], [96, 190], [60, 262]], 92, 10, ['#fda4af', '#fdba74', '#fde68a', '#86efac', '#93c5fd', '#c4b5fd'])}
+      ${cinta([[206, -22], [150, 0], [110, 56], [116, 120]], 56, 8, ['#fda4af', '#fdba74', '#fde68a', '#86efac', '#93c5fd', '#c4b5fd'])}`,
     arriba: 50,
     detras: `
-      <!-- cola arcoíris -->
-      ${(() => { const cs = ['#c4b5fd', '#93c5fd', '#86efac', '#fde68a', '#fdba74', '#fda4af']; const d = i => `M288,${400 + i * 5} C340,${418 + i * 5} ${396 - i * 7},${392} ${398 - i * 6},${326 + i * 9}`;
-        return cs.map((c, i) => `<path d="${d(i)}" fill="none" stroke="#151515" stroke-width="20" stroke-linecap="round"/>`).join('') + cs.map((c, i) => `<path d="${d(i)}" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round"/>`).join(''); })()}
-      <!-- cuerpo de poni -->
-      <path d="M170,400 L166,440 M250,400 L254,440" stroke="#151515" stroke-width="34" stroke-linecap="round"/>
-      <path d="M170,400 L166,440 M250,400 L254,440" stroke="#f8fafc" stroke-width="22" stroke-linecap="round"/>
-      <g fill="#c4b5fd" ${L4}><path d="M150,434 h32 v16 h-32 Z"/><path d="M238,434 h32 v16 h-32 Z"/></g>
-      <ellipse cx="210" cy="350" rx="102" ry="96" fill="#fdfbff" ${L}/>
-      <ellipse cx="236" cy="390" rx="40" ry="26" fill="#ede9fe" opacity=".9"/>
-      <path d="M190,350 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z" fill="#f9a8d4"/>
-      <path d="M20,40 l5,11 l11,5 l-11,5 l-5,11 l-5,-11 l-11,-5 l11,-5 Z M398,200 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z M40,380 l3,7 l7,3 l-7,3 l-3,7 l-3,-7 l-7,-3 l7,-3 Z" fill="#fde047"/>`,
+      ${sentada('#fdfbff', {
+        barriga: '#f3e8ff',
+        cola: cinta([[280, 390], [340, 420], [396, 380], [400, 320]], 56, 8, ['#c4b5fd', '#93c5fd', '#86efac', '#fde68a', '#fdba74', '#fda4af']),
+        pies: [[114, 442], [306, 442]].map(([x, y]) => `<g transform="translate(${x},${y})">${forma('M-26,-10 C-26,-20 -14,-24 0,-24 C14,-24 26,-20 26,-10 L26,6 C26,16 14,20 0,20 C-14,20 -26,16 -26,6 Z', '#c4b5fd', { sombra: 'M-30,2 L30,2 L30,30 L-30,30 Z', luz: 'M-14,-16 C-6,-18 6,-18 14,-16', anchoLuz: 5, borde: L4 })}</g>`).join(''),
+        manos: [[150, 404], [270, 404]].map(([x, y]) => `<g transform="translate(${x},${y})">${forma('M-20,-10 C-20,-18 -10,-22 0,-22 C10,-22 20,-18 20,-10 L20,6 C20,14 10,18 0,18 C-10,18 -20,14 -20,6 Z', '#c4b5fd', { sombra: 'M-30,2 L30,2 L30,30 L-30,30 Z', luz: 'M-10,-14 C-4,-16 4,-16 10,-14', anchoLuz: 4, borde: L4 })}</g>`).join(''),
+        dentro: estrella(300, 352, 11, '#f9a8d4') + estrella(288, 384, 6, '#f9a8d4') })}
+      ${estrella(20, 40, 12)} ${estrella(398, 200, 9)} ${estrella(40, 380, 7)}`,
     delante: `
-      <!-- cuerno dorado -->
-      <path d="M226,46 L250,-44 L262,40 C252,46 236,48 226,46 Z" fill="url(#oro)" ${L4}/>
-      <path d="M232,22 C244,26 252,24 258,18 M238,0 C246,4 252,2 256,-2 M242,-20 C248,-17 252,-18 254,-22" fill="none" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
-      <path d="M272,-30 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z" fill="#fff"/>`,
+      <!-- cuerno dorado con espiral -->
+      ${forma('M226,46 L250,-48 L262,40 C252,46 236,48 226,46 Z', '#f59e0b', { sombra: 'M220,-60 L246,-60 L236,60 L220,60 Z', opSombra: .25, luz: 'M250,-36 L258,30', anchoLuz: 4, borde: L4, dentro: '<path d="M230,24 C244,28 254,26 260,20 M236,2 C246,6 254,4 258,0 M240,-18 C248,-15 252,-16 256,-20 M244,-34 C250,-32 252,-33 254,-36" fill="none" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>' })}
+      ${estrella(274, -34, 8, '#fff')} ${estrella(216, -20, 5, '#fff')}`,
   },
   chef: {
     color: `#f1f5f9`,
     arriba: 50,
     detras: `
       <!-- sartén con croqueta volando -->
-      <path d="M318,300 L360,300" stroke="#151515" stroke-width="22" stroke-linecap="round"/><path d="M318,300 L360,300" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
-      <rect x="330" y="292" width="58" height="12" rx="6" fill="#78350f" ${L4} transform="rotate(-18 360 298)"/>
-      <ellipse cx="392" cy="270" rx="26" ry="12" fill="#374151" ${L4} transform="rotate(-18 392 270)"/>
-      <ellipse cx="388" cy="196" rx="20" ry="12" fill="url(#croqueta)" ${L4} transform="rotate(30 388 196)"/>
+      ${miembro([[292, 292], [338, 300], [360, 290]], 36, 28, '#f8fafc', { lado: 1 })}
+      <g transform="rotate(-18 372 284)">${forma('M358,278 h54 a6,6 0 0 1 6,6 v2 a6,6 0 0 1 -6,6 h-54 Z', '#78350f', { sombra: 'M350,284 L420,284 L420,300 L350,300 Z', luz: 'M364,282 h40', anchoLuz: 3, borde: L4 })}</g>
+      <g transform="rotate(-18 398 266)">${forma('M366,262 C366,250 430,250 430,262 C430,272 418,278 398,278 C378,278 366,272 366,262 Z', '#374151', { sombra: 'M360,266 L440,266 L440,290 L360,290 Z', opSombra: .4, luz: 'M376,258 C388,254 408,254 420,258', anchoLuz: 4, borde: L4 })}<ellipse cx="398" cy="262" rx="26" ry="6" fill="#1f2937"/></g>
+      ${croqueta(390, 196, 28, 22)}
       <path d="M368,226 q-4,-10 0,-18 M402,230 q6,-10 2,-20" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-      ${pata(312, 300, 18, 0)}
+      ${patita(364, 288, 20, 180)}
       <!-- pantalón de cuadros y zuecos -->
-      <path d="M150,396 L270,396 L276,432 L216,434 L210,420 L204,434 L144,432 Z" fill="url(#cuadros)" ${L}/>
-      <g fill="#f8fafc" ${L4}><ellipse cx="174" cy="444" rx="26" ry="11"/><ellipse cx="246" cy="444" rx="26" ry="11"/></g>
+      ${piernas('#1f2937')}
+      ${[[166, 1], [254, -1]].map(([x, s]) => `<g transform="translate(${x},444) scale(${s},1)">${forma('M-26,-8 C-26,-18 -8,-20 6,-18 C22,-14 32,-6 32,4 L32,10 C32,14 28,16 22,16 L-22,16 C-28,16 -30,8 -28,2 Z', '#f8fafc', { sombra: 'M-34,2 L40,2 L40,24 L-34,24 Z', luz: 'M-16,-12 C-6,-14 4,-14 12,-11', anchoLuz: 5, borde: L4 })}<path d="M-28,8 C-10,12 18,12 32,8" fill="none" stroke="#9ca3af" stroke-width="3"/></g>`).join('')}
+      ${forma('M148,396 L272,396 L280,436 L218,438 L210,422 L202,438 L140,436 Z', '#f8fafc', { sombra: 'M120,414 L300,414 L300,450 L120,450 Z', opSombra: .25, dentro: '<path d="M120,380 L300,380 L300,450 L120,450 Z" fill="url(#cuadros)"/>' })}
       <!-- chaqueta de cocinera cruzada -->
-      <path d="M118,262 C160,240 260,240 302,262 C314,320 306,370 290,404 L130,404 C114,370 106,320 118,262 Z" fill="url(#toga)" ${L}/>
-      <path d="M150,262 L250,400" stroke="#cbd5e1" stroke-width="3"/>
-      ${[300, 330, 360].map(y => `<circle cx="${190 + (y - 300) / 4}" cy="${y}" r="5" fill="#94a3b8" ${L4}/><circle cx="${238 + (y - 300) / 4}" cy="${y}" r="5" fill="#94a3b8" ${L4}/>`).join('')}
-      <path d="M118,280 C96,310 92,340 104,366" fill="none" stroke="#151515" stroke-width="36" stroke-linecap="round"/><path d="M118,280 C96,310 92,340 104,366" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round"/>
-      ${pata(108, 372, 18, 0)}
-      <!-- pañuelo rojo -->
-      <path d="M160,272 L260,272 L214,316 Z" fill="#dc2626" ${L4}/>`,
+      ${forma(TORSO, '#f8fafc', { sombra: TORSO_SOMBRA, luz: TORSO_LUZ, anchoLuz: 10, dentro: '<path d="M156,262 L252,404" stroke="#cbd5e1" stroke-width="3"/><path d="M126,300 C150,306 170,304 180,296" fill="none" stroke="#cbd5e1" stroke-width="3"/>' })}
+      ${[310, 340, 370].map(y => `<circle cx="${190 + (y - 300) / 4}" cy="${y}" r="6" fill="#cbd5e1" ${L4}/><circle cx="${188 + (y - 300) / 4}" cy="${y - 2}" r="2" fill="#fff"/><circle cx="${238 + (y - 300) / 4}" cy="${y}" r="6" fill="#cbd5e1" ${L4}/><circle cx="${236 + (y - 300) / 4}" cy="${y - 2}" r="2" fill="#fff"/>`).join('')}
+      <!-- brazo izquierdo con cuchara de palo -->
+      ${miembro([[128, 290], [100, 330], [112, 372]], 36, 28, '#f8fafc')}
+      <g transform="rotate(-30 112 372)">${forma('M106,306 h12 v70 h-12 Z', '#b45309', { sombra: 'M100,300 L108,300 L108,400 L100,400 Z', borde: L4 })}${forma('M112,276 C128,276 130,312 112,312 C94,312 96,276 112,276 Z', '#d97706', { sombra: 'M90,296 L140,296 L140,320 L90,320 Z', luz: 'M106,284 C112,282 118,284 120,290', anchoLuz: 4, borde: L4 })}</g>
+      ${patita(112, 380, 20, 0)}
+      <!-- pañuelo rojo anudado -->
+      ${forma('M152,266 L268,266 L216,322 Z', '#dc2626', { sombra: 'M140,280 L280,280 L280,340 L140,340 Z', luz: 'M170,272 L250,272', anchoLuz: 4, borde: L4 })}
+      <circle cx="210" cy="276" r="8" fill="#b91c1c" ${L4}/>`,
     delante: `
-      <!-- gorro de chef -->
-      <circle cx="150" cy="-6" r="30" fill="#fff" ${L4}/><circle cx="198" cy="-30" r="36" fill="#fff" ${L4}/><circle cx="254" cy="-28" r="34" fill="#fff" ${L4}/><circle cx="302" cy="-2" r="28" fill="#fff" ${L4}/>
-      <ellipse cx="226" cy="-8" rx="80" ry="28" fill="#fff"/>
-      <path d="M124,46 C170,28 270,18 320,32 L322,2 C270,-12 170,-6 124,12 Z" fill="#fff" ${L4}/>
+      <!-- gorro de chef con volumen -->
+      ${[[150, -2, 32], [198, -30, 38], [254, -28, 36], [302, 0, 30]].map(([x, y, r]) => forma(`M${x - r},${y} a${r},${r} 0 1 1 ${2 * r},0 a${r},${r} 0 1 1 ${-2 * r},0 Z`, '#fff', { sombra: `M${x - r - 10},${y + r * .3} L${x + r + 10},${y + r * .3} L${x + r + 10},${y + r + 10} L${x - r - 10},${y + r + 10} Z`, opSombra: .14, luz: `M${x - r * .5},${y - r * .6} C${x - r * .2},${y - r * .78} ${x + r * .2},${y - r * .78} ${x + r * .5},${y - r * .6}`, anchoLuz: 6, borde: L4 })).join('')}
+      <ellipse cx="226" cy="-4" rx="84" ry="30" fill="#fff"/>
+      ${forma('M124,46 C170,28 270,18 320,32 L322,2 C270,-12 170,-6 124,12 Z', '#f8fafc', { sombra: 'M110,30 L330,20 L330,60 L110,60 Z', opSombra: .14, luz: 'M140,16 C190,2 260,-2 300,6', anchoLuz: 5, borde: L4 })}
       <path d="M134,30 C180,16 266,10 314,20" fill="none" stroke="#e5e7eb" stroke-width="4"/>`,
   },
   pirata: {
     color: `#1f2937`,
     arriba: 50,
     detras: `
-      <!-- sable -->
-      <path d="M348,236 C376,206 394,170 398,126 C384,160 364,190 336,222 Z" fill="#e5e7eb" ${L4}/>
-      <rect x="326" y="226" width="34" height="10" rx="4" fill="#f59e0b" ${L4} transform="rotate(-40 343 231)"/>
-      <path d="M290,280 C318,268 334,252 344,238" fill="none" stroke="#151515" stroke-width="36" stroke-linecap="round"/><path d="M290,280 C318,268 334,252 344,238" fill="none" stroke="url(#rayas)" stroke-width="24" stroke-linecap="round"/>
-      ${pata(346, 236, 18, -20)}
-      <!-- piernas: una de madera -->
-      <path d="M170,400 L166,438" stroke="#151515" stroke-width="34" stroke-linecap="round"/><path d="M170,400 L166,438" stroke="#7c2d12" stroke-width="22" stroke-linecap="round"/>
-      <rect x="146" y="432" width="40" height="18" rx="8" fill="#1f2937" ${L4}/>
-      <path d="M248,404 L252,452" stroke="#151515" stroke-width="18" stroke-linecap="round"/><path d="M248,404 L252,452" stroke="#d97706" stroke-width="10" stroke-linecap="round"/>
+      <!-- sable con guarda -->
+      ${forma('M352,238 C382,206 398,166 400,120 C386,158 366,192 340,222 Z', '#e5e7eb', { sombra: 'M330,200 L420,200 L420,260 L330,260 Z', opSombra: .2, luz: 'M366,196 C380,178 390,158 394,136', anchoLuz: 3, borde: L4 })}
+      <g transform="rotate(-42 346 236)">${forma('M324,230 h44 a6,6 0 0 1 6,6 v2 a6,6 0 0 1 -6,6 h-44 Z', '#f59e0b', { sombra: 'M320,236 L380,236 L380,250 L320,250 Z', borde: L4 })}</g>
+      ${miembro([[292, 290], [334, 282], [350, 248]], 36, 28, '#f1f5f9', { lado: 1, dentro: '<path d="M300,276 l34,-6 M300,296 l40,-8 M332,250 l20,-4" stroke="#dc2626" stroke-width="9"/>' })}
+      ${patita(352, 240, 19, 170)}
+      <!-- piernas: una de madera, otra con bota -->
+      ${miembro([[176, 398], [172, 434]], 38, 32, '#7c2d12')}
+      <g transform="translate(166,444)">${forma('M-26,-10 C-26,-20 -12,-24 0,-24 C14,-24 26,-20 26,-10 L34,8 C36,16 30,20 22,20 L-22,20 C-30,20 -32,14 -30,8 Z', '#1f2937', { sombra: 'M-40,0 L40,0 L40,30 L-40,30 Z', opSombra: .35, luz: 'M-12,-16 C-4,-18 6,-18 14,-16', anchoLuz: 5, borde: L4 })}<path d="M-28,-8 C-10,-2 12,-2 28,-8" fill="none" stroke="#78350f" stroke-width="4"/><path d="M-30,10 C-10,14 14,14 32,10" fill="none" stroke="#4b5563" stroke-width="3"/></g>
+      ${miembro([[246, 400], [250, 452]], 20, 14, '#b45309', { dentro: '<path d="M244,410 l0,36 M252,414 l0,30" stroke="#78350f" stroke-width="2" opacity=".7"/>' })}
+      <path d="M232,404 L262,404" stroke="#151515" stroke-width="5" stroke-linecap="round"/>
       <!-- camiseta de rayas, chaleco y fajín -->
-      <path d="M118,262 C160,240 260,240 302,262 C314,320 306,370 292,404 L128,404 C114,370 106,320 118,262 Z" fill="url(#rayas)" ${L}/>
-      <path d="M118,262 C130,320 136,370 140,404 L176,404 C170,340 164,300 162,252 Z M302,262 C290,320 284,370 280,404 L244,404 C250,340 256,300 258,252 Z" fill="#1f2937" ${L4}/>
-      <path d="M130,372 C170,388 250,388 292,372 L292,396 C250,410 170,410 130,396 Z" fill="#dc2626" ${L4}/>
-      <path d="M118,282 C96,310 94,340 108,364" fill="none" stroke="#151515" stroke-width="36" stroke-linecap="round"/><path d="M118,282 C96,310 94,340 108,364" fill="none" stroke="url(#rayas)" stroke-width="24" stroke-linecap="round"/>
-      ${pata(110, 370, 18, 0)}
+      ${forma(TORSO, '#f8fafc', { sombra: TORSO_SOMBRA, luz: TORSO_LUZ, anchoLuz: 8, dentro: '<path d="M90,250 L340,250 L340,420 L90,420 Z" fill="url(#rayas)"/>' })}
+      ${forma('M116,262 C128,320 134,370 138,412 L178,412 C172,340 166,300 164,254 Z', '#1f2937', { sombra: 'M100,330 L190,330 L190,420 L100,420 Z', opSombra: .35, luz: 'M150,280 C156,320 160,360 164,400', anchoLuz: 4, colorLuz: '#9ca3af', opLuz: .6 })}
+      ${forma('M304,262 C292,320 286,370 282,412 L242,412 C248,340 254,300 256,254 Z', '#1f2937', { sombra: 'M230,330 L320,330 L320,420 L230,420 Z', opSombra: .35, luz: 'M268,280 C266,320 264,360 262,400', anchoLuz: 4, colorLuz: '#9ca3af', opLuz: .6 })}
+      <circle cx="158" cy="330" r="5" fill="#f59e0b" ${L4}/><circle cx="156" cy="360" r="5" fill="#f59e0b" ${L4}/>
+      ${forma('M126,374 C170,392 250,392 294,374 L296,400 C250,418 170,418 124,400 Z', '#dc2626', { sombra: 'M100,394 L320,394 L320,430 L100,430 Z', luz: 'M150,384 C200,396 240,396 274,384', anchoLuz: 4, borde: L4 })}
+      <path d="M126,386 C116,410 110,430 118,446" fill="none" stroke="#151515" stroke-width="12" stroke-linecap="round"/><path d="M126,386 C116,410 110,430 118,446" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
+      ${miembro([[128, 292], [94, 330], [108, 372]], 36, 28, '#f1f5f9', { dentro: '<path d="M118,300 l-30,10 M110,326 l-22,2 M100,350 l22,-4" stroke="#dc2626" stroke-width="9"/>' })}
+      ${patita(112, 380, 19, 0)}
       <!-- monedas -->
-      <g fill="url(#oro)" ${L4}><ellipse cx="300" cy="446" rx="14" ry="6"/><ellipse cx="318" cy="440" rx="14" ry="6"/><ellipse cx="310" cy="432" rx="14" ry="6"/></g>`,
+      ${[[300, 448], [320, 440], [310, 432], [334, 450]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="14" ry="6" fill="#f59e0b" ${L4}/><ellipse cx="${x}" cy="${y - 2}" rx="10" ry="3" fill="#fde68a" opacity=".8"/>`).join('')}`,
     delante: `
       <!-- sombrero de tres picos -->
-      <path d="M96,52 C130,8 176,-4 222,-6 C266,-4 306,4 344,34 C330,-22 284,-52 222,-54 C160,-52 112,-20 96,52 Z" fill="#111827" ${L4}/>
+      ${forma('M96,52 C130,8 176,-4 222,-6 C266,-4 306,4 344,34 C330,-22 284,-52 222,-54 C160,-52 112,-20 96,52 Z', '#111827', { sombra: 'M80,20 L360,10 L360,70 L80,70 Z', opSombra: .4, luz: 'M150,-24 C190,-40 250,-44 300,-28', anchoLuz: 7, colorLuz: '#6b7280', opLuz: .7, borde: L4 })}
       <path d="M100,46 C140,12 186,2 222,0 C262,2 300,10 338,30" fill="none" stroke="#f59e0b" stroke-width="5"/>
-      <g transform="translate(222,-24)"><path d="M-14,-10 L14,10 M-14,10 L14,-10" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-2" r="8" fill="#fff"/><circle cx="-3" cy="-3" r="2" fill="#111827"/><circle cx="3" cy="-3" r="2" fill="#111827"/></g>
+      <g transform="translate(222,-24)"><path d="M-14,-10 L14,10 M-14,10 L14,-10" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M-9,-2 a9,9 0 1 1 18,0 v5 a9,8 0 0 1 -18,0 Z" fill="#fff"/><circle cx="-3.5" cy="-3" r="2.2" fill="#111827"/><circle cx="3.5" cy="-3" r="2.2" fill="#111827"/></g>
       <!-- parche en el ojo -->
       <path d="M196,72 L120,46 M240,84 L330,52" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
-      <ellipse cx="219" cy="96" rx="22" ry="18" fill="#111827" stroke="#4b5563" stroke-width="3"/>`,
+      <ellipse cx="219" cy="96" rx="22" ry="18" fill="#111827" stroke="#4b5563" stroke-width="3"/><ellipse cx="212" cy="88" rx="6" ry="3" fill="#6b7280" opacity=".7"/>`,
   },
   presentadora: {
     color: `${PIEL}`,
     arriba: 10,
     detras: `
       <!-- brazo izquierdo saludando al público -->
-      <path d="M150,282 C112,270 88,236 84,192" fill="none" stroke="#151515" stroke-width="40" stroke-linecap="round"/><path d="M150,282 C112,270 88,236 84,192" fill="none" stroke="url(#lentejuela)" stroke-width="28" stroke-linecap="round"/>
-      <path d="M92,214 l-14,-10" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
-      ${pata(84, 180, 20, -12)}
+      ${miembro([[136, 290], [96, 258], [88, 206]], 38, 30, '#7c3aed', { lado: 1, dentro: '<path d="M60,180 L160,180 L160,320 L60,320 Z" fill="url(#lentejuelas)" opacity=".55"/>' })}
+      <path d="M96,216 l-10,-10" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+      ${patita(86, 192, 21, 180)}
       <!-- piernas con zapatos de charol -->
-      <path d="M186,392 L180,440 M234,392 L240,440" stroke="#151515" stroke-width="34" stroke-linecap="round"/>
-      <path d="M186,392 L180,440 M234,392 L240,440" stroke="#1e1b4b" stroke-width="22" stroke-linecap="round"/>
-      <g fill="#111" ${L4}><ellipse cx="172" cy="448" rx="22" ry="11"/><ellipse cx="248" cy="448" rx="22" ry="11"/></g>
-      <path d="M160,444 q10,-6 20,-2 M236,444 q10,-6 20,-2" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none"/>
+      ${piernas('#1e1b4b', { x0: 182, x1: 238 })}
+      ${[[170, 1], [250, -1]].map(([x, s]) => `<g transform="translate(${x},446) scale(${s},1)">${forma('M-24,-6 C-24,-16 -8,-18 4,-16 C16,-13 30,-6 32,4 L32,8 C32,12 28,14 22,14 L-20,14 C-26,14 -28,8 -26,2 Z', '#111', { sombra: 'M-30,2 L40,2 L40,20 L-30,20 Z', luz: 'M-14,-10 C-6,-13 4,-13 12,-10', anchoLuz: 5, colorLuz: '#fff', opLuz: .6, borde: L4 })}</g>`).join('')}
       <!-- chaqueta de lentejuelas -->
-      <path d="M142,262 C170,244 250,244 278,262 C292,312 286,362 268,404 L152,404 C134,362 128,312 142,262 Z" fill="url(#lentejuela)" ${L}/>
+      ${forma('M136,262 C168,242 252,242 284,262 C300,312 292,364 272,412 L148,412 C128,364 120,312 136,262 Z', '#6d28d9', { sombra: 'M100,250 L170,250 C156,320 160,372 200,420 L320,420 L320,460 L100,460 Z', luz: 'M282,290 C292,322 292,356 284,388', anchoLuz: 8, dentro: '<path d="M100,240 L320,240 L320,420 L100,420 Z" fill="url(#lentejuelas)" opacity=".55"/>' })}
       <!-- camisa y solapas -->
-      <path d="M186,252 L210,332 L234,252 Z" fill="#fff" ${L4}/>
-      <path d="M180,252 L210,336 L172,300 L182,286 L166,268 Z" fill="url(#oro)" ${L4}/>
-      <path d="M240,252 L210,336 L248,300 L238,286 L254,268 Z" fill="url(#oro)" ${L4}/>
-      <circle cx="210" cy="352" r="5" fill="url(#oro)" ${L4}/><circle cx="210" cy="376" r="5" fill="url(#oro)" ${L4}/>
+      ${forma('M184,252 L210,340 L236,252 Z', '#fff', { sombra: 'M170,300 L250,300 L250,350 L170,350 Z', opSombra: .1, borde: L4 })}
+      ${forma('M178,252 L210,344 L170,304 L182,288 L164,268 Z', '#f59e0b', { sombra: 'M150,290 L220,290 L220,350 L150,350 Z', luz: 'M174,266 L190,300', anchoLuz: 4, borde: L4 })}
+      ${forma('M242,252 L210,344 L250,304 L238,288 L256,268 Z', '#f59e0b', { sombra: 'M200,290 L270,290 L270,350 L200,350 Z', luz: 'M246,266 L230,300', anchoLuz: 4, borde: L4 })}
+      <circle cx="210" cy="360" r="6" fill="#f59e0b" ${L4}/><circle cx="210" cy="386" r="6" fill="#f59e0b" ${L4}/><circle cx="208" cy="358" r="2" fill="#fff"/><circle cx="208" cy="384" r="2" fill="#fff"/>
       <!-- brillos de las lentejuelas -->
-      <g fill="#fff" opacity=".85"><circle cx="160" cy="300" r="3"/><circle cx="262" cy="320" r="3"/><circle cx="170" cy="372" r="2.5"/><circle cx="252" cy="378" r="2.5"/><circle cx="150" cy="336" r="2"/><circle cx="270" cy="352" r="2"/></g>
-      <!-- pajarita -->
-      <path d="M210,262 L184,248 L184,278 Z M210,262 L236,248 L236,278 Z" fill="url(#rojo)" ${L4}/><circle cx="210" cy="262" r="8" fill="#be123c" ${L4}/>
+      <g fill="#fff" opacity=".9">${estrella(158, 300, 5, '#fff')}${estrella(266, 322, 5, '#fff')}${estrella(170, 376, 4, '#fff')}${estrella(256, 384, 4, '#fff')}${estrella(148, 340, 3, '#fff')}${estrella(274, 356, 3, '#fff')}</g>
       <!-- destellos de plató -->
-      <path d="M40,320 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z M388,140 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z M372,360 l3,7 l7,3 l-7,3 l-3,7 l-3,-7 l-7,-3 l7,-3 Z" fill="#fde047"/>`,
+      ${estrella(40, 320, 10)} ${estrella(388, 140, 10)} ${estrella(372, 360, 7)}`,
     delante: `
       <!-- pajarita (asoma bajo la barbilla) -->
-      <g transform="translate(204,258) rotate(-6)"><path d="M0,0 L-26,-13 L-26,15 Z M0,0 L26,-13 L26,15 Z" fill="url(#rojo)" ${L4}/><circle cx="0" cy="1" r="8" fill="#be123c" ${L4}/></g>
+      <g transform="translate(204,258) rotate(-6)">${forma('M0,0 L-28,-14 L-28,16 Z M0,0 L28,-14 L28,16 Z', '#e11d48', { sombra: 'M-40,4 L40,4 L40,30 L-40,30 Z', luz: 'M-22,-8 L-8,-2 M22,-8 L8,-2', anchoLuz: 3, borde: L4 })}<circle cx="0" cy="1" r="8" fill="#be123c" ${L4}/><circle cx="-2" cy="-2" r="2.5" fill="#fff" opacity=".7"/></g>
       <!-- brazo derecho con el micrófono -->
-      <path d="M292,290 C318,292 338,280 346,262" fill="none" stroke="#151515" stroke-width="38" stroke-linecap="round"/><path d="M292,290 C318,292 338,280 346,262" fill="none" stroke="url(#lentejuela)" stroke-width="26" stroke-linecap="round"/>
-      <rect x="331" y="206" width="13" height="58" rx="6" fill="#1f2937" ${L4} transform="rotate(-18 337 235)"/>
-      <circle cx="328" cy="204" r="17" fill="url(#rejilla)" ${L4}/>
-      <path d="M318,198 q8,-8 18,-4" stroke="#fff" stroke-opacity=".7" stroke-width="3" fill="none"/>
-      ${pata(346, 256, 18, -20)}`,
+      ${miembro([[290, 294], [330, 290], [346, 258]], 38, 30, '#7c3aed', { lado: 1, dentro: '<path d="M270,230 L380,230 L380,330 L270,330 Z" fill="url(#lentejuelas)" opacity=".55"/>' })}
+      <g transform="rotate(-18 337 235)">${forma('M331,206 h13 a6,6 0 0 1 6,6 v52 a6,6 0 0 1 -6,6 h-13 a6,6 0 0 1 -6,-6 v-52 a6,6 0 0 1 6,-6 Z', '#1f2937', { sombra: 'M320,200 L334,200 L334,280 L320,280 Z', opSombra: .4, luz: 'M341,214 v40', anchoLuz: 3, colorLuz: '#9ca3af', opLuz: .8, borde: L4 })}</g>
+      <circle cx="328" cy="204" r="18" fill="url(#rejilla)" ${L4}/><path d="M314,204 h28 M316,196 h24 M316,212 h24" stroke="#64748b" stroke-width="1.5" opacity=".6"/>
+      <path d="M318,196 q8,-8 18,-4" stroke="#fff" stroke-opacity=".8" stroke-width="3" fill="none"/>
+      ${patita(348, 252, 19, 170)}`,
   },
   bripulgosa: {
     color: `#9a3412`,
     arriba: 60,
     detras: `
-      <!-- patas traseras de saltadora (grandes y dobladas) -->
-      <path d="M150,360 C110,350 92,392 70,430 L52,448" fill="none" stroke="#151515" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M150,360 C110,350 92,392 70,430 L52,448" fill="none" stroke="url(#pulga)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M270,360 C310,350 328,392 350,430 L368,448" fill="none" stroke="#151515" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M270,360 C310,350 328,392 350,430 L368,448" fill="none" stroke="url(#pulga)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-      <g fill="#3f1d0b" ${L4}><ellipse cx="46" cy="450" rx="16" ry="8"/><ellipse cx="374" cy="450" rx="16" ry="8"/></g>
-      <!-- patas del medio y de delante, finitas -->
-      <path d="M160,320 C120,318 104,340 96,372 M260,320 C300,318 316,340 324,372" fill="none" stroke="#151515" stroke-width="16" stroke-linecap="round"/>
-      <path d="M160,320 C120,318 104,340 96,372 M260,320 C300,318 316,340 324,372" fill="none" stroke="url(#pulga)" stroke-width="8" stroke-linecap="round"/>
-      <path d="M168,286 C136,272 112,280 96,300 M252,286 C284,272 308,280 324,300" fill="none" stroke="#151515" stroke-width="14" stroke-linecap="round"/>
-      <path d="M168,286 C136,272 112,280 96,300 M252,286 C284,272 308,280 324,300" fill="none" stroke="url(#pulga)" stroke-width="7" stroke-linecap="round"/>
+      <!-- patas traseras de saltadora: muslo, tibia y pie -->
+      ${miembro([[150, 352], [100, 352], [74, 404]], 24, 16, '#c2410c', { lado: 1 })} ${miembro([[74, 404], [60, 440], [40, 450]], 16, 10, '#9a3412')}
+      ${miembro([[270, 352], [320, 352], [346, 404]], 24, 16, '#c2410c', { lado: -1 })} ${miembro([[346, 404], [360, 440], [380, 450]], 16, 10, '#9a3412')}
+      <path d="M96,352 l-6,-10 M112,352 l-4,-12 M310,352 l6,-10 M326,352 l4,-12 M70,418 l-10,-4 M352,418 l10,-4" stroke="#151515" stroke-width="3" stroke-linecap="round"/>
+      ${forma('M30,448 C40,436 54,436 64,446 L58,458 L34,458 Z', '#3f1d0b', { borde: L4 })} ${forma('M356,446 C366,436 380,436 390,448 L386,458 L362,458 Z', '#3f1d0b', { borde: L4 })}
+      <!-- patas del medio y de delante, finitas pero con codo -->
+      ${miembro([[160, 320], [110, 322], [98, 372]], 16, 10, '#c2410c', { lado: 1 })} ${miembro([[260, 320], [310, 322], [322, 372]], 16, 10, '#c2410c', { lado: -1 })}
+      ${miembro([[168, 290], [120, 276], [96, 302]], 14, 9, '#c2410c', { lado: 1 })} ${miembro([[252, 290], [300, 276], [324, 302]], 14, 9, '#c2410c', { lado: -1 })}
       <!-- abdomen de pulga: ovalado, a segmentos y brillante -->
-      <path d="M140,270 C150,240 270,240 280,270 C300,320 292,388 250,412 C230,424 190,424 170,412 C128,388 120,320 140,270 Z" fill="url(#pulga)" ${L}/>
-      <path d="M150,300 C180,312 240,312 270,300 M146,336 C178,350 242,350 274,336 M154,370 C182,384 238,384 266,370" fill="none" stroke="#431407" stroke-width="4" stroke-linecap="round" opacity=".7"/>
-      <path d="M178,268 C190,262 206,262 214,266" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+      ${forma('M140,270 C150,240 270,240 280,270 C300,320 292,388 250,412 C230,424 190,424 170,412 C128,388 120,320 140,270 Z', '#c2410c', { sombra: 'M100,260 L160,260 C140,320 150,380 200,430 L320,430 L320,460 L100,460 Z', opSombra: .3, luz: 'M268,290 C286,320 284,360 266,392', anchoLuz: 10, dentro: '<path d="M150,300 C180,312 240,312 270,300 M146,336 C178,350 242,350 274,336 M154,370 C182,384 238,384 266,370" fill="none" stroke="#431407" stroke-width="4" stroke-linecap="round" opacity=".7"/><path d="M150,306 C180,318 240,318 270,306 M146,342 C178,356 242,356 274,342 M154,376 C182,390 238,390 266,376" fill="none" stroke="#fdba74" stroke-width="2" stroke-linecap="round" opacity=".5"/>' })}
       <ellipse cx="248" cy="300" rx="10" ry="18" fill="#fff" opacity=".28" transform="rotate(-18 248 300)"/>
       <!-- pelillos de pulga -->
-      <path d="M140,300 l-12,-4 M136,340 l-12,0 M282,300 l12,-4 M286,340 l12,0" stroke="#151515" stroke-width="3" stroke-linecap="round"/>
+      <path d="M140,300 l-12,-4 M136,340 l-12,0 M282,300 l12,-4 M286,340 l12,0 M150,396 l-10,6 M270,396 l10,6" stroke="#151515" stroke-width="3" stroke-linecap="round"/>
       <!-- rayas de salto -->
       <path d="M30,220 l-18,6 M26,250 l-22,2 M392,220 l18,6 M396,250 l22,2" stroke="#fde047" stroke-width="5" stroke-linecap="round"/>`,
     delante: `
       <!-- antenitas -->
-      <path d="M196,24 C188,-6 170,-22 150,-30" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round"/>
-      <path d="M236,22 C248,-8 266,-24 288,-28" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round"/>
-      <circle cx="148" cy="-32" r="10" fill="url(#pulga)" ${L4}/><circle cx="290" cy="-30" r="10" fill="url(#pulga)" ${L4}/>
-      <circle cx="145" cy="-35" r="3" fill="#fff" opacity=".7"/><circle cx="287" cy="-33" r="3" fill="#fff" opacity=".7"/>`,
+      ${miembro([[196, 24], [180, -10], [150, -30]], 9, 6, '#c2410c', { borde: L4 })} ${miembro([[236, 22], [254, -12], [288, -28]], 9, 6, '#c2410c', { borde: L4 })}
+      <circle cx="148" cy="-32" r="10" fill="#c2410c" ${L4}/><circle cx="290" cy="-30" r="10" fill="#c2410c" ${L4}/>
+      <circle cx="145" cy="-35" r="3.5" fill="#fff" opacity=".7"/><circle cx="287" cy="-33" r="3.5" fill="#fff" opacity=".7"/>`,
   },
   bailarina: {
     color: `${PIEL}`,
     arriba: 50,
     detras: `
-      <!-- brazos de ballet -->
-      <path d="M140,280 C96,262 72,222 74,176" fill="none" stroke="#151515" stroke-width="34" stroke-linecap="round"/><path d="M140,280 C96,262 72,222 74,176" fill="none" stroke="${PIEL}" stroke-width="22" stroke-linecap="round"/>
-      ${pata(76, 168, 18, 0)}
-      <path d="M282,282 C320,272 352,262 386,236" fill="none" stroke="#151515" stroke-width="34" stroke-linecap="round"/><path d="M282,282 C320,272 352,262 386,236" fill="none" stroke="${PIEL}" stroke-width="22" stroke-linecap="round"/>
-      ${pata(392, 230, 18, 0)}
+      <!-- brazos de ballet: uno en corona, otro abierto -->
+      ${miembro([[140, 286], [92, 262], [66, 206], [84, 160]], 34, 26, PIEL, { lado: 1 })}
+      ${patita(92, 150, 19, 120)}
+      ${miembro([[280, 288], [330, 272], [376, 240]], 34, 26, PIEL, { lado: 1 })}
+      ${patita(386, 232, 19, 250)}
       <!-- piernas de puntillas con zapatillas y cintas -->
-      <path d="M196,392 L190,446 M224,392 L240,446" stroke="#151515" stroke-width="30" stroke-linecap="round"/>
-      <path d="M196,392 L190,446 M224,392 L240,446" stroke="${PIEL}" stroke-width="18" stroke-linecap="round"/>
-      <g fill="#f9a8d4" ${L4}><path d="M180,430 h20 l-4,26 h-12 Z"/><path d="M230,430 h20 l-2,26 h-12 Z"/></g>
-      <path d="M182,420 L200,434 M198,420 L180,434 M232,420 L250,434 M248,420 L230,434" stroke="#ec4899" stroke-width="3"/>
+      ${miembro([[196, 390], [192, 420], [190, 450]], 32, 22, PIEL)} ${miembro([[224, 390], [234, 420], [242, 450]], 32, 22, PIEL)}
+      ${[[190, 0], [242, 0]].map(([x]) => `<g transform="translate(${x},438)">${forma('M-11,-8 C-11,-16 11,-16 11,-8 L8,20 C6,26 -6,26 -8,20 Z', '#f9a8d4', { sombra: 'M-20,6 L20,6 L20,30 L-20,30 Z', luz: 'M-6,-8 L-4,10', anchoLuz: 3, borde: L4 })}<path d="M-12,-10 L10,2 M12,-10 L-10,2" stroke="#ec4899" stroke-width="3" stroke-linecap="round"/><path d="M-12,-10 C-14,-20 -10,-28 -6,-34 M12,-10 C14,-20 10,-28 8,-34" fill="none" stroke="#ec4899" stroke-width="3" stroke-linecap="round"/></g>`).join('')}
       <!-- maillot -->
-      <path d="M150,262 C176,248 244,248 270,262 C278,306 272,344 260,370 L160,370 C148,344 142,306 150,262 Z" fill="url(#rosa)" ${L}/>
-      <!-- tutú de capas -->
-      <path d="M76,372 ${Array.from({ length: 12 }, (_, i) => `q${11},${16} ${22.5},0`).join(' ')} C300,402 120,402 76,372 Z" fill="#fbcfe8" opacity=".95" ${L4}/>
-      <path d="M92,362 ${Array.from({ length: 10 }, (_, i) => `q${12},${16} ${23.6},0`).join(' ')} C300,388 120,388 92,362 Z" fill="#f9a8d4" ${L4}/>
-      <ellipse cx="210" cy="360" rx="64" ry="12" fill="#f472b6" ${L4}/>
-      <path d="M40,300 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z M380,330 l4,9 l9,4 l-9,4 l-4,9 l-4,-9 l-9,-4 l9,-4 Z" fill="#fde047"/>`,
+      ${forma('M148,262 C176,246 244,246 272,262 C282,306 276,348 264,372 L156,372 C144,348 138,306 148,262 Z', '#ec4899', { sombra: 'M120,250 L170,250 C156,320 160,372 200,420 L300,420 L300,460 L120,460 Z', luz: 'M268,290 C276,320 276,350 270,370', anchoLuz: 7, dentro: '<path d="M176,262 C190,290 230,290 244,262" fill="none" stroke="#fbcfe8" stroke-width="3" opacity=".8"/>' })}
+      <!-- tutú de tres capas con volantes -->
+      ${[[78, 378, 12, 22, '#fbcfe8'], [90, 368, 10, 24, '#f9a8d4'], [108, 360, 8, 25.5, '#f472b6']].map(([x0, y, n, paso, col]) => forma(`M${x0},${y} ${Array.from({ length: n }, () => `q${paso / 2},16 ${paso},0`).join(' ')} C${420 - x0 - 10},${y + 28} ${x0 + 10},${y + 28} ${x0},${y} Z`, col, { sombra: `M${x0 - 20},${y + 10} L${420 - x0 + 20},${y + 10} L${420 - x0 + 20},${y + 40} L${x0 - 20},${y + 40} Z`, opSombra: .12, luz: `M${x0 + 30},${y + 4} C${210},${y - 2} ${300},${y - 2} ${420 - x0 - 30},${y + 4}`, opLuz: .5, anchoLuz: 4, borde: L4 })).join('')}
+      ${forma('M146,350 C170,340 250,340 274,350 C290,360 290,370 274,374 C250,384 170,384 146,374 C130,370 130,360 146,350 Z', '#f472b6', { sombra: 'M120,366 L300,366 L300,400 L120,400 Z', opSombra: .14, luz: 'M170,352 C200,348 230,348 260,352', opLuz: .5, anchoLuz: 4, borde: L4 })}
+      ${estrella(40, 300, 10)} ${estrella(380, 330, 10)} ${estrella(60, 420, 6)}`,
     delante: `
       <!-- tiara -->
-      <g transform="rotate(10 250 12)"><path d="M200,24 L210,-4 L226,14 L240,-16 L254,14 L270,-4 L280,24 Z" fill="#e5e7eb" ${L4}/><circle cx="240" cy="8" r="7" fill="#f472b6" ${L4}/><circle cx="214" cy="12" r="3" fill="#93c5fd"/><circle cx="266" cy="12" r="3" fill="#93c5fd"/></g>`,
+      <g transform="rotate(10 250 12)">${forma('M200,24 L210,-4 L226,14 L240,-16 L254,14 L270,-4 L280,24 Z', '#e5e7eb', { sombra: 'M190,12 L290,12 L290,30 L190,30 Z', luz: 'M212,4 L218,14 M240,-6 L240,4 M268,4 L262,14', anchoLuz: 3, borde: L4 })}<circle cx="240" cy="8" r="7" fill="#f472b6" ${L4}/><circle cx="238" cy="6" r="2" fill="#fff" opacity=".8"/><circle cx="214" cy="14" r="3" fill="#93c5fd"/><circle cx="266" cy="14" r="3" fill="#93c5fd"/></g>`,
   },
 };
 
@@ -463,12 +546,12 @@ window.salida = async () => {
   await pon(gc, `<path d="M104,236 C110,176 160,150 214,152 C272,154 322,180 330,236 C334,280 300,312 214,314 C130,312 100,284 104,236 Z" fill="${b.color || PIEL}" ${L}/>`);
   await pon(gc, `<g transform="${CUERPO}">${b.detras || ''}</g>`);
   gc.globalCompositeOperation = 'source-atop';
-  // luz desde arriba a la derecha: el lado izquierdo y la parte de abajo más oscuros
+  // luz general desde arriba a la derecha (suave: la sombra de celda ya va dibujada en cada forma)
   const sombra = gc.createRadialGradient(300 + MARGEN, 160 + ARRIBA, 60, 250 + MARGEN, 260 + ARRIBA, 330);
-  sombra.addColorStop(0, 'rgba(0,0,0,0)'); sombra.addColorStop(0.55, 'rgba(0,0,0,0.04)'); sombra.addColorStop(1, 'rgba(10,10,40,0.30)');
+  sombra.addColorStop(0, 'rgba(0,0,0,0)'); sombra.addColorStop(0.55, 'rgba(0,0,0,0.03)'); sombra.addColorStop(1, 'rgba(10,10,40,0.22)');
   gc.fillStyle = sombra; gc.fillRect(0, 0, ANCHO + 2 * MARGEN, H);
   // sombra de la cabeza sobre el cuerpo
-  gc.fillStyle = 'rgba(20,10,40,0.16)'; gc.beginPath(); gc.ellipse(246 + MARGEN, 262 + ARRIBA, 104, 26, -0.18, 0, Math.PI * 2); gc.fill();
+  gc.fillStyle = 'rgba(20,10,40,0.18)'; gc.beginPath(); gc.ellipse(246 + MARGEN, 262 + ARRIBA, 104, 26, -0.18, 0, Math.PI * 2); gc.fill();
   gc.globalCompositeOperation = 'source-over';
   g.drawImage(cc, 0, 0);
   // 3. Cabeza recortada
@@ -482,7 +565,7 @@ window.salida = async () => {
   g.restore();
   // 4. Adornos de delante y coloretes
   if (b.delante) await pon(g, b.delante);
-  const extra = `<ellipse cx="226" cy="156" rx="17" ry="10" fill="#fb7185" opacity=".38"/>` + (window.B === 'sirena' ? `<g transform="${CUERPO}">` + Array.from({ length: 9 }, (_, i) => { const t = i / 8, x = 182 + t * 116, y = 262 + Math.sin(t * Math.PI) * 18; return `<circle cx="${x}" cy="${y}" r="7" fill="#fdf4ff" ${L4}/>`; }).join('') + '</g>' : '');
+  const extra = `<ellipse cx="226" cy="156" rx="17" ry="10" fill="#fb7185" opacity=".38"/>` + (window.B === 'sirena' ? `<g transform="${CUERPO}">` + Array.from({ length: 9 }, (_, i) => { const t = i / 8, x = 182 + t * 116, y = 262 + Math.sin(t * Math.PI) * 18; return `<circle cx="${x}" cy="${y}" r="7" fill="#fdf4ff" ${L4}/><circle cx="${x - 2}" cy="${y - 2}" r="2.2" fill="#fff"/>`; }).join('') + '</g>' : '');
   await pon(g, extra);
   document.body.appendChild(c);
   return c.toDataURL('image/png');
