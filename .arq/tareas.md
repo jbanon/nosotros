@@ -204,3 +204,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-06 | Briska rascándose: también sale durante las partidas (que moleste un poco), sin bloquear toques | f2e0205 |
 | 2026-12-07 | Briska rascándose rehecha: dibujo estilo BriskaBird (taller, entrada `rasca`) que cruza por el medio de la pantalla cada 5 min a empujoncitos, sin extras; se quitan el recorte de la imagen externa y la cabeza suelta | 8608fee |
 | 2026-12-07 | Briska rascándose, cuerpo bien dibujado: silueta y luces del cartoon de referencia en 4 tonos y trazo grueso (estilo BriskaBird) + cabeza habitual y rabo alargado; sustituye al cuerpo de SVG hecho a mano | c809ee6 |
+| 2026-12-07 | Briska rascándose: la cabeza, más adelantada sobre el pecho (`rasca.html`, +80 en lugar de +28) | (este) |

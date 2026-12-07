@@ -40,7 +40,7 @@ window.salida = async () => {
   let tx0 = W, tx1 = 0; for (let y = y0; y < y0 + 4; y++) for (let x = x0; x <= x1; x++) if (a[(y*W+x)*4+3] > 20) { tx0 = Math.min(tx0, x); tx1 = Math.max(tx1, x); }
   // lienzo final (mira a la derecha): cuerpo volteado + trazo grueso + cabeza
   const E = 0.52, HS = 1.55, PAD = 40, hw = 240 * HS, hh = 200 * HS;
-  const cw = Math.round(bw * E + PAD * 2 + 110), solape = 70, ch = Math.round(bh * E + hh - solape + PAD * 2);
+  const cw = Math.round(bw * E + PAD * 2 + 150), solape = 70, ch = Math.round(bh * E + hh - solape + PAD * 2);
   const out = document.createElement('canvas'); out.width = cw; out.height = ch; const o = out.getContext('2d');
   o.imageSmoothingQuality = 'high';
   const ox = PAD + 70, oy = PAD + hh - solape;   // esquina superior izquierda del cuerpo
@@ -58,7 +58,7 @@ window.salida = async () => {
   o.strokeStyle = 'rgba(255,255,255,.2)'; o.lineWidth = 3; o.beginPath(); o.moveTo(rx - 16, ry - rg * 0.25); o.bezierCurveTo(rx - 36, ry - 4, rx - 52, ry - 6, rx - 62, ry - 26); o.stroke();
   pintaCuerpo(o, 0, 0);
   // cabeza: centro sobre el cuello (volteado), apoyada con algo de solape
-  const cx = ox + bw * E - ((tx0 + tx1) / 2 - x0) * E + 28;
+  const cx = ox + bw * E - ((tx0 + tx1) / 2 - x0) * E + 80;
   o.save(); o.translate(cx - hw / 2 - 20, PAD); 
   o.beginPath(); CABEZA.forEach(([x, y], k) => { const X = (x - 34) * HS, Y = y * HS; k ? o.lineTo(X, Y) : o.moveTo(X, Y); }); o.closePath(); o.clip();
   o.drawImage(bb, -34 * HS, 0, bb.width * HS, bb.height * HS); o.restore();
