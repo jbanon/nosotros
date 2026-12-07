@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication;
 using System.Globalization;
 using Love.Data;
 using Love.Services;
@@ -106,6 +107,13 @@ app.UseAuthorization();
 app.Use(async (ctx, next) =>
 {
     var ruta = ctx.Request.Path.Value ?? "/";
+    // Invitados cerrados de momento: se les cierra la sesión que tuvieran abierta
+    if (ctx.User.EsInvitado() && !PinAuth.InvitadosAbiertos)
+    {
+        await ctx.SignOutAsync();
+        if (HttpMethods.IsGet(ctx.Request.Method)) ctx.Response.Redirect("/Login?invitado=true"); else ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
+        return;
+    }
     var fuera = ctx.User.EsNina() ? !UserExt.PermitidoNina(ruta) : ctx.User.EsInvitado() && !UserExt.PermitidoInvitado(ruta);
     if (fuera)
     {

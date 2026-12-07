@@ -105,6 +105,7 @@ public class SeedService(AppDb db, IWebHostEnvironment env, IConfiguration cfg, 
         await EscalarRecetas();
         await CargarAdviento();
         await CorregirAdviento();
+        await BorrarInvitado("Santi", "migr:borrar-santi");
         await SembrarListas();
         await LimpiarMesesAnteriores();
     }
@@ -323,6 +324,42 @@ public class SeedService(AppDb db, IWebHostEnvironment env, IConfiguration cfg, 
             await db.SaveChangesAsync();
             log.LogInformation("Adviento: el vale del día 5 se gana con el juego de la secuencia");
         }
+    }
+
+    /// <summary>Borra, una sola vez, un invitado (nunca de la familia) con todo lo suyo: marcas, dados, murdokus, partidas, duelos y rondas.
+    /// Las letras que puso en el crucigrama compartido se quedan (son de la partida de todos).</summary>
+    async Task BorrarInvitado(string nombre, string marca)
+    {
+        if (await Hecha(marca)) return;
+        var g = await db.Usuarios.FirstOrDefaultAsync(u => u.Rol == Rol.Invitado && u.Nombre.ToLower() == nombre.ToLower());
+        await Marcar(marca);
+        if (g == null) return;
+        var id = g.Id;
+        db.JuegoPartidas.RemoveRange(db.JuegoPartidas.Where(p => p.UsuarioId == id));
+        db.PildoraEntregas.RemoveRange(db.PildoraEntregas.Where(e => e.UsuarioId == id));
+        db.DueloRondas.RemoveRange(db.DueloRondas.Where(r => r.AId == id || r.BId == id));
+        var claves = new List<Config>();
+        foreach (var c in await db.Configs.Where(c => c.Clave.StartsWith("marcas:") || c.Clave.StartsWith("dados:") || c.Clave.StartsWith("murdoku:") || c.Clave.StartsWith("pingpong:") || c.Clave.StartsWith("flota:")).ToListAsync())
+        {
+            var p = c.Clave.Split(':');
+            var suyo = p[0] is "marcas" or "dados" or "murdoku" ? p[1] == id.ToString()
+                : p[0] is "pingpong" or "flota" && p[1].Split('-') is { Length: 2 } ab && (ab[0] == id.ToString() || ab[1] == id.ToString());
+            if (suyo) claves.Add(c);
+        }
+        db.Configs.RemoveRange(claves);
+        // noticias de récords que nombran a ese invitado
+        if (await db.Configs.FindAsync("marcas:noticias") is { } nt)
+        {
+            try
+            {
+                var l = System.Text.Json.JsonSerializer.Deserialize<List<Marcas.Noticia>>(nt.Valor, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web)) ?? new();
+                nt.Valor = System.Text.Json.JsonSerializer.Serialize(l.Where(n => n.U != id).ToList(), new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web));
+            }
+            catch { }
+        }
+        db.Usuarios.Remove(g);
+        await db.SaveChangesAsync();
+        log.LogInformation("Invitado «{Nombre}» borrado con sus datos", nombre);
     }
 
     /// <summary>Migraciones de contenido que solo deben aplicarse una vez (marca en Config).</summary>

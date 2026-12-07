@@ -15,7 +15,8 @@ public class LoginModel(PinAuth auth) : PageModel
     public async Task<IActionResult> OnGet(bool salir = false, bool invitado = false)
     {
         if (salir) { await HttpContext.SignOutAsync(); return Page(); }
-        PedirNombre = invitado;
+        PedirNombre = invitado && PinAuth.InvitadosAbiertos;
+        if (invitado && !PinAuth.InvitadosAbiertos) Error = "Los invitados están cerrados de momento";
         return Page();
     }
 
@@ -32,6 +33,7 @@ public class LoginModel(PinAuth auth) : PageModel
     /// <summary>Invitado: solo el nombre. Nombre repetido no vale (salvo el mismo móvil que lo creó, que recupera el suyo).</summary>
     public async Task<IActionResult> OnPostInvitado(string? nombre)
     {
+        if (!PinAuth.InvitadosAbiertos) { Error = "Los invitados están cerrados de momento"; return Page(); }
         var ip = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "?";
         var (g, token, error) = await auth.Invitado(nombre, Request.Cookies[PinAuth.CookieInvitado], ip);
         if (g == null) { PedirNombre = true; Nombre = nombre; Error = error; return Page(); }

@@ -36,6 +36,9 @@ public class PinAuth(AppDb db)
     static readonly ConcurrentDictionary<string, (int n, DateTime hasta)> Altas = new();
     const int AltasPorHora = 8;
     public const string CookieInvitado = "love-inv";
+    /// <summary>¿Se puede entrar como invitado? Cerrado de momento (Javier, 2026-12-07): sin botón en el Login, sin altas y con las sesiones
+    /// de invitado ya abiertas cerradas. Para reabrirlo basta con ponerlo a true.</summary>
+    public static bool InvitadosAbiertos => false;
     static string Huella(string token) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(token)));
 
     /// <summary>

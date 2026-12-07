@@ -29,7 +29,7 @@
             <button type="button" data-k="ok" class="aux">→</button>
         </div>
     </form>
-    <a class="btn login-invitado" href="/Login?invitado=true">🎲 Entrar como invitado</a>
+    @if (PinAuth.InvitadosAbiertos) { <a class="btn login-invitado" href="/Login?invitado=true">🎲 Entrar como invitado</a> }
     }
 </div>
 @section Scripts {
