@@ -805,3 +805,5 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - **Tamaños finales** (T9): `js/ruta.js` 40 KB, `css/ruta.css` 16,5 KB (objetivo 15; se deja legible), `Seed/ruta.json` 20 KB (va dentro de la
   página una sola vez). SSE: «estado» completo ≈ 3,8 KB por jugador solo al conectar; después, lotes de eventos de ≈ 290 B de media
   (máximo visto 2,4 KB con la mano inicial). Servidor: un `Timer` para todas las mesas, estado en arrays de enteros, sin base de datos hasta el final.
+
+- (2026-12-08) **Juegos: menú compacto** (Javier: «cuesta encontrarlos en el móvil, mucho scroll»). Por defecto, rejilla de fichas pequeñas (dibujo y nombre) en secciones: En compañía, Tú solo, Con Briska, Una partida a la semana y Para practicar. En las fichas solo salen los avisos que importan (`jg-badge urge`: ¡te espera!, ¡reto!, esta semana…); los «nuevo» se ven solo en detalles. El botón «☰ Detalles» vuelve a las tarjetas largas de siempre y se recuerda en el móvil (`localStorage juegos-vista`).

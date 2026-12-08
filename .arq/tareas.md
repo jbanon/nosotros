@@ -218,3 +218,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-08 | Juego nuevo: Problemas de ajedrez (3 niveles: mate en 1, 2 y 3; 3 problemas por nivel de Lichess CC0; tablero blanco y azul, motor con reglas completas en el navegador, pistas, récords y dado) | becb139 |
 | 2026-12-08 | Ajedrez: se ve oscuro cuando el sistema está en oscuro (variables `--aj-*`) y cuarto nivel «Gana material» con 3 problemas (ensartada, horquilla, clavada) | 97e224f |
 | 2026-12-08 | Invitados reabiertos con nombre «I-…» (y los antiguos renombrados); ideas apuntadas: puzzle con la Briska Socorrista y menú de Juegos compacto | 2b7fc19 |
+| 2026-12-08 | La Ruta de Briska integrada (T0-T9, rama del agente) y menú de Juegos compacto con secciones y botón «Detalles» | (este) |

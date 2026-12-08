@@ -2689,3 +2689,29 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .aj-fin-grande { font-size: 3rem; margin: 0; line-height: 1; } .aj-fin-titulo { font-weight: 900; font-size: 1.3rem; margin: 4px 0; } .aj-fin-txt { margin: 0 0 8px; }
 .jg-ajedrez .jg-vista { background: linear-gradient(135deg, var(--aj-card1), var(--aj-osc)); }
 .jg-ajedrez-ico { font-size: 2.6rem; color: var(--aj-tinta); font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif; }
+
+/* Juegos: menú compacto (Javier, 2026-12-08: «cuesta encontrarlos en el móvil»). Con «☰ Detalles» se vuelve a las tarjetas largas. */
+.jg-cab-acc { display: flex; gap: 6px; align-items: center; }
+.jg-cab-acc button.accion { border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: .85rem; padding: 5px 11px; border-radius: 99px; background: var(--acento-claro); color: var(--acento-texto); }
+.jg-menu.compacto .jg-seccion { margin: 16px 0 8px; }
+.jg-menu.compacto .jg-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.jg-menu.compacto .jg-rejilla .jg-tarjeta { flex-direction: column; margin: 0; position: relative; border-radius: 16px; }
+.jg-menu.compacto .jg-rejilla .jg-vista { flex: 0 0 74px; height: 74px; padding: 6px; gap: 4px; font-size: 2.1rem; overflow: hidden; }
+.jg-menu.compacto .jg-rejilla .jg-texto { padding: 7px 6px 9px; text-align: center; flex: 1; display: flex; align-items: center; justify-content: center; }
+.jg-menu.compacto .jg-rejilla .jg-texto h2 { font-family: 'Nunito', sans-serif; font-size: .8rem; font-weight: 800; line-height: 1.15; margin: 0; }
+.jg-menu.compacto .jg-rejilla .jg-texto p { display: none; }
+.jg-menu.compacto .jg-rejilla .jg-badge { display: none; }
+.jg-menu.compacto .jg-rejilla .jg-badge.urge { display: block; position: absolute; top: 5px; right: 5px; margin: 0; font-size: .6rem; padding: 1px 6px; max-width: calc(100% - 10px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+.jg-menu.compacto .jg-rejilla .jg-vista img { max-height: 66px; width: auto !important; margin: 0 !important; }
+.jg-menu.compacto .jg-rejilla .jg-fiesta .jg-vista img, .jg-menu.compacto .jg-rejilla .jg-bripulgosa .jg-vista img { max-height: none; width: 92% !important; margin-top: 16% !important; }
+.jg-menu.compacto .jg-rejilla .jg-vista svg { height: 62px; width: auto; }
+.jg-menu.compacto .jg-rejilla .jg-fichas { display: none; }
+.jg-menu.compacto .jg-rejilla .cf-marcador.mini { transform: scale(.8); }
+.jg-menu.compacto .jg-rejilla .jg-mini-cruci { transform: scale(.72); }
+.jg-menu.compacto .jg-rejilla .jg-tablas-est { display: none; }
+.jg-menu.compacto .jg-records { margin-bottom: 4px; }
+.jg-menu.compacto .jg-records .jg-vista { flex-basis: 60px; padding: 6px; font-size: 1.7rem; }
+.jg-menu.compacto .jg-records .jg-texto { padding: 8px 12px; }
+.jg-menu.compacto .jg-records h2 { font-size: 1.2rem; margin: 0; }
+.jg-menu.compacto .jg-records p { font-size: .8rem; }
+:where(.jg-menu.compacto .jg-rejilla) .jg-vista { background: linear-gradient(160deg, var(--acento-claro), color-mix(in srgb, var(--acento-claro) 45%, var(--tarjeta))); }

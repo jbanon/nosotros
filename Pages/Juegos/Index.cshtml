@@ -27,7 +27,7 @@
         diarios.Add((j, bloq, await Diarios.DeHoy(yo, j, Reloj.Hoy)));
     }
 }
-<div class="cab"><h1>Juegos</h1>@if (User.EsAdmin()) { <a class="accion" href="/Juegos/Frases">✏️ Frases</a> }</div>
+<div class="cab"><h1>Juegos</h1><span class="jg-cab-acc"><button type="button" class="accion" id="jg-vista-btn">☰ Detalles</button>@if (User.EsAdmin()) { <a class="accion" href="/Juegos/Frases">✏️ Frases</a> }</span></div>
 <p class="suave peq" style="margin-top:0">@(miranda ? "Un ratito para pensar y reírse. Sin prisas." : "Un ratito para pensar. Sin prisas… salvo en Cifras.")</p>
 @{
     void TarjetaTablas()
@@ -42,6 +42,8 @@
         </a>
     }
 }
+<div class="jg-menu compacto" id="jg-menu">
+<script>try { if (localStorage.getItem("juegos-vista") === "detalle") document.currentScript.parentElement.classList.remove("compacto"); } catch { }</script>
 <a class="jg-tarjeta jg-records" href="/Juegos/Records">
     <div class="jg-vista" aria-hidden="true">🏆</div>
     <div class="jg-texto">
@@ -49,11 +51,13 @@
         <p>Podio, medallero, duelos cara a cara, quién lleva más Briskas… y el dado del día de cada juego 🎲</p>
     </div>
 </a>
+<h2 class="jg-seccion">En compañía <span class="suave peq" style="font-weight:600">· cada uno en su móvil</span></h2>
+<div class="jg-rejilla">
 @{ var (fiFase, fiGente, fiAnf) = Fiesta.Resumen(); }
 <a class="jg-tarjeta jg-fiesta" href="/Juegos/Fiesta">
     <div class="jg-vista" aria-hidden="true"><img src="/img/briska/presentadora.webp" alt="" loading="lazy" /></div>
     <div class="jg-texto">
-        <h2>La Gran Fiesta de Briska @if (fiGente > 0) { <span class="jg-badge">@(fiFase == "gala" ? "¡en marcha!" : $"¡{fiGente} en la sala!")</span> } else { <span class="jg-badge">nuevo</span> }</h2>
+        <h2>La Gran Fiesta de Briska @if (fiGente > 0) { <span class="jg-badge urge">@(fiFase == "gala" ? "¡en marcha!" : $"¡{fiGente} en la sala!")</span> } else { <span class="jg-badge">nuevo</span> }</h2>
         <p>@(fiGente > 0 && fiFase == "sala" ? $"{fiAnf} te espera en la sala. ¡Entra, que empieza la fiesta!" : fiFase == "gala" ? "Hay una gala en marcha: entra y te unes en la siguiente pregunta." : "Un concurso de 3 a 8, cada uno en su móvil: ¿quién ha dicho qué?, duelos por parejas con ruleta, preguntas Disney y gran final 🎤")</p>
     </div>
 </a>
@@ -61,10 +65,36 @@
 <a class="jg-tarjeta jg-duelo jg-ruta" href="/Juegos/Ruta">
     <div class="jg-vista" aria-hidden="true"><svg viewBox="-24 -26 48 52" width="76" height="82"><path fill="#3a2e2a" stroke="#fff" stroke-width="1.5" d="M-14-6c-4-10 0-18 4-16l4 6c4-1.2 8-1.2 12 0l4-6c4-2 8 6 4 16 2 4 2 10-2 14-4 3-8 4-12 4s-8-1-12-4c-4-4-4-10-2-14z"/><circle cx="-6" cy="-2" r="2.4" fill="#fff"/><circle cx="6" cy="-2" r="2.4" fill="#fff"/><circle cx="-6" cy="-2" r="1.2"/><circle cx="6" cy="-2" r="1.2"/><path d="M0 5c-3 0-4 1.6-4 3s2 2.8 4 2.8 4-1.4 4-2.8-1-3-4-3z" fill="#1b1512"/><path d="M-4 12c1.5 2 6.5 2 8 0" stroke="#1b1512" stroke-width="1.6" fill="none" stroke-linecap="round"/><g fill="#ffe9a8" transform="translate(16,16) scale(.9)"><circle cx="-4.5" cy="-1.2" r="2"/><circle cx="-2" cy="-4.5" r="1.7"/><circle cx="2" cy="-4.5" r="1.7"/><circle cx="4.5" cy="-1.2" r="2"/><path d="M0 .5c-3 0-4.5 2-4.5 3.5 0 1.3 1 2 2.2 2 .9 0 1.6-.5 2.3-.5s1.4.5 2.3.5c1.2 0 2.2-.7 2.2-2C4.5 2.5 3 .5 0 .5z"/></g></svg></div>
     <div class="jg-texto">
-        <h2>La Ruta de Briska @if (ruEsperan > 0) { <span class="jg-badge">¡te esperan!</span> } else { <span class="jg-badge">nuevo</span> }</h2>
+        <h2>La Ruta de Briska @if (ruEsperan > 0) { <span class="jg-badge urge">¡te esperan!</span> } else { <span class="jg-badge">nuevo</span> }</h2>
         <p>@(ruEsperan > 0 ? $"{ruQuien}{(ruEsperan > 1 ? $" y {ruEsperan - 1} más" : "")} espera en la sala para salir de ruta." : ruJugando > 0 ? "Hay una ruta en marcha; entra y abres otra mesa." : "Nuestro juego de recursos y construir, de 2 a 4 móviles: Briska se escapa por el barrio y salís a buscar lo vuestro. Sendas, campamentos, casas y 14 misiones con historias de la casa 🐾")</p>
     </div>
 </a>
+@{ var ppEspera = PingPong.EsperaPara(yo); }
+<a class="jg-tarjeta jg-duelo jg-pingpong" href="/Juegos/PingPong">
+    <div class="jg-vista" aria-hidden="true">🏓</div>
+    <div class="jg-texto">
+        <h2>Ping pong navideño @if (ppEspera != null) { <span class="jg-badge urge">¡te espera!</span> }</h2>
+        <p>@(ppEspera != null ? $"{ppEspera} te espera en la mesa. ¡Coge el móvil!" : "Cada uno en su móvil. Con efecto, bola de fuego… y cacas de Briska para pringar la pala del otro 💩")</p>
+    </div>
+</a>
+@{ var flEspera = Flota.EsperaPara(yo); }
+<a class="jg-tarjeta jg-duelo jg-flota" href="/Juegos/Flota">
+    <div class="jg-vista" aria-hidden="true">⚓</div>
+    <div class="jg-texto">
+        <h2>Hundir la flota @if (flEspera != null) { <span class="jg-badge urge">¡te espera!</span> } else { <span class="jg-badge">nuevo</span> }</h2>
+        <p>@(flEspera != null ? $"{flEspera} te espera con su flota. ¡A los cañones!" : "Tres escenarios con historia: la Navidad de Briska, la bañera de Bripulgosa y la película de Naia. Barcos distintos y trucos como el olfato bombardero de Briska 🐾💣")</p>
+    </div>
+</a>
+<a class="jg-tarjeta jg-duelo" href="/Juegos/Duelo">
+    <div class="jg-vista" aria-hidden="true">⚔️</div>
+    <div class="jg-texto">
+        <h2>Duelo de Cifras @if (reto != null) { <span class="jg-badge urge">¡reto!</span> }</h2>
+        <p>@(reto != null ? $"{reto} te ha retado. Mismos números, a la vez: ¿quién se acerca más?" : "Los dos a la vez con los mismos números. Gana quien más se acerque.")</p>
+    </div>
+</a>
+</div>
+<h2 class="jg-seccion">Tú solo <span class="suave peq" style="font-weight:600">· a tu ritmo</span></h2>
+<div class="jg-rejilla">
 @if (miranda) { TarjetaTablas(); }
 <a class="jg-tarjeta jg-cifras" href="/Juegos/Cifras">
     <div class="jg-vista" aria-hidden="true">
@@ -84,34 +114,11 @@
         <p>Encuentra el jaque mate: en 1, en 2 o en 3 jugadas. Tablero blanco y azul, y una pista si te atascas.</p>
     </div>
 </a>
-@{ var ppEspera = PingPong.EsperaPara(yo); }
-<a class="jg-tarjeta jg-duelo jg-pingpong" href="/Juegos/PingPong">
-    <div class="jg-vista" aria-hidden="true">🏓</div>
-    <div class="jg-texto">
-        <h2>Ping pong navideño @if (ppEspera != null) { <span class="jg-badge">¡te espera!</span> }</h2>
-        <p>@(ppEspera != null ? $"{ppEspera} te espera en la mesa. ¡Coge el móvil!" : "Cada uno en su móvil. Con efecto, bola de fuego… y cacas de Briska para pringar la pala del otro 💩")</p>
-    </div>
-</a>
 <a class="jg-tarjeta jg-ppbot" href="/Juegos/PingPongBot">
     <div class="jg-vista" aria-hidden="true">🤖</div>
     <div class="jg-texto">
         <h2>Ping pong contra Briskabot <span class="jg-badge">nuevo</span></h2>
         <p>Tú solo, contra diez rivales cada vez más rápidos y más listos: del Muñeco de nieve a la Briska Suprema.</p>
-    </div>
-</a>
-@{ var flEspera = Flota.EsperaPara(yo); }
-<a class="jg-tarjeta jg-duelo jg-flota" href="/Juegos/Flota">
-    <div class="jg-vista" aria-hidden="true">⚓</div>
-    <div class="jg-texto">
-        <h2>Hundir la flota @if (flEspera != null) { <span class="jg-badge">¡te espera!</span> } else { <span class="jg-badge">nuevo</span> }</h2>
-        <p>@(flEspera != null ? $"{flEspera} te espera con su flota. ¡A los cañones!" : "Tres escenarios con historia: la Navidad de Briska, la bañera de Bripulgosa y la película de Naia. Barcos distintos y trucos como el olfato bombardero de Briska 🐾💣")</p>
-    </div>
-</a>
-<a class="jg-tarjeta jg-duelo" href="/Juegos/Duelo">
-    <div class="jg-vista" aria-hidden="true">⚔️</div>
-    <div class="jg-texto">
-        <h2>Duelo de Cifras @if (reto != null) { <span class="jg-badge">¡reto!</span> }</h2>
-        <p>@(reto != null ? $"{reto} te ha retado. Mismos números, a la vez: ¿quién se acerca más?" : "Los dos a la vez con los mismos números. Gana quien más se acerque.")</p>
     </div>
 </a>
 @{
@@ -145,27 +152,12 @@
         <p class="jg-stats" data-stats="cruci"></p>
     </div>
 </a>
-<h2 class="jg-seccion">@(miranda ? "Arte e historia" : "Una partida a la semana") <span class="suave peq" style="font-weight:600">· novedades cada lunes</span></h2>
-<a class="jg-tarjeta jg-diario @(lineaJugada ? "jugada" : "")" href="/Juegos/Linea">
-    <div class="jg-vista" aria-hidden="true"><img src="/img/briska-pintora.png" alt="" style="width:64px" /></div>
-    <div class="jg-texto">
-        <h2>Línea del tiempo @if (!lineaJugada) { <span class="jg-badge">esta semana</span> }</h2>
-        <p>BriskaBird, con boina de pintora, te enseña cinco cuadros famosos: ordénalos en el tiempo y adivina quién los pintó.</p>
-        @if (lineaJugada) { <p class="jg-stats">Esta semana: @lineaMia!.Palabras de @LineaArte.Maximo puntos · el lunes, más</p> }
-    </div>
-</a>
-<a class="jg-tarjeta jg-diario @(historiaJugada ? "jugada" : "")" href="/Juegos/Historia">
-    <div class="jg-vista" aria-hidden="true"><img src="/img/briska/briskabird.png" alt="" style="width:64px" /></div>
-    <div class="jg-texto">
-        <h2>Historia con guasa @if (!historiaJugada) { <span class="jg-badge">esta semana</span> }</h2>
-        <p>Seis momentos de la historia, de las pirámides a la Luna: una pregunta de curiosidad y a ordenarlos en la línea del tiempo.</p>
-        @if (historiaJugada) { <p class="jg-stats">Esta semana: @historiaMia!.Palabras de @LineaHistoria.Maximo puntos · el lunes, más</p> }
-    </div>
-</a>
+</div>
 @{
     var sqBloq = !User.SinLimite() && Reloj.Hoy < Love.Pages.Shared.SecuenciaVista.Estreno;
 }
 <h2 class="jg-seccion">Con Briska <span class="suave peq" style="font-weight:600">· juega las veces que quieras</span></h2>
+<div class="jg-rejilla">
 @{ var bzAviso = Love.Pages.Juegos.BolsilloModel.Aviso(await Cfg.Get($"bolsillo:{yo}")); }
 <a class="jg-tarjeta jg-diario jg-bripulgosa" href="/Juegos/Bripulgosa">
     <div class="jg-vista" aria-hidden="true"><img src="/img/briska/premios/bripulgosa.webp" alt="" loading="lazy" /></div>
@@ -178,7 +170,7 @@
 <a class="jg-tarjeta jg-diario jg-bolsillo" href="/Juegos/Bolsillo">
     <div class="jg-vista" aria-hidden="true">@(bzAviso == "nacer" ? "🐣" : "🏠")</div>
     <div class="jg-texto">
-        <h2>Briska de bolsillo @if (bzAviso == "nacer") { <span class="jg-badge">¡está naciendo!</span> } else if (bzAviso == "llama") { <span class="jg-badge">¡te llama!</span> } else { <span class="jg-badge">nuevo</span> }</h2>
+        <h2>Briska de bolsillo @if (bzAviso == "nacer") { <span class="jg-badge urge">¡está naciendo!</span> } else if (bzAviso == "llama") { <span class="jg-badge urge">¡te llama!</span> } else { <span class="jg-badge">nuevo</span> }</h2>
         <p>Tu propia Briska en una caseta de bolsillo: nace de un huevo, come, juega, hace caca, duerme… y crece. ¿Llegará a perra guía?</p>
     </div>
 </a>
@@ -223,13 +215,40 @@
         </a>
     }
 }
+</div>
+<h2 class="jg-seccion">@(miranda ? "Arte e historia" : "Una partida a la semana") <span class="suave peq" style="font-weight:600">· novedades cada lunes</span></h2>
+<div class="jg-rejilla">
+<a class="jg-tarjeta jg-diario @(lineaJugada ? "jugada" : "")" href="/Juegos/Linea">
+    <div class="jg-vista" aria-hidden="true"><img src="/img/briska-pintora.png" alt="" style="width:64px" /></div>
+    <div class="jg-texto">
+        <h2>Línea del tiempo @if (!lineaJugada) { <span class="jg-badge urge">esta semana</span> }</h2>
+        <p>BriskaBird, con boina de pintora, te enseña cinco cuadros famosos: ordénalos en el tiempo y adivina quién los pintó.</p>
+        @if (lineaJugada) { <p class="jg-stats">Esta semana: @lineaMia!.Palabras de @LineaArte.Maximo puntos · el lunes, más</p> }
+    </div>
+</a>
+<a class="jg-tarjeta jg-diario @(historiaJugada ? "jugada" : "")" href="/Juegos/Historia">
+    <div class="jg-vista" aria-hidden="true"><img src="/img/briska/briskabird.png" alt="" style="width:64px" /></div>
+    <div class="jg-texto">
+        <h2>Historia con guasa @if (!historiaJugada) { <span class="jg-badge urge">esta semana</span> }</h2>
+        <p>Seis momentos de la historia, de las pirámides a la Luna: una pregunta de curiosidad y a ordenarlos en la línea del tiempo.</p>
+        @if (historiaJugada) { <p class="jg-stats">Esta semana: @historiaMia!.Palabras de @LineaHistoria.Maximo puntos · el lunes, más</p> }
+    </div>
+</a>
+</div>
 @if (!miranda)
 {
     <h2 class="jg-seccion">Para practicar <span class="suave peq" style="font-weight:600">· y ayudar con los deberes</span></h2>
-    TarjetaTablas();
+    <div class="jg-rejilla">@{ TarjetaTablas(); }</div>
 }
+</div>
 @section Scripts {
 <script>
+(() => {
+  const menu = document.getElementById('jg-menu'), bt = document.getElementById('jg-vista-btn');
+  const pinta = () => bt.textContent = menu.classList.contains('compacto') ? '☰ Detalles' : '▦ Compacto';
+  pinta();
+  bt.onclick = () => { menu.classList.toggle('compacto'); pinta(); try { localStorage.setItem('juegos-vista', menu.classList.contains('compacto') ? 'compacto' : 'detalle'); } catch { } };
+})();
 (() => {
   const lee = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } };
   const cf = lee('cifras-stats');

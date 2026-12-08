@@ -19,5 +19,5 @@
   2. **Puzzles rápidos** individuales de 16, 36 o 64 piezas (64 solo en pantalla grande), con récord de tiempo; en el móvil, la bandeja de piezas abajo y el tablero con zoom.
 - Técnica: una sola imagen WebP; las piezas se cortan en el navegador con `clip-path`/canvas (formas propias de pieza), sin librerías; las piezas «se pegan» cerca de su sitio; estado del cooperativo en el servidor (qué pieza está puesta y quién la puso).
 
-## 4. Menú de Juegos más compacto (Javier, 2026-12-08)
+## 4. Menú de Juegos más compacto (Javier, 2026-12-08) — HECHO (ver decisiones)
 - Hay tantos juegos que en el móvil hay mucho scroll. Rehacer `Pages/Juegos/Index.cshtml` **manteniendo el estilo** pero compacto: pestañas o secciones plegables (Hoy / Solo / Contra alguien / En familia / Pensar) y una rejilla de 3 columnas con icono, nombre corto y su aviso («¡te espera!», «nuevo», ✓ hoy). Hacerlo **cuando se integre La Ruta de Briska** (que añade su tarjeta) para no pisarse.
