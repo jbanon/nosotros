@@ -23,6 +23,7 @@ public class CruciCompartido(IServiceScopeFactory scopes, CrucigramaGenerador ge
     readonly SemaphoreSlim l = new(1, 1);
     readonly Dictionary<int, Est> cache = new();
     readonly Dictionary<(int semilla, int quien), Cursor> cursores = new();
+    readonly HashSet<(int semilla, int quien)> premiados = new();   // a quién se le ha dado ya su tirada por este crucigrama
 
     async Task<Est> Cargar(AppDb db, int semilla)
     {
@@ -80,8 +81,20 @@ public class CruciCompartido(IServiceScopeFactory scopes, CrucigramaGenerador ge
             var otro = cursores.Where(x => x.Key.semilla == semilla && x.Key.quien != yo && DateTime.UtcNow - x.Value.Cuando < TimeSpan.FromSeconds(12))
                 .Select(x => new { id = x.Key.quien, x.Value.K, x.Value.Dir }).FirstOrDefault();
             string? nombreOtro = otro == null ? null : await db.Usuarios.Where(u => u.Id == otro.id).Select(u => u.Nombre).FirstOrDefaultAsync();
+            // Dado: quien ha puesto letras en un crucigrama que se resuelve hoy (sin rendirse) tiene su tirada del día. Se da en la primera
+            // consulta suya tras resolverse (así llega aunque el otro lo remate), y Marcas.Tirar solo da una por juego y día.
+            object? dado = null;
+            if (e.ResueltoEl != null && !e.Rendido && Reloj.Local(e.ResueltoEl.Value).Date == Reloj.Hoy.ToDateTime(TimeOnly.MinValue).Date
+                && e.Letras.Values.Any(v => v.quien == yo) && premiados.Add((semilla, yo)))
+            {
+                var marcas = sc.ServiceProvider.GetRequiredService<Marcas>();
+                await marcas.Actividad(yo);
+                dado = await marcas.Tirar(yo, "crucigrama", "Por resolver el crucigrama de casa");
+                dado ??= await marcas.Constancia(yo, "crucigrama");
+            }
             return new
             {
+                dado,
                 v = e.V,
                 letras = e.Letras.ToDictionary(x => x.Key, x => new object[] { x.Value.l, x.Value.quien == yo ? 1 : 0 }),
                 ayudas = e.Ayudas,

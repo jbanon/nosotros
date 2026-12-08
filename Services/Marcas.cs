@@ -83,6 +83,7 @@ public class Marcas(AppDb db, Briskas briskas)
     {
         public string? D { get; set; }          // día de las tiradas de abajo
         public List<string> J { get; set; } = new();   // juegos que ya han dado su tirada ese día
+        public List<string> P { get; set; } = new();   // juegos distintos a los que ha jugado ese día (para el dado de constancia)
         public bool Nueva { get; set; }         // (antiguo) ese día ya entró una Briska nueva
         public int N { get; set; }              // Briskas nuevas ese día (máximo Briskas.MaxAlDia)
         public int T { get; set; }              // tiradas en total
@@ -115,6 +116,18 @@ public class Marcas(AppDb db, Briskas briskas)
         f.Racha = f.Ult == Reloj.Hoy.AddDays(-1).ToString("yyyy-MM-dd") ? f.Racha + 1 : 1;
         f.RachaMax = Math.Max(f.RachaMax, f.Racha);
         f.Dias++; f.Ult = hoy;
+    }
+
+    /// <summary>Dado de constancia: quien juega hoy a tres juegos distintos (gane o pierda) tiene una tirada extra del día. Se llama al acabar
+    /// cualquier partida; devuelve la tirada (o null si aún no toca o ya se dio hoy). Pensado para quien lo tiene más difícil con algunos juegos.</summary>
+    public async Task<object?> Constancia(int u, string juego)
+    {
+        var d = await DadosDe(u);
+        var hoy = Reloj.Hoy.ToString("yyyy-MM-dd");
+        if (d.D != hoy) { d.D = hoy; d.J = new(); d.P = new(); d.Nueva = false; d.N = 0; }
+        if (!d.P.Contains(juego)) { d.P.Add(juego); await Escribir($"dados:{u}", d); }
+        if (d.P.Count < 3 || d.J.Contains("constancia")) return null;
+        return await Tirar(u, "constancia", "Por jugar a tres juegos distintos hoy");
     }
 
     /// <summary>Cuenta el día para la racha (partidas que no pasan por Apuntar: diarias, duelos).</summary>
@@ -163,6 +176,7 @@ public class Marcas(AppDb db, Briskas briskas)
         await Escribir($"marcas:{u}", f);
         if (record) await Anunciar(u, juego, valor);
         var dado = exito && j.Reto != null ? await Tirar(u, juego, $"Por {j.Reto} en {j.Nombre}") : null;
+        dado ??= await Constancia(u, juego);
         return (record, m.M, dado);
     }
 

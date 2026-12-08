@@ -69,7 +69,10 @@
     add({ x: 385, y: 40, w: 18, tipo: 'calcetin' });
     // la cama de Briska (dormida, bosteza), el taburete y la mesa
     add({ x: 470, y: 12, w: 70, h: 12, tipo: 'cama' });
-    add({ x: 548, y: 28, w: 30, h: 28, tipo: 'taburete' });
+    // Del taburete a la pata de la mesa había un salto de 34 con 16 de subida (casi imposible, y contra la pared del taburete se rebotaba al suelo):
+    // ahora el taburete es más bajo y ancho, y una pila de libros hace de escalón antes del primer nudo.
+    add({ x: 527, y: 22, w: 38, h: 22, tipo: 'taburete' });
+    add({ x: 568, y: 36, w: 22, tipo: 'libros' });
     [[603, 44], [621, 64], [603, 84], [621, 104]].forEach(([x, y]) => add({ x, y, w: 12, tipo: 'nudo' }));
     add({ x: 625, y: 120, w: 90, tipo: 'mesa' });
     add({ x: 650, y: 122, w: 26, tipo: 'plato' });
@@ -747,6 +750,10 @@
       case 'puf': g.fillStyle = '#7c3aed'; rrect(x0, y, w, m.h * e + e, e * 4); g.fill(); g.fillStyle = '#a78bfa'; rrect(x0 + e, y + e * 0.6, w - e * 2, e * 2.4, e * 1.5); g.fill(); g.fillStyle = '#5b21b6'; g.beginPath(); g.arc(cx, y + e * 2.2, e * 0.9, 0, 7); g.fill(); return;
       case 'cama': g.fillStyle = '#9a3412'; rrect(x0, y, w, m.h * e + e, e * 3); g.fill(); g.fillStyle = '#c2410c'; rrect(x0 + e, y + e, w - e * 2, e * 3, e * 2); g.fill(); return;
       case 'taburete': g.fillStyle = '#a16207'; rrect(x0, y, w, e * 4, e); g.fill(); g.fillStyle = '#854d0e'; [x0 + e * 2, x0 + w - e * 4].forEach(px => g.fillRect(px, y + e * 4, e * 2.5, m.h * e - e * 4)); g.fillRect(x0 + e * 2, y + e * 14, w - e * 4, e * 1.5); return;
+      case 'libros': {   // una pila de tres libros (el de arriba, menos ancho)
+        [['#b91c1c', 0, 1], ['#1d4ed8', 1, 0.86], ['#15803d', 2, 0.72]].forEach(([c, i, f]) => { g.fillStyle = c; rrect(x0 + w * (1 - f) / 2, y + e * (2 + i * 5.5) - e * 6, w * f, e * 5.2, e * 0.8); g.fill(); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(x0 + w * (1 - f) / 2 + e * 2, y + e * (2 + i * 5.5) - e * 4.2, w * f - e * 4, e * 0.8); });
+        return;
+      }
       case 'nudo': g.fillStyle = '#8b5a2b'; g.beginPath(); g.ellipse(cx, y + e * 1, w / 2 + e, e * 2, 0, 0, 7); g.fill(); g.fillStyle = '#5b3a1e'; g.beginPath(); g.ellipse(cx, y + e * 1, e * 2, e * 1, 0, 0, 7); g.fill(); return;
       case 'mesa': return;   // se dibuja en el fondo
       case 'plato': {

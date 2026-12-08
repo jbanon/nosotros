@@ -44,6 +44,19 @@
     esfumaEspera: 1250,      // ms que se ven las palabras al acabar antes de empezar a esfumarse (igual que en globos)
     esfumaCada: 3000,        // ms entre palabra y palabra que se esfuma (igual que en globos)
   };
+  // Ayuda que se adapta (por móvil y persona): cada vez que se pierde, Briska echa una pata (hasta 3 niveles) y al ganar se retira poco a poco.
+  // Cada nivel: +1 vida, pala un 14 % más ancha y pelota un 8 % más lenta. Así a quien se le atragantan los bloques acaba pudiendo con ellos
+  // (y ganando su dado) sin que sea un regalo para quien ya los domina.
+  const CLAVE_AYUDA = 'ak-ayuda:' + (document.body.dataset.quien || 'x');
+  const leeAyuda = () => { try { return Math.max(0, Math.min(3, +localStorage.getItem(CLAVE_AYUDA) || 0)); } catch { return 0; } };
+  const poneAyuda = n => { try { localStorage.setItem(CLAVE_AYUDA, String(Math.max(0, Math.min(3, n)))); } catch { } };
+  const AJ0 = { vidas: AJ.vidas, palaAncho: AJ.palaAncho, velInicio: AJ.velInicio, velMax: AJ.velMax };
+  let AYUDA = 0;
+  const aplicaAyuda = () => {   // se vuelve a aplicar en cada partida: tras perder, el «otra vez» ya trae la ayuda nueva
+    AYUDA = leeAyuda();
+    AJ.vidas = AJ0.vidas + AYUDA; AJ.palaAncho = AJ0.palaAncho * (1 + 0.14 * AYUDA); AJ.velInicio = AJ0.velInicio * (1 - 0.08 * AYUDA); AJ.velMax = AJ0.velMax * (1 - 0.08 * AYUDA);
+  };
+  aplicaAyuda();
   const COLORES = ['#ff5d73', '#ffb84d', '#6bcb77', '#38c6d9', '#4d96ff', '#b07cff', '#ff8fab'];
   // Pantallas. En el mapa: '.' vacío; G/g verdes; R, Y, B, P bolas de colores; T tronco (2 golpes); * estrella (3 golpes)
   const PANTALLAS = [
@@ -96,7 +109,7 @@
     galleta: { emoji: '🍪', texto: '¡Bola lenta!' },
     vida: { emoji: '❤️', texto: '¡Vida extra!' },
   };
-  const VIDAS_MAX = 5;
+  const vidasMax = () => 5 + AYUDA;
   const bbImg = new Image(); bbImg.src = '/img/briska/briskabird.png';
 
   const $ = id => document.getElementById(id);
@@ -163,7 +176,7 @@
     P.pantalla++;
     const k = P.lista[P.pantalla], antes = P.vidas;
     P.bloques = construir(k); P.enPantalla = P.bloques.filter(b => !b.irrompible).length;
-    P.vidas = Math.min(CON_FRASE ? AJ.vidas : VIDAS_MAX, P.vidas + 1);
+    P.vidas = Math.min(CON_FRASE ? AJ.vidas : vidasMax(), P.vidas + 1);
     P.cacas = []; P.premios = []; P.mancha = 0; P.larga = 0; P.avisoSin = false;
     reponer(); pintaHud();
     P.intro = 2600;
@@ -340,7 +353,7 @@
         P.premios.splice(i, 1);
         if (c.tipo === 'hueso') P.larga = P.t + 15000;
         else if (c.tipo === 'galleta') { const b = P.bola; b.vx *= 0.7; b.vy *= 0.7; }
-        else if (c.tipo === 'vida') { P.vidas = Math.min(VIDAS_MAX, P.vidas + 1); pintaHud(); }
+        else if (c.tipo === 'vida') { P.vidas = Math.min(vidasMax(), P.vidas + 1); pintaHud(); }
         [784, 988, 1175].forEach((f, k) => setTimeout(() => S.tic(f, 0.25, 0.12), k * 70));
         if (navigator.vibrate) navigator.vibrate(25);
         P.efectos.push({ tipo: 'palabra', x: P.pala.x, y: pt - anchoRef() * 0.12, texto: PREMIOS[c.tipo].texto, t0: P.real, dur: 1300, peq: true });
@@ -534,7 +547,7 @@
   // ---------- Pantalla ----------
   let alAcabar = null;
   function jugar(fn) {
-    alAcabar = fn; S.audio();
+    alAcabar = fn; S.audio(); aplicaAyuda();
     pantalla.hidden = false; document.body.classList.add('gl-jugando');
     medir(); nueva();
     if (CON_FRASE) avisar(`<img class="gl-bb-img" src="${bbImg.src}" alt="" /><p class="gl-titulo">¡Ahí anda BriskaBird!</p><p>Revolotea entre los bloques. Si le das con la pelota, suelta una palabra. Y ojo, que a veces se le escapa algo: si te cae en la pala, irá más lenta un rato 💩. Sin bloques se sigue hasta cazar todas las palabras.</p><p class="gl-bb-premio">${PC ? '← → mueven la pala · espacio lanza' : 'Arrastra para mover la pala · toca para lanzar'}</p>`);
@@ -548,6 +561,7 @@
   }
   function perder() {
     P.fin = true; S.gemido(0.1, false);
+    poneAyuda(leeAyuda() + 1);   // la próxima vez, Briska echa una pata más
     if (!CON_FRASE) {
       avisar(`<p class="gl-titulo">¡Uy! Se te ha caído la última pelota</p><p>${D.modo === 'aventura' ? `Has llegado a la pantalla ${P.pantalla + 1} de ${P.lista.length}. Vuelta a empezar desde la primera.` : `Te quedaban ${P.bloques.filter(b => !b.irrompible).length} bloques.`}</p>`,
         [['Otra vez', () => jugar(alAcabar), 'primario'], ['Salir', cerrar]]);
@@ -559,6 +573,7 @@
   }
   function ganar() {
     P.fin = true; S.guau(0.05, 1.3); S.guau(0.2, 1.45); S.guau(0.35, 1.75);
+    poneAyuda(leeAyuda() - 1);   // al ganar, la ayuda se retira un nivel
     A.celebrar();
     if (!CON_FRASE) { cerrarAventura(); return; }
     const cazadas = P.cazadas.slice(), faltan = n - cazadas.length;

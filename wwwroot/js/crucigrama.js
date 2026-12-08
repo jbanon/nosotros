@@ -159,6 +159,7 @@
       if (est.resuelto) { def = null; activa = null; tec.blur(); }
       pinta();
       if (est.resuelto && !yaResuelto) resuelto(ahora);
+      if (s.dado) setTimeout(() => window.dadoBriska?.(s.dado), 2200);   // tirada del día por resolver el crucigrama
     } catch { extra = { ...ex, ...extra }; }
     finally { enCurso = false; programa(); }
   }

@@ -149,6 +149,7 @@ public class MurdokuModel(AppDb db, AdvientoService adv, ConfigService cfg, Marc
             await Guardar(clave, pr);
             await marcas.Actividad(Yo);
             dado = await marcas.Tirar(Yo, "murdoku", id != null ? "Por resolver un caso de la casa" : "Por resolver un murdoku");
+            dado ??= await marcas.Constancia(Yo, "murdoku");
         }
         return new JsonResult(new { ok = true, solucion = new { eleccion = AdvientoService.Json(c)["solucion"], explicacion = adv.ExplicacionMurdoku(c) }, dado });
     }

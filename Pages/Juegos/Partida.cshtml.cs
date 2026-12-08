@@ -85,6 +85,7 @@ public class PartidaModel(JuegosDiarios juegos, AppDb db, Marcas marcas) : PageM
                 if (antes.Count > 0 && antes.Min(p => (p.Fin!.Value - p.Inicio).TotalSeconds) > seg) await marcas.Anunciar(yo, clave, seg);
                 dado = await marcas.Tirar(yo, clave, $"Por {j.Reto} en {j.Nombre}");
             }
+            dado ??= await marcas.Constancia(Yo, Juego.Clave);   // jugar (aunque no se gane) cuenta para el dado de constancia
         }
         return new JsonResult(new { ok = true, dado });
     }
