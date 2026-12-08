@@ -787,3 +787,18 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   historia, el recuerdo (insignia) y el premio (la ven todos; cada uno en su móvil). Los recuerdos se ven en la cabecera de cada jugador y en el podio.
   El narrador escribe una línea (`ru-relato`) con los dados de Briska (duerme, olfato, se escapa y a quién roba), las misiones y los turnos que pasa el
   reloj; todo eso y las construcciones forman la **historia de la partida** que sale al final (la guarda el servidor, una línea por hecho).
+- **Arte y sonido** (T6): todo SVG/CSS propio y ligero: lugares como fichas redondas teñidas por recurso con emoji, número y «2×1»; zonas
+  translúcidas (la casa, el parque, la nieve); fichas de huella (campamento) y casa; Briska como cabeza de perro (`#ru-perro`) que se desliza por
+  el mapa con una transición; dados con pips posicionados por variables CSS; tarjeta de Juegos con el mismo perro en SVG. Sonidos WebAudio
+  (dados, monedas, martillo, pasos, ladrido, campanas, victoria/derrota) y vibración; confeti del kit del adviento. Con `prefers-reduced-motion`
+  se apagan las animaciones. Los emojis del mapa salen como cajas en el Chromium de pruebas (sin fuente de emoji): en el móvil se ven bien.
+- **Final y récords** (T7): podio con recuerdos, historia de la partida y victorias del grupo (`Config["ruta:{ids ordenados}"]`, JSON id→victorias).
+  Cada partida se apunta con `Marcas.Apuntar(id, "ruta", victoriasTotales, ganó)`: la Ruta entra en Récords como juego «victorias» (partidas
+  ganadas) y el que gana recibe la **tirada del día** (reto «ganar una partida»); los demás cuentan para el dado de constancia.
+  «Otra partida» devuelve a la sala con los mismos jugadores (misma mesa), personajes y listo de nuevo.
+- **QA** (T8): partidas enteras por HTTP de 2, 3 y 4 bots (reconexión a mitad, abandono con la partida siguiendo, reloj de 60 s pasando el turno,
+  revancha), rivales bot contra el navegador y capturas a 360 px en claro y oscuro de sala, turno, modo senda, comercio con Briska y con
+  jugadores, oferta recibida y contraoferta, Briska en el mapa, misión, final, mesa de 4 y tarjeta de Juegos. Pendiente la prueba en móviles reales.
+- **Tamaños finales** (T9): `js/ruta.js` 40 KB, `css/ruta.css` 16,5 KB (objetivo 15; se deja legible), `Seed/ruta.json` 20 KB (va dentro de la
+  página una sola vez). SSE: «estado» completo ≈ 3,8 KB por jugador solo al conectar; después, lotes de eventos de ≈ 290 B de media
+  (máximo visto 2,4 KB con la mano inicial). Servidor: un `Timer` para todas las mesas, estado en arrays de enteros, sin base de datos hasta el final.

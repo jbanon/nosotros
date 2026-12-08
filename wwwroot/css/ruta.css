@@ -86,11 +86,11 @@
 .ru-info .ru-info-e { font-size: 1.6rem; }
 .ru-info b { display: block; }
 .ru-info small { color: var(--suave); }
-@keyframes ru-aparece { from { opacity: 0; transform: translateY(6px); } }
+@keyframes ru-aparece { from { opacity: 0; translate: 0 6px; } }
 /* mano */
 .ru-mano { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 8px; }
-.ru-rec { background: var(--tarjeta); border-radius: 12px; padding: 6px 2px 4px; text-align: center; border-bottom: 3px solid var(--rc); position: relative; }
 .ru-rec span { display: block; font-size: 1.25rem; line-height: 1.2; }
+.ru-rec { background: var(--tarjeta); border-radius: 12px; padding: 6px 2px 4px; text-align: center; border-bottom: 3px solid var(--rc); position: relative; }
 .ru-rec b { font-size: 1.1rem; display: inline-block; }
 .ru-rec.mas b { animation: ru-pop .5s ease-out; }
 .ru-rec.menos b { animation: ru-pop .5s ease-out; color: var(--mal-texto); }
@@ -116,7 +116,7 @@
 .ru-acc.olfato { background: var(--ru-oro); color: var(--ru-oro-t); border-color: var(--ru-oro-b); }
 .ru-acc.ancho { grid-column: 1 / -1; }
 /* avisos flotantes */
-.ru-frase { position: fixed; z-index: 30; left: 50%; top: 86px; transform: translateX(-50%); max-width: 92vw; background: var(--tinta); color: var(--crema); padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: .92rem; animation: ru-aparece .25s ease-out; pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ru-frase { position: fixed; z-index: 30; left: 50%; bottom: calc(var(--nav-alto) + env(safe-area-inset-bottom) + 14px); transform: translateX(-50%); max-width: 92vw; background: var(--tinta); color: var(--crema); padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: .92rem; animation: ru-aparece .25s ease-out; pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ru-frase.mal { background: var(--mal); color: #fff; }
 .ru-relato { margin: 0 0 8px; padding: 6px 10px; border-left: 3px solid var(--acento); background: var(--tarjeta); border-radius: 0 10px 10px 0; font-size: .88rem; font-style: italic; color: var(--suave); }
 .ru-relato.nuevo { animation: ru-aparece .4s ease-out; color: var(--tinta); }
@@ -128,14 +128,14 @@
 /* capa (misión, final) y hoja (comercio, detalle) */
 .ru-capa { position: fixed; inset: 0; z-index: 40; background: rgba(20, 12, 8, .55); display: flex; align-items: center; justify-content: center; padding: 16px; animation: ru-fundido .25s ease-out; }
 @keyframes ru-fundido { from { opacity: 0; } }
-.ru-tarj { background: var(--tarjeta); color: var(--tinta); border-radius: 22px; padding: 22px 20px; max-width: 420px; width: 100%; max-height: 88dvh; overflow: auto; box-shadow: 0 20px 60px rgba(0,0,0,.35); animation: ru-salta .4s cubic-bezier(.3, 1.4, .5, 1); text-align: center; }
+.ru-tarj { background: var(--tarjeta); color: var(--tinta); border-radius: 22px; padding: 22px 20px; max-width: 420px; width: 100%; max-height: 88dvh; overflow: auto; box-shadow: 0 20px 60px rgb(0 0 0 / .35); animation: ru-salta .4s cubic-bezier(.3, 1.4, .5, 1); text-align: center; }
 @keyframes ru-salta { from { transform: scale(.7); opacity: 0; } }
 .ru-tarj .ru-grande { font-size: 3.2rem; line-height: 1; margin-bottom: 6px; }
 .ru-tarj h2 { margin-bottom: 4px; }
 .ru-tarj .ru-texto { text-align: left; line-height: 1.45; margin: 10px 0 14px; font-size: .97rem; }
 .ru-tarj .ru-insignia { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--ru-oro); color: var(--ru-oro-t); font-weight: 800; font-size: .9rem; border: 2px solid var(--ru-oro-b); }
 .ru-tarj .btn { margin-top: 12px; }
-.ru-hoja { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; background: var(--tarjeta); color: var(--tinta); border-radius: 22px 22px 0 0; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 40px rgba(0,0,0,.25); max-height: 80dvh; overflow: auto; animation: ru-sube .3s ease-out; max-width: 640px; margin: 0 auto; }
+.ru-hoja { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; background: var(--tarjeta); color: var(--tinta); border-radius: 22px 22px 0 0; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 40px rgb(0 0 0 / .25); max-height: 80dvh; overflow: auto; animation: ru-sube .3s ease-out; max-width: 640px; margin: 0 auto; }
 @keyframes ru-sube { from { transform: translateY(40px); opacity: 0; } }
 .ru-hoja h3 { margin: 0 0 8px; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; }
 .ru-hoja h3 button { border: 0; background: var(--acento-claro); color: var(--acento-texto); border-radius: 50%; width: 32px; height: 32px; font-size: 1.1rem; }
@@ -170,4 +170,3 @@
 .ru-historia p { margin: 0 0 6px; }
 .ru-hist-grupo { font-size: .85rem; color: var(--suave); margin-top: 6px; }
 @media (prefers-reduced-motion: reduce) { .ru-s.puede, .ru-l.puede .ru-l-fondo, .ru-dado.gira, .ru-briska.anda .ru-perro { animation: none; } .ru-briska { transition: none; } }
-@media (min-width: 480px) { .ru-misiones { grid-template-columns: 1fr 1fr; } }
