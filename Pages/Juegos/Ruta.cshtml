@@ -5,6 +5,7 @@
     <header class="cab ru-cab">
         <a class="volver" href="/Juegos" aria-label="Volver">‹</a>
         <h1 class="crece">🐾 La Ruta de Briska</h1>
+        <button type="button" class="ru-mini" data-manual aria-label="Instrucciones">📖</button>
         <button type="button" class="ru-mini" id="ru-mudo" aria-label="Sonido">🔊</button>
     </header>
     @if (Model.Ocupada != null)
@@ -21,18 +22,9 @@
                 <div class="ru-sala-jugs" id="ru-sala-jugs"></div>
                 <button type="button" class="btn primario ancho ru-listo" id="ru-listo">¡Estoy listo!</button>
                 <p class="ru-estado" id="ru-estado-sala"></p>
+                <button type="button" class="ru-manual-btn" data-manual>📖 <b>Las instrucciones</b><small>Dictadas por Briska. Léelas con voz de documental de animales.</small></button>
                 <h2 class="ru-sub">Tu personaje</h2>
                 <div class="ru-pers" id="ru-pers"></div>
-                <details class="ru-reglas">
-                    <summary>Cómo se juega</summary>
-                    <ul>
-                        <li>Briska se ha escapado por el barrio con algo de cada uno. Salís a buscarlo por el <b>mapa</b>: 20 lugares unidos por sendas.</li>
-                        <li>En tu turno se tiran <b>dos dados del barrio</b>: los lugares con esos números dan su recurso a quien acampe allí (las casas, el doble). El <b>dado de Briska</b> dice si duerme 😴, si huele algo 👃 (puedes cambiar una misión) o si se escapa 🐾 (la llevas a otro lugar: allí no se produce y se come un recurso).</li>
-                        <li>Con lo que juntas abres <b>sendas</b> (🪵🎾), plantas <b>campamentos</b> (🍖🦴🧶, 1 punto) en lugares a los que llega tu senda, los conviertes en <b>casas</b> (🍖🦴🎾🎾, 3 puntos) y cumples <b>misiones</b> (3 puntos + un recuerdo): hay que llegar al lugar y pagar lo que piden.</li>
-                        <li>Puedes <b>comerciar</b> con los demás en tu turno, o con Briska: 3 iguales por 1 (2 por 1 si acampas en la tienda de ese recurso).</li>
-                        <li>Gana quien llega a <b>10 puntos</b> (12 si sois dos). Si tardas más de 60 s, el turno pasa solo.</li>
-                    </ul>
-                </details>
             </div>
             <!-- partida -->
             <div id="ru-partida" hidden>
@@ -52,6 +44,76 @@
             <div class="ru-hoja" id="ru-hoja" hidden></div>
             <div class="ru-capa" id="ru-capa" hidden></div>
         </section>
+
+        <dialog class="ru-manual" id="ru-manual" aria-labelledby="ru-manual-t">
+            <div class="ru-manual-cab"><h2 id="ru-manual-t">📖 Manual de La Ruta de Briska</h2><button type="button" class="ru-mini" data-cerrar aria-label="Cerrar">✕</button></div>
+            <div class="ru-manual-txt">
+                <p class="ru-manual-firma">Dictado por Briska entre siesta y siesta. Se ruega leer con voz de documental de animales. 🎙️</p>
+        
+                <h3>🐾 ¿Qué ha pasado?</h3>
+                <p>Alguien se dejó la puerta abierta (nadie lo admite) y Briska ha salido a dar una vuelta por el barrio. No se ha ido con las manos vacías, básicamente porque no tiene manos: se ha ido con la boca llena de cosas de cada uno.</p>
+                <p>Vuestra misión: recorrer el barrio, montar campamentos, construir casas y cumplir misiones antes que nadie. Briska, mientras, irá a su bola.</p>
+        
+                <h3>🏆 Cómo se gana</h3>
+                <p>El primero que llega a <b>10 puntos</b> (12 si sois solo dos, para que dure lo mismo).</p>
+                <ul class="ru-manual-puntos">
+                    <li><span>⛺</span><b>Campamento</b><em>1 punto</em></li>
+                    <li><span>🏠</span><b>Casa</b><em>3 puntos</em></li>
+                    <li><span>📜</span><b>Misión</b><em>3 puntos y un recuerdo</em></li>
+                </ul>
+                <p class="ru-manual-nota">Briska no entiende de puntos. Ella cuenta en croquetas.</p>
+        
+                <h3>🗺️ El barrio</h3>
+                <p>Veinte lugares unidos por sendas: del cole a la carnicería, pasando por el baño de Bripulgosa y el coche con olor (sí, <i>ese</i> olor). Cada lugar da un recurso y tiene un número del 1 al 6. Los que llevan <b>2×1</b> son tiendas.</p>
+                <p class="ru-manual-rec">🍖 croquetas · 🦴 huesos · 🧶 lana · 🪵 palos · 🎾 pelotas</p>
+                <p class="ru-manual-nota">Es decir, todo lo que un perro considera riqueza. La lana, para Briska, es un juguete; para vosotros, un recurso. No se lo digáis.</p>
+        
+                <h3>🎬 Al empezar</h3>
+                <p>Por turnos, cada uno planta sus <b>2 primeros campamentos</b> (3 si sois dos) en lugares libres. Se elige en serpiente, 1-2-3-3-2-1: el que elige primero también elige el último, y así nadie se pica (mucho). Empiezas con los recursos de esos lugares.</p>
+        
+                <h3>🎲 Tu turno, paso a paso</h3>
+                <ol class="ru-manual-pasos">
+                    <li><b>Tira los dados.</b> Dos dados del barrio y el dado de Briska.
+                        <br />Los <b>dados del barrio</b>: cada lugar con uno de esos números da su recurso a quien acampe allí (una casa, el doble). Cobras también en el turno de los demás: aunque estés en el baño.</li>
+                    <li><b>Mira qué dice el dado de Briska:</b>
+                        <ul class="ru-manual-dado">
+                            <li><span>😴</span><span><b>Duerme</b> (la mitad de las veces). No pasa nada. Ronca un poco.</span></li>
+                            <li><span>👃</span><span><b>Huele algo.</b> Puedes cambiar una de tus misiones por otra.</span></li>
+                            <li><span>🐾</span><span><b>Se escapa.</b> La llevas al lugar que quieras: allí no se produce nada mientras siga, y al dueño de ese campamento le quita un recurso al azar. Briska no roba: toma prestado para siempre. <i>Excepto a Raquel: a ella le trae un recurso. Porque es Raquel.</i></span></li>
+                        </ul></li>
+                    <li><b>Comercia.</b> Con los demás: ofreces, te hacen contraoferta y se regatea como en un mercadillo. O con Briska: <b>3 iguales por 1</b> cualquiera (2 por 1 si tienes campamento en la tienda de ese recurso).</li>
+                    <li><b>Construye:</b>
+                        <ul class="ru-manual-obras">
+                            <li><span>🪵🎾</span><span><b>Senda.</b> Alarga tu camino. Sin senda no hay paraíso.</span></li>
+                            <li><span>🍖🦴🧶</span><span><b>Campamento</b> en un lugar libre al que llegue tu senda. 1 punto.</span></li>
+                            <li><span>🍖🦴🎾🎾</span><span><b>Casa:</b> mejora un campamento tuyo. Produce el doble y vale 3 puntos.</span></li>
+                            <li><span>📜</span><span><b>Misión:</b> llega con tu red al lugar de la misión y paga lo que pide. 3 puntos y un recuerdo para la vitrina.</span></li>
+                        </ul></li>
+                    <li><b>Pasa.</b> Tienes 60 segundos; si te lías, el turno pasa solo. Briska tampoco espera a nadie, salvo si hay jamón.</li>
+                </ol>
+        
+                <h3>🦸 Los poderes de la familia</h3>
+                <ul class="ru-manual-poderes">
+                    <li><span>🧮</span><span><b>Elsa · Máquina de cifras.</b> Comercia con Briska a 2×1 en todas partes y, si sus dados suman 7, le cae un recurso de los que menos tiene. <i>Lo ha calculado antes de que tires.</i></span></li>
+                    <li><span>🍴</span><span><b>Marcos · Probarlo todo.</b> Al completar una misión, se lleva un recurso extra al azar. <i>Si se puede comer, Marcos ya lo ha probado.</i></span></li>
+                    <li><span>🎬</span><span><b>Naia · Giro de guion.</b> Si su tirada no le da nada, un dado se corrige ±1 para que sí. <i>Al final de la película, la protagonista siempre sale bien parada.</i></span></li>
+                    <li><span>⚡</span><span><b>Miranda · Intrépida.</b> Una vez por partida, abre una senda gratis. <i>«Por ahí no se puede». Ya ha pasado.</i></span></li>
+                    <li><span>💃</span><span><b>Aroa · Nuevas amigas.</b> En su turno, al cerrar un trato, se lleva un recurso más de regalo. <i>Entra a por el pan y sale con tres amigas y una croqueta.</i></span></li>
+                    <li><span>💗</span><span><b>Raquel · El corazón de la casa.</b> Briska nunca le quita nada: le trae algo. <i>Todos sabemos quién es la favorita.</i></span></li>
+                    <li><span>🍖</span><span><b>Javi · El de las croquetas.</b> Si sale 😴 y el barrio no le ha dado nada, croqueta de consuelo. <i>Siempre lleva una en el bolsillo. Briska lo sabe.</i></span></li>
+                </ul>
+        
+                <h3>💡 Consejos de Briska</h3>
+                <ul>
+                    <li>Las casas producen el doble. Un campamento es un sitio donde dormir; una casa es un sitio donde te dan de comer.</li>
+                    <li>Antes de abrir sendas, mira dónde están tus misiones. Las misiones dan 3 puntos y no muerden.</li>
+                    <li>¿Te falta algo? Pregunta. Siempre hay alguien dispuesto a cambiar un hueso por una pelota.</li>
+                    <li>Si alguien tarda, el reloj pasa su turno solo. No hace falta tirarle una zapatilla.</li>
+                    <li>Y no dejes a Briska cerca de tu jamón.</li>
+                </ul>
+                <p class="ru-manual-fin">Es un juego: si pierdes, Briska te consuela. Si ganas, también… pero te pedirá algo a cambio. 🐾</p>
+            </div>
+        </dialog>
         <script id="ru-datos" type="application/json">@Html.Raw(Model.Datos.Replace("</", "<\\/"))</script>
     }
 </div>

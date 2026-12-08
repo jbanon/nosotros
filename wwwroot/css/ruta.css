@@ -2,17 +2,13 @@
 .ru-pagina { --ru-cro: #e8b06a; --ru-hue: #cfd8dc; --ru-lan: #e9a3c9; --ru-pal: #b0855b; --ru-pel: #9bd36a; --ru-fondo: #eef3e6; --ru-senda: #c9bfb3; --ru-oro: #fff3c4; --ru-oro-t: #7a5a00; --ru-oro-b: #e8d48a; }
 @media (prefers-color-scheme: dark) { :root:not([data-tema]) .ru-pagina { --ru-fondo: #22302a; --ru-senda: #4a4440; --ru-cro: #b9823f; --ru-hue: #8d9aa1; --ru-lan: #b86f97; --ru-pal: #8a6540; --ru-pel: #6f9f45; --ru-oro: #4a3c12; --ru-oro-t: #ffe08a; --ru-oro-b: #7a6420; }
   :root:not([data-tema]) .ru-z-nieve { opacity: .14; } }
-.ru-cab .ru-mini { width: 36px; height: 36px; border: 1px solid var(--linea); border-radius: 50%; background: var(--tarjeta); color: var(--tinta); font-size: 1rem; }
+.ru-mini { width: 36px; height: 36px; border: 1px solid var(--linea); border-radius: 50%; background: var(--tarjeta); color: var(--tinta); font-size: 1rem; }
 .ru-vacio { text-align: center; padding: 34px 20px; }
 .ru-vacio-ico { font-size: 3rem; display: block; margin-bottom: 10px; }
 .ru-vacio-msg { font-size: 1.2rem; font-weight: 700; margin: 0 0 8px; }
 .ru-cargando { text-align: center; padding: 40px 0; color: var(--suave); }
 .ru-sub { margin: 16px 0 8px; font-size: 1rem; }
 .ru-estado { min-height: 1.3em; margin: 10px 0 4px; font-size: .92rem; color: var(--suave); text-align: center; }
-.ru-reglas { margin-top: 18px; background: var(--tarjeta); border-radius: var(--radio); padding: 10px 14px; }
-.ru-reglas summary { font-weight: 700; cursor: pointer; }
-.ru-reglas ul { margin: 8px 0 4px; padding-left: 18px; font-size: .92rem; line-height: 1.4; }
-.ru-reglas li { margin-bottom: 6px; }
 /* sala */
 .ru-sala-jugs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 4px 0 6px; }
 .ru-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--tarjeta); border: 2px solid var(--c, var(--linea)); font-weight: 700; font-size: .95rem; }
@@ -170,3 +166,23 @@
 .ru-historia p { margin: 0 0 6px; }
 .ru-hist-grupo { font-size: .85rem; color: var(--suave); margin-top: 6px; }
 @media (prefers-reduced-motion: reduce) { .ru-s.puede, .ru-l.puede .ru-l-fondo, .ru-dado.gira, .ru-briska.anda .ru-perro { animation: none; } .ru-briska { transition: none; } }
+.ru-manual-btn { display: grid; gap: 2px; width: 100%; margin-top: 18px; padding: 12px 14px; border: 2px dashed var(--acento); border-radius: var(--radio); background: var(--tarjeta); color: var(--tinta); text-align: left; font: inherit; cursor: pointer; }
+.ru-manual-btn b { font-size: 1.05rem; } .ru-manual-btn small { color: var(--suave); }
+.ru-manual { width: min(560px, calc(100% - 20px)); max-height: 90vh; padding: 0; border: 0; border-radius: var(--radio); background: var(--crema, var(--tarjeta)); color: var(--tinta); box-shadow: var(--sombra); }
+.ru-manual::backdrop { background: rgba(0, 0, 0, .55); }
+.ru-manual-cab { position: sticky; top: 0; display: flex; align-items: center; gap: 8px; padding: 12px 14px; background: var(--tarjeta); border-bottom: 1px solid var(--linea); }
+.ru-manual-cab h2 { flex: 1; margin: 0; font-size: 1.1rem; }
+.ru-manual-txt { padding: 4px 16px 18px; font-size: .94rem; line-height: 1.45; }
+.ru-manual-txt h3 { margin: 18px 0 6px; font-size: 1.02rem; }
+.ru-manual-txt p { margin: 0 0 8px; } .ru-manual-txt ul, .ru-manual-txt ol { margin: 0 0 8px; padding-left: 18px; } .ru-manual-txt li { margin-bottom: 6px; }
+.ru-manual-txt i { color: var(--suave); }
+.ru-manual-firma, .ru-manual-fin { font-style: italic; color: var(--suave); text-align: center; margin-top: 10px !important; }
+.ru-manual-nota { font-size: .86rem; color: var(--suave); }
+.ru-manual-rec { font-weight: 700; text-align: center; background: var(--tarjeta); border-radius: 12px; padding: 6px; }
+.ru-manual-puntos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; list-style: none; padding: 0 !important; }
+.ru-manual-puntos li { display: grid; justify-items: center; text-align: center; padding: 8px 4px; background: var(--tarjeta); border-radius: 12px; margin: 0; }
+.ru-manual-puntos span { font-size: 1.5rem; } .ru-manual-puntos em { font-style: normal; font-size: .8rem; color: var(--suave); }
+.ru-manual-dado, .ru-manual-obras, .ru-manual-poderes { list-style: none; padding: 0 !important; margin-top: 6px !important; }
+.ru-manual-dado li, .ru-manual-obras li, .ru-manual-poderes li { display: grid; grid-template-columns: 3.4em 1fr; gap: 8px; align-items: start; }
+.ru-manual-dado li > span:first-child, .ru-manual-obras li > span:first-child, .ru-manual-poderes li > span:first-child { font-size: 1.2rem; text-align: center; white-space: nowrap; }
+.ru-manual-obras li > span:first-child { font-size: .9rem; letter-spacing: -1px; }

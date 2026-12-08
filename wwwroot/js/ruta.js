@@ -402,6 +402,9 @@
   try { mudo = localStorage.getItem('gl-mudo') === '1'; } catch { }
   const pintaMudo = () => { $('ru-mudo').textContent = mudo ? '🔇' : '🔊'; };
   pintaMudo();
+  const man = document.getElementById('ru-manual');
+  document.querySelectorAll('[data-manual]').forEach(b => b.addEventListener('click', () => man.showModal()));
+  man.addEventListener('click', e => { if (e.target === man || e.target.closest('[data-cerrar]')) man.close(); });
   $('ru-mudo').addEventListener('click', () => { mudo = !mudo; try { localStorage.setItem('gl-mudo', mudo ? '1' : '0'); } catch { } pintaMudo(); });
   function audio() { try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch { AC = null; } }
   const ok = () => AC && !mudo && !document.hidden;
