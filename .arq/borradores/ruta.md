@@ -95,3 +95,37 @@ Gana quien llegue primero a **10 puntos** en su turno (campamentos 1, casas 2, m
 - Nunca tocar producción ni hacer ssh; no leer ni copiar `appsettings.Local.json`; no imprimir PIN ni secretos; sin fotos personales; sin invitados.
 - Commits en una rama propia, en castellano, con `git -c user.name="Javier Banon" -c user.email="javierbanon@gmail.com"`, y al final del mensaje `Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>` y `Claude-Session: https://claude.ai/code/session_01NByAkD6t8GbBHgn9aDBWLo`. **Sin push** y sin tocar `main`.
 - Actualizar `.arq/decisiones.md` y `.arq/tareas.md` al terminar cada tarea (sin hash de commit en tareas: lo pondrá quien integre).
+
+---
+
+## 13. Diseño cerrado (T0, 2026-12-08) — lo que manda es `Seed/ruta.json`
+Javier dio el visto bueno al diseño con dos requisitos que mandan sobre lo de arriba: **duración cercana a media hora en minutos reales** (3 jugadores ≈ 28-32 min, 4 ≤ 38, 2 ≤ 22, p90 de 3 jugadores < 40 min; se mide con un modelo de tiempo en el simulador: 5 s tirada + 25 s decisión por turno, +40 s si hay ronda de comercio, +20 s si se completa una misión) y **app ligera** (sin librerías, ruta.js < 45 KB, CSS añadido < 15 KB, sin imágenes raster, SSE con estado completo solo al conectar y luego eventos/deltas, un único temporizador por mesa, nada de base de datos durante la partida, pintar solo lo que cambia).
+
+### Mapa (20 lugares, 42 sendas; generado y comprobado con `mapa.py`: grafo conexo, 2-5 vecinos por lugar, 4 lugares por recurso, ningún vecino repite número, cada recurso sale con 4 números distintos y las 5 tiendas tienen números distintos)
+| Lugar | Recurso | Nº | | Lugar | Recurso | Nº |
+|---|---|---|---|---|---|---|
+| La pista de nieve ⛷️ | 🧶 | 3 | | El jardín 🌳 | 🪵 | 4 |
+| El cole 🏫 | 🎾 | 6 | | La caseta de Briska 🐾 | 🦴 | 1 |
+| El pabellón 🏀 | 🎾 | 2 | | El coche con olor 🚗 | 🍖 | 1 |
+| Tienda de deportes 👟 (2×1 🎾) | 🎾 | 1 | | Tienda de bricolaje 🔨 (2×1 🪵) | 🪵 | 5 |
+| Panadería de los croissants 🥐 (2×1 🍖) | 🍖 | 2 | | La carnicería 🥩 | 🦴 | 2 |
+| Tienda de lanas 🧶 (2×1 🧶) | 🧶 | 6 | | El veterinario 🩺 (2×1 🦴) | 🦴 | 3 |
+| El balcón 🪴 | 🪵 | 3 | | El pipicán de Berto 🐕 | 🦴 | 4 |
+| La cocina 🍳 | 🍖 | 5 | | La fuente del parque ⛲ | 🎾 | 5 |
+| El sofá del salón 🛋️ | 🧶 | 1 | | La arboleda del parque 🌲 | 🪵 | 6 |
+| El baño de Bripulgosa 🛁 | 🧶 | 2 | | La despensa 🥫 | 🍖 | 4 |
+Coordenadas (viewBox 360×420, vertical para el móvil) y vecindad en el JSON. La casa está en el centro-izquierda (balcón, cocina, sofá, baño, despensa, jardín, coche), las tiendas alrededor, el parque a la derecha (arboleda, fuente, pipicán, caseta, veterinario) y la pista de nieve en la esquina.
+
+### Misiones (14; dos en el sofá, ninguna en las tiendas salvo la panadería)
+guante (nieve), pelicula (panadería), cifras (cole), ensayo (balcón), olor (coche), jamon (cocina), collar (pipicán), champu (baño), seises (despensa), pelota (pabellón), fuente (fuente), cacas (jardín), mil (sofá), anonima (sofá). Coste 3-4 recursos (total por recurso: 🧶10 🦴10 🍖8 🪵8 🎾7). Premios: `recurso` (uno concreto), `senda` (la siguiente senda gratis), `olfato` (puedes cambiar una misión), `briska` (Briska se va a dormir: deja de bloquear). Textos sacados de los casos de la casa y de los escenarios de la flota; la única «nueva» es la pelota del pabellón, que es cosa de Briska (no de personas).
+
+### Reglas afinadas respecto a los puntos 3-7
+- **Colocación inicial**: en orden de serpiente (1-2-3-3-2-1) cada uno elige un lugar libre para su campamento; dos campamentos cada uno, y se empieza con los recursos de esos dos lugares.
+- **Dado 👃 Olfato**: en vez de mirar en secreto la carta superior (no hay información oculta que valga la pena), el jugador activo puede **cambiar una de sus misiones** por otra del mazo durante ese turno. Más simple y sin pantalla bloqueante.
+- **Dado 🐾 Briska**: el que tira debe llevarla a otro lugar (acción obligatoria antes de pasar; el mapa resalta los lugares). Ahí no se produce; se come 1 recurso al azar de un jugador con campamento allí (si hay varios, al azar entre ellos; nunca quien la movió; Raquel nunca). Al empezar, Briska duerme (en ningún lugar).
+- **Sendas**: una por camino, propias. Se abre si uno de sus extremos ya está en tu red (campamento tuyo o senda tuya). Pueden pasar por lugares con campamento ajeno (así se puede «llegar» a la pista de nieve aunque alguien acampe allí). El campamento exige una senda tuya que llegue y que el lugar esté libre.
+- **Misión**: estar (campamento o senda propia que llegue) y pagar. Al completar: puntos + premio + insignia + historia en pantalla; se roba otra del mazo si quedan.
+- **Comercio**: con jugadores solo en tu turno (oferta a uno o a todos, 30 s para contestar, contraoferta posible); con Briska 3×1 (2×1 en la tienda donde acampes; Elsa 2×1 siempre).
+- **Marcos**: «cada vez que produce tres recursos distintos en una tirada» casi nunca ocurre con un d6; pasa a «cuando recibe un recurso que no tenía, recibe uno más».
+- **Reloj**: 60 s por turno sin mover → pasa solo (un único temporizador por mesa).
+- Los números concretos (meta 8-10, costes, premios, poderes) se cierran con la simulación de T1 **midiendo minutos**, no turnos; se documentan en decisiones.md.
