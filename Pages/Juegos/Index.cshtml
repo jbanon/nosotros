@@ -10,6 +10,7 @@
 @inject Love.Services.ConfigService Cfg
 @inject Love.Data.AppDb Db
 @inject Love.Services.MurdokusCasa MkCasa
+@inject Love.Services.PuzzleCasa PuzzleCasa
 @{
     ViewData["Title"] = "Juegos";
     var yo = int.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
@@ -112,6 +113,14 @@
     <div class="jg-texto">
         <h2>Problemas de ajedrez <span class="jg-badge">nuevo</span></h2>
         <p>Encuentra el jaque mate: en 1, en 2 o en 3 jugadas. Tablero blanco y azul, y una pista si te atascas.</p>
+    </div>
+</a>
+@{ var pzMias = await PuzzleCasa.PorPoner(yo); }
+<a class="jg-tarjeta jg-puzzle" href="/Juegos/Puzzle">
+    <div class="jg-vista" aria-hidden="true"><img src="/img/briska/premios/socorrista.webp" alt="" loading="lazy" /></div>
+    <div class="jg-texto">
+        <h2>Puzzle @if (pzMias > 0) { <span class="jg-badge urge">🧩 @pzMias por poner</span> } else { <span class="jg-badge">nuevo</span> }</h2>
+        <p>El puzzle de toda la casa, con piezas que se ganan jugando, y puzzles rápidos de 16, 36 o 64 piezas. Premio: la Briska Socorrista 🛟</p>
     </div>
 </a>
 <a class="jg-tarjeta jg-ppbot" href="/Juegos/PingPongBot">

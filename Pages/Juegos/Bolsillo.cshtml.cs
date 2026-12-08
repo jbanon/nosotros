@@ -96,7 +96,7 @@ public class BolsilloModel(AppDb db, Marcas marcas) : PageModel
     /// <summary>Briska ha llegado al final de su vida en casa (se gradúa o se va a la casita del campo): la tirada del día del dado.</summary>
     public async Task<IActionResult> OnPostFin([FromBody] Final f)
     {
-        await marcas.Actividad(Yo);
+        await marcas.Actividad(Yo, pieza: false);
         var dado = f.Motivo is "gradua" or "campo"
             ? await marcas.Tirar(Yo, "bolsillo", f.Motivo == "gradua" ? "Por graduar a Briska como perra guía" : "Por criar a Briska hasta hacerse mayor")
             : null;

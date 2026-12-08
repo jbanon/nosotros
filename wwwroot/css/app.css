@@ -2730,3 +2730,5 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .fi-res-todos .fi-res-lado { grid-template-columns: auto auto 1fr auto auto; }
 .fi-medalla { font-size: 1.3rem; min-width: 1.8em; text-align: center; }
 .fi-duelo-cab .fi-dc b { white-space: nowrap; }
+.jg-puzzle .jg-vista { background: linear-gradient(160deg, #7dd3fc, #38bdf8 60%, #4ade80); overflow: hidden; }
+.jg-puzzle .jg-vista img { width: 86%; margin-top: 14%; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .3)); }

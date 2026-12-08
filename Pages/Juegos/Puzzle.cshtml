@@ -1,0 +1,59 @@
+@page
+@model Love.Pages.Juegos.PuzzleModel
+@{ ViewData["Title"] = "Puzzle"; }
+<div class="pz">
+    <div class="cab"><a class="volver" href="/Juegos">‹</a><h1>🧩 Puzzle</h1></div>
+    <div class="pz-pestanas" role="tablist">
+        <button type="button" data-pest="casa" class="activa">🏠 El de la casa</button>
+        <button type="button" data-pest="rapido">⚡ Rápidos</button>
+    </div>
+
+    <section id="pz-casa">
+        <div class="pz-premio">
+            <img src="/img/briska/premios/socorrista.webp" alt="Briska Socorrista" />
+            <div>
+                <b>El puzzle de toda la casa</b>
+                <p id="pz-casa-txt">Cada partida que terminas de cualquier juego te da una pieza (hasta 5 al día). Ponedlas entre todos: al colocar la última, todos los que hayáis puesto alguna ganáis la <b>Briska Socorrista</b>.</p>
+            </div>
+        </div>
+        <div class="pz-progreso"><i id="pz-barra"></i><span id="pz-cuenta"></span></div>
+        <div class="pz-herr">
+            <span id="pz-mias" class="pz-mias"></span>
+            <button type="button" class="pz-btn" data-zoom>🔍 Acercar</button>
+            <button type="button" class="pz-btn" data-guia>👁️ Guía</button>
+        </div>
+        <div id="pz-casa-juego"></div>
+        <p class="pz-quien" id="pz-quien"></p>
+    </section>
+
+    <section id="pz-rapido" hidden>
+        <div id="pz-elegir">
+            <h2 class="pz-sub">Elige el dibujo</h2>
+            <div class="pz-imgs" id="pz-imgs"></div>
+            <h2 class="pz-sub">¿Cuántas piezas?</h2>
+            <div class="pz-tams" id="pz-tams">
+                <button type="button" data-n="16"><b>16</b><small>para calentar</small><em data-mejor="16"></em></button>
+                <button type="button" data-n="36"><b>36</b><small>ya es un puzzle</small><em data-mejor="36"></em></button>
+                <button type="button" data-n="64"><b>64</b><small>mejor en pantalla grande · da la Briska</small><em data-mejor="64"></em></button>
+            </div>
+            <button type="button" class="btn primario ancho" id="pz-empezar">¡A montar!</button>
+        </div>
+        <div id="pz-partida" hidden>
+            <div class="pz-herr">
+                <span class="pz-reloj" id="pz-reloj">0:00</span>
+                <button type="button" class="pz-btn" data-bordes>🧱 Solo bordes</button>
+                <button type="button" class="pz-btn" data-guia>👁️ Guía</button>
+                <button type="button" class="pz-btn" id="pz-salir">✕</button>
+            </div>
+            <div id="pz-rapido-juego"></div>
+        </div>
+    </section>
+</div>
+@Html.AntiForgeryToken()
+<script id="pz-datos" type="application/json">@Html.Raw(Model.Datos.Replace("</", "<\\/"))</script>
+@section Head {
+    <link rel="stylesheet" href="/css/puzzle.css" asp-append-version="true" />
+}
+@section Scripts {
+    <script src="/js/puzzle.js" asp-append-version="true"></script>
+}

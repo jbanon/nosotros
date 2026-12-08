@@ -82,6 +82,7 @@ builder.Services.AddScoped<LineaHistoria>();
 builder.Services.AddScoped<Misterio>();
 builder.Services.AddScoped<Briskas>();
 builder.Services.AddScoped<Marcas>();
+builder.Services.AddScoped<PuzzleCasa>();
 builder.Services.AddHostedService<FrancesProgramador>();
 builder.Services.AddHostedService<EfemeridesProgramador>();
 builder.Services.AddHostedService<NinasProgramador>();

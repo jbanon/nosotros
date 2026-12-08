@@ -11,7 +11,7 @@
 - Idea de partida: la casa en corte (3-4 plantas) con ascensores/plataformas que suben y bajan a su ritmo; Briska va dejando cacas en distintos sitios; Raquel las recoge con su bolsita y las lleva al cubo antes de que alguien las pise (las niñas, las visitas). Se acelera con los puntos; vidas = «pisotones».
 - Personaje de Raquel: dibujo propio estilo cartoon a partir de cómo es (Javier pasó dos imágenes de referencia, que NO se guardan en el repo): pelo castaño largo y liso con raya al lado, cara alegre de sonrisa amplia con los ojos que se achinan al reír. Mismo trazo que BriskaBird.
 
-## 3. Puzzle (Javier, 2026-12-08) — premio: **Briska Socorrista**
+## 3. Puzzle (Javier, 2026-12-08) — premio: **Briska Socorrista** — HECHO (ver decisiones)
 - Javier pasó dos dibujos de **Briska socorrista** (cabeza de Briska, cuerpo cachas con bañador rojo, flotador rojo y zapatillas rojas; una tumbada en la hierba con dos cachorritos y un hueso, otra de pie con el pulgar arriba). Copias de trabajo en el scratchpad (`puzzle/`); **decidir con Javier si van al repo** (son dibujos suyos, no fotos) o fuera, en `App_Data`.
 - Quien termina el puzzle gana esa Briska (nueva en el Salón de la BriskaFama).
 - Propuesta (a confirmar):

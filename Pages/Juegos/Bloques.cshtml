@@ -32,7 +32,7 @@
                 else if (mia) { <span class="bq-silueta"><img src="/img/briska/briskabird.png" alt="" /></span> }
                 else { <span class="bq-incognita">?</span> }
                 <b>@(mia ? b.Nombre : "???")</b>
-                <small>@(mia ? (img == null ? "Javi la está dibujando… 🎨" : b.Frase) : "Aún por descubrir")</small>
+                <small>@(mia ? (img == null ? "Javi la está dibujando… 🎨" : b.Frase) : Love.Services.Briskas.Especiales.Contains(b) ? "Se gana terminando un puzzle 🧩" : "Aún por descubrir")</small>
             </div>
         }
     </div>

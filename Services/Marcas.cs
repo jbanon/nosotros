@@ -14,7 +14,7 @@ namespace Love.Services;
 /// Dado: cada juego da como mucho una tirada al día al cumplir su reto, y como mucho entra una Briska nueva al día
 /// (Config["dados:{id}"]): con ~10 juegos, coleccionarlas todas lleva unas semanas.
 /// </summary>
-public class Marcas(AppDb db, Briskas briskas)
+public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
 {
     /// <param name="Formato">nivel · seg (menos es mejor) · aciertos · victorias (partidas ganadas) · puntos (suma de todas las semanas)</param>
     /// <param name="Reto">Qué hay que hacer para ganar la tirada del día (null: no da dado).</param>
@@ -36,6 +36,9 @@ public class Marcas(AppDb db, Briskas briskas)
         new("bripulgosa2", "Bripulgosa: la aspiradora", "🧹", "seg", "llegar al plato", "/Juegos/Bripulgosa#2"),
         new("bripulgosa3", "Bripulgosa: el paseo", "🌳", "seg", "llegar a la cabeza", "/Juegos/Bripulgosa#3"),
         new("ruta", "La Ruta de Briska", "🐾", "victorias", "ganar una partida", "/Juegos/Ruta"),
+        new("puzzle16", "Puzzle de 16", "🧩", "seg", null, "/Juegos/Puzzle"),
+        new("puzzle36", "Puzzle de 36", "🧩", "seg", "terminar un puzzle de 36", "/Juegos/Puzzle"),
+        new("puzzle64", "Puzzle de 64", "🧩", "seg", "terminar un puzzle de 64", "/Juegos/Puzzle"),
         new("linea", "Línea del tiempo", "🖼️", "puntos", null, "/Juegos/Linea"),
         new("historia", "Historia con guasa", "🏛️", "puntos", null, "/Juegos/Historia"),
     ];
@@ -133,8 +136,10 @@ public class Marcas(AppDb db, Briskas briskas)
     }
 
     /// <summary>Cuenta el día para la racha (partidas que no pasan por Apuntar: diarias, duelos).</summary>
-    public async Task Actividad(int u)
+    /// <param name="pieza">si cuenta como partida terminada: da una pieza del puzzle de la casa (no para cuidar la Briska de bolsillo)</param>
+    public async Task Actividad(int u, bool pieza = true)
     {
+        if (pieza) await puzzle.Ganar(u);
         var f = await FichaDe(u);
         if (f.Ult == Reloj.Hoy.ToString("yyyy-MM-dd")) return;
         Dia(f); await Escribir($"marcas:{u}", f);
@@ -164,6 +169,7 @@ public class Marcas(AppDb db, Briskas briskas)
     public async Task<(bool Record, int Mejor, object? Dado)> Apuntar(int u, string juego, int valor, bool exito)
     {
         var j = Buscar(juego);
+        if (j != null) await puzzle.Ganar(u);   // cada partida terminada, una pieza del puzzle de la casa
         if (j == null || j.Formato is "puntos" || juego is "globos" or "arkanoid" or "comecocos") return (false, 0, null);
         var max = juego switch { "secuencia" => 99, "bolas" => 60, "pingpongbot" => 10, "tablas" => 300, "ruta" => 9999, _ => 24 * 3600 };
         valor = Math.Clamp(valor, 0, max);

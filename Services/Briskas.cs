@@ -41,6 +41,12 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("bailarina", "Briska Bailarina", "Domina El lago de los cisnes. Sobre todo la parte de perseguir a los patos."),
     ];
 
+    /// <summary>Las que no salen con el dado: se ganan con algo concreto (la socorrista, terminando un puzzle).</summary>
+    public static readonly Briska[] Especiales =
+    [
+        new("socorrista", "Briska Socorrista", "Vigila la piscina con el flotador al hombro… y el bocadillo de quien se baña. Se gana terminando un puzzle 🧩", false, "/img/briska/premios/socorrista.webp"),
+    ];
+
     static string Clave(int usuario) => $"briskas:{usuario}";
 
     /// <summary>Ruta web de su imagen (.webp o .png), o null si aún no está.</summary>
@@ -53,6 +59,18 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
 
     public async Task<List<string>> Desbloqueadas(int usuario) =>
         ((await db.Configs.FindAsync(Clave(usuario)))?.Valor ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries).ToList();
+
+    /// <summary>Da una Briska especial (si no la tenía). Devuelve true si es nueva.</summary>
+    public async Task<bool> Desbloquear(int usuario, string id)
+    {
+        var ya = await Desbloqueadas(usuario);
+        if (ya.Contains(id)) return false;
+        ya.Add(id);
+        var c = await db.Configs.FindAsync(Clave(usuario));
+        if (c == null) db.Configs.Add(new Config { Clave = Clave(usuario), Valor = string.Join(",", ya) }); else c.Valor = string.Join(",", ya);
+        await db.SaveChangesAsync();
+        return true;
+    }
 
     public const int CaraPremio = 6;
     /// <summary>Hasta tres Briskas nuevas al día, cada una más difícil.</summary>

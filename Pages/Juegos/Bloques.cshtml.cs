@@ -16,7 +16,8 @@ public class BloquesModel(Briskas briskas, Marcas marcas) : PageModel
         ViewData["Tema"] = "navidad";
         var mias = await briskas.Desbloqueadas(Yo);
         Galeria = Briskas.Fundadoras.Select(b => (b, briskas.Imagen(b), true))
-            .Concat(Briskas.Todas.Select(b => (b, briskas.Imagen(b), mias.Contains(b.Id)))).ToList();
+            .Concat(Briskas.Todas.Select(b => (b, briskas.Imagen(b), mias.Contains(b.Id))))
+            .Concat(Briskas.Especiales.Select(b => (b, briskas.Imagen(b), mias.Contains(b.Id)))).ToList();
     }
 
     public record Fin(int Seg);
