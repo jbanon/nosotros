@@ -221,4 +221,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-08 | La Ruta de Briska integrada (T0-T9, rama del agente) y menú de Juegos compacto con secciones y botón «Detalles» | bf6628e |
 | 2026-12-08 | Fiesta: duelo de todos contra todos (normal: 2.º duelo; exprés: al azar), podio +300/+150/+50 | 6e0e09e |
 | 2026-12-08 | Ruta de Briska: manual de instrucciones gracioso «dictado por Briska» (📖 en la cabecera y en la sala) | b3d581a |
-| 2026-12-08 | Puzzle: el de la casa (126 piezas compartidas que se ganan jugando, máx. 5/día) y rápidos de 16/36/64 con récord; premio Briska Socorrista (Briskas especiales) | (este) |
+| 2026-12-08 | Puzzle: el de la casa (126 piezas compartidas que se ganan jugando, máx. 5/día) y rápidos de 16/36/64 con récord; premio Briska Socorrista (Briskas especiales) | beb83d7 |
