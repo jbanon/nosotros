@@ -160,17 +160,44 @@
     const mias = E.duelo?.misApuestas || {};
     el.querySelectorAll('[data-por]').forEach(b => b.classList.toggle('elegida', mias[b.dataset.k] === +b.dataset.por));
   }
+  // Resultado de «todos contra todos»: se descubre de abajo arriba, el oro al final
+  function resultadoTodos(d, r, j) {
+    const medalla = p => ['🥇', '🥈', '🥉'][p - 1] || `${p}.º`;
+    const filas = [...r.ranking].reverse();
+    const el = monta(`<section class="fi-resultado">
+      <p class="fi-etiqueta">${j.emoji} ${esc(j.nombre)} · todos contra todos</p>
+      ${r.mult > 1 ? '<p class="fi-efecto">💰 Puntos dobles</p>' : ''}
+      <div class="fi-res-parejas fi-res-todos">${filas.map(f => `<div class="fi-res-pareja fi-res-fila"><div class="fi-res-lado ${f.pos === 1 ? 'gana' : ''}">
+        <span class="fi-medalla">${medalla(f.pos)}</span>${ava(f.id)}<b>${esc(nombre(f.id))}</b><span>${esc(fmtDuelo(j, f.v))}</span>${f.pts ? `<em>+${f.pts}</em>` : ''}</div></div>`).join('')}</div>
+    </section>`);
+    const caja = el.querySelector('.fi-res-todos');
+    // en pantalla salen de arriba (oro) abajo, pero se van mostrando desde el último
+    caja.style.display = 'flex'; caja.style.flexDirection = 'column-reverse';
+    const desde = E.etapa.desde, vistos = new Set(), paso = 1000;
+    return {
+      frame(t) {
+        el.querySelectorAll('.fi-res-fila').forEach((c, k) => {
+          if (vistos.has(k) || t - desde < 600 + k * paso) return;
+          vistos.add(k); c.classList.add('ver');
+          if (t - desde > 600 + k * paso + 1500) return;
+          const f = filas[k];
+          if (f.id === YO) { if (f.pos === 1) { S.fanfarria(); confeti(60); vibra([20, 50, 20]); } else if (f.pts) S.ding(); else S.mec(); }
+          else if (k === filas.length - 1) S.platillo();
+        });
+      },
+    };
+  }
   // Los que no juegan este duelo: lo siguen en directo y apuestan
   function mirarDuelo() {
     const d = E.duelo, j = d.juego, yoMiro = d.miran.includes(YO);
     const el = monta(`<section class="fi-mirar">
       <p class="fi-etiqueta">${j.emoji} ${esc(j.nombre)} · en directo</p>
       <div class="fi-barra-tiempo"><i id="fi-bt"></i></div>
-      <div class="fi-vivo">${d.parejas.map((p, k) => `<div class="fi-vivo-pareja" data-k="${k}">
+      <div class="fi-vivo">${d.modo === 'todos' ? `<div class="fi-vivo-pareja fi-vivo-todos">${d.todos.map(id => `<div class="fi-vivo-lado" data-id="${id}">${ava(id)}<b>${esc(nombre(id))}</b><span data-v>—</span></div>`).join('')}</div>` : ''}${d.parejas.map((p, k) => `<div class="fi-vivo-pareja" data-k="${k}">
         ${p.map(id => `<div class="fi-vivo-lado" data-id="${id}">${ava(id)}<b>${esc(nombre(id))}</b><span data-v>—</span></div>`).join('<i>vs</i>')}</div>`).join('')}</div>
-      ${yoMiro ? `<p class="fi-tu-duelo">👀 Apuesta quién gana (+150 si aciertas). Puedes cambiarla hasta que acabe.</p><div>${apuestasHtml(d)}</div>` : '<p class="fi-suave">Esta vez te toca mirar. ¡Ánimo a los duelistas! 📣</p>'}
+      ${yoMiro && d.modo !== 'todos' ? `<p class="fi-tu-duelo">👀 Apuesta quién gana (+150 si aciertas). Puedes cambiarla hasta que acabe.</p><div>${apuestasHtml(d)}</div>` : '<p class="fi-suave">Esta vez te toca mirar. ¡Ánimo a los duelistas! 📣</p>'}
     </section>`);
-    if (yoMiro) atarApuestas(el);
+    if (yoMiro && d.modo !== 'todos') atarApuestas(el);
     const pon = (id, v, fin) => { const x = el.querySelector(`.fi-vivo-lado[data-id="${id}"] [data-v]`); if (x) x.textContent = fmtDuelo(j, v) + (fin ? ' ✓' : ''); };
     const todo = () => Object.entries(E.duelo.marcas).forEach(([id, m]) => pon(+id, m.v, m.fin));
     todo();
@@ -235,7 +262,7 @@
         <details class="fi-reglas"><summary>¿Cómo se juega?</summary>
           <ol><li>Cada uno en su móvil, con esta página abierta. Hace falta un mínimo de 3.</li>
           <li>🎤 <b>¿Quién ha dicho qué?</b> Cada uno escribe su respuesta en secreto; luego, adivina quién ha escrito cada una. +100 por acierto y +50 por cada uno al que despistes.</li>
-          <li>⚔️ <b>Duelos por parejas</b>: la ruleta elige el minijuego y los dos jugáis el mismo reto a la vez. Ganar, +200. Si sois impares, uno mira y apuesta (+150 si acierta).</li>
+          <li>⚔️ <b>Duelos</b>: la ruleta elige el minijuego. <b>Por parejas</b>, los dos jugáis el mismo reto a la vez: ganar, +200 (si sois impares, uno mira y apuesta: +150 si acierta). <b>Todos contra todos</b>, el mismo reto para todos: 🥇 +300, 🥈 +150, 🥉 +50.</li>
           <li>🏰 <b>Disney</b>: 4 opciones; cuanto antes aciertes, más puntos.</li>
           <li>🏆 <b>Gran final «Todo o nada»</b>: apuesta hasta la mitad de tus puntos a la última pregunta.</li>
           <li>Al final, podio, premios… y el dado de la BriskaFama para quien gane.</li></ol>
@@ -260,8 +287,8 @@
           if (esAnfitrion()) {
             if (!mando.querySelector('#fi-empezar')) {
               mando.innerHTML = `<div class="fi-duracion" role="radiogroup" aria-label="Duración">
-                  <button type="button" data-d="expres"><b>⚡ Exprés</b><small>≈ 10 min · 2 preguntas, 1 duelo, Disney y final</small></button>
-                  <button type="button" data-d="normal"><b>🎉 Normal</b><small>≈ 20 min · 3 preguntas, 2 duelos, Disney y final</small></button></div>
+                  <button type="button" data-d="expres"><b>⚡ Exprés</b><small>≈ 10 min · 2 preguntas, 1 duelo (parejas o todos), Disney y final</small></button>
+                  <button type="button" data-d="normal"><b>🎉 Normal</b><small>≈ 20 min · 3 preguntas, duelo por parejas y duelo de todos, Disney y final</small></button></div>
                 <button type="button" class="fi-btn grande" id="fi-empezar"></button>`;
               mando.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { S.pop(); enviar({ tipo: 'duracion', valor: b.dataset.d }); }));
               $('fi-empezar').addEventListener('click', () => { audio(); enviar({ tipo: 'empezar' }); });
@@ -546,7 +573,9 @@
     ruleta() {
       const d = E.duelo, ops = d.opciones, n = ops.length, seg = 360 / n;
       const i = Math.max(0, ops.findIndex(o => o.id === d.juego.id));
-      const mia = d.parejas.find(p => p.includes(YO)), rival = mia?.find(x => x !== YO), yoMiro = d.miran.includes(YO);
+      const todos = d.modo === 'todos', yoJuego = todos ? d.todos.includes(YO) : null;
+      const mia = todos ? (yoJuego ? d.todos : null) : d.parejas.find(p => p.includes(YO)), rival = todos ? null : mia?.find(x => x !== YO), yoMiro = !todos && d.miran.includes(YO);
+      const pt = d.premiosTodos || [300, 150, 50];
       const el = monta(`<section class="fi-ruleta-esc">
         <p class="fi-etiqueta">Duelo ${d.num} de ${d.total}</p>
         <div class="fi-rueda-caja"><span class="fi-rueda-flecha">▼</span>
@@ -556,9 +585,13 @@
           <p class="fi-sale-nombre">${d.juego.emoji} ${esc(d.juego.nombre)}</p>
           ${d.efectoTexto ? `<p class="fi-efecto">${esc(d.efectoTexto)}</p>` : ''}
           <p class="fi-reglas-duelo">${esc(d.juego.reglas)}</p>
+          ${todos ? `<p class="fi-modo-todos">⚔️ ¡Todos contra todos!</p>
+          <div class="fi-todos">${d.todos.map(id => `<span class="${id === YO ? 'mia' : ''}">${ava(id)}<b>${esc(nombre(id))}</b></span>`).join('')}</div>
+          <p class="fi-tu-duelo">${yoJuego ? `Todos el mismo reto a la vez: 🥇 +${pt[0]} · 🥈 +${pt[1]} · 🥉 +${pt[2]}. ¡A por el oro!` : ''}</p>
+          ${d.miran.length ? `<p class="fi-suave">👀 Miran: ${d.miran.map(id => `<b>${esc(nombre(id))}</b>`).join(', ')}</p>` : ''}` : `
           <div class="fi-parejas">${d.parejas.map(p => `<div class="fi-pareja ${p.includes(YO) ? 'mia' : ''}">${ava(p[0])}<b>${esc(nombre(p[0]))}</b><i>vs</i><b>${esc(nombre(p[1]))}</b>${ava(p[1])}</div>`).join('')}</div>
           <p class="fi-tu-duelo">${rival ? `¡Te toca contra <b>${esc(nombreDe(rival))}</b>! Prepárate…` : yoMiro ? '👀 Te toca mirar: apuesta quién gana cada duelo (+150 si aciertas)' : ''}</p>
-          ${yoMiro ? `<div id="fi-apuestas">${apuestasHtml(d)}</div>` : d.miran.length ? `<p class="fi-suave">👀 Miran y apuestan: ${d.miran.map(id => `<b>${esc(nombre(id))}</b>`).join(', ')}</p>` : ''}
+          ${yoMiro ? `<div id="fi-apuestas">${apuestasHtml(d)}</div>` : d.miran.length ? `<p class="fi-suave">👀 Miran y apuestan: ${d.miran.map(id => `<b>${esc(nombre(id))}</b>`).join(', ')}</p>` : ''}`}
         </div>
       </section>`);
       atarApuestas(el);
@@ -579,14 +612,16 @@
     },
 
     duelo() {
-      const d = E.duelo, mia = d.parejas.find(p => p.includes(YO));
+      const d = E.duelo, todos = d.modo === 'todos';
+      const mia = todos ? (d.todos.includes(YO) ? d.todos : null) : d.parejas.find(p => p.includes(YO));
       if (!mia) return mirarDuelo();
-      const rival = mia.find(x => x !== YO), j = d.juego;
+      const rival = todos ? null : mia.find(x => x !== YO), j = d.juego, otros = mia.filter(x => x !== YO);
       monta(`<section class="fi-duelo-esc">
         <div class="fi-duelo-cab">
           <span class="fi-dc yo">${ava(YO)}<span><small>Tú</small><b id="fi-dc-yo">—</b></span></span>
           <span class="fi-dc-vs">${j.emoji}</span>
-          <span class="fi-dc">${ava(rival)}<span><small>${esc(nombreDe(rival))}</small><b id="fi-dc-rival">—</b></span></span>
+          ${todos ? `<span class="fi-dc fi-dc-todos">${otros.map(id => `<span>${ava(id)}<b data-o="${id}">—</b></span>`).join('')}</span>`
+            : `<span class="fi-dc">${ava(rival)}<span><small>${esc(nombreDe(rival))}</small><b data-o="${rival}">—</b></span></span>`}
         </div>
         <div class="fi-barra-tiempo"><i id="fi-bt"></i></div>
         <div class="fi-juego" id="fi-juego"></div>
@@ -610,11 +645,14 @@
       }
       function mostrarHecho(v) {
         const h = $('fi-hecho'); h.hidden = false;
-        const rv = E.duelo.marcas[rival];
-        h.innerHTML = `<p class="fi-grande">🏁</p><p class="fi-titulo">¡Hecho! Tu marca: ${esc(fmt(v))}</p><p class="fi-suave">${rv?.fin ? `${esc(nombreDe(rival))} también ha acabado.` : `Esperando a ${esc(nombreDe(rival))}…`}</p>`;
+        const listos = otros.filter(id => E.duelo.marcas[id]?.fin).length;
+        const txt = todos ? (listos === otros.length ? 'Han acabado todos.' : `Esperando a los demás… (${listos} de ${otros.length} han acabado)`)
+          : listos ? `${esc(nombreDe(rival))} también ha acabado.` : `Esperando a ${esc(nombreDe(rival))}…`;
+        h.innerHTML = `<p class="fi-grande">🏁</p><p class="fi-titulo">¡Hecho! Tu marca: ${esc(fmt(v))}</p><p class="fi-suave">${txt}</p>`;
       }
       if (acabado) { $('fi-dc-yo').textContent = fmt(ya.v); mostrarHecho(ya.v); $('fi-cuentatras').hidden = true; }
-      if (d.marcas[rival]) $('fi-dc-rival').textContent = fmt(d.marcas[rival].v) + (d.marcas[rival].fin ? ' ✓' : '');
+      const ponOtro = (id, v, fin) => { const x = document.querySelector(`.fi-duelo-cab [data-o="${id}"]`); if (x) x.textContent = fmt(v) + (fin ? ' ✓' : ''); };
+      otros.forEach(id => { const m = d.marcas[id]; if (m) ponOtro(id, m.v, m.fin); });
       return {
         frame(t) {
           if (acabado || !api) return;
@@ -636,10 +674,9 @@
           const v = api.valor();
           if (v !== ultProg && t - tProg > 700) { ultProg = v; tProg = t; enviar({ tipo: 'progreso', valor: v }); $('fi-dc-yo').textContent = fmt(v); }
         },
-        progreso(id, v) { if (id === rival) $('fi-dc-rival').textContent = fmt(v); },
+        progreso(id, v) { if (otros.includes(id)) ponOtro(id, v, false); },
         actualizar() {
-          const rv = E.duelo.marcas[rival];
-          if (rv) $('fi-dc-rival').textContent = fmt(rv.v) + (rv.fin ? ' ✓' : '');
+          otros.forEach(id => { const m = E.duelo.marcas[id]; if (m) ponOtro(id, m.v, m.fin); });
           if (acabado && E.duelo.marcas[YO]) mostrarHecho(E.duelo.marcas[YO].v);
         },
         salir() { if (!acabado && api) { acabado = true; const r = api.parar(); enviar({ tipo: 'marca', valor: r.valor, ms: Math.round(r.ms) }); } api?.destruir?.(); },
@@ -648,6 +685,7 @@
 
     resultado() {
       const d = E.duelo, r = d.resultado, j = d.juego;
+      if (r.modo === 'todos') return resultadoTodos(d, r, j);
       const el = monta(`<section class="fi-resultado">
         <p class="fi-etiqueta">${j.emoji} ${esc(j.nombre)} · resultado</p>
         ${r.mult > 1 ? '<p class="fi-efecto">💰 Puntos dobles</p>' : ''}

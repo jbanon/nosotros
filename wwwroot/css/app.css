@@ -2715,3 +2715,18 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .jg-menu.compacto .jg-records h2 { font-size: 1.2rem; margin: 0; }
 .jg-menu.compacto .jg-records p { font-size: .8rem; }
 :where(.jg-menu.compacto .jg-rejilla) .jg-vista { background: linear-gradient(160deg, var(--acento-claro), color-mix(in srgb, var(--acento-claro) 45%, var(--tarjeta))); }
+/* Fiesta: duelo de todos contra todos */
+.fi-modo-todos { font-weight: 900; font-size: 1.1rem; color: #fde68a; margin: 6px 0; }
+.fi-todos { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.fi-todos > span { display: flex; align-items: center; gap: 6px; padding: 5px 10px 5px 5px; border-radius: 99px; background: rgba(255, 255, 255, .08); font-size: .88rem; }
+.fi-todos > span.mia { background: rgba(252, 211, 77, .16); box-shadow: inset 0 0 0 2px rgba(252, 211, 77, .5); }
+.fi-dc-todos { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: flex-end; flex-direction: row !important; }
+.fi-dc-todos > span { display: flex; align-items: center; gap: 4px; flex-direction: row; }
+.fi-dc-todos .fi-ava { transform: scale(.8); }
+.fi-dc-todos b { font-size: .85rem; }
+.fi-vivo-todos { display: grid; gap: 6px; }
+.fi-res-todos { gap: 8px; }
+.fi-res-todos .fi-res-pareja { padding: 4px; }
+.fi-res-todos .fi-res-lado { grid-template-columns: auto auto 1fr auto auto; }
+.fi-medalla { font-size: 1.3rem; min-width: 1.8em; text-align: center; }
+.fi-duelo-cab .fi-dc b { white-space: nowrap; }

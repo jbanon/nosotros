@@ -3,7 +3,9 @@ using System.Text.Json.Nodes;
 namespace Love.Services;
 
 /// <summary>
-/// Duelos relámpago por parejas. La ruleta elige el minijuego (y a veces un efecto sorpresa) y se hacen parejas al azar,
+/// Duelos relámpago, por parejas o todos contra todos (Javier, 2026-12-08: normal = 1.º por parejas y 2.º todos; exprés = al azar;
+/// con menos de 3 siempre parejas). En «todos» juegan todos el mismo reto y puntúa el podio: +300, +150, +50.
+/// La ruleta elige el minijuego (y a veces un efecto sorpresa) y se hacen parejas al azar,
 /// sin repetir pareja en la gala si se puede. Si sois impares, uno mira y apuesta quién gana cada duelo (+150 si acierta).
 /// Los dos de cada pareja juegan EL MISMO reto a la vez (misma semilla en los dos móviles) y cada móvil manda su marca:
 /// el servidor solo compara (así va bien con mala cobertura). Ganador +200, empate +100 cada uno.
@@ -11,6 +13,7 @@ namespace Love.Services;
 /// </summary>
 public sealed partial class Fiesta
 {
+    static readonly int[] PTodos = [300, 150, 50];
     const int TRuleta = 9500, TCuenta = 3500, TDueloGracia = 2500, PDuelo = 200, PEmpate = 100, PApuesta = 150, PRobo = 100;
 
     /// <param name="Menos">menos es mejor (distancia, milisegundos)</param>
@@ -39,6 +42,8 @@ public sealed partial class Fiesta
         public required JuegoDuelo Juego;
         public int Semilla;
         public object? Datos;                               // cifras: números y objetivo
+        public string Modo = "parejas";                    // parejas | todos
+        public List<int> Todos = new();                     // en «todos»: los que juegan
         public List<(int A, int B)> Parejas = new();
         public List<int> Miran = new();                     // los que no juegan este duelo (impares o recién llegados): apuestan
         public string? Efecto, EfectoTexto;
@@ -69,7 +74,10 @@ public sealed partial class Fiesta
             for (int i = 0; i < 6; i++) { var k = Random.Shared.Next(bolsa.Count); nums[i] = bolsa[k]; bolsa.RemoveAt(k); }
             d.Datos = new { numeros = nums, objetivo = Random.Shared.Next(101, 1000) };
         }
-        Emparejar(d);
+        var gente = Conectados.Count();
+        d.Modo = gente < 3 ? "parejas" : p.De == 1 ? (Random.Shared.Next(2) == 0 ? "todos" : "parejas") : p.N == p.De ? "todos" : "parejas";
+        if (d.Modo == "todos") { d.Todos = Conectados.Select(j => j.Id).ToList(); d.Miran = sala.Where(j => !j.Conectado).Select(j => j.Id).ToList(); }
+        else Emparejar(d);
         // Efecto sorpresa (a veces)
         if (Random.Shared.NextDouble() < 0.35)
         {
@@ -136,7 +144,7 @@ public sealed partial class Fiesta
         }
     }
 
-    IEnumerable<int> Duelistas(Duelo d) => d.Parejas.SelectMany(p => new[] { p.A, p.B });
+    IEnumerable<int> Duelistas(Duelo d) => d.Modo == "todos" ? d.Todos : d.Parejas.SelectMany(p => new[] { p.A, p.B });
 
     void DueloComprobarTodos()
     {
@@ -162,6 +170,24 @@ public sealed partial class Fiesta
         var d = duelo!;
         var mult = d.Efecto == "dobles" ? 2 : 1;
         var delta = sala.ToDictionary(j => j.Id, _ => 0);
+        if (d.Modo == "todos")
+        {
+            var marca = d.Todos.ToDictionary(id => id, id => d.Marcas.TryGetValue(id, out var x) ? x : ((double, long, bool)?)null);
+            var filas = d.Todos
+                .Select(id => (id, pos: 1 + d.Todos.Count(o => o != id && Comparar(d.Juego, marca[o], marca[id]) > 0)))
+                .OrderBy(x => x.pos)
+                .Select(x =>
+                {
+                    var pts = marca[x.id] != null && x.pos <= PTodos.Length ? PTodos[x.pos - 1] * mult : 0;
+                    delta[x.id] = delta.GetValueOrDefault(x.id) + pts;
+                    if (x.pos == 1 && marca[x.id] != null && J(x.id) is { } jg) jg.DuelosGanados++;
+                    return new { x.id, x.pos, v = marca[x.id]?.Item1, pts };
+                }).ToList();
+            foreach (var (id, pt) in delta) Sumar(id, pt);
+            d.Resultado = new { modo = "todos", ranking = filas, parejas = Array.Empty<object>(), apuestas = Array.Empty<object>(), delta, mult };
+            Etapa("resultado", Math.Max(7000, 3500 + 1100 * filas.Count));
+            return;
+        }
         var parejas = new List<object>();
         for (int i = 0; i < d.Parejas.Count; i++)
         {
@@ -177,7 +203,7 @@ public sealed partial class Fiesta
         }
         var apuestas = d.Apuestas.SelectMany(kv => kv.Value.Select(p => new { de = kv.Key, pareja = p.Key, por = p.Value })).ToList();
         foreach (var (id, p) in delta) Sumar(id, p);
-        d.Resultado = new { parejas, apuestas, delta, mult };
+        d.Resultado = new { modo = "parejas", parejas, apuestas, delta, mult };
         Etapa("resultado", Math.Max(7000, 3000 + 2800 * d.Parejas.Count));
     }
 
@@ -226,6 +252,7 @@ public sealed partial class Fiesta
             num = d.Num, total = d.Total,
             juego = new { id = j.Id, nombre = j.Nombre, emoji = j.Emoji, reglas = j.Reglas, menos = j.Menos, unidad = j.Unidad },
             opciones = JuegosDuelo.Select(x => new { id = x.Id, nombre = x.Nombre, emoji = x.Emoji }),
+            modo = d.Modo, todos = d.Todos, premiosTodos = PTodos,
             parejas = d.Parejas.Select(p => new[] { p.A, p.B }),
             miran = d.Miran,
             efecto = d.Efecto, efectoTexto = d.EfectoTexto,
