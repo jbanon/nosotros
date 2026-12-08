@@ -7,7 +7,7 @@
     var orden = new[] { 1, 0, 2 };   // plata, oro, bronce
     string Ini(string n) => string.IsNullOrEmpty(n) ? "?" : n[..1].ToUpperInvariant();
     string Medalla(int i) => i switch { 0 => "🥇", 1 => "🥈", 2 => "🥉", _ => $"{i + 1}." };
-    string Que(string f) => f switch { "nivel" => "Mejor nivel", "seg" => "Mejor tiempo", "aciertos" => "Más aciertos en 60 s", "victorias" => "Partidas ganadas", _ => "Puntos de todas las semanas" };
+    string Que(string f) => f switch { "nivel" => "Mejor nivel", "seg" => "Mejor tiempo", "aciertos" => "Más aciertos en 60 s", "victorias" => "Partidas ganadas", "pts" => "Más puntos", _ => "Puntos de todas las semanas" };
 }
 <div class="adviento dia rc" data-particulas="nieve">
     <div class="cielo"></div>
