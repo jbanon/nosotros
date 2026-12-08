@@ -90,7 +90,7 @@
         ${l.tienda ? '<text class="ru-l-tienda" x="-13" y="-14">2×1</text>' : ''}
         <use class="ru-l-ficha ru-oculto" href="#ru-huella" transform="translate(0,22)"/></g>`;
     });
-    h += `</g><g class="ru-briska ru-oculto" id="ru-briska"><use class="ru-perro" href="#ru-perro" transform="translate(-14,-16) scale(.9)"/></g>`;
+    h += `</g><g class="ru-briska ru-oculto" id="ru-briska"><use class="ru-perro" href="#ru-perro" transform="translate(-16,-20) scale(1.25)"/></g>`;
     SVG.innerHTML = h;
     SVG.querySelectorAll('.ru-s').forEach(e => elS[+e.dataset.s] = e);
     SVG.querySelectorAll('.ru-l').forEach(e => elL[+e.dataset.l] = e);
@@ -138,7 +138,7 @@
 
   // ---------- Paneles ----------
   function pintaJugs() {
-    $('ru-jugs').innerHTML = E.jugadores.map((j, i) => `<div class="ru-jug ${i === E.turno && E.fase === 'turno' ? 'activo' : ''} ${j.conectado ? '' : 'off'} ${j.fuera ? 'fuera' : ''} ${i === yo() ? 'yo' : ''}" style="--c:${col(i)}"><b>${PER[j.personaje]?.emoji || ''} ${esc(j.nombre)}</b><span class="ru-pts">${j.pts}</span> <small>pt · ${j.tot} 🎒 · ${j.mis} 📜</small></div>`).join('');
+    $('ru-jugs').innerHTML = E.jugadores.map((j, i) => `<div class="ru-jug ${i === E.turno && E.fase === 'turno' ? 'activo' : ''} ${j.conectado ? '' : 'off'} ${j.fuera ? 'fuera' : ''} ${i === yo() ? 'yo' : ''}" style="--c:${col(i)}"><b>${PER[j.personaje]?.emoji || ''} ${esc(j.nombre)}</b><span class="ru-pts">${j.pts}</span> <small>pt · ${j.tot} 🎒 · ${j.mis} 📜</small>${(j.hechas || []).length ? `<span class="ru-jug-rec" title="Recuerdos">${j.hechas.map(m => MIS[m].emoji).join('')}</span>` : ''}</div>`).join('');
   }
   let relojT = 0;
   function pintaTurno() {
@@ -156,7 +156,9 @@
   function pintaDados(anim) {
     const d = E.dado; if (!d || !d.d[0]) { $('ru-dados').innerHTML = ''; return; }   // (antes de la primera tirada no hay dados)
     const cara = { huella: '🐾', olfato: '👃', duerme: '😴' }[d.b] || '🐾';
-    $('ru-dados').innerHTML = `<div class="ru-dado ${anim ? 'gira' : ''}" data-v="${d.d[0]}">${'<i></i>'.repeat(9)}</div><div class="ru-dado ${anim ? 'gira' : ''}" data-v="${d.d[1]}">${'<i></i>'.repeat(9)}</div><div class="ru-dado briska ${anim ? 'gira' : ''}">${cara}</div>`;
+    const PIPS = [[], [[1, 1]], [[0, 0], [2, 2]], [[0, 0], [1, 1], [2, 2]], [[0, 0], [2, 0], [0, 2], [2, 2]], [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]], [[0, 0], [2, 0], [0, 1], [2, 1], [0, 2], [2, 2]]];
+    const dado = v => `<div class="ru-dado ${anim ? 'gira' : ''}" aria-label="${v}">${PIPS[v].map(([x, y]) => `<i style="--x:${x};--y:${y}"></i>`).join('')}</div>`;
+    $('ru-dados').innerHTML = dado(d.d[0]) + dado(d.d[1]) + `<div class="ru-dado briska ${anim ? 'gira' : ''}">${cara}</div>`;
   }
   let manoAntes = null;
   function pintaMano() {
@@ -325,6 +327,7 @@
     $('ru-cargando').hidden = true;
     if (E.fase === 'espera' || (E.fase === 'fin' && vistaFase === 'fin')) { pintaSala(); vistaFase = E.fase; return; }   // tras ver el final, la sala para la revancha
     $('ru-sala').hidden = true; $('ru-partida').hidden = false;
+    if (E.fase !== 'fin') { $('ru-capa').hidden = true; cierraHoja(); }   // partida nueva: fuera el final anterior
     pintaJugs(); pintaTurno(); pintaDados(false); pintaMapa(); pintaInfo(); pintaMano(); pintaMisiones(); pintaAcciones(); pintaOferta();
     if (E.fase === 'fin' && vistaFase !== 'fin') setTimeout(pintaFinal, 600);
     vistaFase = E.fase;

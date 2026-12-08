@@ -13,7 +13,7 @@
   decisiones → Comida); una skill propia de Alexa queda como opción si la piden.
 
 ## Hilos abiertos
-- **La Ruta de Briska** (en construcción, rama propia): T0-T3 hechos (diseño, motor+simulador, servidor, pantalla); siguen T4-T9 (comercio, misiones, arte y sonido, final, QA, documentación).
+- **La Ruta de Briska** (en construcción, rama propia): T0-T5 hechos (diseño, motor+simulador, servidor, pantalla, comercio, misiones); siguen T6-T9 (arte y sonido, final y récords, QA, documentación).
 - Riesgos apuntados por la revisión (sin tocar, poco probables): mensajes de la Fiesta con tipos raros dan 500; `Marcas.Importar` sin acotar; dos tiradas del dado a la vez; invitados comparten crucigrama.
 - **La Gran Fiesta de Briska**: fases 1-5 hechas. Queda la fase 6 opcional (modo tele, preguntas propias en Admin) de `.arq/borradores/fiesta.md`. Pendiente probarla en móviles reales con duelos y Disney.
 - Inventar un juego nuevo para la casilla del día 13 del adviento (el Arkanoid ya está abierto en Juegos desde el 21-11).

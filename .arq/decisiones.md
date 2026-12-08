@@ -778,3 +778,12 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   con la clase `ru-oculto` (los SVG no tienen `.hidden`).
 - Pruebas: bots por HTTP (`scratchpad/ruta/bots.py`: partidas enteras de 2, 3 y 4 con reconexión, abandono y reloj) y `rivales.py` (bots que juegan
   contra un navegador) + capturas Chromium a 360 px en claro y oscuro.
+- **Comercio** (T4): en tu turno, hoja «Comerciar» con dos pestañas. *Con Briska*: eliges qué das (se ve la tasa de cada recurso: 3, o 2 en tu
+  tienda / Elsa) y qué recibes, al momento. *Con los demás*: contadores doy/quiero, a todos o a uno, y «Ofrecer» (30 s). La oferta la ve toda la mesa
+  bajo la banda de turno: los destinatarios aceptan (si tienen lo pedido), dicen que no o hacen **contraoferta** (una sola, que el activo acepta o
+  no); el que ofrece puede retirarla. Una oferta abierta alarga el reloj del turno hasta 40 s. El motor ejecuta siempre el trato desde el activo
+  (`Trato(activo, otro, …)`), también en las contraofertas. Sin límite de tratos por turno; el regalo de Aroa, uno por turno.
+- **Misiones y narrativa** (T5): tarjetas con lugar («📍» si ya llegas) y coste; al tocar, detalle con lo que da; al completar, tarjeta flotante con la
+  historia, el recuerdo (insignia) y el premio (la ven todos; cada uno en su móvil). Los recuerdos se ven en la cabecera de cada jugador y en el podio.
+  El narrador escribe una línea (`ru-relato`) con los dados de Briska (duerme, olfato, se escapa y a quién roba), las misiones y los turnos que pasa el
+  reloj; todo eso y las construcciones forman la **historia de la partida** que sale al final (la guarda el servidor, una línea por hecho).
