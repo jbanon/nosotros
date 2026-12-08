@@ -1,0 +1,28 @@
+@page
+@model Love.Pages.Juegos.RutaModel
+@{ ViewData["Title"] = "La Ruta de Briska"; }
+<div class="ru-pagina">
+    <header class="adv-cab ru-cab">
+        <a class="volver" href="/Juegos" aria-label="Volver">‹</a>
+        <div class="crece">
+            <p class="adv-sobre">Juegos · de 2 a 4 móviles</p>
+            <h1>🐾 La Ruta de Briska</h1>
+        </div>
+        <button type="button" class="pp-mini ru-mudo" id="ru-mudo" aria-label="Sonido">🔊</button>
+    </header>
+    @if (Model.Ocupada != null)
+    {
+        <section class="adv-tarjeta cerrada-msg"><span class="grande">🐾</span><p class="msg">Todas las mesas están ocupadas: @Model.Ocupada.</p><p class="suave2">Cuando acabe alguna, queda sitio.</p><a class="btn adv-btn" href="/Juegos">Volver a Juegos</a></section>
+    }
+    else
+    {
+        <section class="ru" id="ru" data-yo="@Model.MiId">
+            <div class="ru-cargando" id="ru-cargando">Conectando… 📡</div>
+        </section>
+        <script id="ru-datos" type="application/json">@Html.Raw(Model.Datos.Replace("</", "<\\/"))</script>
+    }
+</div>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script src="/js/ruta.js" asp-append-version="true"></script>
+}
