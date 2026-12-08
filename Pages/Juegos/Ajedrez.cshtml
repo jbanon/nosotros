@@ -52,5 +52,5 @@ else
 }
 @Html.AntiForgeryToken()
 @section Scripts {
-    @if (p != null) { <script src="/js/ajedrez.js" asp-append-version="true"></script> }
+    @if (p != null) { <script src="/js/ajedrez-motor.js" asp-append-version="true"></script><script src="/js/ajedrez.js" asp-append-version="true"></script> }
 }

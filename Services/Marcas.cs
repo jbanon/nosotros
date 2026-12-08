@@ -50,12 +50,14 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         new("pingpong", "Ping pong", "🏓", "/Juegos/PingPong"),
         new("flota", "Hundir la flota", "⚓", "/Juegos/Flota"),
         new("duelo", "Duelo de Cifras", "⚔️", "/Juegos/Duelo"),
+        new("jaque", "Ajedrez con reloj", "♟️", "/Juegos/Jaque"),
     ];
     /// <summary>Retos de los duelos (dado para quien gana).</summary>
     public static readonly Dictionary<string, (string Nombre, string Reto)> RetosDuelo = new()
     {
         ["pingpong"] = ("Ping pong", "ganar una partida"),
         ["flota"] = ("Hundir la flota", "ganar una batalla"),
+        ["jaque"] = ("Ajedrez con reloj", "ganar una partida"),
     };
 
     /// <summary>Color de cada uno en Récords y en la Fiesta (invitados: dorado).</summary>
@@ -287,13 +289,13 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
     public async Task<Dictionary<string, List<Cara>>> Marcadores()
     {
         var res = Duelos.ToDictionary(d => d.Id, _ => new List<Cara>());
-        var cfg = await db.Configs.Where(c => c.Clave.StartsWith("pingpong:") || c.Clave.StartsWith("flota:")).ToListAsync();
+        var cfg = await db.Configs.Where(c => c.Clave.StartsWith("pingpong:") || c.Clave.StartsWith("flota:") || c.Clave.StartsWith("jaque:")).ToListAsync();
         foreach (var c in cfg)
         {
             var p = c.Clave.Split(':'); var ids = p[1].Split('-');
             if (ids.Length != 2 || !int.TryParse(ids[0], out var a) || !int.TryParse(ids[1], out var b)) continue;
             var v = c.Valor.Split(',').Select(x => int.TryParse(x, out var n) ? n : 0).ToArray();
-            if (v.Sum() > 0) res[p[0]].Add(new Cara(a, b, v.ElementAtOrDefault(0), v.ElementAtOrDefault(1), 0));
+            if (v.Sum() > 0) res[p[0]].Add(new Cara(a, b, v.ElementAtOrDefault(0), v.ElementAtOrDefault(1), v.ElementAtOrDefault(2)));
         }
         var rondas = await db.DueloRondas.Select(r => new { r.AId, r.BId, r.GanadorId }).ToListAsync();
         foreach (var g in rondas.GroupBy(r => (Math.Min(r.AId, r.BId), Math.Max(r.AId, r.BId))))

@@ -1,6 +1,6 @@
 # Ideas pendientes (Javier, 2026-12-08) — para cuando esté terminada «La Ruta de Briska»
 
-## 1. Ajedrez entre dos (partidas con reloj)
+## 1. Ajedrez entre dos (partidas con reloj) — HECHO: «Ajedrez con reloj» (ver decisiones)
 - Partidas en directo entre dos personas de la casa, cada una en su móvil (patrón de Hundir la flota: servidor árbitro, SSE + POST, varias mesas, reconexión).
 - Control de tiempo a elegir: 3 min, 5 min, 5+2 (incremento), 10 min; el reloj lo lleva el servidor (el móvil solo lo pinta). Tablas, abandono, ofrecer tablas, revancha.
 - Reutilizar el motor de reglas y el tablero blanco y azul de `js/ajedrez.js` (problemas de ajedrez), sacándolo a un fichero común para no duplicarlo.

@@ -2761,3 +2761,49 @@ body.ccb-jugando { overflow: hidden; }
 .ccb-mini { width: 36px; height: 30px; border: 0; border-radius: 10px; background: rgba(255,255,255,.14); color: #fff; font-size: .85rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 @media (min-width: 700px) { .ccb-pantalla { padding-left: max(8px, calc(50vw - 260px)); padding-right: max(8px, calc(50vw - 260px)); } }
 @media (prefers-color-scheme: dark) { :root:not([data-tema]) .ccb-pantalla { background: #1d1526; } }
+
+/* ===== Ajedrez con reloj (jq-), sobre la paleta de los problemas (aj-) ===== */
+.jq-mini { width: 38px; height: 38px; border: 1px solid var(--aj-borde); border-radius: 50%; background: var(--aj-card1); font-size: 1rem; flex: none; }
+.jq-cargando { margin: 30px 0; font-weight: 800; color: var(--aj-titulo); }
+.jq-mesas { display: grid; gap: 6px; margin-bottom: 12px; }
+.jq-mesa { padding: 9px 12px; border-radius: 12px; border: 1px dashed var(--aj-borde); background: transparent; color: var(--aj-tinta); font: inherit; font-size: .86rem; font-weight: 700; }
+.jq-mesa:disabled { opacity: .55; }
+.jq-gente { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 4px 0 14px; }
+.jq-persona { flex: 1; max-width: 170px; padding: 12px 8px; border-radius: 16px; background: linear-gradient(135deg, var(--aj-card1), var(--aj-card2)); border: 1px solid var(--aj-borde); color: var(--aj-tinta); }
+.jq-persona b { display: block; font-size: 1.05rem; } .jq-persona small { opacity: .7; font-weight: 700; }
+.jq-persona.listo { border-color: var(--aj-hecho-borde); background: linear-gradient(135deg, var(--aj-hecho1), var(--aj-hecho2)); }
+.jq-persona.listo small { color: var(--aj-hecho-num); opacity: 1; }
+.jq-persona.vacia { border-style: dashed; opacity: .7; }
+.jq-vs { font-style: normal; font-weight: 900; color: var(--aj-titulo); }
+.jq-sub { font-size: .95rem; margin: 6px 0 8px; color: var(--aj-titulo); }
+.jq-ritmos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+.jq-ritmo { min-height: 52px; border-radius: 14px; border: 1px solid var(--aj-borde); background: var(--aj-card1); color: var(--aj-tinta); font: inherit; font-weight: 900; font-size: 1rem; }
+.jq-ritmo.activo { background: var(--aj-num); border-color: var(--aj-num); color: #fff; box-shadow: 0 4px 12px var(--aj-sombra); }
+.jq-estado { min-height: 1.3em; margin: 10px 0 4px; font-size: .9rem; opacity: .85; }
+.jq-reglas { text-align: left; margin: 12px 0 0; padding-left: 20px; font-size: .88rem; line-height: 1.45; opacity: .9; }
+.jq-reglas li { margin-bottom: 5px; }
+.jq-barra { display: flex; align-items: center; gap: 10px; margin: 8px 2px; text-align: left; }
+.jq-quien { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; color: var(--aj-tinta); }
+.jq-quien b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jq-ficha { font-style: normal; font-size: 1.3rem; line-height: 1; font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif; }
+.jq-ficha.bl { color: #fff; -webkit-text-stroke: 1px #0b2a4a; paint-order: stroke fill; } .jq-ficha.ne { color: var(--aj-negra); }
+.jq-comidas { width: 100%; min-height: 1.1em; font-size: .9rem; letter-spacing: -1px; opacity: .75; font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif; }
+.jq-comidas em { font-style: normal; font-weight: 900; letter-spacing: 0; font-family: inherit; }
+.jq-off { color: var(--aj-mal); font-weight: 800; }
+.jq-reloj { flex: none; min-width: 92px; padding: 8px 12px; border-radius: 12px; background: var(--aj-card2); border: 1px solid var(--aj-borde); color: var(--aj-tinta); font-weight: 900; font-size: 1.45rem; text-align: center; font-variant-numeric: tabular-nums; opacity: .7; }
+.jq-barra.corre .jq-reloj { opacity: 1; background: var(--aj-num); border-color: var(--aj-num); color: #fff; box-shadow: 0 4px 14px var(--aj-sombra); }
+.jq-barra.corre .jq-reloj.poco { background: #dc2626; border-color: #dc2626; animation: jq-late 1s ease-in-out infinite; }
+.jq-reloj.poco { color: var(--aj-mal); }
+@keyframes jq-late { 50% { transform: scale(1.06); } }
+.aj-tablero:not(.mio) .aj-c { cursor: default; }
+.jq-jugadas { display: flex; gap: 10px; overflow-x: auto; white-space: nowrap; margin-top: 8px; padding: 6px 4px; font-size: .9rem; color: var(--aj-tinta); scrollbar-width: none; }
+.jq-jugadas span { flex: none; } .jq-jugadas i { font-style: normal; opacity: .55; }
+.jq-oferta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 6px 0; padding: 10px; border-radius: 14px; background: var(--aj-hecho1); border: 1px solid var(--aj-hecho-borde); color: var(--aj-tinta); font-weight: 800; }
+.jq-oferta[hidden] { display: none; } .jq-oferta span { width: 100%; }
+.jq-emojis { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+.jq-emojis[hidden] { display: none; }
+.jq-emojis button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--aj-borde); background: var(--aj-card1); font-size: 1.25rem; }
+.jq-marcador { margin: 0 0 8px; font-weight: 700; }
+.jq-vuela { position: fixed; z-index: 70; left: 50%; top: 20%; font-size: 3.4rem; pointer-events: none; animation: jq-vuela 2.2s ease-out forwards; }
+.jq-vuela.mio { top: 65%; }
+@keyframes jq-vuela { 0% { transform: translate(-50%, 20px) scale(.5); opacity: 0; } 15% { transform: translate(-50%, 0) scale(1.2); opacity: 1; } 100% { transform: translate(-50%, -80px) scale(1); opacity: 0; } }

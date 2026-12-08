@@ -842,3 +842,16 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Ritmo medido (bot perfecto): ~20 pts al minuto, 55-75 a los 3 min, 80-110 a los 4; un jugador flojo (300 ms/mov) aguanta
   6-8 min. Sonido: pitidos de onda cuadrada con WebAudio (respeta `gl-mudo`), vibración corta; pausa al ocultar la pestaña;
   teclado: flechas o A/D + W/S, espacio = pausa/otra. `briska-rasca.js` sigue pasando por encima (hándicap).
+
+## Ajedrez con reloj (Javier, 2026-12-08, ideas §1)
+- `/Juegos/Jaque`, patrón de la Flota (hasta 3 tableros en memoria, SSE + POST, cambiar de mesa). **El servidor es el árbitro**:
+  `AjedrezMotor.cs` (mismas reglas que el navegador, comprobado con perft) valida cada jugada y decide mate, ahogado, material
+  insuficiente, triple repetición y 50 jugadas. El navegador pinta y mueve con el motor común `js/ajedrez-motor.js` (lo
+  comparten los problemas), y enseña la jugada al instante mientras el servidor la confirma.
+- **Relojes en el servidor** (3, 5, 5+2 o 10 min; empieza a correr el de blancas al empezar). Si se acaba: pierde, salvo que
+  al otro solo le quede el rey (tablas). Colores al azar en la primera partida de la mesa y alternos en la revancha.
+- **Desconectarse no reinicia la partida**: el reloj sigue y se puede volver. Salir con el botón en plena partida = abandonar.
+  Rendirse pide dos toques. Una partida que acaba antes de que cada uno haya movido **se anula** (no cuenta).
+- Marcador por pareja en Config `jaque:{a}-{b}` = «victorias a, victorias b, tablas»; sale en Récords → Duelos. Ganar da el
+  dado (reto «ganar una partida»); unas tablas dan pieza del puzzle a los dos.
+

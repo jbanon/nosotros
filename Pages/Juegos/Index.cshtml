@@ -5,6 +5,7 @@
 @inject Love.Services.LineaHistoria Historia
 @inject Love.Services.PingPong PingPong
 @inject Love.Services.Flota Flota
+@inject Love.Services.Jaque Jaque
 @inject Love.Services.Ruta Ruta
 @inject Love.Services.Fiesta Fiesta
 @inject Love.Services.ConfigService Cfg
@@ -84,6 +85,14 @@
     <div class="jg-texto">
         <h2>Hundir la flota @if (flEspera != null) { <span class="jg-badge urge">¡te espera!</span> } else { <span class="jg-badge">nuevo</span> }</h2>
         <p>@(flEspera != null ? $"{flEspera} te espera con su flota. ¡A los cañones!" : "Tres escenarios con historia: la Navidad de Briska, la bañera de Bripulgosa y la película de Naia. Barcos distintos y trucos como el olfato bombardero de Briska 🐾💣")</p>
+    </div>
+</a>
+@{ var jqEspera = Jaque.EsperaPara(yo); }
+<a class="jg-tarjeta jg-duelo jg-ajedrez" href="/Juegos/Jaque">
+    <div class="jg-vista" aria-hidden="true"><span class="jg-ajedrez-ico">♚</span></div>
+    <div class="jg-texto">
+        <h2>Ajedrez con reloj @if (jqEspera != null) { <span class="jg-badge urge">¡te espera!</span> } else { <span class="jg-badge">nuevo</span> }</h2>
+        <p>@(jqEspera != null ? $"{jqEspera} te espera en el tablero. ¿Blancas o negras?" : "Una partida entre dos, cada uno en su móvil y con reloj: 3, 5, 5+2 o 10 minutos. Tablas, rendirse y revancha ⏱️")</p>
     </div>
 </a>
 <a class="jg-tarjeta jg-duelo" href="/Juegos/Duelo">

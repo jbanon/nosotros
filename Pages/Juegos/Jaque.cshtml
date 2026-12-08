@@ -1,0 +1,57 @@
+@page
+@model Love.Pages.Juegos.JaqueModel
+@{ ViewData["Title"] = "Ajedrez con reloj"; }
+<div class="cab"><a class="volver" href="/Juegos" aria-label="Volver">‹</a><h1 class="crece">♚ Ajedrez con reloj</h1><button type="button" class="jq-mini" id="jq-mudo" aria-label="Sonido">🔊</button></div>
+@if (Model.Ocupada != null)
+{
+    <section class="aj-fin"><p class="aj-fin-grande">♞</p><p>Todos los tableros están ocupados: @Model.Ocupada.</p><p class="suave2">Cuando acabe alguna partida, queda sitio.</p><a class="btn" href="/Juegos">Volver a Juegos</a></section>
+}
+else
+{
+<section class="jq aj" id="jq" data-yo="@Model.MiId">
+    <p class="jq-cargando" id="jq-cargando">Conectando… 📡</p>
+
+    <!-- sala de espera -->
+    <div id="jq-sala" hidden>
+        <div class="jq-mesas" id="jq-mesas" hidden></div>
+        <div class="jq-gente" id="jq-gente"></div>
+        <h2 class="jq-sub">⏱️ Reloj para cada uno</h2>
+        <div class="jq-ritmos" id="jq-ritmos"></div>
+        <button type="button" class="btn primario ancho" id="jq-listo">¡Estoy listo!</button>
+        <p class="jq-estado" id="jq-estado-sala"></p>
+        <ul class="jq-reglas">
+            <li>Cada uno en su móvil, con esta página abierta. Los colores se sortean y en la revancha se cambian.</li>
+            <li>Toca una pieza y después la casilla adonde va. Tu reloj corre mientras piensas; si se acaba, pierdes.</li>
+            <li><b>5 + 2</b>: cada jugada que haces te suma 2 segundos.</li>
+            <li>Puedes ofrecer tablas o rendirte. Si cierras sin querer, vuelve a entrar: tu partida sigue (y tu reloj también ⏰).</li>
+            <li>Quien gana se lleva la tirada del dado de la BriskaFama 🎲</li>
+        </ul>
+    </div>
+
+    <!-- partida -->
+    <div id="jq-juego" hidden>
+        <div class="jq-barra" id="jq-arriba"></div>
+        <div class="aj-tablero-caja"><div class="aj-tablero" id="jq-tablero" role="grid" aria-label="Tablero"></div></div>
+        <div class="jq-barra" id="jq-abajo"></div>
+        <div class="jq-jugadas" id="jq-jugadas"></div>
+        <p class="aj-mensaje" id="jq-msg" aria-live="polite"></p>
+        <div class="jq-oferta" id="jq-oferta" hidden><span id="jq-oferta-txt"></span><button type="button" class="btn pequeno primario" id="jq-aceptar">Sí, tablas</button><button type="button" class="btn pequeno" id="jq-rechazar">No, seguimos</button></div>
+        <div class="aj-botones" id="jq-acciones">
+            <button type="button" class="btn pequeno" id="jq-tablas">🤝 Ofrecer tablas</button>
+            <button type="button" class="btn pequeno peligro" id="jq-rendir">🏳️ Rendirme</button>
+        </div>
+        <div class="jq-emojis" id="jq-emojis"><button type="button" data-e="😘">😘</button><button type="button" data-e="😱">😱</button><button type="button" data-e="🤔">🤔</button><button type="button" data-e="😂">😂</button><button type="button" data-e="🔥">🔥</button></div>
+        <div class="aj-fin" id="jq-fin" hidden>
+            <p class="aj-fin-grande" id="jq-fin-ico">♚</p><p class="aj-fin-titulo" id="jq-fin-titulo"></p><p class="aj-fin-txt" id="jq-fin-txt"></p>
+            <p class="jq-marcador" id="jq-marcador"></p>
+            <div class="aj-botones"><button type="button" class="btn primario" id="jq-revancha">♻️ Revancha</button><button type="button" class="btn" id="jq-salir">Salir</button></div>
+            <p class="jq-estado" id="jq-estado-fin"></p>
+        </div>
+    </div>
+    <div class="aj-promo" id="jq-promo" hidden></div>
+</section>
+}
+@Html.AntiForgeryToken()
+@section Scripts {
+    @if (Model.Ocupada == null) { <script src="/js/ajedrez-motor.js" asp-append-version="true"></script><script src="/js/jaque.js" asp-append-version="true"></script> }
+}

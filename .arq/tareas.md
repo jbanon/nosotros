@@ -67,6 +67,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-08 | Ajedrez con reloj entre dos móviles (`/Juegos/Jaque`, `Services/Jaque.cs` + `AjedrezMotor.cs`, `js/jaque.js`): servidor árbitro con reglas completas y relojes 3/5/5+2/10; tablas, rendirse, revancha; marcador por pareja en Duelos y dado al ganador. Motor JS común `js/ajedrez-motor.js` | — |
 | 2026-12-08 | Cacas al cubo: arcade propio estilo maquinita LCD (`/Juegos/Cacas`, `js/cacas.js`): tic global con curva por puntos, Raquel una casilla por pulsación, garantía de salvación comprobada con el bot de `tools/cacas`; tarjeta en Juegos, récord «cacas» (pts) y dado a los 100 puntos | — |
 | 2026-12-08 | La Ruta de Briska: juego original de recursos y construir para 2-4 móviles (`/Juegos/Ruta`): motor puro + simulador con modelo de minutos (`tools/ruta`), servidor árbitro con deltas SSE, mapa SVG, misiones con historias de la casa, comercio, final con récords y dado | — |
 | 2026-11-05 | App inicial: página de amor con 366 mensajes, menú semanal + lista por zonas, gastos, Admin, PIN | 1921252 |
