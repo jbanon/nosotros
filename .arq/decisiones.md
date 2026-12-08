@@ -733,3 +733,34 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Lo resuelto se guarda por usuario en `Config ajedrez:{u}` y cuenta para Récords («Problemas de ajedrez», número resuelto); resolver da la **tirada del día** del dado (una por día).
 - (2026-12-08) **Ajedrez: cuarto nivel «Gana material»** 🦅 (horquilla, clavada y ensartada; 3 problemas, también de Lichess CC0, de ~1150 a ~1360): aquí solo vale la jugada del problema (no cualquier mate) y se acaba al terminar la línea. Los datos llevan `tipo` (`mate`|`material`) y `mates`.
   **Modo oscuro**: los colores del ajedrez son variables `--aj-*` con su versión oscura (`prefers-color-scheme: dark`): tarjetas azul noche, tablero azul algo apagado, y los textos de acierto/fallo claros.
+
+## La Ruta de Briska (Javier, 2026-12-08: «un juego nuestro de recursos y construir, muy cuidado»)
+- Juego de mesa **original** para 2-4 móviles (`/Juegos/Ruta`): Briska se escapa por el barrio y cada uno sale a buscar lo suyo por
+  un **mapa de 20 lugares unidos por 42 sendas** (nada de losetas ni de terminología de juegos conocidos). Diseño en
+  `.arq/borradores/ruta.md` (§13 es el cerrado); datos en `Seed/ruta.json`; motor puro en `Services/RutaMotor.cs`; simulador en `tools/ruta`.
+- **Sin Berto** (Javier): no existe en la familia. El pipicán es «del parque» y su misión es «La reunión del pipicán» (Briska y Javi).
+- **Reglas cerradas con la simulación** (2000 partidas por tamaño, bots golosos, modelo de tiempo de Javier: 5 s tirada + 25 s decisión
+  por turno, +40 s si hay comercio, +20 s por misión; 8 s por campamento colocado):
+  | Mesa | Minutos (media / p50 / p90) | Rondas | Asientos | Personajes |
+  |---|---|---|---|---|
+  | 2 jugadores (3 campamentos, 12 puntos) | 20,3 / 19,8 / 27,8 | 8,2 | 51-49 % | 46-59 % |
+  | 3 jugadores | 25,7 / 25,5 / 34,0 | 7,0 | 29-36-34 % | 30-38 % |
+  | 4 jugadores | 25,3 / 25,2 / 33,1 | 5,0 | 27-24-22-27 % | 21-29 % |
+  Cero bloqueos (ninguna partida sin fin). Objetivo de Javier: 3 jugadores ≈ 28-32, 4 ≤ 38, 2 ≤ 22, p90 (3) < 40. Sale algo corta de
+  media en 3 (los bots ofrecen comercio casi cada turno, que es lo que más pesa en el modelo; los humanos tardarán más en decidir).
+- Cambios respecto al borrador, y por qué:
+  - **Dos dados del barrio** (producen los lugares con cualquiera de los dos números; doble si repiten) en vez de uno: con un d6 cada
+    campamento produce 1 de cada 6 tiradas y la partida duraba 55-70 min. Con dos dados y **2 recursos por campamento de salida**, 25 min.
+  - **Dos jugadores: 3 campamentos de salida y meta 12** (con 2 y meta 10, 30 min; con 3 y meta 10, 15: demasiado corta).
+  - **Casa = 3 puntos** (2 más que el campamento) y cuesta 🍖🦴🎾🎾: con 2 puntos y 5 recursos nadie construía ninguna (0,0 por partida).
+  - **Primera mitad de la mesa (asientos 1 en 3 jugadores; 1 y 2 en 4) con un recurso extra de salida**: en la colocación en serpiente el
+    primero coloca primero y último, y ganaba el 25 % frente al 38 % del segundo; con el extra, 29-36-34.
+  - **Poderes** reequilibrados (en el borrador Marcos ganaba el 76 % y Javi el 77 % en mesas de 2; Elsa el 15-22 %):
+    Marcos: un recurso al azar al completar misión (antes +1 al recibir un recurso nuevo). Javi: croqueta con 😴 solo si el barrio no le
+    dio nada. Elsa: 2×1 con Briska y +1 del que menos tiene cuando sus dados suman 7. Naia: el giro de guion es automático y sin límite
+    (si su tirada no le produce nada, un dado se corrige ±1 para que sí). Aroa: regalo solo en tratos de su turno. Raquel: Briska no le
+    quita y además le trae un recurso del lugar. Miranda: una senda gratis (con dos ganaba el 44-69 %).
+  - **👃 Olfato**: en vez de mirar en secreto la carta de arriba, puedes cambiar una misión por otra del mazo (sin pantalla bloqueante).
+  - **Reloj de turno 60 s** (antes 90).
+- Lo que no cambia: campamento 1 pt (🍖🦴🧶), senda 🪵🎾, misión 3 pt (3-4 recursos + estar allí), 14 misiones con historia e insignia,
+  Briska bloquea un lugar y se come 1 recurso al azar, 3×1 con Briska y 2×1 en la tienda donde acampes, máximos 5/3/12.

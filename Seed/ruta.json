@@ -310,7 +310,7 @@
   },
   {
    "id": "pipican",
-   "nombre": "El pipicán de Berto",
+   "nombre": "El pipicán del parque",
    "emoji": "🐕",
    "recurso": "huesos",
    "numero": 4,
@@ -625,9 +625,9 @@
    "texto": "El jamón de Navidad apareció con cuatro lonchas menos, y eso que Raquel lo pesa cada noche (sí, lo pesa). La báscula marcó el cambio justo después de la merienda, cuando Javi buscaba un cargador por la cocina. Él dice que las lonchas se le pegaron al cable. Briska, que solo «pasaba por aquí», se fue silbando."
   },
   {
-   "id": "collar",
-   "titulo": "El collar cambiado",
-   "emoji": "📿",
+   "id": "pipican",
+   "titulo": "La reunión del pipicán",
+   "emoji": "🐕",
    "lugar": "pipican",
    "coste": {
     "huesos": 2,
@@ -637,8 +637,8 @@
     "tipo": "recurso",
     "recurso": "huesos"
    },
-   "insignia": "Collar de Berto",
-   "texto": "Briska volvió del parque con la cara llena de babas, el collar de otro perro y cara de felicidad absoluta. Berto, el bóxer baboso, volvió a su casa con el de Briska. El cambiazo fue en el pipicán, el reino de Berto, mientras Javi iba con el podcast puesto. Nadie se enteró; los perros, encantados."
+   "insignia": "Presidenta del pipicán",
+   "texto": "Briska entra en el pipicán como quien entra en su oficina: saluda a todos con la nariz, pasa revista a los bebederos y se sienta a presidir. A la salida, Javi la llama tres veces; ella termina la reunión primero. Luego vuelve, eso sí, moviendo el rabo y con la agenda llena."
   },
   {
    "id": "champu",
@@ -763,7 +763,7 @@
    "color": "#f5a524",
    "poder": "cifras",
    "poderNombre": "Máquina de cifras",
-   "poderDesc": "Comercia con Briska a 2×1 en todas partes (los demás, a 3×1)."
+   "poderDesc": "Comercia con Briska a 2×1 en todas partes y, cuando sus dos dados suman 7, le cae un recurso de los que menos tiene."
   },
   {
    "id": "marcos",
@@ -773,7 +773,7 @@
    "color": "#ff7a45",
    "poder": "probar",
    "poderNombre": "Probarlo todo",
-   "poderDesc": "Cuando le toca un recurso que no tenía, prueba otro: recibe uno más."
+   "poderDesc": "Al completar una misión prueba algo más: un recurso extra al azar."
   },
   {
    "id": "naia",
@@ -783,7 +783,7 @@
    "color": "#1fb5c9",
    "poder": "guion",
    "poderNombre": "Giro de guion",
-   "poderDesc": "Una vez por partida, nada más tirar, cambia el dado del barrio en ±1."
+   "poderDesc": "Si su tirada no le produce nada, un dado se corrige ±1 para que sí: giro de guion."
   },
   {
    "id": "miranda",
@@ -803,7 +803,7 @@
    "color": "#a26bff",
    "poder": "amigas",
    "poderNombre": "Nuevas amigas",
-   "poderDesc": "Cada vez que cierra un trato con otro jugador, se lleva un recurso de regalo (uno por turno)."
+   "poderDesc": "En su turno, al cerrar un trato con otro jugador, se lleva un recurso más de regalo (uno por turno)."
   },
   {
    "id": "raquel",
@@ -813,7 +813,7 @@
    "color": "#ff5d8f",
    "poder": "corazon",
    "poderNombre": "El corazón de la casa",
-   "poderDesc": "Briska nunca le quita nada: a ella la quiere demasiado."
+   "poderDesc": "Briska nunca le quita nada: cuando la visita, le trae un recurso del lugar."
   },
   {
    "id": "javi",
@@ -823,7 +823,7 @@
    "color": "#4d96ff",
    "poder": "croquetas",
    "poderNombre": "El de las croquetas",
-   "poderDesc": "Cada vez que Briska duerme en el dado (😴), le cae una croqueta."
+   "poderDesc": "Cuando saca 😴 y el barrio no le ha dado nada, le cae una croqueta de consuelo."
   }
  ],
  "frases": {
@@ -893,9 +893,13 @@
   "jugadoresMin": 2,
   "jugadoresMax": 4,
   "campamentosInicio": 2,
+  "recursosInicio": 2,
+  "primeroExtra": 1,
+  "dadosBarrio": 2,
+  "produccionCasa": 2,
   "puntos": {
    "campamento": 1,
-   "casa": 2,
+   "casa": 3,
    "mision": 3
   },
   "costes": {
@@ -909,9 +913,9 @@
     "lana": 1
    },
    "casa": {
-    "croquetas": 2,
-    "huesos": 2,
-    "pelotas": 1
+    "croquetas": 1,
+    "huesos": 1,
+    "pelotas": 2
    }
   },
   "maximos": {
@@ -930,6 +934,15 @@
    "duerme",
    "duerme",
    "duerme"
-  ]
+  ],
+  "marcos": "mision",
+  "javi": "consuelo",
+  "elsa": "siete",
+  "naiaUsos": 99,
+  "mirandaSendas": 1
+ },
+ "reglasDos": {
+  "campamentosInicio": 3,
+  "meta": 12
  }
 }

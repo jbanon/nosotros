@@ -110,14 +110,14 @@ Javier dio el visto bueno al diseño con dos requisitos que mandan sobre lo de a
 | Tienda de deportes 👟 (2×1 🎾) | 🎾 | 1 | | Tienda de bricolaje 🔨 (2×1 🪵) | 🪵 | 5 |
 | Panadería de los croissants 🥐 (2×1 🍖) | 🍖 | 2 | | La carnicería 🥩 | 🦴 | 2 |
 | Tienda de lanas 🧶 (2×1 🧶) | 🧶 | 6 | | El veterinario 🩺 (2×1 🦴) | 🦴 | 3 |
-| El balcón 🪴 | 🪵 | 3 | | El pipicán de Berto 🐕 | 🦴 | 4 |
+| El balcón 🪴 | 🪵 | 3 | | El pipicán del parque 🐕 | 🦴 | 4 |
 | La cocina 🍳 | 🍖 | 5 | | La fuente del parque ⛲ | 🎾 | 5 |
 | El sofá del salón 🛋️ | 🧶 | 1 | | La arboleda del parque 🌲 | 🪵 | 6 |
 | El baño de Bripulgosa 🛁 | 🧶 | 2 | | La despensa 🥫 | 🍖 | 4 |
 Coordenadas (viewBox 360×420, vertical para el móvil) y vecindad en el JSON. La casa está en el centro-izquierda (balcón, cocina, sofá, baño, despensa, jardín, coche), las tiendas alrededor, el parque a la derecha (arboleda, fuente, pipicán, caseta, veterinario) y la pista de nieve en la esquina.
 
 ### Misiones (14; dos en el sofá, ninguna en las tiendas salvo la panadería)
-guante (nieve), pelicula (panadería), cifras (cole), ensayo (balcón), olor (coche), jamon (cocina), collar (pipicán), champu (baño), seises (despensa), pelota (pabellón), fuente (fuente), cacas (jardín), mil (sofá), anonima (sofá). Coste 3-4 recursos (total por recurso: 🧶10 🦴10 🍖8 🪵8 🎾7). Premios: `recurso` (uno concreto), `senda` (la siguiente senda gratis), `olfato` (puedes cambiar una misión), `briska` (Briska se va a dormir: deja de bloquear). Textos sacados de los casos de la casa y de los escenarios de la flota; la única «nueva» es la pelota del pabellón, que es cosa de Briska (no de personas).
+guante (nieve), pelicula (panadería), cifras (cole), ensayo (balcón), olor (coche), jamon (cocina), pipican (pipicán), champu (baño), seises (despensa), pelota (pabellón), fuente (fuente), cacas (jardín), mil (sofá), anonima (sofá). Coste 3-4 recursos (total por recurso: 🧶10 🦴10 🍖8 🪵8 🎾7). Premios: `recurso` (uno concreto), `senda` (la siguiente senda gratis), `olfato` (puedes cambiar una misión), `briska` (Briska se va a dormir: deja de bloquear). Textos sacados de los casos de la casa y de los escenarios de la flota; las «nuevas» (la pelota del pabellón, la reunión del pipicán) son cosas de Briska, no de personas. **Sin Berto** (Javier, 2026-12-08: no existe; lo de arriba lo menciona por error).
 
 ### Reglas afinadas respecto a los puntos 3-7
 - **Colocación inicial**: en orden de serpiente (1-2-3-3-2-1) cada uno elige un lugar libre para su campamento; dos campamentos cada uno, y se empieza con los recursos de esos dos lugares.
