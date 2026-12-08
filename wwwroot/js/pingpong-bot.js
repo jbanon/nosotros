@@ -20,7 +20,7 @@
     { n: 'Papá Noel en forma', e: '🎅', v: 1.00, r: 0.26, err: 0.085, lis: 0.55, caca: 0.50, esq: 0.40, p: 5, dice: 'Este año me he apuntado al gimnasio. Ho, ho, ho.' },
     { n: 'El Grinch', e: '💚', v: 1.12, r: 0.22, err: 0.075, lis: 0.70, caca: 0.60, esq: 0.55, p: 5, dice: 'Voy a robarte hasta el último punto.' },
     { n: 'Reina de las Nieves', e: '❄️', v: 1.28, r: 0.18, err: 0.062, lis: 0.80, caca: 0.70, esq: 0.65, p: 7, dice: 'El frío nunca me molestó. Tus saques, tampoco.' },
-    { n: 'Berto el baboso', e: '🐶', v: 1.45, r: 0.15, err: 0.050, lis: 0.90, caca: 0.75, esq: 0.75, p: 7, dice: 'Guau. (Traducción: te voy a llenar la mesa de babas.)' },
+    { n: 'El cartero veloz', e: '📮', v: 1.45, r: 0.15, err: 0.050, lis: 0.90, caca: 0.75, esq: 0.75, p: 7, dice: 'Siempre llamo dos veces… y devuelvo todas.' },
     { n: 'Briskabot 3000', e: '🤖', v: 1.62, r: 0.12, err: 0.038, lis: 1.00, caca: 0.85, esq: 0.85, p: 7, dice: 'Calculando… tu derrota: 99,7 %.' },
     { n: 'Briska Suprema', e: '👑', v: 1.85, r: 0.10, err: 0.026, lis: 1.00, caca: 0.95, esq: 0.95, p: 7, dice: 'Soy la perra más lista de la casa. Y la de la pala más rápida.' },
   ];

@@ -3,7 +3,7 @@
 // (vertical u horizontal), su perseguidor y sus elementos especiales:
 //   1 «El baño»: sube por el pelo de Briska (lomo → collar → coronilla → oreja) huyendo de la espuma del champú.
 //   2 «¡La aspiradora!»: cruza el salón (sofá, mantas, pelota, juguetes) hasta el plato de Briska, subiendo por la pata de la mesa.
-//   3 «El paseo»: recorre el lomo de Briska de la cola a la cabeza, que se mece a cada paso, huyendo de la lengua de Berto.
+//   3 «El paseo»: recorre el lomo de Briska de la cola a la cabeza, que se mece a cada paso, huyendo de la lengua de un perrazo del parque.
 // Mundo en unidades (la pantalla 1 mide 100 de ancho), «y» hacia arriba.
 (() => {
   const $ = id => document.getElementById(id);
@@ -127,7 +127,7 @@
       refugios: ['lomo', 'collar'], avisosRefugio: ['', '🏅 ¡El collar! Refugio'],
       per: { base: 4.4, acel: 0.007, alcance: 70, recupera: 0.08, inicio: -34 }, progreso: p => p.x, total: 540,
       tramos: [[0, 'La cola'], [40, 'La grupa'], [130, 'El lomo'], [300, 'El cuello'], [380, 'La cabeza'], [526, '¡La nariz!']],
-      pillada: ck => `<b>¡Lametón de Berto! 👅</b><small>Vuelves al ${['principio', 'collar'][ck]} · +${AJ.castigo} s</small>`, castigos: 'lametones',
+      pillada: ck => `<b>¡Lametón del perrazo! 👅</b><small>Vuelves al ${['principio', 'collar'][ck]} · +${AJ.castigo} s</small>`, castigos: 'lametones',
       victoria: '¡A salvo en la nariz! 🐽', sonidoPillada: () => S.lametazo(),
     },
   };
@@ -940,7 +940,7 @@
     const e = esc, [xf] = aPx(J.espuma, 0);
     if (xf < -60) return;
     const bob = NIVEL[0].y - NIVEL[0].y0, [, yb] = aPx(0, -12 + bob), [, yt] = aPx(0, 70 + bob);
-    // la lengua de Berto: una lengua rosa enorme que avanza lamiendo el lomo, con babas
+    // la lengua del perrazo del parque: una lengua rosa enorme que avanza lamiendo el lomo, con babas
     g.fillStyle = '#f472b6';
     g.beginPath(); g.moveTo(-10, yt); g.lineTo(xf - e * 10, yt);
     g.quadraticCurveTo(xf + e * 6, yt + (yb - yt) * 0.3 + Math.sin(ts * 6) * 6, xf + e * 2, (yt + yb) / 2);
@@ -950,7 +950,7 @@
     // babas que caen
     g.fillStyle = '#a5f3fc';
     for (let i = 0; i < 6; i++) { const by = yb + ((ts * 50 + i * 40) % 90), bx = xf - e * (4 + i * 5); g.beginPath(); g.ellipse(bx, by, e * 0.9, e * 1.6, 0, 0, 7); g.fill(); }
-    // el hocico de Berto detrás (marrón, con la nariz)
+    // el hocico del perrazo detrás (marrón, con la nariz)
     const hx = xf - e * 26;
     g.fillStyle = '#a16207'; g.beginPath(); g.ellipse(hx, yt - e * 6, e * 30, e * 18, 0, 0, 7); g.fill();
     g.fillStyle = '#1c1917'; g.beginPath(); g.ellipse(hx + e * 22, yt - e * 10, e * 6, e * 4.5, 0.2, 0, 7); g.fill();

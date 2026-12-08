@@ -24,7 +24,7 @@ public record Poder(string Id, string Nombre, string Emoji, string Tipo, string 
 public record Escenario(string Id, string Nombre, string Emoji, string Lema, string[] Historia, string Colocar, TipoBarco[] Barcos, Poder[] Poderes,
     Dictionary<string, string[]> Frases, Dictionary<string, string[]> Relatos, string Gana, string Pierde);
 
-/// <summary>Los escenarios. El primero es el de siempre (la flota navideña); los otros dos son de la familia (Javi, Raquel, las niñas, Marcos, Briska, Berto…).</summary>
+/// <summary>Los escenarios. El primero es el de siempre (la flota navideña); los otros dos son de la familia (Javi, Raquel, las niñas, Marcos, Briska, Bripulgosa…).</summary>
 public static class FlotaEscenarios
 {
     public const string Defecto = "navidad";
@@ -72,10 +72,10 @@ public static class FlotaEscenarios
             "Sábado de baño: flotas de juguete contra una pulga prófuga",
             [
                 "Sábado, día de baño. Briska lo sospecha desde que oyó el grifo; Bripulgosa, la pulga más lista de la casa, lleva una hora haciendo la maleta.",
-                "Miranda ha echado medio bote de gel «para que huela a fiesta» y la bañera es ahora un mar de espuma lleno de flotas: el patito gigante, los barquitos de papel que Aroa no deja de doblar, la esponja pirata… Elsa ya ha calculado cuántos patitos caben (y le salen más de los que hay). Berto vigila desde la puerta, babeando.",
+                "Miranda ha echado medio bote de gel «para que huela a fiesta» y la bañera es ahora un mar de espuma lleno de flotas: el patito gigante, los barquitos de papel que Aroa no deja de doblar, la esponja pirata… Elsa ya ha calculado cuántos patitos caben (y le salen más de los que hay). Briska vigila desde la puerta, con cara de «a mí no me bañáis».",
                 "Cada capitán esconde su flota entre la espuma. Quien hunda la del otro se queda con el último secreto: dónde se esconde Bripulgosa antes del champú antipulgas (que, ya se sabe, ni en pintura).",
             ],
-            "Esconde tu flota entre la espuma. Que Berto no vea dónde está el patito.",
+            "Esconde tu flota entre la espuma. Que Briska no vea dónde está el patito.",
             [
                 new(4, "Patito gigante de Miranda", "🦆", "El patito gigante hace «cuac» muy bajito y se va al fondo. Miranda jura que lo hizo adrede."),
                 new(3, "Barco de papel de Aroa", "⛵", "El barco de papel se empapa y se deshace. Aroa ya está doblando el siguiente."),
@@ -90,14 +90,14 @@ public static class FlotaEscenarios
             ],
             new()
             {
-                ["aguaMio"] = ["¡Plof! Solo espuma 🫧", "Ahí solo hay una burbuja… sin pulga", "Agua. Berto dice «guau» (que significa «nada»)", "Fallo. Aroa ya ha doblado un barco con ese papel 🗒️"],
+                ["aguaMio"] = ["¡Plof! Solo espuma 🫧", "Ahí solo hay una burbuja… sin pulga", "Agua. Briska dice «guau» (que significa «nada»)", "Fallo. Aroa ya ha doblado un barco con ese papel 🗒️"],
                 ["aguaSuyo"] = ["¡Plof! Ha caído en la espuma 🫧", "Fallo suyo. ¡Te toca!", "Agua. Briska suspira de alivio 🐾"],
                 ["tocadoMio"] = ["¡Tocado! Alguien ha gritado «cuac» 🦆", "¡Le has dado! Salpica, salpica 💦", "¡Pum! La espuma tiembla 🫧"],
                 ["tocadoSuyo"] = ["¡Ay! Te han mojado el barco 😬", "Tocado… y repite, qué mojada", "¡Te han dado entre la espuma!"],
             },
             new()
             {
-                ["inicio"] = ["Se oye un chapoteo sospechoso. Berto ha ladeado la cabeza (y ha dejado un charco que no es de la bañera)."],
+                ["inicio"] = ["Se oye un chapoteo sospechoso. Briska ha ladeado la cabeza desde la puerta y ha decidido que hoy no se acerca."],
                 ["primero"] = ["{a} ha tocado algo. En la espuma se oye un «¡cuac!» muy digno."],
                 ["hundido1"] = ["Primer barco a pique. Aroa propone un minuto de silencio; Miranda, un minuto de salpicaduras."],
                 ["mitad"] = ["A {d} se le va deshaciendo la flota. Elsa calcula que las opciones de {a} suben… y no le sale redonda."],

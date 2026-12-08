@@ -48,8 +48,8 @@ Máximo: 5 campamentos, 3 casas, 12 sendas por jugador (se acaban las fichas).
   6. **El olor del coche**: en el garaje, 🍖🍖🎾 (las croquetas de ayer).
   7. **El jamón que encogió**: en la cocina, 🍖🪵🧶.
   8. **El collar cambiado**: en el veterinario, 🦴🦴🧶.
-  9. **La respuesta anónima**, **Bripulgosa y el champú**, **Berto el baboso**, **El gol del pabellón**, **El croissant fantasma**, **La caseta de las cacas**…
-- (Los textos pueden mencionar a Javi, Raquel, Miranda, Aroa, Elsa, Marcos, Naia, Briska, Berto y Bripulgosa. Nada de nombres de colegios ni datos que no estén en los casos de la casa.)
+  9. **La respuesta anónima**, **Bripulgosa y el champú**, **El gol del pabellón**, **El croissant fantasma**, **La caseta de las cacas**…
+- (Los textos pueden mencionar a Javi, Raquel, Miranda, Aroa, Elsa, Marcos, Naia, Briska y Bripulgosa. Nada de nombres de colegios ni datos que no estén en los casos de la casa.)
 
 ## 7. Personajes (cada jugador elige uno; nadie repite)
 Cada uno tiene un **poder pasivo pequeño** ligado a su historia. Equilibrarlo con la simulación (ningún personaje puede ganar claramente más):
