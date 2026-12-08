@@ -34,7 +34,7 @@
   }
 
   // ---------- Colocación (local hasta confirmar) ----------
-  let flota = [], sel = null;
+  let flota = [], sel = null, arr = null;   // arr: el barco que se está arrastrando ({ i, celdas, vert, ok })
   const tipos = () => E.flotaTipos;
   const celdasDe = (c, largo, vert) => Array.from({ length: largo }, (_, i) => vert ? c + i * N : c + i);
   function dentro(c, largo, vert) { const f = Math.floor(c / N), k = c % N; return vert ? f + largo <= N : k + largo <= N; }
@@ -61,11 +61,13 @@
   }
   function pintaColocar() {
     const el = $('fl-tab-colocar'); crearTablero(el);
-    const de = new Map(); flota.forEach((b, i) => b.celdas.forEach((c, j) => de.set(c, [i, j])));
+    // El barco que se arrastra se dibuja donde caería (verde si cabe, rojo si no) y deja su sitio libre
+    const de = new Map(); flota.forEach((b, i) => { const cs = arr && arr.i === i ? arr.celdas : b.celdas; cs.forEach((c, j) => de.set(c, [i, j])); });
     pinta(el, c => {
       const x = de.get(c); if (!x) return null;
-      const [i, j] = x, b = flota[i];
-      return { cls: `barco ${b.vert ? 'v' : 'h'} ${j === 0 ? 'ini' : ''} ${j === b.celdas.length - 1 ? 'fin' : ''} ${sel === i ? 'sel' : ''}`, html: j === Math.floor(b.celdas.length / 2) ? tipos()[i].emoji : '' };
+      const [i, j] = x, b = flota[i], n = b.celdas.length, v = arr && arr.i === i ? arr.vert : b.vert;
+      const aire = arr && arr.i === i ? (arr.ok ? 'arrastrando' : 'arrastrando mal') : '';
+      return { cls: `barco ${v ? 'v' : 'h'} ${j === 0 ? 'ini' : ''} ${j === n - 1 ? 'fin' : ''} ${sel === i ? 'sel' : ''} ${aire}`, html: j === Math.floor(n / 2) ? tipos()[i].emoji : '' };
     });
     $('fl-briefing').textContent = `${ESC().emoji} ${ESC().colocar}`;
     const puesta = E && E.colocado;
@@ -75,7 +77,7 @@
     $('fl-estado-colocar').textContent = puesta ? (E.otro?.colocado ? '¡Empieza la batalla!' : `Esperando a que ${E.otro?.nombre || 'el otro'} coloque su flota… ⚓`) : (E.otro?.colocado ? `${E.otro.nombre} ya tiene su flota lista. ¡Date prisa!` : '');
   }
   $('fl-tab-colocar').addEventListener('click', e => {
-    const b = e.target.closest('.fl-c'); if (!b || !E || E.colocado) return;
+    const b = e.target.closest('.fl-c'); if (!b || !E || E.colocado || huboArrastre) return;
     audio();
     const c = +b.dataset.c, i = flota.findIndex(x => x.celdas.includes(c));
     if (i >= 0 && sel === i) {   // girar desde su primera casilla
@@ -91,6 +93,43 @@
     }
     pintaColocar();
   });
+  // Arrastrar un barco: se agarra por una casilla y se suelta donde cabe (si no cabe, vuelve a su sitio). Un toque sin mover sigue eligiéndolo/girándolo.
+  let agarre = null, huboArrastre = false;
+  const tabCol = $('fl-tab-colocar');
+  tabCol.addEventListener('pointerdown', e => {
+    const b = e.target.closest('.fl-c'); if (!b || !E || E.colocado || e.button > 0) return;
+    const c = +b.dataset.c, i = flota.findIndex(x => x.celdas.includes(c)); if (i < 0) return;
+    agarre = { id: e.pointerId, i, j: flota[i].celdas.indexOf(c), x: e.clientX, y: e.clientY, mov: false };
+  });
+  tabCol.addEventListener('pointermove', e => {
+    if (!agarre || e.pointerId !== agarre.id) return;
+    if (!agarre.mov) {
+      if (Math.hypot(e.clientX - agarre.x, e.clientY - agarre.y) < 8) return;
+      agarre.mov = true; sel = agarre.i; audio(); tic(700);
+      try { tabCol.setPointerCapture(e.pointerId); } catch { }
+    }
+    e.preventDefault();
+    const sobre = document.elementFromPoint(e.clientX, e.clientY)?.closest('.fl-c');
+    if (!sobre || !tabCol.contains(sobre)) return;
+    const s = flota[agarre.i], largo = s.celdas.length, vert = s.vert, objetivo = +sobre.dataset.c;
+    const ini = objetivo - agarre.j * (vert ? N : 1);
+    // en horizontal la fila tiene que ser la misma; en vertical, la columna
+    const filaOk = vert || Math.floor((ini + agarre.j) / N) === Math.floor(ini / N) || ini < 0;
+    const celdas = celdasDe(ini, largo, vert);
+    const ok = ini >= 0 && filaOk && dentro(ini, largo, vert) && libre(celdas, agarre.i);
+    arr = { i: agarre.i, celdas: ini >= 0 && dentro(ini, largo, vert) ? celdas : s.celdas, vert, ok };
+    pintaColocar();
+  });
+  const sueltaBarco = e => {
+    if (!agarre || e.pointerId !== agarre.id) return;
+    const era = agarre; agarre = null;
+    if (!era.mov) return;
+    huboArrastre = true; setTimeout(() => { huboArrastre = false; }, 60);   // el «click» que viene detrás no cuenta
+    if (arr && arr.ok && e.type === 'pointerup') { flota[arr.i] = { celdas: arr.celdas, vert: arr.vert }; tic(800); }
+    else if (arr) { const c = celda(tabCol, flota[era.i].celdas[0]); if (c) noCabe(c); }
+    arr = null; pintaColocar();
+  };
+  tabCol.addEventListener('pointerup', sueltaBarco); tabCol.addEventListener('pointercancel', sueltaBarco);
   function noCabe(b) { b.classList.add('mal'); setTimeout(() => b.classList.remove('mal'), 400); osc(180, 0.15, 0.15, 'square'); }
   $('fl-azar').addEventListener('click', () => { audio(); alAzar(); tic(600); });
   $('fl-confirmar').addEventListener('click', () => {
@@ -241,6 +280,7 @@
   }
   function render() {
     $('fl-cargando').hidden = true;
+    R.dataset.esc = E.escenario.id;   // el tablero y el mar cambian de aspecto según el escenario
     const fase = E.fase === 'fin' ? 'batalla' : E.fase;
     $('fl-sala').hidden = fase !== 'espera'; $('fl-colocar').hidden = fase !== 'colocar'; $('fl-batalla').hidden = fase !== 'batalla';
     if (fase === 'espera') { pintaSala(); if (vistaFase && vistaFase !== 'espera') avisoEl.hidden = true; }

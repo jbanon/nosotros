@@ -2601,3 +2601,18 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .fl-epilogo { font-style: italic; font-size: .9rem; line-height: 1.4; margin: 6px 0; }
 .fl-frase-hundido { font-style: italic; font-size: .9rem; opacity: .95; }
 .fl-acciones { flex-wrap: wrap; }
+
+/* Arrastrar barcos al colocar la flota: en las casillas de barco el dedo no desplaza la página */
+#fl-tab-colocar .fl-c.barco { touch-action: none; cursor: grab; }
+.fl-c.barco.arrastrando { opacity: .9; box-shadow: inset 0 0 0 2px #15803d, 0 0 14px rgba(74,222,128,.85); background: linear-gradient(180deg, #bbf7d0, #22c55e); }
+.fl-c.barco.arrastrando.mal { box-shadow: inset 0 0 0 2px #7f1d1d, 0 0 14px rgba(248,113,113,.85); background: linear-gradient(180deg, #fecaca, #ef4444); }
+
+/* El mar de cada escenario: la bañera (espuma y burbujas) y la mar de fromage de la película */
+.fl[data-esc="bano"] .fl-c { background: linear-gradient(160deg, rgba(186,230,253,.55), rgba(125,211,252,.38)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), inset 0 -5px 6px rgba(255,255,255,.28); }
+.fl[data-esc="bano"] .fl-c.agua { background: rgba(255,255,255,.55); }
+.fl[data-esc="bano"] .fl-c.agua i { background: #38bdf8; opacity: .55; }
+.fl[data-esc="bano"] .fl-c.barco { background: linear-gradient(180deg, #fde68a, #f59e0b); }
+.fl[data-esc="pelicula"] .fl-c { background: linear-gradient(160deg, rgba(253,224,71,.5), rgba(202,138,4,.42)); box-shadow: inset 0 0 0 1px rgba(120,53,15,.45); }
+.fl[data-esc="pelicula"] .fl-c.agua { background: rgba(120,53,15,.55); }
+.fl[data-esc="pelicula"] .fl-c.agua i { background: #fef08a; opacity: .7; }
+.fl[data-esc="pelicula"] .fl-tablero { filter: drop-shadow(0 0 8px rgba(185,28,28,.35)); }
