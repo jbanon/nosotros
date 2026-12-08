@@ -816,3 +816,29 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   - **El de la casa** (`PuzzleCasa`, Config `puzzle:casa`): la socorrista tumbada en 14×9 = 126 piezas, compartido. Cada partida terminada de cualquier juego (`Marcas.Apuntar` y `Marcas.Actividad`, salvo cuidar la Briska de bolsillo) da una pieza al azar de las que quedan, **máx. 5 al día por persona**. Cada uno pone las suyas; al poner la última, la socorrista para todos los que pusieron alguna. Aviso «🧩 N por poner» en la ficha de Juegos; el tablero se refresca cada 20 s.
   - **Rápidos**: 16/36/64 piezas (4×4, 6×6, 8×8) con cualquiera de los dos dibujos, contra el reloj; récords `puzzle16/36/64` (menos es mejor); el 36 y el 64 dan la tirada del día; **terminar uno de 64 da la socorrista**.
   - Piezas con pestañas de verdad dibujadas en canvas (`js/puzzle.js`, sin librerías): se arrastran a su sitio o se toca la pieza y luego su sitio; solo encajan en su sitio. «Guía» enseña la imagen en tenue; «Solo bordes» en los rápidos; «Acercar» (×2) en el de la casa para el móvil.
+
+## Cacas al cubo (Javier, 2026-12-08: «un clon de Mario's Cement Factory… con Briska cagando y Raquel en los ascensores»)
+- **No es un clon**: arcade propio del género «maquinita LCD» (pocas posiciones, todo a golpe de tic, cuatro flechas, puntos
+  que aceleran, vidas). Disposición, reglas, dibujos y sonidos nuestros: la casa en corte, **3 plantas × 5 habitaciones**,
+  **escalera libre a la derecha** y **montacargas a la izquierda** que para 3 tics en cada planta (2 → 1 → 0 → 1 → 2) y solo
+  se puede coger cuando está en tu planta (te lleva). **Cubo en el recibidor** (planta baja, izquierda). `/Juegos/Cacas`,
+  `js/cacas.js` (31 KB, canvas 2D, sin librerías), CSS con prefijo `ccb-`.
+- Briska pasea (un paso cada 2 tics, cambia de planta por la escalera) y **se agacha 2 tics antes** de cada caca (aviso).
+  Los niños (Miranda, Aroa, Elsa, Marcos, Naia y «una visita») **aparecen en la escalera con su nombre, esperan 3 tics**
+  (aviso) y cruzan la planta hacia la izquierda; si pisan una caca, pisotón (3 vidas). Raquel: **una casilla por pulsación,
+  al instante** (mínimo 70 ms entre dos; una pulsación guardada como mucho); recoge al pasar (bolsita de 3) y vacía en el
+  cubo: 1 pt por caca recogida, 2 por cada una vaciada y 3 de propina con la bolsita llena. Reto del dado: 100 puntos.
+- **Curva del tic** (ms según puntos, lineal entre tramos): 0-12: 520 · 30: 440 · 50: 440 · 80: 360 · 110: 360 · 160: 300 ·
+  220: 300 · 300: 250 · ≥450: 230. **Respiros**: tras un pisotón el tic se alarga un 35 % y vuelve en 24 tics (más 0,9 s de
+  pausa); en cada hito de 100 puntos, un 20 % que vuelve en 12 tics. Por **nivel** (1 + puntos/60, tope 8): niño cada
+  14→8 tics, paso del niño 3→2 tics, cacas a la vez 2→5, tics mínimos entre cacas 8→5, probabilidad de que el niño vaya
+  a una planta con caca 0,5→0,85.
+- **Garantía de salvación** (que perder sea culpa tuya): un niño solo sale a una planta si, con todas las amenazas
+  pendientes ordenadas por plazo (incluida la caca anunciada, que no se puede coger hasta que cae, y pasando por el cubo
+  cuando la bolsita se llena), da tiempo concediendo **220 ms de reacción + 170 ms por movimiento** (`holgura`); si no,
+  espera al tic siguiente. Briska no deja caca donde hay un niño ni en el cubo; si cae debajo de Raquel con sitio, «le cae
+  en la bolsita». Comprobado con el bot de `tools/cacas` (LEEME): a 150-170 ms/mov, 0 pisotones a tope; ventana mínima
+  real entre que aparece el niño y pisa: 690 ms a tope (3 tics), 900-1500 ms en los primeros minutos.
+- Ritmo medido (bot perfecto): ~20 pts al minuto, 55-75 a los 3 min, 80-110 a los 4; un jugador flojo (300 ms/mov) aguanta
+  6-8 min. Sonido: pitidos de onda cuadrada con WebAudio (respeta `gl-mudo`), vibración corta; pausa al ocultar la pestaña;
+  teclado: flechas o A/D + W/S, espacio = pausa/otra. `briska-rasca.js` sigue pasando por encima (hándicap).
