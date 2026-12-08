@@ -13,6 +13,7 @@
   decisiones → Comida); una skill propia de Alexa queda como opción si la piden.
 
 ## Hilos abiertos
+- **La Ruta de Briska**: Javier la prueba en móviles reales (2-4). Ajustes de reglas con `tools/ruta` (ver LEEME). Ideas que quedan: modo tele, más misiones, Briska dibujada mejor en el mapa.
 - Riesgos apuntados por la revisión (sin tocar, poco probables): mensajes de la Fiesta con tipos raros dan 500; `Marcas.Importar` sin acotar; dos tiradas del dado a la vez; invitados comparten crucigrama.
 - **La Gran Fiesta de Briska**: fases 1-5 hechas. Queda la fase 6 opcional (modo tele, preguntas propias en Admin) de `.arq/borradores/fiesta.md`. Pendiente probarla en móviles reales con duelos y Disney.
 - Inventar un juego nuevo para la casilla del día 13 del adviento (el Arkanoid ya está abierto en Juegos desde el 21-11).
@@ -66,6 +67,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-08 | La Ruta de Briska: juego original de recursos y construir para 2-4 móviles (`/Juegos/Ruta`): motor puro + simulador con modelo de minutos (`tools/ruta`), servidor árbitro con deltas SSE, mapa SVG, misiones con historias de la casa, comercio, final con récords y dado | — |
 | 2026-11-05 | App inicial: página de amor con 366 mensajes, menú semanal + lista por zonas, gastos, Admin, PIN | 1921252 |
 | 2026-11-08 | Lista siempre para 12 raciones (configurable) y plural de unidades | d1d21a2 |
 | 2026-11-08 | Gasto inicial de noviembre: 60 € filetes, magro y croquetas (seed idempotente) | 2927f75 |

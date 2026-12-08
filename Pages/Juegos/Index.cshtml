@@ -5,6 +5,7 @@
 @inject Love.Services.LineaHistoria Historia
 @inject Love.Services.PingPong PingPong
 @inject Love.Services.Flota Flota
+@inject Love.Services.Ruta Ruta
 @inject Love.Services.Fiesta Fiesta
 @inject Love.Services.ConfigService Cfg
 @inject Love.Data.AppDb Db
@@ -54,6 +55,14 @@
     <div class="jg-texto">
         <h2>La Gran Fiesta de Briska @if (fiGente > 0) { <span class="jg-badge">@(fiFase == "gala" ? "¡en marcha!" : $"¡{fiGente} en la sala!")</span> } else { <span class="jg-badge">nuevo</span> }</h2>
         <p>@(fiGente > 0 && fiFase == "sala" ? $"{fiAnf} te espera en la sala. ¡Entra, que empieza la fiesta!" : fiFase == "gala" ? "Hay una gala en marcha: entra y te unes en la siguiente pregunta." : "Un concurso de 3 a 8, cada uno en su móvil: ¿quién ha dicho qué?, duelos por parejas con ruleta, preguntas Disney y gran final 🎤")</p>
+    </div>
+</a>
+@{ var (ruEsperan, ruQuien, ruJugando) = Ruta.Resumen(yo); }
+<a class="jg-tarjeta jg-duelo jg-ruta" href="/Juegos/Ruta">
+    <div class="jg-vista" aria-hidden="true"><svg viewBox="-24 -26 48 52" width="76" height="82"><path fill="#3a2e2a" stroke="#fff" stroke-width="1.5" d="M-14-6c-4-10 0-18 4-16l4 6c4-1.2 8-1.2 12 0l4-6c4-2 8 6 4 16 2 4 2 10-2 14-4 3-8 4-12 4s-8-1-12-4c-4-4-4-10-2-14z"/><circle cx="-6" cy="-2" r="2.4" fill="#fff"/><circle cx="6" cy="-2" r="2.4" fill="#fff"/><circle cx="-6" cy="-2" r="1.2"/><circle cx="6" cy="-2" r="1.2"/><path d="M0 5c-3 0-4 1.6-4 3s2 2.8 4 2.8 4-1.4 4-2.8-1-3-4-3z" fill="#1b1512"/><path d="M-4 12c1.5 2 6.5 2 8 0" stroke="#1b1512" stroke-width="1.6" fill="none" stroke-linecap="round"/><g fill="#ffe9a8" transform="translate(16,16) scale(.9)"><circle cx="-4.5" cy="-1.2" r="2"/><circle cx="-2" cy="-4.5" r="1.7"/><circle cx="2" cy="-4.5" r="1.7"/><circle cx="4.5" cy="-1.2" r="2"/><path d="M0 .5c-3 0-4.5 2-4.5 3.5 0 1.3 1 2 2.2 2 .9 0 1.6-.5 2.3-.5s1.4.5 2.3.5c1.2 0 2.2-.7 2.2-2C4.5 2.5 3 .5 0 .5z"/></g></svg></div>
+    <div class="jg-texto">
+        <h2>La Ruta de Briska @if (ruEsperan > 0) { <span class="jg-badge">¡te esperan!</span> } else { <span class="jg-badge">nuevo</span> }</h2>
+        <p>@(ruEsperan > 0 ? $"{ruQuien}{(ruEsperan > 1 ? $" y {ruEsperan - 1} más" : "")} espera en la sala para salir de ruta." : ruJugando > 0 ? "Hay una ruta en marcha; entra y abres otra mesa." : "Nuestro juego de recursos y construir, de 2 a 4 móviles: Briska se escapa por el barrio y salís a buscar lo vuestro. Sendas, campamentos, casas y 14 misiones con historias de la casa 🐾")</p>
     </div>
 </a>
 @if (miranda) { TarjetaTablas(); }

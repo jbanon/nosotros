@@ -737,3 +737,71 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - (2026-12-08) **En la familia no hay ningún Berto** (Javier). Era un personaje inventado: fuera de Bripulgosa 3 (ahora «un perrazo del parque», sin nombre), del ping pong (el 8.º rival es «El cartero veloz»), de la bañera de Hundir la flota (ahora es Briska quien vigila) y de los murdokus (un bóxer sin nombre del parque). **No inventar personas, mascotas ni nombres que Javier no haya dado.**
 
 - (2026-12-08) **Invitados reabiertos** (Javier: para que los niños jueguen con sus amigos). Se llaman siempre **«I-Nombre»** (`PinAuth.PrefijoInvitado`): así nunca coinciden con nadie de la casa; los que ya existían se renombran una vez (`migr:invitados-prefijo`). Para cerrar otra vez: `InvitadosAbiertos = false`.
+## La Ruta de Briska (Javier, 2026-12-08: «un juego nuestro de recursos y construir, muy cuidado»)
+- Juego de mesa **original** para 2-4 móviles (`/Juegos/Ruta`): Briska se escapa por el barrio y cada uno sale a buscar lo suyo por
+  un **mapa de 20 lugares unidos por 42 sendas** (nada de losetas ni de terminología de juegos conocidos). Diseño en
+  `.arq/borradores/ruta.md` (§13 es el cerrado); datos en `Seed/ruta.json`; motor puro en `Services/RutaMotor.cs`; simulador en `tools/ruta`.
+- **Sin Berto** (Javier): no existe en la familia. El pipicán es «del parque» y su misión es «La reunión del pipicán» (Briska y Javi).
+- **Reglas cerradas con la simulación** (2000 partidas por tamaño, bots golosos, modelo de tiempo de Javier: 5 s tirada + 25 s decisión
+  por turno, +40 s si hay comercio, +20 s por misión; 8 s por campamento colocado):
+  | Mesa | Minutos (media / p50 / p90) | Rondas | Asientos | Personajes |
+  |---|---|---|---|---|
+  | 2 jugadores (3 campamentos, 12 puntos) | 20,3 / 19,8 / 27,8 | 8,2 | 51-49 % | 46-59 % |
+  | 3 jugadores | 25,7 / 25,5 / 34,0 | 7,0 | 29-36-34 % | 30-38 % |
+  | 4 jugadores | 25,3 / 25,2 / 33,1 | 5,0 | 27-24-22-27 % | 21-29 % |
+  Cero bloqueos (ninguna partida sin fin). Objetivo de Javier: 3 jugadores ≈ 28-32, 4 ≤ 38, 2 ≤ 22, p90 (3) < 40. Sale algo corta de
+  media en 3 (los bots ofrecen comercio casi cada turno, que es lo que más pesa en el modelo; los humanos tardarán más en decidir).
+- Cambios respecto al borrador, y por qué:
+  - **Dos dados del barrio** (producen los lugares con cualquiera de los dos números; doble si repiten) en vez de uno: con un d6 cada
+    campamento produce 1 de cada 6 tiradas y la partida duraba 55-70 min. Con dos dados y **2 recursos por campamento de salida**, 25 min.
+  - **Dos jugadores: 3 campamentos de salida y meta 12** (con 2 y meta 10, 30 min; con 3 y meta 10, 15: demasiado corta).
+  - **Casa = 3 puntos** (2 más que el campamento) y cuesta 🍖🦴🎾🎾: con 2 puntos y 5 recursos nadie construía ninguna (0,0 por partida).
+  - **Primera mitad de la mesa (asientos 1 en 3 jugadores; 1 y 2 en 4) con un recurso extra de salida**: en la colocación en serpiente el
+    primero coloca primero y último, y ganaba el 25 % frente al 38 % del segundo; con el extra, 29-36-34.
+  - **Poderes** reequilibrados (en el borrador Marcos ganaba el 76 % y Javi el 77 % en mesas de 2; Elsa el 15-22 %):
+    Marcos: un recurso al azar al completar misión (antes +1 al recibir un recurso nuevo). Javi: croqueta con 😴 solo si el barrio no le
+    dio nada. Elsa: 2×1 con Briska y +1 del que menos tiene cuando sus dados suman 7. Naia: el giro de guion es automático y sin límite
+    (si su tirada no le produce nada, un dado se corrige ±1 para que sí). Aroa: regalo solo en tratos de su turno. Raquel: Briska no le
+    quita y además le trae un recurso del lugar. Miranda: una senda gratis (con dos ganaba el 44-69 %).
+  - **👃 Olfato**: en vez de mirar en secreto la carta de arriba, puedes cambiar una misión por otra del mazo (sin pantalla bloqueante).
+  - **Reloj de turno 60 s** (antes 90).
+- Lo que no cambia: campamento 1 pt (🍖🦴🧶), senda 🪵🎾, misión 3 pt (3-4 recursos + estar allí), 14 misiones con historia e insignia,
+  Briska bloquea un lugar y se come 1 recurso al azar, 3×1 con Briska y 2×1 en la tienda donde acampes, máximos 5/3/12.
+- **Pantalla y cliente** (`Pages/Juegos/Ruta.cshtml`, `js/ruta.js`, `css/ruta.css`; T3-T5): sala (chips de jugadores, elección de personaje con su poder,
+  «listo», mesas con `pintaMesas` de app.js), partida con cabecera de jugadores (puntos, recursos, misiones), banda de turno con reloj (una sola
+  transición CSS, sin bucles), dos dados del barrio con pips en CSS y el dado de Briska, narrador (`ru-relato`), mapa SVG (zonas casa/parque/nieve,
+  42 sendas, 20 lugares con número, recurso y «2×1», anillo y ficha —huella o casa— del dueño, Briska como cabeza de perro SVG), ficha del lugar al
+  tocarlo, mano de 5 recursos, 2 tarjetas de misión («¡Se puede!» cuando toca), barra de acciones (senda / campamento / casa / comerciar / cambiar
+  misión u emoji / pasar) con **modos**: al tocar «Senda» se iluminan las sendas que puedes abrir y tocas una; igual campamento y casa; Briska y la
+  colocación inicial iluminan lugares. Hojas inferiores para comercio (Briska o jugadores, contadores doy/quiero, a quién) y detalle de misión;
+  tarjeta flotante con la historia al completar una misión; final con podio, recuerdos, historia de la partida y victorias del grupo.
+- **Ligereza** (Javier): el CSS del juego va en `wwwroot/css/ruta.css` (solo se carga en esa página, sección `Head`); `ruta.js` mantiene el estado a
+  partir del `estado` inicial y los deltas (`evs` + `sync`), y pinta solo lo que cambia (`pintaLugar(l)`, `pintaSenda(s)`, `pintaMano`…); el mapa se
+  construye una vez. Sin librerías ni imágenes raster. Sonidos con WebAudio (mudo compartido `gl-mudo`) y vibración. Los elementos SVG se ocultan
+  con la clase `ru-oculto` (los SVG no tienen `.hidden`).
+- Pruebas: bots por HTTP (`scratchpad/ruta/bots.py`: partidas enteras de 2, 3 y 4 con reconexión, abandono y reloj) y `rivales.py` (bots que juegan
+  contra un navegador) + capturas Chromium a 360 px en claro y oscuro.
+- **Comercio** (T4): en tu turno, hoja «Comerciar» con dos pestañas. *Con Briska*: eliges qué das (se ve la tasa de cada recurso: 3, o 2 en tu
+  tienda / Elsa) y qué recibes, al momento. *Con los demás*: contadores doy/quiero, a todos o a uno, y «Ofrecer» (30 s). La oferta la ve toda la mesa
+  bajo la banda de turno: los destinatarios aceptan (si tienen lo pedido), dicen que no o hacen **contraoferta** (una sola, que el activo acepta o
+  no); el que ofrece puede retirarla. Una oferta abierta alarga el reloj del turno hasta 40 s. El motor ejecuta siempre el trato desde el activo
+  (`Trato(activo, otro, …)`), también en las contraofertas. Sin límite de tratos por turno; el regalo de Aroa, uno por turno.
+- **Misiones y narrativa** (T5): tarjetas con lugar («📍» si ya llegas) y coste; al tocar, detalle con lo que da; al completar, tarjeta flotante con la
+  historia, el recuerdo (insignia) y el premio (la ven todos; cada uno en su móvil). Los recuerdos se ven en la cabecera de cada jugador y en el podio.
+  El narrador escribe una línea (`ru-relato`) con los dados de Briska (duerme, olfato, se escapa y a quién roba), las misiones y los turnos que pasa el
+  reloj; todo eso y las construcciones forman la **historia de la partida** que sale al final (la guarda el servidor, una línea por hecho).
+- **Arte y sonido** (T6): todo SVG/CSS propio y ligero: lugares como fichas redondas teñidas por recurso con emoji, número y «2×1»; zonas
+  translúcidas (la casa, el parque, la nieve); fichas de huella (campamento) y casa; Briska como cabeza de perro (`#ru-perro`) que se desliza por
+  el mapa con una transición; dados con pips posicionados por variables CSS; tarjeta de Juegos con el mismo perro en SVG. Sonidos WebAudio
+  (dados, monedas, martillo, pasos, ladrido, campanas, victoria/derrota) y vibración; confeti del kit del adviento. Con `prefers-reduced-motion`
+  se apagan las animaciones. Los emojis del mapa salen como cajas en el Chromium de pruebas (sin fuente de emoji): en el móvil se ven bien.
+- **Final y récords** (T7): podio con recuerdos, historia de la partida y victorias del grupo (`Config["ruta:{ids ordenados}"]`, JSON id→victorias).
+  Cada partida se apunta con `Marcas.Apuntar(id, "ruta", victoriasTotales, ganó)`: la Ruta entra en Récords como juego «victorias» (partidas
+  ganadas) y el que gana recibe la **tirada del día** (reto «ganar una partida»); los demás cuentan para el dado de constancia.
+  «Otra partida» devuelve a la sala con los mismos jugadores (misma mesa), personajes y listo de nuevo.
+- **QA** (T8): partidas enteras por HTTP de 2, 3 y 4 bots (reconexión a mitad, abandono con la partida siguiendo, reloj de 60 s pasando el turno,
+  revancha), rivales bot contra el navegador y capturas a 360 px en claro y oscuro de sala, turno, modo senda, comercio con Briska y con
+  jugadores, oferta recibida y contraoferta, Briska en el mapa, misión, final, mesa de 4 y tarjeta de Juegos. Pendiente la prueba en móviles reales.
+- **Tamaños finales** (T9): `js/ruta.js` 40 KB, `css/ruta.css` 16,5 KB (objetivo 15; se deja legible), `Seed/ruta.json` 20 KB (va dentro de la
+  página una sola vez). SSE: «estado» completo ≈ 3,8 KB por jugador solo al conectar; después, lotes de eventos de ≈ 290 B de media
+  (máximo visto 2,4 KB con la mano inicial). Servidor: un `Timer` para todas las mesas, estado en arrays de enteros, sin base de datos hasta el final.

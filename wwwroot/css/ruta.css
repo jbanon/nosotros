@@ -1,0 +1,172 @@
+/* La Ruta de Briska (prefijo ru-; ver js/ruta.js). Solo se carga en /Juegos/Ruta. Variables de color de app.css. */
+.ru-pagina { --ru-cro: #e8b06a; --ru-hue: #cfd8dc; --ru-lan: #e9a3c9; --ru-pal: #b0855b; --ru-pel: #9bd36a; --ru-fondo: #eef3e6; --ru-senda: #c9bfb3; --ru-oro: #fff3c4; --ru-oro-t: #7a5a00; --ru-oro-b: #e8d48a; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema]) .ru-pagina { --ru-fondo: #22302a; --ru-senda: #4a4440; --ru-cro: #b9823f; --ru-hue: #8d9aa1; --ru-lan: #b86f97; --ru-pal: #8a6540; --ru-pel: #6f9f45; --ru-oro: #4a3c12; --ru-oro-t: #ffe08a; --ru-oro-b: #7a6420; }
+  :root:not([data-tema]) .ru-z-nieve { opacity: .14; } }
+.ru-cab .ru-mini { width: 36px; height: 36px; border: 1px solid var(--linea); border-radius: 50%; background: var(--tarjeta); color: var(--tinta); font-size: 1rem; }
+.ru-vacio { text-align: center; padding: 34px 20px; }
+.ru-vacio-ico { font-size: 3rem; display: block; margin-bottom: 10px; }
+.ru-vacio-msg { font-size: 1.2rem; font-weight: 700; margin: 0 0 8px; }
+.ru-cargando { text-align: center; padding: 40px 0; color: var(--suave); }
+.ru-sub { margin: 16px 0 8px; font-size: 1rem; }
+.ru-estado { min-height: 1.3em; margin: 10px 0 4px; font-size: .92rem; color: var(--suave); text-align: center; }
+.ru-reglas { margin-top: 18px; background: var(--tarjeta); border-radius: var(--radio); padding: 10px 14px; }
+.ru-reglas summary { font-weight: 700; cursor: pointer; }
+.ru-reglas ul { margin: 8px 0 4px; padding-left: 18px; font-size: .92rem; line-height: 1.4; }
+.ru-reglas li { margin-bottom: 6px; }
+/* sala */
+.ru-sala-jugs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 4px 0 6px; }
+.ru-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--tarjeta); border: 2px solid var(--c, var(--linea)); font-weight: 700; font-size: .95rem; }
+.ru-chip .ru-punto { width: 12px; height: 12px; border-radius: 50%; background: var(--c, var(--suave)); }
+.ru-chip.listo::after { content: '✓'; color: var(--ok-texto); font-weight: 900; }
+.ru-chip.off { opacity: .5; }
+.ru-pers { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.ru-per { text-align: left; padding: 10px 12px; border-radius: 14px; border: 2px solid var(--linea); background: var(--tarjeta); color: var(--tinta); font: inherit; cursor: pointer; }
+.ru-per b { display: block; font-size: 1rem; }
+.ru-per small { display: block; color: var(--suave); font-size: .8rem; line-height: 1.3; margin-top: 2px; }
+.ru-per.mio { border-color: var(--c); box-shadow: inset 0 0 0 1px var(--c); }
+.ru-per.ocupado { opacity: .45; cursor: default; }
+.ru-per .ru-quien { font-size: .75rem; font-weight: 800; color: var(--c); }
+.ru-listo { margin-top: 14px; }
+.ru-listo.esperando { background: var(--tarjeta); color: var(--tinta); border-color: var(--linea); }
+/* partida: cabecera de jugadores */
+.ru-jugs { display: flex; gap: 6px; margin: 2px 0 8px; }
+.ru-jug { flex: 1; min-width: 0; padding: 6px 6px 5px; border-radius: 12px; background: var(--tarjeta); border-top: 4px solid var(--c); font-size: .8rem; line-height: 1.25; position: relative; transition: transform .2s, box-shadow .2s; }
+.ru-jug b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .85rem; }
+.ru-jug .ru-pts { font-weight: 900; font-size: 1.05rem; }
+.ru-jug small { color: var(--suave); }
+.ru-jug.activo { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--c); }
+.ru-jug.off { opacity: .55; }
+.ru-jug.off::after, .ru-jug.fuera::after { content: '📡'; position: absolute; right: 4px; top: 2px; font-size: .75rem; }
+.ru-jug.fuera::after { content: '🚪'; }
+.ru-jug-rec { display: block; font-size: .8rem; letter-spacing: 1px; line-height: 1.3; }
+.ru-jug.yo b::after { content: ' (tú)'; font-weight: 400; color: var(--suave); }
+/* turno y reloj */
+.ru-turno { position: relative; overflow: hidden; background: var(--tarjeta); border-radius: 12px; padding: 9px 12px; margin-bottom: 8px; font-size: .95rem; }
+.ru-turno p { margin: 0; position: relative; }
+.ru-turno.mio { background: var(--acento-claro); font-weight: 700; }
+.ru-reloj { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--acento); transform-origin: left; opacity: .7; }
+/* dados */
+.ru-dados { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 2px 0 8px; min-height: 46px; flex-wrap: wrap; }
+.ru-dado { width: 42px; height: 42px; border-radius: 10px; background: #fff; border: 2px solid #ddd; box-shadow: 0 2px 0 #bbb; position: relative; }
+.ru-dado i { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #333; left: calc(var(--x) * 12px + 5px); top: calc(var(--y) * 12px + 5px); }
+.ru-dado.briska { background: #fde7df; border-color: #e9b8a8; font-size: 1.5rem; display: grid; place-items: center; }
+.ru-dado.gira { animation: ru-gira .7s ease-out; }
+@keyframes ru-gira { 0% { transform: rotate(0) scale(.6); } 60% { transform: rotate(380deg) scale(1.15); } 100% { transform: rotate(360deg) scale(1); } }
+.ru-prod { font-weight: 800; font-size: .95rem; padding: 4px 10px; border-radius: 999px; background: var(--acento-claro); color: var(--acento-texto); animation: ru-aparece .4s ease-out; }
+.ru-prod.nada { background: transparent; color: var(--suave); font-weight: 600; }
+/* mapa */
+.ru-mapa-wrap { background: var(--ru-fondo); border-radius: var(--radio); padding: 4px; margin-bottom: 8px; touch-action: manipulation; }
+#ru-mapa { display: block; width: 100%; height: auto; }
+.ru-z-casa { fill: var(--ru-cro); opacity: .18; } .ru-z-parque { fill: var(--ru-pel); opacity: .25; } .ru-z-nieve { fill: #fff; opacity: .45; }
+.ru-z-txt { font-size: 9px; font-weight: 800; fill: var(--tinta); opacity: .5; text-transform: uppercase; letter-spacing: 1px; text-anchor: middle; }
+.ru-s { stroke: var(--ru-senda); stroke-width: 3; stroke-dasharray: 4 5; stroke-linecap: round; fill: none; }
+.ru-s.de { stroke-dasharray: none; stroke-width: 5; }
+.ru-s.puede { stroke: var(--acento); stroke-width: 7; stroke-dasharray: 6 6; animation: ru-anda 1.2s linear infinite; }
+.ru-s-toca { stroke: transparent; stroke-width: 22; fill: none; cursor: pointer; }
+@keyframes ru-anda { to { stroke-dashoffset: -24; } }
+.ru-oculto { display: none; }
+.ru-l { cursor: pointer; }
+.ru-l-fondo { fill: var(--tarjeta); stroke: var(--tinta); stroke-width: 1.6; }
+.ru-l[data-r="0"] .ru-l-fondo { fill: var(--ru-cro); } .ru-l[data-r="1"] .ru-l-fondo { fill: var(--ru-hue); } .ru-l[data-r="2"] .ru-l-fondo { fill: var(--ru-lan); } .ru-l[data-r="3"] .ru-l-fondo { fill: var(--ru-pal); } .ru-l[data-r="4"] .ru-l-fondo { fill: var(--ru-pel); }
+.ru-l-emoji { font-size: 17px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.ru-l-num circle { fill: var(--tinta); }
+.ru-l-num text { fill: var(--crema); font-size: 9.5px; font-weight: 900; text-anchor: middle; }
+.ru-l-anillo { fill: none; stroke: var(--c); stroke-width: 4; }
+.ru-l-ficha { fill: var(--c); stroke: var(--tinta); stroke-width: 1; }
+.ru-l-tienda { font-size: 8px; font-weight: 900; fill: var(--tinta); text-anchor: middle; }
+.ru-l.puede .ru-l-fondo { stroke: var(--acento); stroke-width: 3.5; animation: ru-late 1s ease-in-out infinite; }
+.ru-l.sel .ru-l-fondo { stroke-width: 3.5; stroke: var(--acento-texto); }
+.ru-l.sombra { opacity: .55; }
+@keyframes ru-late { 50% { stroke-width: 6; } }
+.ru-briska { transition: transform .9s cubic-bezier(.4, 1.4, .5, 1); }
+.ru-briska .ru-perro { fill: #3a2e2a; stroke: var(--crema); stroke-width: 1.2; }
+.ru-briska.anda .ru-perro { animation: ru-trote .5s ease-in-out 2; }
+@keyframes ru-trote { 50% { translate: 0 -4px; } }
+.ru-info { background: var(--tarjeta); border-radius: 12px; padding: 8px 12px; font-size: .9rem; margin-bottom: 8px; display: flex; gap: 10px; align-items: center; animation: ru-aparece .25s ease-out; }
+.ru-info .ru-info-e { font-size: 1.6rem; }
+.ru-info b { display: block; }
+.ru-info small { color: var(--suave); }
+@keyframes ru-aparece { from { opacity: 0; translate: 0 6px; } }
+/* mano */
+.ru-mano { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 8px; }
+.ru-rec span { display: block; font-size: 1.25rem; line-height: 1.2; }
+.ru-rec { background: var(--tarjeta); border-radius: 12px; padding: 6px 2px 4px; text-align: center; border-bottom: 3px solid var(--rc); position: relative; }
+.ru-rec b { font-size: 1.1rem; display: inline-block; }
+.ru-rec.mas b { animation: ru-pop .5s ease-out; }
+.ru-rec.menos b { animation: ru-pop .5s ease-out; color: var(--mal-texto); }
+@keyframes ru-pop { 40% { transform: scale(1.5); } }
+/* misiones */
+.ru-misiones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.ru-mis { text-align: left; background: var(--tarjeta); border: 2px solid var(--linea); border-radius: 14px; padding: 8px 10px; color: var(--tinta); font: inherit; cursor: pointer; position: relative; }
+.ru-mis b { display: block; font-size: .9rem; line-height: 1.2; }
+.ru-mis small { display: block; color: var(--suave); font-size: .78rem; margin-top: 3px; }
+.ru-mis .ru-coste { display: block; margin-top: 4px; font-size: .95rem; letter-spacing: 1px; }
+.ru-mis.lista { border-color: var(--ok); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ok) 35%, transparent); }
+.ru-mis.lista::after { content: '¡Se puede!'; position: absolute; right: 8px; top: -10px; background: var(--ok); color: #fff; font-size: .7rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+.ru-mis.aqui small::before { content: '📍 '; }
+.ru-mis.vacia { border-style: dashed; color: var(--suave); text-align: center; }
+/* acciones */
+.ru-acciones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+.ru-acc { min-height: 50px; border-radius: 12px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--tinta); font: inherit; font-weight: 700; font-size: .85rem; line-height: 1.15; padding: 4px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.ru-acc small { font-weight: 600; font-size: .72rem; color: var(--suave); letter-spacing: .5px; }
+.ru-acc:disabled { opacity: .4; cursor: default; }
+.ru-acc.on { background: var(--acento); color: #fff; border-color: var(--acento); }
+.ru-acc.on small { color: #ffe; }
+.ru-acc.pasar { background: var(--acento-claro); color: var(--acento-texto); border-color: transparent; }
+.ru-acc.olfato { background: var(--ru-oro); color: var(--ru-oro-t); border-color: var(--ru-oro-b); }
+.ru-acc.ancho { grid-column: 1 / -1; }
+/* avisos flotantes */
+.ru-frase { position: fixed; z-index: 30; left: 50%; bottom: calc(var(--nav-alto) + env(safe-area-inset-bottom) + 14px); transform: translateX(-50%); max-width: 92vw; background: var(--tinta); color: var(--crema); padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: .92rem; animation: ru-aparece .25s ease-out; pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ru-frase.mal { background: var(--mal); color: #fff; }
+.ru-relato { margin: 0 0 8px; padding: 6px 10px; border-left: 3px solid var(--acento); background: var(--tarjeta); border-radius: 0 10px 10px 0; font-size: .88rem; font-style: italic; color: var(--suave); }
+.ru-relato.nuevo { animation: ru-aparece .4s ease-out; color: var(--tinta); }
+/* oferta en curso */
+.ru-oferta { background: var(--ru-oro); color: var(--ru-oro-t); border: 2px solid var(--ru-oro-b); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; font-size: .92rem; animation: ru-aparece .3s ease-out; }
+.ru-oferta b { font-size: 1rem; }
+.ru-oferta .fila { gap: 8px; margin-top: 8px; }
+.ru-oferta .btn { flex: 1; min-height: 42px; }
+/* capa (misión, final) y hoja (comercio, detalle) */
+.ru-capa { position: fixed; inset: 0; z-index: 40; background: rgba(20, 12, 8, .55); display: flex; align-items: center; justify-content: center; padding: 16px; animation: ru-fundido .25s ease-out; }
+@keyframes ru-fundido { from { opacity: 0; } }
+.ru-tarj { background: var(--tarjeta); color: var(--tinta); border-radius: 22px; padding: 22px 20px; max-width: 420px; width: 100%; max-height: 88dvh; overflow: auto; box-shadow: 0 20px 60px rgb(0 0 0 / .35); animation: ru-salta .4s cubic-bezier(.3, 1.4, .5, 1); text-align: center; }
+@keyframes ru-salta { from { transform: scale(.7); opacity: 0; } }
+.ru-tarj .ru-grande { font-size: 3.2rem; line-height: 1; margin-bottom: 6px; }
+.ru-tarj h2 { margin-bottom: 4px; }
+.ru-tarj .ru-texto { text-align: left; line-height: 1.45; margin: 10px 0 14px; font-size: .97rem; }
+.ru-tarj .ru-insignia { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--ru-oro); color: var(--ru-oro-t); font-weight: 800; font-size: .9rem; border: 2px solid var(--ru-oro-b); }
+.ru-tarj .btn { margin-top: 12px; }
+.ru-hoja { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; background: var(--tarjeta); color: var(--tinta); border-radius: 22px 22px 0 0; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 40px rgb(0 0 0 / .25); max-height: 80dvh; overflow: auto; animation: ru-sube .3s ease-out; max-width: 640px; margin: 0 auto; }
+@keyframes ru-sube { from { transform: translateY(40px); opacity: 0; } }
+.ru-hoja h3 { margin: 0 0 8px; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; }
+.ru-hoja h3 button { border: 0; background: var(--acento-claro); color: var(--acento-texto); border-radius: 50%; width: 32px; height: 32px; font-size: 1.1rem; }
+.ru-hoja p { margin: 6px 0; font-size: .92rem; }
+.ru-hoja .btn { width: 100%; margin-top: 10px; }
+.ru-hoja .fila { gap: 8px; }
+.ru-hoja .fila .btn { flex: 1; margin-top: 10px; }
+/* comercio: contadores por recurso */
+.ru-cont { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin: 6px 0; }
+.ru-cont > div { min-width: 0; background: var(--crema); border-radius: 12px; padding: 4px 2px; text-align: center; border-bottom: 3px solid var(--rc); }
+.ru-cont span { display: block; font-size: 1.2rem; }
+.ru-cont b { display: block; font-size: 1.1rem; min-height: 1.3em; }
+.ru-cont button { width: 100%; border: 0; background: var(--tarjeta); color: var(--tinta); border-radius: 8px; font-size: .95rem; font-weight: 800; height: 30px; margin-top: 3px; padding: 0; }
+.ru-cont button:disabled { opacity: .3; }
+.ru-cont small { color: var(--suave); font-size: .68rem; display: block; white-space: nowrap; overflow: hidden; }
+.ru-cont > div.on { outline: 2px solid var(--acento); }
+.ru-dest { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+.ru-dest button { flex: 1; min-height: 38px; border-radius: 10px; border: 2px solid var(--c, var(--linea)); background: var(--tarjeta); color: var(--tinta); font: inherit; font-weight: 700; font-size: .9rem; }
+.ru-dest button.on { background: var(--c, var(--acento)); color: #fff; }
+.ru-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+.ru-tabs button { flex: 1; min-height: 38px; border-radius: 10px; border: 1px solid var(--linea); background: var(--crema); color: var(--tinta); font: inherit; font-weight: 700; }
+.ru-tabs button.on { background: var(--acento); color: #fff; border-color: var(--acento); }
+/* final */
+.ru-podio { display: flex; align-items: flex-end; justify-content: center; gap: 8px; margin: 10px 0 14px; }
+.ru-podio > div { flex: 1; max-width: 110px; background: var(--crema); border-radius: 12px 12px 0 0; padding: 8px 4px 6px; border-top: 5px solid var(--c); font-size: .85rem; }
+.ru-podio b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ru-podio .ru-medalla { font-size: 1.6rem; display: block; }
+.ru-podio .p1 { min-height: 96px; } .ru-podio .p2 { min-height: 78px; } .ru-podio .p3 { min-height: 64px; }
+.ru-recuerdos { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 4px; }
+.ru-recuerdos span { font-size: 1.1rem; }
+.ru-historia { text-align: left; font-size: .85rem; line-height: 1.4; max-height: 30dvh; overflow: auto; margin: 10px 0; padding: 8px 10px; background: var(--crema); border-radius: 12px; }
+.ru-historia p { margin: 0 0 6px; }
+.ru-hist-grupo { font-size: .85rem; color: var(--suave); margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) { .ru-s.puede, .ru-l.puede .ru-l-fondo, .ru-dado.gira, .ru-briska.anda .ru-perro { animation: none; } .ru-briska { transition: none; } }

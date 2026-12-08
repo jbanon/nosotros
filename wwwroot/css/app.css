@@ -1038,6 +1038,7 @@ html.con-cine, html.con-cine body { overflow: hidden; }
 .dl-cuenta.late { animation: dl-late .7s ease-out; }
 @keyframes dl-late { from { transform: scale(1.8); opacity: 0; } 30% { opacity: 1; } }
 .jg-duelo .jg-vista { background: linear-gradient(160deg, #7a2f24, #b05540); font-size: 2.6rem; }
+.jg-ruta .jg-vista { background: linear-gradient(160deg, #3f6b3a, #8fbf5a); }
 .jg-badge { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 99px; background: var(--acento); color: #fff; font-size: .72rem; font-family: 'Nunito', system-ui, sans-serif; vertical-align: middle; animation: cf-late 1.2s ease-in-out infinite; }
 /* Crucigrama compartido: lo del otro en violeta */
 .cr-otro { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 99px; background: color-mix(in srgb, var(--otro) 16%, var(--tarjeta)); color: var(--otro); font-weight: 800; animation: cr-latido 2.4s ease-in-out infinite; }

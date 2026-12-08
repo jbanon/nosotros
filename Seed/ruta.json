@@ -1,0 +1,948 @@
+{
+ "nombre": "La Ruta de Briska",
+ "recursos": [
+  {
+   "id": "croquetas",
+   "nombre": "Croquetas",
+   "emoji": "🍖",
+   "plural": "croquetas"
+  },
+  {
+   "id": "huesos",
+   "nombre": "Huesos",
+   "emoji": "🦴",
+   "plural": "huesos"
+  },
+  {
+   "id": "lana",
+   "nombre": "Lana",
+   "emoji": "🧶",
+   "plural": "ovillos"
+  },
+  {
+   "id": "palos",
+   "nombre": "Palos",
+   "emoji": "🪵",
+   "plural": "palos"
+  },
+  {
+   "id": "pelotas",
+   "nombre": "Pelotas",
+   "emoji": "🎾",
+   "plural": "pelotas"
+  }
+ ],
+ "lugares": [
+  {
+   "id": "nieve",
+   "nombre": "La pista de nieve",
+   "emoji": "⛷️",
+   "recurso": "lana",
+   "numero": 3,
+   "x": 48,
+   "y": 42,
+   "tienda": false,
+   "vecinos": [
+    "cole",
+    "lanas",
+    "panaderia"
+   ]
+  },
+  {
+   "id": "cole",
+   "nombre": "El cole",
+   "emoji": "🏫",
+   "recurso": "pelotas",
+   "numero": 6,
+   "x": 165,
+   "y": 40,
+   "tienda": false,
+   "vecinos": [
+    "balcon",
+    "deportes",
+    "nieve",
+    "pabellon",
+    "panaderia"
+   ]
+  },
+  {
+   "id": "pabellon",
+   "nombre": "El pabellón",
+   "emoji": "🏀",
+   "recurso": "pelotas",
+   "numero": 2,
+   "x": 300,
+   "y": 45,
+   "tienda": false,
+   "vecinos": [
+    "cole",
+    "deportes",
+    "fuente"
+   ]
+  },
+  {
+   "id": "deportes",
+   "nombre": "La tienda de deportes",
+   "emoji": "👟",
+   "recurso": "pelotas",
+   "numero": 1,
+   "x": 238,
+   "y": 112,
+   "tienda": true,
+   "vecinos": [
+    "arboleda",
+    "balcon",
+    "cole",
+    "fuente",
+    "pabellon"
+   ]
+  },
+  {
+   "id": "panaderia",
+   "nombre": "La panadería de los croissants",
+   "emoji": "🥐",
+   "recurso": "croquetas",
+   "numero": 2,
+   "x": 98,
+   "y": 112,
+   "tienda": true,
+   "vecinos": [
+    "balcon",
+    "cocina",
+    "cole",
+    "lanas",
+    "nieve"
+   ]
+  },
+  {
+   "id": "lanas",
+   "nombre": "La tienda de lanas",
+   "emoji": "🧶",
+   "recurso": "lana",
+   "numero": 6,
+   "x": 40,
+   "y": 180,
+   "tienda": true,
+   "vecinos": [
+    "cocina",
+    "despensa",
+    "nieve",
+    "panaderia"
+   ]
+  },
+  {
+   "id": "balcon",
+   "nombre": "El balcón",
+   "emoji": "🪴",
+   "recurso": "palos",
+   "numero": 3,
+   "x": 160,
+   "y": 152,
+   "tienda": false,
+   "vecinos": [
+    "cocina",
+    "cole",
+    "deportes",
+    "panaderia",
+    "sofa"
+   ]
+  },
+  {
+   "id": "cocina",
+   "nombre": "La cocina",
+   "emoji": "🍳",
+   "recurso": "croquetas",
+   "numero": 5,
+   "x": 98,
+   "y": 222,
+   "tienda": false,
+   "vecinos": [
+    "balcon",
+    "bano",
+    "lanas",
+    "panaderia",
+    "sofa"
+   ]
+  },
+  {
+   "id": "sofa",
+   "nombre": "El sofá del salón",
+   "emoji": "🛋️",
+   "recurso": "lana",
+   "numero": 1,
+   "x": 178,
+   "y": 228,
+   "tienda": false,
+   "vecinos": [
+    "arboleda",
+    "balcon",
+    "bano",
+    "cocina",
+    "jardin"
+   ]
+  },
+  {
+   "id": "bano",
+   "nombre": "El baño de Bripulgosa",
+   "emoji": "🛁",
+   "recurso": "lana",
+   "numero": 2,
+   "x": 118,
+   "y": 298,
+   "tienda": false,
+   "vecinos": [
+    "bricolaje",
+    "coche",
+    "cocina",
+    "despensa",
+    "sofa"
+   ]
+  },
+  {
+   "id": "despensa",
+   "nombre": "La despensa",
+   "emoji": "🥫",
+   "recurso": "croquetas",
+   "numero": 4,
+   "x": 42,
+   "y": 252,
+   "tienda": false,
+   "vecinos": [
+    "bano",
+    "coche",
+    "lanas"
+   ]
+  },
+  {
+   "id": "jardin",
+   "nombre": "El jardín",
+   "emoji": "🌳",
+   "recurso": "palos",
+   "numero": 4,
+   "x": 212,
+   "y": 306,
+   "tienda": false,
+   "vecinos": [
+    "bricolaje",
+    "carniceria",
+    "caseta",
+    "sofa"
+   ]
+  },
+  {
+   "id": "caseta",
+   "nombre": "La caseta de Briska",
+   "emoji": "🐾",
+   "recurso": "huesos",
+   "numero": 1,
+   "x": 276,
+   "y": 262,
+   "tienda": false,
+   "vecinos": [
+    "arboleda",
+    "carniceria",
+    "jardin",
+    "pipican",
+    "veterinario"
+   ]
+  },
+  {
+   "id": "coche",
+   "nombre": "El coche con olor",
+   "emoji": "🚗",
+   "recurso": "croquetas",
+   "numero": 1,
+   "x": 52,
+   "y": 345,
+   "tienda": false,
+   "vecinos": [
+    "bano",
+    "bricolaje",
+    "despensa"
+   ]
+  },
+  {
+   "id": "bricolaje",
+   "nombre": "La tienda de bricolaje",
+   "emoji": "🔨",
+   "recurso": "palos",
+   "numero": 5,
+   "x": 150,
+   "y": 375,
+   "tienda": true,
+   "vecinos": [
+    "bano",
+    "carniceria",
+    "coche",
+    "jardin"
+   ]
+  },
+  {
+   "id": "carniceria",
+   "nombre": "La carnicería",
+   "emoji": "🥩",
+   "recurso": "huesos",
+   "numero": 2,
+   "x": 262,
+   "y": 385,
+   "tienda": false,
+   "vecinos": [
+    "bricolaje",
+    "caseta",
+    "jardin",
+    "veterinario"
+   ]
+  },
+  {
+   "id": "veterinario",
+   "nombre": "El veterinario",
+   "emoji": "🩺",
+   "recurso": "huesos",
+   "numero": 3,
+   "x": 330,
+   "y": 335,
+   "tienda": true,
+   "vecinos": [
+    "carniceria",
+    "caseta",
+    "pipican"
+   ]
+  },
+  {
+   "id": "pipican",
+   "nombre": "El pipicán del parque",
+   "emoji": "🐕",
+   "recurso": "huesos",
+   "numero": 4,
+   "x": 322,
+   "y": 200,
+   "tienda": false,
+   "vecinos": [
+    "arboleda",
+    "caseta",
+    "fuente",
+    "veterinario"
+   ]
+  },
+  {
+   "id": "fuente",
+   "nombre": "La fuente del parque",
+   "emoji": "⛲",
+   "recurso": "pelotas",
+   "numero": 5,
+   "x": 322,
+   "y": 122,
+   "tienda": false,
+   "vecinos": [
+    "arboleda",
+    "deportes",
+    "pabellon",
+    "pipican"
+   ]
+  },
+  {
+   "id": "arboleda",
+   "nombre": "La arboleda del parque",
+   "emoji": "🌲",
+   "recurso": "palos",
+   "numero": 6,
+   "x": 262,
+   "y": 188,
+   "tienda": false,
+   "vecinos": [
+    "caseta",
+    "deportes",
+    "fuente",
+    "pipican",
+    "sofa"
+   ]
+  }
+ ],
+ "sendas": [
+  [
+   "nieve",
+   "cole"
+  ],
+  [
+   "nieve",
+   "panaderia"
+  ],
+  [
+   "nieve",
+   "lanas"
+  ],
+  [
+   "cole",
+   "pabellon"
+  ],
+  [
+   "cole",
+   "panaderia"
+  ],
+  [
+   "cole",
+   "deportes"
+  ],
+  [
+   "cole",
+   "balcon"
+  ],
+  [
+   "pabellon",
+   "deportes"
+  ],
+  [
+   "pabellon",
+   "fuente"
+  ],
+  [
+   "deportes",
+   "fuente"
+  ],
+  [
+   "deportes",
+   "arboleda"
+  ],
+  [
+   "deportes",
+   "balcon"
+  ],
+  [
+   "panaderia",
+   "balcon"
+  ],
+  [
+   "panaderia",
+   "cocina"
+  ],
+  [
+   "panaderia",
+   "lanas"
+  ],
+  [
+   "lanas",
+   "cocina"
+  ],
+  [
+   "lanas",
+   "despensa"
+  ],
+  [
+   "balcon",
+   "cocina"
+  ],
+  [
+   "balcon",
+   "sofa"
+  ],
+  [
+   "cocina",
+   "sofa"
+  ],
+  [
+   "cocina",
+   "bano"
+  ],
+  [
+   "sofa",
+   "bano"
+  ],
+  [
+   "sofa",
+   "jardin"
+  ],
+  [
+   "sofa",
+   "arboleda"
+  ],
+  [
+   "bano",
+   "despensa"
+  ],
+  [
+   "bano",
+   "coche"
+  ],
+  [
+   "bano",
+   "bricolaje"
+  ],
+  [
+   "despensa",
+   "coche"
+  ],
+  [
+   "jardin",
+   "caseta"
+  ],
+  [
+   "jardin",
+   "bricolaje"
+  ],
+  [
+   "jardin",
+   "carniceria"
+  ],
+  [
+   "caseta",
+   "arboleda"
+  ],
+  [
+   "caseta",
+   "pipican"
+  ],
+  [
+   "caseta",
+   "veterinario"
+  ],
+  [
+   "caseta",
+   "carniceria"
+  ],
+  [
+   "coche",
+   "bricolaje"
+  ],
+  [
+   "bricolaje",
+   "carniceria"
+  ],
+  [
+   "carniceria",
+   "veterinario"
+  ],
+  [
+   "veterinario",
+   "pipican"
+  ],
+  [
+   "pipican",
+   "arboleda"
+  ],
+  [
+   "pipican",
+   "fuente"
+  ],
+  [
+   "arboleda",
+   "fuente"
+  ]
+ ],
+ "misiones": [
+  {
+   "id": "guante",
+   "titulo": "El guante de la nieve",
+   "emoji": "🧤",
+   "lugar": "nieve",
+   "coste": {
+    "lana": 2,
+    "palos": 1
+   },
+   "premio": {
+    "tipo": "recurso",
+    "recurso": "lana"
+   },
+   "insignia": "Guante izquierdo",
+   "texto": "Marcos tiene el viaje de la nieve a la vuelta de la esquina y ha prometido probarlo todo: esquí, trineo, snow y hasta la sopa del albergue. Falta un guante. El izquierdo. Aparece en el baño, húmedo, oliendo a champú y con un hilo de música dentro: Aroa lo usaba de micrófono. Caso cerrado y guante al sol."
+  },
+  {
+   "id": "pelicula",
+   "titulo": "La película inventada",
+   "emoji": "🎬",
+   "lugar": "panaderia",
+   "coste": {
+    "croquetas": 2,
+    "pelotas": 1
+   },
+   "premio": {
+    "tipo": "olfato"
+   },
+   "insignia": "Claqueta",
+   "texto": "Para explicar un 3 en Francés, Naia no dio una excusa: dio una película entera, «Le Capitaine Croissant et la Mer de Fromage». Protagonista, giro de guion y un final que era lo único verdadero de todo: «Continuará…», porque la recuperación es en enero. La panadería ya tiene el póster."
+  },
+  {
+   "id": "cifras",
+   "titulo": "La máquina de cifras",
+   "emoji": "🧮",
+   "lugar": "cole",
+   "coste": {
+    "huesos": 2,
+    "pelotas": 1
+   },
+   "premio": {
+    "tipo": "recurso",
+    "recurso": "pelotas"
+   },
+   "insignia": "Calculadora",
+   "texto": "Elsa ha ganado cuatro Duelos de Cifras seguidos. Cuatro. Clavados. Los perdedores juraron desde el sofá, la cama, el coche y la cocina que no había sido justo, y una excusa ha hecho fortuna en casa: «la estaba dejando ganar». Elsa lo apunta todo para enmarcarlo junto a sus notas."
+  },
+  {
+   "id": "ensayo",
+   "titulo": "El ensayo secreto",
+   "emoji": "💃",
+   "lugar": "balcon",
+   "coste": {
+    "huesos": 1,
+    "lana": 1,
+    "pelotas": 1
+   },
+   "premio": {
+    "tipo": "senda"
+   },
+   "insignia": "Guerrera en acción",
+   "texto": "Aroa tiene amigas nuevas y una coreografía secreta para el recreo del lunes. Secretísima. Pues alguien la grabó ensayando en el salón y el vídeo salió en el grupo de la familia como «Guerrera en acción», grabado desde abajo y temblando de la risa: la tablet de Miranda. Marcos, mientras, pasaba frío en el balcón con el reloj."
+  },
+  {
+   "id": "olor",
+   "titulo": "El olor del coche",
+   "emoji": "🌬️",
+   "lugar": "coche",
+   "coste": {
+    "croquetas": 2,
+    "palos": 1
+   },
+   "premio": {
+    "tipo": "briska"
+   },
+   "insignia": "Ambientador",
+   "texto": "Camino del cole apareció un olor. Un olor con personalidad. Miranda levantó la mano al instante: «¡He sido yo!», con orgullo de artista. Pero Javi, que es muy de pruebas, siguió la pista: el olor venía del asiento donde alguien había desayunado las croquetas de ayer. Cuatro."
+  },
+  {
+   "id": "jamon",
+   "titulo": "El jamón que encogió",
+   "emoji": "🥓",
+   "lugar": "cocina",
+   "coste": {
+    "croquetas": 1,
+    "lana": 1,
+    "palos": 1
+   },
+   "premio": {
+    "tipo": "recurso",
+    "recurso": "croquetas"
+   },
+   "insignia": "Loncha fantasma",
+   "texto": "El jamón de Navidad apareció con cuatro lonchas menos, y eso que Raquel lo pesa cada noche (sí, lo pesa). La báscula marcó el cambio justo después de la merienda, cuando Javi buscaba un cargador por la cocina. Él dice que las lonchas se le pegaron al cable. Briska, que solo «pasaba por aquí», se fue silbando."
+  },
+  {
+   "id": "pipican",
+   "titulo": "La reunión del pipicán",
+   "emoji": "🐕",
+   "lugar": "pipican",
+   "coste": {
+    "huesos": 2,
+    "lana": 1
+   },
+   "premio": {
+    "tipo": "recurso",
+    "recurso": "huesos"
+   },
+   "insignia": "Presidenta del pipicán",
+   "texto": "Briska entra en el pipicán como quien entra en su oficina: saluda a todos con la nariz, pasa revista a los bebederos y se sienta a presidir. A la salida, Javi la llama tres veces; ella termina la reunión primero. Luego vuelve, eso sí, moviendo el rabo y con la agenda llena."
+  },
+  {
+   "id": "champu",
+   "titulo": "Bripulgosa y el champú",
+   "emoji": "🫧",
+   "lugar": "bano",
+   "coste": {
+    "huesos": 1,
+    "lana": 2
+   },
+   "premio": {
+    "tipo": "senda"
+   },
+   "insignia": "Burbuja de Bripulgosa",
+   "texto": "Sábado, día de baño. Briska lo sospecha desde que oye el grifo; Bripulgosa, la pulga más lista de la casa, ya ha hecho la maleta. Medio bote de gel de Miranda «para que huela a fiesta», barquitos de papel de Aroa y Elsa contando patitos. El champú antipulgas, por supuesto, ni en pintura."
+  },
+  {
+   "id": "seises",
+   "titulo": "Los tres seises",
+   "emoji": "🎲",
+   "lugar": "despensa",
+   "coste": {
+    "croquetas": 2,
+    "huesos": 1
+   },
+   "premio": {
+    "tipo": "recurso",
+    "recurso": "croquetas"
+   },
+   "insignia": "Tres seises",
+   "texto": "El dado de la BriskaFama sacó tres seises en una misma tarde, en tres móviles distintos: tres Briskas nuevas de golpe. Las probabilidades dicen que eso no pasa; Briska dice que de probabilidades no sabe, pero que invita a croquetas quien sacó a la chef. La despensa se abrió sola."
+  },
+  {
+   "id": "pelota",
+   "titulo": "La pelota del pabellón",
+   "emoji": "🏀",
+   "lugar": "pabellon",
+   "coste": {
+    "palos": 1,
+    "pelotas": 2
+   },
+   "premio": {
+    "tipo": "recurso",
+    "recurso": "pelotas"
+   },
+   "insignia": "Pelota robada",
+   "texto": "Briska se coló en el pabellón en mitad del partido, atrapó la pelota al primer bote y salió por la puerta grande con medio pabellón detrás. La pelota sigue sin aparecer. El marcador, también. Ella, desde entonces, entra por la puerta pequeña."
+  },
+  {
+   "id": "fuente",
+   "titulo": "La vuelta a la fuente",
+   "emoji": "⏱️",
+   "lugar": "fuente",
+   "coste": {
+    "huesos": 1,
+    "palos": 1,
+    "pelotas": 1
+   },
+   "premio": {
+    "tipo": "recurso",
+    "recurso": "huesos"
+   },
+   "insignia": "Cronómetro",
+   "texto": "Elsa saca a Briska con cronómetro: vueltas a la fuente, que es lo único redondo del parque. Briska corre las dos primeras, se sienta en la tercera y mira el agua con cara de haber ganado igual. Elsa apunta el tiempo. Mejor marca personal: la de Elsa."
+  },
+  {
+   "id": "cacas",
+   "titulo": "La esquina de las cacas",
+   "emoji": "💩",
+   "lugar": "jardin",
+   "coste": {
+    "huesos": 1,
+    "palos": 2
+   },
+   "premio": {
+    "tipo": "recurso",
+    "recurso": "palos"
+   },
+   "insignia": "Pala de oro",
+   "texto": "El jardín tiene una esquina que Briska considera suya, con normas propias y horario de visita. Quien le toca recogerla lo hace con la dignidad de quien recoge un tesoro. Hoy, a cambio de dos palos y un hueso, la esquina vuelve a ser jardín. Hasta mañana."
+  },
+  {
+   "id": "mil",
+   "titulo": "La partida 1000",
+   "emoji": "🏆",
+   "lugar": "sofa",
+   "coste": {
+    "croquetas": 1,
+    "huesos": 1,
+    "lana": 1,
+    "palos": 1
+   },
+   "premio": {
+    "tipo": "olfato"
+   },
+   "insignia": "Partida 1000",
+   "texto": "El contador de la app pasó de las mil partidas: cifras, ping pong, flotas hundidas, pulgas saltarinas y dados. La número 1000 tenía premio: elegir la película del viernes. Quien la jugó ya ha avisado de que será francesa, subtitulada y de tres horas. El sofá, preparado."
+  },
+  {
+   "id": "anonima",
+   "titulo": "La respuesta anónima",
+   "emoji": "🎤",
+   "lugar": "sofa",
+   "coste": {
+    "lana": 2,
+    "pelotas": 1
+   },
+   "premio": {
+    "tipo": "recurso",
+    "recurso": "lana"
+   },
+   "insignia": "Micrófono",
+   "texto": "En la Gran Fiesta de Briska, en «¿Quién ha dicho qué?», apareció una respuesta tan buena que nadie supo de quién era: «Mi superpoder sería que Briska hablara, pero solo para chivarse de los demás». La escribió Naia, desde el suelo, con cara de inocente y Briska al lado moviendo el rabo: se lo tomó como un cumplido."
+  }
+ ],
+ "personajes": [
+  {
+   "id": "elsa",
+   "nombre": "Elsa",
+   "emoji": "🧮",
+   "rol": "Elsa",
+   "color": "#f5a524",
+   "poder": "cifras",
+   "poderNombre": "Máquina de cifras",
+   "poderDesc": "Comercia con Briska a 2×1 en todas partes y, cuando sus dos dados suman 7, le cae un recurso de los que menos tiene."
+  },
+  {
+   "id": "marcos",
+   "nombre": "Marcos",
+   "emoji": "🍴",
+   "rol": "Marcos",
+   "color": "#ff7a45",
+   "poder": "probar",
+   "poderNombre": "Probarlo todo",
+   "poderDesc": "Al completar una misión prueba algo más: un recurso extra al azar."
+  },
+  {
+   "id": "naia",
+   "nombre": "Naia",
+   "emoji": "🎬",
+   "rol": "Naia",
+   "color": "#1fb5c9",
+   "poder": "guion",
+   "poderNombre": "Giro de guion",
+   "poderDesc": "Si su tirada no le produce nada, un dado se corrige ±1 para que sí: giro de guion."
+  },
+  {
+   "id": "miranda",
+   "nombre": "Miranda",
+   "emoji": "⚡",
+   "rol": "Miranda",
+   "color": "#2fbf71",
+   "poder": "intrepida",
+   "poderNombre": "Intrépida",
+   "poderDesc": "Una vez por partida abre una senda gratis."
+  },
+  {
+   "id": "aroa",
+   "nombre": "Aroa",
+   "emoji": "💃",
+   "rol": "Aroa",
+   "color": "#a26bff",
+   "poder": "amigas",
+   "poderNombre": "Nuevas amigas",
+   "poderDesc": "En su turno, al cerrar un trato con otro jugador, se lleva un recurso más de regalo (uno por turno)."
+  },
+  {
+   "id": "raquel",
+   "nombre": "Raquel",
+   "emoji": "💗",
+   "rol": "Raquel",
+   "color": "#ff5d8f",
+   "poder": "corazon",
+   "poderNombre": "El corazón de la casa",
+   "poderDesc": "Briska nunca le quita nada: cuando la visita, le trae un recurso del lugar."
+  },
+  {
+   "id": "javi",
+   "nombre": "Javi",
+   "emoji": "🍖",
+   "rol": "Admin",
+   "color": "#4d96ff",
+   "poder": "croquetas",
+   "poderNombre": "El de las croquetas",
+   "poderDesc": "Cuando saca 😴 y el barrio no le ha dado nada, le cae una croqueta de consuelo."
+  }
+ ],
+ "frases": {
+  "inicio": [
+   "Briska se ha escapado por el barrio con medio cajón de la casa en la boca. Cada uno sale a buscar lo suyo. El que vuelva con más historias, gana.",
+   "Se abre la puerta, sale Briska, y detrás, todos. El barrio no sabe lo que le espera."
+  ],
+  "briskaSale": [
+   "¡Briska se escapa! Ha olido algo en {lugar} y allí no hay quien produzca nada.",
+   "Briska corre hacia {lugar}. Quien tenga algo ahí, que lo esconda.",
+   "Un ladrido, una carrera: Briska aparece en {lugar} como si siempre hubiera estado allí."
+  ],
+  "briskaCome": [
+   "Briska le ha quitado {recurso} a {quien}. Sin pedir perdón.",
+   "{quien} pierde {recurso}: Briska ha pasado por ahí con el hocico por delante."
+  ],
+  "briskaRaquel": [
+   "Briska mira a Raquel, mueve el rabo y no le quita nada. Cosas del corazón."
+  ],
+  "briskaDuerme": [
+   "Briska duerme. Ronca un poco, pero duerme.",
+   "😴 Briska ha encontrado un rayo de sol y se ha rendido.",
+   "Briska sueña con croquetas. Hoy no molesta."
+  ],
+  "olfato": [
+   "👃 Briska huele algo nuevo: {quien} puede cambiar una de sus misiones.",
+   "Olfato fino: {quien} se asoma al mazo de misiones."
+  ],
+  "senda": [
+   "{quien} abre una senda entre {a} y {b}.",
+   "Nueva senda de {quien}: de {a} a {b}, con palos y una pelota de guía."
+  ],
+  "campamento": [
+   "{quien} planta un campamento en {lugar}.",
+   "{quien} se instala en {lugar}. Huele a croquetas desde la calle."
+  ],
+  "casa": [
+   "{quien} convierte su campamento de {lugar} en una casa. Con tejado y todo.",
+   "Casa nueva en {lugar}: {quien} ya tiene buzón."
+  ],
+  "mision": [
+   "{quien} resuelve «{mision}». ¡Tres puntos y un recuerdo!",
+   "«{mision}»: {quien} lo ha visto todo y vuelve a casa con la historia."
+  ],
+  "comercio": [
+   "{quien} y {otro} cierran un trato. Briska los mira con desconfianza.",
+   "Trato hecho entre {quien} y {otro}."
+  ],
+  "banco": [
+   "{quien} cambia con Briska: {da} por {recibe}.",
+   "Briska acepta el cambio de {quien}. Se queda lo suyo, claro."
+  ],
+  "final": [
+   "{quien} llega a {puntos} puntos y vuelve a casa con Briska trotando detrás. ¡Fin de la ruta!",
+   "¡{quien} gana la Ruta! Briska, agotada, se tumba en el sofá como si la hubiera ganado ella."
+  ],
+  "turnoLento": [
+   "{quien} se ha quedado pensando y Briska ha pasado el turno por él.",
+   "Reloj: el turno de {quien} se pasa solo."
+  ],
+  "seFue": [
+   "{quien} se ha ido de la ruta. Sus campamentos se quedan, pero ya no juega."
+  ]
+ },
+ "reglas": {
+  "meta": 10,
+  "jugadoresMin": 2,
+  "jugadoresMax": 4,
+  "campamentosInicio": 2,
+  "recursosInicio": 2,
+  "primeroExtra": 1,
+  "dadosBarrio": 2,
+  "produccionCasa": 2,
+  "puntos": {
+   "campamento": 1,
+   "casa": 3,
+   "mision": 3
+  },
+  "costes": {
+   "senda": {
+    "palos": 1,
+    "pelotas": 1
+   },
+   "campamento": {
+    "croquetas": 1,
+    "huesos": 1,
+    "lana": 1
+   },
+   "casa": {
+    "croquetas": 1,
+    "huesos": 1,
+    "pelotas": 2
+   }
+  },
+  "maximos": {
+   "campamentos": 5,
+   "casas": 3,
+   "sendas": 12
+  },
+  "banco": 3,
+  "tienda": 2,
+  "misionesAbiertas": 2,
+  "relojTurnoSeg": 60,
+  "dadoBriska": [
+   "huella",
+   "olfato",
+   "olfato",
+   "duerme",
+   "duerme",
+   "duerme"
+  ],
+  "marcos": "mision",
+  "javi": "consuelo",
+  "elsa": "siete",
+  "naiaUsos": 99,
+  "mirandaSendas": 1
+ },
+ "reglasDos": {
+  "campamentosInicio": 3,
+  "meta": 12
+ }
+}

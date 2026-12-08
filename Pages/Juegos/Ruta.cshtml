@@ -1,0 +1,64 @@
+@page
+@model Love.Pages.Juegos.RutaModel
+@{ ViewData["Title"] = "La Ruta de Briska"; }
+<div class="ru-pagina">
+    <header class="cab ru-cab">
+        <a class="volver" href="/Juegos" aria-label="Volver">‹</a>
+        <h1 class="crece">🐾 La Ruta de Briska</h1>
+        <button type="button" class="ru-mini" id="ru-mudo" aria-label="Sonido">🔊</button>
+    </header>
+    @if (Model.Ocupada != null)
+    {
+        <section class="ru-vacio"><span class="ru-vacio-ico">🐾</span><p class="ru-vacio-msg">Todas las mesas están ocupadas: @Model.Ocupada.</p><p class="suave">Cuando acabe alguna, queda sitio.</p><a class="btn" href="/Juegos">Volver a Juegos</a></section>
+    }
+    else
+    {
+        <section class="ru" id="ru" data-yo="@Model.MiId">
+            <div class="ru-cargando" id="ru-cargando">Conectando… 📡</div>
+            <!-- sala de espera -->
+            <div id="ru-sala" hidden>
+                <div class="dm-mesas" id="ru-mesas" hidden></div>
+                <div class="ru-sala-jugs" id="ru-sala-jugs"></div>
+                <button type="button" class="btn primario ancho ru-listo" id="ru-listo">¡Estoy listo!</button>
+                <p class="ru-estado" id="ru-estado-sala"></p>
+                <h2 class="ru-sub">Tu personaje</h2>
+                <div class="ru-pers" id="ru-pers"></div>
+                <details class="ru-reglas">
+                    <summary>Cómo se juega</summary>
+                    <ul>
+                        <li>Briska se ha escapado por el barrio con algo de cada uno. Salís a buscarlo por el <b>mapa</b>: 20 lugares unidos por sendas.</li>
+                        <li>En tu turno se tiran <b>dos dados del barrio</b>: los lugares con esos números dan su recurso a quien acampe allí (las casas, el doble). El <b>dado de Briska</b> dice si duerme 😴, si huele algo 👃 (puedes cambiar una misión) o si se escapa 🐾 (la llevas a otro lugar: allí no se produce y se come un recurso).</li>
+                        <li>Con lo que juntas abres <b>sendas</b> (🪵🎾), plantas <b>campamentos</b> (🍖🦴🧶, 1 punto) en lugares a los que llega tu senda, los conviertes en <b>casas</b> (🍖🦴🎾🎾, 3 puntos) y cumples <b>misiones</b> (3 puntos + un recuerdo): hay que llegar al lugar y pagar lo que piden.</li>
+                        <li>Puedes <b>comerciar</b> con los demás en tu turno, o con Briska: 3 iguales por 1 (2 por 1 si acampas en la tienda de ese recurso).</li>
+                        <li>Gana quien llega a <b>10 puntos</b> (12 si sois dos). Si tardas más de 60 s, el turno pasa solo.</li>
+                    </ul>
+                </details>
+            </div>
+            <!-- partida -->
+            <div id="ru-partida" hidden>
+                <div class="ru-jugs" id="ru-jugs"></div>
+                <div class="ru-turno" id="ru-turno"><div class="ru-reloj" id="ru-reloj"></div><p id="ru-turno-txt"></p></div>
+                <div class="ru-oferta" id="ru-oferta" hidden></div>
+                <div class="ru-dados" id="ru-dados"></div>
+                <p class="ru-relato" id="ru-relato" hidden></p>
+                <div class="ru-mapa-wrap">
+                    <svg id="ru-mapa" viewBox="0 0 360 420" role="img" aria-label="Mapa del barrio"></svg>
+                </div>
+                <div class="ru-info" id="ru-info" hidden></div>
+                <div class="ru-mano" id="ru-mano"></div>
+                <div class="ru-misiones" id="ru-misiones"></div>
+                <div class="ru-acciones" id="ru-acciones"></div>
+            </div>
+            <div class="ru-hoja" id="ru-hoja" hidden></div>
+            <div class="ru-capa" id="ru-capa" hidden></div>
+        </section>
+        <script id="ru-datos" type="application/json">@Html.Raw(Model.Datos.Replace("</", "<\\/"))</script>
+    }
+</div>
+@Html.AntiForgeryToken()
+@section Head {
+    <link rel="stylesheet" href="/css/ruta.css" asp-append-version="true" />
+}
+@section Scripts {
+    <script src="/js/ruta.js" asp-append-version="true"></script>
+}
