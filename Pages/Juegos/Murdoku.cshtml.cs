@@ -88,6 +88,7 @@ public class MurdokuModel(AppDb db, AdvientoService adv, ConfigService cfg, Marc
     public async Task<IActionResult> OnGet(int? dia, string? id)
     {
         if (!Puede(User) && !PuedeCasa(User)) return Redirect("/Juegos");
+        Response.Headers.CacheControl = "no-store";   // lo de cada uno (progreso y solución) no se guarda en el navegador: en un móvil compartido no lo ve otro
         ViewData["Tema"] = "navidad";
         if (dia == null && id == null)
         {
