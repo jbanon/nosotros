@@ -5,6 +5,7 @@
 @inject Love.Services.LineaHistoria Historia
 @inject Love.Services.PingPong PingPong
 @inject Love.Services.Flota Flota
+@inject Love.Services.Ruta Ruta
 @inject Love.Services.Fiesta Fiesta
 @inject Love.Services.ConfigService Cfg
 @inject Love.Data.AppDb Db
@@ -88,6 +89,14 @@
     <div class="jg-texto">
         <h2>Ping pong contra Briskabot <span class="jg-badge">nuevo</span></h2>
         <p>Tú solo, contra diez rivales cada vez más rápidos y más listos: del Muñeco de nieve a la Briska Suprema.</p>
+    </div>
+</a>
+@{ var (ruEsperan, ruQuien, ruJugando) = Ruta.Resumen(yo); }
+<a class="jg-tarjeta jg-duelo jg-ruta" href="/Juegos/Ruta">
+    <div class="jg-vista" aria-hidden="true">🐾</div>
+    <div class="jg-texto">
+        <h2>La Ruta de Briska @if (ruEsperan > 0) { <span class="jg-badge">¡te esperan!</span> } else { <span class="jg-badge">nuevo</span> }</h2>
+        <p>@(ruEsperan > 0 ? $"{ruQuien}{(ruEsperan > 1 ? $" y {ruEsperan - 1} más" : "")} espera en la sala para salir de ruta." : ruJugando > 0 ? "Hay una ruta en marcha; entra y abres otra mesa." : "Nuestro juego de recursos y construir, de 2 a 4 móviles: Briska se escapa por el barrio y salís a buscar lo vuestro. Sendas, campamentos, casas y 14 misiones con historias de la casa 🐾")</p>
     </div>
 </a>
 @{ var flEspera = Flota.EsperaPara(yo); }

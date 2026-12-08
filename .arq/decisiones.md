@@ -764,3 +764,17 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   - **Reloj de turno 60 s** (antes 90).
 - Lo que no cambia: campamento 1 pt (🍖🦴🧶), senda 🪵🎾, misión 3 pt (3-4 recursos + estar allí), 14 misiones con historia e insignia,
   Briska bloquea un lugar y se come 1 recurso al azar, 3×1 con Briska y 2×1 en la tienda donde acampes, máximos 5/3/12.
+- **Pantalla y cliente** (`Pages/Juegos/Ruta.cshtml`, `js/ruta.js`, `css/ruta.css`; T3-T5): sala (chips de jugadores, elección de personaje con su poder,
+  «listo», mesas con `pintaMesas` de app.js), partida con cabecera de jugadores (puntos, recursos, misiones), banda de turno con reloj (una sola
+  transición CSS, sin bucles), dos dados del barrio con pips en CSS y el dado de Briska, narrador (`ru-relato`), mapa SVG (zonas casa/parque/nieve,
+  42 sendas, 20 lugares con número, recurso y «2×1», anillo y ficha —huella o casa— del dueño, Briska como cabeza de perro SVG), ficha del lugar al
+  tocarlo, mano de 5 recursos, 2 tarjetas de misión («¡Se puede!» cuando toca), barra de acciones (senda / campamento / casa / comerciar / cambiar
+  misión u emoji / pasar) con **modos**: al tocar «Senda» se iluminan las sendas que puedes abrir y tocas una; igual campamento y casa; Briska y la
+  colocación inicial iluminan lugares. Hojas inferiores para comercio (Briska o jugadores, contadores doy/quiero, a quién) y detalle de misión;
+  tarjeta flotante con la historia al completar una misión; final con podio, recuerdos, historia de la partida y victorias del grupo.
+- **Ligereza** (Javier): el CSS del juego va en `wwwroot/css/ruta.css` (solo se carga en esa página, sección `Head`); `ruta.js` mantiene el estado a
+  partir del `estado` inicial y los deltas (`evs` + `sync`), y pinta solo lo que cambia (`pintaLugar(l)`, `pintaSenda(s)`, `pintaMano`…); el mapa se
+  construye una vez. Sin librerías ni imágenes raster. Sonidos con WebAudio (mudo compartido `gl-mudo`) y vibración. Los elementos SVG se ocultan
+  con la clase `ru-oculto` (los SVG no tienen `.hidden`).
+- Pruebas: bots por HTTP (`scratchpad/ruta/bots.py`: partidas enteras de 2, 3 y 4 con reconexión, abandono y reloj) y `rivales.py` (bots que juegan
+  contra un navegador) + capturas Chromium a 360 px en claro y oscuro.

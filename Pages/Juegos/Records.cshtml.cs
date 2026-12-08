@@ -41,6 +41,7 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
         "nivel" => $"nivel {v}",
         "seg" => v < 60 ? $"{v} s" : v < 3600 ? $"{v / 60}:{v % 60:00}" : $"{v / 3600} h {v % 3600 / 60:00} min",
         "aciertos" => $"{v} aciertos",
+        "victorias" => v == 1 ? "1 victoria" : $"{v} victorias",
         _ => $"{v} pts",
     };
 

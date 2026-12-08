@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Threading.Channels;
 using Love.Data;
+using Microsoft.EntityFrameworkCore;
 using Love.Models;
 
 namespace Love.Services;
@@ -483,7 +484,7 @@ public sealed class Ruta : IDisposable
     static string Clave(IEnumerable<int> ids) => "ruta:" + string.Join("-", ids.OrderBy(x => x));
     async Task Terminar(Mesa m, int[] ids, int ganador)
     {
-        Dictionary<int, int> hist = new(); object? dado = null;
+        Dictionary<int, int> hist = new(); var dados = new Dictionary<int, object>();
         try
         {
             using var s = scopes.CreateScope();
@@ -495,16 +496,23 @@ public sealed class Ruta : IDisposable
             var valor = JsonSerializer.Serialize(hist);
             if (c == null) db.Configs.Add(new Config { Clave = clave, Valor = valor }); else c.Valor = valor;
             await db.SaveChangesAsync();
+            // victorias totales de cada uno (en todos los grupos) → récord «ruta»; el dado lo da Apuntar (ganar) o la constancia
+            var todas = await db.Configs.Where(x => x.Clave.StartsWith("ruta:")).Select(x => x.Valor).ToListAsync();
+            var total = new Dictionary<int, int>();
+            foreach (var v in todas) foreach (var (k, n) in JsonSerializer.Deserialize<Dictionary<int, int>>(v) ?? new()) total[k] = total.GetValueOrDefault(k) + n;
             var marcas = s.ServiceProvider.GetRequiredService<Marcas>();
-            foreach (var id in ids) await marcas.Actividad(id);
-            dado = await marcas.Tirar(ganador, "ruta", "Por ganar La Ruta de Briska");
+            foreach (var id in ids)
+            {
+                var (_, _, dado) = await marcas.Apuntar(id, "ruta", total.GetValueOrDefault(id), id == ganador);
+                if (dado != null) dados[id] = dado;
+            }
         }
         catch (Exception e) { log.LogWarning("Ruta: no se pudo guardar el final: {Msg}", e.Message); }
         lock (l)
         {
             m.final = new { victorias = hist.Select(kv => new { id = kv.Key, n = kv.Value }) };
             Todos(m, new { t = "final", final = m.final, historia = m.historia });
-            if (dado != null) foreach (var j in m.sala.Where(j => j.Id == ganador)) Enviar(j, new { t = "tirada", dado });
+            foreach (var j in m.sala) if (dados.TryGetValue(j.Id, out var dado)) Enviar(j, new { t = "tirada", dado });
         }
     }
 }
