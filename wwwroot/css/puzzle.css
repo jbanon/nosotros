@@ -52,3 +52,12 @@
 .pz-aviso h2 { margin: 6px 0; }
 .pz-grande { font-size: 3rem; margin: 0; }
 .pz-toast { position: fixed; left: 50%; bottom: calc(var(--nav-alto, 64px) + 16px); transform: translateX(-50%); z-index: 70; padding: 8px 14px; border-radius: 99px; background: var(--tinta); color: var(--crema); font-size: .88rem; white-space: nowrap; }
+
+/* Ordenador / tablet apaisada: tablero a la izquierda y bandeja de piezas al lado (el JS usa la misma media query para el tamaño) */
+@media (min-width: 980px) and (orientation: landscape) {
+  body:not(.sin-nav) .contenido:has(.pz) { max-width: 1320px; }
+  .pz > .cab, .pz-pestanas, .pz-premio, .pz-progreso, #pz-elegir { max-width: 640px; margin-left: auto; margin-right: auto; }
+  .pz-pestanas { margin-top: 4px; margin-bottom: 12px; } .pz-progreso { margin-top: 12px; margin-bottom: 8px; }
+  #pz-casa-juego, #pz-rapido-juego { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 32%); gap: 14px; align-items: start; }
+  #pz-casa-juego .pz-bandeja, #pz-rapido-juego .pz-bandeja { margin-top: 0; position: sticky; top: 12px; max-height: calc(100vh - 24px); align-content: flex-start; }
+}

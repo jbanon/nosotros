@@ -64,7 +64,9 @@
 
     function medidas() {
       const ancho = Math.max(240, marco.clientWidth - 20 || 320), ratio = img.naturalWidth / img.naturalHeight;
-      BW = Math.min(ancho, window.innerHeight * .52 * ratio, 860) * zoom; BH = BW / ratio;
+      // en pantalla ancha y apaisada la bandeja va al lado (ver puzzle.css) y el tablero puede ocupar casi todo el alto
+      const lado = matchMedia('(min-width: 980px) and (orientation: landscape)').matches;
+      BW = Math.min(ancho, window.innerHeight * (lado ? .8 : .52) * ratio, lado ? 1100 : 860) * zoom; BH = BW / ratio;
       w = BW / cols; h = BH / filas; k = Math.min(w, h); p = Math.ceil(k * .3);
     }
     function lienzo(i) {
