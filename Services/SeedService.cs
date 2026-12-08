@@ -106,6 +106,7 @@ public class SeedService(AppDb db, IWebHostEnvironment env, IConfiguration cfg, 
         await CargarAdviento();
         await CorregirAdviento();
         await BorrarInvitado("Santi", "migr:borrar-santi");
+        await PrefijoInvitados("migr:invitados-prefijo");
         await SembrarListas();
         await LimpiarMesesAnteriores();
     }
@@ -360,6 +361,16 @@ public class SeedService(AppDb db, IWebHostEnvironment env, IConfiguration cfg, 
         db.Usuarios.Remove(g);
         await db.SaveChangesAsync();
         log.LogInformation("Invitado «{Nombre}» borrado con sus datos", nombre);
+    }
+
+    /// <summary>Una vez: los invitados que ya había pasan a llamarse «I-Nombre» (como los nuevos), para no coincidir nunca con nadie de la casa.</summary>
+    async Task PrefijoInvitados(string marca)
+    {
+        if (await Hecha(marca)) return;
+        foreach (var u in await db.Usuarios.Where(u => u.Rol == Rol.Invitado).ToListAsync())
+            if (!u.Nombre.StartsWith(PinAuth.PrefijoInvitado)) u.Nombre = PinAuth.NombreInvitado(u.Nombre);
+        await db.SaveChangesAsync();
+        await Marcar(marca);
     }
 
     /// <summary>Migraciones de contenido que solo deben aplicarse una vez (marca en Config).</summary>

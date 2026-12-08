@@ -36,9 +36,12 @@ public class PinAuth(AppDb db)
     static readonly ConcurrentDictionary<string, (int n, DateTime hasta)> Altas = new();
     const int AltasPorHora = 8;
     public const string CookieInvitado = "love-inv";
-    /// <summary>¿Se puede entrar como invitado? Cerrado de momento (Javier, 2026-12-07): sin botón en el Login, sin altas y con las sesiones
-    /// de invitado ya abiertas cerradas. Para reabrirlo basta con ponerlo a true.</summary>
-    public static bool InvitadosAbiertos => false;
+    /// <summary>¿Se puede entrar como invitado? Reabierto (Javier, 2026-12-08) para que los niños jueguen con sus amigos.
+    /// Con false: sin botón en el Login, sin altas y con las sesiones de invitado ya abiertas cerradas.</summary>
+    public static bool InvitadosAbiertos => true;
+    /// <summary>Los invitados se llaman siempre «I-Nombre»: así nunca coinciden con nadie de la casa.</summary>
+    public const string PrefijoInvitado = "I-";
+    public static string NombreInvitado(string nombre) => nombre.StartsWith(PrefijoInvitado, StringComparison.OrdinalIgnoreCase) ? PrefijoInvitado + nombre[PrefijoInvitado.Length..] : PrefijoInvitado + nombre;
     static string Huella(string token) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(token)));
 
     /// <summary>
@@ -51,7 +54,9 @@ public class PinAuth(AppDb db)
         nombre = System.Text.RegularExpressions.Regex.Replace(nombre ?? "", @"\s+", " ").Trim();
         if (nombre.Length < 2 || nombre.Length > 20 || !nombre.All(c => char.IsLetter(c) || c is ' ' or '-' or '\''))
             return (null, null, "Escribe tu nombre (de 2 a 20 letras)");
-        nombre = char.ToUpper(nombre[0]) + nombre[1..];
+        if (nombre.StartsWith(PrefijoInvitado, StringComparison.OrdinalIgnoreCase)) nombre = nombre[PrefijoInvitado.Length..].Trim();
+        if (nombre.Length < 2) return (null, null, "Escribe tu nombre (de 2 a 20 letras)");
+        nombre = NombreInvitado(char.ToUpper(nombre[0]) + nombre[1..]);
         var es = System.Globalization.CultureInfo.GetCultureInfo("es-ES");
         var igual = (await db.Usuarios.ToListAsync())
             .FirstOrDefault(u => string.Compare(u.Nombre, nombre, es, System.Globalization.CompareOptions.IgnoreCase | System.Globalization.CompareOptions.IgnoreNonSpace) == 0);

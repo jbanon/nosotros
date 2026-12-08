@@ -735,3 +735,5 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   **Modo oscuro**: los colores del ajedrez son variables `--aj-*` con su versión oscura (`prefers-color-scheme: dark`): tarjetas azul noche, tablero azul algo apagado, y los textos de acierto/fallo claros.
 
 - (2026-12-08) **En la familia no hay ningún Berto** (Javier). Era un personaje inventado: fuera de Bripulgosa 3 (ahora «un perrazo del parque», sin nombre), del ping pong (el 8.º rival es «El cartero veloz»), de la bañera de Hundir la flota (ahora es Briska quien vigila) y de los murdokus (un bóxer sin nombre del parque). **No inventar personas, mascotas ni nombres que Javier no haya dado.**
+
+- (2026-12-08) **Invitados reabiertos** (Javier: para que los niños jueguen con sus amigos). Se llaman siempre **«I-Nombre»** (`PinAuth.PrefijoInvitado`): así nunca coinciden con nadie de la casa; los que ya existían se renombran una vez (`migr:invitados-prefijo`). Para cerrar otra vez: `InvitadosAbiertos = false`.

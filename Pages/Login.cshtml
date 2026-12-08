@@ -7,7 +7,7 @@
     @if (Model.PedirNombre)
     {
         <p class="suave">¡Hola, invitado! 🎲 ¿Cómo te llamas?</p>
-        <p class="suave peq" style="text-align:center">Con tu nombre saldrás en los récords de la casa. Tiene que ser un nombre que no esté cogido.</p>
+        <p class="suave peq" style="text-align:center">Con tu nombre saldrás en los récords de la casa como <b>I-tu nombre</b> (la «I» es de invitado). Tiene que ser un nombre que no esté cogido.</p>
         <form method="post" asp-page-handler="Invitado" class="login-nombre">
             <input type="text" name="nombre" value="@Model.Nombre" maxlength="20" autocomplete="off" autocapitalize="words" placeholder="Tu nombre" required autofocus />
             @if (Model.Error != null) { <p class="error">@Model.Error</p> }
