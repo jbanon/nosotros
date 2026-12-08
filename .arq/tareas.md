@@ -213,3 +213,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-08 | Más dados para Raquel y todos: tirada por resolver el crucigrama, dado de constancia (3 juegos distintos al día) y ayuda adaptativa en los Bloques; y Bripulgosa 2: taburete más bajo + libros de escalón antes de la pata de la mesa | 1b969d2 |
 | 2026-12-08 | Hundir la flota: los barcos se arrastran al colocarlos (con fantasma verde/rojo) y el tablero cambia de aspecto en cada escenario (bañera, mar de fromage) | 5a00ae1 |
 | 2026-12-08 | Hundir la flota: los nombres de los barcos del escenario se ven al colocar (leyenda) y en la batalla (las dos flotas, con los hundidos tachados); arreglo del tema de mar que tapaba los barcos | c379c44 |
+| 2026-12-08 | Juego nuevo: Problemas de ajedrez (3 niveles: mate en 1, 2 y 3; 3 problemas por nivel de Lichess CC0; tablero blanco y azul, motor con reglas completas en el navegador, pistas, récords y dado) | (este) |

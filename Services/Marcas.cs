@@ -26,6 +26,7 @@ public class Marcas(AppDb db, Briskas briskas)
         new("bolas", "Bolas de Navidad", "🔴", "nivel", "superar el nivel 4", "/Juegos/Bolas"),
         new("aventura", "Bloques: Aventura", "🗺️", "seg", "completar la aventura", "/Juegos/Bloques"),
         new("cifras", "Cifras", "🔢", "seg", "clavar un número", "/Juegos/Cifras"),
+        new("ajedrez", "Problemas de ajedrez", "♟️", "aciertos", "resolver un problema", "/Juegos/Ajedrez"),
         new("tablas", "Tablas relámpago", "⚡", "aciertos", "20 aciertos en 60 s", "/Juegos/Tablas"),
         new("globos", "Globos", "🎈", "seg", "acertar la frase", "/Juegos/Partida/globos"),
         new("arkanoid", "Bloques del día", "🧱", "seg", "acertar la frase", "/Juegos/Partida/arkanoid"),

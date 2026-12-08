@@ -2627,3 +2627,49 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .fl-flotas b { flex: none; width: 100%; font-size: .66rem; letter-spacing: .05em; text-transform: uppercase; opacity: .75; }
 .fl-fl { padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.12); }
 .fl-fl.hundido { text-decoration: line-through; opacity: .45; }
+
+/* ---------- Problemas de ajedrez (js/ajedrez.js): tablero blanco y azul, fresco ---------- */
+.aj-nivel { display: flex; align-items: baseline; gap: 8px; font-size: 1.05rem; margin: 18px 0 2px; }
+.aj-nivel small { margin-left: auto; font-size: .78rem; font-weight: 700; opacity: .7; white-space: nowrap; }
+.aj-desc { margin: 0 0 8px; font-size: .86rem; opacity: .8; }
+.aj-lista { display: grid; gap: 8px; margin-bottom: 8px; }
+.aj-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: linear-gradient(135deg, #f4f9ff, #dbeeff); border: 1px solid #b7d9f5; color: #0f2f55; text-decoration: none; }
+.aj-card small { display: block; opacity: .75; font-size: .78rem; }
+.aj-card.hecho { background: linear-gradient(135deg, #ecfdf5, #c8f1e0); border-color: #86d9b8; }
+.aj-num { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 12px; background: #2f80d1; color: #fff; font-weight: 900; font-size: 1.1rem; }
+.aj-card.hecho .aj-num { background: #12a06a; }
+.aj-ir { font-size: 1.4rem; opacity: .6; }
+.aj { max-width: 440px; margin: 0 auto; text-align: center; }
+.aj-turno { margin: 0 0 8px; font-weight: 900; color: #1d5fa8; }
+.aj-turno.esperando { opacity: .6; }
+.aj-tablero-caja { padding: 8px; border-radius: 18px; background: linear-gradient(160deg, #e9f4ff, #c6e2fa); box-shadow: 0 10px 28px rgba(37, 99, 235, .22); }
+.aj-tablero { display: grid; grid-template-columns: repeat(8, 1fr); border-radius: 10px; overflow: hidden; aspect-ratio: 1; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.aj-c { position: relative; border: 0; padding: 0; margin: 0; display: grid; place-items: center; aspect-ratio: 1; font: inherit; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+.aj-c.cla { background: #f6fbff; } .aj-c.osc { background: #6fb1e8; }
+.aj-c.ultima.cla { background: #d9f0ff; } .aj-c.ultima.osc { background: #4f9fe0; }
+.aj-c.sel.cla, .aj-c.sel.osc { background: #ffe58a; }
+.aj-c.dest::after { content: ''; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(15, 83, 160, .38); pointer-events: none; }
+.aj-c.captura::after { width: 88%; height: 88%; background: transparent; box-shadow: inset 0 0 0 4px rgba(15, 83, 160, .45); }
+.aj-c.jaque { background: radial-gradient(circle, #fecaca 30%, #ef4444 100%) !important; }
+.aj-c.pista { animation: aj-pista .9s ease-in-out infinite alternate; }
+@keyframes aj-pista { to { box-shadow: inset 0 0 0 4px #f59e0b, inset 0 0 14px rgba(245, 158, 11, .8); } }
+.aj-c.mal { animation: sq-temblor .4s; background: #fca5a5 !important; }
+.aj-rango, .aj-archivo { position: absolute; font-style: normal; font-size: .58rem; font-weight: 800; opacity: .65; pointer-events: none; }
+.aj-rango { top: 2px; left: 3px; } .aj-archivo { bottom: 1px; right: 3px; }
+.aj-c.cla .aj-rango, .aj-c.cla .aj-archivo { color: #2f80d1; } .aj-c.osc .aj-rango, .aj-c.osc .aj-archivo { color: #f6fbff; }
+.aj-p { font-size: clamp(1.7rem, 9vw, 2.9rem); line-height: 1; pointer-events: none; font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif; }
+.aj-p.bl { color: #fff; -webkit-text-stroke: 1.2px #0b2a4a; paint-order: stroke fill; text-shadow: 0 1px 2px rgba(11, 42, 74, .45); }
+.aj-p.ne { color: #0f2f55; text-shadow: 0 1px 1px rgba(255, 255, 255, .35); }
+.aj-mensaje { min-height: 1.4em; margin: 10px 0 4px; font-weight: 700; }
+.aj-mensaje.bien { color: #0f7a52; } .aj-mensaje.mal { color: #b91c1c; }
+.aj-botones { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
+.aj-promo { position: fixed; inset: 0; z-index: 60; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; align-content: center; background: rgba(8, 47, 73, .7); }
+.aj-promo[hidden] { display: none; } .aj-promo p { width: 100%; margin: 0; color: #fff; font-weight: 800; }
+.aj-promo-b { width: 64px; height: 64px; border-radius: 16px; border: 0; background: #e9f4ff; font-size: 2.4rem; cursor: pointer; }
+.aj-promo-b.bl { color: #fff; -webkit-text-stroke: 1.2px #0b2a4a; background: #6fb1e8; } .aj-promo-b.ne { color: #0f2f55; }
+.aj-fin { margin-top: 12px; padding: 16px; border-radius: 18px; background: linear-gradient(160deg, #f4f9ff, #cfe8fb); color: #0f2f55; }
+.aj-fin[hidden] { display: none; }
+.aj-fin-grande { font-size: 3rem; margin: 0; line-height: 1; } .aj-fin-titulo { font-weight: 900; font-size: 1.3rem; margin: 4px 0; } .aj-fin-txt { margin: 0 0 8px; }
+
+.jg-ajedrez .jg-vista { background: linear-gradient(135deg, #f4f9ff, #6fb1e8); }
+.jg-ajedrez-ico { font-size: 2.6rem; color: #0f2f55; font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif; }

@@ -1,0 +1,56 @@
+@page "{id?}"
+@model Love.Pages.Juegos.AjedrezModel
+@{
+    var p = Model.Problema;
+    ViewData["Title"] = p == null ? "Problemas de ajedrez" : $"Problema {p.Id}";
+    string Cuando(Love.Services.Ajedrez.Problema x) => x.JuegaBlancas ? "Juegan blancas" : "Juegan negras";
+    string Estrellas(int r) => r < 900 ? "★☆☆" : r < 1250 ? "★★☆" : "★★★";
+}
+<div class="cab"><a class="volver" href="@(p == null ? "/Juegos" : "/Juegos/Ajedrez")">‹</a><h1>@(p == null ? "Problemas de ajedrez" : $"Mate en {p.MateEn}")</h1></div>
+@if (p == null)
+{
+    var hechos = Model.Resueltos.Count(x => Model.Datos.Buscar(x) != null);
+    <p class="suave peq" style="margin-top:0">Encuentra el jaque mate. Tres niveles, de menos a más jugadas. Llevas <b>@hechos</b> de @Model.Datos.Problemas.Count.</p>
+    @foreach (var n in Model.Datos.Niveles)
+    {
+        var lista = Model.Datos.Problemas.Where(x => x.Nivel == n.Id).ToList();
+        <h2 class="aj-nivel"><span>@n.Emoji</span> Nivel @n.Id · @n.Nombre <small>@lista.Count(x => Model.Resueltos.Contains(x.Id)) de @lista.Count</small></h2>
+        <p class="aj-desc">@n.Desc</p>
+        <div class="aj-lista">
+            @foreach (var x in lista)
+            {
+                var hecho = Model.Resueltos.Contains(x.Id);
+                <a class="aj-card @(hecho ? "hecho" : "")" href="/Juegos/Ajedrez/@x.Id">
+                    <span class="aj-num">@(hecho ? "✓" : x.N.ToString())</span>
+                    <span class="crece"><b>Problema @x.N</b><small>@Cuando(x) · @Estrellas(x.Rating)@(x.Temas.Length > 0 ? " · " + x.Temas[0] : "")</small></span>
+                    <span class="aj-ir">›</span>
+                </a>
+            }
+        </div>
+    }
+    <p class="suave2 centrado peq">Resolver un problema da la tirada del día del dado de la BriskaFama 🎲</p>
+    <p class="suave2 centrado peq">@Love.Services.Ajedrez.Fuente</p>
+}
+else
+{
+    <div class="aj" id="aj">
+        <p class="aj-turno" id="aj-turno"></p>
+        <div class="aj-tablero-caja"><div class="aj-tablero" id="aj-tablero" role="grid" aria-label="Tablero"></div></div>
+        <p class="aj-mensaje" id="aj-mensaje" aria-live="polite"></p>
+        <div class="aj-botones">
+            <button type="button" class="btn" id="aj-pista">💡 Una pista</button>
+            <button type="button" class="btn" id="aj-reiniciar">↺ Otra vez</button>
+        </div>
+        <div class="aj-promo" id="aj-promo" hidden></div>
+        <div class="aj-fin" id="aj-fin" hidden>
+            <p class="aj-fin-grande">♚</p><p class="aj-fin-titulo">¡Jaque mate!</p><p class="aj-fin-txt" id="aj-fin-txt"></p>
+            <div class="aj-botones"><a class="btn primario" id="aj-sig" href="/Juegos/Ajedrez">Siguiente problema</a><a class="btn" href="/Juegos/Ajedrez">Ver todos</a></div>
+        </div>
+        <p class="suave2 centrado peq mt">@(p.Temas.Length > 0 ? string.Join(" · ", p.Temas) + " · " : "")Problema @p.Id · Lichess (CC0)</p>
+    </div>
+    <script id="aj-datos" type="application/json">@Html.Raw(Model.DatosJson)</script>
+}
+@Html.AntiForgeryToken()
+@section Scripts {
+    @if (p != null) { <script src="/js/ajedrez.js" asp-append-version="true"></script> }
+}

@@ -1,0 +1,175 @@
+{
+ "fuente": "Lichess Puzzle Database (dominio público, CC0): https://database.lichess.org/#puzzles",
+ "niveles": [
+  {
+   "id": 1,
+   "nombre": "Mate en 1",
+   "emoji": "🐣",
+   "desc": "Una sola jugada: encuentra el jaque mate."
+  },
+  {
+   "id": 2,
+   "nombre": "Mate en 2",
+   "emoji": "🦊",
+   "desc": "Dos jugadas: una que obligue y el mate."
+  },
+  {
+   "id": 3,
+   "nombre": "Mate en 3",
+   "emoji": "🦉",
+   "desc": "Tres jugadas: piensa antes de mover."
+  }
+ ],
+ "problemas": [
+  {
+   "id": "13YPA",
+   "nivel": 1,
+   "n": 1,
+   "fen": "r4rk1/2q3p1/p3ppb1/2PpP2p/6n1/1P6/PBPN2PP/R3QRK1 w - - 0 18",
+   "jugadas": [
+    "e5f6",
+    "c7h2"
+   ],
+   "rating": 770,
+   "temas": [
+    "Ataque al rey",
+    "Medio juego"
+   ]
+  },
+  {
+   "id": "4K85X",
+   "nivel": 1,
+   "n": 2,
+   "fen": "1r2R2k/p5qp/5Q2/4R3/8/3r2P1/5PP1/6K1 b - - 3 35",
+   "jugadas": [
+    "b8e8",
+    "e5e8"
+   ],
+   "rating": 751,
+   "temas": [
+    "Final"
+   ]
+  },
+  {
+   "id": "3bZQC",
+   "nivel": 1,
+   "n": 3,
+   "fen": "1k4r1/1p6/1n2p3/1BP2p2/5q1N/7R/3rQPP1/R4K2 w - - 2 35",
+   "jugadas": [
+    "e2e6",
+    "f4f2"
+   ],
+   "rating": 764,
+   "temas": [
+    "Medio juego"
+   ]
+  },
+  {
+   "id": "4NwJW",
+   "nivel": 2,
+   "n": 1,
+   "fen": "8/r7/8/3p4/PR1P1B2/3b1kPK/4pP2/4R3 w - - 1 41",
+   "jugadas": [
+    "b4b3",
+    "a7h7",
+    "f4h6",
+    "h7h6"
+   ],
+   "rating": 908,
+   "temas": [
+    "Final"
+   ]
+  },
+  {
+   "id": "1reJe",
+   "nivel": 2,
+   "n": 2,
+   "fen": "R7/3N1pp1/4pbk1/3p3p/7P/2r3P1/4nPBK/8 b - - 7 42",
+   "jugadas": [
+    "d5d4",
+    "g2e4",
+    "g6h6",
+    "a8h8"
+   ],
+   "rating": 1134,
+   "temas": [
+    "Final",
+    "Mate de Pillsbury"
+   ]
+  },
+  {
+   "id": "33X4c",
+   "nivel": 2,
+   "n": 3,
+   "fen": "3r2k1/5p1p/pQ4p1/1p2n3/8/1Nb5/P4PPP/5qK1 w - - 0 30",
+   "jugadas": [
+    "g1f1",
+    "d8d1",
+    "f1e2",
+    "d1e1"
+   ],
+   "rating": 1323,
+   "temas": [
+    "Final",
+    "Mate de la Ópera"
+   ]
+  },
+  {
+   "id": "2DluY",
+   "nivel": 3,
+   "n": 1,
+   "fen": "1r3k2/3Q1pp1/8/p2p1B2/3b4/Pq5P/5PP1/4R1K1 b - - 1 31",
+   "jugadas": [
+    "b3b6",
+    "d7e7",
+    "f8g8",
+    "e7e8",
+    "b8e8",
+    "e1e8"
+   ],
+   "rating": 1332,
+   "temas": [
+    "Final",
+    "Mate de Pillsbury"
+   ]
+  },
+  {
+   "id": "4dWSI",
+   "nivel": 3,
+   "n": 2,
+   "fen": "r1b1k2r/pp2p1bp/2p1Bnp1/6N1/8/2N5/PPP2PPP/3RK2R b Kkq - 2 13",
+   "jugadas": [
+    "h7h6",
+    "e6f7",
+    "e8f8",
+    "d1d8",
+    "f6e8",
+    "d8e8"
+   ],
+   "rating": 1275,
+   "temas": [
+    "Medio juego",
+    "Mate de la Ópera"
+   ]
+  },
+  {
+   "id": "3gSW5",
+   "nivel": 3,
+   "n": 3,
+   "fen": "1k2r3/pppQ1ppp/2n2b2/8/3P1B2/P1Pq2P1/1P5P/5RK1 b - - 8 24",
+   "jugadas": [
+    "e8e7",
+    "f4c7",
+    "b8a8",
+    "d7c8",
+    "c6b8",
+    "c8b8"
+   ],
+   "rating": 1357,
+   "temas": [
+    "Medio juego",
+    "Ataque en el flanco de dama"
+   ]
+  }
+ ]
+}
