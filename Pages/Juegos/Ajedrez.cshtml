@@ -6,11 +6,11 @@
     string Cuando(Love.Services.Ajedrez.Problema x) => x.JuegaBlancas ? "Juegan blancas" : "Juegan negras";
     string Estrellas(int r) => r < 900 ? "★☆☆" : r < 1250 ? "★★☆" : "★★★";
 }
-<div class="cab"><a class="volver" href="@(p == null ? "/Juegos" : "/Juegos/Ajedrez")">‹</a><h1>@(p == null ? "Problemas de ajedrez" : $"Mate en {p.MateEn}")</h1></div>
+<div class="cab"><a class="volver" href="@(p == null ? "/Juegos" : "/Juegos/Ajedrez")">‹</a><h1>@(p == null ? "Problemas de ajedrez" : p.Titulo)</h1></div>
 @if (p == null)
 {
     var hechos = Model.Resueltos.Count(x => Model.Datos.Buscar(x) != null);
-    <p class="suave peq" style="margin-top:0">Encuentra el jaque mate. Tres niveles, de menos a más jugadas. Llevas <b>@hechos</b> de @Model.Datos.Problemas.Count.</p>
+    <p class="suave peq" style="margin-top:0">Encuentra el jaque mate… y después, gana material. Cuatro niveles, de menos a más. Llevas <b>@hechos</b> de @Model.Datos.Problemas.Count.</p>
     @foreach (var n in Model.Datos.Niveles)
     {
         var lista = Model.Datos.Problemas.Where(x => x.Nivel == n.Id).ToList();
@@ -43,7 +43,7 @@ else
         </div>
         <div class="aj-promo" id="aj-promo" hidden></div>
         <div class="aj-fin" id="aj-fin" hidden>
-            <p class="aj-fin-grande">♚</p><p class="aj-fin-titulo">¡Jaque mate!</p><p class="aj-fin-txt" id="aj-fin-txt"></p>
+            <p class="aj-fin-grande" id="aj-fin-ico">♚</p><p class="aj-fin-titulo" id="aj-fin-titulo">¡Jaque mate!</p><p class="aj-fin-txt" id="aj-fin-txt"></p>
             <div class="aj-botones"><a class="btn primario" id="aj-sig" href="/Juegos/Ajedrez">Siguiente problema</a><a class="btn" href="/Juegos/Ajedrez">Ver todos</a></div>
         </div>
         <p class="suave2 centrado peq mt">@(p.Temas.Length > 0 ? string.Join(" · ", p.Temas) + " · " : "")Problema @p.Id · Lichess (CC0)</p>

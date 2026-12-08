@@ -31,7 +31,7 @@ public class AjedrezModel(Services.Ajedrez aj, ConfigService cfg, Marcas marcas)
         Siguiente = aj.Siguiente(Resueltos.Append(Problema.Id).ToHashSet(), Problema.Id);
         DatosJson = JsonSerializer.Serialize(new
         {
-            id = Problema.Id, fen = Problema.Fen, jugadas = Problema.Jugadas, mateEn = Problema.MateEn, blancas = Problema.JuegaBlancas,
+            id = Problema.Id, fen = Problema.Fen, jugadas = Problema.Jugadas, tipo = Problema.Tipo, mates = Problema.Mates, blancas = Problema.JuegaBlancas,
             resuelto = Resueltos.Contains(Problema.Id), siguiente = Siguiente?.Id,
         });
         return Page();

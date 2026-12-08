@@ -1,6 +1,6 @@
 // Problemas de ajedrez: tablero blanco y azul, reglas completas (jaque, enroque, al paso, coronación) y problemas de mate en 1, 2 y 3.
 // Las jugadas del problema (UCI) vienen del servidor: la primera es del rival y deja la posición; después alternan las nuestras y sus respuestas.
-// Se acepta la jugada del problema o cualquier otra que dé jaque mate. Lo resuelto se apunta en el servidor (POST Resuelto).
+// En los de mate se acepta la jugada del problema o cualquier otra que dé jaque mate; en los de ganar material, la jugada del problema. Lo resuelto se apunta en el servidor (POST Resuelto).
 (() => {
   const raiz = document.getElementById('aj');
   if (!raiz) return;
@@ -144,7 +144,7 @@
       } else if (pz) pz.remove();
     });
     const nuestroTurno = S.t === (D.blancas ? 'w' : 'b');
-    turno.textContent = resuelto ? 'Resuelto' : `${D.blancas ? 'Juegan blancas' : 'Juegan negras'} · mate en ${D.mateEn}`;
+    turno.textContent = resuelto ? 'Resuelto' : `${D.blancas ? 'Juegan blancas' : 'Juegan negras'} · ${D.tipo === 'mate' ? 'mate en ' + D.mates : 'gana material'}`;
     turno.classList.toggle('esperando', !nuestroTurno && !resuelto);
   }
   let pistaCasilla = { de: -1, a: -1 };
@@ -153,7 +153,7 @@
   function empezar() {
     S = desdeFen(D.fen); idx = 0; sel = -1; destinos = []; ultima = null; errores = 0; pistas = 0; pistaCasilla = { de: -1, a: -1 }; bloqueado = true; resuelto = false;
     crear(); pinta(); dilo('Mira lo que acaba de jugar el rival…');
-    setTimeout(() => { jugarUci(D.jugadas[0]); idx = 1; bloqueado = false; dilo('Tu turno: encuentra el mate.'); }, 700);
+    setTimeout(() => { jugarUci(D.jugadas[0]); idx = 1; bloqueado = false; dilo(D.tipo === 'mate' ? 'Tu turno: encuentra el mate.' : 'Tu turno: ¿cómo ganas una pieza?'); }, 700);
   }
   function jugarUci(u) {
     const m = buscaUci(S, u); if (!m) return null;
@@ -184,7 +184,7 @@
 
   function mueve(m) {
     const antes = S, tras = jugar(S, m), esperada = D.jugadas[idx];
-    const acierta = uci(m) === esperada || hayMate(tras);
+    const acierta = uci(m) === esperada || (D.tipo === 'mate' && hayMate(tras));
     if (!acierta) {
       errores++; bloqueado = true;
       const el = tablero.querySelector(`.aj-c[data-i="${m.t}"]`); el?.classList.add('mal');
@@ -193,7 +193,7 @@
       return;
     }
     S = tras; ultima = m; sel = -1; destinos = []; pistaCasilla = { de: -1, a: -1 }; pinta();
-    if (hayMate(S) || idx + 1 >= D.jugadas.length) { acabar(); return; }
+    if ((D.tipo === 'mate' && hayMate(S)) || idx + 1 >= D.jugadas.length) { acabar(); return; }
     // respuesta del rival y siguiente turno
     bloqueado = true; dilo('¡Bien! Mira cómo responde…', 'bien');
     setTimeout(() => { jugarUci(D.jugadas[idx + 1]); idx += 2; bloqueado = false; dilo('Sigue: ¿cuál es la siguiente?'); }, 750);
@@ -213,6 +213,7 @@
     resuelto = true; bloqueado = true; pinta(); dilo('');
     confeti();
     const final = $('aj-fin'); final.hidden = false;
+    if (D.tipo !== 'mate') { $('aj-fin-ico').textContent = '♞'; $('aj-fin-titulo').textContent = '¡Pieza ganada!'; }
     $('aj-fin-txt').textContent = errores === 0 && pistas === 0 ? '¡A la primera y sin ayuda! Eso es ojo de gran maestra.' : errores + pistas <= 2 ? '¡Muy bien! Casi sin tropiezos.' : '¡Lo has conseguido! Lo importante es que el rey no se escapa.';
     try {
       const r = await fetch(`/Juegos/Ajedrez/${D.id}?handler=Resuelto&id=${D.id}`, { method: 'POST', headers: { 'RequestVerificationToken': token } });

@@ -18,6 +18,12 @@
    "nombre": "Mate en 3",
    "emoji": "🦉",
    "desc": "Tres jugadas: piensa antes de mover."
+  },
+  {
+   "id": 4,
+   "nombre": "Gana material",
+   "emoji": "🦅",
+   "desc": "Horquillas, clavadas y ensartadas: gana una pieza con una idea (y sin que se te escape)."
   }
  ],
  "problemas": [
@@ -34,7 +40,9 @@
    "temas": [
     "Ataque al rey",
     "Medio juego"
-   ]
+   ],
+   "tipo": "mate",
+   "mates": 1
   },
   {
    "id": "4K85X",
@@ -48,7 +56,9 @@
    "rating": 751,
    "temas": [
     "Final"
-   ]
+   ],
+   "tipo": "mate",
+   "mates": 1
   },
   {
    "id": "3bZQC",
@@ -62,7 +72,9 @@
    "rating": 764,
    "temas": [
     "Medio juego"
-   ]
+   ],
+   "tipo": "mate",
+   "mates": 1
   },
   {
    "id": "4NwJW",
@@ -78,7 +90,9 @@
    "rating": 908,
    "temas": [
     "Final"
-   ]
+   ],
+   "tipo": "mate",
+   "mates": 2
   },
   {
    "id": "1reJe",
@@ -95,7 +109,9 @@
    "temas": [
     "Final",
     "Mate de Pillsbury"
-   ]
+   ],
+   "tipo": "mate",
+   "mates": 2
   },
   {
    "id": "33X4c",
@@ -112,7 +128,9 @@
    "temas": [
     "Final",
     "Mate de la Ópera"
-   ]
+   ],
+   "tipo": "mate",
+   "mates": 2
   },
   {
    "id": "2DluY",
@@ -131,7 +149,9 @@
    "temas": [
     "Final",
     "Mate de Pillsbury"
-   ]
+   ],
+   "tipo": "mate",
+   "mates": 3
   },
   {
    "id": "4dWSI",
@@ -150,7 +170,9 @@
    "temas": [
     "Medio juego",
     "Mate de la Ópera"
-   ]
+   ],
+   "tipo": "mate",
+   "mates": 3
   },
   {
    "id": "3gSW5",
@@ -169,7 +191,63 @@
    "temas": [
     "Medio juego",
     "Ataque en el flanco de dama"
-   ]
+   ],
+   "tipo": "mate",
+   "mates": 3
+  },
+  {
+   "id": "0kr9f",
+   "nivel": 4,
+   "n": 1,
+   "fen": "5r2/2p3p1/p2k3p/1p1pp3/1P6/2PP3P/P2N1BK1/8 b - - 0 35",
+   "jugadas": [
+    "c7c5",
+    "f2c5",
+    "d6e6",
+    "c5f8"
+   ],
+   "rating": 1153,
+   "temas": [
+    "Ensartada"
+   ],
+   "tipo": "material",
+   "mates": 0
+  },
+  {
+   "id": "134eC",
+   "nivel": 4,
+   "n": 2,
+   "fen": "2r1r1k1/p4q1p/bp4pP/3R4/P1n3N1/4N3/4QPP1/2R3K1 b - - 0 28",
+   "jugadas": [
+    "f7d5",
+    "g4f6",
+    "g8f7",
+    "f6d5"
+   ],
+   "rating": 1169,
+   "temas": [
+    "Horquilla"
+   ],
+   "tipo": "material",
+   "mates": 0
+  },
+  {
+   "id": "1wOgx",
+   "nivel": 4,
+   "n": 3,
+   "fen": "r1b1k2r/4bppp/p1p3q1/1p2Q3/4N3/3P4/PPP1nPPP/R1B1R2K b kq - 2 16",
+   "jugadas": [
+    "e2c1",
+    "e4d6",
+    "g6d6",
+    "e5d6"
+   ],
+   "rating": 1358,
+   "temas": [
+    "Clavada"
+   ],
+   "tipo": "material",
+   "mates": 0
   }
  ]
 }

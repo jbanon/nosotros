@@ -4,18 +4,19 @@ using System.Text.Json.Nodes;
 namespace Love.Services;
 
 /// <summary>
-/// Problemas de ajedrez en tres niveles (mate en 1, en 2 y en 3), de la base de datos pública de Lichess (CC0), en Seed/ajedrez.json.
+/// Problemas de ajedrez en cuatro niveles (mate en 1, en 2 y en 3, y tácticas para ganar material), de la base de datos pública de Lichess (CC0), en Seed/ajedrez.json.
 /// «Jugadas»: la primera es del rival (la que deja la posición del problema) y después van, alternadas, las del que resuelve y las respuestas.
 /// El tablero y las reglas viven en el navegador (js/ajedrez.js); aquí solo se sirven los datos y se apunta lo resuelto por cada uno.
 /// </summary>
 public class Ajedrez(IWebHostEnvironment env)
 {
     public record Nivel(int Id, string Nombre, string Emoji, string Desc);
-    public record Problema(string Id, int Nivel, int N, string Fen, string[] Jugadas, int Rating, string[] Temas)
+    public record Problema(string Id, int Nivel, int N, string Fen, string[] Jugadas, int Rating, string[] Temas, string Tipo, int Mates)
     {
         /// <summary>Quién resuelve: el contrario de quien mueve en la posición inicial (porque la primera jugada es del rival).</summary>
         public bool JuegaBlancas => Fen.Split(' ')[1] == "b";
-        public int MateEn => Nivel;
+        public bool EsMate => Tipo == "mate";
+        public string Titulo => EsMate ? $"Mate en {Mates}" : "Gana material";
     }
 
     public const string Fuente = "Problemas de la base de datos pública de Lichess (dominio público, CC0).";
@@ -32,7 +33,8 @@ public class Ajedrez(IWebHostEnvironment env)
             var raiz = JsonNode.Parse(File.ReadAllText(Path.Combine(env.ContentRootPath, "Seed", "ajedrez.json")))!;
             niveles = raiz["niveles"]!.AsArray().Select(n => new Nivel(n!["id"]!.GetValue<int>(), n["nombre"]!.GetValue<string>(), n["emoji"]!.GetValue<string>(), n["desc"]!.GetValue<string>())).ToList();
             problemas = raiz["problemas"]!.AsArray().Select(p => new Problema(p!["id"]!.GetValue<string>(), p["nivel"]!.GetValue<int>(), p["n"]!.GetValue<int>(), p["fen"]!.GetValue<string>(),
-                p["jugadas"]!.AsArray().Select(j => j!.GetValue<string>()).ToArray(), p["rating"]!.GetValue<int>(), p["temas"]!.AsArray().Select(t => t!.GetValue<string>()).ToArray())).ToList();
+                p["jugadas"]!.AsArray().Select(j => j!.GetValue<string>()).ToArray(), p["rating"]!.GetValue<int>(), p["temas"]!.AsArray().Select(t => t!.GetValue<string>()).ToArray(),
+                p["tipo"]?.GetValue<string>() ?? "mate", p["mates"]?.GetValue<int>() ?? p["nivel"]!.GetValue<int>())).ToList();
         }
         catch { niveles = new(); problemas = new(); }
     }
