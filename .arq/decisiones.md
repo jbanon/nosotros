@@ -723,3 +723,4 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 
 - (2026-12-08) **Hundir la flota: barcos que se arrastran** al colocar la flota: se agarra el barco por cualquier casilla y se suelta donde cabe (verde si cabe, rojo si no; si no cabe, vuelve a su sitio). El toque sin mover sigue eligiendo/girando. En las casillas de barco `touch-action: none` para que arrastrar no desplace la página.
   **El mar cambia con el escenario** (`data-esc` en `#fl`): bañera con espuma y barquitos amarillos, y «mar de fromage» amarillo en la película; Navidad, el azul de siempre.
+- (2026-12-08) **Nombres de los barcos visibles** (cambian con el escenario): leyenda al colocar (tocar un nombre elige el barco) y, en la batalla, las dos flotas con sus nombres y los hundidos tachados. Los temas de mar del escenario usan `:where()` para no pisar los estilos de barco, tocado y agua.

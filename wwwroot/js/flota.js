@@ -70,6 +70,8 @@
       return { cls: `barco ${v ? 'v' : 'h'} ${j === 0 ? 'ini' : ''} ${j === n - 1 ? 'fin' : ''} ${sel === i ? 'sel' : ''} ${aire}`, html: j === Math.floor(n / 2) ? tipos()[i].emoji : '' };
     });
     $('fl-briefing').textContent = `${ESC().emoji} ${ESC().colocar}`;
+    // Los barcos con su nombre (cambian con el escenario); tocar uno lo elige
+    $('fl-leyenda').innerHTML = tipos().map((t, i) => `<button type="button" class="fl-ley ${sel === i ? 'on' : ''}" data-i="${i}"><span>${t.emoji}</span> ${esc(t.nombre)} <small>${t.largo}</small></button>`).join('');
     const puesta = E && E.colocado;
     $('fl-confirmar').textContent = puesta ? 'Cambiar mi flota' : '¡Flota lista!';
     $('fl-azar').disabled = !!puesta;
@@ -130,6 +132,10 @@
     arr = null; pintaColocar();
   };
   tabCol.addEventListener('pointerup', sueltaBarco); tabCol.addEventListener('pointercancel', sueltaBarco);
+  $('fl-leyenda').addEventListener('click', e => {
+    const b = e.target.closest('.fl-ley'); if (!b || !E || E.colocado) return;
+    audio(); tic(700); sel = sel === +b.dataset.i ? null : +b.dataset.i; pintaColocar();
+  });
   function noCabe(b) { b.classList.add('mal'); setTimeout(() => b.classList.remove('mal'), 400); osc(180, 0.15, 0.15, 'square'); }
   $('fl-azar').addEventListener('click', () => { audio(); alAzar(); tic(600); });
   $('fl-confirmar').addEventListener('click', () => {
@@ -175,7 +181,14 @@
     const vivos = b => b.filter(x => !x.hundido).length;
     const mis = vivos(E.misBarcos || []), suyos = E.flotaTipos.length - E.hundidos.length;
     $('fl-marcador').innerHTML = `<span>Tu flota: <b>${mis}</b> ${'🚢'.repeat(0)}</span><span>${esc(E.otro?.nombre || 'Rival')}: <b>${suyos}</b> barcos</span>`;
+    pintaFlotas();
     pintaPoderes(mia);
+  }
+  // Las dos flotas con sus nombres: los hundidos, tachados (los barcos son los mismos del escenario para los dos)
+  function pintaFlotas() {
+    const ch = (t, hundido) => `<span class="fl-fl ${hundido ? 'hundido' : ''}">${t.emoji} ${esc(t.nombre)}</span>`;
+    const mios = E.misBarcos || [], suyos = new Set(E.hundidos.map(b => b.nombre));
+    $('fl-flotas').innerHTML = `<div><b>Tu flota</b>${mios.map(b => ch(b, b.hundido)).join('')}</div><div><b>${esc(E.otro?.nombre || 'Rival')}</b>${E.flotaTipos.map(t => ch(t, suyos.has(t.nombre))).join('')}</div>`;
   }
   // Los trucos del escenario: un botón por cada uno (se gasta al usarlo)
   function pintaPoderes(mia) {
