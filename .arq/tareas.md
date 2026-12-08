@@ -214,4 +214,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-08 | Hundir la flota: los barcos se arrastran al colocarlos (con fantasma verde/rojo) y el tablero cambia de aspecto en cada escenario (bañera, mar de fromage) | 5a00ae1 |
 | 2026-12-08 | Hundir la flota: los nombres de los barcos del escenario se ven al colocar (leyenda) y en la batalla (las dos flotas, con los hundidos tachados); arreglo del tema de mar que tapaba los barcos | c379c44 |
 | 2026-12-08 | Juego nuevo: Problemas de ajedrez (3 niveles: mate en 1, 2 y 3; 3 problemas por nivel de Lichess CC0; tablero blanco y azul, motor con reglas completas en el navegador, pistas, récords y dado) | becb139 |
-| 2026-12-08 | Ajedrez: se ve oscuro cuando el sistema está en oscuro (variables `--aj-*`) y cuarto nivel «Gana material» con 3 problemas (ensartada, horquilla, clavada) | (este) |
+| 2026-12-08 | Ajedrez: se ve oscuro cuando el sistema está en oscuro (variables `--aj-*`) y cuarto nivel «Gana material» con 3 problemas (ensartada, horquilla, clavada) | 97e224f |
