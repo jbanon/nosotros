@@ -817,31 +817,24 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   - **Rápidos**: 16/36/64 piezas (4×4, 6×6, 8×8) con cualquiera de los dos dibujos, contra el reloj; récords `puzzle16/36/64` (menos es mejor); el 36 y el 64 dan la tirada del día; **terminar uno de 64 da la socorrista**.
   - Piezas con pestañas de verdad dibujadas en canvas (`js/puzzle.js`, sin librerías): se arrastran a su sitio o se toca la pieza y luego su sitio; solo encajan en su sitio. «Guía» enseña la imagen en tenue; «Solo bordes» en los rápidos; «Acercar» (×2) en el de la casa para el móvil.
 
-## Cacas al cubo (Javier, 2026-12-08: «un clon de Mario's Cement Factory… con Briska cagando y Raquel en los ascensores»)
-- **No es un clon**: arcade propio del género «maquinita LCD» (pocas posiciones, todo a golpe de tic, cuatro flechas, puntos
-  que aceleran, vidas). Disposición, reglas, dibujos y sonidos nuestros: la casa en corte, **3 plantas × 5 habitaciones**,
-  **escalera libre a la derecha** y **montacargas a la izquierda** que para 3 tics en cada planta (2 → 1 → 0 → 1 → 2) y solo
-  se puede coger cuando está en tu planta (te lleva). **Cubo en el recibidor** (planta baja, izquierda). `/Juegos/Cacas`,
-  `js/cacas.js` (31 KB, canvas 2D, sin librerías), CSS con prefijo `ccb-`.
-- Briska pasea (un paso cada 2 tics, cambia de planta por la escalera) y **se agacha 2 tics antes** de cada caca (aviso).
-  Los niños (Miranda, Aroa, Elsa, Marcos, Naia y «una visita») **aparecen en la escalera con su nombre, esperan 3 tics**
-  (aviso) y cruzan la planta hacia la izquierda; si pisan una caca, pisotón (3 vidas). Raquel: **una casilla por pulsación,
-  al instante** (mínimo 70 ms entre dos; una pulsación guardada como mucho); recoge al pasar (bolsita de 3) y vacía en el
-  cubo: 1 pt por caca recogida, 2 por cada una vaciada y 3 de propina con la bolsita llena. Reto del dado: 100 puntos.
-- **Curva del tic** (ms según puntos, lineal entre tramos): 0-12: 520 · 30: 440 · 50: 440 · 80: 360 · 110: 360 · 160: 300 ·
-  220: 300 · 300: 250 · ≥450: 230. **Respiros**: tras un pisotón el tic se alarga un 35 % y vuelve en 24 tics (más 0,9 s de
-  pausa); en cada hito de 100 puntos, un 20 % que vuelve en 12 tics. Por **nivel** (1 + puntos/60, tope 8): niño cada
-  14→8 tics, paso del niño 3→2 tics, cacas a la vez 2→5, tics mínimos entre cacas 8→5, probabilidad de que el niño vaya
-  a una planta con caca 0,5→0,85.
-- **Garantía de salvación** (que perder sea culpa tuya): un niño solo sale a una planta si, con todas las amenazas
-  pendientes ordenadas por plazo (incluida la caca anunciada, que no se puede coger hasta que cae, y pasando por el cubo
-  cuando la bolsita se llena), da tiempo concediendo **220 ms de reacción + 170 ms por movimiento** (`holgura`); si no,
-  espera al tic siguiente. Briska no deja caca donde hay un niño ni en el cubo; si cae debajo de Raquel con sitio, «le cae
-  en la bolsita». Comprobado con el bot de `tools/cacas` (LEEME): a 150-170 ms/mov, 0 pisotones a tope; ventana mínima
-  real entre que aparece el niño y pisa: 690 ms a tope (3 tics), 900-1500 ms en los primeros minutos.
-- Ritmo medido (bot perfecto): ~20 pts al minuto, 55-75 a los 3 min, 80-110 a los 4; un jugador flojo (300 ms/mov) aguanta
-  6-8 min. Sonido: pitidos de onda cuadrada con WebAudio (respeta `gl-mudo`), vibración corta; pausa al ocultar la pestaña;
-  teclado: flechas o A/D + W/S, espacio = pausa/otra. `briska-rasca.js` sigue pasando por encima (hándicap).
+## Cacas al cubo (Javier, 2026-12-08; rehecho el 2026-12-09)
+- Javier pidió un clon tal cual de *Mario's Cement Factory*. **No se hacen clones** (ni su pantalla, ni su disposición, ni sus
+  reglas una a una); sí un arcade propio del mismo género con mecánica parecida. La 1.ª versión (escalera libre + montacargas
+  + niños que pisan) no le gustó: «para qué el montacargas si tienes la escalera». Rehecho el 2026-12-09 con su visto bueno:
+- **Azotea** con perros (Briska siempre la primera; los del barrio, de colores) que entran por un lado, se paran sobre uno de
+  los **dos canalones**, **se agachan 2 tics** (aviso) y la caca cae al depósito de la planta de arriba. **3 plantas × 2
+  depósitos**; cada uno aguanta **3** y con la 4.ª **se desborda** (fallo; «le ha caído a…»). Raquel, al lado de un depósito,
+  pulsa **VACIAR** y todo lo que tiene baja al depósito de abajo (desde la planta baja, a los **cubos del sótano**). Vaciar
+  encima de un depósito casi lleno también lo desborda.
+- **Sin escalera**: dos **ascensores que no paran** (paternóster: dos cabinas cada uno, medio recorrido de separación); el de la
+  izquierda siempre sube y el de la derecha siempre baja. Se entra y se sale solo con la cabina a la altura de una planta
+  (está alineada 1 tic de cada 3). Entrar al hueco sin cabina = caída (fallo); quedarse en la cabina al final = coscorrón
+  (arriba) o sótano (abajo). 3 fallos y se acaba.
+- Puntos: 1 por cada caca que baja una planta, 2 por cada una que llega al cubo, +5 por vaciar 3 de golpe en el cubo. Nivel =
+  1 + puntos/40 (tope 8): más perros a la vez, más seguidos, más rápidos y menos tics entre caca y caca. Curva del tic: 540 ms
+  → 250 ms con mesetas, y respiros tras un fallo y cada 100 puntos. Reto del dado: 100 puntos. Mandos: ◀ ▶ y VACIAR
+  (teclado: flechas, espacio/▲/▼, P pausa).
+- Calibrado con el bot de `tools/cacas` (ver LEEME para las cifras).
 
 ## Ajedrez con reloj (Javier, 2026-12-08, ideas §1)
 - `/Juegos/Jaque`, patrón de la Flota (hasta 3 tableros en memoria, SSE + POST, cambiar de mesa). **El servidor es el árbitro**:

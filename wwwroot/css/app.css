@@ -2758,6 +2758,8 @@ body.ccb-jugando { overflow: hidden; }
 .ccb-btn { width: min(74px, 18vw); height: min(74px, 18vw); border: 0; border-radius: 50%; background: #e8b84a; color: #26192f; font-size: 1.7rem; font-weight: 900; box-shadow: 0 5px 0 #a8802a, 0 8px 14px rgba(0,0,0,.35); cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
 .ccb-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #a8802a, 0 3px 6px rgba(0,0,0,.35); }
 .ccb-centro { display: flex; flex-direction: column; gap: 6px; }
+.ccb-btn.ccb-vaciar { width: min(132px, 32vw); border-radius: 999px; background: #e24a6b; color: #fff; font-size: 1.05rem; letter-spacing: .04em; box-shadow: 0 5px 0 #9b2440, 0 8px 14px rgba(0,0,0,.35); }
+.ccb-btn.ccb-vaciar:active { box-shadow: 0 1px 0 #9b2440, 0 3px 6px rgba(0,0,0,.35); }
 .ccb-mini { width: 36px; height: 30px; border: 0; border-radius: 10px; background: rgba(255,255,255,.14); color: #fff; font-size: .85rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 @media (min-width: 700px) { .ccb-pantalla { padding-left: max(8px, calc(50vw - 260px)); padding-right: max(8px, calc(50vw - 260px)); } }
 @media (prefers-color-scheme: dark) { :root:not([data-tema]) .ccb-pantalla { background: #1d1526; } }

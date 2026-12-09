@@ -67,6 +67,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-09 | Cacas al cubo rehecho a petición de Javier: perros en la azotea, depósitos de 3 por planta que se vacían hacia abajo hasta el cubo y ascensores que no paran (sin escalera); calibrado con el nuevo bot de `tools/cacas` | — |
 | 2026-12-08 | Puzzle en ordenador: con pantalla ancha y apaisada (≥980 px), tablero a la izquierda y bandeja de piezas al lado (sticky); el tablero puede usar hasta el 80 % del alto | — |
 | 2026-12-08 | Ajedrez con reloj entre dos móviles (`/Juegos/Jaque`, `Services/Jaque.cs` + `AjedrezMotor.cs`, `js/jaque.js`): servidor árbitro con reglas completas y relojes 3/5/5+2/10; tablas, rendirse, revancha; marcador por pareja en Duelos y dado al ganador. Motor JS común `js/ajedrez-motor.js` | — |
 | 2026-12-08 | Cacas al cubo: arcade propio estilo maquinita LCD (`/Juegos/Cacas`, `js/cacas.js`): tic global con curva por puntos, Raquel una casilla por pulsación, garantía de salvación comprobada con el bot de `tools/cacas`; tarjeta en Juegos, récord «cacas» (pts) y dado a los 100 puntos | — |

@@ -12,16 +12,16 @@
         </div>
     </header>
     <section class="adv-tarjeta ccb-inicio">
-        <p>Briska anda suelta por la casa y va dejando <b>cacas</b> donde le pilla. Raquel, bolsita en mano, las recoge por las tres plantas y las lleva al <b>cubo del recibidor</b>… antes de que alguien las pise.</p>
+        <p>Los perros del barrio (y Briska, la primera) han descubierto la <b>azotea</b>… y la usan de baño. Las cacas caen por los <b>canalones</b> a los depósitos de la casa, y Raquel tiene que bajarlas planta a planta hasta los <b>cubos del sótano</b> antes de que algo se desborde.</p>
         <ul class="ccb-reglas">
-            <li>Cada flecha mueve a Raquel <b>una casilla</b>, al instante. Por la <b>escalera</b> (derecha) se sube y se baja cuando quieras; el <b>montacargas</b> (izquierda) va a su aire: solo entras si está en tu planta, y te lleva.</li>
-            <li>Cuando Briska <b>se agacha</b>, ya sabes lo que viene. Pasa por encima de la caca para meterla en la bolsita (caben <b>3</b>) y vacíala en el cubo: 1 punto por caca recogida, 2 por cada una que vacías y 3 de propina si la bolsita iba llena.</li>
-            <li>Los niños (Miranda, Aroa, Elsa, Marcos, Naia… y alguna visita) aparecen en la escalera, se lo piensan un momento y cruzan la planta hasta su cuarto. Si pisan una caca, <b>pisotón</b>: 3 pisotones y se acabó.</li>
-            <li>Cuantos más puntos, más deprisa va todo. Con @Love.Pages.Juegos.CacasModel.Reto puntos, tirada del dado de Briska. Y si ves algo saltar en el lomo de Briska… es Bripulgosa saludando.</li>
+            <li>Hay dos tubos, y cada uno tiene un <b>depósito en cada planta</b>. Ponte al lado de uno y pulsa <b>VACIAR</b>: lo que tenga cae al depósito de abajo (o, desde la planta baja, al cubo).</li>
+            <li>Cada depósito aguanta <b>3 cacas</b>. Con la cuarta se desborda y le cae a alguien de la casa. Ojo: si vacías encima de un depósito casi lleno, también se desborda.</li>
+            <li>No hay escalera: solo dos <b>ascensores que no paran</b>. El de la izquierda siempre <b>sube</b> y el de la derecha siempre <b>baja</b>. Entra y sal cuando la cabina esté a tu altura; si entras al hueco sin cabina, te caes. Y no te quedes dentro hasta el final: arriba hay techo y abajo, sótano.</li>
+            <li>Cuando un perro <b>se agacha</b>, ya sabes lo que viene. 3 fallos y se acaba. Cuantos más puntos, más perros y más deprisa. Con @Love.Pages.Juegos.CacasModel.Reto puntos, tirada del dado de Briska.</li>
         </ul>
         <p class="ccb-record" id="ccb-record">@(Model.Record is int r ? $"🏆 Tu récord: {r} puntos" : "Todavía sin récord")</p>
-        <button type="button" class="btn adv-btn primario ancho" id="ccb-empezar">¡A recoger!</button>
-        <p class="suave2 peq">En el ordenador: flechas o A/D y W/S; espacio para pausa.</p>
+        <button type="button" class="btn adv-btn primario ancho" id="ccb-empezar">¡A la azotea!</button>
+        <p class="suave2 peq">En el ordenador: flechas ◀ ▶ para andar, espacio (o ▲/▼) para vaciar y P para pausa.</p>
     </section>
 </div>
 <div class="ccb-pantalla" id="ccb-pantalla" data-reto="@Love.Pages.Juegos.CacasModel.Reto" hidden>
@@ -33,7 +33,7 @@
     <div class="ccb-mandos">
         <div class="ccb-par"><button type="button" class="ccb-btn" data-dir="izq" aria-label="Izquierda">◀</button><button type="button" class="ccb-btn" data-dir="der" aria-label="Derecha">▶</button></div>
         <div class="ccb-centro"><button type="button" class="ccb-mini" id="ccb-pausa" aria-label="Pausa">❚❚</button><button type="button" class="ccb-mini" id="ccb-mudo" aria-label="Sonido">🔊</button><button type="button" class="ccb-mini" id="ccb-salir" aria-label="Salir">✕</button></div>
-        <div class="ccb-par"><button type="button" class="ccb-btn" data-dir="arr" aria-label="Subir">▲</button><button type="button" class="ccb-btn" data-dir="aba" aria-label="Bajar">▼</button></div>
+        <button type="button" class="ccb-btn ccb-vaciar" data-dir="vaciar" aria-label="Vaciar">VACIAR</button>
     </div>
 </div>
 @Html.AntiForgeryToken()
