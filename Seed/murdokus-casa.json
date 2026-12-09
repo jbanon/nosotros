@@ -647,6 +647,744 @@
         2
       ],
       "explicacion": "En el suelo nadie se rio ni tapó la pantalla: la del suelo miraba al techo como si nada. Al techo no miraban ni Elsa ni Aroa, así que la del suelo, con Briska y cara de inocente, era Naia. Aroa no cabe en el brazo del sofá: estaba en el cojín del medio, donde nadie tapa la pantalla, luego Aroa se reía sola. Y Elsa, en el brazo, tapando la pantalla con la mano como si fuera un examen. Autora de la frase: Naia, mirando al techo, que es como se escriben las mejores ironías. Briska ha aceptado el cargo de chivata oficial, pero solo a cambio de croquetas."
+    },
+    {
+      "id": "segunda-merienda",
+      "titulo": "El caso de la segunda merienda",
+      "dificultad": "media",
+      "coleccion": "cine",
+      "protagonistas": [
+        "Frodo",
+        "Sam",
+        "Pippin",
+        "Gandalf"
+      ],
+      "caso": "En la Comarca se celebra el cumpleaños de Bilbo, que en idioma hobbit significa «se celebra comer». Para la segunda merienda (la que va después de la primera merienda, antes de la merienda-cena y bastante antes de la cena de verdad), Bilbo había dejado en la despensa una tarta de moras de tres pisos y un letrero que decía, muy clarito, «NO». Cuando fueron a por ella solo quedaban el plato, el letrero y una miga con cara de culpable. A esa hora había cuatro invitados dando vueltas por la fiesta, cada uno en un sitio distinto y con una cosa distinta en la mano. Quien estaba en la despensa es quien se zampó la tarta.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Frodo",
+            "Sam",
+            "Pippin",
+            "Gandalf"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En la despensa",
+            "En el jardín",
+            "Bajo la carpa",
+            "Junto a los fuegos artificiales"
+          ],
+          "cortos": [
+            "Despensa",
+            "Jardín",
+            "Carpa",
+            "Fuegos"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba?",
+          "items": [
+            "Una sartén",
+            "Un mapa de la Comarca",
+            "Un cohete con forma de dragón",
+            "Una cuchara de postre"
+          ],
+          "cortos": [
+            "Sartén",
+            "Mapa",
+            "Cohete",
+            "Cuchara"
+          ]
+        }
+      ],
+      "pistas": [
+        "En el jardín no estaban ni Sam (y eso que Sam vive prácticamente abrazado a las coles) ni quien llevaba la cuchara de postre.",
+        "Junto a los fuegos artificiales no estaban ni Sam ni quien llevaba el mapa de la Comarca. Sam, porque los petardos le ponen los rizos de punta; el del mapa, porque un mapa chamuscado no lleva a ninguna parte.",
+        "Bajo la carpa no estaban ni Frodo ni quien llevaba el cohete con forma de dragón. Menos mal: la carpa es de tela, y los dragones tienen muy mal carácter.",
+        "La cuchara de postre pasó toda la tarde en la despensa o en el jardín. Las cucharas no se van solas de paseo.",
+        "Frodo no pisó la despensa. Andaba muy ocupado no pensando en cierto anillo que, por supuesto, no llevaba en el bolsillo.",
+        "Pippin no llevaba la cuchara: él las tartas se las come a mordiscos, como manda la tradición hobbit."
+      ],
+      "remate": "La miga sospechosa estaba en el suelo de la despensa, y la tarta nunca salió de allí: se la comieron dentro, sin plato y sin testigos.",
+      "solucion": [
+        3,
+        0,
+        3
+      ],
+      "explicacion": "La cuchara estaba en la despensa o en el jardín, pero en el jardín no estaba, así que estaba en la despensa. ¿Quién la llevaba? Sam no, Pippin tampoco, y Frodo no pisó la despensa: fue Gandalf. Sam no estaba ni en el jardín ni en los fuegos, y la despensa ya es de Gandalf: Sam estaba bajo la carpa, y como allí no había cohete y él no llevaba ni la cuchara ni el mapa, Sam llevaba la sartén (por si acaso). A Frodo y a Pippin les quedan el mapa y el cohete; Frodo no llevaba el cohete, así que llevaba el mapa, y como el mapa no estaba junto a los fuegos, Frodo estaba en el jardín. Pippin, junto a los fuegos con el cohete-dragón (ya sabemos cómo acabó eso). Culpable: Gandalf, en la despensa, con la cuchara de postre. Un mago nunca llega tarde a la merienda."
+    },
+    {
+      "id": "ron-acaba",
+      "titulo": "El caso del ron que siempre se acaba",
+      "dificultad": "media",
+      "coleccion": "cine",
+      "protagonistas": [
+        "Jack Sparrow",
+        "Elizabeth",
+        "Will",
+        "Barbossa"
+      ],
+      "caso": "A bordo de la Perla Negra ha vuelto a pasar lo de siempre: el barril de ron está vacío. El capitán Jack Sparrow («capitán», insiste él) se ha subido a una caja y le ha preguntado al cielo, al mar y a una gaviota por qué siempre se acaba el ron. Esta vez nadie se lo ha bebido: alguien lo ha escondido, que es todavía peor. A esa hora cada uno estaba en un rincón distinto del barco y llevaba una cosa distinta. Quien estaba en la bodega es quien lo escondió.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Jack Sparrow",
+            "Elizabeth",
+            "Will",
+            "Barbossa"
+          ],
+          "cortos": [
+            "Jack",
+            "Elizabeth",
+            "Will",
+            "Barbossa"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En la bodega",
+            "Al timón",
+            "En la cofa",
+            "En el camarote del capitán"
+          ],
+          "cortos": [
+            "Bodega",
+            "Timón",
+            "Cofa",
+            "Camarote"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba?",
+          "items": [
+            "La brújula que no marca el norte",
+            "Un catalejo",
+            "Una manzana verde",
+            "Una espada"
+          ],
+          "cortos": [
+            "Brújula",
+            "Catalejo",
+            "Manzana",
+            "Espada"
+          ]
+        }
+      ],
+      "pistas": [
+        "Jack, o estaba en su camarote, o se comía la manzana verde, pero no las dos cosas a la vez: en la cama no come nunca, porque luego encuentra migas en el sombrero y le dan escalofríos.",
+        "Al timón no estaban ni Elizabeth ni quien llevaba el catalejo. Al timón se mira hacia delante, no por un tubito.",
+        "En la cofa no estaban ni Elizabeth ni quien se comía la manzana verde: desde allí arriba las pepitas caen en la cabeza de alguien, y ese alguien siempre se enfada.",
+        "Al timón estaba Will o Barbossa. Jack y Elizabeth tienen prohibido conducir el barco desde el incidente del arrecife.",
+        "En la cofa estaba quien llevaba la espada, vigilando por si al Kraken le daba por asomarse a merendar.",
+        "Barbossa no tenía la manzana verde. Alguien se la ha comido y él lleva toda la tarde mirando a todo el mundo con un ojo entornado."
+      ],
+      "remate": "El barril lleno apareció en la bodega, detrás de unas redes. Nadie lo movió después: quien estaba allí lo escondió.",
+      "solucion": [
+        1,
+        0,
+        0
+      ],
+      "explicacion": "La manzana no era de Elizabeth ni de Barbossa: era de Jack o de Will. La espada estaba en la cofa y Elizabeth no subió a la cofa; tampoco llevaba ni el catalejo ni la manzana, así que llevaba la brújula. Si Jack se comiera la manzana, no estaría en el camarote; tampoco al timón (allí estaba Will o Barbossa) ni en la cofa (allí no había manzana): estaría en la bodega, Elizabeth en el camarote, y al timón quedaría Will o Barbossa con la espada o el catalejo. Pero el catalejo no estaba al timón y la espada estaba en la cofa: imposible. Así que la manzana era de Will y Jack estaba en su camarote. Elizabeth no estaba ni al timón ni en la cofa ni en el camarote: estaba en la bodega. Will, con su manzana, no estaba en la cofa: estaba al timón, y Barbossa en la cofa con la espada. A Jack le queda el catalejo. Culpable: Elizabeth, en la bodega, con la brújula. Dejó una nota en el barril: «Por vuestro bien. E.» No es la primera vez que le hace eso al ron."
+    },
+    {
+      "id": "galletas-abuelita",
+      "titulo": "El caso de las galletas de la abuelita",
+      "dificultad": "media",
+      "coleccion": "cine",
+      "protagonistas": [
+        "Caperucita",
+        "el Lobo",
+        "la Abuelita",
+        "el Leñador"
+      ],
+      "caso": "Caperucita salió de casa con una cesta de galletas de chocolate recién hechas, todavía calentitas, y la orden de no entretenerse por el bosque. Cuando la cesta llegó a casa de la abuelita, dentro solo quedaban migas y una servilleta muy arrugada. Esa mañana había cuatro personajes del cuento repartidos por el bosque, cada uno en un sitio distinto y con una cosa distinta. Las migas, que son muy chivatas, señalan a quien estaba en el camino del bosque.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Caperucita",
+            "El Lobo",
+            "La Abuelita",
+            "El Leñador"
+          ],
+          "cortos": [
+            "Caperucita",
+            "Lobo",
+            "Abuelita",
+            "Leñador"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En el camino del bosque",
+            "En casa de la abuelita",
+            "En el río",
+            "En el claro de las setas"
+          ],
+          "cortos": [
+            "Camino",
+            "Casa",
+            "Río",
+            "Claro"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba?",
+          "items": [
+            "Un tarro de miel",
+            "Un ramo de flores",
+            "Las gafas de la abuelita",
+            "Un gorro de dormir"
+          ],
+          "cortos": [
+            "Miel",
+            "Flores",
+            "Gafas",
+            "Gorro"
+          ]
+        }
+      ],
+      "pistas": [
+        "En el claro de las setas no estaban ni el Lobo ni quien llevaba el ramo de flores. El Lobo es alérgico a las setas, y las flores, a los lobos.",
+        "En casa de la abuelita no estaban ni la Abuelita (había salido, la muy andarina) ni quien llevaba el ramo de flores.",
+        "En el claro tampoco estaban ni Caperucita ni quien llevaba el tarro de miel: allí hay más avispas que setas.",
+        "En el camino del bosque estaba Caperucita o la Abuelita. Nadie más se atreve a ir por ahí: está lleno de carteles de «Cuidado con el lobo».",
+        "El Lobo, o estaba en el claro, o llevaba el gorro de dormir. Una de las dos cosas. Y no preguntes para qué quiere un lobo un gorro de dormir.",
+        "Caperucita no pisó el camino del bosque: su madre le dijo «no te entretengas por el camino» y ella se lo tomó al pie de la letra."
+      ],
+      "remate": "El caminito de migas empieza y acaba en el camino del bosque: allí se comieron las galletas.",
+      "solucion": [
+        2,
+        0,
+        0
+      ],
+      "explicacion": "Caperucita no estaba en el camino, así que en el camino estaba la Abuelita. El Lobo no estaba en el claro, así que llevaba el gorro de dormir (a saber para qué). En el claro no estaban ni el Lobo, ni Caperucita, ni la Abuelita: estaba el Leñador. A Caperucita y al Lobo les quedan la casa y el río. Las flores no eran del Lobo ni de la Abuelita ni estaban en el claro, así que eran de Caperucita; y como las flores no estaban en la casa, Caperucita estaba en el río y el Lobo, en la casa (con el gorro puesto, claro). La miel no era de Caperucita ni estaba en el claro: era de la Abuelita. Al Leñador le quedan las gafas de la abuelita, que encontró entre las setas. Culpable: la Abuelita, en el camino, con el tarro de miel. No pudo esperar: las galletas olían demasiado bien."
+    },
+    {
+      "id": "silla-osito",
+      "titulo": "El caso de la sillita rota",
+      "dificultad": "media",
+      "coleccion": "cine",
+      "protagonistas": [
+        "Ricitos de Oro",
+        "Papá Oso",
+        "Mamá Osa",
+        "Osito"
+      ],
+      "caso": "En casa de los osos ha vuelto a pasar: la sillita de Osito está hecha astillas. Todo el mundo mira a Ricitos de Oro, que pone cara de «otra vez yo no» y jura por sus rizos que esta vez no ha sido. Esa tarde, cada uno de los cuatro estaba en una parte distinta de la casa del bosque y llevaba una cosa distinta. La sillita estaba en el salón: quien estaba allí es quien se sentó encima.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Ricitos de Oro",
+            "Papá Oso",
+            "Mamá Osa",
+            "Osito"
+          ],
+          "cortos": [
+            "Ricitos",
+            "Papá",
+            "Mamá",
+            "Osito"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En la cocina",
+            "En el salón",
+            "En el dormitorio",
+            "En el jardín"
+          ],
+          "cortos": [
+            "Cocina",
+            "Salón",
+            "Dormitorio",
+            "Jardín"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba?",
+          "items": [
+            "Una cuchara de madera",
+            "Un tarro de miel",
+            "Una almohada",
+            "Una cometa"
+          ],
+          "cortos": [
+            "Cuchara",
+            "Miel",
+            "Almohada",
+            "Cometa"
+          ]
+        }
+      ],
+      "pistas": [
+        "En el dormitorio no estaban ni Mamá Osa ni quien llevaba el tarro de miel: Mamá Osa no deja entrar miel donde se duerme, que luego las sábanas se pegan.",
+        "En el jardín estaba Papá Oso o Mamá Osa, regando las moras como cada tarde.",
+        "En el salón no estaban ni Osito ni quien llevaba la almohada.",
+        "En el dormitorio tampoco estaban ni Osito ni quien llevaba la almohada. Osito, en cuanto se habla de ordenar el cuarto, desaparece.",
+        "Osito llevaba la cometa. Dentro de casa no vuela, pero él lo sigue intentando con mucha fe.",
+        "Papá Oso no llevaba la cuchara de madera: la última vez que removió las gachas, la dejó con forma de rosquilla."
+      ],
+      "remate": "La sillita estaba en el salón y nadie la movió de allí: quien estaba en el salón se sentó encima.",
+      "solucion": [
+        1,
+        1,
+        1
+      ],
+      "explicacion": "Osito no estaba ni en el salón ni en el dormitorio, y en el jardín estaba uno de sus padres: Osito estaba en la cocina, con su cometa. En el dormitorio no estaban ni Mamá Osa ni Osito, así que allí estaba Ricitos o Papá Oso. La almohada no estaba ni en el salón ni en el dormitorio ni en la cocina (allí estaba la cometa): estaba en el jardín. Quien estaba en el dormitorio no llevaba ni la miel, ni la almohada, ni la cometa: llevaba la cuchara; y Papá Oso no llevaba la cuchara, así que en el dormitorio estaba Ricitos, con la cuchara (probando gachas, para variar). A Papá Oso y Mamá Osa les quedan la miel y la almohada; Mamá Osa no llevaba la miel, así que llevaba la almohada y estaba en el jardín. Papá Oso, en el salón, con el tarro de miel. Culpable: Papá Oso, que se sentó en la sillita de Osito para comer miel tranquilo. Ricitos, por una vez, inocente."
+    },
+    {
+      "id": "martillo-thor",
+      "titulo": "El caso del martillo que alguien levantó",
+      "dificultad": "difícil",
+      "coleccion": "cine",
+      "protagonistas": [
+        "Iron Man",
+        "el Capitán América",
+        "Hulk",
+        "la Viuda Negra"
+      ],
+      "caso": "Thor dejó su martillo encima de la mesa del cuartel de los Vengadores («no lo toquéis; total, no podéis») y bajó a por un batido de fresa. Cuando volvió, el martillo estaba en otro sitio. Y ese martillo no lo levanta cualquiera: solo quien es digno, o eso dicen las instrucciones. Había cuatro Vengadores en el cuartel, cada uno en una sala distinta y haciendo una cosa distinta. El martillo apareció en el gimnasio, junto a las pesas: quien estaba allí lo levantó.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Iron Man",
+            "El Capitán América",
+            "Hulk",
+            "La Viuda Negra"
+          ],
+          "cortos": [
+            "Iron Man",
+            "Capitán",
+            "Hulk",
+            "Viuda"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En el laboratorio",
+            "En el gimnasio",
+            "En la cocina",
+            "En la azotea"
+          ],
+          "cortos": [
+            "Laboratorio",
+            "Gimnasio",
+            "Cocina",
+            "Azotea"
+          ]
+        },
+        {
+          "nombre": "¿Qué hacía?",
+          "items": [
+            "Entrenar",
+            "Hacer tortitas",
+            "Arreglar un dron",
+            "Hackear un ordenador"
+          ],
+          "cortos": [
+            "Entrenar",
+            "Tortitas",
+            "Dron",
+            "Hackear"
+          ]
+        }
+      ],
+      "pistas": [
+        "El dron se arregló en la cocina o en la azotea: son los únicos sitios con un enchufe que aguanta el soldador de Tony sin que se quede a oscuras medio Nueva York.",
+        "En el gimnasio no estaban ni Hulk (lo rompió el martes y sigue castigado) ni quien arreglaba el dron.",
+        "En el laboratorio no estaban ni el Capitán América ni quien hacía tortitas. El Capitán se pierde entre tanto botón, y las tortitas hechas entre tubos de ensayo saben a química.",
+        "La Viuda Negra hackeaba un ordenador. Lo hace hasta en vacaciones; dice que la relaja.",
+        "Hulk no entrenaba: dice que él ya viene entrenado de casa.",
+        "En la azotea nadie hacía tortitas: con el viento que hace ahí arriba, la masa acaba en Nueva Jersey.",
+        "Iron Man tampoco entrenaba: tiene un traje que hace las flexiones por él mientras él se toma un café."
+      ],
+      "remate": "El martillo apareció en el gimnasio, junto a las pesas, y nadie lo cambió de sitio después.",
+      "solucion": [
+        1,
+        1,
+        0
+      ],
+      "explicacion": "La Viuda Negra hackeaba. Hulk no entrenaba ni hackeaba, y tampoco arreglaba el dron (la pista del gimnasio dice que Hulk y quien arreglaba el dron son personas distintas): Hulk hacía tortitas. Iron Man no entrenaba, ni hackeaba, ni hacía tortitas: arreglaba el dron. Al Capitán le queda entrenar. Las tortitas no se hacían en el laboratorio ni en la azotea, y Hulk no estaba en el gimnasio: Hulk estaba en la cocina. El dron se arregló en la cocina o en la azotea, y la cocina ya es de Hulk: Iron Man estaba en la azotea. El Capitán no estaba en el laboratorio, así que estaba en el gimnasio, y la Viuda Negra, en el laboratorio. Culpable: el Capitán América, en el gimnasio, entrenando. Thor encontró una nota junto a las pesas: «Perdona, solo quería ver si aún podía. Sigo pudiendo.»"
+    },
+    {
+      "id": "pocion-myrtle",
+      "titulo": "El caso de la poción del baño de Myrtle",
+      "dificultad": "difícil",
+      "coleccion": "cine",
+      "protagonistas": [
+        "Harry",
+        "Hermione",
+        "Ron",
+        "Luna"
+      ],
+      "caso": "Alguien ha estado preparando una poción a escondidas en el baño de Myrtle la Llorona, y Myrtle está tan indignada que ha encharcado de lágrimas medio pasillo del segundo piso. Filch ya se ha resbalado tres veces y está que echa chispas. Esa noche, cuatro alumnos andaban fuera de la cama (cosa que, por supuesto, está prohibidísima), cada uno en un sitio distinto del castillo y con un objeto distinto. Quien estaba en el baño de Myrtle es quien removía el caldero.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Harry",
+            "Hermione",
+            "Ron",
+            "Luna"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En la biblioteca",
+            "En el baño de Myrtle",
+            "En el invernadero",
+            "En la torre de Astronomía"
+          ],
+          "cortos": [
+            "Biblioteca",
+            "Baño",
+            "Invernadero",
+            "Torre"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba?",
+          "items": [
+            "La capa de invisibilidad",
+            "El mapa del merodeador",
+            "El giratiempo",
+            "Las gafas raras de Luna"
+          ],
+          "cortos": [
+            "Capa",
+            "Mapa",
+            "Giratiempo",
+            "Gafas"
+          ]
+        }
+      ],
+      "pistas": [
+        "En la biblioteca no estaban ni Luna ni quien llevaba las gafas raras de Luna. La bibliotecaria dice que esas gafas asustan a los libros, y los libros de Hogwarts, cuando se asustan, muerden.",
+        "En el invernadero no estaban ni Hermione ni quien llevaba el giratiempo: con tanta mandrágora chillando no hay quien oiga el tic-tac.",
+        "Ron, o estaba en el baño de Myrtle, o llevaba el giratiempo, pero no las dos cosas: Myrtle no deja entrar nada que haga tic-tac, porque le recuerda los cincuenta años que lleva allí metida.",
+        "En la biblioteca no estaban ni Harry ni quien llevaba el giratiempo. Harry solo entra en la biblioteca si hay una sección prohibida de por medio.",
+        "En el baño nadie llevaba las gafas raras: con ellas Myrtle se veía todavía más llorona, y eso ya era difícil.",
+        "Ron no llevaba la capa de invisibilidad: es tan alto que le asomaban los pies, y unos pies flotando por el pasillo llaman bastante la atención.",
+        "Ron no subió a la torre de Astronomía: le dan vértigo hasta las escobas, y eso que juega al quidditch."
+      ],
+      "remate": "El caldero seguía caliente en el baño de Myrtle: quien estaba allí lo removía.",
+      "solucion": [
+        2,
+        1,
+        1
+      ],
+      "explicacion": "El giratiempo no era ni de Harry ni de Hermione, ni estaba en la biblioteca ni en el invernadero: era de Ron o de Luna, en el baño o en la torre. Si fuera de Ron, Ron no estaría en el baño, y tampoco en la torre: tendría que estar en la biblioteca o en el invernadero, donde no estaba el giratiempo. Imposible. Así que el giratiempo era de Luna y Ron estaba en el baño. Luna, entonces, en la torre. Las gafas raras no eran de Luna ni estaban en el baño; Ron no llevaba ni la capa, ni el giratiempo, ni las gafas: llevaba el mapa. En la biblioteca no estaban ni Harry, ni Luna, ni Ron: estaba Hermione, y Harry en el invernadero. Las gafas no estaban en la biblioteca, así que eran de Harry, y Hermione llevaba la capa. Culpable: Ron, en el baño de Myrtle, con el mapa del merodeador, que le avisaba si venía alguien. La poción, por cierto, era para quitarse las pecas. No funcionó."
+    },
+    {
+      "id": "tartas-reina",
+      "titulo": "El caso de las tartas de la Reina de Corazones",
+      "dificultad": "difícil",
+      "coleccion": "cine",
+      "protagonistas": [
+        "el Sombrerero",
+        "la Liebre de Marzo",
+        "el Lirón",
+        "el Gato de Cheshire"
+      ],
+      "caso": "La Reina de Corazones horneó una bandeja de tartas de mermelada para su fiesta de no-cumpleaños y alguien se las ha comido. Todas. Ahora va gritando «¡que le corten la cabeza!» a todo el que pasa, incluidos dos rosales y un erizo, así que más vale encontrar al culpable antes de que se quede sin súbditos. Cuatro sospechosos andaban por el País de las Maravillas, cada uno en un sitio distinto y con una cosa distinta. Quien estaba en el jardín de las rosas es quien se las zampó.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "El Sombrerero",
+            "La Liebre de Marzo",
+            "El Lirón",
+            "El Gato de Cheshire"
+          ],
+          "cortos": [
+            "Sombrerero",
+            "Liebre",
+            "Lirón",
+            "Gato"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En la mesa del té",
+            "En el jardín de las rosas",
+            "En la madriguera",
+            "En el campo de cróquet"
+          ],
+          "cortos": [
+            "Mesa",
+            "Rosas",
+            "Madriguera",
+            "Cróquet"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba?",
+          "items": [
+            "Una tetera",
+            "Un reloj de bolsillo",
+            "Un flamenco",
+            "Un pincel con pintura roja"
+          ],
+          "cortos": [
+            "Tetera",
+            "Reloj",
+            "Flamenco",
+            "Pincel"
+          ]
+        }
+      ],
+      "pistas": [
+        "La Liebre de Marzo, o estaba en la madriguera, o llevaba la tetera, pero no las dos cosas: una liebre con tetera no cabe por la madriguera, por mucho que empuje.",
+        "En el jardín de las rosas no estaban ni el Gato de Cheshire ni quien llevaba el reloj de bolsillo. Bueno, del Gato había una sonrisa flotando, pero el resto del gato estaba en otra parte.",
+        "En el campo de cróquet estaba el Sombrerero o el Gato de Cheshire.",
+        "En el campo de cróquet estaba quien llevaba la tetera: servía té entre golpe y golpe, y nadie se atrevió a decirle que eso no se hace.",
+        "El Sombrerero no estaba en la mesa del té. Por primera vez en la historia, se levantó de la silla.",
+        "En el jardín de las rosas nadie llevaba el flamenco: se comía los pétalos y luego le echaba la culpa al erizo.",
+        "El Sombrerero no llevaba el pincel: dice que el único arte que le interesa es el de los sombreros."
+      ],
+      "remate": "Entre las rosas recién pintadas aparecieron migas de tarta: el culpable estaba en el jardín de las rosas.",
+      "solucion": [
+        2,
+        1,
+        3
+      ],
+      "explicacion": "En el campo de cróquet estaba la tetera, y allí estaba el Sombrerero o el Gato: la Liebre no llevaba la tetera, así que estaba en la madriguera. En el jardín de las rosas no estaban ni el Gato ni la Liebre: estaba el Sombrerero o el Lirón. Allí no había reloj, ni flamenco, ni tetera (que estaba en el cróquet): había un pincel. El Sombrerero no llevaba el pincel, así que en las rosas estaba el Lirón, pintándolas de rojo. El Sombrerero no estaba en la mesa del té, ni en las rosas, ni en la madriguera: estaba en el cróquet, con la tetera. El Gato, en la mesa del té. El reloj no era del Gato, así que era de la Liebre, y al Gato le queda el flamenco. Culpable: el Lirón, en el jardín de las rosas, con el pincel. Se comió las tartas entre brochazo y brochazo y se quedó dormido allí mismo, roncando y con migas en los bigotes. La Reina, de lo contenta que estaba con sus rosas rojas, le perdonó."
+    },
+    {
+      "id": "gorra-swan",
+      "titulo": "El caso de la gorra del jefe Swan",
+      "dificultad": "difícil",
+      "coleccion": "cine",
+      "protagonistas": [
+        "Bella",
+        "Edward",
+        "Jacob",
+        "Alice"
+      ],
+      "caso": "En Forks llueve, que es lo que hace Forks, y el jefe Swan no encuentra su gorra de pescar. La ha buscado en la comisaría, en la nevera, debajo del sofá y dentro del coche patrulla, y empieza a sospechar de todo el pueblo, vampiros incluidos. Esa tarde andaban por ahí cuatro sospechosos, cada uno en un sitio distinto y con una cosa distinta. La gorra apareció en la playa de La Push: quien estaba allí se la llevó.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Bella",
+            "Edward",
+            "Jacob",
+            "Alice"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En el instituto",
+            "En el bosque",
+            "En la playa de La Push",
+            "En casa de los Cullen"
+          ],
+          "cortos": [
+            "Instituto",
+            "Bosque",
+            "Playa",
+            "Cullen"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba?",
+          "items": [
+            "Un bate de béisbol",
+            "Las llaves de la camioneta",
+            "El libro de Biología",
+            "Un paraguas"
+          ],
+          "cortos": [
+            "Bate",
+            "Llaves",
+            "Libro",
+            "Paraguas"
+          ]
+        }
+      ],
+      "pistas": [
+        "En el instituto no estaban ni Alice ni quien llevaba el paraguas.",
+        "En el instituto tampoco estaban ni Edward ni quien llevaba las llaves de la camioneta de Bella. Edward, porque ya ha hecho el instituto unas cuarenta veces; las llaves, porque esa camioneta hace tanto ruido que el director la tiene prohibida.",
+        "Las llaves de la camioneta estaban en la playa de La Push o en casa de los Cullen.",
+        "Bella llevaba el paraguas. En Forks, salir sin paraguas es como salir sin zapatos.",
+        "Alice no estaba en su casa: había tenido una visión en la que se aburría muchísimo y decidió que esa no se cumplía.",
+        "Edward no llevaba el libro de Biología: se lo sabe de memoria desde hace cien años, dibujos incluidos.",
+        "En casa de los Cullen nadie llevaba el bate de béisbol: Esme lo tiene prohibido desde la última ventana rota (y la penúltima, y la antepenúltima)."
+      ],
+      "remate": "La gorra apareció en la playa de La Push, seca a pesar de la lluvia: quien estaba allí la llevó.",
+      "solucion": [
+        3,
+        2,
+        1
+      ],
+      "explicacion": "Bella llevaba el paraguas. Edward no llevaba ni el libro, ni las llaves, ni el paraguas: llevaba el bate. En el instituto no estaban ni Alice, ni Edward, ni Bella (la del paraguas): estaba Jacob. Las llaves no eran ni de Edward ni de Bella, y estaban en la playa o en casa de los Cullen, así que tampoco eran de Jacob, que estaba en el instituto: eran de Alice. Jacob, con el libro de Biología (de visita en el instituto de Forks). Alice no estaba en su casa, así que las llaves y ella estaban en la playa. En casa de los Cullen no había bate, así que allí no estaba Edward: estaba Bella. Edward, en el bosque. Culpable: Alice, en la playa de La Push, con las llaves de la camioneta de Bella. Vio en una visión que el jefe Swan iba a perder la gorra… y se adelantó a guardársela. Le dejó una nota: «Ya sé que la ibas a perder el jueves. Te la guardo yo. Besos, A.»"
+    },
+    {
+      "id": "violin-baker",
+      "titulo": "El caso del violín desafinado",
+      "dificultad": "difícil",
+      "coleccion": "cine",
+      "protagonistas": [
+        "el doctor Watson",
+        "la señora Hudson",
+        "el inspector Lestrade",
+        "Moriarty"
+      ],
+      "caso": "Sherlock Holmes vuelve al 221B de Baker Street después de un caso agotador, coge su violín para relajarse y suena como un gato al que le pisan la cola un lunes por la mañana. Alguien le ha desafinado las cuatro cuerdas. Holmes, ofendidísimo, declara que es un crimen contra la música y contra su persona, por ese orden. Esa tarde pasaron por la casa cuatro personas, cada una en un sitio distinto y con un objeto distinto. El violín estaba junto a la chimenea: quien estaba allí es quien lo desafinó.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "El doctor Watson",
+            "La señora Hudson",
+            "El inspector Lestrade",
+            "Moriarty"
+          ],
+          "cortos": [
+            "Watson",
+            "Hudson",
+            "Lestrade",
+            "Moriarty"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto a la chimenea",
+            "En la cocina",
+            "En la escalera",
+            "En la ventana"
+          ],
+          "cortos": [
+            "Chimenea",
+            "Cocina",
+            "Escalera",
+            "Ventana"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba?",
+          "items": [
+            "Una lupa",
+            "Una tetera",
+            "El periódico",
+            "Un paraguas"
+          ],
+          "cortos": [
+            "Lupa",
+            "Tetera",
+            "Periódico",
+            "Paraguas"
+          ]
+        }
+      ],
+      "pistas": [
+        "En la ventana estaba Watson o Lestrade, mirando la calle como quien no quiere la cosa.",
+        "Moriarty, o estaba en la cocina, o leía el periódico, pero no las dos cosas: será un genio del crimen, pero no sabe hacer dos cosas a la vez.",
+        "En la ventana no estaban ni la señora Hudson ni quien llevaba el paraguas.",
+        "Junto a la chimenea no estaban ni Lestrade ni quien leía el periódico: con el fuego tan cerca, el periódico acaba siendo noticia él mismo.",
+        "En la cocina nadie llevaba paraguas: la señora Hudson no deja entrar en su cocina nada que gotee.",
+        "En la escalera nadie leía el periódico: diecisiete escalones a oscuras y leyendo, ni Holmes se atreve.",
+        "La señora Hudson no llevaba la tetera. Ella es la casera, no el ama de llaves, y lo repite cada vez que alguien le pide un té."
+      ],
+      "remate": "El violín no se movió de su sitio, junto a la chimenea: quien estaba allí lo desafinó.",
+      "solucion": [
+        1,
+        0,
+        0
+      ],
+      "explicacion": "El periódico no estaba ni junto a la chimenea ni en la escalera: estaba en la cocina o en la ventana. Si Moriarty leyera el periódico, no estaría en la cocina, así que el periódico (y él) estarían en la ventana, pero en la ventana estaba Watson o Lestrade. Así que Moriarty no leía el periódico y, por tanto, estaba en la cocina. El periódico, entonces, en la ventana, y quien lo leía era Watson o Lestrade; Lestrade no lo leía, así que Watson estaba en la ventana con el periódico. Lestrade no estaba junto a la chimenea, así que estaba en la escalera, y la señora Hudson junto a la chimenea. Ella no llevaba ni la tetera, ni el paraguas, ni el periódico: llevaba la lupa. El paraguas no estaba ni en la ventana ni en la cocina ni junto a la chimenea: era de Lestrade, en la escalera. Moriarty, en la cocina con la tetera (tomándose el té de la señora Hudson, el muy villano). Culpable: la señora Hudson, junto a la chimenea, con la lupa. Lleva años oyendo el violín a las tres de la mañana y se ha tomado la justicia por su mano."
+    },
+    {
+      "id": "zapato-cristal",
+      "titulo": "El caso del zapato de cristal",
+      "dificultad": "difícil",
+      "coleccion": "cine",
+      "protagonistas": [
+        "Cenicienta",
+        "el Príncipe",
+        "el Hada Madrina",
+        "la Madrastra"
+      ],
+      "caso": "Dan las doce. Cenicienta sale disparada del baile como si la persiguiera una calabaza y pierde un zapato de cristal en la escalinata. El Príncipe baja corriendo a recogerlo, con su mejor cara de enamorado, y el zapato ya no está: alguien se lo ha llevado. A esa hora había cuatro personas en el palacio, cada una en un sitio distinto y con una cosa distinta. Quien estaba en la escalinata es quien se llevó el zapato.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Cenicienta",
+            "El Príncipe",
+            "El Hada Madrina",
+            "La Madrastra"
+          ],
+          "cortos": [
+            "Cenicienta",
+            "Príncipe",
+            "Hada",
+            "Madrastra"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En la escalinata",
+            "En el salón de baile",
+            "En el huerto de las calabazas",
+            "En la cocina del palacio"
+          ],
+          "cortos": [
+            "Escalinata",
+            "Salón",
+            "Huerto",
+            "Cocina"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba?",
+          "items": [
+            "Una varita mágica",
+            "Un reloj",
+            "La invitación al baile",
+            "Una escoba"
+          ],
+          "cortos": [
+            "Varita",
+            "Reloj",
+            "Invitación",
+            "Escoba"
+          ]
+        }
+      ],
+      "pistas": [
+        "En la cocina del palacio no estaban ni la Madrastra ni quien llevaba el reloj.",
+        "El Hada Madrina, o estaba en el salón de baile, o llevaba la escoba, pero no las dos cosas: en un salón de baile, una escoba queda fatal con el vestido.",
+        "El Príncipe, o estaba en la escalinata, o llevaba el reloj, pero no las dos cosas.",
+        "En el huerto de las calabazas estaba quien llevaba el reloj, contando los minutos que les quedaban a las carrozas para volver a ser calabazas.",
+        "En el salón de baile nadie llevaba la varita: está prohibido hacer magia en la pista desde que alguien convirtió a la orquesta en ratones.",
+        "La Madrastra no estaba en el salón de baile: nadie la sacó a bailar y se fue a buscar algo con lo que entretenerse.",
+        "Cenicienta no pisó la cocina. Por una noche, no: ni un plato, ni una miga, ni un estropajo."
+      ],
+      "remate": "El zapato desapareció de la escalinata justo a las doce: quien estaba allí se lo llevó.",
+      "solucion": [
+        3,
+        0,
+        0
+      ],
+      "explicacion": "El reloj estaba en el huerto. En la cocina no estaban ni la Madrastra ni Cenicienta: estaba el Príncipe o el Hada. Si estuviera el Príncipe, no estaría en la escalinata y tampoco llevaría el reloj (que estaba en el huerto), y la pista dice que tiene que cumplirse una de las dos. Así que en la cocina estaba el Hada. Como el Hada no estaba en el salón, llevaba la escoba (barrer con magia también es magia). La Madrastra no estaba ni en el salón ni en la cocina, y no llevaba el reloj, así que tampoco estaba en el huerto: estaba en la escalinata. El Príncipe, entonces, no estaba en la escalinata, así que llevaba el reloj y estaba en el huerto. Cenicienta, en el salón de baile. En el salón no había varita, así que la varita era de la Madrastra (¡se la quitó al Hada!) y Cenicienta llevaba la invitación. Culpable: la Madrastra, en la escalinata, con la varita mágica. Quería que el zapato le valiera a una de sus hijas. Spoiler: no le valió."
     }
   ]
 }

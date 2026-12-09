@@ -12,7 +12,8 @@ namespace Love.Services;
 /// </summary>
 public class MurdokusCasa(IWebHostEnvironment env)
 {
-    public record Caso(string Id, string Titulo, string Dificultad, string[] Protagonistas, string Datos)
+    /// <summary>Coleccion: "casa" (casos de la familia) o "cine" (casos de películas y cuentos); cada una tiene su propia escalera.</summary>
+    public record Caso(string Id, string Titulo, string Dificultad, string[] Protagonistas, string Datos, string Coleccion = "casa")
     {
         public AdvientoCasilla Casilla => new() { Tipo = TipoCasilla.Murdoku, Titulo = Titulo, Datos = Datos };
     }
@@ -32,7 +33,8 @@ public class MurdokusCasa(IWebHostEnvironment env)
             return raiz.OfType<JsonObject>().Select(c => new Caso(
                 c["id"]!.GetValue<string>(), c["titulo"]!.GetValue<string>(), c["dificultad"]?.GetValue<string>() ?? "media",
                 (c["protagonistas"] as JsonArray)?.Select(p => p!.GetValue<string>()).ToArray() ?? [],
-                c.ToJsonString(new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }))).ToList();
+                c.ToJsonString(new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }),
+                c["coleccion"]?.GetValue<string>() ?? "casa")).ToList();
         }
         catch { return new(); }
     }

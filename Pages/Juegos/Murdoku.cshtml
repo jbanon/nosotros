@@ -13,22 +13,24 @@
     <header class="adv-cab">
         <a class="volver" href="@(c == null ? "/Juegos" : "/Juegos/Murdoku")" aria-label="Volver">‹</a>
         <div class="crece">
-            <p class="adv-sobre">@(c == null ? "Juegos · casos de detectives" : k != null ? $"Caso de la casa · {k.Dificultad} {Estrellas(k.Dificultad)}" : $"Murdoku · {c.Dia} de diciembre")</p>
+            <p class="adv-sobre">@(c == null ? "Juegos · casos de detectives" : k != null ? $"{(k.Coleccion == "cine" ? "Caso de película" : "Caso de la casa")} · {k.Dificultad} {Estrellas(k.Dificultad)}" : $"Murdoku · {c.Dia} de diciembre")</p>
             <h1>@(c == null ? "🔍 Murdokus" : c.Titulo)</h1>
         </div>
     </header>
     @if (c == null)
     {
-        <section class="adv-intro"><p>Cada caso resuelto abre el siguiente. Casos de detectives de esta casa@(Model.Casos.Count > 0 || Love.Pages.Juegos.MurdokuModel.Puede(User) ? " y del calendario de adviento de Raquel" : ""). Lee las pistas, tacha en las rejillas lo que no puede ser y acusa: quién, dónde y con qué.</p></section>
+        <section class="adv-intro"><p>Cada caso resuelto abre el siguiente. Casos de detectives de esta casa, de películas y de cuentos@(Model.Casos.Count > 0 || Love.Pages.Juegos.MurdokuModel.Puede(User) ? " y del calendario de adviento de Raquel" : ""). Lee las pistas, tacha en las rejillas lo que no puede ser y acusa: quién, dónde y con qué.</p></section>
         @if (sinNada)
         {
             <section class="adv-tarjeta cerrada-msg"><span class="grande">🔍</span><p class="msg">Todavía no hay casos.</p><p class="suave2">Aparecerán aquí cuando Raquel los resuelva en su calendario.</p></section>
         }
-        @if (Model.CasosCasa.Count > 0)
+        @foreach (var (col, titulo) in new[] { ("casa", "🏠 Casos de la casa"), ("cine", "🎬 Casos de película y de cuento") })
         {
-            <h2 class="mk-sec">🏠 Casos de la casa <small>@Model.CasosCasa.Count(x => x.Mio) de @Model.CasosCasa.Count resueltos</small></h2>
+            var lista = Model.CasosCasa.Where(x => x.Coleccion == col).ToList();
+            if (lista.Count == 0) { continue; }
+            <h2 class="mk-sec">@titulo <small>@lista.Count(x => x.Mio) de @lista.Count resueltos</small></h2>
             <div class="mk-lista">
-                @foreach (var x in Model.CasosCasa)
+                @foreach (var x in lista)
                 {
                     if (!x.Abierto)
                     {

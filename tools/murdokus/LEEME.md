@@ -1,6 +1,6 @@
 # Comprobador de los «Casos de la casa»
 
-Comprueba por fuerza bruta que cada murdoku de `Seed/murdokus-casa.json` tiene **una única solución**, que la `solucion`
+Comprueba por fuerza bruta que cada murdoku de `Seed/murdokus-casa.json` (casos de la casa y de película) tiene **una única solución**, que la `solucion`
 del JSON es la de verdad, que **ninguna pista sola** lo resuelve y que **todas hacen falta**.
 
 ```bash

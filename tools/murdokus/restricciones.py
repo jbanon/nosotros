@@ -95,4 +95,102 @@ CASOS = {
         lambda ab, ac, bc: bc[2] != 1,               # en el suelo nadie tapó la pantalla
         lambda ab, ac, bc: ac[2] != 2,               # Aroa tampoco miraba al techo
     ],
+
+    # ── Casos de película y de cuento (coleccion "cine") ──
+    # Frodo0 Sam1 Pippin2 Gandalf3 · despensa0 jardín1 carpa2 fuegos3 · sartén0 mapa1 cohete2 cuchara3
+    "segunda-merienda": [
+        lambda ab, ac, bc: ab[1] != 1 and bc[1] != 3 and ac[1] != 3,   # jardín: ni Sam ni la cuchara (y Sam sin cuchara)
+        lambda ab, ac, bc: ab[1] != 3 and bc[3] != 1 and ac[1] != 1,   # fuegos: ni Sam ni el mapa
+        lambda ab, ac, bc: ab[0] != 2 and bc[2] != 2 and ac[0] != 2,   # carpa: ni Frodo ni el cohete
+        lambda ab, ac, bc: bc[0] == 3 or bc[1] == 3,                   # la cuchara, en la despensa o en el jardín
+        lambda ab, ac, bc: ab[0] != 0,                                 # Frodo no entró en la despensa
+        lambda ab, ac, bc: ac[2] != 3,                                 # Pippin sin cuchara
+    ],
+    # Jack0 Elizabeth1 Will2 Barbossa3 · bodega0 timón1 cofa2 camarote3 · brújula0 catalejo1 manzana2 espada3
+    "ron-acaba": [
+        lambda ab, ac, bc: (ab[0] == 3) != (ac[0] == 2),               # Jack: camarote o manzana, no ambas
+        lambda ab, ac, bc: ab[1] != 1 and bc[1] != 1 and ac[1] != 1,   # timón: ni Elizabeth ni el catalejo
+        lambda ab, ac, bc: ab[1] != 2 and bc[2] != 2 and ac[1] != 2,   # cofa: ni Elizabeth ni la manzana
+        lambda ab, ac, bc: ab[2] == 1 or ab[3] == 1,                   # al timón, Will o Barbossa
+        lambda ab, ac, bc: bc[2] == 3,                                 # en la cofa, la espada
+        lambda ab, ac, bc: ac[3] != 2,                                 # Barbossa sin manzana
+    ],
+    # Caperucita0 Lobo1 Abuelita2 Leñador3 · camino0 casa1 río2 claro3 · miel0 flores1 gafas2 gorro3
+    "galletas-abuelita": [
+        lambda ab, ac, bc: ab[1] != 3 and bc[3] != 1 and ac[1] != 1,   # claro: ni el Lobo ni las flores
+        lambda ab, ac, bc: ab[2] != 1 and bc[1] != 1 and ac[2] != 1,   # casa: ni la Abuelita ni las flores
+        lambda ab, ac, bc: ab[0] != 3 and bc[3] != 0 and ac[0] != 0,   # claro: ni Caperucita ni la miel
+        lambda ab, ac, bc: ab[0] == 0 or ab[2] == 0,                   # en el camino, Caperucita o la Abuelita
+        lambda ab, ac, bc: (ab[1] == 3) != (ac[1] == 3),               # Lobo: claro o gorro, una de las dos
+        lambda ab, ac, bc: ab[0] != 0,                                 # Caperucita no pisó el camino
+    ],
+    # Ricitos0 Papá1 Mamá2 Osito3 · cocina0 salón1 dormitorio2 jardín3 · cuchara0 miel1 almohada2 cometa3
+    "silla-osito": [
+        lambda ab, ac, bc: ab[2] != 2 and bc[2] != 1 and ac[2] != 1,   # dormitorio: ni Mamá ni la miel
+        lambda ab, ac, bc: ab[1] == 3 or ab[2] == 3,                   # en el jardín, Papá o Mamá
+        lambda ab, ac, bc: ab[3] != 1 and bc[1] != 2 and ac[3] != 2,   # salón: ni Osito ni la almohada
+        lambda ab, ac, bc: ab[3] != 2 and bc[2] != 2,                  # dormitorio: ni Osito ni la almohada
+        lambda ab, ac, bc: ac[3] == 3,                                 # Osito, la cometa
+        lambda ab, ac, bc: ac[1] != 0,                                 # Papá sin cuchara
+    ],
+    # IronMan0 Capitán1 Hulk2 Viuda3 · laboratorio0 gimnasio1 cocina2 azotea3 · entrenar0 tortitas1 dron2 hackear3
+    "martillo-thor": [
+        lambda ab, ac, bc: bc[2] == 2 or bc[3] == 2,                   # el dron, en la cocina o en la azotea
+        lambda ab, ac, bc: ab[2] != 1 and bc[1] != 2 and ac[2] != 2,   # gimnasio: ni Hulk ni el dron
+        lambda ab, ac, bc: ab[1] != 0 and bc[0] != 1 and ac[1] != 1,   # laboratorio: ni el Capitán ni las tortitas
+        lambda ab, ac, bc: ac[3] == 3,                                 # la Viuda hackeaba
+        lambda ab, ac, bc: ac[2] != 0,                                 # Hulk no entrenaba
+        lambda ab, ac, bc: bc[3] != 1,                                 # en la azotea, tortitas no
+        lambda ab, ac, bc: ac[0] != 0,                                 # Iron Man no entrenaba
+    ],
+    # Harry0 Hermione1 Ron2 Luna3 · biblioteca0 baño1 invernadero2 torre3 · capa0 mapa1 giratiempo2 gafas3
+    "pocion-myrtle": [
+        lambda ab, ac, bc: ab[3] != 0 and bc[0] != 3 and ac[3] != 3,   # biblioteca: ni Luna ni las gafas
+        lambda ab, ac, bc: ab[1] != 2 and bc[2] != 2 and ac[1] != 2,   # invernadero: ni Hermione ni el giratiempo
+        lambda ab, ac, bc: (ab[2] == 1) != (ac[2] == 2),               # Ron: baño o giratiempo, no ambas
+        lambda ab, ac, bc: ab[0] != 0 and bc[0] != 2 and ac[0] != 2,   # biblioteca: ni Harry ni el giratiempo
+        lambda ab, ac, bc: bc[1] != 3,                                 # en el baño, gafas no
+        lambda ab, ac, bc: ac[2] != 0,                                 # Ron sin la capa
+        lambda ab, ac, bc: ab[2] != 3,                                 # Ron no subió a la torre
+    ],
+    # Sombrerero0 Liebre1 Lirón2 Gato3 · mesa0 rosas1 madriguera2 cróquet3 · tetera0 reloj1 flamenco2 pincel3
+    "tartas-reina": [
+        lambda ab, ac, bc: (ab[1] == 2) != (ac[1] == 0),               # Liebre: madriguera o tetera, no ambas
+        lambda ab, ac, bc: ab[3] != 1 and bc[1] != 1 and ac[3] != 1,   # rosas: ni el Gato ni el reloj
+        lambda ab, ac, bc: ab[0] == 3 or ab[3] == 3,                   # en el cróquet, Sombrerero o Gato
+        lambda ab, ac, bc: bc[3] == 0,                                 # en el cróquet, la tetera
+        lambda ab, ac, bc: ab[0] != 0,                                 # Sombrerero no en la mesa
+        lambda ab, ac, bc: bc[1] != 2,                                 # en las rosas, flamenco no
+        lambda ab, ac, bc: ac[0] != 3,                                 # Sombrerero sin pincel
+    ],
+    # Bella0 Edward1 Jacob2 Alice3 · instituto0 bosque1 playa2 Cullen3 · bate0 llaves1 libro2 paraguas3
+    "gorra-swan": [
+        lambda ab, ac, bc: ab[3] != 0 and bc[0] != 3 and ac[3] != 3,   # instituto: ni Alice ni el paraguas
+        lambda ab, ac, bc: ab[1] != 0 and bc[0] != 1 and ac[1] != 1,   # instituto: ni Edward ni las llaves
+        lambda ab, ac, bc: bc[2] == 1 or bc[3] == 1,                   # las llaves, en la playa o en casa Cullen
+        lambda ab, ac, bc: ac[0] == 3,                                 # Bella, el paraguas
+        lambda ab, ac, bc: ab[3] != 3,                                 # Alice no en su casa
+        lambda ab, ac, bc: ac[1] != 2,                                 # Edward sin libro
+        lambda ab, ac, bc: bc[3] != 0,                                 # en casa Cullen, bate no
+    ],
+    # Watson0 Hudson1 Lestrade2 Moriarty3 · chimenea0 cocina1 escalera2 ventana3 · lupa0 tetera1 periódico2 paraguas3
+    "violin-baker": [
+        lambda ab, ac, bc: ab[0] == 3 or ab[2] == 3,                   # en la ventana, Watson o Lestrade
+        lambda ab, ac, bc: (ab[3] == 1) != (ac[3] == 2),               # Moriarty: cocina o periódico, no ambas
+        lambda ab, ac, bc: ab[1] != 3 and bc[3] != 3 and ac[1] != 3,   # ventana: ni Hudson ni el paraguas
+        lambda ab, ac, bc: ab[2] != 0 and bc[0] != 2 and ac[2] != 2,   # chimenea: ni Lestrade ni el periódico
+        lambda ab, ac, bc: bc[1] != 3,                                 # en la cocina, paraguas no
+        lambda ab, ac, bc: bc[2] != 2,                                 # en la escalera, periódico no
+        lambda ab, ac, bc: ac[1] != 1,                                 # Hudson sin tetera
+    ],
+    # Cenicienta0 Príncipe1 Hada2 Madrastra3 · escalinata0 salón1 huerto2 cocina3 · varita0 reloj1 invitación2 escoba3
+    "zapato-cristal": [
+        lambda ab, ac, bc: ab[3] != 3 and bc[3] != 1 and ac[3] != 1,   # cocina: ni la Madrastra ni el reloj
+        lambda ab, ac, bc: (ab[2] == 1) != (ac[2] == 3),               # Hada: salón o escoba, no ambas
+        lambda ab, ac, bc: (ab[1] == 0) != (ac[1] == 1),               # Príncipe: escalinata o reloj, no ambas
+        lambda ab, ac, bc: bc[2] == 1,                                 # en el huerto, el reloj
+        lambda ab, ac, bc: bc[1] != 0,                                 # en el salón, varita no
+        lambda ab, ac, bc: ab[3] != 1,                                 # Madrastra no en el salón
+        lambda ab, ac, bc: ab[0] != 3,                                 # Cenicienta no pisó la cocina
+    ],
 }

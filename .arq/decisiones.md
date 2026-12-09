@@ -653,6 +653,16 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   `restricciones.py`): solución única, la del JSON, ninguna pista sola lo resuelve (deja ≥ 1/8 de las asignaciones) y todas hacen
   falta. Al añadir un caso hay que traducir sus pistas allí.
 
+## Murdokus «Casos de película y de cuento» (Javier, 2026-12-09)
+- 10 casos más en el mismo `Seed/murdokus-casa.json` con `"coleccion": "cine"`: Vengadores, Harry Potter, Crepúsculo, El Señor
+  de los Anillos, Piratas del Caribe, Sherlock Holmes, Alicia, Caperucita, Ricitos de Oro y Cenicienta. Todos de 4×4×4: 4 «media»
+  (6 pistas) y 6 «difícil» (7 pistas, con pistas «o… o…, pero no las dos» y «en X estaba A o B»). Textos propios (solo se usan
+  los personajes), graciosos y locuaces.
+- Cada colección tiene **su propia escalera** (`MurdokuModel.Escalera(casa, coleccion)`): los de película no bloquean ni quedan
+  bloqueados por los de la casa. Mismos permisos (todos menos invitados), progreso `murdoku:{u}:casa-{id}` y dado.
+- Convención de las pistas: «ni A ni quien llevaba X» implica que son personas distintas (así está traducido en `restricciones.py`).
+- **El remate se enseña antes de resolver**: solo dice qué fila es la culpable (el sitio), nunca da pistas de quién.
+
 ## Cifras de los niños por edad (Javier, 2026-12-06)
 - Sin reloj y siempre clavable, pero la dificultad sube con la edad (`NIVELES` en `js/cifras.js`, nivel desde `Cifras.cshtml`
   con `Nina.EdadEn`): ≤9 años 11-99; 10 (Aroa) 40-199 con 25/50/75; 11, 100-399; 12, 100-599; 13, 150-799; 14+, 200-999.

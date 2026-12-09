@@ -27,7 +27,7 @@ public class MurdokuModel(AppDb db, AdvientoService adv, ConfigService cfg, Marc
     public static bool PuedeCasa(ClaimsPrincipal u) => MurdokusCasa.Puede(u);
 
     public record Caso(int Dia, string Titulo, bool Mio, bool Abierto);
-    public record CasoCasa(string Id, string Titulo, string Dificultad, string[] Protagonistas, bool Mio, bool Abierto);
+    public record CasoCasa(string Id, string Titulo, string Dificultad, string[] Protagonistas, bool Mio, bool Abierto, string Coleccion);
     public List<Caso> Casos { get; set; } = new();
     public List<CasoCasa> CasosCasa { get; set; } = new();
     public AdvientoCasilla? Casilla { get; set; }
@@ -42,9 +42,10 @@ public class MurdokuModel(AppDb db, AdvientoService adv, ConfigService cfg, Marc
     }
     Task Guardar(string clave, Progreso p) => cfg.Set(clave, JsonSerializer.Serialize(p));
 
-    /// <summary>Los casos de la casa en el orden en que se van abriendo: de fácil a difícil (y, dentro de cada dificultad, como están en el JSON).</summary>
-    public static IEnumerable<MurdokusCasa.Caso> Escalera(MurdokusCasa casa) =>
-        casa.Casos.OrderBy(k => k.Dificultad == "fácil" ? 0 : k.Dificultad == "media" ? 1 : 2);
+    /// <summary>Los casos de una colección («casa» o «cine») en el orden en que se van abriendo: de fácil a difícil (y, dentro de cada
+    /// dificultad, como están en el JSON). Cada colección es una escalera aparte.</summary>
+    public static IEnumerable<MurdokusCasa.Caso> Escalera(MurdokusCasa casa, string coleccion) =>
+        casa.Casos.Where(k => k.Coleccion == coleccion).OrderBy(k => k.Dificultad == "fácil" ? 0 : k.Dificultad == "media" ? 1 : 2);
 
     /// <summary>Cada uno va abriendo sus murdokus según los resuelve: está abierto el primero y cada uno cuando se han resuelto todos los anteriores.
     /// Javi (admin) los tiene todos abiertos, para poder revisarlos.</summary>
@@ -72,7 +73,7 @@ public class MurdokuModel(AppDb db, AdvientoService adv, ConfigService cfg, Marc
         {
             var k = PuedeCasa(User) ? casa.Buscar(id) : null;
             if (k != null && !SinCandado)
-                foreach (var x in Escalera(casa)) { if (x.Id == k.Id) break; if (!(await Leer(ClaveCasa(x))).Resuelta) { k = null; break; } }
+                foreach (var x in Escalera(casa, k.Coleccion)) { if (x.Id == k.Id) break; if (!(await Leer(ClaveCasa(x))).Resuelta) { k = null; break; } }
             return k == null ? (null, "") : (k.Casilla, ClaveCasa(k));
         }
         if (dia != null)
@@ -94,12 +95,15 @@ public class MurdokuModel(AppDb db, AdvientoService adv, ConfigService cfg, Marc
         {
             if (PuedeCasa(User))
             {
-                var abierto = true;
-                foreach (var k in Escalera(casa))
+                foreach (var col in new[] { "casa", "cine" })
                 {
-                    var hecho = (await Leer(ClaveCasa(k))).Resuelta;
-                    CasosCasa.Add(new(k.Id, k.Titulo, k.Dificultad, k.Protagonistas, hecho, abierto || SinCandado));
-                    if (!hecho) abierto = false;
+                    var abierto = true;
+                    foreach (var k in Escalera(casa, col))
+                    {
+                        var hecho = (await Leer(ClaveCasa(k))).Resuelta;
+                        CasosCasa.Add(new(k.Id, k.Titulo, k.Dificultad, k.Protagonistas, hecho, abierto || SinCandado, col));
+                        if (!hecho) abierto = false;
+                    }
                 }
             }
             if (Puede(User))
