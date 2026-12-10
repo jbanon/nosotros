@@ -876,6 +876,10 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   canjeados —paga, moto— por detrás).
 - **Abierto a todos** (Javier, 2026-12-10): los niños van marrón a marrón; Javi y Raquel lo tienen todo abierto, pero
   la app **no lo dice** en ningún sitio. `marrones:ninos` = «0» lo cierra (Admin › Configuración).
+- **Ritmo** (Javier, 2026-12-10): 2 marrones nuevos por semana para los niños. Antes de los de una semana nueva, repaso
+  obligatorio y aleatorio de todo lo anterior («🧠 ¿Te acuerdas…?», 4 de 5, sin castigo). Fase 2 en `Seed/pensar/FASE2.md`.
+- **El Liante** es el agente con rol en `Seed/pensar/liante.md`; Javi y Raquel leen las charlas y reciben un aviso si
+  algo preocupa.
 - Va en `/Juegos`, en un apartado **propio, grande y al principio**. Javi y Raquel pueden recorrerlo entero (todo abierto)
   para proponer mejoras. El contenido completo lo escribe un agente con **Fable**, sin prisa y muy pensado.
 - **Montaje, fase 1** (Arq, 2026-12-10): niños solo con el interruptor `marrones:ninos` de Admin › Configuración, y en
