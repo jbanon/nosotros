@@ -524,29 +524,64 @@ public class AgenteService(IServiceScopeFactory scopes, IConfiguration cfg, File
     /// Un turno de charla: instrucciones de sistema propias, sin herramientas ni MCP ni ajustes de usuario (lo más
     /// ligero posible) y salida JSON con el esquema. Con Sonnet y esfuerzo bajo tarda ~2,7 s (medido el 2026-12-10).
     /// </summary>
-    public async Task<Resultado> Charla(string sistema, string prompt, string esquema, CancellationToken ct, int timeoutSeg = 60)
+    public async Task<Resultado> Charla(string sistema, string prompt, string esquema, CancellationToken ct, int timeoutSeg = 60,
+                                        string? modelo = null, string? esfuerzo = null, string? foto = null)
     {
         if (!Disponible) return new(null, 0, "El agente no está configurado en este servidor.");
         await charlas.WaitAsync(ct);
-        try { return await Ejecutar(prompt, esquema, "", null, ct, timeoutSeg, LianteModelo, LianteEsfuerzo, sistema); }
-        finally { charlas.Release(); }
+        string? caja = null;
+        try
+        {
+            if (foto == null) return await Ejecutar(prompt, esquema, "", null, ct, timeoutSeg, modelo ?? LianteModelo, esfuerzo ?? LianteEsfuerzo, sistema);
+            // Con foto: una carpeta nueva con solo una copia de la imagen como directorio de trabajo, y la herramienta
+            // Read como única disponible (permitida solo para ese fichero). Fuera del directorio de trabajo Read se
+            // deniega (modo dontAsk; comprobado el 2026-12-10), y dentro no hay nada más que leer.
+            caja = Path.Combine(files.Raiz, "agente", "caja", Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(caja);
+            caja = RutaReal(caja);   // sin enlaces simbólicos: si no, la regla de Read no casa con la ruta que resuelve claude
+            var copia = Path.Combine(caja, "foto" + Path.GetExtension(foto).ToLowerInvariant());
+            File.Copy(foto, copia);
+            return await Ejecutar(prompt.Replace("{FOTO}", copia), esquema, "", null, ct, timeoutSeg, modelo ?? LianteModelo, esfuerzo ?? LianteEsfuerzo, sistema,
+                                  cwd: caja, leer: copia);
+        }
+        finally
+        {
+            charlas.Release();
+            if (caja != null) try { Directory.Delete(caja, true); } catch { }
+        }
+    }
+
+    /// <summary>La ruta sin enlaces simbólicos (como realpath).</summary>
+    static string RutaReal(string ruta)
+    {
+        var real = Path.GetPathRoot(ruta)!;
+        foreach (var parte in Path.GetRelativePath(real, ruta).Split(Path.DirectorySeparatorChar, StringSplitOptions.RemoveEmptyEntries))
+        {
+            var p = Path.Combine(real, parte);
+            var info = new DirectoryInfo(p);
+            real = info.LinkTarget != null ? RutaReal(Path.GetFullPath(info.LinkTarget, real)) : p;
+        }
+        return real;
     }
 
     async Task<Resultado> Ejecutar(string prompt, string esquema, string herramientas, string? dirExtra, CancellationToken ct, int timeoutSeg,
-                                   string? modelo = null, string? esfuerzo = null, string? sistema = null)
+                                   string? modelo = null, string? esfuerzo = null, string? sistema = null, string? cwd = null, string? leer = null)
     {
         var psi = new ProcessStartInfo(RutaClaude!)
         {
             RedirectStandardOutput = true, RedirectStandardError = true, RedirectStandardInput = true, UseShellExecute = false,
-            WorkingDirectory = Path.Combine(files.Raiz, "agente"),
+            WorkingDirectory = cwd ?? Path.Combine(files.Raiz, "agente"),
         };
         Directory.CreateDirectory(psi.WorkingDirectory);
         foreach (var a in new[] { "-p", prompt, "--model", modelo ?? Modelo, "--effort", esfuerzo ?? Esfuerzo, "--output-format", "json", "--json-schema", esquema,
-                                  "--no-session-persistence", "--max-turns", (sistema != null ? 3 : MaxTurnos).ToString(), "--permission-mode", "dontAsk" })
+                                  "--no-session-persistence", "--max-turns", (sistema != null ? (leer != null ? 4 : 3) : MaxTurnos).ToString(), "--permission-mode", "dontAsk" })
             psi.ArgumentList.Add(a);
         if (sistema != null)
-            foreach (var a in new[] { "--system-prompt", sistema, "--tools", "", "--strict-mcp-config", "--setting-sources", "" })
+        {
+            foreach (var a in new[] { "--system-prompt", sistema, "--tools", leer != null ? "Read" : "", "--strict-mcp-config", "--setting-sources", "" })
                 psi.ArgumentList.Add(a);
+            if (leer != null) { psi.ArgumentList.Add("--allowedTools"); psi.ArgumentList.Add($"Read({leer})"); }
+        }
         else if (!string.IsNullOrEmpty(herramientas)) { psi.ArgumentList.Add("--allowedTools"); psi.ArgumentList.Add(herramientas); }
         else { psi.ArgumentList.Add("--disallowedTools"); psi.ArgumentList.Add("Bash,Edit,Write,Read,WebSearch,WebFetch,Agent"); }
         if (dirExtra != null) { psi.ArgumentList.Add("--add-dir"); psi.ArgumentList.Add(dirExtra); }
@@ -578,6 +613,8 @@ public class AgenteService(IServiceScopeFactory scopes, IConfiguration cfg, File
         try { raiz = JsonNode.Parse(txt) as JsonObject; }
         catch { return new(null, 0, "Respuesta no es JSON: " + Recortar(txt)); }
         if (raiz == null) return new(null, 0, "Respuesta vacía");
+        if (raiz["permission_denials"] is JsonArray den && den.Count > 0)
+            log.LogWarning("Agente: permisos denegados {Den}", Recortar(den.ToJsonString()));
         decimal coste = raiz["total_cost_usd"] is JsonValue c && c.TryGetValue<double>(out var d) ? (decimal)d : 0;
         if (raiz["is_error"]?.GetValue<bool>() == true)
             return new(null, coste, "Error del agente: " + Recortar(raiz["result"]?.ToString() ?? raiz["subtype"]?.ToString() ?? err));

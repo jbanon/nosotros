@@ -522,5 +522,39 @@ window.marrones = (() => {
     if (pe) pintarEscrito(D.entregas?.escrito, false);
   }
 
-  return { portada, jugar, repaso, liante, entregas };
+  // ================= JUECES: opinión de la IA (propone, no vota) =================
+  function jueces() {
+    document.querySelectorAll('.mr-jia').forEach(caja => {
+      const btn = caja.querySelector('.mr-jia-btn'), res = caja.querySelector('.mr-jia-res');
+      const com = caja.closest('.mr-jentrega').querySelector('form.mr-jform .mr-jcom');
+      let puesto = null;   // el comentario que precargó la IA (si el juez lo cambia, no se pisa)
+      const pintar = (o, precargar) => {
+        const r = o.r;
+        res.innerHTML = `<div class="mr-jia-op">
+          ${r.transcripcion ? `<p class="tr"><b>Lo que pone:</b> ${esc(r.transcripcion)}</p>` : ''}
+          ${r.trampas.length ? `<ul>${r.trampas.map(t => `<li class="${t.bien ? 'si' : 'no'}">${t.bien ? '✔' : '✗'} <b>${esc(t.carta)}</b>: «${esc(t.frase)}»</li>`).join('')}</ul>` : '<p>No ve ninguna trampa de las cartas.</p>'}
+          <p><b>Propone ${'⭐'.repeat(r.estrellas)}</b> · ${esc(r.motivo)}</p>
+          <p class="suave">Comentario propuesto, ya puesto abajo para que lo retoques. La IA puede equivocarse: las estrellas las pones tú.</p></div>`;
+        if (precargar && com && (!com.value.trim() || com.value === puesto)) { com.value = r.comentario; puesto = r.comentario; }
+        btn.textContent = '🤖 Otra opinión';
+        btn.dataset.otra = '1';
+      };
+      if (caja.dataset.opinion) { const o = JSON.parse(caja.dataset.opinion); pintar(o, false); res.querySelector('.suave').textContent = `Comentario propuesto: «${o.r.comentario}». La IA puede equivocarse: las estrellas las pones tú.`; }
+      btn.addEventListener('click', async () => {
+        btn.disabled = true;
+        const antes = res.innerHTML;
+        res.innerHTML = '<p class="mr-jia-pensando">🤖 Pensando<span class="mr-puntos"><i>.</i><i>.</i><i>.</i></span></p>';
+        try {
+          const r = await (await fetch('/Juegos/Marrones/Jueces?handler=Opinion', { method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token() },
+            body: JSON.stringify({ u: +caja.dataset.u, m: caja.dataset.m, tipo: caja.dataset.tipo, otra: !!btn.dataset.otra }) })).json();
+          if (r.opinion) pintar(r.opinion, true);
+          else res.innerHTML = antes + `<p class="mr-res mal">${esc(r.error ?? 'No ha salido.')}</p>`;
+        } catch { res.innerHTML = antes + '<p class="mr-res mal">No ha salido. ¿Hay conexión?</p>'; }
+        btn.disabled = false;
+      });
+    });
+  }
+
+  return { portada, jugar, repaso, liante, entregas, jueces };
 })();

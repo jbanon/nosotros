@@ -22,6 +22,11 @@
             {
                 <p class="mr-jotro">@J.Nombre(otro) le ha puesto @(new string('★', vo.E))@(vo.C != null ? $" · «{vo.C}»" : "")</p>
             }
+            @{ Model.Opiniones.TryGetValue($"{e.U}:{e.M}:{e.Tipo}", out var op); }
+            <div class="mr-jia" data-u="@e.U" data-m="@e.M" data-tipo="@e.Tipo" data-opinion="@(op == null ? "" : Love.Services.MarronesContenido.JsonScript(J.Vista(op)))">
+                <button type="button" class="mr-btn mr-claro mr-jia-btn">🤖 Pedir opinión a la IA</button>
+                <div class="mr-jia-res"></div>
+            </div>
             <form method="post" asp-page-handler="Votar" class="mr-jform">
                 <input type="hidden" name="u" value="@e.U" /><input type="hidden" name="m" value="@e.M" /><input type="hidden" name="tipo" value="@e.Tipo" />
                 <div class="mr-jest">
@@ -125,3 +130,7 @@
         </details>
     }
 </div>
+@section Scripts {
+    <script src="/js/marrones.js" asp-append-version="true"></script>
+    <script>marrones.jueces();</script>
+}

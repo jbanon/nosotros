@@ -127,6 +127,17 @@ public class MarronesEntregas(AppDb db, ConfigService cfg, FileStorage files, Ma
         return e;
     }
 
+    /// <summary>Qué se pedía en esa entrega y con qué rúbrica mirarlo.</summary>
+    public static (string titulo, string consigna, Dictionary<string, string> rubrica) Pedido(MarronesContenido.Marron? m, string tipo)
+    {
+        if (tipo == "papel")
+            return ("📝 Misión de papel", m?.Json["papel"]?.GetValue<string>() ?? "",
+                new() { ["1"] = "Lo ha hecho y se entiende.", ["2"] = "Bien hecho: se nota que ha pensado.", ["3"] = "Lo ha currado de verdad: ingenio, detalle o una idea propia que sorprende." });
+        var lj = m?.Json["lia_jueces"];
+        return ("✍️ Lía a los jueces", lj?["consigna"]?.GetValue<string>() ?? "",
+            new() { ["1"] = lj?["rubrica"]?["1"]?.GetValue<string>() ?? "", ["2"] = lj?["rubrica"]?["2"]?.GetValue<string>() ?? "", ["3"] = lj?["rubrica"]?["3"]?.GetValue<string>() ?? "" });
+    }
+
     public string? RutaFoto(Entrega e) => e.Foto == null ? null : files.RutaAbsoluta(e.Foto);
 
     /// <summary>Lo que ve quien lo entregó (y la pantalla del marrón).</summary>

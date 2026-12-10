@@ -432,3 +432,15 @@ body:has(nav.barra) .mr-aviso { bottom: 84px; }
 .mr-jpapelera { margin-top: 8px; }
 .mr-jpapelera summary { cursor: pointer; font-size: 13.5px; color: var(--suave); }
 .mr-jpapelera form { margin-top: 6px; }
+
+/* ---------- jueces: opinión de la IA ---------- */
+.mr-jia { margin: 8px 0 0; }
+.mr-jia-op { background: #eef4ff; border: 2px solid #9db7e6; border-radius: 12px; padding: 8px 10px; margin-top: 8px; font-size: 13.5px; }
+.mr-jia-op p { margin: 4px 0; }
+.mr-jia-op ul { margin: 4px 0; padding-left: 4px; list-style: none; }
+.mr-jia-op li { margin: 3px 0; } .mr-jia-op li.si { color: var(--verde-t); } .mr-jia-op li.no { color: #b44; }
+.mr-jia-op .tr { white-space: pre-wrap; background: #fff; border-radius: 8px; padding: 4px 8px; }
+.mr-jia-op .suave { color: var(--suave); font-size: 12.5px; }
+.mr-jia-pensando { color: var(--suave); font-size: 14px; margin: 8px 0 0; }
+.mr-puntos i { font-style: normal; animation: mr-punto 1.2s infinite; } .mr-puntos i:nth-child(2) { animation-delay: .2s; } .mr-puntos i:nth-child(3) { animation-delay: .4s; }
+@keyframes mr-punto { 0%, 60%, 100% { opacity: .2; } 30% { opacity: 1; } }

@@ -197,7 +197,7 @@ public class MarronesLiante(Marrones mr, AppDb db, ConfigService cfg, AgenteServ
         await Guardar(c);
     }
 
-    static JsonObject Jugador(string slug)
+    internal static JsonObject Jugador(string slug)
     {
         if (Ninas.PorSlug(slug) is { } n)
             return new JsonObject { ["nombre"] = n.Nombre, ["edad"] = n.EdadEn(Reloj.Hoy), ["rasgos"] = n.Perfil };
