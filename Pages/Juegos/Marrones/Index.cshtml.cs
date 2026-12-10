@@ -24,6 +24,8 @@ public class IndexModel(MR mr, MarronesEntregas entregas, MarronesPremios premio
     public bool Revelacion { get; private set; }
     public int? Repaso { get; private set; }
     public int PorJuzgar { get; private set; }
+    /// <summary>Marrones con un papel o escrito tirado a la papelera, a repetir.</summary>
+    public HashSet<string> ARepetir { get; private set; } = [];
     /// <summary>La quincena en curso (null para Javi y Raquel, que no optan a premio).</summary>
     public MarronesPremios.Quincena? Quincena { get; private set; }
     public List<MarronesPremios.Quincena>? Premios { get; private set; }
@@ -56,6 +58,7 @@ public class IndexModel(MR mr, MarronesEntregas entregas, MarronesPremios premio
                 estados[m.Id] == "abierto" && m == siguiente ? "nuevo" : estados[m.Id])).ToList();
         Repaso = mr.RepasoPendiente(User, Prog);
         if (!Explora) { Quincena = await premios.Actual(yo, Prog); Premios = await premios.Todas(yo, Prog); }
+        ARepetir = (await entregas.De(yo)).Where(e => !e.Viva && e.Tirada != null).Select(e => e.M).ToHashSet();
         if (Explora) PorJuzgar = (await entregas.PorJuzgar(User.EsAdmin() ? "javi" : "raquel")).Count;
 
         var hoy = mr.Hoy;

@@ -898,6 +898,9 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - **Jueces y premio, montaje** (Opus, 2026-12-10): papel y escrito cuentan para la quincena del día en que se
   entregaron (no del día en que se juzgan). Se cambian mientras ningún juez ha votado; los votos sí se pueden cambiar.
   Cada juez no juzga lo suyo. Solo Javi marca canjeado.
+- **Papelera** (Javi, 2026-12-10): los jueces pueden tirar a la papelera un papel o un escrito; el niño lo repite sin
+  castigo (no pierde cocos ni progreso). Basta un juez, con un comentario de qué mejorar. Solo cuenta para el premio lo
+  que reenvía y recibe el visto bueno.
 
 ## Regalo para Raquel: 5 tiradas extra (Javier, 2026-12-10)
 - «Ha tirado el dado un montón de veces y ni un 6»: 5 tiradas extra del dado de la BriskaFama, por guapa y por ser el

@@ -56,7 +56,7 @@ public class MarronesPremios(AppDb db, ConfigService cfg, Marrones mr, MarronesE
         return new Quincena(clave, a, b,
             p.Hechos.Values.Count(h => En(h.F, a, b)),
             enQ.Any(e => e.Tipo == "papel" && e.Aprobada),
-            enQ.Any(e => e.Tipo == "papel" && !e.Juzgada),
+            enQ.Any(e => e.Tipo == "papel" && e.Viva && !e.Juzgada),
             enQ.Any(e => e.Currada),
             Leer(await cfg.Get($"{Prefijo}{u}:{clave}")));
     }

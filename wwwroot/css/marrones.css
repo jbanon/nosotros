@@ -422,3 +422,13 @@ body:has(nav.barra) .mr-aviso { bottom: 84px; }
 .mr-jpremio.hecho { background: var(--verde2); }
 .mr-jcanje { display: inline-block; margin-top: 6px; font-weight: 600; color: var(--verde-t); }
 .mr-jcanje.pend { color: var(--naranja-t); }
+
+/* ---------- papelera ---------- */
+.mr-papelera { background: #fff; border: 2.5px dashed #e23d3d; border-radius: 14px; padding: 8px 10px; margin: 6px 0 10px; transform: rotate(-.6deg); }
+.mr-papelera p { margin: 3px 0 !important; font-size: 14.5px; }
+.mr-papelera .mr-comic { font-size: 18px; color: #c42b2b; }
+.mr-papelera .otra { font-weight: 700; }
+.mr-repetir { margin-left: auto; white-space: nowrap; background: #ffe3e3; color: #c42b2b; border: 2px solid #c42b2b; border-radius: 10px; padding: 0 6px; font-size: 12px; font-weight: 700; }
+.mr-jpapelera { margin-top: 8px; }
+.mr-jpapelera summary { cursor: pointer; font-size: 13.5px; color: var(--suave); }
+.mr-jpapelera form { margin-top: 6px; }

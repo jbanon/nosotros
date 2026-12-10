@@ -68,6 +68,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-10 | Marrones: los jueces pueden tirar un papel o escrito «🗑️ A la papelera» (comentario obligatorio, con confirmación; basta un juez, nadie tira lo suyo). Se borran la foto/texto y los votos; el niño ve quién y por qué en la pantalla final, con el formulario otra vez activo, y «🗑️ a repetir» en la portada. Al reenviarlo vuelve a «por juzgar» y cuenta para la quincena del reenvío. Sin castigo | — |
 | 2026-12-10 | Marrones: Briska tapaba el rótulo de la tarjeta (la clase `.briska` global de app.css es `position:fixed; inset:0`); renombrada a `.mr-briska` en la tarjeta y en las caras del juego | — |
 | 2026-12-10 | Marrones: título visible «¿Tú qué harías?» + «cosas de casa» (portada, tarjeta de Juegos, títulos, Admin, `liante.md`); tamaño del cartel con clamp para el móvil | — |
 | 2026-12-10 | Marrones fase 2 · bloque 5 (cierra la fase 2): premio de la quincena (`MarronesPremios`, Config `marrones:premio:{u}:{aaaa-mm-1|2}`). El camino de la portada se pinta con el estado real (papel ⏳ si está en manos de los jueces); el niño elige paga o moto y ve «pídeselo a Javi»; Javi lo marca como canjeado en Jueces (con fecha, se puede deshacer); la ficha muestra los premios de sus quincenas. Javi y Raquel no ven el camino | — |

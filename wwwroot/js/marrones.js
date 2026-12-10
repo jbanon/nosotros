@@ -474,14 +474,17 @@ window.marrones = (() => {
       ${e.currada ? '<p class="sello mr-comic">⭐⭐⭐ de los dos: ¡currado de verdad!</p>' : e.aprobada ? '<p class="sello ok mr-comic">✅ ¡Visto bueno de los jueces!</p>' : '<p class="sello no">Esta vez no ha colado. ¡El próximo!</p>'}</div>`;
   }
 
+  const papelera = e => e?.tirada ? `<div class="mr-papelera"><p class="mr-comic">🗑️ Los jueces lo han tirado a la papelera</p>
+      <p><b>${esc(e.tirada.juez)}</b>: «${esc(e.tirada.c)}»</p><p class="otra">¡Otra vez! Esta vez, de verdad.</p></div>` : '';
+
   function entregas(D, M) {
     const id = encodeURIComponent(M.id);
     // --- papel ---
     const pp = $('mr-papel');
     const pintarPapel = (e, msg) => {
-      pp.innerHTML = `${e?.foto ? `<div class="mr-polaroid"><img src="${esc(e.foto)}" alt="Tu papel"></div>` : ''}
-        ${e ? veredicto(e) : ''}
-        ${!e?.juzgada ? `<label class="mr-btn mr-marron-btn">${e ? '📷 Cambiar la foto' : '📷 Subir la foto del papel'}<input type="file" accept="image/*" capture="environment" hidden id="mr-foto"></label>` : ''}
+      pp.innerHTML = `${papelera(e)}${e?.foto ? `<div class="mr-polaroid"><img src="${esc(e.foto)}" alt="Tu papel"></div>` : ''}
+        ${e?.foto ? veredicto(e) : ''}
+        ${!e?.juzgada ? `<label class="mr-btn mr-marron-btn">${e?.foto ? '📷 Cambiar la foto' : '📷 Subir la foto del papel'}<input type="file" accept="image/*" capture="environment" hidden id="mr-foto"></label>` : ''}
         <p class="mr-res mal" id="mr-papel-msg">${esc(msg ?? '')}</p>`;
       $('mr-foto')?.addEventListener('change', async ev => {
         const f = ev.target.files?.[0]; if (!f) return;
@@ -498,13 +501,13 @@ window.marrones = (() => {
     // --- escrito ---
     const pe = $('mr-escrito');
     const pintarEscrito = (e, editar, msg) => {
-      if (e && !editar) {
+      if (e?.texto && !editar) {
         pe.innerHTML = `<div class="mr-escrito-papel">${esc(e.texto)}</div>${veredicto(e)}
           ${!e.juzgada ? '<button type="button" class="mr-btn mr-claro" id="mr-esc-cambiar">✏️ Cambiarlo</button>' : ''}`;
         $('mr-esc-cambiar')?.addEventListener('click', () => pintarEscrito(e, true));
         return;
       }
-      pe.innerHTML = `<textarea class="mr-area" id="mr-esc-t" rows="5" maxlength="700" placeholder="Entre 2 y 5 líneas. Que se note que es tuyo.">${esc(e?.texto ?? '')}</textarea>
+      pe.innerHTML = `${papelera(e)}<textarea class="mr-area" id="mr-esc-t" rows="5" maxlength="700" placeholder="Entre 2 y 5 líneas. Que se note que es tuyo.">${esc(e?.texto ?? '')}</textarea>
         <button type="button" class="mr-btn" id="mr-esc-ok">✍️ Mandárselo a los jueces</button><p class="mr-res mal" id="mr-esc-msg">${esc(msg ?? '')}</p>`;
       $('mr-esc-ok').onclick = async () => {
         const t = $('mr-esc-t').value.trim();

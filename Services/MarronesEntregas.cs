@@ -23,6 +23,13 @@ public class MarronesEntregas(AppDb db, ConfigService cfg, FileStorage files, Ma
         public DateTime F { get; set; }
     }
 
+    public class Tirada
+    {
+        public string Juez { get; set; } = "";
+        public string C { get; set; } = "";
+        public DateTime F { get; set; }
+    }
+
     public class Entrega
     {
         public int U { get; set; }
@@ -34,6 +41,10 @@ public class MarronesEntregas(AppDb db, ConfigService cfg, FileStorage files, Ma
         public string? Foto { get; set; }
         public string? Texto { get; set; }
         public Dictionary<string, Voto> Votos { get; set; } = [];
+        /// <summary>Si un juez lo tiró a la papelera: quién, por qué y cuándo. Se borra al volver a entregarlo.</summary>
+        public Tirada? Tirada { get; set; }
+        /// <summary>Hay algo entregado (no está en la papelera esperando a que lo repita).</summary>
+        [System.Text.Json.Serialization.JsonIgnore] public bool Viva => Foto != null || Texto != null;
         [System.Text.Json.Serialization.JsonIgnore] public bool Juzgada => Votos.Count > 0;
         [System.Text.Json.Serialization.JsonIgnore] public bool Aprobada => Votos.Values.Any(v => v.E >= 2);
         [System.Text.Json.Serialization.JsonIgnore] public bool Currada => Jueces.All(j => Votos.TryGetValue(j, out var v) && v.E == 3);
@@ -60,7 +71,7 @@ public class MarronesEntregas(AppDb db, ConfigService cfg, FileStorage files, Ma
 
     /// <summary>Lo que le falta por juzgar a este juez (lo suyo propio no cuenta).</summary>
     public async Task<List<Entrega>> PorJuzgar(string juez) =>
-        (await Todas()).Where(e => e.Q != juez && !e.Votos.ContainsKey(juez)).OrderBy(e => e.F).ToList();
+        (await Todas()).Where(e => e.Viva && e.Q != juez && !e.Votos.ContainsKey(juez)).OrderBy(e => e.F).ToList();
 
     public async Task<(Entrega? e, string? motivo)> SubirPapel(int u, string slug, string m, IFormFile foto)
     {
@@ -71,7 +82,7 @@ public class MarronesEntregas(AppDb db, ConfigService cfg, FileStorage files, Ma
         var (rel, _) = await files.Guardar(foto, Path.Combine("pensar", "papeles"));
         if (e?.Foto != null) files.Borrar(e.Foto);
         e ??= new Entrega { U = u, Q = slug, M = m, Tipo = "papel" };
-        e.Foto = rel; e.F = DateTime.UtcNow; e.Dia = mr.Hoy.ToString("yyyy-MM-dd");
+        e.Foto = rel; e.Tirada = null; e.F = DateTime.UtcNow; e.Dia = mr.Hoy.ToString("yyyy-MM-dd");
         await Guardar(e);
         return (e, null);
     }
@@ -84,7 +95,7 @@ public class MarronesEntregas(AppDb db, ConfigService cfg, FileStorage files, Ma
         var e = await Una(u, m, "escrito");
         if (e?.Juzgada == true) return (e, "Este ya lo han juzgado: no se puede cambiar.");
         e ??= new Entrega { U = u, Q = slug, M = m, Tipo = "escrito" };
-        e.Texto = texto; e.F = DateTime.UtcNow; e.Dia = mr.Hoy.ToString("yyyy-MM-dd");
+        e.Texto = texto; e.Tirada = null; e.F = DateTime.UtcNow; e.Dia = mr.Hoy.ToString("yyyy-MM-dd");
         await Guardar(e);
         return (e, null);
     }
@@ -93,8 +104,25 @@ public class MarronesEntregas(AppDb db, ConfigService cfg, FileStorage files, Ma
     {
         if (!Jueces.Contains(juez)) return null;
         var e = await Una(u, m, tipo);
-        if (e == null) return null;
+        if (e == null || !e.Viva || e.Q == juez) return null;
         e.Votos[juez] = new Voto { E = Math.Clamp(estrellas, 1, 3), C = string.IsNullOrWhiteSpace(comentario) ? null : comentario.Trim()[..Math.Min(300, comentario.Trim().Length)], F = DateTime.UtcNow };
+        await Guardar(e);
+        return e;
+    }
+
+    /// <summary>
+    /// Un juez lo tira a la papelera: se borra la foto o el texto y los votos, y queda el motivo para que lo repita.
+    /// Sin castigo: no toca cocos ni progreso. Nadie tira lo suyo.
+    /// </summary>
+    public async Task<Entrega?> Papelera(int u, string m, string tipo, string juez, string comentario)
+    {
+        comentario = (comentario ?? "").Trim();
+        if (!Jueces.Contains(juez) || comentario.Length == 0) return null;
+        var e = await Una(u, m, tipo);
+        if (e == null || !e.Viva || e.Q == juez) return null;
+        if (e.Foto != null) files.Borrar(e.Foto);
+        e.Foto = null; e.Texto = null; e.Votos = [];
+        e.Tirada = new Tirada { Juez = juez, C = comentario[..Math.Min(300, comentario.Length)], F = DateTime.UtcNow };
         await Guardar(e);
         return e;
     }
@@ -105,6 +133,7 @@ public class MarronesEntregas(AppDb db, ConfigService cfg, FileStorage files, Ma
     public static object? Vista(Entrega? e) => e == null ? null : new
     {
         tipo = e.Tipo, texto = e.Texto, foto = e.Foto != null ? $"/Juegos/Marrones/Jugar/{e.M}?handler=Foto&u={e.U}&v={e.F.Ticks}" : null,
+        tirada = e.Tirada == null ? null : new { juez = e.Tirada.Juez == "javi" ? "Javi" : "Raquel", c = e.Tirada.C },
         juzgada = e.Juzgada, aprobada = e.Aprobada, currada = e.Currada,
         votos = Jueces.Where(e.Votos.ContainsKey).Select(j => new { juez = j == "javi" ? "Javi" : "Raquel", e = e.Votos[j].E, c = e.Votos[j].C }),
     };

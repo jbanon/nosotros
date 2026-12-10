@@ -12,6 +12,7 @@ public class JuecesModel(MR mr, MarronesLiante liante, MarronesEntregas entregas
     public List<MarronesLiante.Charla> Charlas { get; private set; } = [];
     public List<MarronesEntregas.Entrega> Pendientes { get; private set; } = [];
     public List<MarronesEntregas.Entrega> Juzgadas { get; private set; } = [];
+    public List<MarronesEntregas.Entrega> EnPapelera { get; private set; } = [];
     public List<MarronesPremios.Conseguido> Premios { get; private set; } = [];
     public string Juez => User.EsAdmin() ? "javi" : "raquel";
 
@@ -21,8 +22,9 @@ public class JuecesModel(MR mr, MarronesLiante liante, MarronesEntregas entregas
         Charlas = (await liante.Todas()).OrderByDescending(c => c.Alerta && !c.AlertaVista).ThenByDescending(c => c.Inicio).ToList();
         Premios = await premios.Conseguidos();
         var todas = await entregas.Todas();
-        Pendientes = todas.Where(e => e.Q != Juez && !e.Votos.ContainsKey(Juez)).OrderBy(e => e.F).ToList();
-        Juzgadas = todas.Where(e => e.Votos.ContainsKey(Juez)).OrderByDescending(e => e.Votos[Juez].F).ToList();
+        Pendientes = todas.Where(e => e.Viva && e.Q != Juez && !e.Votos.ContainsKey(Juez)).OrderBy(e => e.F).ToList();
+        EnPapelera = todas.Where(e => !e.Viva && e.Tirada != null).OrderByDescending(e => e.Tirada!.F).ToList();
+        Juzgadas = todas.Where(e => e.Viva && e.Votos.ContainsKey(Juez)).OrderByDescending(e => e.Votos[Juez].F).ToList();
         return Page();
     }
 
@@ -32,6 +34,14 @@ public class JuecesModel(MR mr, MarronesLiante liante, MarronesEntregas entregas
         if (!User.EsAdmin()) return Forbid();
         await premios.Canjear(u, q, si);
         return Redirect("/Juegos/Marrones/Jueces#premios");
+    }
+
+    /// <summary>A la papelera: el niño lo repite (sin castigo). Basta con un juez; el comentario es obligatorio.</summary>
+    public async Task<IActionResult> OnPostPapelera(int u, string m, string tipo, string? c)
+    {
+        if (!MR.Explora(User)) return Forbid();
+        await entregas.Papelera(u, m, tipo, Juez, c ?? "");
+        return Redirect("/Juegos/Marrones/Jueces#por-juzgar");
     }
 
     public async Task<IActionResult> OnPostVotar(int u, string m, string tipo, int e, string? c)

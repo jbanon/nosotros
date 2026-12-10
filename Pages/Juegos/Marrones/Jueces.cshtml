@@ -33,6 +33,14 @@
                 <input class="mr-jcom" name="c" maxlength="300" placeholder="Comentario para @J.Nombre(e.Q) (opcional)" value="@mio?.C" />
                 <button class="mr-btn">@(hecha ? "Cambiar mi veredicto" : "⚖️ Juzgar")</button>
             </form>
+            <details class="mr-jpapelera">
+                <summary>🗑️ A la papelera</summary>
+                <form method="post" asp-page-handler="Papelera" data-confirm="¿Tirarlo a la papelera? @J.Nombre(e.Q) tendrá que repetirlo (sin perder nada).">
+                    <input type="hidden" name="u" value="@e.U" /><input type="hidden" name="m" value="@e.M" /><input type="hidden" name="tipo" value="@e.Tipo" />
+                    <input class="mr-jcom" name="c" maxlength="300" required placeholder="¿Qué tiene que mejorar? (lo leerá @J.Nombre(e.Q))" />
+                    <button class="mr-btn mr-claro">🗑️ Tirarlo</button>
+                </form>
+            </details>
         </div>
     }
 }
@@ -54,6 +62,17 @@
     {
         <details class="mr-jjuzgadas"><summary class="mr-h2">✅ Ya juzgadas por ti (@Model.Juzgadas.Count)</summary>
             @foreach (var e in Model.Juzgadas) { await Entrega(e, true); }
+        </details>
+    }
+
+    @if (Model.EnPapelera.Count > 0)
+    {
+        <details class="mr-jjuzgadas"><summary class="mr-h2">🗑️ En la papelera, a repetir (@Model.EnPapelera.Count)</summary>
+            @foreach (var e in Model.EnPapelera)
+            {
+                var m = Model.C.Buscar(e.M);
+                <p class="mr-jotro"><b>@J.Nombre(e.Q)</b> · @(e.Tipo == "papel" ? "📝 papel" : "✍️ escrito") de @m?.Emoji @m?.Titulo · lo tiró @J.Nombre(e.Tirada!.Juez): «@e.Tirada.C»</p>
+            }
         </details>
     }
 

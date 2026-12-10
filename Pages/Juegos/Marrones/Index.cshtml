@@ -116,7 +116,7 @@
                 }
                 else
                 {
-                    <a class="mr-marron @f.Estado" href="/Juegos/Marrones/Jugar/@f.M.Id@(f.Estado == "hecho" ? "?fin=1" : "")"><span class="mr-ico">@f.M.Emoji</span><span><b>@f.M.Titulo</b><small>@f.M.Teaser</small></span>@if (f.Estado == "hecho") { <span class="mr-hecho">✔</span> }</a>
+                    <a class="mr-marron @f.Estado" href="/Juegos/Marrones/Jugar/@f.M.Id@(f.Estado == "hecho" ? "?fin=1" : "")"><span class="mr-ico">@f.M.Emoji</span><span><b>@f.M.Titulo</b><small>@f.M.Teaser</small></span>@if (Model.ARepetir.Contains(f.M.Id)) { <span class="mr-repetir">🗑️ a repetir</span> } else if (f.Estado == "hecho") { <span class="mr-hecho">✔</span> }</a>
                 }
             }
         </details>
