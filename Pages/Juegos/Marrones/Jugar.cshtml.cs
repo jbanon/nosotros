@@ -60,7 +60,7 @@ public class JugarModel(MR mr, MarronesEntregas entregas, MarronesPremios premio
         var cartas = new JsonObject();
         foreach (var k in usadas)
             if (C.Cartas.TryGetValue(k, out var c))
-                cartas[k] = new JsonObject { ["emo"] = c.Emo, ["nom"] = c.Nom, ["txt"] = c.Txt, ["n"] = c.N, ["t"] = c.Temporada };
+                cartas[k] = new JsonObject { ["emo"] = c.Emo, ["nom"] = c.Nom, ["txt"] = c.Txt, ["ej"] = c.Ej, ["n"] = c.N, ["t"] = c.Temporada };
 
         var sig = C.Todos.FirstOrDefault(x => x.Orden == m.Orden + 1);
         DatosJson = MarronesContenido.JsonScript(new

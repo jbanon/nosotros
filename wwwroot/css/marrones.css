@@ -171,7 +171,7 @@ body:has(.mr) { background: #fff4e4 radial-gradient(#e9d2b4 1.2px, transparent 1
 body:has(nav.barra) .mr-aviso { bottom: 84px; }
 
 /* ---------- cartas y velo ---------- */
-.mr-velo { position: fixed; inset: 0; background: var(--velo); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; font-family: Fredoka, Nunito, system-ui, sans-serif; color: var(--tinta); }
+.mr-velo { position: fixed; inset: 0; background: var(--velo); display: none; align-items: center; align-items: safe center; justify-content: center; padding: 16px; overflow-y: auto; z-index: 50; font-family: Fredoka, Nunito, system-ui, sans-serif; color: var(--tinta); }
 .mr-velo.on { display: flex; }
 .mr-carta { width: 100%; max-width: 320px; border-radius: 22px; padding: 6px; background: linear-gradient(135deg, #ffd23f, #ff8a4c, #ffd23f); border: 3px solid var(--trazo); box-shadow: 0 8px 0 var(--trazo); position: relative; overflow: hidden; animation: mr-gira .55s ease; }
 .mr-carta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 40%, #fff8 50%, transparent 60%); transform: translateX(-100%); animation: mr-brillo 1.4s .5s ease; pointer-events: none; }
@@ -184,6 +184,8 @@ body:has(nav.barra) .mr-aviso { bottom: 84px; }
 .mr-carta .emo { width: 86px; height: 86px; margin: 14px auto 0; border-radius: 50%; background: #fff; border: 3px solid var(--trazo); font-size: 50px; display: flex; align-items: center; justify-content: center; position: relative; top: 22px; }
 .mr-carta .nomc { font-family: Bangers, sans-serif; font-size: 30px; letter-spacing: 1px; margin: 28px 8px 0; line-height: 1.05; }
 .mr-carta p { font-size: 15.5px; margin: 6px 14px 14px; }
+.mr-carta .ej { margin: -4px 14px 14px; padding: 8px 10px; border: 2px dashed var(--trazo); border-radius: 12px; font-size: 14.5px; text-align: left; font-style: italic; }
+.mr-carta .ej b { display: block; font-style: normal; font-family: Bangers, sans-serif; font-weight: 400; letter-spacing: 1px; font-size: 16px; }
 .mr-carta .pie { padding: 0 12px 12px; }
 .mr-velo .mr-btn { display: block; border: 0; border-radius: 16px; padding: 13px 16px; font-weight: 600; background: var(--boton); color: var(--boton-t); width: 100%; font-size: 17px; box-shadow: 0 4px 0 #000; margin-top: 10px; }
 .mr-album, .mr-pistas { background: var(--papel); border: 3px solid var(--trazo); border-radius: 20px; padding: 16px; width: 100%; max-width: 380px; max-height: 88vh; display: flex; flex-direction: column; }

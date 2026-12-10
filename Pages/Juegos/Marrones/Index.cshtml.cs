@@ -75,7 +75,7 @@ public class IndexModel(MR mr, MarronesEntregas entregas, MarronesPremios premio
         AlbumJson = MarronesContenido.JsonScript(C.Cartas.Values.Select(c =>
         {
             var mia = Prog.Cartas.Contains(c.Id);
-            return new { id = c.Id, emo = c.Emo, nom = mia || Explora ? c.Nom : null, txt = mia || Explora ? c.Txt : null, t = c.Temporada, n = c.N, mia };
+            return new { id = c.Id, emo = c.Emo, nom = mia || Explora ? c.Nom : null, txt = mia || Explora ? c.Txt : null, ej = mia || Explora ? c.Ej : null, t = c.Temporada, n = c.N, mia };
         }).ToList());
         return Page();
     }

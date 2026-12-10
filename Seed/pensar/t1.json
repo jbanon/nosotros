@@ -21,10 +21,10 @@
       "teaser": "Marcos tiene partido y no encuentra LAS zapatillas. Lo que viene después huele peor que ellas.",
       "narra": "Sábado, 9:47. Marcos lleva veinte minutos buscando unas zapatillas. No unas cualquiera: LAS zapatillas. Yo las olí hace rato, pero nadie me pregunta a mí.",
       "cartas": [
-        { "id": "pata", "emo": "🍀", "nom": "La pata de conejo", "txt": "Que algo pase después no quiere decir que pase por eso. Ese sábado Marcos también desayunó tostadas, y nadie le ha montado un altar al pan." },
-        { "id": "nocuentan", "emo": "🙈", "nom": "Esas no cuentan", "txt": "Contar solo las veces que te dan la razón y tirar a la papelera las que no. Así cualquiera acierta siempre. Hasta el horóscopo." },
-        { "id": "golpe", "emo": "🥊", "nom": "Golpe bajo", "txt": "Atacar a quien habla en vez de a lo que dice. Que Elsa corra en círculos no cambia nada sobre las zapatillas (ni sobre su olor a queso)." },
-        { "id": "rebano", "emo": "🐑", "nom": "El rebaño", "txt": "Que mucha gente haga algo no lo vuelve verdad. Si todo el equipo se lavara los dientes con Nocilla, la Nocilla seguiría sin ser pasta de dientes." }
+        { "id": "pata", "emo": "🍀", "nom": "La pata de conejo", "txt": "Que algo pase después no quiere decir que pase por eso. Ese sábado Marcos también desayunó tostadas, y nadie le ha montado un altar al pan.", "ej": "«Ayer llevé la goma verde del pelo y Briska no me robó el bocadillo. Mañana me la vuelvo a poner, por si acaso.»" },
+        { "id": "nocuentan", "emo": "🙈", "nom": "Esas no cuentan", "txt": "Contar solo las veces que te dan la razón y tirar a la papelera las que no. Así cualquiera acierta siempre. Hasta el horóscopo.", "ej": "«Cada vez que llevo la sudadera azul, gana mi equipo.» —¿Y las tres veces que perdisteis con ella? —Esas no cuentan: hacía viento." },
+        { "id": "golpe", "emo": "🥊", "nom": "Golpe bajo", "txt": "Atacar a quien habla en vez de a lo que dice. Que Elsa corra en círculos no cambia nada sobre las zapatillas (ni sobre su olor a queso).", "ej": "«¿Qué va a saber Aroa de dinosaurios, si solo tiene diez años?» Puede saber muchísimo. Lo que importa es si lo que dice es verdad, no su edad." },
+        { "id": "rebano", "emo": "🐑", "nom": "El rebaño", "txt": "Que mucha gente haga algo no lo vuelve verdad. Si todo el equipo se lavara los dientes con Nocilla, la Nocilla seguiría sin ser pasta de dientes.", "ej": "«Todos mis amigos ven esa serie, así que tiene que ser buenísima.» Puede que sí… pero eso solo te dice que es famosa, no que sea buena." }
       ],
       "pasos": [
         {
@@ -77,10 +77,10 @@
       "teaser": "Un tío con bata blanca y dos millones de seguidores sabe cómo te crece el pelo tres centímetros en una semana.",
       "narra": "Domingo por la tarde. Miranda lleva una toalla en la cabeza, un bol de algo verde en la mano y la seguridad de quien ha visto un vídeo entero sin saltarse el anuncio.",
       "cartas": [
-        { "id": "bata", "emo": "🥼", "nom": "La bata blanca", "txt": "«Lo dice un experto» solo vale si sabemos quién es, de qué es experto y por qué lo dice. Una bata se compra en cualquier sitio. La mía la llevo puesta de nacimiento." },
-        { "id": "envoltorio", "emo": "🎁", "nom": "El envoltorio", "txt": "Que algo suene profesional, con palabras largas y gráficos, no lo hace verdad. Un regalo bien envuelto también puede ser una piedra." },
-        { "id": "blindado", "emo": "🛡️", "nom": "La trola blindada", "txt": "Si funciona, es que funciona; si no funciona, es que lo hiciste mal. Una idea que no puede fallar nunca no está demostrando nada: está escondiéndose." },
-        { "id": "prima", "emo": "👩", "nom": "A mi prima le funcionó", "txt": "Que a una persona le haya ido bien no demuestra nada: siempre hay alguien a quien le ha ido bien con cualquier cosa. Para saber si algo funciona hay que mirar a muchos, también a los que les fue mal." }
+        { "id": "bata", "emo": "🥼", "nom": "La bata blanca", "txt": "«Lo dice un experto» solo vale si sabemos quién es, de qué es experto y por qué lo dice. Una bata se compra en cualquier sitio. La mía la llevo puesta de nacimiento.", "ej": "«Este champú lo recomienda un doctor en un vídeo.» ¿Doctor en qué? ¿Quién paga el vídeo? ¿Lo ha probado en alguien, aparte de en su pelo?" },
+        { "id": "envoltorio", "emo": "🎁", "nom": "El envoltorio", "txt": "Que algo suene profesional, con palabras largas y gráficos, no lo hace verdad. Un regalo bien envuelto también puede ser una piedra.", "ej": "«Fórmula avanzada con tecnología nanoactiva de triple acción.» Suena a nave espacial. Lo que no dice es si sirve para algo." },
+        { "id": "blindado", "emo": "🛡️", "nom": "La trola blindada", "txt": "Si funciona, es que funciona; si no funciona, es que lo hiciste mal. Una idea que no puede fallar nunca no está demostrando nada: está escondiéndose.", "ej": "«Si la pulsera de la suerte funciona, es por la pulsera. Si no funciona, es que no creías lo suficiente.» Gane o pierda, la pulsera siempre tiene razón." },
+        { "id": "prima", "emo": "👩", "nom": "A mi prima le funcionó", "txt": "Que a una persona le haya ido bien no demuestra nada: siempre hay alguien a quien le ha ido bien con cualquier cosa. Para saber si algo funciona hay que mirar a muchos, también a los que les fue mal.", "ej": "«A mi prima se le quitaron los granos con pasta de dientes.» ¿Y a cuántos no? ¿Y se le habrían quitado igual sin la pasta?" }
       ],
       "pasos": [
         {
@@ -132,10 +132,10 @@
       "teaser": "Hay una sartén con restos de algo en la cocina. Javi y Raquel tienen cada uno una teoría. Ninguna es sobre la sartén.",
       "narra": "Lunes, 21:40. Sartén sucia, tapa en el suelo y un calcetín (un calcetín) encima de la vitrocerámica. Los sospechosos: todos. Los que discuten: dos. Los que disfrutan: cinco.",
       "cartas": [
-        { "id": "ytumas", "emo": "🪃", "nom": "Y tú más", "txt": "Contestar a una queja con otra queja. Puede que los dos tengan razón, pero la sartén sigue sucia y nadie ha hablado de la sartén." },
-        { "id": "pendiente", "emo": "🎿", "nom": "La pendiente resbaladiza", "txt": "«Si pasa esto, luego pasará aquello, y luego lo otro, y acabaremos todos en la ruina». Cada paso de la cuesta hay que demostrarlo, no basta con que suene a peli." },
-        { "id": "oesto", "emo": "🔀", "nom": "O esto o nada", "txt": "Presentar solo dos opciones cuando hay veinte. «O friegas ahora o te da igual la familia». Siempre hay una tercera: fregar en diez minutos, por ejemplo." },
-        { "id": "paja", "emo": "🧟", "nom": "El muñeco de paja", "txt": "Inventarte una versión exagerada de lo que dijo el otro para pegarle a esa. Es fácil ganar contra un muñeco. Nadie dijo «quiero vivir entre basura»." }
+        { "id": "ytumas", "emo": "🪃", "nom": "Y tú más", "txt": "Contestar a una queja con otra queja. Puede que los dos tengan razón, pero la sartén sigue sucia y nadie ha hablado de la sartén.", "ej": "—Has dejado las toallas mojadas en el suelo. —¡Pues tú el otro día te dejaste la luz encendida! Las toallas, mientras, siguen en el suelo." },
+        { "id": "pendiente", "emo": "🎿", "nom": "La pendiente resbaladiza", "txt": "«Si pasa esto, luego pasará aquello, y luego lo otro, y acabaremos todos en la ruina». Cada paso de la cuesta hay que demostrarlo, no basta con que suene a peli.", "ej": "«Si hoy me acuesto a las once, mañana querré a las doce, luego a la una… y acabaré sin dormir nunca.» De las once a no dormir nunca hay muchos escalones sin demostrar." },
+        { "id": "oesto", "emo": "🔀", "nom": "O esto o nada", "txt": "Presentar solo dos opciones cuando hay veinte. «O friegas ahora o te da igual la familia». Siempre hay una tercera: fregar en diez minutos, por ejemplo.", "ej": "«O me compras las zapatillas de marca o es que te da igual que se rían de mí.» Hay más opciones: otras zapatillas, ahorrar, que te las regalen por tu cumple…" },
+        { "id": "paja", "emo": "🧟", "nom": "El muñeco de paja", "txt": "Inventarte una versión exagerada de lo que dijo el otro para pegarle a esa. Es fácil ganar contra un muñeco. Nadie dijo «quiero vivir entre basura».", "ej": "—Podríamos dejar el móvil durante la cena. —Ah, claro, o sea que quieres que vivamos en una cueva sin internet. Nadie ha dicho eso." }
       ],
       "pasos": [
         {
@@ -188,10 +188,10 @@
       "teaser": "Un acertijo que todos fallan, una sudadera «rebajada» y un avión que no se cae. Hoy las trampas las hace tu propio cerebro.",
       "narra": "Viernes, cena. Hoy no hay nadie engañando a nadie. Hoy el que engaña es el cerebro de cada uno, que a estas horas va con el piloto automático puesto. Lo sé porque yo también tengo uno: se llama «comida».",
       "cartas": [
-        { "id": "piloto", "emo": "🛩️", "nom": "El piloto automático", "txt": "La primera respuesta que te sale disparada suele venir de la parte vaga del cerebro. Antes de soltarla, pregunta: ¿esto lo he pensado o se me ha escapado?" },
-        { "id": "gafas", "emo": "👓", "nom": "Las gafas que dan la razón", "txt": "Cuando ya crees algo, ves por todas partes cosas que lo confirman y las que no, ni las miras. No es mala fe: son unas gafas que todos llevamos puestas sin saberlo." },
-        { "id": "ancla", "emo": "⚓", "nom": "El ancla", "txt": "El primer número que oyes se te queda clavado y todo lo comparas con él. «Antes 80, ahora 40» parece un chollo… aunque nunca valiera 80." },
-        { "id": "tele", "emo": "📺", "nom": "Lo que sale en la tele", "txt": "Lo que ves mucho te parece que pasa mucho. Los aviones salen en las noticias cuando se caen, no los miles que aterrizan cada día aburridísimos." }
+        { "id": "piloto", "emo": "🛩️", "nom": "El piloto automático", "txt": "La primera respuesta que te sale disparada suele venir de la parte vaga del cerebro. Antes de soltarla, pregunta: ¿esto lo he pensado o se me ha escapado?", "ej": "«¿Cuántos animales de cada especie metió Moisés en el arca?» Casi todo el mundo contesta «dos» a la primera… pero el del arca era Noé, no Moisés." },
+        { "id": "gafas", "emo": "👓", "nom": "Las gafas que dan la razón", "txt": "Cuando ya crees algo, ves por todas partes cosas que lo confirman y las que no, ni las miras. No es mala fe: son unas gafas que todos llevamos puestas sin saberlo.", "ej": "Como ya estás convencida de que Marcos siempre deja la luz del baño encendida, cada vez que la ves encendida piensas «¡Marcos!»… aunque esta vez fuera Javi." },
+        { "id": "ancla", "emo": "⚓", "nom": "El ancla", "txt": "El primer número que oyes se te queda clavado y todo lo comparas con él. «Antes 80, ahora 40» parece un chollo… aunque nunca valiera 80.", "ej": "«¿Cuánto crees que cuesta esta bici: más o menos de 500 €?» Después de oír 500, cualquier número que digas te sale mucho más alto que si te hubieran dicho 50." },
+        { "id": "tele", "emo": "📺", "nom": "Lo que sale en la tele", "txt": "Lo que ves mucho te parece que pasa mucho. Los aviones salen en las noticias cuando se caen, no los miles que aterrizan cada día aburridísimos.", "ej": "Después de una semana viendo noticias de robos parece que roban en todas las casas… aunque en tu calle no ha pasado nada en años." }
       ],
       "pasos": [
         {

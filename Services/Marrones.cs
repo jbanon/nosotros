@@ -16,7 +16,7 @@ namespace Love.Services;
 /// </summary>
 public class MarronesContenido(IWebHostEnvironment env)
 {
-    public record Carta(string Id, string Emo, string Nom, string Txt, int Temporada, int N);
+    public record Carta(string Id, string Emo, string Nom, string Txt, int Temporada, int N, string Ej = "");
     public record Marron(string Id, string Titulo, string Emoji, string Teaser, int Temporada, int Numero, int Orden,
                          string[] Cartas, int Grupo, int Rafaga, int Escalas, int Dilemas, JsonObject Json);
     public record Temporada(int Numero, string Titulo, string Subtitulo, string Emoji, string Apodo, string[] Pistas,
@@ -58,7 +58,7 @@ public class MarronesContenido(IWebHostEnvironment env)
                 {
                     var id = S(c, "id");
                     ids.Add(id);
-                    cartas.TryAdd(id, new Carta(id, S(c, "emo"), S(c, "nom"), S(c, "txt"), i, cartas.Count + 1));
+                    cartas.TryAdd(id, new Carta(id, S(c, "emo"), S(c, "nom"), S(c, "txt"), i, cartas.Count + 1, S(c, "ej")));
                 }
                 var pasos = (m["pasos"] as JsonArray ?? []).OfType<JsonObject>().ToList();
                 int Cuenta(string tipo, string lista) => pasos.Where(p => S(p, "tipo") == tipo).Sum(p => (p[lista] as JsonArray)?.Count ?? 0);

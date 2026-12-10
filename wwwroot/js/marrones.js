@@ -30,7 +30,7 @@ window.marrones = (() => {
 
   function htmlCarta(c, id, total, boton, t) {
     return `<div class="mr-carta"><div class="dentro"><div class="arriba" style="--cc:${color(c.n)}"><span class="n">Nº ${c.n}/${total}</span><span class="tipo">${(t ?? c.t) === 1 ? 'Trampa' : 'Hallazgo'}</span><div class="emo">${esc(c.emo)}</div></div>
-      <div class="nomc">${esc(c.nom)}</div><p>${esc(c.txt)}</p><div class="pie"><button type="button" class="mr-btn" data-cerrar>${esc(boton)}</button></div></div></div>`;
+      <div class="nomc">${esc(c.nom)}</div><p>${esc(c.txt)}</p>${c.ej ? `<div class="ej"><b>Por ejemplo</b>${esc(c.ej)}</div>` : ''}<div class="pie"><button type="button" class="mr-btn" data-cerrar>${esc(boton)}</button></div></div></div>`;
   }
 
   function album(cartas, titulo) {

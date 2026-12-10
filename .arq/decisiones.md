@@ -862,6 +862,7 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 ## Marrones de casa: filosofía sin que lo parezca (Javier, 2026-12-10)
 
 - **Guía de los jueces** (Javier, 2026-12-10): página solo para Javi y Raquel en `/Juegos/Marrones/Guia` (enlace en la portada y en Jueces, solo si `Explora`), con el porqué del juego, las 8 temporadas y una «clase» de cada una para ellos. Ahí sí se habla de filosofía. Fuente: `Seed/pensar/padres/` (`tpl.html` + `clases.html`, se regenera con `gen.py`).
+- **Cartas de trampa con ejemplo** (Javier, 2026-12-10): cada carta de trampa (las 16 de la temporada 1) lleva un campo `ej` con un ejemplo de casa, que sale en la carta como «Por ejemplo». Las de hallazgo no lo llevan de momento.
 
 - **Título visible: «¿Tú qué harías?» con «cosas de casa» debajo** (Javier, 2026-12-10: «Marrones de casa» no se entendía). Rutas, código y la palabra «marrón» para cada situación se quedan.
 - Curso de filosofía para los niños (10–14) que **no puede parecer una clase**: nada de «lección», «clase» ni «filosofía»
