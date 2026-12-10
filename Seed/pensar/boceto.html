@@ -5,197 +5,287 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marrones de casa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --fondo:#fbf5ec; --papel:#ffffff; --tinta:#2b2233; --suave:#7a6f80; --borde:#eadfce;
-  --marron:#8a5a3b; --marron2:#f3e4d6; --acento:#ff7a45; --ok:#2fa36b; --ok2:#e3f6ec;
-  --mal:#d94b4b; --liante:#6b4bd9; --liante2:#efeaff; --carta:#fff4c7;
+  --fondo:#fff4e4; --papel:#fff; --tinta:#241a2e; --suave:#7d7084; --borde:#ecdcc6;
+  --marron:#9a5b34; --naranja:#ff6b35; --amarillo:#ffd23f; --verde:#1f9e68; --verde2:#dff5ea;
+  --rojo:#e23d3d; --lila:#6c4cd6; --lila2:#efe9ff; --carta:#fff6d6;
   color-scheme: light;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--fondo);color:var(--tinta);font-family:Fredoka,system-ui,sans-serif;font-size:17px;line-height:1.35}
-.app{max-width:440px;margin:0 auto;padding:12px 16px 60px}
-.boceto{font-size:12px;text-align:center;color:var(--suave);background:#fff;border:1px dashed var(--borde);border-radius:8px;padding:4px;margin-bottom:10px}
-h1{font-size:30px;margin:6px 0 0;letter-spacing:-.5px}
-h1 span{color:var(--marron)}
+body{margin:0;color:var(--tinta);font-family:Fredoka,system-ui,sans-serif;font-size:17px;line-height:1.35;
+  background:var(--fondo) radial-gradient(#e9d2b4 1.2px,transparent 1.3px) 0 0/14px 14px}
+.app{max-width:440px;margin:0 auto;padding:10px 16px 60px}
+.boceto{font-size:11px;text-align:center;color:var(--suave);margin-bottom:8px}
+.comic{font-family:Bangers,Fredoka,sans-serif;letter-spacing:1px;font-weight:400}
 h2{font-size:19px;margin:22px 0 8px}
-.sub{color:var(--suave);margin:2px 0 14px;font-size:15px}
-button{font:inherit;cursor:pointer}
-.pant{display:none}.pant.on{display:block;animation:entra .25s ease}
-@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sub{color:var(--suave);margin:2px 0 12px;font-size:15px}
+button{font:inherit;cursor:pointer;color:inherit}
+.pant{display:none}.pant.on{display:block;animation:entra .3s ease}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{border:0;border-radius:16px;padding:13px 16px;font-weight:600;background:var(--tinta);color:#fff;width:100%;font-size:17px;box-shadow:0 4px 0 #000;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.btn.claro{background:#fff;color:var(--tinta);border:2.5px solid var(--tinta);box-shadow:0 4px 0 var(--tinta)}
+.btn.lila{background:var(--lila);box-shadow:0 4px 0 #3e2a8a}
+.btn+.btn{margin-top:10px}
 
-/* familia */
-.familia{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
-.miembro{flex:0 0 auto;width:60px;text-align:center;font-size:12px;background:none;border:0;padding:0;color:inherit}
-.cara{width:54px;height:54px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 1px 4px #0002;display:block;margin:0 auto 3px;background:var(--marron2)}
-.cara.ini{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;color:var(--marron);border:2px dashed var(--marron)}
-.miembro.yo .cara{border-color:var(--acento);transform:scale(1.08)}
-.prog{display:block;color:var(--suave);font-size:11px}
+/* ---------- portada ---------- */
+.cartel{position:relative;border:3px solid var(--tinta);border-radius:24px;overflow:hidden;padding:18px 16px 0;box-shadow:0 6px 0 var(--tinta);
+  background:repeating-conic-gradient(from 0deg at 50% 110%,#ff8a4c 0 8deg,#ff6b35 8deg 16deg)}
+.cartel h1{margin:0;font-size:52px;line-height:.9;color:#fff;text-shadow:3px 3px 0 var(--tinta),-1px -1px 0 var(--tinta),1px -1px 0 var(--tinta),-1px 1px 0 var(--tinta);transform:rotate(-2deg)}
+.cartel h1 span{color:var(--amarillo);display:block;font-size:40px;margin-left:40px}
+.cartel p{position:relative;z-index:1;background:#fff;border:2.5px solid var(--tinta);border-radius:12px;padding:6px 10px;font-size:14px;margin:12px 96px 0 0;transform:rotate(1deg)}
+.caras{display:flex;margin:14px 0 0;padding-bottom:10px;position:relative;z-index:1}
+.caras img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid var(--tinta);margin-right:-12px;background:#fff}
+.caras img:nth-child(odd){transform:rotate(-6deg) translateY(4px)}.caras img:nth-child(even){transform:rotate(5deg)}
+.cartel .briska{position:absolute;right:-6px;bottom:-4px;width:118px}
 
-/* lista de marrones */
-.temporada{background:var(--papel);border:1px solid var(--borde);border-radius:16px;padding:12px;margin-bottom:10px}
-.temporada h3{margin:0 0 2px;font-size:16px}
-.temporada .t{font-size:12px;color:var(--suave);text-transform:uppercase;letter-spacing:.5px}
-.marron{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;margin-top:8px;background:var(--marron2);border:0;width:100%;text-align:left;color:inherit}
-.marron .ico{font-size:28px}
+.quien{display:flex;gap:4px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}
+.miembro{flex:0 0 auto;width:58px;text-align:center;font-size:12px;background:none;border:0;padding:0}
+.anillo{width:54px;height:54px;border-radius:50%;padding:3px;margin:0 auto 3px;background:conic-gradient(var(--verde) calc(var(--p)*1%),#e3d6c4 0)}
+.cara{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #fff;display:flex;align-items:center;justify-content:center;background:#f6e7d4;font-weight:700;color:var(--marron);font-size:20px}
+.miembro.yo .anillo{outline:3px solid var(--naranja);outline-offset:1px}
+.miembro.yo{font-weight:700}
+
+.premio{background:#fff;border:2.5px solid var(--tinta);border-radius:20px;padding:12px;margin:12px 0 22px;box-shadow:0 5px 0 var(--tinta)}
+.premio .tt{display:flex;justify-content:space-between;align-items:baseline}
+.premio .tt b{font-family:Bangers;letter-spacing:1px;font-size:20px}
+.premio .tt small{color:var(--suave);font-size:12px}
+.camino{display:flex;align-items:center;margin:12px 0 6px}
+.parada{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:2.5px solid var(--tinta);background:#f3ece2;display:flex;align-items:center;justify-content:center;font-size:18px;position:relative}
+.parada.si{background:var(--verde);color:#fff}
+.parada.gordo{width:50px;height:50px;font-size:26px;background:var(--amarillo)}
+.parada.doble{background:linear-gradient(135deg,var(--amarillo),var(--naranja))}
+.parada small{position:absolute;top:100%;margin-top:3px;font-size:10px;width:70px;text-align:center;line-height:1.1;color:var(--suave)}
+.tramo{flex:1;height:6px;background:repeating-linear-gradient(90deg,#cbbba5 0 6px,transparent 6px 10px);margin:0 2px}
+.tramo.si{background:var(--verde)}
+.premio .reglas{margin:30px 0 0;padding:8px 10px;background:#f7f1e8;border-radius:12px;font-size:13px;line-height:1.4}
+.premio .reglas div+div{margin-top:4px}
+
+.temporada{background:#fff;border:2.5px solid var(--tinta);border-radius:20px;padding:22px 12px 12px;position:relative;box-shadow:0 5px 0 var(--tinta)}
+.cinta{position:absolute;top:-13px;left:14px;background:var(--amarillo);border:2.5px solid var(--tinta);padding:1px 12px;border-radius:6px;font-size:18px;transform:rotate(-2deg)}
+.temporada h3{margin:0 0 6px;font-size:17px}
+.marron{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;margin-top:8px;background:#f7f1e8;border:2px solid transparent;width:100%;text-align:left;position:relative}
+.marron .ico{font-size:26px;width:46px;height:46px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto;border:2px solid var(--borde)}
 .marron small{display:block;color:var(--suave);font-size:13px}
-.marron.cerrado{opacity:.55;background:#f2efe9}
-.marron.abierto{background:linear-gradient(90deg,#ffe2cf,#fff1e2);box-shadow:0 2px 0 #e9b896}
-.cerradas{font-size:14px;color:var(--suave);padding:6px 2px}
-.cerradas div{padding:6px 0;border-top:1px dashed var(--borde)}
-.paga{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--borde);border-radius:14px;padding:10px 12px;font-size:14px;margin:10px 0}
-.paga b{color:var(--ok)}
+.marron.abierto{background:#ffe9d9;border-color:var(--tinta);box-shadow:0 3px 0 var(--tinta)}
+.marron.abierto .ico{border-color:var(--tinta);background:var(--amarillo)}
+.marron.abierto::after{content:"¡NUEVO!";position:absolute;right:-6px;top:-10px;background:var(--rojo);color:#fff;font-family:Bangers;letter-spacing:1px;padding:1px 8px;border-radius:8px;transform:rotate(8deg);border:2px solid var(--tinta)}
+.marron.cerrado{filter:grayscale(1);opacity:.6}
+
+.carrusel{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.poster{flex:0 0 150px;scroll-snap-align:start;background:#fff;border:2px solid var(--tinta);border-radius:16px;padding:10px;font-size:13px;position:relative;box-shadow:0 3px 0 var(--tinta)}
+.poster .e{font-size:34px;filter:grayscale(1);opacity:.75}
+.poster b{display:block;font-size:15px;margin:2px 0}
+.poster .t{font-family:Bangers;letter-spacing:1px;color:var(--suave)}
+.poster::after{content:"🔒";position:absolute;right:8px;top:8px}
 .galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.silueta{aspect-ratio:3/4;border-radius:12px;background:linear-gradient(#3b3346,#221c2b);color:#fff9;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:28px;text-align:center}
-.silueta small{font-size:10px;padding:0 4px;margin-top:4px;line-height:1.1}
+.silueta{aspect-ratio:3/4;border-radius:14px;border:2px solid var(--tinta);background:radial-gradient(circle at 50% 38%,#4a3f57 0 18%,transparent 19%),radial-gradient(ellipse at 50% 100%,#4a3f57 0 42%,transparent 43%),linear-gradient(#2c2436,#1b1522);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 3px;text-align:center}
+.silueta .q{font-family:Bangers;font-size:26px;color:var(--amarillo);margin-top:8%}
+.silueta small{font-size:10px;line-height:1.1;background:#0008;border-radius:6px;padding:2px 3px}
 
-/* escena */
-.cab{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-.volver{border:0;background:#fff;border-radius:50%;width:36px;height:36px;font-size:20px;box-shadow:0 1px 3px #0002}
-.cab h2{margin:0;flex:1}
-.contador{background:var(--tinta);color:#fff;border-radius:20px;padding:3px 10px;font-size:14px;font-weight:600}
-.narra{display:flex;gap:10px;align-items:flex-end;margin:6px 0 12px}
-.narra img{width:64px;flex:0 0 auto}
-.narra p{margin:0;background:#fff;border:2px solid var(--tinta);border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:15px}
-.linea{display:flex;gap:8px;align-items:flex-end;margin:8px 0}
-.linea .cara{width:40px;height:40px;margin:0;border-width:2px;flex:0 0 auto}
-.linea .cara.ini{font-size:16px}
-.bocadillo{background:#fff;border:2px solid var(--borde);border-radius:16px 16px 16px 4px;padding:8px 12px;max-width:82%;text-align:left;color:inherit;font-size:16px;position:relative;transition:transform .15s}
-.bocadillo .quien{display:block;font-size:12px;font-weight:600;color:var(--suave)}
-.bocadillo.toca:active{transform:scale(.97)}
-.bocadillo.pillada{border-color:var(--acento);background:#fff1e8}
-.bocadillo.pillada::after{content:attr(data-sello);position:absolute;right:-8px;top:-12px;background:var(--acento);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;transform:rotate(6deg)}
-.bocadillo.legal{border-color:var(--ok);animation:meneo .35s}
-@keyframes meneo{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.acot{font-size:13px;color:var(--suave);font-style:italic;margin:4px 0 4px 48px}
-.aviso{position:sticky;bottom:10px;margin-top:14px;background:var(--tinta);color:#fff;border-radius:14px;padding:10px 14px;font-size:15px;text-align:center}
+/* ---------- cabeceras ---------- */
+.cab{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.volver{border:2px solid var(--tinta);background:#fff;border-radius:50%;width:38px;height:38px;font-size:20px;flex:0 0 auto}
+.cab .tit{flex:1;min-width:0}
+.cab .tit small{display:block;font-family:Bangers;letter-spacing:1px;color:var(--naranja);font-size:14px}
+.cab .tit b{font-size:18px;display:block;line-height:1.1}
+.contador{background:var(--tinta);color:#fff;border-radius:20px;padding:4px 10px;font-size:14px;font-weight:600;flex:0 0 auto}
 
-/* cartas */
-.velo{position:fixed;inset:0;background:#2b2233b3;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+/* ---------- escena (cómic) ---------- */
+.narra{display:flex;gap:8px;align-items:flex-end;margin:4px 0 14px}
+.narra img{width:70px;flex:0 0 auto}
+.narra p{margin:0;background:var(--amarillo);border:2.5px solid var(--tinta);border-radius:4px;padding:8px 10px;font-size:15px;box-shadow:3px 3px 0 var(--tinta)}
+.linea{display:flex;gap:8px;align-items:flex-end;margin:10px 0}
+.linea.der{flex-direction:row-reverse}
+.linea .av{width:42px;height:42px;flex:0 0 auto}
+.linea .av .cara{border:2.5px solid var(--tinta);font-size:16px}
+.bocadillo{background:#fff;border:2.5px solid var(--tinta);border-radius:18px;padding:8px 12px;max-width:80%;text-align:left;font-size:16px;position:relative;transition:transform .15s;box-shadow:2px 3px 0 #0002}
+.bocadillo::before{content:"";position:absolute;bottom:8px;left:-10px;border:8px solid transparent;border-right:10px solid var(--tinta);border-left:0}
+.linea.der .bocadillo::before{left:auto;right:-10px;border-right:0;border-left:10px solid var(--tinta)}
+.bocadillo .nom{display:block;font-size:12px;font-weight:700;color:var(--c,var(--suave))}
+.bocadillo:active{transform:scale(.97)}
+.bocadillo.pillada{background:#fff0e6;border-color:var(--naranja)}
+.bocadillo.pillada::after{content:"¡PILLADA!";position:absolute;right:-10px;top:-14px;background:var(--rojo);color:#fff;font-family:Bangers;letter-spacing:1px;font-size:15px;padding:1px 9px;border-radius:8px;border:2px solid var(--tinta);transform:rotate(7deg);animation:sello .3s cubic-bezier(.3,1.8,.5,1)}
+@keyframes sello{from{transform:scale(2.4) rotate(-10deg);opacity:0}}
+.bocadillo.legal{animation:meneo .35s}
+@keyframes meneo{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.acot{font-size:13px;color:var(--suave);font-style:italic;margin:6px 50px}
+.aviso{position:sticky;bottom:10px;margin-top:16px;background:var(--tinta);color:#fff;border-radius:16px;padding:10px 14px;font-size:15px;text-align:center;box-shadow:0 4px 12px #0004}
+
+/* ---------- cartas ---------- */
+.velo{position:fixed;inset:0;background:#241a2ecc;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
 .velo.on{display:flex}
-.carta{background:var(--carta);border:3px solid var(--tinta);border-radius:20px;padding:18px 16px 14px;max-width:340px;width:100%;text-align:center;box-shadow:0 8px 0 var(--tinta);animation:gira .5s ease}
-@keyframes gira{from{transform:rotateY(90deg) scale(.8)}to{transform:none}}
-.carta .emo{font-size:58px;line-height:1}
-.carta .nom{font-size:24px;font-weight:700;margin:6px 0 2px}
-.carta .num{font-size:12px;color:var(--suave)}
-.carta p{font-size:16px;margin:10px 0 14px}
-.btn{border:0;border-radius:14px;padding:12px 16px;font-weight:600;background:var(--tinta);color:#fff;width:100%;font-size:17px}
-.btn.claro{background:#fff;color:var(--tinta);border:2px solid var(--tinta)}
-.btn.liante{background:var(--liante)}
-.mano{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px}
-.mini{background:var(--carta);border:2px solid var(--tinta);border-radius:12px;padding:6px 8px;font-size:13px;font-weight:600;color:var(--tinta);box-shadow:0 3px 0 var(--tinta)}
-.mini.vale{background:var(--ok2)}
-.mini:active{transform:translateY(2px);box-shadow:0 1px 0 var(--tinta)}
+.carta{width:100%;max-width:320px;border-radius:22px;padding:6px;background:linear-gradient(135deg,#ffd23f,#ff8a4c,#ffd23f);border:3px solid var(--tinta);box-shadow:0 8px 0 var(--tinta);position:relative;overflow:hidden;animation:gira .55s ease}
+.carta::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#fff8 50%,transparent 60%);transform:translateX(-100%);animation:brillo 1.4s .5s ease}
+@keyframes brillo{to{transform:translateX(100%)}}
+@keyframes gira{from{transform:rotateY(90deg) scale(.7)}to{transform:none}}
+.carta .dentro{background:var(--carta);border-radius:16px;border:2px solid var(--tinta);overflow:hidden;text-align:center}
+.carta .arriba{background:var(--cc,#ff6b35);padding:14px 10px 30px;position:relative}
+.carta .arriba .n{position:absolute;left:10px;top:8px;font-family:Bangers;color:#fff;letter-spacing:1px}
+.carta .arriba .tipo{position:absolute;right:10px;top:8px;font-family:Bangers;color:#fff;letter-spacing:1px}
+.carta .emo{width:86px;height:86px;margin:14px auto 0;border-radius:50%;background:#fff;border:3px solid var(--tinta);font-size:50px;display:flex;align-items:center;justify-content:center;position:relative;top:22px}
+.carta .nomc{font-family:Bangers;font-size:30px;letter-spacing:1px;margin:28px 0 0}
+.carta p{font-size:15.5px;margin:6px 14px 14px}
+.carta .pie{padding:0 12px 12px}
+.album{background:#fff;border:3px solid var(--tinta);border-radius:20px;padding:16px;width:100%;max-width:340px}
+.album .fila{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 14px}
+.album .mc{aspect-ratio:3/4;border-radius:10px;border:2px solid var(--tinta);background:var(--cc);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:28px}
+.album .mc small{font-size:9px;text-align:center;line-height:1;margin-top:4px;font-weight:600}
+.album .mc.no{background:#eee;color:#bbb;border-style:dashed}
 
-/* ráfaga (chat) */
-.chat{background:#efe7dc;border-radius:16px;padding:10px;min-height:150px}
-.chat .grupo{text-align:center;font-size:13px;color:var(--suave);margin-bottom:6px}
-.msg{background:#fff;border-radius:4px 14px 14px 14px;padding:7px 10px;margin:6px 0;max-width:90%;font-size:15px;box-shadow:0 1px 1px #0001}
-.msg b{display:block;font-size:12px;color:var(--marron)}
-.res{font-size:14px;text-align:center;margin:8px 0;min-height:20px;font-weight:600}
-.res.bien{color:var(--ok)} .res.mal{color:var(--mal)}
-.expl{display:flex;gap:6px;align-items:flex-end;margin:4px 0 10px 18px}
+/* ---------- grupo (chat) ---------- */
+.movil{border:3px solid var(--tinta);border-radius:22px;overflow:hidden;box-shadow:0 5px 0 var(--tinta)}
+.movil .barra{background:#2d6e63;color:#fff;display:flex;align-items:center;gap:10px;padding:8px 12px}
+.movil .barra .g{width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+.movil .barra small{display:block;opacity:.8;font-size:12px}
+.chat{background:#efe4d6 radial-gradient(#e2d3bf 1px,transparent 1.2px) 0 0/12px 12px;padding:10px;min-height:170px}
+.msg{display:flex;gap:6px;align-items:flex-start;margin:6px 0;animation:entra .3s}
+.msg .av{width:28px;height:28px;flex:0 0 auto}.msg .av .cara{font-size:12px;border-width:1px}
+.msg .t{background:#fff;border-radius:4px 14px 14px 14px;padding:6px 10px;max-width:86%;font-size:15px;box-shadow:0 1px 1px #0001}
+.msg .t b{display:block;font-size:12px;color:var(--c)}
+.msg .t .h{float:right;font-size:10px;color:var(--suave);margin:6px 0 0 8px}
+.expl{display:flex;gap:6px;align-items:flex-end;margin:4px 0 10px 34px;animation:entra .3s}
 .expl img{width:34px;flex:0 0 auto}
-.expl div{background:var(--ok2);border:2px solid var(--ok);border-radius:14px 14px 14px 4px;padding:7px 10px;font-size:15px}
-.siguiente{position:relative;overflow:hidden;margin-top:10px}
-.siguiente:disabled{background:#b9b0bd}
-.siguiente .barra{position:absolute;left:0;bottom:0;height:4px;background:var(--acento);width:0}
+.expl div{background:var(--verde2);border:2px solid var(--verde);border-radius:14px 14px 14px 4px;padding:7px 10px;font-size:15px}
+.res{font-size:15px;text-align:center;margin:10px 0 4px;min-height:22px;font-weight:600}
+.res.bien{color:var(--verde)} .res.mal{color:var(--rojo)}
+.mano{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.mini{background:var(--carta);border:2px solid var(--tinta);border-radius:12px;padding:7px 9px;font-size:13px;font-weight:600;box-shadow:0 3px 0 var(--tinta);border-top:6px solid var(--cc,var(--verde))}
+.mini.vale{background:var(--verde2)}
+.mini:active{transform:translateY(2px);box-shadow:0 1px 0 var(--tinta)}
+.mini:disabled{opacity:.3;text-decoration:line-through}
+.siguiente{position:relative;overflow:hidden;margin-top:12px}
+.siguiente:disabled{background:#a99fae;box-shadow:0 4px 0 #7d7084}
+.siguiente .barra{position:absolute;left:0;bottom:0;height:5px;background:var(--amarillo);width:0}
 .siguiente.carga .barra{animation:llena var(--t) linear forwards}
 @keyframes llena{to{width:100%}}
-.papel{background:#fffdf3;border:2px dashed var(--marron);border-radius:18px;padding:14px;text-align:left;margin:16px 0}
-.papel h3{margin:0 0 4px;color:var(--marron)}
-.papel p{margin:0 0 10px;font-size:15px}
-.papel label.btn{display:block;text-align:center;background:var(--marron)}
-.papel input{display:none}
-.papel img{width:100%;border-radius:12px;margin-top:10px;display:none;transform:rotate(-1.5deg);box-shadow:0 3px 8px #0003}
-.papel .ok{display:none;color:var(--ok);font-weight:600;margin-top:8px}
 
-/* final */
-.fin{text-align:center}
-.fin .grande{font-size:64px;margin:10px 0 0}
-.premios{display:flex;justify-content:center;gap:14px;margin:12px 0;font-size:15px}
-.premios div{background:#fff;border-radius:14px;padding:8px 12px;border:1px solid var(--borde)}
-.premios b{display:block;font-size:22px}
-.extra{background:var(--liante2);border:2px solid var(--liante);border-radius:18px;padding:14px;text-align:left;margin:16px 0}
-.extra h3{margin:0 0 4px;color:var(--liante)}
-.extra p{margin:0 0 10px;font-size:15px}
-.extra .gris{opacity:.6}
+/* ---------- final ---------- */
+.fin{text-align:center;position:relative}
+.trofeo{font-size:72px;margin:6px 0 0;animation:bota 1s ease infinite alternate}
+@keyframes bota{to{transform:translateY(-6px) rotate(4deg)}}
+.fin h2{font-family:Bangers;font-size:36px;letter-spacing:1px;margin:0;color:var(--naranja);text-shadow:2px 2px 0 var(--tinta)}
+.premios{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.premios div{background:#fff;border-radius:14px;padding:8px 4px;border:2px solid var(--tinta);font-size:13px}
+.premios b{display:block;font-size:24px}
+.bloque{border:2.5px solid var(--tinta);border-radius:20px;padding:14px;text-align:left;margin:18px 0;box-shadow:0 4px 0 var(--tinta);position:relative}
+.bloque h3{margin:0 0 4px;font-size:18px}
+.bloque p{margin:0 0 12px;font-size:15px}
+.bloque.liante{background:var(--lila2)}
+.bloque.liante .gordo{position:absolute;right:10px;top:-22px;font-size:46px;transform:rotate(10deg)}
+.bloque.papel{background:#fffdf4 repeating-linear-gradient(transparent 0 25px,#cfe0f2 25px 26px);padding-top:20px}
+.bloque.papel::before{content:"";position:absolute;top:-10px;left:50%;width:90px;height:22px;margin-left:-45px;background:#ffe58acc;transform:rotate(-3deg);border:1px solid #e0c35a}
+.bloque.papel label.btn{display:block;text-align:center;background:var(--marron);box-shadow:0 4px 0 #5e361d}
+.bloque.papel input{display:none}
+.polaroid{display:none;background:#fff;padding:8px 8px 26px;border:1px solid #ddd;box-shadow:0 4px 10px #0003;transform:rotate(-2deg);margin:12px auto 0;max-width:240px}
+.polaroid img{width:100%;display:block}
+.jueces{display:none;margin-top:14px;background:#fff;border:2px solid var(--tinta);border-radius:14px;padding:10px}
+.jueces .fila{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:14px}
+.jueces .av{width:38px;height:38px;flex:0 0 auto}
+.jueces .est{margin-left:auto;color:#ccc;letter-spacing:2px}
+.bloque.gris{opacity:.55;box-shadow:none;border-style:dashed}
+.confeti{position:fixed;top:-10px;width:9px;height:14px;z-index:5;pointer-events:none;animation:cae linear forwards}
+@keyframes cae{to{transform:translateY(110vh) rotate(720deg)}}
 
-/* liante */
+/* ---------- liante ---------- */
+.lbarra{display:flex;align-items:center;gap:10px;background:var(--lila);color:#fff;border:3px solid var(--tinta);border-radius:18px;padding:8px 12px;margin-bottom:10px;box-shadow:0 4px 0 var(--tinta)}
+.lcara{width:50px;height:50px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;flex:0 0 auto;border:2px solid var(--tinta)}
+.lbarra small{display:block;opacity:.85;font-size:12px}
 .lchat{display:flex;flex-direction:column;gap:8px;margin:10px 0}
-.lmsg{max-width:85%;padding:9px 12px;border-radius:16px;font-size:16px}
-.lmsg.el{background:var(--liante2);border:2px solid var(--liante);border-bottom-left-radius:4px}
-.lmsg.yo{background:#fff;border:2px solid var(--borde);align-self:flex-end;border-bottom-right-radius:4px}
-.lcab{display:flex;align-items:center;gap:10px}
-.lcara{width:52px;height:52px;border-radius:50%;background:var(--liante);display:flex;align-items:center;justify-content:center;font-size:30px;flex:0 0 auto}
+.lmsg{max-width:86%;padding:9px 12px;border-radius:18px;font-size:16px;animation:entra .3s;border:2.5px solid var(--tinta)}
+.lmsg.el{background:var(--lila2);border-bottom-left-radius:4px}
+.lmsg.yo{background:#fff;align-self:flex-end;border-bottom-right-radius:4px}
 .opciones{display:flex;flex-direction:column;gap:6px}
-.opciones button{border:2px solid var(--liante);background:#fff;color:var(--liante);border-radius:14px;padding:9px 12px;text-align:left;font-size:15px}
-.escribe{display:flex;gap:6px;margin-top:6px}
-.escribe input{flex:1;font:inherit;font-size:15px;border:2px solid var(--borde);border-radius:12px;padding:8px 10px}
-.escribe button{border:0;background:var(--liante);color:#fff;border-radius:12px;padding:0 14px}
-.nota{font-size:12px;color:var(--suave);text-align:center;margin-top:8px}
+.opciones button{border:2.5px solid var(--lila);background:#fff;color:var(--lila);border-radius:14px;padding:9px 12px;text-align:left;font-size:15px;font-weight:600}
+.escribe{display:flex;gap:6px;margin-top:8px}
+.escribe input{flex:1;min-width:0;font:inherit;font-size:15px;border:2.5px solid var(--tinta);border-radius:14px;padding:9px 12px}
+.escribe button{border:2.5px solid var(--tinta);background:var(--lila);color:#fff;border-radius:14px;padding:0 16px}
+.nota{font-size:12px;color:var(--suave);text-align:center;margin-top:10px}
 </style>
 </head>
 <body>
 <div class="app">
-<div class="boceto">Boceto · sin guardar nada · para ver la idea</div>
+<div class="boceto">— boceto: no guarda nada —</div>
 
 <!-- ===== PORTADA ===== -->
 <section class="pant on" id="p-portada">
-  <h1>Marrones <span>de casa</span></h1>
-  <p class="sub">Problemas del día a día. Ninguno tiene una solución tan fácil como parece.</p>
+  <div class="cartel">
+    <h1 class="comic">Marrones <span>de casa</span></h1>
+    <p>Problemas del día a día. Ninguno es tan fácil como parece.</p>
+    <div class="caras" id="caras"></div>
+    <img class="briska" src="img/briska.webp" alt="Briska">
+  </div>
 
-  <div class="familia" id="familia"></div>
+  <div class="quien" id="familia"></div>
 
-  <div class="paga">💶 <div>Esta quincena: <b id="paga-n">0/2</b> marrones resueltos → plus de paga <small style="color:var(--suave)">(idea, si lo activamos)</small></div></div>
+  <div class="premio">
+    <div class="tt"><b>🎁 El premio de la quincena</b><small>quedan 9 días</small></div>
+    <div class="camino">
+      <span class="parada" id="pp1">👟<small>Marrón 1</small></span><span class="tramo" id="pt1"></span>
+      <span class="parada">📱<small>Marrón 2</small></span><span class="tramo"></span>
+      <span class="parada">📝<small>Papel aprobado</small></span><span class="tramo"></span>
+      <span class="parada gordo">🎁<small>Paga <b>o</b> moto</small></span><span class="tramo"></span>
+      <span class="parada gordo doble">🏍️<small><b>¡Las dos!</b></small></span>
+    </div>
+    <div class="reglas">
+      <div>🎁 <b>Uno a elegir</b> (💶 paga o 🏍️ paseo en moto): los 2 marrones de la quincena y una misión de papel que los jueces den por buena.</div>
+      <div>🎁🎁 <b>Los dos</b>: si además los jueces (Javi y Raquel) ven que lo has <b>currado de verdad</b>: ⭐⭐⭐ de los dos en el papel o en «Lía a los jueces».</div>
+      <div style="color:var(--suave)">Los cocos 🥥 no compran el premio: sirven para el álbum y los disfrazados. Así no vale darle a botones sin pensar.</div>
+    </div>
+  </div>
 
   <div class="temporada">
-    <div class="t">Temporada 1</div>
+    <span class="cinta comic">Temporada 1</span>
     <h3>Trolas, trampas y gente muy segura de sí misma</h3>
     <button class="marron abierto" data-ir="p-escena"><span class="ico">👟</span><span><b>Las zapatillas de la suerte</b><small>Hoy hay partido y Marcos no encuentra su amuleto.</small></span></button>
     <div class="marron cerrado"><span class="ico">📱</span><span><b>El señor que lo sabía todo</b><small>Un vídeo con música épica asegura que comer hielo adelgaza.</small></span></div>
     <div class="marron cerrado"><span class="ico">🕚</span><span><b>La excusa perfecta</b><small>«Todo el mundo se queda con el móvil hasta las doce.»</small></span></div>
-    <div class="marron cerrado"><span class="ico">🍫</span><span><b>¿Quién se comió el último Kinder?</b><small>Hay tres sospechosas y un envoltorio debajo del sofá.</small></span></div>
+    <div class="marron cerrado"><span class="ico">🍫</span><span><b>¿Quién se comió el último Kinder?</b><small>Tres sospechosas y un envoltorio debajo del sofá.</small></span></div>
   </div>
 
-  <div class="cerradas">
-    <div>🔒 T2 · <b>¿Sigo siendo yo?</b> — A la bici de Marcos le han cambiado todas las piezas, una por una…</div>
-    <div>🔒 T3 · <b>¿Y si nada es real?</b> — Naia sueña que se despierta. Dos veces.</div>
-    <div>🔒 T4 · <b>¿Quién decide por ti?</b> — El algoritmo sabe qué vídeo vas a ver antes que tú.</div>
-    <div>🔒 T5 · <b>¿Tú qué harías?</b> — Encuentras 50 € en el suelo del súper.</div>
-    <div>🔒 T6 · <b>Las normas de casa</b> — ¿Por qué friega siempre el mismo?</div>
-    <div>🔒 T7 · <b>¿Eso es arte?</b> — Un plátano pegado a la pared con cinta.</div>
-    <div>🔒 T8 · <b>Lo que de verdad importa</b> — Aroa quiere TODOS los peluches del mundo.</div>
+  <h2>Próximamente</h2>
+  <div class="carrusel">
+    <div class="poster"><div class="e">🚲</div><span class="t">Temporada 2</span><b>¿Sigo siendo yo?</b>A la bici de Marcos le cambian todas las piezas, una a una…</div>
+    <div class="poster"><div class="e">💤</div><span class="t">Temporada 3</span><b>¿Y si nada es real?</b>Naia sueña que se despierta. Dos veces.</div>
+    <div class="poster"><div class="e">🤖</div><span class="t">Temporada 4</span><b>¿Quién decide por ti?</b>El algoritmo sabe qué vídeo vas a ver antes que tú.</div>
+    <div class="poster"><div class="e">💸</div><span class="t">Temporada 5</span><b>¿Tú qué harías?</b>50 € en el suelo del súper.</div>
+    <div class="poster"><div class="e">🧽</div><span class="t">Temporada 6</span><b>Las normas de casa</b>¿Por qué friega siempre el mismo?</div>
+    <div class="poster"><div class="e">🍌</div><span class="t">Temporada 7</span><b>¿Eso es arte?</b>Un plátano pegado a la pared con cinta.</div>
+    <div class="poster"><div class="e">🧸</div><span class="t">Temporada 8</span><b>Lo que de verdad importa</b>Aroa quiere TODOS los peluches del mundo.</div>
   </div>
 
   <h2>🕵️ Los disfrazados</h2>
   <p class="sub" style="margin-top:-4px">Gente rara que se cuela en los marrones. Quiénes son de verdad… se sabrá al final.</p>
   <div class="galeria">
-    <div class="silueta">?<small>El pesado de la plaza</small></div>
-    <div class="silueta">?<small>El de la cueva</small></div>
-    <div class="silueta">?<small>El que dudaba hasta de su sombra</small></div>
-    <div class="silueta">?<small>El del tranvía</small></div>
-    <div class="silueta">?<small>La que hizo el pacto</small></div>
-    <div class="silueta">?<small>El del jardín tranquilo</small></div>
-    <div class="silueta">?<small>El emperador sin prisas</small></div>
-    <div class="silueta">?<small>Y uno que se ríe de todos</small></div>
+    <div class="silueta"><span class="q">?</span><small>El pesado de la plaza</small></div>
+    <div class="silueta"><span class="q">?</span><small>El de la cueva</small></div>
+    <div class="silueta"><span class="q">?</span><small>El que dudaba de su sombra</small></div>
+    <div class="silueta"><span class="q">?</span><small>El del tranvía</small></div>
+    <div class="silueta"><span class="q">?</span><small>La del pacto</small></div>
+    <div class="silueta"><span class="q">?</span><small>El del jardín tranquilo</small></div>
+    <div class="silueta"><span class="q">?</span><small>El emperador sin prisas</small></div>
+    <div class="silueta"><span class="q">?</span><small>Uno que se ríe de todos</small></div>
   </div>
 </section>
 
 <!-- ===== ESCENA ===== -->
 <section class="pant" id="p-escena">
-  <div class="cab"><button class="volver" data-ir="p-portada">‹</button><h2>👟 Las zapatillas de la suerte</h2><span class="contador" id="cont">0/4</span></div>
+  <div class="cab"><button class="volver" data-ir="p-portada">‹</button><div class="tit"><small>Temporada 1 · Marrón 1</small><b>Las zapatillas de la suerte</b></div><span class="contador" id="cont">🔎 0/4</span></div>
   <div class="narra"><img src="img/briska.webp" alt="Briska"><p>Sábado, 9:47. Marcos lleva veinte minutos buscando unas zapatillas. No unas cualquiera: <b>LAS</b> zapatillas.</p></div>
   <div id="escena"></div>
-  <div class="aviso" id="aviso">🔎 Aquí alguien se está liando solo. Hay <b>4 trampas</b> escondidas: toca las frases que no cuelan.</div>
+  <div class="aviso" id="aviso">🔎 Aquí alguien se está liando solo. Hay <b>4 trampas</b>: toca las frases que no cuelan.</div>
 </section>
 
-<!-- ===== RÁFAGA ===== -->
+<!-- ===== GRUPO ===== -->
 <section class="pant" id="p-rafaga">
-  <div class="cab"><button class="volver" data-ir="p-portada">‹</button><h2>📲 Mientras tanto, en el grupo…</h2><span class="contador" id="cont2">1/5</span></div>
-  <p class="sub">Usa tus cartas: ¿qué trampa hay en cada mensaje? Ojo, que alguno puede ser legal.</p>
-  <div class="chat"><div class="grupo">🏠 Los 7 + Briska</div><div id="chat"></div></div>
+  <div class="cab"><button class="volver" data-ir="p-portada">‹</button><div class="tit"><small>Mientras tanto…</small><b>En el grupo de la familia</b></div><span class="contador" id="cont2">1/5</span></div>
+  <p class="sub">Contesta con tus cartas: ¿qué trampa hay en cada mensaje? Ojo, que alguno puede ser legal.</p>
+  <div class="movil">
+    <div class="barra"><span class="g">🏠</span><div><b>Los 7 + Briska</b><small id="escribiendo">Raquel, Javi, Naia, Marcos…</small></div></div>
+    <div class="chat" id="chat"></div>
+  </div>
   <div class="res" id="res"></div>
   <div class="mano" id="mano"></div>
   <button class="btn siguiente" id="sig" hidden disabled><span id="sig-t">Léelo con calma…</span><span class="barra"></span></button>
@@ -203,194 +293,209 @@ button{font:inherit;cursor:pointer}
 
 <!-- ===== FINAL ===== -->
 <section class="pant fin" id="p-fin">
-  <div class="grande">🎉</div>
-  <h2 style="margin-top:4px">¡Marrón resuelto!</h2>
+  <div class="trofeo">🏆</div>
+  <h2>¡Marrón resuelto!</h2>
   <p class="sub">Marcos ha encontrado las zapatillas (en la terraza, oreándose). Tú has encontrado algo mejor.</p>
-  <div class="premios"><div><b id="cocos">0</b>🥥 cocos</div><div><b>4</b>🃏 cartas</div><div><b id="aciertos">0/5</b>📲 grupo</div></div>
-  <button class="btn claro" id="ver-cartas">Ver mis cartas</button>
+  <div class="premios"><div><b id="cocos">0</b>🥥 cocos</div><div><b>4</b>🃏 cartas</div><div><b id="aciertos">0/5</b>🎯 a la primera</div></div>
+  <button class="btn claro" id="ver-cartas">🃏 Ver mi álbum</button>
 
-  <div class="extra">
-    <h3>🥸 El Liante quiere hablar contigo</h3>
+  <div class="bloque liante">
+    <span class="gordo">🥸</span>
+    <h3>El Liante quiere hablar contigo</h3>
     <p>Nadie sabe quién es. Aparece cuando todo parece clarísimo y lo enreda todo. Si no te dejas liar, cocos extra. Si te lía… te lo dirá.</p>
-    <button class="btn liante" data-ir="p-liante">Venga, que se atreva</button>
+    <button class="btn lila" data-ir="p-liante">Venga, que se atreva</button>
   </div>
-  <div class="papel">
+
+  <div class="bloque papel">
     <h3>📝 Misión de papel</h3>
-    <p>Esta semana, caza una trampa <b>de verdad</b>: en clase, en la tele, en un vídeo o en la cena. Apúntala en un papel: <b>quién</b> la dijo, <b>qué</b> dijo y <b>qué carta</b> es. Hazle una foto y súbela.</p>
+    <p>Esta semana, caza una trampa <b>de verdad</b>: en clase, en la tele, en un vídeo o en la cena. Apunta en un papel <b>quién</b> la dijo, <b>qué</b> dijo y <b>qué carta</b> es. Hazle una foto.</p>
     <label class="btn">📷 Subir la foto del papel<input type="file" accept="image/*" capture="environment" id="foto"></label>
-    <img id="foto-ver" alt="Tu papel">
-    <div class="ok" id="foto-ok">✔ Recibida. Cuando la vea papá: +5 🥥. <small style="color:var(--suave);font-weight:400">(En la app, la máquina también la leería y te diría algo.)</small></div>
+    <div class="polaroid" id="polaroid"><img id="foto-ver" alt="Tu papel"></div>
+    <div class="jueces" id="jueces">
+      <b>⚖️ Los jueces</b> <small style="color:var(--suave)">— cuando lo lean: aprobado = 🎁 más cerca; ⭐⭐⭐ de los dos = 🏍️+💶</small>
+      <div class="fila"><span class="av"><span class="cara">J</span></span>Javi<span class="est">★★★</span></div>
+      <div class="fila"><span class="av"><span class="cara">R</span></span>Raquel<span class="est">★★★</span></div>
+    </div>
   </div>
-  <div class="extra gris">
-    <h3>✍️ Lía tú a la máquina</h3>
-    <p>Escribe una frase tramposa para convencer a papá de algo. La máquina intenta adivinar qué trampa has usado. Si no la pilla, ganas tú. <i>(No está en el boceto.)</i></p>
+
+  <div class="bloque gris">
+    <h3>✍️ Lía a los jueces</h3>
+    <p>Escribe la frase más tramposa que se te ocurra para convencer a papá de algo. Javi y Raquel deciden si cuela; ⭐⭐⭐ de los dos también cuenta para el premio doble. <i>(No está en el boceto.)</i></p>
   </div>
   <button class="btn claro" data-ir="p-portada">Volver a los marrones</button>
 </section>
 
 <!-- ===== EL LIANTE ===== -->
 <section class="pant" id="p-liante">
-  <div class="cab"><button class="volver" data-ir="p-fin">‹</button><div class="lcab"><div class="lcara">🥸</div><div><b>El Liante</b><br><small style="color:var(--suave)">va de listo · no siempre se equivoca</small></div></div></div>
+  <div class="cab"><button class="volver" data-ir="p-fin">‹</button><div class="lbarra" style="flex:1;margin:0"><div class="lcara">🥸</div><div><b>El Liante</b><small>va de listo · a veces tiene razón</small></div></div></div>
   <div class="lchat" id="lchat"></div>
   <div class="opciones" id="lopc"></div>
   <div class="escribe"><input id="lin" placeholder="O contéstale con tus palabras…"><button id="lenv">➤</button></div>
-  <p class="nota">En el boceto el Liante va con guion. En la app de verdad contestaría a lo que escribas y podrías seguir discutiendo todo lo que quieras.</p>
+  <p class="nota">En el boceto el Liante va con guion. En la app contestaría a lo que escribas y podrías seguir discutiendo todo lo que quieras.</p>
 </section>
 </div>
 
-<div class="velo" id="velo"><div class="carta" id="carta"></div></div>
+<div class="velo" id="velo"></div>
 
 <script>
 const GENTE = {
-  javi:{n:'Javi',ini:'J'}, raquel:{n:'Raquel',ini:'R'},
-  naia:{n:'Naia',img:'img/naia-cara.jpg'}, marcos:{n:'Marcos',img:'img/marcos-cara.jpg'},
-  elsa:{n:'Elsa',img:'img/elsa-cara.jpg'}, miranda:{n:'Miranda',img:'img/miranda-cara.jpg'},
-  aroa:{n:'Aroa',img:'img/aroa-cara.jpg'}
+  javi:{n:'Javi',ini:'J',c:'#c0392b'}, raquel:{n:'Raquel',ini:'R',c:'#8e44ad'},
+  naia:{n:'Naia',img:'img/naia-cara.jpg',c:'#b9770e'}, marcos:{n:'Marcos',img:'img/marcos-cara.jpg',c:'#1f5fa8'},
+  elsa:{n:'Elsa',img:'img/elsa-cara.jpg',c:'#16856b'}, miranda:{n:'Miranda',img:'img/miranda-cara.jpg',c:'#d1497a'},
+  aroa:{n:'Aroa',img:'img/aroa-cara.jpg',c:'#e67e22'}
 };
-const PROG = {javi:'3/40',raquel:'5/40',naia:'1/40',marcos:'0/40',elsa:'2/40',miranda:'0/40',aroa:'1/40'};
-const cara = (k)=> GENTE[k].img ? `<img class="cara" src="${GENTE[k].img}" alt="${GENTE[k].n}">` : `<span class="cara ini" title="caricatura pendiente">${GENTE[k].ini}</span>`;
+const PROG = {javi:8,raquel:12,naia:3,marcos:0,elsa:5,miranda:0,aroa:3};
+const cara = k => GENTE[k].img ? `<img class="cara" src="${GENTE[k].img}" alt="${GENTE[k].n}">` : `<span class="cara" title="caricatura pendiente">${GENTE[k].ini}</span>`;
+const $ = id => document.getElementById(id);
 
 const CARTAS = {
-  pata:{emo:'🍀',nom:'La pata de conejo',txt:'Que algo pase <b>después</b> no quiere decir que pase <b>por eso</b>. Ese sábado Marcos también desayunó tostadas, y nadie le ha montado un altar al pan.'},
-  nocuentan:{emo:'🙈',nom:'Esas no cuentan',txt:'Contar solo las veces que te dan la razón y tirar a la papelera las que no. Así cualquiera acierta siempre. Hasta el horóscopo.'},
-  golpe:{emo:'🥊',nom:'Golpe bajo',txt:'Atacar a <b>quien</b> habla en vez de a <b>lo que</b> dice. Que Elsa corra en círculos no cambia nada sobre las zapatillas (ni sobre su olor a queso).'},
-  rebano:{emo:'🐑',nom:'El rebaño',txt:'Que mucha gente haga algo no lo vuelve verdad. Si todo el equipo se lavara los dientes con Nocilla, la Nocilla seguiría sin ser pasta de dientes.'}
+  pata:{emo:'🍀',nom:'La pata de conejo',cc:'#2e9e5b',txt:'Que algo pase <b>después</b> no quiere decir que pase <b>por eso</b>. Ese sábado Marcos también desayunó tostadas, y nadie le ha montado un altar al pan.'},
+  nocuentan:{emo:'🙈',nom:'Esas no cuentan',cc:'#3d7bd9',txt:'Contar solo las veces que te dan la razón y tirar a la papelera las que no. Así cualquiera acierta siempre. Hasta el horóscopo.'},
+  golpe:{emo:'🥊',nom:'Golpe bajo',cc:'#e23d3d',txt:'Atacar a <b>quien</b> habla en vez de a <b>lo que</b> dice. Que Elsa corra en círculos no cambia nada sobre las zapatillas (ni sobre su olor a queso).'},
+  rebano:{emo:'🐑',nom:'El rebaño',cc:'#9b59b6',txt:'Que mucha gente haga algo no lo vuelve verdad. Si todo el equipo se lavara los dientes con Nocilla, la Nocilla seguiría sin ser pasta de dientes.'}
 };
 
 const ESCENA = [
   {q:'marcos', t:'¿Alguien ha visto mis zapatillas de la suerte? ¡Que hoy hay partido!'},
-  {q:'elsa', t:'¿Las que huelen a queso azul?'},
+  {q:'elsa', t:'¿Las que huelen a queso azul?', der:1},
   {q:'marcos', t:'El sábado pasado las llevé y metí 14 puntos. Blanco y en botella.', trampa:'pata'},
   {acot:'Naia, sin levantar la vista del móvil:'},
-  {q:'naia', t:'¿Y hace dos semanas? Perdisteis de veinte y las llevabas puestas.'},
+  {q:'naia', t:'¿Y hace dos semanas? Perdisteis de veinte y las llevabas puestas.', der:1},
   {q:'marcos', t:'Ese partido no cuenta: el árbitro era malísimo.', trampa:'nocuentan'},
-  {q:'elsa', t:'Yo corro con las primeras que pillo y gano igual.'},
+  {q:'elsa', t:'Yo corro con las primeras que pillo y gano igual.', der:1},
   {q:'marcos', t:'Tú qué vas a saber de basket, si lo tuyo es correr en círculos.', trampa:'golpe'},
   {q:'marcos', t:'Además, en mi equipo todos tienen amuleto. El entrenador lleva una pulsera rarísima. Por algo será.', trampa:'rebano'},
-  {q:'aroa', t:'¡Están en la terraza! Las saqué yo porque olían a muerto 🤢'}
+  {q:'aroa', t:'¡Están en la terraza! Las saqué yo porque olían a muerto 🤢', der:1}
 ];
 
 const RAFAGA = [
-  {q:'javi', t:'Esa serie no pienso verla: el protagonista sale en un anuncio de yogures.', ok:'golpe', por:'¿Y qué tienen que ver los yogures con la serie?'},
-  {q:'miranda', t:'Me puse la sudadera verde y saqué un 9. Desde hoy, sudadera verde en todos los exámenes 💚', ok:'pata', por:'Sacaste el 9 llevando la sudadera, no gracias a la sudadera. (Y además estudiaste, ¿o no?)'},
-  {q:'naia', t:'Todas mis amigas se acuestan a la una. No será tan malo.', ok:'rebano', por:'Que lo hagan todas no dice nada de si es bueno o malo. Solo dice que lo hacen todas.'},
-  {q:'raquel', t:'Coged paraguas: la AEMET da lluvia y el cielo está negro como Briska.', ok:'legal', por:'Esta era legal: dos buenas razones y ninguna trampa. No todo es trola 😉'},
-  {q:'aroa', t:'Mi osito me quita las pesadillas. Bueno, el martes tuve una, pero el martes estaba resfriada y eso no cuenta.', ok:'nocuentan', por:'Cuando falla, «no cuenta». Así el osito no falla nunca.'}
+  {q:'javi', h:'10:02', t:'Esa serie no pienso verla: el protagonista sale en un anuncio de yogures.', ok:'golpe', por:'¿Y qué tienen que ver los yogures con la serie?'},
+  {q:'miranda', h:'10:05', t:'Me puse la sudadera verde y saqué un 9. Desde hoy, sudadera verde en todos los exámenes 💚', ok:'pata', por:'Sacaste el 9 llevando la sudadera, no gracias a la sudadera. (Y además estudiaste, ¿o no?)'},
+  {q:'naia', h:'10:11', t:'Todas mis amigas se acuestan a la una. No será tan malo.', ok:'rebano', por:'Que lo hagan todas no dice nada de si es bueno o malo. Solo dice que lo hacen todas.'},
+  {q:'raquel', h:'10:12', t:'Coged paraguas: la AEMET da lluvia y el cielo está negro como Briska.', ok:'legal', por:'Esta era legal: dos buenas razones y ninguna trampa. No todo es trola 😉'},
+  {q:'aroa', h:'10:20', t:'Mi osito me quita las pesadillas. Bueno, el martes tuve una, pero el martes estaba resfriada y eso no cuenta.', ok:'nocuentan', por:'Cuando falla, «no cuenta». Así el osito no falla nunca.'}
 ];
 
-let encontradas = new Set(), cocos = 0, iRaf = 0, aciertos = 0;
+let encontradas = new Set(), cocos = 0, iRaf = 0, aciertos = 0, intentos = 0;
 
-function ir(id){ document.querySelectorAll('.pant').forEach(p=>p.classList.toggle('on',p.id===id)); scrollTo(0,0); if(id==='p-liante') liante(0,true); }
+function ir(id){ document.querySelectorAll('.pant').forEach(p=>p.classList.toggle('on',p.id===id)); scrollTo(0,0); if(id==='p-liante') liante(0,true); if(id==='p-fin') confeti(); }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-ir]'); if(b) ir(b.dataset.ir); });
 
 // portada
-document.getElementById('familia').innerHTML = Object.keys(GENTE).map(k=>`<button class="miembro${k==='marcos'?' yo':''}" data-k="${k}">${cara(k)}${GENTE[k].n}<span class="prog">${PROG[k]}</span></button>`).join('');
-document.getElementById('familia').addEventListener('click',e=>{ const m=e.target.closest('.miembro'); if(!m) return; document.querySelectorAll('.miembro').forEach(x=>x.classList.toggle('yo',x===m)); });
+$('caras').innerHTML = ['naia','marcos','elsa','miranda','aroa'].map(k=>`<img src="${GENTE[k].img}" alt="${GENTE[k].n}">`).join('');
+$('familia').innerHTML = Object.keys(GENTE).map(k=>`<button class="miembro${k==='marcos'?' yo':''}"><div class="anillo" style="--p:${PROG[k]/40*100}">${cara(k)}</div>${GENTE[k].n}</button>`).join('');
+$('familia').addEventListener('click',e=>{ const m=e.target.closest('.miembro'); if(!m) return; document.querySelectorAll('.miembro').forEach(x=>x.classList.toggle('yo',x===m)); });
 
 // escena
-const esc = document.getElementById('escena');
-esc.innerHTML = ESCENA.map((l,i)=> l.acot ? `<div class="acot">${l.acot}</div>` :
-  `<div class="linea">${cara(l.q)}<button class="bocadillo toca" data-i="${i}"><span class="quien">${GENTE[l.q].n}</span>${l.t}</button></div>`).join('');
-esc.addEventListener('click',e=>{
+$('escena').innerHTML = ESCENA.map((l,i)=> l.acot ? `<div class="acot">${l.acot}</div>` :
+  `<div class="linea${l.der?' der':''}"><span class="av">${cara(l.q)}</span><button class="bocadillo" style="--c:${GENTE[l.q].c}" data-i="${i}"><span class="nom">${GENTE[l.q].n}</span>${l.t}</button></div>`).join('');
+$('escena').addEventListener('click',e=>{
   const b=e.target.closest('.bocadillo'); if(!b) return;
   const l=ESCENA[b.dataset.i];
-  if(!l.trampa){ b.classList.remove('legal'); void b.offsetWidth; b.classList.add('legal'); aviso('Esa cuela. Sigue buscando 🔎'); return; }
+  if(!l.trampa){ b.classList.remove('legal'); void b.offsetWidth; b.classList.add('legal'); aviso('Esa cuela 👍 Sigue buscando.'); return; }
   if(encontradas.has(l.trampa)) return;
   encontradas.add(l.trampa); cocos+=2;
-  b.classList.add('pillada'); b.dataset.sello='¡Pillada!';
-  document.getElementById('cont').textContent=encontradas.size+'/4';
-  mostrarCarta(l.trampa, encontradas.size===4 ? ()=>{ ir('p-rafaga'); pintarRafaga(); } : null);
+  b.classList.add('pillada');
+  $('cont').textContent='🔎 '+encontradas.size+'/4';
+  setTimeout(()=>mostrarCarta(l.trampa, encontradas.size===4 ? ()=>{ ir('p-rafaga'); pintarRafaga(); } : null), 450);
 });
-function aviso(t){ const a=document.getElementById('aviso'); a.innerHTML=t; clearTimeout(aviso.t); aviso.t=setTimeout(()=>a.innerHTML=`🔎 Te quedan <b>${4-encontradas.size}</b> trampas por pillar.`,1600); }
+function quedan(){ return `🔎 Te quedan <b>${4-encontradas.size}</b> trampas por pillar.`; }
+function aviso(t){ $('aviso').innerHTML=t; clearTimeout(aviso.t); aviso.t=setTimeout(()=>$('aviso').innerHTML=quedan(),1600); }
 
+function velo(html){ $('velo').innerHTML=html; $('velo').classList.add('on'); }
 function mostrarCarta(k, despues){
   const c=CARTAS[k], n=Object.keys(CARTAS).indexOf(k)+1;
-  document.getElementById('carta').innerHTML=`<div class="emo">${c.emo}</div><div class="nom">${c.nom}</div><div class="num">Carta ${n} de 40 · nueva en tu álbum</div><p>${c.txt}</p><button class="btn" id="cerrar">${despues?'¡A por el grupo! →':'¡Me la quedo!'}</button>`;
-  document.getElementById('velo').classList.add('on');
-  document.getElementById('cerrar').onclick=()=>{ document.getElementById('velo').classList.remove('on'); if(despues) despues(); else aviso(`🔎 Te quedan <b>${4-encontradas.size}</b> trampas por pillar.`); };
+  velo(`<div class="carta"><div class="dentro"><div class="arriba" style="--cc:${c.cc}"><span class="n">Nº ${n}/40</span><span class="tipo">Trampa</span><div class="emo">${c.emo}</div></div>
+    <div class="nomc">${c.nom}</div><p>${c.txt}</p><div class="pie"><button class="btn" id="cerrar">${despues?'¡A por el grupo! →':'¡Me la quedo!'}</button></div></div></div>`);
+  $('cerrar').onclick=()=>{ $('velo').classList.remove('on'); if(despues) despues(); else $('aviso').innerHTML=quedan(); };
 }
-document.getElementById('ver-cartas').onclick=()=>{
-  document.getElementById('carta').innerHTML=`<div class="nom">🃏 Tu álbum</div><div class="num">4 de 40</div>`+Object.values(CARTAS).map(c=>`<p style="text-align:left;margin:8px 0"><b>${c.emo} ${c.nom}</b></p>`).join('')+`<button class="btn" id="cerrar">Cerrar</button>`;
-  document.getElementById('velo').classList.add('on');
-  document.getElementById('cerrar').onclick=()=>document.getElementById('velo').classList.remove('on');
+$('ver-cartas').onclick=()=>{
+  const mias = Object.values(CARTAS).map(c=>`<div class="mc" style="--cc:${c.cc}">${c.emo}<small>${c.nom}</small></div>`).join('');
+  const vacias = Array(8).fill('<div class="mc no">?</div>').join('');
+  velo(`<div class="album"><b class="comic" style="font-size:26px">🃏 Tu álbum</b> <small style="color:var(--suave)">4 de 40</small><div class="fila">${mias}${vacias}</div><button class="btn" id="cerrar">Cerrar</button></div>`);
+  $('cerrar').onclick=()=>$('velo').classList.remove('on');
 };
 
-// ráfaga: fallar deja reintentar; al acertar sale la explicación y hay que esperar para seguir
-let intentos=0;
-const sig=document.getElementById('sig');
+// grupo: fallar deja reintentar; al acertar sale la explicación y hay que esperar para seguir
+const sig=$('sig');
 function pintarRafaga(){
   const m=RAFAGA[iRaf]; intentos=0;
-  document.getElementById('cont2').textContent=(iRaf+1)+'/5';
-  document.getElementById('chat').insertAdjacentHTML('beforeend',`<div class="msg"><b>${GENTE[m.q].n}</b>${m.t}</div>`);
-  const r=document.getElementById('res'); r.textContent=''; r.className='res';
-  document.getElementById('mano').innerHTML = Object.entries(CARTAS).map(([k,c])=>`<button class="mini" data-k="${k}">${c.emo} ${c.nom}</button>`).join('') + `<button class="mini vale" data-k="legal">✅ Es legal</button>`;
-  document.getElementById('mano').hidden=false; sig.hidden=true;
+  $('cont2').textContent=(iRaf+1)+'/5';
+  $('escribiendo').textContent=GENTE[m.q].n+' está escribiendo…';
+  setTimeout(()=>{
+    $('escribiendo').textContent='Raquel, Javi, Naia, Marcos…';
+    $('chat').insertAdjacentHTML('beforeend',`<div class="msg"><span class="av">${cara(m.q)}</span><div class="t" style="--c:${GENTE[m.q].c}"><b>${GENTE[m.q].n}</b>${m.t}<span class="h">${m.h}</span></div></div>`);
+    $('mano').innerHTML = Object.entries(CARTAS).map(([k,c])=>`<button class="mini" style="--cc:${c.cc}" data-k="${k}">${c.emo} ${c.nom}</button>`).join('') + `<button class="mini vale" data-k="legal">✅ Es legal</button>`;
+    $('mano').hidden=false;
+  }, iRaf? 700 : 300);
+  $('res').textContent=''; $('res').className='res'; $('mano').hidden=true; sig.hidden=true;
 }
-document.getElementById('mano').addEventListener('click',e=>{
+$('mano').addEventListener('click',e=>{
   const b=e.target.closest('.mini'); if(!b) return;
-  const m=RAFAGA[iRaf], r=document.getElementById('res');
+  const m=RAFAGA[iRaf], r=$('res');
   intentos++;
   if(b.dataset.k!==m.ok){
-    b.disabled=true; b.style.opacity=.35;
+    b.disabled=true;
     r.className='res mal'; r.textContent = intentos===1 ? '✘ Esa no. Vuelve a leer el mensaje despacito.' : '✘ Tampoco. Pista: fíjate en qué usa como prueba.';
     return;
   }
   if(intentos===1){ aciertos++; cocos+=1; }
   r.className='res bien'; r.textContent = intentos===1 ? '✔ ¡A la primera! +1 🥥' : '✔ Esa es.';
-  document.getElementById('mano').hidden=true;
-  document.getElementById('chat').insertAdjacentHTML('beforeend',`<div class="expl"><img src="img/briska.webp" alt=""><div>${m.por}</div></div>`);
-  // espera proporcional a lo que hay que leer (mín. 3 s)
-  const t=Math.max(3000, m.por.length*55);
+  $('mano').hidden=true;
+  $('chat').insertAdjacentHTML('beforeend',`<div class="expl"><img src="img/briska.webp" alt=""><div>${m.por}</div></div>`);
+  const t=Math.max(3000, m.por.length*55);   // espera según lo que hay que leer
   sig.hidden=false; sig.disabled=true; sig.style.setProperty('--t',t+'ms');
   sig.classList.remove('carga'); void sig.offsetWidth; sig.classList.add('carga');
-  document.getElementById('sig-t').textContent='Léelo con calma…';
-  setTimeout(()=>{ sig.disabled=false; document.getElementById('sig-t').textContent = iRaf<RAFAGA.length-1 ? 'Siguiente mensaje →' : 'Ver cómo ha ido →'; }, t);
+  $('sig-t').textContent='Léelo con calma…';
+  setTimeout(()=>{ sig.disabled=false; $('sig-t').textContent = iRaf<RAFAGA.length-1 ? 'Siguiente mensaje →' : 'Ver cómo ha ido →'; }, t);
   sig.scrollIntoView({behavior:'smooth',block:'end'});
 });
 sig.onclick=()=>{
   iRaf++;
   if(iRaf<RAFAGA.length) pintarRafaga();
-  else { document.getElementById('cocos').textContent=cocos; document.getElementById('aciertos').textContent=aciertos+'/5'; document.getElementById('paga-n').textContent='1/2'; ir('p-fin'); }
+  else { $('cocos').textContent=cocos; $('aciertos').textContent=aciertos+'/5'; $('pp1').classList.add('si'); $('pt1').classList.add('si'); ir('p-fin'); }
 };
-document.getElementById('foto').onchange=e=>{
+function confeti(){
+  const col=['#ff6b35','#ffd23f','#1f9e68','#6c4cd6','#e23d3d','#3d7bd9'];
+  for(let i=0;i<40;i++){ const d=document.createElement('i'); d.className='confeti';
+    d.style.cssText=`left:${Math.random()*100}vw;background:${col[i%6]};animation-duration:${1.8+Math.random()*1.6}s;animation-delay:${Math.random()*.5}s;border-radius:${i%3?2:50}px`;
+    document.body.appendChild(d); setTimeout(()=>d.remove(),4200); }
+}
+$('foto').onchange=e=>{
   const f=e.target.files[0]; if(!f) return;
-  const im=document.getElementById('foto-ver'); im.src=URL.createObjectURL(f); im.style.display='block';
-  document.getElementById('foto-ok').style.display='block';
+  $('foto-ver').src=URL.createObjectURL(f); $('polaroid').style.display='block'; $('jueces').style.display='block';
 };
 
 // el Liante (con guion en el boceto)
 const L = [
   {el:'Pues yo te digo que las zapatillas <b>sí</b> dan suerte. Los mejores de la NBA tienen manías rarísimas. ¿Me vas a decir que están todos equivocados? 😏',
-   op:[['Que lo hagan muchos no lo hace verdad 🐑',1],['Hombre… si lo hacen los de la NBA…',9]]},
+   op:[['Que lo hagan muchos no lo hace verdad 🐑',1],['Hombre… si lo hacen los de la NBA…',5]]},
   {el:'Vale, listillo. Pero piénsalo: si <b>tú crees</b> que te dan suerte, juegas más tranquilo. Y jugando tranquilo metes más. Entonces funcionan, ¿no?',
    op:[['Lo que funciona es estar tranquilo, no la zapatilla',2],['Pues… igual sí 🤔',3]]},
   {el:'Touché 🎯. Entonces, si te las cambio por otras iguales sin que te enteres y juegas igual de bien… <b>¿de quién era la suerte?</b><br><br>No contestes ahora. Consúltalo con la almohada. <b>+3 🥥</b> por no dejarte liar.',op:[['Otra vez desde el principio',0]]},
   {el:'¡Ajá! Pero espera… ¿entonces hay que creérselo para que funcione? ¿Y si te digo que son de la suerte y es mentira? ¿Te funciona igual? 🌀',
    op:[['Me funcionaría, pero por lo que yo creo, no por la zapatilla',2],['Me estás liando…',4]]},
   {el:'Esa es la idea 😈. Pero vuelve a la pregunta: ¿lo que mete puntos es la zapatilla… o eres tú?',op:[['Soy yo. La zapatilla solo me lo recuerda',2]]},
-  null,null,null,null,
   {el:'¿Tan fácil? 😂 Te acabo de colar un <b>🐑 Rebaño</b> de manual. Si veinte jugadores se ponen un calcetín en la oreja, ¿vas tú también?',op:[['Vale, vale. Otra vez',0]]}
 ];
 function liante(i,reset){
-  const ch=document.getElementById('lchat'), o=document.getElementById('lopc');
-  if(reset) ch.innerHTML='';
-  const p=L[i]; ch.innerHTML+=`<div class="lmsg el">${p.el}</div>`;
-  o.innerHTML=p.op.map(([t,n])=>`<button data-n="${n}">${t}</button>`).join('');
+  if(reset) $('lchat').innerHTML='';
+  const p=L[i]; $('lchat').insertAdjacentHTML('beforeend',`<div class="lmsg el">${p.el}</div>`);
+  $('lopc').innerHTML=p.op.map(([t,n])=>`<button data-n="${n}">${t}</button>`).join('');
 }
-document.getElementById('lopc').addEventListener('click',e=>{
+$('lopc').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
   const n=+b.dataset.n;
   if(n===0){ liante(0,true); return; }
-  document.getElementById('lchat').innerHTML+=`<div class="lmsg yo">${b.textContent}</div>`;
-  document.getElementById('lopc').innerHTML='';
+  $('lchat').insertAdjacentHTML('beforeend',`<div class="lmsg yo">${b.textContent}</div>`);
+  $('lopc').innerHTML='';
   setTimeout(()=>liante(n),700);
 });
-document.getElementById('lenv').onclick=()=>{
-  const v=document.getElementById('lin').value.trim(); if(!v) return;
-  document.getElementById('lchat').innerHTML+=`<div class="lmsg yo"></div>`;
-  document.getElementById('lchat').lastChild.textContent=v;
-  document.getElementById('lin').value='';
-  setTimeout(()=>document.getElementById('lchat').innerHTML+=`<div class="lmsg el"><i>(Aquí el Liante de verdad leería lo que has puesto y te lo rebatiría. En el boceto va con guion: elige una respuesta de abajo.)</i></div>`,600);
+$('lenv').onclick=()=>{
+  const v=$('lin').value.trim(); if(!v) return;
+  const d=document.createElement('div'); d.className='lmsg yo'; d.textContent=v; $('lchat').appendChild(d);
+  $('lin').value='';
+  setTimeout(()=>$('lchat').insertAdjacentHTML('beforeend',`<div class="lmsg el"><i>(Aquí el Liante de verdad leería lo que has puesto y te lo rebatiría. En el boceto va con guion: elige una respuesta de abajo.)</i></div>`),600);
 };
 </script>
 </body>

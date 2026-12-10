@@ -866,3 +866,7 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   Preguntón»**: en el boceto es «el Liante», que lleva la contraria.
 - Material en el subdirectorio `Seed/pensar/` (temario de 8 bloques en `LEEME.md`). Caricaturas fuera del repo.
 - Primero un boceto HTML; nada más costoso hasta que Javier lo vea.
+- Jueces de los escritos (misión de papel con foto, «Lía a los jueces»): **Javi y Raquel**. El grupo obliga a ir despacio
+  (reintentar, explicación y espera para seguir).
+- Premio por quincena: **paga o paseo en moto** (a elegir) por los 2 marrones + un papel aprobado; **los dos** si los
+  jueces ven que lo han currado de verdad (⭐⭐⭐ de ambos). Los cocos no compran el premio.
