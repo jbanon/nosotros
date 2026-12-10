@@ -874,6 +874,8 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - **Prohibida cualquier referencia a curso, clase, estudiar, lección, examen, profe…** (ni en los textos de las situaciones).
 - Al acabar cada temporada se desbloquea su **ficha** (flashcard: idea general por delante; claves, logros y premios
   canjeados —paga, moto— por detrás).
+- **Abierto a todos** (Javier, 2026-12-10): los niños van marrón a marrón; Javi y Raquel lo tienen todo abierto, pero
+  la app **no lo dice** en ningún sitio. `marrones:ninos` = «0» lo cierra (Admin › Configuración).
 - Va en `/Juegos`, en un apartado **propio, grande y al principio**. Javi y Raquel pueden recorrerlo entero (todo abierto)
   para proponer mejoras. El contenido completo lo escribe un agente con **Fable**, sin prisa y muy pensado.
 - **Montaje, fase 1** (Arq, 2026-12-10): niños solo con el interruptor `marrones:ninos` de Admin › Configuración, y en

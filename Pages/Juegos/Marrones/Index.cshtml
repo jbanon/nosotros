@@ -59,11 +59,6 @@
         </details>
     </div>
 
-    @if (Model.Explora)
-    {
-        <p class="mr-explora">👀 Javi y Raquel lo tenéis todo abierto para explorar. Lo que juguéis cuenta como vuestro.</p>
-    }
-
     @foreach (var t in Model.C.Temporadas)
     {
         var filas = Model.Filas[t.Numero];

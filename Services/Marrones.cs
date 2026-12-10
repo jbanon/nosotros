@@ -126,7 +126,8 @@ public class Marrones(MarronesContenido contenido, ConfigService cfg, AppDb db, 
         return u.EsNina() && await NinosAbierto();
     }
 
-    public async Task<bool> NinosAbierto() => await cfg.Get(ClaveNinos) == "1";
+    /// <summary>Abierto a los niños salvo que Javi lo cierre en Admin (Javier, 2026-12-10: «para todos»).</summary>
+    public async Task<bool> NinosAbierto() => await cfg.Get(ClaveNinos, "1") != "0";
     public Task AbrirNinos(bool si) => cfg.Set(ClaveNinos, si ? "1" : "0");
 
     public static string? SlugDe(Rol r) => r switch { Rol.Admin => "javi", Rol.Raquel => "raquel", _ => Ninas.De(r)?.Slug };

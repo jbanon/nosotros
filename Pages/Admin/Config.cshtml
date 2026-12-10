@@ -23,7 +23,7 @@
 </form>
 <form method="post" asp-page-handler="Marrones" class="tarjeta">
     <h2 class="mb">🕵️ Marrones de casa</h2>
-    <p class="suave peq cab-sub">@(Model.MarronesNinos ? "Abierto: los niños lo ven en Juegos y van marrón a marrón." : "Ahora solo lo veis Javi y Raquel (con todo abierto). Los niños no lo ven en Juegos.")</p>
+    <p class="suave peq cab-sub">@(Model.MarronesNinos ? "Abierto: los niños lo ven en Juegos y van marrón a marrón." : "Cerrado a los niños: solo lo veis Javi y Raquel.")</p>
     <input type="hidden" name="abrir" value="@(Model.MarronesNinos ? "false" : "true")" />
     <button class="btn @(Model.MarronesNinos ? "" : "primario ") ancho">@(Model.MarronesNinos ? "Cerrárselo a los niños" : "Abrírselo a los niños")</button>
 </form>
