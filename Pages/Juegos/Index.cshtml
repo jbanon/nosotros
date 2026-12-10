@@ -12,6 +12,7 @@
 @inject Love.Data.AppDb Db
 @inject Love.Services.MurdokusCasa MkCasa
 @inject Love.Services.PuzzleCasa PuzzleCasa
+@inject Love.Services.Regalos Regalos
 @{
     ViewData["Title"] = "Juegos";
     var yo = int.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
@@ -53,6 +54,22 @@
         <p>Podio, medallero, duelos cara a cara, quién lleva más Briskas… y el dado del día de cada juego 🎲</p>
     </div>
 </a>
+@{
+    // Regalo para Raquel (2026-12-10): tarjeta mientras le queden tiradas; Javi la ve en vista previa durante diciembre
+    var rgN = Love.Services.Regalos.DadosRaquel.Length;
+    Love.Services.Regalos.Tiradas? rgT = null;
+    var verRegalo = false;
+    if (User.IsInRole(nameof(Love.Models.Rol.Raquel))) { rgT = await Regalos.TiradasDe(yo); verRegalo = rgT == null || rgT.Usadas < rgN; }
+    else if (User.EsAdmin() && Reloj.Hoy < new DateOnly(2027, 1, 1)) verRegalo = true;
+}
+@if (verRegalo)
+{
+    <a class="jg-regalo" href="/Juegos/Regalo">
+        <span class="jg-regalo-ico" aria-hidden="true">🎁</span>
+        <span><b>@(User.EsAdmin() ? "El regalo de Raquel" : "Tienes un regalo 💝")</b>
+        <small>@(User.EsAdmin() ? "Vista previa: 5 tiradas extra (3 seises)" : rgT == null ? "5 tiradas extra del dado, solo para ti" : $"Te quedan {rgN - rgT.Usadas} tiradas extra")</small></span>
+    </a>
+}
 <h2 class="jg-seccion">En compañía <span class="suave peq" style="font-weight:600">· cada uno en su móvil</span></h2>
 <div class="jg-rejilla">
 @{ var (fiFase, fiGente, fiAnf) = Fiesta.Resumen(); }
