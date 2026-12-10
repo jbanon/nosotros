@@ -48,7 +48,7 @@
             <div class="mr-camino">
                 <span class="mr-parada@(cuantosQ >= 1 ? " si" : "")">@(cuantosQ >= 1 ? "✔" : "1")<small>Marrón 1</small></span><span class="mr-tramo@(cuantosQ >= 1 ? " si" : "")"></span>
                 <span class="mr-parada@(cuantosQ >= 2 ? " si" : "")">@(cuantosQ >= 2 ? "✔" : "2")<small>Marrón 2</small></span><span class="mr-tramo@(cuantosQ >= 2 ? " si" : "")"></span>
-                <span class="mr-parada@(q.PapelAprobado ? " si" : "")">@(q.PapelAprobado ? "✔" : q.PapelPendiente ? "⏳" : "📝")<small>@(q.PapelPendiente && !q.PapelAprobado ? "Papel: en manos de los jueces" : "Papel aprobado")</small></span><span class="mr-tramo@(q.Nivel >= 1 ? " si" : "")"></span>
+                <span class="mr-parada@(q.PapelAprobado ? " si" : "")">@(q.PapelAprobado ? "✔" : q.PapelPendiente ? "⏳" : "📝")<small>@(q.PapelPendiente && !q.PapelAprobado ? "Papel: en manos de los jueces" : "Papel con visto bueno")</small></span><span class="mr-tramo@(q.Nivel >= 1 ? " si" : "")"></span>
                 <span class="mr-parada gordo@(q.Nivel >= 1 ? " si" : "")">🎁<small>Paga <b>o</b> moto</small></span><span class="mr-tramo@(q.Nivel >= 2 ? " si" : "")"></span>
                 <span class="mr-parada gordo doble@(q.Nivel >= 2 ? " si" : "")">🏍️<small><b>¡Las dos!</b></small></span>
             </div>

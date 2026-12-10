@@ -324,7 +324,7 @@ window.marrones = (() => {
 
         <div class="mr-bloque papel"><h3>📝 Misión de papel</h3><p>${esc(M.papel)}</p>
           <div id="mr-papel"></div>
-          <p class="mr-mini-txt">⚖️ Los jueces son Javi y Raquel. Papel aprobado = 🎁 más cerca.</p></div>
+          <p class="mr-mini-txt">⚖️ Los jueces son Javi y Raquel. Papel con su visto bueno = 🎁 más cerca.</p></div>
 
         <div class="mr-bloque jueces"><h3>✍️ Lía a los jueces</h3><p>${esc(J.consigna)}</p>
           ${J.rubrica ? `<details><summary>¿Qué miran los jueces?</summary><ul class="mr-rubrica">${[1, 2, 3].map(n => `<li><b>${'⭐'.repeat(n)}</b> ${esc(J.rubrica[n])}</li>`).join('')}</ul></details>` : ''}
@@ -471,7 +471,7 @@ window.marrones = (() => {
   function veredicto(e) {
     if (!e?.juzgada) return '<p class="mr-espera">⚖️ En manos de los jueces. Cuando lo lean, aquí verás sus estrellas.</p>';
     return `<div class="mr-veredicto">${e.votos.map(v => `<div class="fila"><b>${esc(v.juez)}</b><span class="est">${'★'.repeat(v.e)}<i>${'★'.repeat(3 - v.e)}</i></span>${v.c ? `<p>«${esc(v.c)}»</p>` : ''}</div>`).join('')}
-      ${e.currada ? '<p class="sello mr-comic">⭐⭐⭐ de los dos: ¡currado de verdad!</p>' : e.aprobada ? '<p class="sello ok mr-comic">✅ Aprobado</p>' : '<p class="sello no">Esta vez no ha colado. ¡El próximo!</p>'}</div>`;
+      ${e.currada ? '<p class="sello mr-comic">⭐⭐⭐ de los dos: ¡currado de verdad!</p>' : e.aprobada ? '<p class="sello ok mr-comic">✅ ¡Visto bueno de los jueces!</p>' : '<p class="sello no">Esta vez no ha colado. ¡El próximo!</p>'}</div>`;
   }
 
   function entregas(D, M) {
