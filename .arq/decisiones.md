@@ -875,3 +875,11 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   canjeados —paga, moto— por detrás).
 - Va en `/Juegos`, en un apartado **propio, grande y al principio**. Javi y Raquel pueden recorrerlo entero (todo abierto)
   para proponer mejoras. El contenido completo lo escribe un agente con **Fable**, sin prisa y muy pensado.
+
+## Regalo para Raquel: 5 tiradas extra (Javier, 2026-12-10)
+- «Ha tirado el dado un montón de veces y ni un 6»: 5 tiradas extra del dado de la BriskaFama, por guapa y por ser el
+  amor de la familia. **Trucadas**: salen 3, 6, 5, 6, 6 (`Regalos.DadosRaquel`) → 3 Briskas nuevas (las siguientes que
+  le falten). No cuentan para el límite del día ni para las estadísticas de dados; sí salen en las noticias.
+- Pantalla `/Juegos/Regalo` (caja que se abre, carta firmada por Javi, dado y huecos para las 3 Briskas). Al entrar en la
+  app le sale un aviso hasta que la abre. Estado en Config `regalo:tiradas:{id}` = «usadas;ids». Javi la ve en vista previa
+  (tira sin guardar).

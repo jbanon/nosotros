@@ -68,6 +68,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-10 | Regalo para Raquel: 5 tiradas extra trucadas (3 seises → 3 Briskas) en `/Juegos/Regalo`, con aviso al entrar hasta que lo abre y vista previa para Javi | — |
 | 2026-12-10 | «Marrones de casa» (filosofía sin decirlo): boceto estático `Seed/pensar/boceto.html` con el marrón 1 (zapatillas de la suerte), cartas, grupo, el Liante con guion y temario en `Seed/pensar/LEEME.md` | — |
 | 2026-12-09 | Cacas al cubo rehecho a petición de Javier: perros en la azotea, depósitos de 3 por planta que se vacían hacia abajo hasta el cubo y ascensores que no paran (sin escalera); calibrado con el nuevo bot de `tools/cacas` | — |
 | 2026-12-08 | Puzzle en ordenador: con pantalla ancha y apaisada (≥980 px), tablero a la izquierda y bandeja de piezas al lado (sticky); el tablero puede usar hasta el 80 % del alto | — |

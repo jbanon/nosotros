@@ -138,6 +138,20 @@
     }));
   };
 
+  // Regalo para Raquel (2026-12-10): aviso al entrar hasta que abre la pantalla del regalo
+  window.avisoTiradas = () => {
+    cola = cola.then(() => new Promise(listo => {
+      const capa = document.createElement('div'); capa.className = 'dado-capa';
+      capa.innerHTML = `<div class="dado-caja rg-aviso"><span class="regalo-cinta">🎁 Para Raquel</span>
+        <div class="rg-aviso-caja">🎁</div>
+        <p class="gl-titulo">¡Tienes un regalo!</p>
+        <p>Alguien en esta casa ha visto lo que te está haciendo el dado… y ha decidido que eso no puede seguir así.</p>
+        <div class="dado-botones"><a class="btn adv-btn primario ancho" href="/Juegos/Regalo">💝 Abrirlo</a><button type="button" class="btn adv-btn ancho" data-cerrar>Luego</button></div></div>`;
+      capa.querySelector('[data-cerrar]').addEventListener('click', () => { capa.remove(); listo(); });
+      document.body.appendChild(capa); confeti();
+    }));
+  };
+
   window.dadoBriska = d => { if (!d) return Promise.resolve(); cola = cola.then(() => mostrar(d)); return cola; };
 
   window.marcaJuego = async (juego, valor, exito, espera = 1200) => {

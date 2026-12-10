@@ -1,0 +1,135 @@
+@page
+@model Love.Pages.Juegos.RegaloModel
+@{
+    ViewData["Title"] = "Un regalo para Raquel";
+    var ganadas = System.Text.Json.JsonSerializer.Serialize(Model.Ganadas, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase });
+}
+<div class="cab"><a class="volver" href="/Juegos" aria-label="Volver">‹</a><h1 class="crece">💝 Un regalo</h1></div>
+<section class="rg@(Model.Usadas > 0 ? " abierto" : "")" id="rg" data-usadas="@Model.Usadas" data-total="@Model.Total" data-sim="@(Model.Simulado ? "1" : "0")">
+    <div class="rg-flotan" aria-hidden="true"></div>
+    @if (Model.Simulado) { <p class="rg-sim">👀 Vista previa de Javi: se puede tirar, pero no se guarda nada.</p> }
+
+    <div class="rg-portada" id="rg-portada">
+        <button type="button" class="rg-caja" id="rg-abrir" aria-label="Abrir el regalo"><span class="rg-lazo">🎀</span><span class="rg-paquete">🎁</span></button>
+        <p class="rg-toca">Toca para abrirlo</p>
+    </div>
+
+    <div class="rg-dentro" id="rg-dentro">
+        <article class="rg-carta">
+            <p class="rg-para">Para Raquel ❤️</p>
+            <p>El dado y tú teníais una cuenta pendiente. Montones de tiradas y ni un mísero 6… En esta casa eso no podía seguir así.</p>
+            <p>Aquí tienes <b>5 tiradas extra</b> del dado de la BriskaFama. <b>Por guapa</b> y <b>por ser el amor de esta familia</b>.</p>
+            <p>El dado ha prometido portarse. Y Briska, no comerse ninguno 🐾</p>
+            <p class="rg-firma">Javi</p>
+        </article>
+
+        <div class="rg-mesa">
+            <div class="rg-fichas" id="rg-fichas" aria-label="Tiradas"></div>
+            <div class="rg-dado" id="rg-dado">🎲</div>
+            <p class="rg-msg" id="rg-msg" aria-live="polite">Cuando quieras. Sin prisa: son tuyas.</p>
+            <button type="button" class="btn primario ancho rg-tirar" id="rg-tirar">🎲 Tirar</button>
+        </div>
+
+        <h2 class="rg-sub">Las Briskas de tu regalo</h2>
+        <div class="rg-ganadas" id="rg-ganadas"></div>
+        <div class="rg-fin" id="rg-fin" hidden>
+            <p class="rg-fin-tit">¡Tres Briskas nuevas! 🎉</p>
+            <p>Las que te debía el dado, con intereses. Ya están en tu salón.</p>
+            <a class="btn primario ancho" href="/Juegos/Bloques#salon">🏛️ Ir al Salón de la BriskaFama</a>
+        </div>
+    </div>
+
+</section>
+<div class="rg-revela" id="rg-revela" hidden></div>
+@section Scripts {
+<script>
+(() => {
+  const rg = document.getElementById('rg'), $ = id => document.getElementById(id);
+  const CARAS = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+  const total = +rg.dataset.total, sim = rg.dataset.sim === '1';
+  let usadas = +rg.dataset.usadas, ganadas = @Html.Raw(ganadas), ocupado = false;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const token = () => document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+
+  // corazones que flotan
+  const fl = rg.querySelector('.rg-flotan');
+  for (let i = 0; i < 14; i++) { const s = document.createElement('span'); s.textContent = ['❤️', '💖', '✨', '🐾'][i % 4]; s.style.left = (i * 7.3 % 100) + '%'; s.style.animationDelay = (i * .9 % 8) + 's'; s.style.fontSize = (14 + i % 4 * 5) + 'px'; fl.appendChild(s); }
+
+  const MALOS = {
+    3: 'Un 3. El dado está calentando motores… 🔥',
+    5: '¡Un 5! A un puntito. Se está haciendo el interesante 🙄',
+  };
+  const BUENOS = [
+    '¡SEIS! ¿Lo ves? Solo hacía falta pedírselo con cariño.',
+    '¡OTRO SEIS! Briska jura que no ha tocado el dado 🐾',
+    '¡Y TRES! El dado se ha enamorado de ti. Como todos en esta casa ❤️',
+  ];
+
+  function pintar() {
+    $('rg-fichas').innerHTML = Array.from({ length: total }, (_, i) => `<span class="${i < usadas ? 'ya' : ''}">🎲</span>`).join('');
+    $('rg-ganadas').innerHTML = Array.from({ length: 3 }, (_, i) => {
+      const b = ganadas[i];
+      return b ? `<div class="rg-hueco si">${b.img ? `<img src="${esc(b.img)}" alt="">` : '🐶'}<small>${esc(b.nombre)}</small></div>` : `<div class="rg-hueco">?</div>`;
+    }).join('');
+    const acabado = usadas >= total;
+    $('rg-tirar').hidden = acabado;
+    $('rg-fin').hidden = !acabado;
+    if (acabado) $('rg-msg').textContent = 'Ya no quedan tiradas… pero el amor no se gasta 💝';
+    else if (!ocupado && usadas > 0) $('rg-msg').textContent = `Te quedan ${total - usadas} tiradas.`;
+  }
+
+  function confeti() {
+    const col = ['#ff5d8f', '#fde047', '#ff9ec4', '#fff', '#c084fc'];
+    for (let i = 0; i < 80; i++) {
+      const s = document.createElement('span'); s.className = 'adv-confeti';
+      s.style.left = Math.random() * 100 + 'vw'; s.style.background = col[i % col.length];
+      s.style.animationDuration = 2.5 + Math.random() * 2.5 + 's'; s.style.animationDelay = Math.random() * .8 + 's';
+      s.style.zIndex = 10000; document.body.appendChild(s); setTimeout(() => s.remove(), 6000);
+    }
+  }
+
+  function revelar(b, frase) {
+    return new Promise(listo => {
+      const r = $('rg-revela');
+      r.innerHTML = `<div class="rg-revela-caja"><p class="rg-revela-tit">${esc(frase)}</p>
+        ${b.img ? `<img class="bq-revela" src="${esc(b.img)}" alt="">` : `<span class="bq-revela bq-silueta"><img src="/img/briska/briskabird.png" alt=""></span>`}
+        <p class="bq-nombre">${esc(b.nombre)}</p><p>${b.img ? esc(b.frase) : 'Javi la está dibujando… pronto la verás 🎨'}</p>
+        <button type="button" class="btn primario ancho">💝 ¡Me la quedo!</button></div>`;
+      r.hidden = false; confeti();
+      r.querySelector('button').onclick = () => { r.hidden = true; listo(); };
+    });
+  }
+
+  $('rg-abrir').onclick = () => { rg.classList.add('abriendo'); setTimeout(() => rg.classList.add('abierto'), 650); confeti(); };
+
+  $('rg-tirar').onclick = async () => {
+    if (ocupado || usadas >= total) return;
+    ocupado = true; $('rg-tirar').disabled = true; $('rg-msg').textContent = 'Rodando… 🤞';
+    let d;
+    try {
+      const resp = await fetch('?handler=Tirar&n=' + usadas, { method: 'POST', headers: { 'RequestVerificationToken': token() } });
+      if (!resp.ok) throw 0;
+      d = await resp.json();
+    } catch { $('rg-msg').textContent = 'Se ha perdido la conexión. Prueba otra vez.'; ocupado = false; $('rg-tirar').disabled = false; return; }
+    if (d.fin) { usadas = total; ocupado = false; pintar(); return; }
+    const el = $('rg-dado'); el.classList.add('rueda');
+    for (let n = 1; n <= 20; n++) { el.textContent = CARAS[Math.floor(Math.random() * 6)]; el.style.transform = `rotate(${(Math.random() - .5) * 70}deg)`; await espera(40 + n * n * 1.3); }
+    el.classList.remove('rueda'); el.textContent = CARAS[d.dado - 1]; el.style.transform = 'scale(1.25)';
+    el.classList.toggle('seis', d.dado === 6);
+    usadas = d.n;
+    if (d.dado === 6) {
+      const frase = BUENOS[Math.min(ganadas.length, 2)];
+      $('rg-msg').textContent = frase;
+      await espera(700);
+      if (d.briska) { ganadas.push(d.briska); await revelar(d.briska, frase); }
+      else if (d.todas) $('rg-msg').textContent = '¡SEIS! Pero ya tienes todas las Briskas… el dado se ha quedado con las ganas 🏆';
+    } else $('rg-msg').textContent = MALOS[d.dado] || `Un ${d.dado}. El dado se lo está pensando…`;
+    ocupado = false; $('rg-tirar').disabled = false; el.style.transform = '';
+    pintar();
+  };
+
+  pintar();
+})();
+</script>
+}

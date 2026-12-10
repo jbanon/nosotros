@@ -2809,3 +2809,49 @@ body.ccb-jugando { overflow: hidden; }
 .jq-vuela { position: fixed; z-index: 70; left: 50%; top: 20%; font-size: 3.4rem; pointer-events: none; animation: jq-vuela 2.2s ease-out forwards; }
 .jq-vuela.mio { top: 65%; }
 @keyframes jq-vuela { 0% { transform: translate(-50%, 20px) scale(.5); opacity: 0; } 15% { transform: translate(-50%, 0) scale(1.2); opacity: 1; } 100% { transform: translate(-50%, -80px) scale(1); opacity: 0; } }
+
+/* ---------- Regalo para Raquel: 5 tiradas extra (2026-12-10) ---------- */
+.rg { position: relative; overflow: hidden; border-radius: 26px; padding: 18px 16px 22px; margin-bottom: 20px; color: #4a1530;
+  background: radial-gradient(120% 80% at 50% 0%, #ffe3ee 0%, #ffc2d8 45%, #ff8fb5 100%); box-shadow: 0 14px 40px rgba(214, 51, 108, .25); }
+.rg-flotan { position: absolute; inset: 0; pointer-events: none; }
+.rg-flotan span { position: absolute; bottom: -30px; opacity: .55; animation: rg-sube 9s linear infinite; }
+@keyframes rg-sube { to { transform: translateY(-115vh) rotate(25deg); opacity: 0; } }
+.rg > *:not(.rg-flotan) { position: relative; }
+.rg-sim { font-size: .8rem; text-align: center; background: rgba(255,255,255,.6); border-radius: 12px; padding: 4px 8px; margin: 0 0 10px; }
+.rg-portada { text-align: center; padding: 30px 0 20px; }
+.rg-caja { position: relative; border: 0; background: none; padding: 0; cursor: pointer; font-size: 130px; line-height: 1; animation: pt-menea 2.4s ease-in-out infinite; }
+.rg-lazo { position: absolute; left: 50%; top: -34px; transform: translateX(-50%); font-size: 64px; transition: transform .6s, opacity .6s; }
+.rg-toca { font-weight: 700; margin-top: 14px; animation: sq-bote 1.6s ease-in-out infinite; }
+.rg.abriendo .rg-lazo { transform: translate(-50%, -120px) rotate(-40deg); opacity: 0; }
+.rg.abriendo .rg-caja { animation: none; transform: scale(1.15); transition: transform .5s; }
+.rg-dentro { display: none; }
+.rg.abierto .rg-portada { display: none; }
+.rg.abierto .rg-dentro { display: block; animation: rg-entra .6s ease; }
+@keyframes rg-entra { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+.rg-carta { background: #fffaf3; border-radius: 18px; padding: 16px 18px 14px; box-shadow: 0 8px 24px rgba(120, 20, 60, .18); transform: rotate(-1deg);
+  background-image: repeating-linear-gradient(transparent 0 27px, #fbe1ea 27px 28px); line-height: 28px; }
+.rg-carta p { margin: 0 0 8px; }
+.rg-para { font-weight: 800; font-size: 1.25rem; color: #d6336c; }
+.rg-firma { text-align: right; font-style: italic; font-weight: 700; font-size: 1.1rem; color: #d6336c; }
+.rg-mesa { text-align: center; margin: 22px 0 6px; }
+.rg-fichas { display: flex; justify-content: center; gap: 8px; }
+.rg-fichas span { font-size: 26px; transition: opacity .4s, filter .4s; }
+.rg-fichas span.ya { opacity: .3; filter: grayscale(1); }
+.rg-dado { font-size: 96px; line-height: 1.1; margin: 8px 0 2px; color: #4a1530; transition: transform .25s; display: inline-block; }
+.rg-dado.seis { color: #d6336c; text-shadow: 0 0 24px #fff, 0 0 40px #ff5d8f; }
+.rg-msg { min-height: 2.6em; font-weight: 700; margin: 4px 0 10px; }
+.rg-tirar { font-size: 1.15rem; padding: 14px; }
+.rg-sub { font-size: 1rem; margin: 20px 0 8px; text-align: center; }
+.rg-ganadas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.rg-hueco { aspect-ratio: 3/4; border-radius: 16px; border: 2px dashed rgba(214, 51, 108, .5); background: rgba(255,255,255,.35); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; color: rgba(214, 51, 108, .6); }
+.rg-hueco.si { border: 2px solid #fff; background: #fff; color: #4a1530; animation: rg-entra .6s ease; padding: 6px; }
+.rg-hueco img { width: 100%; height: 70%; object-fit: contain; }
+.rg-hueco small { font-size: .7rem; font-weight: 700; text-align: center; line-height: 1.1; margin-top: 4px; }
+.rg-fin { text-align: center; margin-top: 16px; }
+.rg-fin-tit { font-size: 1.3rem; font-weight: 900; color: #d6336c; margin: 0 0 4px; }
+.rg-revela { position: fixed; inset: 0; z-index: 9999; background: rgba(74, 21, 48, .7); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.rg-revela[hidden] { display: none; }
+.rg-revela-caja { width: min(360px, 100%); text-align: center; background: radial-gradient(120% 90% at 50% 0%, #fff 0%, #ffe3ee 60%, #ffc2d8 100%); color: #4a1530; border-radius: 26px; padding: 20px 18px 18px; box-shadow: 0 20px 60px rgba(0,0,0,.4); animation: rg-entra .5s ease; }
+.rg-revela-tit { font-weight: 900; font-size: 1.15rem; color: #d6336c; margin: 0 0 6px; }
+.rg-aviso-caja { font-size: 72px; line-height: 1; margin: 8px 0; animation: pt-menea 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .rg-flotan, .rg-caja, .rg-toca, .rg-aviso-caja { animation: none; } }

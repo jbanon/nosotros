@@ -19,6 +19,10 @@
     // Regalo de domingo (Bripulgosa): una vez a cada uno, fuera de las pantallas de juego a pantalla completa
     var regalo = User.Identity?.IsAuthenticated == true && !sinNav
         && int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var uidRegalo) && await Regalos.Pendiente(uidRegalo);
+    // Tiradas de regalo para Raquel (2026-12-10): aviso hasta que abra el regalo
+    var tiradasRegalo = User.Identity?.IsAuthenticated == true && !sinNav && User.IsInRole(nameof(Love.Models.Rol.Raquel))
+        && !path.StartsWith("/Juegos/Regalo", StringComparison.OrdinalIgnoreCase)
+        && int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var uidTiradas) && await Regalos.TiradasPendientes(uidTiradas);
 }
 <!DOCTYPE html>
 <html lang="es"@Html.Raw(tema != null ? $" data-tema=\"{tema}\"" : "")>
@@ -115,6 +119,10 @@
     @if (regalo)
     {
         <script>addEventListener('load', () => setTimeout(() => window.regaloBriska?.({ nombre: 'Bripulgosa', img: '/img/briska/premios/bripulgosa.webp', frase: 'Se escapó del baño saltando por el lomo de Briska. ¿Champú antipulgas? Ni en pintura.', url: '/Juegos/Bripulgosa', visto: '/Juegos/Bripulgosa?handler=Visto' }), 900));</script>
+    }
+    @if (tiradasRegalo)
+    {
+        <script>addEventListener('load', () => setTimeout(() => window.avisoTiradas?.(), 900));</script>
     }
     @await RenderSectionAsync("Scripts", required: false)
 </body>

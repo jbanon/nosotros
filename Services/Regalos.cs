@@ -27,4 +27,38 @@ public class Regalos(ConfigService cfg)
         await cfg.Set(Clave(u), Reloj.Ahora.ToString("yyyy-MM-dd HH:mm"));
         vistos[u] = true;
     }
+
+    // ---------- Tiradas de regalo para Raquel (Javier, 2026-12-10) ----------
+    // «Ha tirado el dado un montón de veces y ni un 6»: 5 tiradas extra, por guapa y por ser el amor de la familia.
+    // Trucadas: salen 3 seises (3 Briskas nuevas). En Config["regalo:tiradas:{id}"] = «usadas;id1,id2» (sin clave = sin abrir).
+
+    /// <summary>Lo que sale en cada tirada, en orden.</summary>
+    public static readonly int[] DadosRaquel = [3, 6, 5, 6, 6];
+    static readonly ConcurrentDictionary<int, bool> abiertos = new();
+    static string ClaveTiradas(int u) => $"regalo:tiradas:{u}";
+
+    public record Tiradas(int Usadas, List<string> Ganadas);
+
+    /// <summary>Null si aún no ha abierto el regalo.</summary>
+    public async Task<Tiradas?> TiradasDe(int u)
+    {
+        var v = await cfg.Get(ClaveTiradas(u));
+        if (v == "") return null;
+        var p = v.Split(';');
+        return new(int.TryParse(p[0], out var n) ? n : 0, p.Length > 1 ? p[1].Split(',', StringSplitOptions.RemoveEmptyEntries).ToList() : []);
+    }
+
+    public Task GuardarTiradas(int u, Tiradas t)
+    {
+        abiertos[u] = true;
+        return cfg.Set(ClaveTiradas(u), $"{t.Usadas};{string.Join(",", t.Ganadas)}");
+    }
+
+    /// <summary>Raquel aún no ha abierto el regalo (para enseñarle el aviso al entrar).</summary>
+    public async Task<bool> TiradasPendientes(int u)
+    {
+        if (abiertos.ContainsKey(u)) return false;
+        if (await TiradasDe(u) != null) { abiertos[u] = true; return false; }
+        return true;
+    }
 }
