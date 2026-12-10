@@ -13,7 +13,7 @@
   decisiones → Comida); una skill propia de Alexa queda como opción si la piden.
 
 ## Hilos abiertos
-- **Marrones de casa**: boceto v3 visto por Javier. Agente Fable escribiendo el contenido completo según `Seed/pensar/ENCARGO.md` (guia.md, t1–t8.json, final.json). Faltan caricaturas de Javi y Raquel; Miranda, a rehacer. Después: montarlo en `/Juegos` (apartado propio arriba) con vista completa para Javi y Raquel.
+- **Marrones de casa**: contenido completo escrito (Fable): `Seed/pensar/guia.md`, `t1`–`t8.json`, `final.json`, comprobador `valida.py`. Pendiente: que Javi y Raquel lo recorran y respondan las dudas de `guia.md` (equilibrio de disfrazadas, despedida de Briska en T8, apodos nuevos en la galería). Faltan caricaturas de Javi y Raquel; Miranda, a rehacer. Después: montarlo en `/Juegos` (apartado propio arriba) con vista completa para Javi y Raquel.
 - **La Ruta de Briska**: Javier la prueba en móviles reales (2-4). Ajustes de reglas con `tools/ruta` (ver LEEME). Ideas que quedan: modo tele, más misiones, Briska dibujada mejor en el mapa.
 - Riesgos apuntados por la revisión (sin tocar, poco probables): mensajes de la Fiesta con tipos raros dan 500; `Marcas.Importar` sin acotar; dos tiradas del dado a la vez; invitados comparten crucigrama.
 - **La Gran Fiesta de Briska**: fases 1-5 hechas. Queda la fase 6 opcional (modo tele, preguntas propias en Admin) de `.arq/borradores/fiesta.md`. Pendiente probarla en móviles reales con duelos y Disney.

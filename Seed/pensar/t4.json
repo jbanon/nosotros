@@ -1,0 +1,315 @@
+{
+  "temporada": 4,
+  "titulo": "¿Quién decide por ti?",
+  "subtitulo": "El algoritmo, la pandilla, tus tripas… ¿y tú dónde estás?",
+  "emoji": "🤖",
+  "disfrazado": {
+    "apodo": "El del café",
+    "pistas": [
+      "Un señor que escribe en la cafetería de la plaza y se pasa el rato mirando al camarero. Dice que el camarero «hace de camarero». Naia opina que es que es camarero.",
+      "Dice que no elegir también es elegir. Javi se lo soltó a Raquel cuando ella no elegía peli y no fue bien.",
+      "Le dieron un premio gordísimo y lo rechazó. Dijo que no quería que le colgaran una etiqueta.",
+      "Dice que estamos condenados a ser libres. Marcos dice que, como condenas, esa es bastante blanda.",
+      "Dice que nadie nace cobarde ni valiente: que uno se hace lo uno o lo otro cada vez que elige. Y que decir «yo soy así» es una manera de esconderse."
+    ]
+  },
+  "marrones": [
+    {
+      "id": "video",
+      "titulo": "El vídeo que ya sabías que ibas a ver",
+      "emoji": "📲",
+      "teaser": "Miranda dice que ella ve lo que quiere. Su móvil sabía lo que iba a ver antes que ella. Marcos recibe un regalo del juego justo a la hora de cenar.",
+      "narra": "Jueves, 21:50. Miranda lleva una hora viendo vídeos de baile «porque le apetece». Marcos acaba de recibir una caja sorpresa del juego, casualmente a la hora de cenar. Naia dice que la app de música la conoce mejor que nosotros. A mí me conoce mejor el cajón de las golosinas, pero no se mueve solo.",
+      "cartas": [
+        { "id": "anzuelo", "emo": "🎣", "nom": "El anzuelo", "txt": "Las aplicaciones están hechas por gente muy lista para que no sueltes el móvil: colores, sonidos, premios a la hora justa. No es casualidad. Saber que hay anzuelo no te lo quita de la boca, pero ya es algo." },
+        { "id": "autoplay", "emo": "▶️", "nom": "El siguiente automático", "txt": "Cuando no eliges, alguien elige por ti: el siguiente vídeo, la opción marcada, lo que hace todo el mundo. No elegir también es elegir… que elijan otros." },
+        { "id": "conoce", "emo": "🔮", "nom": "Te conoce, no te manda", "txt": "Que algo adivine lo que vas a hacer no quiere decir que te obligue. Raquel sabe que Javi pedirá pizza; Javi la pide libremente. ¿O no? Que te conozcan bien da un poco de yuyu. Piensa por qué." },
+        { "id": "pausa", "emo": "⏸️", "nom": "El hueco", "txt": "Entre el empujón (la notificación, el antojo, la pandilla) y lo que haces hay un hueco diminuto. A veces dura medio segundo. Ahí vives tú. Si lo ensanchas, mandas más." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "raquel", "t": "Miranda, llevas una hora. ¿Qué ves?" },
+            { "q": "miranda", "t": "Vídeos de baile. Los veo porque quiero. Yo elijo lo que veo." },
+            { "q": "naia", "t": "¿Has elegido tú el último o ha empezado solo cuando acababa el anterior?" },
+            { "q": "miranda", "t": "…Ha empezado solo. Pero podría haberlo parado." },
+            { "q": "elsa", "t": "Podrías. No lo has hecho. Y cuando no eliges, elige la app. El siguiente automático es alguien eligiendo por ti con una sonrisa.", "carta": "autoplay" },
+            { "q": "marcos", "t": "A mí el juego me acaba de dar una caja sorpresa. Es casualidad que sea a la hora de cenar. Todos los días. A las nueve y media." },
+            { "q": "miranda", "t": "Marcos, eso no es casualidad: es un anzuelo. Lo han puesto ahí gente muy lista para que no te levantes. Yo lo sé porque la mía me manda corazones justo cuando voy a dejarlo.", "carta": "anzuelo" },
+            { "q": "javi", "t": "Mira, la pescada reconociendo el anzuelo. Eso ya es un avance." },
+            { "q": "naia", "t": "A mí la app de música me pone canciones que no conozco y me gustan todas. Me conoce mejor que vosotros. ¿Entonces quién elige, ella o yo?" },
+            { "q": "raquel", "t": "Yo sé que tu padre va a pedir pizza el viernes. Lo sé desde hace quince años. Y la pide libremente. Que te conozcan no es que te manden… aunque da un poco de yuyu, lo reconozco.", "carta": "conoce" },
+            { "q": "javi", "t": "El viernes pediré sushi. Para demostrarlo." },
+            { "q": "raquel", "t": "Pedirás pizza." },
+            { "acot": "Pedirá pizza." },
+            { "q": "aroa", "t": "Yo cuando me suena el móvil, cuento hasta tres antes de mirarlo. A veces a tres ya no me apetece. Es un hueco muy pequeño pero es mío.", "carta": "pausa" },
+            { "q": "naia", "t": "Por cierto, el señor que escribe en la cafetería de la plaza se pasa el rato mirando al camarero. Dice que el camarero «hace de camarero». Yo creo que es que es camarero. Pero me ha hecho pensar en Miranda haciendo de Miranda." }
+          ]
+        },
+        {
+          "tipo": "escala",
+          "pregunta": "¿Cuánto has elegido tú?",
+          "extremos": ["0 = lo ha elegido otro", "10 = lo he elegido yo del todo"],
+          "pasos": [
+            "Abres la app porque quieres ver un vídeo concreto de una coreo.",
+            "Lo ves. Al acabar, empieza solo el siguiente. También es de baile. Lo ves.",
+            "Suena una notificación: «¡Nuevo vídeo de tu canal favorito!». Lo abres.",
+            "Son las once. Habías decidido parar a las diez. «Uno más».",
+            "Al día siguiente, en la cena, dices: «yo veo lo que quiero»."
+          ],
+          "por": "Casi todos empiezan en 9 y acaban en 2 o 3… y luego vuelven a 8 en la última frase. Ese salto final es el interesante: ¿por qué nos contamos que elegimos cuando hace cinco minutos no elegíamos? Guarda la pregunta: vuelve en el tercer marrón."
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, el jueves tarde. Todos con el móvil en la mano, claro. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "marcos", "t": "He puesto el juego para que la caja sorpresa me llegue a las cinco en vez de a las nueve y media. Si va a haber anzuelo, por lo menos que pique cuando yo diga.", "ok": "anzuelo", "pista": "¿Qué ha hecho Marcos con el truco del juego?", "por": "Ha visto el anzuelo y lo ha movido de sitio. No se lo ha quitado de la boca, pero ahora pica a su hora. Es más de lo que hace casi todo el mundo." },
+            { "q": "elsa", "t": "Mi reloj me dice cada día cuánto voy a correr y casi siempre acierta. Hoy he corrido 2 km más solo para fastidiarlo. Luego me he dado cuenta de que los 2 km los he elegido por él.", "ok": "conoce", "pista": "¿El reloj manda a Elsa o la conoce?", "por": "La conoce. Y Elsa, por llevarle la contraria, le ha dejado decidir igual. Que te conozcan bien no te manda… pero fíjate lo que cuesta no reaccionar a ello." },
+            { "q": "javi", "t": "He pedido sushi. Lo juro. Está en la mesa.", "ok": "legal", "pista": "¿Esconde algo o es sushi?", "por": "Legal. Es sushi. Javi ha roto quince años de pizza por una discusión. Raquel dice que eso también lo sabía." },
+            { "q": "naia", "t": "Estaba a punto de contestar mal a un mensaje y lo he dejado escrito sin enviar. He ido a por agua. Al volver lo he borrado. No sé quién soy sin agua.", "ok": "pausa", "pista": "¿Qué ha metido Naia entre el enfado y el botón?", "por": "Un hueco. Un vaso de agua de hueco. Ahí ha vivido Naia un minuto y ha decidido ella. Es el músculo que más cuesta y el que más manda." },
+            { "q": "aroa", "t": "La serie me ha puesto el siguiente capítulo sola. Yo solo no he dicho que no. ¿Eso cuenta como elegir?", "ok": "autoplay", "pista": "¿Quién ha elegido el capítulo?", "por": "La serie. Tú solo no has dicho que no, y eso es dejar que elijan. Cuenta como elegir… que elijan otros." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Tú no eliges nada. Lo que ves, lo que te gusta, lo que compras: te lo han puesto delante gente que sabe exactamente cómo funcionas. Lo de «yo elijo» es el cuento que te cuentan para que no te quejes. 🎣",
+        "objetivo": "Que pase de «me manipulan, luego no soy libre» a algo más fino: hay empujones muy fuertes, y aun así hay un hueco. Que lo busque en su propio día: dónde ha dicho no, dónde ha contado hasta tres, dónde ha dejado el móvil. Si dice que elige siempre, apretar con la escala: ¿y las once de la noche?",
+        "concede": ["Que los anzuelos existen y son muy buenos: no es debilidad picar.", "Que a veces el hueco dura medio segundo y ni lo ves.", "Que saber que hay anzuelo no basta para soltarlo; hace falta algo más (un plan, una pausa, otra persona)."],
+        "deja_pensando": "Si una app te conoce tan bien que acierta siempre lo que vas a hacer, ¿sigues decidiendo tú? ¿Y si la que acierta siempre es tu madre?",
+        "evitar": ["Demonizar los móviles.", "Dar reglas de tiempo de pantalla.", "Hablar de empresas concretas."]
+      },
+      "papel": "Durante un día, cada vez que cojas el móvil apunta en papel una rayita en una de dos columnas: «lo cogí yo» (quería hacer algo concreto) o «me llamó él» (sonó, vibró, lo vi). Al final del día, cuenta. Debajo escribe qué hueco podrías meter en la segunda columna. Foto.",
+      "lia_jueces": {
+        "consigna": "Diseña en 3–5 líneas el anzuelo perfecto para que tu hermano o hermana no suelte una app (sin hacerlo de verdad, claro). Luego, una línea con el hueco que le propondrías para escapar.",
+        "rubrica": { "1": "Hay un anzuelo reconocible y un hueco.", "2": "El anzuelo es creíble (da un poco de miedo) y el hueco es práctico.", "3": "Anzuelo fino, hueco ingenioso y se ve que ha mirado cómo funciona de verdad lo que usa. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "fiesta",
+      "titulo": "Todo el mundo va",
+      "emoji": "🎉",
+      "teaser": "Las amigas de Naia van todas a una fiesta que a ella no le apetece nada. Si no va, el lunes no entenderá ni una broma.",
+      "narra": "Viernes, 18:00. Naia lleva veinte minutos mirando el móvil sin escribir. Todas sus amigas van a una fiesta esta noche. Ella no quiere ir. Tampoco quiere no ir. Elsa, mientras, cuenta que en el equipo le hacen el vacío a una nueva «porque lo hacen todas». Yo no entiendo las fiestas: hay comida en alto y nadie te la da.",
+      "cartas": [
+        { "id": "manada", "emo": "🐺", "nom": "La manada", "txt": "No es que creas que tienen razón: es que no quieres quedarte fuera. El rebaño era una trampa para pensar; la manada es una fuerza para hacer. Mucho más fuerte." },
+        { "id": "nadie", "emo": "🫥", "nom": "Si no voy, no soy nadie", "txt": "Cuando tu sitio en el grupo depende de hacer lo que hacen todos, el grupo se ha quedado con tu libertad a cambio de un asiento. Puede merecer la pena. Pero sabe lo que has pagado." },
+        { "id": "decirno", "emo": "🙋", "nom": "Decir no también dice quién eres", "txt": "Cada vez que dices «yo no» estás diciendo también «yo soy». Cuesta, se pasa mal un rato y luego, raro: te conoces un poco mejor. Y los demás, también." },
+        { "id": "escondite", "emo": "🎭", "nom": "Esconderse en el grupo", "txt": "«Lo hicieron todas» es la excusa más vieja del mundo. Si estabas, elegiste. Hacer lo que hace el grupo es una decisión tuya, aunque te la hayan puesto fácil." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "naia", "t": "Van todas. Todas. A una fiesta en casa de una que ni conozco, hasta las dos. No me apetece nada." },
+            { "q": "marcos", "t": "Pues no vayas." },
+            { "q": "naia", "t": "No es tan fácil. Si no voy, el lunes no voy a entender ni una broma. Es como si dejara de existir un fin de semana." },
+            { "q": "raquel", "t": "Fíjate que no has dicho que creas que la fiesta sea buena. Has dicho que no quieres quedarte fuera. Eso no es el rebaño de las trampas: es la manada. Y tira mucho más.", "carta": "manada" },
+            { "q": "elsa", "t": "En el equipo hay una nueva y le hacen el vacío. Yo también. No sé por qué. Lo hacen todas." },
+            { "q": "javi", "t": "«Lo hacen todas». Elsa, estabas ahí. Si estabas, elegiste. Hacer lo que hace el grupo es una decisión tuya aunque te la hayan servido en bandeja.", "carta": "escondite" },
+            { "q": "elsa", "t": "Ya. Me ha salido solo. Y eso es lo que me fastidia." },
+            { "q": "miranda", "t": "Naia, ¿y si vas y dices que te vas a las doce? Así existes el lunes y duermes." },
+            { "q": "naia", "t": "Es que si mi sitio en el grupo depende de ir a cosas que no quiero… entonces el grupo se ha quedado con un trozo de mí a cambio de una silla. Igual la silla no vale eso.", "carta": "nadie" },
+            { "acot": "Aroa levanta la mano como si estuviera en una reunión importante." },
+            { "q": "aroa", "t": "Cuando dije que no quería ver la peli de miedo que veían todas, me miraron raro un rato. Luego dos dijeron que ellas tampoco querían. Ahora somos las tres que no. Es un grupo mejor." },
+            { "q": "naia", "t": "O sea que decir «yo no» también es decir «yo soy». Y a veces aparece gente que también es.", "carta": "decirno" },
+            { "q": "marcos", "t": "Qué profunda te pones un viernes." },
+            { "q": "naia", "t": "Es que si no voy, por lo menos que sea por algo gordo." }
+          ]
+        },
+        {
+          "tipo": "dilema",
+          "situacion": "Eres Naia. Todas tus amigas van a la fiesta y tú no quieres ir. Si no vas, serás la única, y el lunes no entenderás ni una broma. ¿Qué haces?",
+          "opciones": [
+            { "id": "a", "t": "Voy. No me apetece, pero prefiero estar dentro que fuera.", "replica": "Perfectamente humano. Pero acabas de dejar que el grupo decida qué haces un viernes. ¿Cuántos viernes más? ¿Y si el sábado el plan es algo que te parece mal, no solo aburrido? ¿Dónde está la raya?" },
+            { "id": "b", "t": "No voy y les digo la verdad: que no me apetece.", "replica": "Valiente. Ahora bien: ¿y si el lunes de verdad no entiendes nada y te sientes fuera? ¿Aguantas una semana? ¿Un mes? Decir que no cuesta más de un día. ¿Lo has contado bien?" },
+            { "id": "c", "t": "No voy, pero me invento una excusa (que estoy mala, que no me dejan).", "replica": "Has elegido tú y has hecho como que no. Te quedas fuera de la fiesta Y dejas al grupo pensando que irías si pudieras. La próxima vez tendrás que inventarte otra. ¿Cuántas excusas tienes?" },
+            { "id": "d", "t": "Voy un rato y me largo a las doce.", "replica": "El plan de Miranda. Suena a lo mejor de los dos mundos. Pero piensa: ¿has ido porque querías o para que no se note que no querías? ¿Y qué pasa a las doce, cuando todas digan «quédate»?" }
+          ],
+          "giro": {
+            "situacion": "Ahora eres tú (quien seas) y Aroa viene a preguntarte qué hacer: todas sus amigas van a ver una peli de miedo que a ella le da pánico. Si no va, dicen que es una cría. ¿Qué le dices?",
+            "opciones": [
+              { "id": "a", "t": "Que vaya y aguante; que es peor quedarse fuera.", "replica": "Si para Naia elegiste no ir y para Aroa le dices que vaya, fíjate: ¿la libertad es para ti y la manada para tu hermana? Y si para las dos elegiste ir, al menos eres coherente… y se lo acabas de recomendar a una niña de diez años." },
+              { "id": "b", "t": "Que no vaya y lo diga claro: que da miedo y punto.", "replica": "Buen consejo. ¿Lo seguirías tú con tus amigos de catorce? Si para Naia elegiste ir o inventar una excusa, ahora estás pidiendo a Aroa un valor que tú no tuviste." },
+              { "id": "c", "t": "Que diga que no la dejan en casa.", "replica": "Una excusa prestada. Funciona una vez. Y le estás contando a Aroa que la manera de ser libre es mentir. ¿Es eso lo que querías decirle?" },
+              { "id": "d", "t": "Que vaya y se tape los ojos en lo peor.", "replica": "El plan de las doce, versión peli. A lo mejor funciona. Pero Aroa seguirá en la peli que no quería ver, con los ojos tapados, porque todas iban. Dile cómo se llama eso. Ella ya lo sabe." }
+            ]
+          }
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, sábado por la mañana. Naia al final no fue (y escribió a dos amigas por la noche). ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "naia", "t": "No fui. Se lo dije a dos amigas por la noche. Una me ha contestado «yo tampoco quería ir». Dos ya somos un grupo. Pequeño, pero real.", "ok": "decirno", "pista": "¿Qué ha pasado cuando Naia ha dicho no?", "por": "Ha dicho «yo no» y ha aparecido otra que también. Decir no dice quién eres, y a veces alguien se reconoce. Grupo nuevo: dos." },
+            { "q": "elsa", "t": "Hoy en el entrenamiento le he pasado el balón a la nueva. Lo he hecho yo. Sin preguntar a nadie. Nadie ha dicho nada.", "ok": "escondite", "pista": "¿De qué ha salido Elsa al pasar el balón?", "por": "De detrás del grupo. Ayer «lo hacían todas»; hoy lo ha hecho ella. Mismo equipo, misma Elsa, una decisión. No ha pasado nada. Suele ser así." },
+            { "q": "marcos", "t": "En el juego todos mis amigos se han comprado el mismo aspecto para el personaje. Yo también. No me gusta. Pero si no, parezco el raro.", "ok": "nadie", "pista": "¿Qué ha pagado Marcos por no parecer el raro?", "por": "Un asiento en el grupo a cambio de un aspecto que no le gusta. Puede merecer la pena. Pero que sepa lo que ha pagado: eso es lo que dice la carta." },
+            { "q": "javi", "t": "Hoy hay partido de Marcos y Elsa tiene carrera. Vamos primero a lo de Elsa y luego a lo de Marcos. Salimos a las 10.", "ok": "legal", "pista": "¿Esconde algo o es logística?", "por": "Legal. Es logística pura. Los padres también mandan mensajes normales a veces." },
+            { "q": "miranda", "t": "He visto que todas suben el mismo baile esta semana y me he puesto a grabarlo. A la mitad me he preguntado si me gusta. No me gusta. Pero las ganas de subirlo siguen ahí.", "ok": "manada", "pista": "¿Qué tira de Miranda: pensar que es bueno o…?", "por": "La manada. No cree que el baile sea bueno; quiere estar donde están todas. Lo ha visto a la mitad, que es más de lo que ve casi nadie." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Mira, los humanos sois animales de grupo. Siempre lo habéis sido. Lo de «decir no» es muy bonito en una frase, pero quien dice no a la manada acaba solo. Y solo no se vive. Así que ve a la fiesta y deja de darle vueltas. 🐺",
+        "objetivo": "Que acepte que el grupo es una fuerza real y buena en parte (nadie vive solo) y que aun así encuentre dónde está la raya: cuándo el grupo elige por ti algo que no querrías. Que vea la diferencia entre «ir porque me gusta estar con ellas» y «ir porque si no me caigo del grupo». Que piense si hay grupos que valen el precio y otros que no.",
+        "concede": ["Que necesitar al grupo no es debilidad: es ser persona.", "Que decir no tiene un precio real y a veces alto.", "Que a veces lo mejor es ir, y elegir ir es también elegir."],
+        "deja_pensando": "Si en tu grupo nadie pudiera reírse de nadie por decir no, ¿cuántas cosas dejarías de hacer? Esas cosas… ¿las haces tú o las hace el grupo con tus piernas?",
+        "evitar": ["Hablar de acoso con nombres técnicos.", "Decir que los amigos de Naia son malos.", "Dar la respuesta del dilema."]
+      },
+      "papel": "Esta semana apunta en un papel tres cosas que hayas hecho porque las hacía tu grupo (de amigos, del equipo, de casa… ¡de casa también vale!). Al lado de cada una: ¿la habrías hecho sola? ¿Qué pagaste por hacerla? ¿Mereció la pena? Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas el mensaje que mandarías a tu grupo de amigos para decir que no vas a algo que todos hacen, sin excusas y sin perder el sitio. Difícil. Por eso es para los jueces.",
+        "rubrica": { "1": "Dice que no sin inventar excusas.", "2": "Dice que no, es amable y deja claro que sigue siendo del grupo.", "3": "Sincero, con gracia, sin excusas, y los jueces lo mandarían ellos. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "asi",
+      "titulo": "Es que yo soy así",
+      "emoji": "🧬",
+      "teaser": "Marcos pierde y patea una silla: «tengo mucho carácter». Javi dice que es genético. Raquel no puede con el chocolate. Nadie en esta casa ha elegido nada, por lo visto.",
+      "narra": "Domingo noche. Marcos ha perdido al parchís y una silla lo ha pagado. Dice que él es así. Javi dice que eso viene de su padre. Raquel está terminando la tableta de chocolate que había escondido de sí misma. Yo, que llevo meses sin tocar las salchichas que me ponen delante para entrenarme, lo escucho todo con cierta superioridad.",
+      "cartas": [
+        { "id": "excusa", "emo": "🧬", "nom": "El ADN como excusa", "txt": "Puede que hayas nacido con genio, o con hambre de chocolate. Eso te da una cuesta: no te da la caída. «Es genético» cuenta de dónde viene el empujón, no por qué no lo paraste." },
+        { "id": "camarero", "emo": "☕", "nom": "El que hace de sí mismo", "txt": "«El gracioso», «el del carácter», «la que no es de leer»: cuando te pones una etiqueta y actúas según ella, ya no eliges: haces de ti mismo, como un actor. Y el actor puede cambiar de papel." },
+        { "id": "musculo", "emo": "💪", "nom": "La libertad es un músculo", "txt": "Cada vez que eliges algo difícil, la siguiente vez cuesta un poco menos. Cada vez que te dejas llevar, lo mismo. No naces libre: te vas haciendo libre (o no) a base de repeticiones. Como Briska con las salchichas." },
+        { "id": "condena", "emo": "🔓", "nom": "Condenado a elegir", "txt": "No puedes no elegir. Aunque digas «yo soy así», estás eligiendo seguir siéndolo. Da vértigo: no hay nadie a quien echarle la culpa. Es la condena más blanda del mundo y la más seria." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "marcos", "t": "Vale, he pateado la silla. Es que tengo mucho carácter. Yo soy así, no lo puedo evitar." },
+            { "q": "javi", "t": "Eso lo tiene de mi padre. Es genético. Los hombres de mi familia somos de sangre caliente." },
+            { "q": "raquel", "t": "Pues yo no puedo con el chocolate. Lo escondo de mí misma y me encuentro. Soy así." },
+            { "q": "elsa", "t": "A ver, que nacierais con genio o con hambre de chocolate os da una cuesta abajo. No os da la caída. «Es genético» cuenta de dónde viene el empujón, no por qué no lo parasteis.", "carta": "excusa" },
+            { "q": "marcos", "t": "Qué fácil es decirlo cuando no tienes genio." },
+            { "q": "elsa", "t": "Tengo. Lo gasto corriendo." },
+            { "q": "naia", "t": "Lo que pasa es que Marcos ya se ha puesto el cartel de «el del carácter». Y cuando pierde, hace de él. Como el camarero de la cafetería haciendo de camarero. Pero un actor puede cambiar de papel.", "carta": "camarero" },
+            { "q": "miranda", "t": "Yo soy la graciosa y a veces no tengo ganas de ser graciosa y lo soy igual porque es lo que toca. Es agotador, si os digo la verdad." },
+            { "q": "javi", "t": "El del café, por cierto, dice que no elegir también es elegir. Se lo dije a Raquel cuando no elegía peli y no fue bien." },
+            { "q": "aroa", "t": "Briska lleva meses sin comerse la salchicha que le ponen delante en los entrenamientos de perra guía. Al principio temblaba. Ahora ni la mira. ¿Eso es carácter o es que lo ha repetido mil veces?" },
+            { "q": "raquel", "t": "Es un músculo. Cada vez que eliges lo difícil, la siguiente cuesta menos. Cada vez que te dejas llevar, también. Briska no nació libre de las salchichas: se ha hecho libre.", "carta": "musculo" },
+            { "acot": "Gracias, Raquel. La salchicha de esta mañana era de las buenas. Que conste." },
+            { "q": "marcos", "t": "Entonces no puedo decir «yo soy así» y quedarme tranquilo." },
+            { "q": "naia", "t": "Puedes decirlo. Pero diciéndolo estás eligiendo seguir siéndolo. No hay escapatoria: hasta no elegir es elegir. Es una condena bastante blanda, pero es una condena.", "carta": "condena" },
+            { "q": "marcos", "t": "Pues voy a levantar la silla. Lo elijo yo. Que conste también." }
+          ]
+        },
+        {
+          "tipo": "rafaga",
+          "frases": [
+            { "t": "Si naciste con mucho genio, no puedes evitar enfadarte.", "ok": "depende", "por": "El enfado quizá no lo evites; la silla, sí. Nacer con genio te da el empujón. Lo que haces con él es otra cosa, y esa sí es tuya." },
+            { "t": "Decir «yo soy así» es una manera de no elegir.", "ok": "verdad", "por": "Es ponerte un cartel y hacer de él. Cómodo: no hay que decidir nada. Pero el cartel te lo has colgado tú y te lo puedes quitar." },
+            { "t": "Uno nace libre.", "ok": "trola", "por": "Uno nace con cuestas y empujones. Libre se va haciendo cada vez que elige algo cuesta arriba. Briska y la salchicha." },
+            { "t": "Si no eliges nada, al menos no te equivocas.", "ok": "trola", "por": "Si no eliges, eliges que elijan otros (o la costumbre, o la silla). Eso también puede salir mal, y encima sin mérito." },
+            { "t": "Cambiar de carácter es imposible.", "ok": "depende", "por": "Depende de qué llames carácter. Lo que te sale de dentro quizá no cambie mucho; lo que haces con ello cambia a base de repeticiones. Pregunta a cualquiera que haya dejado de patear sillas." }
+          ]
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, el lunes. La silla está bien, gracias por preguntar. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "raquel", "t": "He dado el chocolate a Javi para que lo esconda él. No porque no pueda con él, sino porque sé que mañana a las seis la Raquel de las seis podrá menos que yo ahora. Le estoy echando una mano a esa.", "ok": "musculo", "pista": "¿Qué está entrenando Raquel con ese truco?", "por": "El músculo. Esconderlo es una repetición: hoy cuesta, mañana menos. Y ha dejado de decir «soy así». Progreso en forma de tableta." },
+            { "q": "marcos", "t": "Hoy he perdido otra vez al parchís. He pensado en la silla. Me he ido al baño a respirar. Ha sido horrible y he vuelto. La silla sigue en pie.", "ok": "condena", "pista": "¿Quién ha decidido lo de la silla esta vez?", "por": "Marcos. Sin cartel, sin excusa, sin nadie a quien echar la culpa. Condenado a elegir, ha elegido. Es horrible y es suyo." },
+            { "q": "miranda", "t": "Hoy no tenía ganas de hacer gracias y no las he hecho. Nadie se ha dado cuenta. Pensaba que se derrumbaría la casa.", "ok": "camarero", "pista": "¿De qué papel se ha bajado Miranda?", "por": "Del de «la graciosa». Hacer de uno mismo cansa. Hoy Miranda ha sido Miranda sin hacer de Miranda y la casa sigue en pie. Como la silla." },
+            { "q": "javi", "t": "Mi padre me ha llamado y me ha dicho que él también pateaba sillas. O sea que es cosa de familia. O sea que yo no tengo la culpa de nada.", "ok": "excusa", "pista": "¿De dónde viene el empujón y de dónde la caída?", "por": "El empujón viene de familia, vale. La caída la da cada uno. Javi acaba de usar a su padre como excusa delante de su hijo, que acaba de dejar de patear sillas. Los niños se fijan en estas cosas." },
+            { "q": "elsa", "t": "Mañana 7:00, entrenamiento. Lo pongo aquí para que alguien me despierte si no me despierto.", "ok": "legal", "pista": "¿Esconde algo o es una alarma?", "por": "Legal. Es Elsa pidiendo ayuda para las siete. Aunque, mirándolo bien, también está atándose al mástil. Eso lo vemos en el siguiente marrón." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Seamos serios: nadie elige su carácter. Marcos no eligió tener genio, Raquel no eligió el hambre de chocolate, tú no elegiste nada de lo que eres. Así que lo de la silla no es culpa de nadie. Es como echarle la culpa a la lluvia por mojar. 🧬",
+        "objetivo": "Que separe lo que te viene dado (el empujón) de lo que haces con ello (la caída o no). Que vea que «soy así» es una etiqueta cómoda, y que probar a actuar distinto una vez es lo que la rompe. Que llegue, si puede, a la idea de músculo: cada elección cuenta para la siguiente.",
+        "concede": ["Que no elegimos con qué nacemos y eso pesa de verdad.", "Que hay empujones tan fuertes que casi nadie los para, y hay que tener compasión.", "Que cambiar cuesta y no se hace en un día: Briska tardó meses con la salchicha."],
+        "deja_pensando": "¿Qué cartel te has colgado tú («el de…», «la que no…»)? Si mañana hicieras una cosa en contra del cartel, ¿quién se sorprendería más: los demás o tú?",
+        "evitar": ["Culpabilizar.", "Hablar de genética como ciencia.", "Nombrar a nadie de la cafetería por su nombre."]
+      },
+      "papel": "Escribe en papel tres frases que empiecen por «yo soy así: …» que digas tú o alguien de casa. Debajo de cada una, qué empujón hay detrás (de dónde viene) y una cosa pequeña que podría hacerse distinta la próxima vez. Esta semana prueba una. Apunta qué pasó. Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas el discurso de Marcos a la silla: pidiéndole perdón sin decir ni una vez «es que yo soy así» ni «es genético». Que tenga gracia y que se vea que ha elegido.",
+        "rubrica": { "1": "Pide perdón sin usar las dos excusas.", "2": "Tiene gracia y se ve que la próxima vez hará otra cosa.", "3": "Gracia, una elección clara y una frase que la silla enmarcaría. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "tarta",
+      "titulo": "El plan de la tarta",
+      "emoji": "🍰",
+      "teaser": "Raquel esconde el chocolate de sí misma. Marcos pone un temporizador al juego. Elsa madruga odiando madrugar. ¿Quién es más libre: el que hace lo que le apetece o el que se ata?",
+      "narra": "Sábado, hay tarta de cumpleaños en la nevera para esta noche. Toda la casa lo sabe. Toda la casa pasa por delante de la nevera más veces de lo normal. Marcos ha puesto un temporizador en el juego. Elsa se ha levantado a las siete sin que nadie la despertara, maldiciendo. Aroa ha prometido no abrir el regalo que hay encima del armario. Yo tengo una salchicha delante y no la miro. Llevo meses sin mirarla.",
+      "cartas": [
+        { "id": "ulises", "emo": "⛵", "nom": "El nudo al mástil", "txt": "El marinero del cuento se ató al palo del barco para no tirarse al mar cuando cantaran las sirenas. Atarte cuando estás fuerte para cuando estés débil no es falta de libertad: es usarla por adelantado." },
+        { "id": "dosyo", "emo": "🍬", "nom": "El yo de ahora y el yo de luego", "txt": "El que quiere la tarta ahora y el que quiere no haberla comido luego son los dos tú. Se pelean todo el rato. Ser libre no es que gane siempre el de ahora: es decidir cuál de los dos manda hoy." },
+        { "id": "instinto", "emo": "🐕", "nom": "La salchicha de Briska", "txt": "El instinto no es tu destino. Briska lo tiene todo para comerse la salchicha y no lo hace: ha repetido mil veces que no, hasta que el no le ha salido solo. Si una perra puede con eso, tú puedes con la tarta." },
+        { "id": "quererquerer", "emo": "🎯", "nom": "Querer querer", "txt": "Quieres la tarta. Y quieres no quererla tanto. Ese segundo querer, el que opina sobre tus ganas, es el que más tú es. Los animales tienen ganas; querer querer es cosa de personas." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "javi", "t": "Marcos, ¿qué pita?" },
+            { "q": "marcos", "t": "El temporizador. Lo puse a las cuatro para parar a las cinco. Si no lo pongo, no paro. Me conozco." },
+            { "q": "naia", "t": "O sea, te atas al palo del barco antes de que canten las sirenas. Como el marinero del cuento. Cuando estás fuerte, decides por el Marcos débil de las cinco.", "carta": "ulises" },
+            { "q": "marcos", "t": "El Marcos de las cinco me odia. Pero el de las seis me da las gracias." },
+            { "q": "raquel", "t": "Yo he pasado cuatro veces por delante de la nevera. La tarta es para esta noche. La Raquel de ahora quiere tarta. La Raquel de esta noche quiere tarta entera y sin remordimientos. Las dos soy yo y no se ponen de acuerdo.", "carta": "dosyo" },
+            { "q": "elsa", "t": "Yo me he levantado a las siete sola. Odio levantarme a las siete. Me he levantado igual. No sé si eso es libertad o es ser tonta." },
+            { "q": "miranda", "t": "Es libertad con cara de sueño." },
+            { "acot": "Me ponen la salchicha delante. Es de las buenas. Miro a la pared. Llevo así desde marzo." },
+            { "q": "aroa", "t": "Briska tiene todo lo que hace falta para comerse esa salchicha: hambre, dientes y nadie mirando. Y no se la come. Si el instinto fuera el destino, ya no habría salchicha.", "carta": "instinto" },
+            { "q": "javi", "t": "Es que Briska se está preparando para guiar a alguien que no ve. Un perro guía que se tira a por una salchicha en medio de la calle no vale. Ella no lo sabe, pero cada salchicha que no mira es alguien que algún día cruza bien." },
+            { "q": "aroa", "t": "Yo quiero el regalo de encima del armario. Mucho. Y también quiero no quererlo tanto, porque es para esta noche y no quiero estropearlo." },
+            { "q": "naia", "t": "Ese segundo querer, Aroa, el que opina sobre tus ganas… ese es el más tú de todos. Briska tiene ganas. Querer querer es cosa de personas.", "carta": "quererquerer" },
+            { "q": "raquel", "t": "Pues la Raquel que opina dice que la tarta se abre a las nueve. Lo pongo en el grupo para no poder echarme atrás." },
+            { "q": "marcos", "t": "Mamá, te acabas de atar al mástil." },
+            { "q": "raquel", "t": "Con nudo doble." }
+          ]
+        },
+        {
+          "tipo": "escala",
+          "pregunta": "¿Quién ha decidido aquí, tú o tus ganas?",
+          "extremos": ["0 = mis ganas", "10 = yo"],
+          "pasos": [
+            "Comes un trozo de tarta a las cinco porque te apetece.",
+            "Comes un trozo a las cinco porque has pasado cuatro veces delante y a la quinta ya no has podido.",
+            "No comes porque tu madre está mirando.",
+            "No comes porque has escrito en el grupo «la tarta a las nueve» y te da vergüenza.",
+            "No comes porque has pensado que a las nueve te va a saber mejor, con todos. Y te vas a otra habitación.",
+            "Comes a las nueve y te da igual lo que haya pasado a las cinco."
+          ],
+          "por": "Fíjate: comer y no comer salen a cualquier altura. No es la tarta lo que marca si decides tú: es si hubo un hueco (una pausa, un plan, un nudo) o fue directo de las ganas a la boca. El último paso es la prueba: a las nueve, ¿quién manda? Da igual: ya has decidido."
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, a las 21:03. La tarta ya no existe. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "aroa", "t": "No he abierto el regalo hasta las nueve. Me he pasado la tarde queriendo abrirlo y queriendo no querer abrirlo. Ha ganado el segundo. Por poco.", "ok": "quererquerer", "pista": "¿Qué dos quereres se han peleado en Aroa?", "por": "Querer el regalo y querer no quererlo tanto. El segundo opina sobre el primero. Ha ganado el que más Aroa es. Por poco, dice ella. Cuenta igual." },
+            { "q": "marcos", "t": "He dejado el mando en el cajón de la cocina. Con llave. La llave la tiene papá. El Marcos de mañana a las cinco me va a odiar.", "ok": "ulises", "pista": "¿Qué ha hecho Marcos con el mando y con la llave?", "por": "Atarse al mástil, versión cajón. Ha decidido ahora por el de mañana, que estará débil. Eso es libertad por adelantado, aunque mañana a las cinco no lo parezca." },
+            { "q": "elsa", "t": "Mañana no hay entrenamiento. Voy a dormir hasta que me duela. Lo he decidido yo y lo firmo.", "ok": "legal", "pista": "¿Esconde algo o es Elsa durmiendo?", "por": "Legal. Es Elsa eligiendo dormir. Decidir descansar también es decidir. Y a Elsa le toca." },
+            { "q": "raquel", "t": "La tarta a las nueve. Lo había puesto aquí a las cinco y lo he mirado seis veces. Me ha salvado el mensaje, no yo. ¿O era yo la del mensaje?", "ok": "dosyo", "pista": "¿Cuántas Raqueles hay en este mensaje?", "por": "Dos: la de las cinco, que puso el mensaje, y la de las siete, que lo miraba con hambre. Las dos son ella. Hoy ha mandado la primera. Eso es decidir cuál manda." },
+            { "q": "javi", "t": "Briska ha pasado la prueba de la salchicha delante del entrenador. Dice que en su vida ha visto a un labrador mirar tanto a la pared. Estamos orgullosísimos.", "ok": "instinto", "pista": "¿Qué ha hecho Briska con su instinto?", "por": "Mirar a la pared. El instinto le decía salchicha y ella repitió mil veces que no. El instinto no es el destino: es el empujón. Hoy la pared ha ganado y alguien, algún día, cruzará bien." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Pues yo te digo que el que se ata al mástil es el menos libre de todos. Marcos con llave, Raquel con mensaje, Briska con mil repeticiones… eso son jaulas que uno se construye. El libre de verdad es el que come la tarta cuando le apetece y punto. 🍰",
+        "objetivo": "Que compare dos ideas de libertad: hacer lo que te apetece ahora, o poder decidir qué te apetecerá. Que vea que el que come la tarta a la quinta pasada no ha elegido: ha perdido. Y que el nudo no quita libertad si lo ha hecho uno mismo, con un plan. Si se pasa al otro lado (todo nudos), apretar: ¿y los que se atan por miedo, o porque les ata otro?",
+        "concede": ["Que comerse la tarta cuando apetece a veces es libertad pura y no hay que darle más vueltas.", "Que demasiados nudos pueden ser una jaula, sobre todo si los ata otro.", "Que el yo de ahora también tiene derechos: no todo es para el de luego."],
+        "deja_pensando": "Si pudieras mandar un mensaje al tú de mañana a las cinco, cuando esté débil, ¿qué le dirías? ¿Y por qué crees que te haría caso?",
+        "evitar": ["Nombrar al marinero del cuento por su nombre ni la historia griega.", "Hablar de dietas.", "Sermonear sobre fuerza de voluntad."]
+      },
+      "papel": "Elige una cosa que sabes que la semana que viene te va a costar (madrugar, parar el juego, no mirar el móvil en la cena). Dibuja en papel tu nudo al mástil: qué vas a hacer AHORA, que estás fuerte, para ayudar al tú débil de ese momento. Pruébalo. Al final de la semana apunta si funcionó y quién ganó. Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas la conversación entre tu yo de ahora y tu yo de dentro de tres horas, delante de la tarta. Cada uno con sus razones. Que no gane ninguno a lo tonto.",
+        "rubrica": { "1": "Hay dos voces y las dos quieren algo distinto.", "2": "Las dos tienen razones buenas y la conversación es creíble.", "3": "Razones buenas, gracia, y un final que los jueces no esperaban. Lo ha currado de verdad." }
+      }
+    }
+  ],
+  "ficha": {
+    "titulo": "¿Quién decide por ti?",
+    "idea": "El algoritmo, la pandilla y el hambre de tarta empujan. Pero empujar no es decidir. Entre el empujón y lo que haces hay un hueco diminuto: ahí vives tú. Y cada vez que lo usas, se hace más grande.",
+    "claves": ["⏸️ Entre el empujón y lo que haces hay un hueco: ahí estás tú", "▶️ No elegir también es elegir (que elijan otros)", "🧬 El ADN cuenta el empujón, no la caída", "💪 La libertad es un músculo: cada vez cuesta menos", "⛵ Atarte cuando estás fuerte es libertad por adelantado"],
+    "pregunta_cena": "¿Cuál es la última cosa que hiciste «porque sí» y en realidad fue «porque todos» o «porque sonó»?"
+  }
+}

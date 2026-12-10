@@ -1,0 +1,328 @@
+{
+  "temporada": 6,
+  "titulo": "Las normas de casa",
+  "subtitulo": "Para qué sirven las normas si a veces parecen injustas",
+  "emoji": "🧽",
+  "disfrazado": {
+    "apodo": "El de la venda",
+    "pistas": [
+      "Un señor que reparte tarta en la plaza con los ojos vendados: corta los trozos sin saber cuál le va a tocar a él. Dice que así le salen todos iguales. Aroa dice que así se mancha.",
+      "Pregunta siempre lo mismo: «¿y al que peor le va, cómo le va con esta norma?». Marcos dice que es una pregunta muy pesada porque siempre hay alguien a quien le va peor.",
+      "Dice que lo justo es lo que firmarías sin saber si vas a ser el grande, el pequeño o el que friega.",
+      "No se mete en las fotos. Dice que lo importante es el reparto, no quien lo hace.",
+      "Dice que nacer en una casa o en otra, con un cuerpo o con otro, es suerte, y que una norma buena tiene que acordarse de eso. Elsa dice que entonces las carreras no deberían contar. Él dice que las carreras sí, la vida no."
+    ]
+  },
+  "marrones": [
+    {
+      "id": "friega",
+      "titulo": "¿Por qué friega siempre el mismo?",
+      "emoji": "🧽",
+      "teaser": "Marcos dice que él hace más. Elsa, que ella también. Aroa no llega al armario de arriba. Hay que repartir y nadie quiere cortar la tarta.",
+      "narra": "Lunes, reunión de normas de casa. Es la cuarta reunión de normas de casa este año. Las tres anteriores acabaron en gritos, risas y una lista pegada en la nevera que nadie mira. Yo tengo una norma: donde cae comida, aparezco. La cumplo siempre.",
+      "cartas": [
+        { "id": "igual", "emo": "⚖️", "nom": "Igual no siempre es justo", "txt": "Dar a todos lo mismo parece lo justo hasta que ves que no todos parten del mismo sitio. Aroa no llega al armario de arriba; Elsa entrena a las siete. Lo justo a veces es desigual a propósito." },
+        { "id": "venda", "emo": "🧣", "nom": "La venda", "txt": "Para repartir bien, imagina que no sabes qué trozo te va a tocar: ni si serás el mayor o el pequeño, ni el que llega tarde o el que friega. La norma que elegirías con la venda puesta suele ser la justa." },
+        { "id": "yomas", "emo": "📊", "nom": "Yo hago más", "txt": "Todo el mundo cree que hace más de lo que le toca. Es matemático: si sumas lo que cada uno dice que hace, sale un 250 % de la casa. No es mentira: es que lo tuyo lo ves y lo de los otros no." },
+        { "id": "reparto", "emo": "🍕", "nom": "Quien corta no elige", "txt": "El truco más viejo para repartir sin peleas: uno corta y el otro elige. El que corta se esmera porque no sabe cuál le tocará. Sirve para pizzas, turnos y habitaciones." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "raquel", "t": "Reunión de normas. Punto uno: la cocina. ¿Quién cree que hace más de lo que le toca?" },
+            { "acot": "Siete manos. Ocho si contamos la mía, que no se levanta pero lo piensa." },
+            { "q": "javi", "t": "Pues sumad: si cada uno hace lo que dice, en esta casa se friega el doscientos cincuenta por ciento de los platos. No es que mintáis. Es que lo vuestro lo veis y lo de los otros, no.", "carta": "yomas" },
+            { "q": "marcos", "t": "Yo saco la basura siempre. Y además es lo que más pesa." },
+            { "q": "elsa", "t": "Yo friego tres días y entreno a las siete. No es lo mismo fregar a las nueve de la noche cansada que a las cinco de la tarde." },
+            { "q": "aroa", "t": "Yo no puedo poner la mesa del todo porque los vasos están en el armario de arriba y no llego. Entonces me toca lo de siempre: servilletas." },
+            { "q": "naia", "t": "Entonces «a todos lo mismo» no sirve. Aroa no llega al armario, Elsa llega muerta. Dar lo mismo a gente que no parte del mismo sitio parece justo y no lo es.", "carta": "igual" },
+            { "q": "miranda", "t": "Pues cada uno que diga lo que quiere hacer." },
+            { "q": "marcos", "t": "Yo quiero no hacer nada." },
+            { "q": "raquel", "t": "Propuesta: una persona hace el reparto de la semana, pero no sabe qué turno le tocará a ella. Los demás eligen antes. Así el que reparte se esmera. Quien corta no elige.", "carta": "reparto" },
+            { "q": "marcos", "t": "Eso es una trampa para que reparta bien." },
+            { "q": "raquel", "t": "Exacto." },
+            { "q": "aroa", "t": "El señor de la plaza que reparte tarta con los ojos tapados hace eso. Dice que si no sabes qué trozo te toca, cortas igual para todos. Y se mancha mucho." },
+            { "q": "elsa", "t": "Pues hagamos las normas con la venda puesta: cada uno propone una pensando que no sabe si será el mayor, la pequeña, el que entrena o el que llega tarde. La que eligiríamos a ciegas es la justa.", "carta": "venda" },
+            { "q": "javi", "t": "Me gusta. Marcos, con la venda puesta, ¿sigues queriendo que la basura cuente doble?" },
+            { "q": "marcos", "t": "…Con la venda puesta igual me toca a mí poner servilletas. Vale. Cuenta normal." }
+          ]
+        },
+        {
+          "tipo": "dilema",
+          "situacion": "Hay que repartir los turnos de la cocina entre los cinco hermanos para el mes que viene. Tú propones el sistema. ¿Cuál?",
+          "opciones": [
+            { "id": "a", "t": "A todos exactamente lo mismo: mismos días, mismas cosas. Sin excepciones.", "replica": "Clarísimo y nadie puede quejarse… salvo Aroa, que no llega a los vasos, y Elsa, que friega destrozada a las nueve. «Lo mismo» para gente distinta sale desigual. ¿Es justo porque es igual, o es igual pero no justo?" },
+            { "id": "b", "t": "Según lo que cada uno pueda: más a los mayores y fuertes, menos a Aroa.", "replica": "Suena justo. Ahora dime: ¿quién decide lo que cada uno «puede»? Si lo decides tú, Marcos dirá que él tiene entrenamiento y Miranda que tiene ensayo. En dos semanas todos «pueden» muy poco. ¿Cómo lo mides?" },
+            { "id": "c", "t": "Sorteo cada semana. La suerte es la única que no tiene favoritos.", "replica": "Nadie puede acusar al dado. Pero el dado tampoco sabe que Aroa no llega al armario: la suerte es ciega para lo bueno y para lo malo. Si a Aroa le toca tres semanas seguidas lo más pesado, ¿es justo porque fue el dado?" },
+            { "id": "d", "t": "Uno reparte y los demás eligen antes que él. El que reparte se lleva lo que sobre.", "replica": "El truco de la tarta. Funciona de maravilla para que el que reparte se esmere. Pero fíjate: el que elige primero sigue eligiendo lo mejor. ¿Quién elige primero y por qué? Ahí vuelve el problema." }
+          ],
+          "giro": {
+            "situacion": "Mismo reparto, pero ahora te dicen que, cuando esté decidido, se sorteará quién es cada uno: podrías ser Aroa (no llegas al armario), Elsa (entrenas a las siete), Marcos (el más fuerte) o cualquiera. No sabes quién serás hasta que el sistema esté fijado.",
+            "opciones": [
+              { "id": "a", "t": "Sigo con «a todos lo mismo». Me da igual quién me toque ser.", "replica": "¿Seguro? Si te toca ser Aroa, te pasas el mes con los vasos fuera de tu alcance y la misma cuenta que Marcos. Lo elegiste cuando no eras ella. Ahora podrías serlo. ¿Firmas igual?" },
+              { "id": "b", "t": "Ahora quiero «según lo que cada uno pueda», por si me toca ser el que menos puede.", "replica": "Ajá: con la venda has cambiado de idea. Eso es exactamente para lo que sirve la venda. Pero la pregunta de antes sigue: ¿quién mide lo que cada uno puede? Ahora te importa más que lo midan bien, ¿eh?" },
+              { "id": "c", "t": "Sigo con el sorteo. La suerte es igual para todos, sea quien sea.", "replica": "Igual para todos… pero no tiene en cuenta que no todos parten igual. Si te toca ser Aroa y el dado te manda a los vasos, ¿le dirás al dado que no llegas? Con la venda puesta, mucha gente prefiere un sistema que se acuerde de los que parten peor." },
+              { "id": "d", "t": "Quiero el sistema que deje mejor al que peor le toque, sea quien sea.", "replica": "Esa es la pregunta del señor de la venda: ¿y al que peor le va, cómo le va? Suena bien. Pero cuidado: si solo miras al que peor está, Marcos acaba haciendo todo y dice que eso tampoco es justo. ¿Cómo equilibras? Nadie lo tiene fácil." }
+            ]
+          }
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, el martes. Hay una lista nueva en la nevera. Esta vez alguna carta puede ser de la primera temporada. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "marcos", "t": "He contado: esta semana he sacado la basura 4 veces y Elsa 1. Las 3 veces que la sacó la semana pasada cuando yo estaba de viaje no las cuento porque no las vi.", "ok": "nocuentan", "pista": "Esta carta es de la primera temporada. ¿Qué hace Marcos con lo que no vio?", "por": "«Esas no cuentan», de la temporada de las trampas. Lo que no vio, no cuenta; lo que vio, sí. Así cualquiera hace siempre más. (Las cartas viejas siguen valiendo: eso es lo bueno de un álbum.)" },
+            { "q": "aroa", "t": "Me han cambiado los vasos al armario de abajo. Ahora puedo poner la mesa entera. Ya no quiero servilletas para siempre.", "ok": "igual", "pista": "¿Qué ha cambiado: la norma o el punto de partida?", "por": "El punto de partida. Bajar los vasos es lo que hace que «a todos lo mismo» empiece a ser justo para Aroa. A veces lo justo no es cambiar la norma, sino el armario." },
+            { "q": "elsa", "t": "He hecho yo el reparto de la semana y me ha tocado lo peor. Pero lo he hecho tan parejo que lo peor es casi igual que lo mejor. Estoy rara de orgullo.", "ok": "reparto", "pista": "¿Por qué el reparto de Elsa ha salido tan parejo?", "por": "Porque quien corta no elige. Elsa no sabía qué le tocaría y repartió para no llevarse una paliza. Así se esmera cualquiera. Orgullo merecido." },
+            { "q": "javi", "t": "He vuelto a hacer la lista de la nevera, pero esta vez pensando «¿y si me tocara a mí ser Aroa?». Me ha salido otra lista. No sé si mejor, pero distinta.", "ok": "venda", "pista": "¿Qué se ha puesto Javi para hacer la lista?", "por": "La venda. Hacer la norma sin saber quién serás cambia la norma. Distinta ya es algo. Mejor… lo dirá Aroa." },
+            { "q": "raquel", "t": "Recordatorio: mañana nadie friega porque cenamos fuera. Es el cumpleaños de la abuela.", "ok": "legal", "pista": "¿Esconde algo o es un recordatorio?", "por": "Legal. Es logística y es un cumpleaños. Las normas también descansan." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Lo justo es lo justo: a todos lo mismo. Si Aroa no llega al armario, que crezca. Si Elsa está cansada, que entrene menos. En cuanto empiezas con «según lo que cada uno pueda», todos pueden muy poco y la casa se llena de excusas. 🧽",
+        "objetivo": "Que vea la diferencia entre «igual» y «justo» con ejemplos de casa, y que a la vez tome en serio el peligro de las excusas (el Liante tiene parte de razón). Que use la venda: ¿qué norma elegirías sin saber quién serás? Y que vea que la pregunta «¿cómo le va al que peor le toca?» no es blandura: es la prueba de que la norma vale.",
+        "concede": ["Que «según lo que cada uno pueda» se puede convertir en una fábrica de excusas si nadie mide.", "Que «a todos lo mismo» tiene una ventaja enorme: no hay que discutir quién puede qué.", "Que ninguna norma deja a todos contentos, y eso no es señal de que esté mal."],
+        "deja_pensando": "Si mañana te tocara ser el que peor sale en la lista de la nevera, ¿seguirías defendiéndola? Si la respuesta es no, ¿por qué la defiendes hoy?",
+        "evitar": ["Decir quién hace más en casa de verdad.", "Nombrar al señor de la venda por su nombre.", "Dar una lista hecha."]
+      },
+      "papel": "Haz tu propia lista de la nevera en un papel: reparte los turnos de la cocina entre los cinco para una semana. Pero antes de escribirla, tira un dado para saber quién serás tú esa semana (1 Naia, 2 Marcos, 3 Elsa, 4 Miranda, 5 Aroa, 6 vuelve a tirar) y NO mires el resultado hasta tenerla hecha. Luego mira quién eres y escribe debajo si la firmarías. Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas una norma nueva para esta casa que firmarías con la venda puesta (sin saber quién serás) y por qué el que peor sale con ella sale, aun así, bien.",
+        "rubrica": { "1": "Hay una norma y una razón.", "2": "La norma se ha pensado desde el que peor sale y se ve.", "3": "Norma ingeniosa, pensada a ciegas de verdad, y los jueces la pegarían en la nevera. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "sinnormas",
+      "titulo": "Un fin de semana sin normas",
+      "emoji": "🏴‍☠️",
+      "teaser": "Javi y Raquel proponen un sábado sin ninguna norma. A las once de la mañana, Marcos manda. A las doce, nadie come. A la una, se hace un trato.",
+      "narra": "Sábado, 9:00. Javi y Raquel han anunciado que hoy no hay normas. Ninguna. Nadie manda, nadie recoge, nadie decide. «A ver qué pasa», han dicho, y se han sentado con el café a mirar. Lo que ha pasado cabe en una mañana y es una historia muy antigua. Yo me he comido un calcetín. Sin normas, uno se descontrola.",
+      "cartas": [
+        { "id": "selva", "emo": "🦁", "nom": "Sin normas gana el más fuerte", "txt": "Cuando no hay normas no hay libertad para todos: hay libertad para el que más puede. Los demás se pasan el día defendiéndose. La selva solo es divertida si eres el león." },
+        { "id": "pacto", "emo": "🤝", "nom": "Las normas son un trato", "txt": "Cada uno cede un poco de lo que podría hacer (gritar, coger, mandar) a cambio de que los demás también cedan. No son cadenas: son lo que hace posible vivir siete (más una) sin matarse." },
+        { "id": "firmado", "emo": "✍️", "nom": "Yo no he firmado nada", "txt": "Nadie te preguntó si querías las normas de esta casa. Es verdad. Pero cada día te aprovechas de ellas: nadie te quita la cena, nadie entra en tu cuarto. Si cobras, algo has firmado. ¿Basta eso? Buena pregunta." },
+        { "id": "arbitro", "emo": "🧑‍⚖️", "nom": "Hace falta un árbitro", "txt": "Un trato sin nadie que lo haga cumplir dura hasta que a alguien le conviene romperlo. Por eso hay árbitros, padres y jueces. El problema es quién vigila al árbitro." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "javi", "t": "Hoy no hay normas. Ninguna. Vuestra madre y yo miramos." },
+            { "q": "marcos", "t": "Perfecto. La tele es mía. El sofá entero es mío. Y el paquete de galletas." },
+            { "q": "aroa", "t": "Yo quería ver mi serie." },
+            { "q": "marcos", "t": "No hay normas. Y yo soy más grande." },
+            { "q": "naia", "t": "Ahí lo tenéis: sin normas no hay libertad para todos, hay libertad para Marcos. Los demás nos pasamos la mañana defendiéndonos. La selva solo mola si eres el león.", "carta": "selva" },
+            { "q": "elsa", "t": "Yo me he comido el yogur de Miranda porque podía. Y lo siento, pero estaba ahí." },
+            { "q": "miranda", "t": "Pues yo me he puesto tu sudadera y no me la pienso quitar." },
+            { "acot": "11:40. Nadie ha preparado nada para comer porque preparar comida era una norma. Hay hambre. El león también tiene hambre." },
+            { "q": "marcos", "t": "Vale. Propongo un trato: yo dejo la tele a las doce, Elsa devuelve un yogur, Miranda devuelve la sudadera y alguien hace pasta. Cada uno cede algo y todos comemos.", "carta": "pacto" },
+            { "q": "aroa", "t": "Eso son normas." },
+            { "q": "marcos", "t": "Son normas que hemos elegido nosotros. Que es distinto." },
+            { "q": "naia", "t": "Yo no he firmado nada. Las normas de casa estaban cuando llegué. Nadie me preguntó." },
+            { "q": "raquel", "t": "Cierto. Y hoy, sin ellas, te han quitado la tele a las nueve y cuarto. Cada día que no te quitan la cena ni entran en tu cuarto estás cobrando de las normas. Si cobras, algo has firmado. Si eso basta… no lo sé. Pregúntatelo.", "carta": "firmado" },
+            { "q": "elsa", "t": "Vale, trato hecho. Pero ¿y si Marcos a las doce no suelta la tele? ¿Quién le obliga?" },
+            { "q": "javi", "t": "Ahí está: un trato sin nadie que lo haga cumplir dura hasta que a alguien le conviene romperlo. Por eso existimos vuestra madre y yo. Lo malo es quién nos vigila a nosotros.", "carta": "arbitro" },
+            { "q": "miranda", "t": "Nosotros. Con el móvil. Grabando." },
+            { "q": "marcos", "t": "El de la venda, el de la plaza, siempre pregunta «¿y al que peor le va, cómo le va?». Hoy el que peor iba era Aroa. Y Aroa es la que ha dicho «eso son normas». Pues sí. Eran para ella." }
+          ]
+        },
+        {
+          "tipo": "escala",
+          "pregunta": "¿Cuánto te gusta esta norma?",
+          "extremos": ["0 = es una injusticia", "10 = es perfecta"],
+          "pasos": [
+            "Norma: el último que llega a la mesa recoge. Tú siempre llegas el primero.",
+            "Te cambian el horario del entrenamiento. Ahora llegas el último siempre.",
+            "Te enteras de que la norma la propuso Marcos, que llega siempre primero porque su cuarto está al lado de la cocina.",
+            "Se vota. La norma gana 4 a 3. Tú estabas entre los 3.",
+            "Te dejan reescribirla tú. Pero no sabrás a qué hora llegarás la semana que viene: cambian los horarios por sorteo."
+          ],
+          "por": "Casi todo el mundo empieza alto (le conviene) y se desploma cuando le toca recoger. Luego sube un poco con el voto y vuelve a bajar al saber quién la propuso. El último paso es la venda: la norma que escribas sin saber a qué hora llegarás es la que vale. Fíjate si se parece a la del principio."
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, el sábado por la noche. Las normas han vuelto a las 13:00 y nadie se ha quejado. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "aroa", "t": "Sin normas he visto la tele cero minutos. Con normas, una hora al día. Prefiero las normas. Y eso que yo no las he puesto.", "ok": "selva", "pista": "¿A quién le ha ido mejor sin normas: a la más pequeña o al más grande?", "por": "Al más grande. Sin normas, el león come; los demás esperan. Aroa ha visto la selva desde abajo y prefiere la cena a las nueve." },
+            { "q": "marcos", "t": "Reconozco que a las once y media tenía la tele, el sofá y las galletas, y era el más desgraciado de la casa porque nadie me hablaba y no había comida. Mandar solo es un asco.", "ok": "pacto", "pista": "¿Qué descubrió Marcos cuando lo tenía todo?", "por": "Que lo que gana con el trato (compañía, comida, que no le odien) vale más que lo que cede. Las normas no son cadenas: son lo que le dio de comer a la una." },
+            { "q": "naia", "t": "Sigo pensando que no firmé nada. Pero he hecho la cuenta de lo que cobro de las normas cada día y me ha salido una lista larga. No sé si eso es firmar. Sigo pensando.", "ok": "firmado", "pista": "¿Qué tiene Naia en una mano y qué en la otra?", "por": "En una mano, que nadie le preguntó; en la otra, una lista larga de lo que cobra. Si eso es firmar o no, es una de las preguntas más viejas que hay. Naia sigue pensando, que es lo que toca." },
+            { "q": "elsa", "t": "Mañana entreno a las 8 en vez de a las 7. El entrenador ha cambiado el horario. Lo pongo para que conste.", "ok": "legal", "pista": "¿Esconde algo o es un horario?", "por": "Legal. Es un horario. Las normas de casa seguirán ahí a las ocho." },
+            { "q": "miranda", "t": "Papá ha dicho que a partir de ahora la norma de la tele la vigila él. Yo he preguntado quién vigila que papá la cumpla. Se ha hecho un silencio muy largo.", "ok": "arbitro", "pista": "¿Qué problema ha señalado Miranda?", "por": "Que hace falta un árbitro y que al árbitro también hay que vigilarlo. El silencio largo es la respuesta más honrada que se le puede dar a esa pregunta." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Las normas las ponen los que mandan para seguir mandando. Lo del «trato» es un cuento: a ti nadie te ha preguntado nada. Sin normas, al menos las cosas son claras: cada uno hace lo que puede. Eso sí es libertad. 🏴‍☠️",
+        "objetivo": "Que piense qué pasa de verdad sin normas (lo ha visto: gana el fuerte) y por qué un trato que cede algo da más libertad que la selva. Que se tome en serio «no he firmado nada» y lo pelee: ¿cobrar de las normas es aceptarlas?, ¿qué haría falta para que fuera un trato de verdad (poder cambiarlas, por ejemplo)? Y la pregunta final: quién vigila al árbitro.",
+        "concede": ["Que es verdad que nadie preguntó a los niños, y eso importa.", "Que a veces las normas protegen al que las pone, y hay que mirarlo.", "Que un trato en el que no puedes cambiar nada no es un trato: es una orden con buenas palabras."],
+        "deja_pensando": "Si mañana os dejaran a los cinco escribir todas las normas de casa, sin padres, ¿se parecerían a las de ahora? ¿En qué no? ¿Y por qué crees que esas no están?",
+        "evitar": ["Nombrar libros ni autores antiguos.", "Poner a Javi y Raquel como tiranos ni como santos.", "Resolver «quién vigila al árbitro» (no tiene solución limpia)."]
+      },
+      "papel": "Escribe en papel tres normas de casa que te fastidian. Al lado de cada una: ¿quién gana con ella?, ¿quién perdería si no existiera?, ¿la firmarías con la venda puesta? Si alguna no la firmarías, escribe la que pondrías en su lugar y a quién protege. Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas el trato que firmarían los cinco hermanos para un sábado sin padres: qué cede cada uno, qué gana cada uno y quién hace de árbitro (y quién vigila al árbitro).",
+        "rubrica": { "1": "Hay un trato con cesiones y ganancias.", "2": "El trato es realista para esta casa y resuelve lo del árbitro de algún modo.", "3": "Realista, ingenioso, se acuerda del que peor saldría y resuelve el árbitro con gracia. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "injusta",
+      "titulo": "La norma injusta",
+      "emoji": "📵",
+      "teaser": "Móviles en la caja a las nueve, para todos: Naia (14) y Aroa (10) igual. Naia dice que es injusta. Javi, el que la puso, se la salta en la cena.",
+      "narra": "Miércoles, 20:58. La caja de los móviles está en la entrada. Naia tiene catorce años y la misma hora que Aroa, que tiene diez. Dice que es injusta y lo dice con razones. A las 21:15 Javi, que puso la norma, mira el móvil debajo de la mesa. Lo ven cinco pares de ojos y un hocico.",
+      "cartas": [
+        { "id": "misma", "emo": "📐", "nom": "La misma para todos (¿o no?)", "txt": "Una norma igual para todos es fácil de vigilar y nadie puede decir «a mí me tratan peor». Pero si los que la cumplen son distintos (14 y 10 años), igual trata distinto. La misma pregunta de la cocina, otra vez." },
+        { "id": "reymismo", "emo": "👑", "nom": "El que la pone también la cumple", "txt": "Una norma que el que la pone no cumple deja de ser una norma: es una orden. Cuando Javi mira el móvil en la cena, la norma de la caja pierde la mitad de su fuerza. Los niños lo ven todo." },
+        { "id": "protesta", "emo": "📢", "nom": "Protestar por dentro", "txt": "Hay tres maneras de estar en desacuerdo con una norma: cumplirla y callar, romperla a escondidas, o cumplirla mientras peleas para cambiarla a la cara. Solo la tercera cambia la norma sin romper el trato." },
+        { "id": "motivo", "emo": "🔍", "nom": "Una norma sin motivo es un capricho", "txt": "Toda norma debería poder contestar a «¿por qué?». Si la respuesta es «porque sí» o «porque lo digo yo», no es una norma: es un capricho con uniforme. Preguntar el motivo no es rebelarse: es tomarse la norma en serio." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "naia", "t": "Móviles a las nueve, igual para mí que para Aroa. Yo tengo catorce. Ella, diez. Que la norma sea la misma no quiere decir que nos trate igual.", "carta": "misma" },
+            { "q": "aroa", "t": "A mí me parece bien que sea igual. Así no soy la pequeña." },
+            { "q": "naia", "t": "Ya, pero tus amigas no te escriben a las nueve y media para quedar." },
+            { "q": "javi", "t": "La norma es la norma. A las nueve, caja." },
+            { "q": "elsa", "t": "Vale, pero ¿por qué a las nueve? ¿Por qué no a las nueve y media para los mayores? Una norma tiene que poder contestar a «¿por qué?». Si la respuesta es «porque sí», es un capricho con uniforme.", "carta": "motivo" },
+            { "q": "raquel", "t": "La respuesta es: para dormir, para hablar en la cena y para que no os llegue lo del grupo a las once. Lo de la media hora… se puede hablar." },
+            { "q": "marcos", "t": "Yo lo que hago es dejar el móvil en la caja y quedarme con la tablet. Nadie dijo nada de tablets." },
+            { "q": "miranda", "t": "Eso no es protestar, Marcos, es hacer trampas. Hay tres maneras de no estar de acuerdo: callar y cumplir, romperla a escondidas, o cumplirla mientras peleas para cambiarla a la cara. Solo la tercera la cambia de verdad.", "carta": "protesta" },
+            { "q": "marcos", "t": "La tercera es la más lenta." },
+            { "q": "miranda", "t": "Y la única que no te deja de mentiroso." },
+            { "acot": "21:15. Cena. Javi mira el móvil debajo de la mesa. Lo ven cinco pares de ojos. Y yo, desde abajo, que lo veo todo." },
+            { "q": "aroa", "t": "Papá." },
+            { "q": "javi", "t": "Era del trabajo." },
+            { "q": "naia", "t": "Papá, la norma la pusiste tú. Si tú no la cumples, ya no es una norma, es una orden. Y nosotros notamos la diferencia enseguida.", "carta": "reymismo" },
+            { "q": "javi", "t": "…Tenéis razón. A la caja. El mío también, a partir de hoy. Y Naia: lo de las nueve y media, lo hablamos el sábado con razones. Trae las tuyas." },
+            { "q": "naia", "t": "Las tengo en el móvil. Que está en la caja." }
+          ]
+        },
+        {
+          "tipo": "dilema",
+          "situacion": "Eres Naia. La norma del móvil a las nueve te parece injusta (tienes catorce, Aroa diez). Tus padres la defienden. ¿Qué haces?",
+          "opciones": [
+            { "id": "a", "t": "La cumplo y me callo. Son sus normas y su casa.", "replica": "Pacífico. Pero si una norma te parece injusta y callas, la norma no mejora y tú te vas enfadando por dentro. ¿Cuánto tiempo aguantas? ¿Y si Aroa, el año que viene, tiene el mismo problema y tú no dijiste nada?" },
+            { "id": "b", "t": "La rompo a escondidas: me quedo la tablet, o el móvil viejo.", "replica": "Funciona… hasta que te pillan. Y mientras funciona, cada noche eres un poco más mentirosa en tu propia casa. Además, cuando pidas cambiar la norma con razones, ¿quién te va a creer?" },
+            { "id": "c", "t": "No la cumplo abiertamente: digo que me parece injusta y no la obedezco.", "replica": "Valiente, pero piensa: has roto el trato por tu cuenta. Si cada uno rompe las normas que le parecen injustas, Marcos rompe la de la basura y Aroa la de la ducha. ¿Qué queda del trato? ¿Quién decide qué normas son «lo bastante injustas» para romperse?" },
+            { "id": "d", "t": "La cumplo mientras peleo para cambiarla: razones, propuesta, reunión del sábado.", "replica": "La vía lenta. Y si el sábado dicen que no, ¿qué? ¿Sigues cumpliendo una norma que sigue pareciéndote injusta? ¿Hasta cuándo? Hay un punto en que cumplir y protestar deja de bastar. ¿Dónde está el tuyo?" }
+          ],
+          "giro": {
+            "situacion": "Ahora eres Javi. Pusiste la norma de la caja a las nueve. Te acaban de pillar mirando el móvil debajo de la mesa en la cena. Cinco hijos te miran. ¿Qué haces?",
+            "opciones": [
+              { "id": "a", "t": "Me aplico la norma: mi móvil también a la caja desde hoy.", "replica": "Es lo que hizo Javi, y la norma salió reforzada. Pero fíjate: si como Naia elegiste romperla a escondidas y como Javi exiges cumplirla, pides a los padres una coherencia que tú no tuviste. ¿Vale la norma más cuando la ponen otros?" },
+              { "id": "b", "t": "«Yo soy el adulto; la norma es para vosotros».", "replica": "Entonces no era una norma de casa: era una orden para los niños. Puede que tengas razones (trabajo, por ejemplo). Dilas. Pero sabe que, desde hoy, cada vez que digas «a la caja» cinco personas pensarán en la cena del miércoles." },
+              { "id": "c", "t": "Cambio la norma para todos: a las nueve y media, y yo también la cumplo.", "replica": "Generoso. Pero ¿la cambias porque es mejor o porque te han pillado? Si la cambias por lo segundo, los niños acaban de descubrir que para cambiar una norma hay que pillar al padre. Es un descubrimiento raro, y se les va a quedar." },
+              { "id": "d", "t": "Hago una excepción hoy (era del trabajo) y mañana ya veremos.", "replica": "«Era del trabajo» es la tablet de Marcos para padres. Si tú tienes excepciones, ellos las querrán. Y si antes, como Naia, elegiste cumplir y pelear a la cara, ahora como Javi estás haciendo lo que no querías que te hicieran." }
+            ]
+          }
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, el jueves. Hay una reunión el sábado. Javi lleva el móvil en la caja desde ayer y lo lleva mal. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "naia", "t": "Para el sábado llevo tres razones y una propuesta: 21:30 para los de catorce, 21:00 para los demás, y a cambio los mayores recogemos la cena. Si dicen no, sigo a las nueve. Y vuelvo a pedirlo en enero.", "ok": "protesta", "pista": "¿Qué camino ha elegido Naia de los tres?", "por": "El tercero: cumplir y pelear a la cara, con razones y con algo a cambio. Es el lento. Es el único que cambia la norma sin romper el trato. Y en enero, otra vez." },
+            { "q": "javi", "t": "Llevo 22 horas con el móvil en la caja a las nueve. Es horrible. Ahora entiendo mejor por qué Naia pide media hora. Sigo pensando que la norma es buena, pero la entiendo distinto desde dentro.", "ok": "reymismo", "pista": "¿Qué ha cambiado al cumplir Javi su propia norma?", "por": "La norma ha pasado de orden a norma: el que la puso también la paga. Y, de paso, Javi la entiende desde dentro. Las normas se ven distintas cuando te tocan." },
+            { "q": "marcos", "t": "He preguntado por qué hay que ducharse todos los días y me han dicho «porque sí». He pedido una razón de verdad. Me han dado tres. Vale, me ducho. Pero quería la razón.", "ok": "motivo", "pista": "¿Qué ha pedido Marcos antes de obedecer?", "por": "El motivo. «Porque sí» convierte una norma en capricho; tres razones la devuelven a norma. Marcos se ducha igual, pero ahora sabe por qué. Eso no es rebeldía: es tomársela en serio." },
+            { "q": "aroa", "t": "Yo quiero seguir a las nueve aunque Naia pase a las nueve y media. No porque sea pequeña: porque me gusta leer antes de dormir y con el móvil no leo.", "ok": "legal", "pista": "¿Esconde algo o es Aroa eligiendo?", "por": "Legal: Aroa eligiendo con su propia razón. La misma norma le viene bien a ella y mal a Naia. Ya se ve por dónde va la cosa." },
+            { "q": "elsa", "t": "Me parece bien lo de las dos horas distintas. Pero que conste que la misma norma para todos tenía una ventaja: nadie podía decir que le trataban peor. Ahora lo dirá alguien.", "ok": "misma", "pista": "¿Qué ventaja ve Elsa en la norma igual, aunque apoye el cambio?", "por": "Que la misma para todos es fácil de defender: nadie puede quejarse de trato distinto. Al hacerla distinta, se gana justicia y se pierde esa sencillez. Alguien lo dirá, sí. Probablemente Marcos." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Una norma injusta no se cumple. Punto. Si te parece injusta y la cumples, eres un cobarde; y si la cumples «mientras protestas», eres un cobarde con argumentos. Lo honrado es saltársela. 📵",
+        "objetivo": "Que piense qué pasa si cada uno se salta las normas que le parecen injustas (se acaba el trato) y a la vez que no todo se arregla con paciencia: hay normas que sí habría que desobedecer. Que busque dónde está esa raya (¿cuando daña a alguien?, ¿cuando no hay manera de cambiarla?) y qué diferencia hay entre desobedecer a la cara y a escondidas. Y que mire la trampa del que pone la norma y no la cumple.",
+        "concede": ["Que hay normas tan injustas que cumplirlas es peor que romperlas, y en la historia ha pasado.", "Que la vía lenta a veces no llega y eso quema.", "Que una norma que no se puede discutir ni cambiar no merece el nombre de trato."],
+        "deja_pensando": "¿Qué norma de casa te saltarías a la cara, diciéndolo, y aguantando lo que venga? Si no se te ocurre ninguna… ¿es que las normas son buenas o es que no has mirado bien?",
+        "evitar": ["Animar a saltarse normas de casa.", "Hablar de política.", "Reírse de Javi más de lo que ya se ha reído la familia."]
+      },
+      "papel": "Elige una norma de casa que te parezca injusta (o que le parezca injusta a alguien de casa). Escribe en papel: la norma, su motivo (pregúntalo), a quién beneficia, a quién perjudica, y tu propuesta de cambio con una cosa que ofreces a cambio. Llévala a la próxima cena. Apunta qué pasó. Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas el discurso de Naia para la reunión del sábado: razones de verdad, una propuesta concreta, algo a cambio y sin ni una queja. Que convenza a Javi, que lleva dos días con el móvil en la caja y está sensible.",
+        "rubrica": { "1": "Hay razones y una propuesta.", "2": "Razones buenas, propuesta concreta, algo a cambio y tono sin queja.", "3": "Todo lo anterior, con gracia, y los jueces cambiarían la norma esa misma noche. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "nevera",
+      "titulo": "La nevera de todos",
+      "emoji": "🧊",
+      "teaser": "El último yogur ha desaparecido. También el agua caliente y el wifi a las diez. Miranda confiesa. ¿Y ahora qué: castigo, perdón o las dos cosas?",
+      "narra": "Viernes. El último yogur, el de fresa, ha desaparecido de la nevera. Nadie ha sido. Como nadie fue el que gastó el agua caliente ni el que se bajó cuatro pelis a la vez cuando Elsa tenía una llamada. A las ocho, Miranda confiesa lo del yogur. A las ocho y cinco se abre la discusión más vieja de las casas: ¿y ahora qué le hacemos? Yo tengo opinión, pero me la como.",
+      "cartas": [
+        { "id": "ultimo", "emo": "🥛", "nom": "El último yogur", "txt": "Cuando algo es de todos (la nevera, el agua caliente, el wifi, el planeta), si cada uno coge «solo un poco más» pensando que los demás no lo harán, se acaba para todos. Lo que es de todos solo dura si cada uno se frena un poco." },
+        { "id": "castigo", "emo": "🔨", "nom": "¿Para qué sirve el castigo?", "txt": "Un castigo puede servir para tres cosas: para que no se repita, para arreglar el daño o para que el otro sufra lo mismo que tú. Las dos primeras arreglan algo. La tercera solo iguala el daño. Pregunta siempre para cuál es." },
+        { "id": "segunda", "emo": "🆕", "nom": "Segunda oportunidad", "txt": "Si cada error se paga para siempre, nadie confesaría nunca y nadie cambiaría. La segunda oportunidad no es blandura: es lo que hace posible que alguien diga «fui yo». Pero no es infinita: por eso se llama segunda." },
+        { "id": "guia", "emo": "🦮", "nom": "Las normas de Briska", "txt": "Briska tiene más normas que nadie en casa: ni salchichas, ni correr tras gatos, ni cruzar sin mirar. Y gracias a ellas podrá llevar a alguien por la calle sin que lo atropellen. Hay normas que son cadenas y normas que son alas. Hay que saber cuál es cuál." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "elsa", "t": "El último yogur de fresa. Desaparecido. Y ayer el agua caliente. Y el wifi cuando tenía la llamada. En esta casa hay un fantasma que coge «solo un poco más»." },
+            { "q": "naia", "t": "Es que lo que es de todos no es de nadie. Cada uno piensa «si no lo cojo yo, lo coge otro» y lo coge. Y así el yogur, el agua y el wifi se acaban para todos. Solo dura si cada uno se frena un poco.", "carta": "ultimo" },
+            { "q": "miranda", "t": "…Fui yo. Lo del yogur. Lo del agua también, que me duché media hora porque estaba ensayando una canción. Lo del wifi no, lo juro." },
+            { "q": "marcos", "t": "Castigo. Sin postre una semana." },
+            { "q": "aroa", "t": "¿Para qué? ¿Para que no lo vuelva a hacer, para arreglar el yogur o para que sufra lo que ha sufrido Elsa sin yogur?" },
+            { "q": "raquel", "t": "Esa es la pregunta buena, Aroa. Un castigo sirve para tres cosas distintas: que no se repita, arreglar el daño o devolver el daño. Las dos primeras arreglan algo. La tercera solo lo iguala.", "carta": "castigo" },
+            { "q": "marcos", "t": "La tercera es la que más gusta." },
+            { "q": "javi", "t": "Lo sabemos, Marcos." },
+            { "q": "miranda", "t": "Puedo comprar yogures con mi dinero el sábado. Y ducharme diez minutos. Y pedirle perdón a Elsa, que ya lo hago: perdón, Elsa." },
+            { "q": "elsa", "t": "Perdonada. Pero si vuelve a pasar, yo misma te hago un cartel." },
+            { "q": "naia", "t": "Fijaos: Miranda ha confesado porque sabía que había una segunda oportunidad. Si cada error se pagara para siempre, nadie diría «fui yo» nunca. La segunda no es blandura: es lo que hace que la gente hable.", "carta": "segunda" },
+            { "q": "marcos", "t": "¿Y la tercera y la cuarta?" },
+            { "q": "naia", "t": "Por eso se llama segunda." },
+            { "acot": "La pulga de mi oreja, Bripulgosa, ha cogido «solo un poco más» de mi sangre esta semana. Nadie le ha puesto normas. Se ve." },
+            { "q": "aroa", "t": "Briska tiene más normas que ninguno de nosotros: ni salchichas, ni gatos, ni cruzar sin mirar. Y no es menos libre, es más: podrá llevar a alguien por la ciudad. Hay normas que son cadenas y normas que son alas.", "carta": "guia" },
+            { "q": "javi", "t": "Y el wifi, ¿quién fue?" },
+            { "acot": "Silencio. Javi mira al techo. Era Javi. Lo sé porque estaba a su lado." },
+            { "q": "javi", "t": "Era yo. Cuatro pelis. Yo también quiero mi segunda oportunidad." }
+          ]
+        },
+        {
+          "tipo": "rafaga",
+          "frases": [
+            { "t": "Si algo es de todos, puedes cogerlo cuando quieras.", "ok": "trola", "por": "Si todos lo cogen cuando quieren, se acaba para todos. Lo que es de todos pide que cada uno se frene un poco. El yogur lo sabe." },
+            { "t": "Un castigo es bueno si consigue que no se repita.", "ok": "depende", "por": "Que no se repita está bien. Pero si lo consigue a base de miedo, mañana nadie confiesa nada. Un castigo que mata la confesión arregla hoy y estropea el año." },
+            { "t": "Quien confiesa merece un trato distinto que quien se calla y le pillan.", "ok": "verdad", "por": "Si no, confesar no serviría de nada y nadie lo haría. La segunda oportunidad es, en parte, un premio a decir la verdad." },
+            { "t": "Las segundas oportunidades deben ser infinitas: todo el mundo puede cambiar.", "ok": "trola", "por": "Todo el mundo puede cambiar, pero si la oportunidad es infinita no hay razón para cambiar ahora. Por eso se llama segunda. La tercera ya se discute." },
+            { "t": "Cuantas más normas, menos libertad.", "ok": "depende", "por": "Depende de qué normas. Las de Briska son muchísimas y la hacen capaz de llevar a alguien por la calle. Hay normas que encadenan y normas que son alas. Mirar cuál es cuál es la cosa." }
+          ]
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, el sábado. Hay yogures nuevos de fresa (los ha comprado Miranda). Puedes usar cartas de toda la temporada. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "miranda", "t": "He comprado seis yogures de fresa con mi dinero. He puesto uno con el nombre de Elsa. Y me he duchado en nueve minutos. Lo he cronometrado.", "ok": "castigo", "pista": "¿Para cuál de las tres cosas ha servido lo que ha hecho Miranda?", "por": "Para arreglar el daño (yogures) y para que no se repita (nueve minutos). La tercera, hacerla sufrir, no ha hecho falta. Dos de tres arreglan algo; la tercera solo igualaba." },
+            { "q": "javi", "t": "He puesto un límite al wifi de las pelis para que no coma lo de los demás. El primero que ha chocado con el límite he sido yo. Lo dejo igual.", "ok": "ultimo", "pista": "¿Qué ha hecho Javi con lo que es de todos?", "por": "Frenarse un poco para que dure para todos. Lo de que el primero en chocar haya sido él es justicia poética. Y es la carta de la temporada pasada, el que pone la norma la cumple, de regalo." },
+            { "q": "marcos", "t": "Aroa ha roto mi taza y me ha pedido perdón. Le he dicho que la próxima vez le rompo yo una. Luego me he acordado de las tres cosas y he pensado que eso era la tercera. Le he dicho que me ayude a pegarla.", "ok": "segunda", "pista": "¿Qué le ha dado Marcos a Aroa al cambiar de idea?", "por": "Una segunda oportunidad en vez de un daño igual. Pegar la taza arregla algo; romper otra solo iguala. Marcos ha cambiado de idea en mitad de la frase, que es lo más difícil." },
+            { "q": "elsa", "t": "Briska ha pasado hoy la prueba de cruzar con semáforo. Ha esperado al verde con un gato en la otra acera. El entrenador ha dicho «esta perra va a cambiar la vida de alguien».", "ok": "guia", "pista": "¿Las normas de Briska son cadenas o…?", "por": "Alas. Cada norma que cumple es un trozo de la libertad de alguien que aún no conoce. Hay normas así. Hay que saber verlas." },
+            { "q": "aroa", "t": "Yogur de fresa a las cinco. El mío tiene mi nombre. El de Elsa tiene el de Elsa. Esto es civilización.", "ok": "legal", "pista": "¿Esconde algo o es yogur?", "por": "Legal. Es yogur con nombre. A veces la civilización es exactamente eso." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Perdonar es de pardillos. Si Miranda se come el yogur y no pasa nada, mañana se come dos. Lo único que funciona es que duela. Que se quede sin postre una semana y así no lo repite. Lo de la segunda oportunidad es para los que no tienen hermanos. 🔨",
+        "objetivo": "Que piense para qué sirve un castigo (las tres cosas) y qué pasa con la confesión si castigar es lo único que hay. Que vea que la segunda oportunidad no es «no pasa nada»: Miranda compró yogures y cronometró la ducha. Y que distinga normas que encadenan de normas que son alas, con Briska de ejemplo. Si se pasa al perdón total, apretar: ¿y la quinta vez?",
+        "concede": ["Que un castigo que no se siente no cambia nada, y hay que reconocerlo.", "Que hay gente que abusa de las segundas oportunidades, y la tercera ya es otra conversación.", "Que la rabia del que se queda sin yogur es legítima aunque no sea una razón para castigar."],
+        "deja_pensando": "La última vez que castigaron a alguien en casa (o a ti), ¿para cuál de las tres cosas fue? ¿Y funcionó para esa?",
+        "evitar": ["Hablar de castigos reales de casa con detalle.", "Decir que castigar es siempre malo o siempre bueno.", "Hacer sentir mal a Miranda, que ya ha comprado yogures."]
+      },
+      "papel": "Escribe en papel tres cosas de casa que sean «de todos» (nevera, wifi, agua caliente, el mando, el baño por la mañana…). Para cada una: ¿qué pasa si cada uno coge «solo un poco más»? ¿Qué norma pequeña haría que durara para todos? Y debajo: una norma de Briska que sea un ala y una norma tuya que creas que es una cadena. Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas qué debería pasar (y qué no) la próxima vez que desaparezca el último yogur, pensando en las tres cosas para las que sirve un castigo y en que la persona confiese. Que lo pueda firmar toda la familia.",
+        "rubrica": { "1": "Propone algo y se ve para qué sirve.", "2": "Distingue arreglar de igualar el daño y cuida que la gente siga confesando.", "3": "Todo eso, con gracia, pensado desde el que se quedó sin yogur y desde el que lo cogió. Lo ha currado de verdad." }
+      }
+    }
+  ],
+  "ficha": {
+    "titulo": "Las normas de casa",
+    "idea": "Una norma es justa si la firmarías sin saber si te toca ser el grande, el pequeño o el que friega. Y las normas no son cadenas: son el trato que hace posible vivir siete (más una) sin matarse. Algunas, además, son alas.",
+    "claves": ["🧣 La norma buena es la que firmarías con la venda puesta", "🦁 Sin normas no hay libertad: hay un león", "👑 El que la pone también la cumple", "📢 Protestar por dentro: cumplir mientras la cambias a la cara", "🦮 Hay normas que son cadenas y normas que son alas"],
+    "pregunta_cena": "Si pudieras cambiar una norma de casa pero tuvieras que tragártela sin saber quién vas a ser mañana, ¿cuál cambiarías? ¿Y cuál no tocarías ni de broma?"
+  }
+}

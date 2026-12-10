@@ -1,0 +1,306 @@
+{
+  "temporada": 3,
+  "titulo": "¿Y si nada es real?",
+  "subtitulo": "Cómo sabes que no estás soñando (y qué sabes de verdad)",
+  "emoji": "💤",
+  "disfrazado": {
+    "apodo": "El que dudaba hasta de su sombra",
+    "pistas": [
+      "Un señor que se queda en la cama hasta mediodía pensando. Dice que así se le ocurren las cosas. Raquel dice que eso tiene otro nombre.",
+      "Una vez decidió dudar de absolutamente todo, hasta de sus manos, para ver qué quedaba en pie. Por lo visto quedó algo. Pequeño, pero algo.",
+      "Hace listas de las cosas de las que puede estar seguro al cien por cien. Le salen cortísimas. Marcos le preguntó si estaba seguro de la lista.",
+      "Le encantan las estufas. En invierno no se separa de una y dice que ahí, calentito, es donde mejor se duda.",
+      "No se fía de sus ojos ni para cruzar la calle. Dice que los ojos le han engañado antes y que quien te engaña una vez puede engañarte siempre. Cruza igual, eso sí."
+    ]
+  },
+  "marrones": [
+    {
+      "id": "sueno",
+      "titulo": "Naia se despierta dos veces",
+      "emoji": "💤",
+      "teaser": "Naia sueña que se despierta, baja a desayunar y Briska le habla. Luego se despierta otra vez. ¿Y ahora?",
+      "narra": "Lunes, 7:40. Naia baja a la cocina con cara de haber visto algo. Dice que ha soñado que se despertaba, bajaba a la cocina y yo le decía «buenos días». Y que luego se ha despertado de verdad. Yo no he dicho nada. Que conste.",
+      "cartas": [
+        { "id": "pellizco", "emo": "🤏", "nom": "El pellizco no sirve", "txt": "«Si me pellizco y duele, es real». Pero en los sueños también duele, también se tiene miedo y también se tiene hambre. Todo lo que probarías desde dentro del sueño es parte del sueño." },
+        { "id": "sueno", "emo": "💤", "nom": "El sueño dentro del sueño", "txt": "Si una vez soñaste que te despertabas, ya sabes que «despertar» no demuestra nada. No hay una prueba definitiva desde dentro. Da un poco de vértigo. Es normal." },
+        { "id": "yopienso", "emo": "💡", "nom": "Algo hay seguro", "txt": "Aunque todo fuera un sueño, alguien lo está soñando. Si te preguntas si existes, hay por lo menos alguien preguntándoselo. Es poquísimo… pero es un suelo donde pisar." },
+        { "id": "dalomismo", "emo": "🤷", "nom": "¿Y qué cambia?", "txt": "Si el sueño es tan perfecto que nunca se descubre, por dentro es igual que la vida: hay que desayunar, hay que querer a la gente y Briska sigue teniendo hambre. ¿Cambia algo saberlo? Piénsalo antes de decir que no." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "naia", "t": "He soñado que me despertaba, bajaba aquí y Briska me decía «buenos días, Naia». Y luego me he despertado de verdad. Creo." },
+            { "q": "marcos", "t": "Pellízcate. Si duele, estás despierta." },
+            { "q": "naia", "t": "En el sueño también me he pellizcado. Y me ha dolido. Y me he comido una tostada y sabía a tostada. Todo lo que puedo probar desde dentro… está dentro.", "carta": "pellizco" },
+            { "q": "elsa", "t": "Pues te has despertado, ¿no? Ya está." },
+            { "q": "naia", "t": "Ya me desperté una vez y era mentira. ¿Cómo sé que esta es la buena? Igual dentro de un rato me despierto otra vez y vosotros erais la tostada.", "carta": "sueno" },
+            { "acot": "Aroa deja de masticar y mira sus cereales con desconfianza." },
+            { "q": "raquel", "t": "Naia, cariño, son las ocho menos veinte." },
+            { "q": "javi", "t": "A ver, hay una cosa segura: si te lo estás preguntando, hay alguien preguntándoselo. Aunque todo fuera un sueño, alguien lo sueña. Ese alguien eres tú. Lo demás, lo discutimos.", "carta": "yopienso" },
+            { "q": "miranda", "t": "Qué poquito es eso para empezar el lunes, papá." },
+            { "q": "javi", "t": "Es poquito, pero es seguro. Es más de lo que tiene mucha gente." },
+            { "q": "aroa", "t": "Pues si es un sueño, es un sueño donde hay que ir a desayunar igual y donde Briska quiere mi tostada igual. ¿Qué cambia? Yo voy a seguir.", "carta": "dalomismo" },
+            { "q": "naia", "t": "El señor de la plaza, el que se queda en la cama hasta mediodía, me dijo una vez que dudar es un trabajo. Hoy lo entiendo. Dame una tostada, por si acaso es real." }
+          ]
+        },
+        {
+          "tipo": "rafaga",
+          "frases": [
+            { "t": "Si te duele, es que es real.", "ok": "trola", "por": "En los sueños también duele, también se llora y también se pasa miedo. Lo que sientes desde dentro no te saca fuera." },
+            { "t": "Hay una manera segura de saber que no estás soñando.", "ok": "trola", "por": "Nadie la ha encontrado. Cada prueba que se te ocurra se puede soñar. Lo bueno: que no la haya no quiere decir que estés soñando. Solo que no puedes demostrarlo." },
+            { "t": "Aunque todo fuera un sueño, hay alguien soñándolo.", "ok": "verdad", "por": "Es lo único que no se puede dudar sin que se caiga la duda misma: para dudar hace falta alguien que dude. Pequeño, pero firme." },
+            { "t": "Si todo fuera un sueño perfecto, no cambiaría nada en tu vida.", "ok": "depende", "por": "Por dentro todo seguiría igual. Pero si de verdad lo creyeras, ¿cuidarías igual a tu hermana? ¿Te esforzarías? Lo que crees sobre lo real cambia cómo vives en ello." },
+            { "t": "Que no puedas demostrar algo quiere decir que es falso.", "ok": "trola", "por": "No puedes demostrar que no sueñas y aquí estás, desayunando. No poder demostrar algo solo quiere decir eso: que no puedes demostrarlo." }
+          ]
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, ese lunes. Todo el mundo ha dormido raro. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "miranda", "t": "He soñado que subía un vídeo y tenía un millón de visitas. Me he despertado y he mirado el móvil. Nada. ¿Y si lo del millón era lo real y esto es el sueño?", "ok": "sueno", "pista": "¿Qué pasa cuando despertar no demuestra nada?", "por": "Si una vez soñaste que despertabas, ninguna despertada es prueba. Vértigo, ¿eh? Ahora bien: el millón de visitas sigue sin estar." },
+            { "q": "marcos", "t": "Me he dado un golpe con la puerta para comprobar que estaba despierto. Ha dolido mucho. Estoy despierto.", "ok": "pellizco", "pista": "¿Dónde ha hecho la prueba: dentro o fuera?", "por": "La prueba del golpe se hace desde dentro. Y dentro de un sueño también duele. Lo único que ha demostrado Marcos es que la puerta es dura." },
+            { "q": "elsa", "t": "Me da igual si es un sueño: hoy tengo entrenamiento a las 6 y las agujetas de mañana serán reales o soñadas, pero serán.", "ok": "dalomismo", "pista": "¿Qué carta decía «¿y qué cambia?»?", "por": "Si no hay manera de ver la diferencia, hay que vivir igual. Elsa ya está en modo «¿y qué cambia?». Las agujetas, por si acaso, también." },
+            { "q": "raquel", "t": "Esta mañana no sabía ni qué día era ni si había puesto la lavadora. Pero sí sabía una cosa: que estaba yo ahí, hecha un lío. Eso nadie me lo quita.", "ok": "yopienso", "pista": "¿Qué es lo único que Raquel tiene seguro?", "por": "Que hay alguien ahí haciéndose un lío. Es el suelo mínimo. La lavadora, por cierto, no estaba puesta." },
+            { "q": "javi", "t": "Para quien lo pregunte: las tostadas de hoy eran de pan de verdad. Las de ayer, de pan de molde. Fin del informe.", "ok": "legal", "pista": "¿Esconde algo o es solo pan?", "por": "Legal. Es solo pan. No todo es un acertijo, aunque hoy lo parezca." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Te voy a ahorrar tiempo: no puedes demostrar que no estás soñando. Ninguna prueba vale. Así que lo lógico es que esto sea un sueño y que te dé igual todo. ¿Para qué vas a hacer nada? 💤",
+        "objetivo": "Que separe dos cosas: «no puedo demostrar que no sueño» (cierto) y «entonces sueño» (no se sigue). Y que piense si saber que algo es un sueño cambiaría cómo vive. Si dice que no cambia nada, preguntar por la gente a la que quiere. Si dice que sí, preguntarle qué haría distinto exactamente.",
+        "concede": ["Que no hay prueba definitiva y que eso da vértigo de verdad.", "Que hay un suelo mínimo: alguien está pensando esto.", "Que vivir como si fuera real es lo razonable aunque no se pueda demostrar."],
+        "deja_pensando": "Si te aseguraran que todo esto es un sueño muy largo que termina a los 90 años… ¿cambiarías algo de lo que vas a hacer mañana? ¿Qué?",
+        "evitar": ["Nombrar pelis de simulaciones.", "Asustar a Aroa.", "Hacer que parezca que dudar es tontería o que creer es tontería."]
+      },
+      "papel": "Esta semana, cuando te despiertes, apunta en un papel durante tres días: ¿qué has soñado?, ¿en qué momento del sueño «notaste» que era un sueño (si lo notaste)? Y debajo: ¿se te ocurre alguna prueba para saber que ahora estás despierto que no se pueda soñar? Inténtalo y escribe por qué falla (o no). Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas la prueba más ingeniosa que se te ocurra para saber si estás soñando. Después, una línea en la que el Liante te la desmonta.",
+        "rubrica": { "1": "Hay una prueba y se entiende.", "2": "La prueba es ingeniosa y la réplica la desmonta de verdad.", "3": "Prueba original, réplica afilada y una última frase que deja al lector sin saber qué pensar. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "palo",
+      "titulo": "El palo doblado",
+      "emoji": "🥤",
+      "teaser": "La pajita de Aroa se dobla en el vaso. El filtro de Miranda le cambia la cara. Y un perro que dice «mamá» en un vídeo.",
+      "narra": "Merienda. Aroa mira su pajita con cara de traición: dentro del agua está doblada y fuera está recta. Miranda se hace una foto con un filtro y le sale otra Miranda. Y Marcos jura que ha visto un perro hablar. Yo, por si acaso, me callo.",
+      "cartas": [
+        { "id": "sentidos", "emo": "👁️", "nom": "Los ojos cuentan trolas", "txt": "Ves la pajita doblada y está recta. Tus ojos no mienten a propósito: te cuentan lo que les llega, y lo que les llega ya viene torcido. Por eso mirar no basta: hay que mirar y pensar." },
+        { "id": "filtro", "emo": "📸", "nom": "El filtro", "txt": "Casi todo lo que ves en una pantalla ya viene retocado, recortado o elegido por alguien. No hace falta que sea mentira: basta con que esté editado para que no sea toda la verdad." },
+        { "id": "dosrelojes", "emo": "⏰", "nom": "Dos relojes", "txt": "Cuando dos fuentes dicen cosas distintas, no puedes saber cuál es la buena mirándolas a ellas: hace falta una tercera cosa. Un tercer reloj, el original del vídeo, alguien que estaba." },
+        { "id": "juntos", "emo": "🤝", "nom": "Mirar juntos", "txt": "Lo real es lo que se resiste: lo que sigue ahí cuando lo tocas, cuando lo miras desde otro lado y cuando lo miran otros. Lo que solo ves tú y solo una vez, apúntalo con lápiz." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "aroa", "t": "¡La pajita se ha roto! Mirad, dentro del agua está doblada." },
+            { "q": "elsa", "t": "Sácala." },
+            { "q": "aroa", "t": "…Está recta. ¡Pero yo la he visto doblada! ¿Mis ojos me mienten?" },
+            { "q": "javi", "t": "No te mienten: te cuentan lo que les llega. Y la luz, al pasar por el agua, se tuerce. Tus ojos son honrados; lo que reciben ya viene torcido. Por eso mirar no basta.", "carta": "sentidos" },
+            { "q": "miranda", "t": "Mirad esta foto con el filtro nuevo. Soy yo, pero mejor." },
+            { "q": "naia", "t": "Eres tú con la nariz de otra y la piel de un melocotón. Todo lo que ves en una pantalla viene así, retocado o elegido por alguien. No es mentira: es que no es todo.", "carta": "filtro" },
+            { "q": "miranda", "t": "Pues yo me quedo con el melocotón." },
+            { "q": "marcos", "t": "Cambiando de perros: he visto un vídeo de un perro que dice «mamá». Clarísimo. Cuatro millones de visitas." },
+            { "q": "elsa", "t": "Yo he visto el mismo vídeo y para mí dice «maaau». Dos personas, dos versiones. ¿Cómo sabemos cuál es la buena?" },
+            { "q": "raquel", "t": "Mirándoos a vosotros, no. Hace falta una tercera cosa: el vídeo original entero, el dueño, alguien que estuviera. Cuando dos relojes dan horas distintas, no preguntes a los relojes.", "carta": "dosrelojes" },
+            { "acot": "Me miran todos. Yo miro la tostada de Aroa. No pienso decir ni mu. Ni mamá." },
+            { "q": "javi", "t": "Lo real es lo que aguanta: lo que sigue ahí cuando lo tocas, cuando lo miras desde otro lado y cuando lo miran otros. La pajita aguanta: recta para todos, fuera del agua. El perro… veremos.", "carta": "juntos" },
+            { "q": "aroa", "t": "Briska, di mamá." },
+            { "acot": "No." }
+          ]
+        },
+        {
+          "tipo": "escala",
+          "pregunta": "¿Cuánto te crees que el perro del vídeo dice «mamá»?",
+          "extremos": ["0 = ni de broma", "10 = lo dice clarísimo"],
+          "pasos": [
+            "Un vídeo de 8 segundos en redes. Un perro mira a cámara y suelta algo que suena a «mamá».",
+            "Tiene 4 millones de visitas y mil comentarios que dicen «yo también lo he oído».",
+            "Miranda dice que lo ha visto en tres cuentas distintas. Marcos, en cinco.",
+            "Elsa encuentra el vídeo original: dura 40 segundos. El dueño dice «mamá» tres veces antes y el perro, al final, aúlla parecido.",
+            "Briska os mira fijamente, abre la boca… y bosteza."
+          ],
+          "por": "Mira la curva: ¿subiste con los millones de visitas? Eso era el rebaño de la primera temporada vestido de perro. ¿Bajaste con el vídeo entero? Eso es el tercer reloj: la fuente original. Lo real aguanta cuando lo miras entero y desde otro lado."
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, esa misma tarde. Todos han visto algo rarísimo hoy. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "elsa", "t": "Mi reloj dice que he corrido 5,2 km y el de mi amiga, que hemos hecho 4,8. Hemos corrido juntas. Mañana lo medimos con el coche de su madre.", "ok": "dosrelojes", "pista": "¿Qué hace Elsa cuando dos fuentes no coinciden?", "por": "Dos relojes, dos distancias. Elsa no discute con los relojes: busca el tercero. Mañana, el coche." },
+            { "q": "naia", "t": "La luna se veía ENORME al salir y luego, arriba, normal. Es la misma luna. Mis ojos me han hecho una jugada.", "ok": "sentidos", "pista": "¿Qué ha cambiado: la luna o lo que ven los ojos?", "por": "La luna no cambia de tamaño en una hora. Los ojos te cuentan lo que les llega, y cerca del horizonte les llega raro. Honrados, pero liables." },
+            { "q": "javi", "t": "El vídeo de la casita en el campo que nos enseñaron tenía sol, flores y un gato. Hemos ido hoy. Hay niebla, barro y el gato era del vecino. Pero la casa existe, eso sí.", "ok": "filtro", "pista": "¿Era mentira el vídeo o le faltaba algo?", "por": "El vídeo no mentía: la casa existe. Solo estaba editado: el sol, el gato, el ángulo. Un filtro no es una trola; es media verdad bien peinada." },
+            { "q": "aroa", "t": "He visto una sombra en el pasillo y nadie más la ha visto. Lo he apuntado con lápiz, como dice la carta. Pero con lápiz gordo.", "ok": "juntos", "pista": "¿Lo que solo ves tú y una vez, cómo se apunta?", "por": "Con lápiz. Lo que solo ves tú y una sola vez puede ser real, pero aún no aguanta: nadie más lo ha mirado. Mañana, a ver si la sombra repite." },
+            { "q": "raquel", "t": "La pajita de Aroa se ha roto de verdad esta vez. La ha mordido Briska.", "ok": "legal", "pista": "¿Esconde algo o es solo una pajita?", "por": "Legal. Esta vez está rota de verdad: la hemos tocado todos y sigue rota desde cualquier ángulo. Aguanta. Lo siento, Aroa." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Entonces, si los ojos te engañan con una pajita, te engañan con todo. No puedes fiarte de nada de lo que ves. Y si no te puedes fiar de lo que ves, de lo que oyes tampoco. Vives a ciegas, chaval. 👁️",
+        "objetivo": "Que vea que los sentidos fallan de maneras conocidas (y por eso se pueden corregir), y que «fallan a veces» no es «no sirven nunca». Que llegue a los trucos para corregir: mirar desde otro lado, tocar, preguntar a otros, buscar la fuente original. Que se dé cuenta de que fue precisamente mirando (fuera del agua) como se descubrió la trola de la pajita.",
+        "concede": ["Que los ojos se equivocan más de lo que creemos.", "Que las pantallas vienen editadas casi siempre y es difícil saber cuánto.", "Que hay cosas que solo ves tú y pueden ser reales igual."],
+        "deja_pensando": "Si los ojos te engañaron con la pajita y lo descubriste con los ojos… ¿quién te ha salvado: los ojos o lo que hiciste con ellos?",
+        "evitar": ["Hablar de física de la luz más de una frase.", "Decir que las redes son malas.", "Cerrar con una regla."]
+      },
+      "papel": "Haz la prueba de la pajita en casa y dibújala en papel: cómo se ve dentro del agua y cómo es de verdad. Luego busca otra cosa esta semana en la que lo que viste y lo que era no coincidieran (una foto con filtro, un vídeo cortado, una sombra, una luna gorda). Escribe qué tercera cosa usaste (o podrías usar) para saber la verdad. Foto.",
+      "lia_jueces": {
+        "consigna": "Describe en 3–5 líneas un vídeo falso que podría colar en esta familia (¡sin hacerlo!): qué mostraría, cómo lo editarías y qué sería lo único que lo delataría. Que los jueces vean que sabes por dónde entra la trola.",
+        "rubrica": { "1": "Hay un vídeo y una manera de editarlo.", "2": "El truco es creíble y la pista que lo delata está bien pensada.", "3": "Truco fino, pista que solo vería alguien que mira dos veces, y gracia. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "cueva",
+      "titulo": "La tele de la cueva",
+      "emoji": "🕯️",
+      "teaser": "Un fin de semana de lluvia, sombras en la pared, una vida de influencer y una pareja que se conoció sin verse la cara.",
+      "narra": "Sábado de diluvio. Llevamos ocho horas dentro de casa. Aroa hace sombras con una linterna en la pared del salón. Miranda ve vídeos de una chica que vive en una casa con piscina y desayuna frutas de colores. Marcos lleva tres horas en un bosque que no existe. Javi y Raquel recuerdan cuándo se conocieron. Nadie mira por la ventana.",
+      "cartas": [
+        { "id": "sombras", "emo": "🕯️", "nom": "Las sombras de la pared", "txt": "Si solo ves sombras, las sombras te parecen el mundo. Lo que te enseñan (una pantalla, un grupo, una casa) no es todo lo que hay: es lo que la luz de ese sitio deja ver." },
+        { "id": "salir", "emo": "🚪", "nom": "Salir a la luz pica", "txt": "El que sale de la cueva y ve el sol se queda ciego un rato, y cuando vuelve a contarlo nadie le cree. Enterarse de cómo son las cosas de verdad no siempre es agradable. Por eso mucha gente prefiere la pared." },
+        { "id": "chat", "emo": "💬", "nom": "El Javi del chat", "txt": "Puedes conocer de verdad a alguien a través de una pantalla… y a la vez conocer solo una parte. Lo que ves en una pantalla no es falso: es incompleto. Lo listo es saber qué falta." },
+        { "id": "mapa", "emo": "🗺️", "nom": "El mapa no es el campo", "txt": "Conocer un sitio por el juego, por el vídeo o por el mapa es conocer el mapa. El campo tiene barro, frío y olores que ningún mapa trae. Y lo que no está en el mapa también existe." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "aroa", "t": "Mirad: un conejo. Y ahora un lobo. Y ahora… Briska. Si no supierais lo que es una mano, pensaríais que en la pared hay un zoo." },
+            { "q": "naia", "t": "Es que si solo pudieras ver la pared, la pared sería el mundo. Y te parecería normal. Como Miranda con sus vídeos de la chica de la piscina.", "carta": "sombras" },
+            { "q": "miranda", "t": "Oye, que esa chica existe. Vive así. Desayuna frutas de colores y tiene un perro que no se mueve." },
+            { "q": "marcos", "t": "Desayuna frutas de colores durante los veinte segundos que graba. Las otras 23 horas y 59 minutos no las ves. Tú ves su pared." },
+            { "q": "miranda", "t": "Vale, pero es que si me cuentas que la chica luego friega y tiene granos, me quitas la ilusión. Prefiero no saberlo." },
+            { "q": "raquel", "t": "Eso es lo más sincero que se ha dicho hoy aquí. Salir a la luz pica. El que se entera de cómo son las cosas de verdad se queda un rato deslumbrado, y cuando vuelve a contarlo, nadie le cree. Por eso mucha gente se queda mirando la pared.", "carta": "salir" },
+            { "q": "javi", "t": "Nosotros nos conocimos por un chat. Durante meses, Raquel para mí fue letras en una pantalla. Y la conocía de verdad. Pero no sabía que roncaba." },
+            { "q": "raquel", "t": "Yo no ronco. Y tú eras letras muy simpáticas que no sabían fregar sartenes." },
+            { "q": "naia", "t": "Entonces lo del chat no era falso. Era de verdad y era incompleto a la vez. Como el vídeo de la chica. Lo importante es saber qué falta.", "carta": "chat" },
+            { "acot": "Marcos, sin quitarse los cascos, desde un bosque que no existe:" },
+            { "q": "marcos", "t": "Yo conozco este bosque mejor que el parque de aquí. Cada árbol. Cada piedra." },
+            { "q": "elsa", "t": "Conoces el mapa, Marcos. El parque tiene barro, frío, un perro suelto y un olor a pino que tu bosque no tiene. Lo que no está en el mapa también existe.", "carta": "mapa" },
+            { "q": "aroa", "t": "¿Y si salimos a la lluvia a ver si existe?" },
+            { "q": "javi", "t": "Hagamos la prueba. Botas todos." }
+          ]
+        },
+        {
+          "tipo": "dilema",
+          "situacion": "Te enteras de que el YouTuber que más te gusta (el que parece tan natural) tiene guionistas, graba cada vídeo seis veces y odia los juegos de los que habla. Nadie más lo sabe. Puedes leer el reportaje entero o cerrarlo y seguir viendo sus vídeos como siempre.",
+          "opciones": [
+            { "id": "a", "t": "Leo el reportaje entero. Prefiero saber cómo son las cosas aunque me fastidie.", "replica": "Muy valiente. ¿Y ahora qué? Ya no puedes ver los vídeos igual, y los de tus amigos tampoco. ¿Se lo cuentas a ellos o les dejas en su pared, que estaban tan contentos? Y otra: ¿vas a leer el reportaje de TODO lo que te gusta?" },
+            { "id": "b", "t": "Lo cierro. Los vídeos me hacen pasarlo bien, y eso es real aunque lo demás no lo sea.", "replica": "Entonces lo que quieres no es que algo sea verdad, sino que te guste. Vale. ¿Te parecería bien que tus padres hicieran lo mismo con las noticias que no les gustan? ¿Y con lo que les cuentas tú?" },
+            { "id": "c", "t": "Lo leo, pero solo porque puedo hacer algo con ello: dejar de verlo o verlo sabiendo lo que es.", "replica": "Suena razonable. Pero ¿qué pasa con las verdades con las que no puedes hacer nada? ¿Esas no merecen saberse? Hay muchísimas. Casi todas, de hecho." }
+          ],
+          "giro": {
+            "situacion": "Ahora la verdad es sobre ti: una amiga sabe que en el grupo de siempre hacen bromas sobre ti cuando no estás. No son crueles, pero existen. Te pregunta: «¿Quieres que te lo cuente o prefieres no saberlo?».",
+            "opciones": [
+              { "id": "a", "t": "Que me lo cuente. Prefiero saber con quién estoy.", "replica": "Igual que con el YouTuber: coherente. Pero antes, con él, saber te costaba un rato de fastidio. Ahora te puede costar unos amigos. ¿Sigue valiendo lo mismo la verdad cuando el precio sube?" },
+              { "id": "b", "t": "Que no me lo cuente. Si no son crueles, para qué.", "replica": "Si antes elegiste leer el reportaje, fíjate: querías la verdad sobre un desconocido y no sobre tu propia vida. ¿La verdad es para los demás? Y si antes cerraste el reportaje, eres coherente… y estás eligiendo la pared dos veces." },
+              { "id": "c", "t": "Que me cuente solo si puedo hacer algo: si hay algo que yo pueda cambiar.", "replica": "¿Y quién decide si puedes hacer algo? Tu amiga, que no es tú. Acabas de darle a otra persona el mando de lo que sabes sobre tu vida. Es cómodo. Es también un poco cueva." }
+            ]
+          }
+        },
+        {
+          "tipo": "grupo",
+          "intro": "Después de la lluvia (sí, existía). El grupo, mojado. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "marcos", "t": "El parque tiene un charco que no sale en ningún sitio y me ha calado hasta la rodilla. Mi bosque no tiene charcos. Punto para el parque.", "ok": "mapa", "pista": "¿Qué tiene el parque que no tiene el mapa?", "por": "Barro, frío, charcos hasta la rodilla. El mapa es útil, pero el campo es más grande que el mapa. Siempre." },
+            { "q": "miranda", "t": "He mirado los vídeos de la chica de la piscina otra vez. Ahora veo los cortes. Me fastidia un poco. Pero ya no puedo no verlos.", "ok": "salir", "pista": "¿Qué pasa cuando sales a la luz?", "por": "Pica. Y no se puede volver a la pared como si nada. Miranda ha salido de la cueva y los ojos aún le lloran un poco. Se pasa." },
+            { "q": "naia", "t": "Mi grupo de amigas del chat de música: las conozco de verdad, hablamos cada día. Y no sé cómo suena la voz de ninguna. Las dos cosas son ciertas.", "ok": "chat", "pista": "¿Es falso lo que conoce Naia o le falta algo?", "por": "Ni falso ni completo. Conocer por pantalla es conocer de verdad una parte. Lo listo es saber qué parte falta: la voz, por ejemplo." },
+            { "q": "aroa", "t": "Si Briska solo hubiera visto sombras de perros en la pared, ¿pensaría que los perros son planos y negros?", "ok": "sombras", "pista": "¿Qué pasa cuando lo único que ves es lo que te enseñan?", "por": "Pensaría que el mundo es plano y negro, y le parecería normal. Como a cualquiera al que solo le enseñan una pared. (Briska, por cierto, es negra pero no es plana.)" },
+            { "q": "raquel", "t": "Hemos vuelto todos empapados y Javi ha hecho chocolate. Está rico. No le busquéis nada.", "ok": "legal", "pista": "¿Esconde algo o es chocolate?", "por": "Legal. Es chocolate. A veces el mundo de fuera de la cueva también tiene cosas buenas." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Vamos a ser sinceros: la pared mola. Los vídeos de la chica de la piscina molan. Si fuera de la cueva solo hay barro y gente que friega, ¿para qué salir? Déjame mis sombras y vete a mojarte tú. 🕯️",
+        "objetivo": "Que piense qué pierde el que se queda en la pared, además de lo que gana. Que llegue a que no se trata de «pantallas malas, campo bueno», sino de saber que lo que ves es una parte y qué parte es. Y que pruebe su dilema: ¿quiere saber o quiere estar bien?",
+        "concede": ["Que la pared es cómoda y no todo lo que hay fuera es mejor.", "Que no se puede salir de todas las cuevas a la vez; nadie puede saberlo todo.", "Que a veces es legítimo no querer saber algo (y hay que admitir que se está eligiendo eso)."],
+        "deja_pensando": "¿Cuál es la pared que más miras tú? ¿Y qué crees que hay detrás que no te enseña?",
+        "evitar": ["Sermonear sobre pantallas.", "Nombrar la historia antigua de la cueva.", "Resolver el dilema del YouTuber."]
+      },
+      "papel": "Elige una cuenta, canal o serie que veas mucho. Dibuja en un papel una pared con lo que te enseña (lo que sale) y, detrás, lo que crees que no sale. Debajo: dos cosas que harías para comprobar qué hay detrás. Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas lo que le diría alguien que ha salido de la cueva a los que siguen dentro, de manera que le hagan caso (porque normalmente no se lo hacen). Sin regañar.",
+        "rubrica": { "1": "Hay un mensaje claro de dentro a fuera.", "2": "Convence sin regañar y tiene en cuenta que los de dentro no le van a creer.", "3": "Convence, tiene gracia, y demuestra que ha entendido por qué cuesta tanto salir. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "saber",
+      "titulo": "¿Lo sabes o lo crees?",
+      "emoji": "🧾",
+      "teaser": "Marcos «sabe» a qué hora es el partido. Javi «sabe» el camino sin GPS. A Raquel le duele la rodilla y «sabe» que va a llover. Solo uno de ellos lo sabe de verdad.",
+      "narra": "Domingo. Hay partido de Marcos a las seis. O a las cinco. Depende de a quién preguntes. Javi conduce sin mapa porque «se lo sabe». Raquel ha dicho que lloverá porque le duele la rodilla. Elsa lleva en el bolsillo la hoja del horario. Yo voy en el maletero, que es desde donde se piensa mejor.",
+      "cartas": [
+        { "id": "suerte", "emo": "🎯", "nom": "Acertar no es saber", "txt": "Puedes decir «es a las seis», que sea a las seis, y aun así no saberlo: lo adivinaste. Saber algo es que sea verdad, que lo creas Y que tengas buenas razones. Si falta una pata, cojea." },
+        { "id": "porque", "emo": "🧾", "nom": "Enséñame el recibo", "txt": "Lo que distingue saber de creer es que puedes enseñar de dónde lo has sacado: la hoja, el dato, la prueba. Sin recibo, es una creencia. Puede ser verdad, pero no la has pagado." },
+        { "id": "segurisimo", "emo": "😤", "nom": "Seguro no es lo mismo que cierto", "txt": "Sentirse muy seguro es una emoción, no una prueba. Javi estaba segurísimo del camino. El camino no estaba de acuerdo." },
+        { "id": "cambiar", "emo": "🔄", "nom": "Cambiar de idea no es perder", "txt": "Cuando aparece una razón mejor, cambiar de idea es lo listo, no lo débil. El que nunca cambia de idea no es que acierte siempre: es que ha dejado de mirar." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "marcos", "t": "El partido es a las seis. Lo sé." },
+            { "q": "elsa", "t": "¿Lo sabes o te suena? Porque yo tengo aquí la hoja del club y pone 17:00." },
+            { "q": "marcos", "t": "Pues… me sonaba a las seis. Pero la semana pasada dije a las seis y era a las seis." },
+            { "q": "naia", "t": "La semana pasada acertaste, no sabías. Si tiras una moneda y sale cara, no es que sepas de monedas.", "carta": "suerte" },
+            { "q": "javi", "t": "Tranquilos, que yo me sé el camino. No hace falta GPS. Está aquí, en la cabeza." },
+            { "q": "raquel", "t": "Javi, cariño, llevamos dos rotondas que son la misma rotonda." },
+            { "q": "javi", "t": "Pero estoy seguro. Segurísimo." },
+            { "q": "miranda", "t": "Estar segurísimo es un sentimiento, papá. El camino no tiene sentimientos. Es el mismo aunque tú estés muy seguro.", "carta": "segurisimo" },
+            { "q": "raquel", "t": "Y va a llover. Lo sé porque me duele la rodilla, y la rodilla no falla." },
+            { "q": "aroa", "t": "¿Y cuando te dolió el martes y hubo sol?" },
+            { "q": "raquel", "t": "El martes era otro tipo de dolor." },
+            { "acot": "La pulga de mi oreja ha sentido vergüenza ajena. Y es una pulga." },
+            { "q": "elsa", "t": "Yo digo que es a las cinco y aquí está el recibo: la hoja, con sello. Lo que distingue saber de creer es que puedes enseñar de dónde lo has sacado.", "carta": "porque" },
+            { "q": "javi", "t": "Vale. Pongo el GPS. Me he equivocado. Y no pasa nada por decirlo: cuando aparece una razón mejor, cambiar de idea es lo listo, no lo débil.", "carta": "cambiar" },
+            { "q": "marcos", "t": "Papá, has tardado tres rotondas en decir eso." },
+            { "q": "javi", "t": "Tres rotondas es mi récord. Pregúntale a tu madre." }
+          ]
+        },
+        {
+          "tipo": "rafaga",
+          "frases": [
+            { "t": "Si dices algo y resulta verdad, es que lo sabías.", "ok": "trola", "por": "Marcos dijo «a las seis» la semana pasada y era a las seis. Adivinó. Saber necesita razones, no solo puntería." },
+            { "t": "Cuanto más seguro te sientes, más razón tienes.", "ok": "trola", "por": "Javi, tres rotondas, segurísimo. Sentirse seguro es una emoción. Tener razón es otra cosa que no depende de cómo te sientas." },
+            { "t": "Cambiar de opinión cuando te dan una buena razón es de personas listas.", "ok": "verdad", "por": "Lo listo es mirar la razón y, si es mejor, cambiar. Lo otro es tener el piloto automático puesto con la ventana cerrada." },
+            { "t": "Lo que no puedes demostrar con un recibo no vale nada.", "ok": "depende", "por": "Depende. Que Aroa quiere a Briska no tiene recibo y es verdad. Pero para eso tiene otras razones: cómo la trata cada día. El recibo no siempre es un papel." },
+            { "t": "Si alguien muy listo lo dice, es que lo sabe.", "ok": "depende", "por": "Depende de si lo dice de lo suyo y si enseña el recibo. Un listo también adivina y también se siente segurísimo. Pregúntale a Javi." }
+          ]
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, después del partido (era a las cinco; Marcos llegó a las cinco y cuarto). ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "aroa", "t": "Yo sabía que Marcos iba a meter el primer tiro. Lo dije antes. Vale, también lo dije en los tres partidos anteriores y falló. Pero hoy lo sabía.", "ok": "suerte", "pista": "¿Lo sabía o acertó?", "por": "Acertó. Cuatro intentos, un acierto: ni la moneda lo hace peor. Aroa, cariño, saber es otra cosa." },
+            { "q": "marcos", "t": "El señor de la cama hasta mediodía estaba en la plaza haciendo una lista de cosas de las que está seguro al cien por cien. Le ha salido cortísima. Le he preguntado si estaba seguro de la lista.", "ok": "legal", "pista": "¿Esconde una carta o es solo una anécdota?", "por": "Legal: es solo Marcos y el señor de la lista. Aunque la pregunta de Marcos es de las buenas. El señor, por lo visto, se quedó pensando." },
+            { "q": "javi", "t": "He mirado el mapa en casa. La segunda rotonda era la buena, pero había que salir a la derecha. Entonces no estaba del todo equivocado, solo un poco. Un 30 %.", "ok": "cambiar", "pista": "Cuidado: ¿Javi ha cambiado de idea o está renegociando la derrota?", "por": "Javi ha cambiado de idea, sí, pero mira cómo le cuesta: un 30 %. Cambiar de idea del todo es la carta. A medias, es un deporte familiar." },
+            { "q": "raquel", "t": "No ha llovido. La rodilla, en fin. Pero sigo segurísima de que me duele.", "ok": "segurisimo", "pista": "¿De qué está segura Raquel y qué ha pasado con el cielo?", "por": "Del dolor sí puede estar segura: lo siente. Del cielo, no: el cielo no se siente, se mira. Sentirse segura de una cosa no la pasa a la otra." },
+            { "q": "elsa", "t": "Para el próximo partido he hecho una foto a la hoja del club y la he puesto en el grupo. Ya no hace falta que nadie «lo sepa». Aquí está el recibo.", "ok": "porque", "pista": "¿Qué ha hecho Elsa con lo que sabe?", "por": "Enseñar el recibo. Así todos pueden saber en vez de creer. Y Marcos llegará a las cinco. Igual." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Mira, eso del recibo es un rollo. Si Marcos dice «a las seis» y es a las seis, ha ido bien: ¿qué más da si lo sabía o lo adivinó? El resultado es el mismo. Lo que cuenta es acertar. 🎯",
+        "objetivo": "Que vea la diferencia entre acertar una vez y saber: el que sabe acierta la próxima también; el que adivina, no. Que piense qué razones son buenas (la hoja del club sí, la rodilla no, el «me suena» tampoco) y que llegue a que la seguridad es un sentimiento. Si se pone del lado del recibo siempre, apretar con las cosas sin recibo (el cariño).",
+        "concede": ["Que acertar a veces basta, sobre todo cuando no hay tiempo para mirar.", "Que hay cosas verdaderas que no tienen un recibo de papel y aun así se saben (porque hay otras razones).", "Que estar seguro ayuda a actuar, aunque no demuestre nada."],
+        "deja_pensando": "Di una cosa que estés segurísimo de que es verdad. Ahora, ¿cuál es tu recibo? ¿Y si otro te dijera lo mismo con el mismo recibo, le creerías?",
+        "evitar": ["Convertir «saber» en palabra técnica.", "Dejar que parezca que nada se puede saber.", "Reírse de la rodilla de Raquel más de una vez."]
+      },
+      "papel": "Escribe en papel cinco cosas que sabes. Al lado de cada una, su recibo (de dónde lo sacaste). Luego tacha las que en realidad solo crees. Debajo: una cosa de la que estabas segurísimo y resultó falsa, y qué recibo te faltaba. Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas una conversación en la que alguien de casa diga «lo sé» de algo que en realidad solo cree, y otro le pida el recibo sin que se enfade. Que parezca de verdad.",
+        "rubrica": { "1": "Se ve la diferencia entre saber y creer.", "2": "La petición del recibo es amable y la conversación es creíble.", "3": "Creíble, con gracia, y al final el que creía reconoce algo sin perder la dignidad. Lo ha currado de verdad." }
+      }
+    }
+  ],
+  "ficha": {
+    "titulo": "¿Y si nada es real?",
+    "idea": "No puedes demostrar al cien por cien que no estás soñando, y no pasa nada. Lo que sí puedes es distinguir lo que sabes de lo que crees: saber es creer algo verdadero y, además, poder enseñar el recibo.",
+    "claves": ["🤏 El pellizco no sirve: todo lo que pruebas desde dentro está dentro", "💡 Algo hay seguro: alguien está pensando esto", "🤝 Lo real aguanta: desde otro lado, tocado, mirado por otros", "🕯️ Lo que te enseñan no es todo lo que hay", "🧾 Saber es creer con recibo"],
+    "pregunta_cena": "¿Qué cosa de las que tienes por segurísimas no podrías demostrar ni aunque quisieras? ¿Y la sigues creyendo?"
+  }
+}

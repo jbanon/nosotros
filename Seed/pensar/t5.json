@@ -1,0 +1,321 @@
+{
+  "temporada": 5,
+  "titulo": "¿Tú qué harías?",
+  "subtitulo": "Intención, resultado o regla: cuando las tres discuten",
+  "emoji": "💸",
+  "disfrazado": {
+    "apodo": "La del tranvía",
+    "pistas": [
+      "Una señora que se pasa el día en la parada del tranvía preguntando a la gente: «¿y si fueras tú quien conduce y no tiene frenos?». Nadie le contesta y ella sigue.",
+      "Dice que no es lo mismo hacer daño que dejar que pase. Raquel se lo dijo a Javi con la sartén y Javi dijo que él solo deja que pase.",
+      "Se inventa tranvías sin frenos, carritos sin frenos y bicis sin frenos. Marcos dice que lo suyo es un problema con los frenos.",
+      "Dice que ser buena persona es como estar sana: que no es solo por los demás, que también te va bien a ti. Aroa dice que entonces es como comer fruta.",
+      "Nunca la han visto subirse al tranvía. Solo pregunta. Elsa cree que es porque ya sabe lo que haría y no quiere comprobarlo."
+    ]
+  },
+  "marrones": [
+    {
+      "id": "billete",
+      "titulo": "50 euros en el suelo del súper",
+      "emoji": "💸",
+      "teaser": "Elsa encuentra un billete de 50 en el pasillo de los yogures. Nadie mira. Cinco hermanos, cinco teorías y un carro de la compra.",
+      "narra": "Sábado en el súper. Elsa se agacha a coger un yogur y se levanta con un billete de 50 euros en la mano y una cara que no le había visto nunca. Nadie lo ha visto. Bueno: yo. Pero yo no cuento, soy la que espera fuera atada a un poste. Lo huelo todo desde aquí.",
+      "cartas": [
+        { "id": "otro", "emo": "🤷", "nom": "Si no lo hago yo, lo hará otro", "txt": "Que otro vaya a hacer algo malo no hace que sea bueno que lo hagas tú. Solo cambia quién lo hace. Y el que lo hace, en ese caso, eres tú." },
+        { "id": "cara", "emo": "👵", "nom": "Ponle cara", "txt": "Es facilísimo quedarse con el dinero de «nadie». Es más difícil quedarse con el de la señora que ahora mismo está vaciando el bolso en la caja. El dinero siempre es de alguien. Ponle cara antes de decidir." },
+        { "id": "nadiemira", "emo": "💍", "nom": "Cuando nadie mira", "txt": "Si tuvieras un anillo que te hiciera invisible, ¿harías lo mismo que haces ahora? Lo que haces cuando nadie te ve es lo que eres de verdad. Lo otro es lo que pareces." },
+        { "id": "todos", "emo": "🌍", "nom": "¿Y si todos?", "txt": "Antes de hacer algo, imagina que todo el mundo hiciera lo mismo en tu lugar. Si el mundo resultante te parece horrible, mala señal. Si te parece bien… también hay que mirarlo, pero vas mejor." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "elsa", "t": "Chicos. Cincuenta euros. En el suelo. Nadie ha visto nada." },
+            { "q": "marcos", "t": "Guárdatelo. Si no lo coges tú, lo coge el siguiente que pase, y seguro que es peor persona." },
+            { "q": "naia", "t": "Marcos, que otro lo vaya a hacer no lo convierte en bueno. Solo cambia quién lo hace. Y en ese caso lo hace Elsa.", "carta": "otro" },
+            { "q": "elsa", "t": "Yo no he dicho que me lo quede. Solo lo tengo en la mano. Me pesa." },
+            { "q": "aroa", "t": "¿Y si es de una abuela? ¿Y si es el dinero de la compra de toda la semana y ahora está en la caja vaciando el bolso?" },
+            { "q": "miranda", "t": "Aroa, acabas de hacer que sea imposible quedárselo. Era dinero de nadie y ahora tiene cara.", "carta": "cara" },
+            { "q": "elsa", "t": "Pues sí, me ha dado un bajón." },
+            { "q": "naia", "t": "Imagina que llevas un anillo que te hace invisible. Nadie puede verte ni pillarte nunca. ¿Harías lo mismo que vas a hacer ahora? Porque eso sería lo que eres de verdad.", "carta": "nadiemira" },
+            { "q": "marcos", "t": "Con el anillo yo me llevaba el súper entero." },
+            { "q": "miranda", "t": "Lo sabemos, Marcos." },
+            { "acot": "Javi llega con el carro y se encuentra a cinco hijos alrededor de un billete como si fuera una hoguera." },
+            { "q": "javi", "t": "Haced una prueba rápida: imaginad que todo el mundo que encuentra dinero hace lo que vais a hacer vosotros. ¿Cómo sería ese mundo? Si os parece un mundo horrible, ya tenéis la respuesta.", "carta": "todos" },
+            { "q": "elsa", "t": "Un mundo donde cuando pierdes algo lo has perdido para siempre. No me gusta." },
+            { "q": "marcos", "t": "Un mundo donde la gente tiene más cuidado con los bolsillos. Tampoco está mal." },
+            { "q": "elsa", "t": "Voy a la caja. Si dentro de un mes nadie lo ha reclamado, me lo devuelven. Eso dicen. Y si no, por lo menos dormiré." }
+          ]
+        },
+        {
+          "tipo": "dilema",
+          "situacion": "Eres Elsa. Tienes 50 euros en la mano en el pasillo de los yogures. Nadie te ha visto. ¿Qué haces?",
+          "opciones": [
+            { "id": "a", "t": "Me lo quedo. Quien lo perdió ya no va a volver a buscarlo.", "replica": "Puede. ¿Y si vuelve? ¿Y si está ahora en la caja sin poder pagar? Dices que no va a volver porque te conviene que no vuelva. Pregúntate si lo dirías igual si lo hubieras perdido tú." },
+            { "id": "b", "t": "Lo llevo a la caja y que lo guarden por si alguien lo reclama.", "replica": "Muy bien. ¿Y si la cajera se lo queda? ¿Confías en una desconocida más que en ti? Y otra cosa: ¿lo harías con un billete de 5? ¿Con una moneda? ¿Dónde está tu raya y por qué ahí?" },
+            { "id": "c", "t": "Lo dejo donde estaba. No es mío ni para quedármelo ni para decidir qué pasa con él.", "replica": "Manos limpias. Pero acabas de decidir igual: has decidido que lo coja el siguiente, que a lo mejor es Marcos con el anillo. No tocar también es hacer algo." },
+            { "id": "d", "t": "Me lo quedo pero lo gasto en algo para toda la familia.", "replica": "Gastar bien el dinero de otro no lo convierte en tuyo. Si te roban la bici y el ladrón la regala a un orfanato, ¿te parece bien? Puede que sí. Entonces aplícatelo." }
+          ],
+          "giro": {
+            "situacion": "Ahora no es un billete: es una cartera con 500 euros, un DNI de un hombre con cara de pocos amigos y, al lado, un carnet de un equipo rival del tuyo. Sigues en el pasillo. Sigue sin verte nadie.",
+            "opciones": [
+              { "id": "a", "t": "Me la quedo. Es lo mismo que antes, solo que más.", "replica": "Coherente, por lo menos. Pero ahora sabes quién es: tiene nombre y cara (de pocos amigos, vale). ¿Es más fácil quedarse 500 de un señor concreto que 50 de nadie? Si antes devolviste los 50 y ahora te quedas los 500, ¿cuánto vale tu honradez exactamente?" },
+              { "id": "b", "t": "La devuelvo entera, con el dinero.", "replica": "Si antes te quedaste los 50 y ahora devuelves los 500, es que el DNI te ha cambiado. O sea, lo tuyo no era «es mío si lo encuentro»: era «es mío si nadie tiene cara». Buena noticia: eres mejor de lo que decías. Mala: lo que te frenaba no era la honradez, era la cara." },
+              { "id": "c", "t": "Devuelvo la cartera y el DNI, pero sin el dinero. Al menos no tendrá que hacer papeles.", "replica": "Un ladrón considerado. Le ahorras los papeles y le quitas 500. ¿Es mejor eso que quedársela entera? Un poco, sí. ¿Es honrado? Ponle tu cara en el DNI y contesta." },
+              { "id": "d", "t": "La llevo a la policía y que la encuentren ellos.", "replica": "Razonable. ¿Y los 50 de antes, por qué no a la policía? ¿Porque eran menos? Entonces hay una cantidad a partir de la cual te vuelves honrado. Dila. Nadie te juzga. Bueno, un poco." }
+            ]
+          }
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, al volver del súper. Elsa dejó el billete en la caja con su nombre. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "marcos", "t": "Vale, lo he pensado. Si todos los que encuentran dinero se lo quedaran, yo no habría recuperado la cartera que perdí en el polideportivo el año pasado. Punto para Elsa.", "ok": "todos", "pista": "¿Qué prueba ha hecho Marcos?", "por": "La del «¿y si todos?». Ha imaginado el mundo con su regla y ha visto que en ese mundo él pierde la cartera. Punto para Elsa, sí. Y para Marcos, por mirar." },
+            { "q": "aroa", "t": "He visto a una señora contando monedas en la caja y he pensado: igual eran suyos. Y ya no he podido pensar en otra cosa.", "ok": "cara", "pista": "¿Qué le ha pasado al dinero de «nadie» cuando Aroa ha visto a la señora?", "por": "Le ha salido cara. Y con cara ya no es dinero de nadie, es el de ella. A Aroa se le da bien ponerle cara a las cosas. Es un superpoder incómodo." },
+            { "q": "naia", "t": "He encontrado 20 céntimos en el sofá. Me los he quedado. No me siento mal. ¿Debería?", "ok": "legal", "pista": "Piensa: ¿es una trampa o una pregunta legal?", "por": "Legal: es una pregunta honrada. (Y la respuesta es que probablemente no, pero fíjate en que hay una raya en algún sitio entre 20 céntimos y 50 euros. Buscarla es la cosa.)" },
+            { "q": "javi", "t": "He aparcado en una plaza de carga y descarga «solo cinco minutos». Nadie me ha visto. Me he sentido muy listo y luego he pensado en el anillo y me he movido.", "ok": "nadiemira", "pista": "¿Qué ha hecho Javi cuando ha pensado que nadie le veía?", "por": "Primero sentirse listo; luego acordarse del anillo. Lo que haces cuando nadie mira es lo que eres. Javi, al final, ha movido el coche. Lo que es de verdad, hoy, ha ganado." },
+            { "q": "miranda", "t": "Si no me cuelo yo en la fila del baile, se cuela otra. Así que me he colado. Es la ley de la jungla.", "ok": "otro", "pista": "¿Que otra se fuera a colar hace que esté bien?", "por": "No. Solo cambia quién se cuela. Hoy, Miranda. La ley de la jungla es muy cómoda hasta que te toca ser la que estaba en la fila." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Mira, te lo digo claro: el que pierde 50 euros en el suelo del súper ya los ha perdido. Da igual quién los coja. Si los coge Elsa, por lo menos van a una buena casa. Devolverlos a la caja es regalárselos a la cajera. Eres ingenuo, no bueno. 💸",
+        "objetivo": "Que distinga entre «lo que me conviene creer» (no va a volver, la cajera se lo queda) y lo que sabe. Que use las cuatro herramientas: ¿y si todos?, ponle cara, el anillo, si no lo hago yo. Y que encuentre su propia raya (¿20 céntimos? ¿5 euros?) y la diga en voz alta: lo interesante no es la raya, es que la pueda defender.",
+        "concede": ["Que hay cantidades tan pequeñas que devolverlas es ridículo, y no por eso uno es un ladrón.", "Que la cajera también podría quedárselo y eso no es paranoia.", "Que quedarse el dinero no te hace mala persona para siempre: te hace alguien que esa vez se lo quedó."],
+        "deja_pensando": "Si llevaras el anillo que te hace invisible una semana entera, ¿qué sería lo primero que harías? ¿Y lo segundo? ¿Y en qué momento dejarías de ser tú?",
+        "evitar": ["Juzgar al jugador por su respuesta.", "Dar la respuesta buena (no la hay del todo).", "Nombrar el cuento del anillo por su nombre."]
+      },
+      "papel": "Dibuja en papel una línea con cantidades: 10 céntimos, 1 euro, 5, 20, 50, 500 euros. Marca dónde pondrías tu raya para devolverlo si lo encontraras. Pregunta a dos personas de casa dónde ponen la suya. Debajo: ¿por qué ahí y no un poco antes? Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas el mejor argumento para quedarte los 50 euros. En serio, el mejor. Y en la última línea, la frase que lo tumba.",
+        "rubrica": { "1": "Hay un argumento a favor y una réplica.", "2": "El argumento es bueno de verdad (da que pensar) y la réplica le hace daño.", "3": "Argumento que convencería a Marcos, réplica que lo tumba y gracia. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "carrito",
+      "titulo": "El carrito sin frenos",
+      "emoji": "🛒",
+      "teaser": "Un carro lleno de latas se suelta en la rampa del parking. Va hacia cinco personas. Puedes desviarlo hacia una. Luego la cosa se pone peor.",
+      "narra": "Mismo sábado, salida del súper, rampa del parking. Un carrito lleno de latas se ha soltado y baja solo. Abajo hay cinco personas de espaldas. A mitad de rampa, un señor mirando el móvil. Elsa está al lado de un expositor de ofertas con ruedas. Todo esto pasa en cuatro segundos. Lo que viene después dura toda la cena.",
+      "cartas": [
+        { "id": "numeros", "emo": "🔢", "nom": "Los números cuentan", "txt": "Cinco heridos es peor que uno. Si puedes elegir, el resultado importa: la cantidad de daño no da igual. Quien dice que los números no cuentan, que lo diga cuando es uno de los cinco." },
+        { "id": "empujar", "emo": "✋", "nom": "Desviar no es empujar", "txt": "Hay una diferencia entre dejar que un daño vaya hacia donde ya iba (o cambiarlo de sitio) y usar a una persona como freno. Casi todos la sienten. Decir en qué consiste exactamente es lo difícil." },
+        { "id": "herramienta", "emo": "🔧", "nom": "Nadie es una herramienta", "txt": "Una persona no es un medio para arreglar las cosas: no es un freno, ni un escudo, ni una moneda de cambio. Puedes salvar a muchos; lo que no puedes es tratar a uno como si fuera un objeto para hacerlo." },
+        { "id": "manos", "emo": "🧤", "nom": "Manos limpias, ¿y luego?", "txt": "No hacer nada también tiene resultado. El que dice «yo no me meto» para no mancharse también ha elegido: ha elegido que pase lo que iba a pasar. Las manos limpias no son gratis." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "elsa", "t": "Vale, se soltó el carrito, iba hacia los cinco, yo empujé el expositor de ofertas y el carrito se desvió hacia el señor del móvil. Le dio en la pierna. Está bien. Pero le dio." },
+            { "q": "marcos", "t": "Hiciste bien. Uno con un golpe en la pierna o cinco por el suelo. Las cuentas son claras.", "carta": "numeros" },
+            { "q": "aroa", "t": "Pero el señor del móvil no tenía nada que ver. Estaba ahí. Si no haces nada, a él no le pasa nada." },
+            { "q": "elsa", "t": "Ya. Eso es lo que no me deja comer. Yo lo elegí a él." },
+            { "q": "naia", "t": "Y ahora imaginad que no hay expositor. Que la única manera de parar el carrito es empujar a Marcos delante para que lo frene con el cuerpo. Se hace daño seguro, pero los cinco se salvan. ¿Lo empujáis?" },
+            { "q": "miranda", "t": "No. Ni de broma." },
+            { "q": "marcos", "t": "Gracias, Miranda." },
+            { "q": "miranda", "t": "Son los mismos números que antes: uno en vez de cinco. Pero no es lo mismo. Desviar un carrito no es lo mismo que empujar a una persona. No sé decir por qué, pero lo siento en el estómago.", "carta": "empujar" },
+            { "q": "raquel", "t": "Yo creo que sé por qué. Al señor del móvil le llegó el carrito; a Marcos lo usarías como freno. Una persona no es un freno. Puedes salvar a cinco, pero no puedes tratar a uno como si fuera una cosa para hacerlo.", "carta": "herramienta" },
+            { "q": "marcos", "t": "Y digo yo: ¿y si Elsa no hubiera tocado nada? Cinco por el suelo y ella con las manos limpias. ¿Es mejor eso?" },
+            { "q": "javi", "t": "No hacer nada también tiene resultado, Marcos. El que dice «yo no me meto» para no mancharse también elige: elige que pase lo que iba a pasar. Las manos limpias no salen gratis.", "carta": "manos" },
+            { "q": "elsa", "t": "La señora de la parada del tranvía me paró el otro día: «¿y si fueras tú quien conduce y no tiene frenos?». Me reí. Hoy no me río." },
+            { "q": "aroa", "t": "¿Al señor del móvil le has pedido perdón?" },
+            { "q": "elsa", "t": "Le he pedido perdón y le he dado un yogur. No sabía qué más hacer." }
+          ]
+        },
+        {
+          "tipo": "dilema",
+          "situacion": "Eres Elsa, en la rampa. El carrito baja hacia cinco personas de espaldas. A tu lado hay un expositor con ruedas: si lo empujas, el carrito se desvía hacia un señor que mira el móvil. Le dará en la pierna seguro. Tienes dos segundos.",
+          "opciones": [
+            { "id": "a", "t": "Empujo el expositor. Uno con un golpe es mejor que cinco por el suelo.", "replica": "Las cuentas salen. Pero el señor del móvil estaba a salvo hasta que llegaste tú. Tú lo elegiste a él. Si luego te pregunta «¿por qué yo?», ¿qué le dices? ¿«Porque eras uno»?" },
+            { "id": "b", "t": "No toco nada. No es cosa mía decidir quién se lleva el golpe.", "replica": "Entonces los cinco se lo llevan y tú tienes las manos limpias. ¿Las tienes? Podías haber hecho algo y elegiste que pasara lo que iba a pasar. Eso también es decidir quién se lleva el golpe: los cinco." },
+            { "id": "c", "t": "Grito con todas mis fuerzas y que cada uno se aparte como pueda.", "replica": "Buena idea si llegan a oírte. ¿Y si no? Has elegido la opción que te deja mejor a ti pase lo que pase: «yo avisé». Pregúntate si la has elegido por ellos o por ti." }
+          ],
+          "giro": {
+            "situacion": "Misma rampa, mismo carrito, mismas cinco personas. Pero ahora no hay expositor. La única manera de pararlo es empujar a Marcos, que está a tu lado distraído, para que lo frene con el cuerpo. Se hará daño seguro (nada grave, pero daño). Los cinco se salvarán.",
+            "opciones": [
+              { "id": "a", "t": "Lo empujo. Son los mismos números que antes: uno en vez de cinco.", "replica": "Coherente con los números. Pero fíjate en lo que has hecho: antes cambiaste de sitio un carrito; ahora has usado a tu hermano como freno. Si para ti es lo mismo, ¿te dejarías usar tú de freno? ¿Sin que te pregunten?" },
+              { "id": "b", "t": "No lo empujo. Desviar un carrito es una cosa; usar a una persona es otra.", "replica": "Casi todo el mundo siente lo mismo. Ahora explícaselo a los cinco del suelo: «no os he salvado porque habría tenido que tocar a mi hermano». Suena raro, ¿verdad? Y aun así la mayoría no lo empuja. ¿Qué hay ahí dentro que los números no ven?" },
+              { "id": "c", "t": "Le grito a Marcos que se tire él. Que decida él.", "replica": "Le pasas la decisión al que va a recibir el golpe. Elegante. Pero si Marcos no se tira, ¿le echarás la culpa de los cinco? Y si se tira, ¿quién lo ha decidido de verdad: él o tú gritando?" }
+            ]
+          }
+        },
+        {
+          "tipo": "rafaga",
+          "frases": [
+            { "t": "Si el resultado es el mismo (uno herido en vez de cinco), da igual cómo lo consigas.", "ok": "trola", "por": "Casi nadie lo cree cuando llega el momento de empujar a Marcos. Y ese «casi nadie» dice algo: cómo lo consigues también cuenta." },
+            { "t": "No hacer nada es no ser responsable de lo que pasa.", "ok": "trola", "por": "Si podías hacer algo y no lo hiciste, eso es lo que hiciste. Las manos limpias se eligen igual que las sucias." },
+            { "t": "Cinco heridos es peor que uno.", "ok": "verdad", "por": "Sí. Los números cuentan. El problema no es que cuenten: es que no son lo único que cuenta." },
+            { "t": "Está bien hacer daño a uno para salvar a cinco.", "ok": "depende", "por": "Depende de cómo: desviar algo que ya iba hacia alguien, quizá; usar a alguien como herramienta, casi nadie lo acepta. La diferencia es fina, y por eso es importante." },
+            { "t": "Las personas no se pueden usar como herramientas aunque sea para algo bueno.", "ok": "depende", "por": "Suena a verdad total, pero piensa: pedir a alguien que te ayude también es «usarlo». La diferencia está en si se lo preguntas y puede decir no. Marcos empujado no podía." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Si de verdad te importan las personas, empujas a Marcos. Uno con un golpe, cinco a salvo. Lo demás es que te da asco mancharte las manos y prefieres que se hagan daño cinco a sentirte mal tú. Eso no es bondad: es cobardía con buena cara. 🛒",
+        "objetivo": "Que se tome en serio a los números (los cinco existen) y a la vez busque qué hay en «usar a alguien» que los números no ven: que no puede decir no, que lo tratas como cosa. Que pruebe la diferencia entre desviar y empujar con sus propias palabras. Si se queda en «lo siento en el estómago», pedirle que lo traduzca; si se queda en los números, preguntarle si se dejaría usar de freno.",
+        "concede": ["Que los números importan y que ignorarlos también es una forma de egoísmo.", "Que la diferencia entre desviar y empujar es difícil de decir, aunque casi todos la sientan.", "Que no hay una respuesta que deje a todo el mundo tranquilo, y eso no es un fallo del jugador."],
+        "deja_pensando": "Si fueras el señor del móvil y te dijeran «te desviamos el carrito porque eras uno», ¿lo entenderías? ¿Y si fueras Marcos y te dijeran «te empujamos porque eras uno»?",
+        "evitar": ["Hablar de muertes: aquí son golpes.", "Decir «dilema del tranvía» ni nombrar a nadie.", "Dar por buena una opción."]
+      },
+      "papel": "Cuenta el dilema del carrito (las dos versiones) a alguien de fuera de casa. Apunta en papel qué eligió en cada una y por qué dijo que no era lo mismo (si dijo que no era lo mismo). Debajo, tu propia frase de por qué desviar y empujar se sienten distintos. Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas la conversación entre Elsa y el señor del móvil después del golpe: él pregunta «¿por qué yo?» y ella intenta contestar con honradez.",
+        "rubrica": { "1": "Elsa da una razón.", "2": "La razón es honrada (reconoce lo que ha hecho) y el señor es una persona, no un muñeco.", "3": "Honrada, humana, incómoda y con una última línea que deja pensando a los jueces. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "mentira",
+      "titulo": "La mentira piadosa",
+      "emoji": "🎂",
+      "teaser": "Raquel ha hecho una tarta horrible y pregunta si está buena. Naia tiene una canción nueva. Aroa, un dibujo. Y un desconocido pregunta por Briska.",
+      "narra": "Domingo de cumpleaños (el de Javi). Raquel ha hecho una tarta por primera vez en su vida. Tiene forma de zapato y sabe a sal. Está mirando a todos con la cara de quien ha hecho algo con amor. Yo no puedo opinar: a mí me sabe bien todo, es mi maldición.",
+      "cartas": [
+        { "id": "intencion", "emo": "💝", "nom": "Lo que querías", "txt": "Una tarta con sal hecha con amor y una tarta perfecta hecha por obligación no son lo mismo, aunque la segunda esté más rica. Lo que querías hacer cuenta. Preguntar «¿qué pretendía?» antes de juzgar cambia casi todo." },
+        { "id": "efecto", "emo": "📉", "nom": "Lo que pasó", "txt": "La intención no lo arregla todo: si cada vez que alguien hace algo mal con buena intención decimos «no pasa nada», la tarta seguirá salada toda la vida. Lo que pasó también cuenta, y mucho." },
+        { "id": "regla", "emo": "📏", "nom": "La regla sin excepciones", "txt": "«No mentir, nunca» es una regla clara y por eso es tentadora: no hay que pensar. El problema son los casos raros: el desconocido que pregunta por Briska. ¿Una regla que falla una vez vale menos? ¿O vale precisamente por no tener agujeros?" },
+        { "id": "confianza", "emo": "🌉", "nom": "El puente de la confianza", "txt": "Cada mentira piadosa es una tabla menos en el puente: la próxima vez que digas «está buenísima», nadie sabrá si es verdad. Las mentiras pequeñas no hacen daño a quien las recibe: hacen daño a tu palabra." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "raquel", "t": "¿Qué tal la tarta? Decidme la verdad." },
+            { "acot": "Silencio. Cinco niños y un padre con la boca llena de sal mirando a la vez al techo." },
+            { "q": "marcos", "t": "Está… muy hecha con cariño." },
+            { "q": "elsa", "t": "Mamá, sabe a sal. Pero es la primera que haces en tu vida y la has hecho para papá, y eso cuenta más que el azúcar. Lo que querías hacer se ve.", "carta": "intencion" },
+            { "q": "raquel", "t": "Gracias, Elsa. Creo." },
+            { "q": "naia", "t": "Ya, pero si cada vez que alguien hace algo mal con buena intención decimos «no pasa nada», mamá hará tartas saladas hasta el fin de los tiempos. Lo que pasó también importa: la tarta está mal.", "carta": "efecto" },
+            { "q": "miranda", "t": "Yo le habría dicho que estaba buenísima y ya. Una mentira pequeña para que esté contenta un domingo. ¿Qué daño hace?" },
+            { "q": "javi", "t": "A mamá hoy ninguno. A tu palabra, sí. La próxima vez que digas «buenísima», nadie sabrá si es verdad. Cada mentira piadosa es una tabla menos del puente.", "carta": "confianza" },
+            { "q": "miranda", "t": "Pues yo tengo el puente lleno de agujeros, entonces." },
+            { "q": "aroa", "t": "Yo nunca miento. Nunca. Es más fácil: no hay que pensar qué dijiste." },
+            { "q": "marcos", "t": "¿Nunca? ¿Y si viene un desconocido con mala cara y te pregunta si Briska está sola por las tardes, se lo dices?" },
+            { "q": "aroa", "t": "…" },
+            { "q": "naia", "t": "Ahí está el lío de las reglas sin excepciones: son clarísimas hasta que llega el caso raro. Y entonces o rompes la regla o rompes algo peor.", "carta": "regla" },
+            { "q": "raquel", "t": "Vale. Sabe a sal. Lo acepto. La siguiente llevará azúcar. Y Elsa: gracias por lo del cariño. Lo del azúcar también." },
+            { "q": "javi", "t": "La del tranvía dice que no es lo mismo hacer daño que dejar que pase. Yo digo que no es lo mismo echar sal que dejar de echar azúcar. Hoy han pasado las dos." }
+          ]
+        },
+        {
+          "tipo": "dilema",
+          "situacion": "Raquel te mira con la tarta en la mano: «¿Está buena? Dime la verdad». Sabe a sal y tiene forma de zapato. Es la primera que hace en su vida y la ha hecho para papá.",
+          "opciones": [
+            { "id": "a", "t": "«Está buenísima». Es su día, es un domingo, es una tarta. No merece la pena hacerle daño.", "replica": "Hoy está contenta. Pero te ha pedido la verdad y le has dado otra cosa. ¿Y la próxima tarta, también salada? ¿Y cuando te pregunte si una canción tuya está bien y le digas que sí, cómo sabe que no la estás cuidando igual?" },
+            { "id": "b", "t": "«Sabe a sal, mamá». La verdad, con cariño, pero la verdad.", "replica": "Valiente. ¿Con cariño cómo, exactamente? Porque «sabe a sal» a secas en su cumpleaños puede ser verdad y ser cruel a la vez. ¿La verdad obliga a decirlo todo, o a no mentir? No es lo mismo." },
+            { "id": "c", "t": "«Se ve el cariño que le has puesto». Ni miento ni digo lo de la sal.", "replica": "Qué bonito y qué escurridizo. No has mentido, pero has dejado que ella crea que te gusta. ¿Es eso una verdad o una mentira que no dice su nombre? Si Raquel luego dice «como a todos os gustó, repito»… ¿tú qué hiciste?" }
+          ],
+          "giro": {
+            "situacion": "Ahora la pregunta no es sobre una tarta. Un desconocido con prisa te para en el portal: «¿En tu casa hay un perro grande? ¿Se queda solo por las tardes?». Briska sí se queda sola los martes. El señor no te gusta nada.",
+            "opciones": [
+              { "id": "a", "t": "Le digo la verdad. Yo no miento, ni por una tarta ni por esto.", "replica": "Regla sin excepciones. Admirable y da un poco de miedo. Si antes dijiste «buenísima» por una tarta y ahora dices la verdad por Briska, has mentido en lo pequeño y no en lo grande: curioso orden. Y si eres de verdad tan firme: ¿qué te hace pensar que la regla vale más que Briska?" },
+              { "id": "b", "t": "Le miento: «no tenemos perro». Sin dudar.", "replica": "Casi todo el mundo lo hace. Ahora bien: si antes dijiste a Raquel «sabe a sal» porque no se miente, y ahora mientes al desconocido, es que sí hay excepciones. Vale. ¿Cuál es la regla entonces? Di en voz alta cuándo está bien mentir. Es más difícil que mentir." },
+              { "id": "c", "t": "No contesto. «No tengo por qué decírselo» y me voy.", "replica": "Ni mentira ni verdad. Pero el señor ya sabe algo: que te has puesto nervioso. A veces no decir también dice. ¿Era eso lo que querías, o era tener las manos limpias otra vez?" }
+            ]
+          }
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, el lunes. Raquel ha comprado azúcar. Nadie ha vuelto a ver al señor del portal. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "naia", "t": "Le he enseñado una canción nueva a Miranda. Me ha dicho que le encanta. Luego la he oído decirle a Aroa que era un rollo. Ya no sé si la del mes pasado le gustaba de verdad.", "ok": "confianza", "pista": "¿Qué ha perdido Naia, además de la opinión sobre una canción?", "por": "Una tabla del puente. Ahora cualquier «me encanta» de Miranda vale menos. La mentira no hizo daño a Naia ese día; se lo hizo a la palabra de Miranda para siempre (o hasta que la arregle)." },
+            { "q": "javi", "t": "He arreglado el grifo del baño con toda mi buena intención. Ahora el baño tiene una fuente. Mi intención era buenísima.", "ok": "efecto", "pista": "¿Qué cuenta aquí, además de lo que Javi quería?", "por": "Lo que pasó: una fuente. La intención era buena y el baño está inundado. Las dos cosas son verdad a la vez, y la segunda hay que secarla." },
+            { "q": "aroa", "t": "He hecho un dibujo para la abuela y Marcos ha dicho que las personas parecen patatas. Pero yo quería que pareciera que nos queríamos, y eso sí se ve. Él mismo lo ha dicho.", "ok": "intencion", "pista": "¿Qué quería Aroa y qué ha visto Marcos aparte de las patatas?", "por": "Quería que se viera el cariño, y se ve. Las patatas también. Preguntar «¿qué pretendía?» cambia cómo se mira el dibujo. (Y a lo mejor es arte. Eso, en otra temporada.)" },
+            { "q": "miranda", "t": "He decidido no decir nunca más «me encanta» si no me encanta. Diré «me gusta esto y esto no». Es más difícil. Llevo un día.", "ok": "legal", "pista": "¿Esconde una trampa o es un plan honrado?", "por": "Legal, y de las buenas: Miranda arreglando el puente tabla a tabla. Lleva un día. Cuenta." },
+            { "q": "marcos", "t": "Yo tengo una regla: nunca chivarme de nadie. Hoy he visto a uno copiar la contraseña del wifi del vecino y no he dicho nada, porque mi regla es mi regla.", "ok": "regla", "pista": "¿Qué pasa con una regla cuando llega el caso raro?", "por": "La regla sin excepciones: clarísima hasta que llega el caso en que callarse protege a quien no debería. ¿Vale la regla más que lo que protege? Marcos tiene algo que pensar esta semana." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Decir «sabe a sal» a tu madre en el cumpleaños de tu padre no es honradez, es crueldad con excusa. Las mentiras piadosas existen porque hacen la vida posible. El que nunca miente es un pesado al que nadie quiere invitar a cenar. 🎂",
+        "objetivo": "Que distinga entre «no mentir» y «decirlo todo», y entre mentir para proteger a otro y mentir para ahorrarse una incomodidad. Que vea el coste de las mentiras pequeñas (la palabra propia). Que llegue a formular su propia regla con excepciones, en voz alta, y la ponga a prueba con el señor del portal y con la tarta.",
+        "concede": ["Que hay mentiras que protegen a alguien y casi todo el mundo las aprueba.", "Que la verdad dicha sin cariño puede ser peor que una mentira.", "Que una regla con excepciones bien pensadas no es una regla rota: es una regla madura."],
+        "deja_pensando": "¿A quién de tu casa le crees siempre cuando dice «me gusta»? ¿Por qué a esa persona sí? ¿Qué ha hecho para ganárselo?",
+        "evitar": ["Convertirlo en una charla sobre no mentir a los padres.", "Nombrar al de la regla famosa.", "Dar a la mentira piadosa por buena o por mala sin más."]
+      },
+      "papel": "Durante tres días apunta en papel cada vez que digas (o te digan) una mentira pequeña de las de «está buenísima». Al lado: ¿a quién protegía?, ¿qué habría pasado con la verdad dicha con cariño? Al final, escribe tu propia regla sobre mentir, con sus excepciones. Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas lo que le dirías a Raquel sobre la tarta de sal sin mentir, sin herirla y sin escurrirte. Las tres cosas a la vez. Por eso es para los jueces.",
+        "rubrica": { "1": "No miente.", "2": "No miente, no hiere y no se escurre: dice lo de la sal de una manera que se puede oír.", "3": "Las tres cosas, con gracia, y Raquel repetiría la tarta con azúcar y de buen humor. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "promesa",
+      "titulo": "La promesa y el partido",
+      "emoji": "🫱",
+      "teaser": "Marcos prometió ir al festival de baile de Aroa. Han puesto la final del equipo el mismo día. Javi prometió una casita en el campo hace quince años.",
+      "narra": "Martes. Marcos lleva el móvil en la mano como si pesara: el entrenador acaba de mandar la fecha de la final y es el sábado a las seis. El festival de baile de Aroa es el sábado a las seis. Marcos se lo prometió hace un mes, con las dos manos. Yo también sé lo que es una promesa: cada día me prometen un paseo largo y cada día llega cuando llega.",
+      "cartas": [
+        { "id": "palabra", "emo": "🫱", "nom": "Tu palabra", "txt": "Una promesa es decir «puedes contar conmigo aunque a mí me cueste». Si solo vale cuando te viene bien, no era una promesa: era un plan. La diferencia es justo lo que cuesta." },
+        { "id": "balanza", "emo": "⚖️", "nom": "La balanza", "txt": "Una manera de decidir: sumar la felicidad y las penas de todos los afectados y elegir lo que deja más felicidad total. Funciona muchas veces. Falla cuando lo que pesa no se puede poner en una balanza (una promesa, por ejemplo)." },
+        { "id": "suertemoral", "emo": "🎲", "nom": "La suerte moral", "txt": "Dos personas hacen exactamente lo mismo; a una le sale bien y a otra le sale mal por pura suerte. Juzgamos distinto a las dos. ¿Es justo? Si no, lo que debería contar es lo que hiciste, no cómo cayó el dado." },
+        { "id": "excepcion", "emo": "🪪", "nom": "El que se hace una excepción", "txt": "«Todos deben cumplir, pero hoy yo no». Hacerte una excepción a ti mismo es lo que hace que las reglas se caigan: solo funcionan si el que las pide también las paga. Sobre todo cuando le toca." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "marcos", "t": "La final es el sábado a las seis. El festival de Aroa es el sábado a las seis. Se lo prometí. Con las dos manos." },
+            { "q": "aroa", "t": "Con las dos manos y mirándome." },
+            { "q": "elsa", "t": "Una promesa es decir «puedes contar conmigo aunque me cueste». Si solo vale cuando te viene bien, no era una promesa, era un plan. Ahora cuesta. Ahora es cuando es promesa.", "carta": "palabra" },
+            { "q": "marcos", "t": "Pero es la final. Es el equipo entero. Si no voy, les fallo a doce." },
+            { "q": "naia", "t": "Hagamos cuentas: doce compañeros un poco fastidiados contra una hermana muy fastidiada. Sumamos la felicidad de todos y vemos qué pesa más. Es un método.", "carta": "balanza" },
+            { "q": "miranda", "t": "¿Y cómo pesas una promesa? ¿Cuánto pesa que Aroa ya no se crea la próxima?" },
+            { "q": "naia", "t": "Ahí la balanza se atasca. Lo reconozco." },
+            { "q": "javi", "t": "Yo le prometí a vuestra madre una casita en el campo hace quince años. Aún no la hay. Cada verano nos vamos una semana al norte y ella dice que es un trocito de la promesa. Es muy generosa." },
+            { "q": "raquel", "t": "Soy generosa porque lo sigues intentando. Una promesa que se sigue intentando no está rota. Está en marcha." },
+            { "q": "elsa", "t": "Mirad otra cosa: el año pasado Marcos faltó a un entrenamiento por quedarse con Aroa cuando estaba mala, y ganaron igual; nadie dijo nada. Si hubieran perdido, le habrían echado la culpa. Mismo acto, distinta suerte, distinto juicio. ¿Es justo?", "carta": "suertemoral" },
+            { "q": "marcos", "t": "No. Pero así funciona." },
+            { "acot": "Marcos se queda mirando el móvil. Luego mira a Aroa. Luego al techo, que es donde mira la gente de esta casa cuando piensa." },
+            { "q": "marcos", "t": "Lo que más rabia me da es que si otro del equipo faltara a la final por una promesa yo le diría que ha hecho bien. Y a mí mismo me estoy buscando una excusa. Me estoy haciendo una excepción.", "carta": "excepcion" },
+            { "q": "aroa", "t": "Yo bailo a las seis y cuarto, la cuarta. Si el partido empieza a las seis, igual puedes ver el descanso en el móvil." },
+            { "q": "marcos", "t": "Aroa, no me lo pongas fácil, que lo estoy pensando en serio." }
+          ]
+        },
+        {
+          "tipo": "rafaga",
+          "frases": [
+            { "t": "Una promesa que cuesta mucho cumplir deja de valer.", "ok": "trola", "por": "Es al revés: cuando cuesta es cuando es promesa. Si solo vale cuando te viene bien, era un plan con buenas palabras." },
+            { "t": "Lo mejor es siempre lo que hace más feliz a más gente.", "ok": "depende", "por": "Muchas veces sí: la balanza es una herramienta buenísima. Pero hay cosas que no pesan bien en ella: una promesa, un derecho, la palabra de alguien. Cuando aparecen, la balanza se atasca." },
+            { "t": "Si haces lo mismo que otro y a ti te sale mal por mala suerte, mereces el mismo juicio que él.", "ok": "verdad", "por": "Lo que hiciste fue lo mismo; el dado cayó distinto. Juzgar por el dado es juzgar la suerte, no a la persona. Lo sabemos y lo hacemos igual. Por eso hay que mirarlo dos veces." },
+            { "t": "Las reglas que pides a los demás valen también para ti cuando te toca.", "ok": "verdad", "por": "Si no, no son reglas: son cosas que les pides a los demás. Marcos lo ha visto solo, que es la manera más incómoda de verlo." },
+            { "t": "Una promesa que llevas años intentando cumplir está rota.", "ok": "depende", "por": "Depende de si se sigue intentando de verdad o se repite para que el otro se calle. Raquel dice que la casita está en marcha. Ella sabrá: es la que recibe la promesa." }
+          ]
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, el miércoles. Marcos aún no ha decidido (o sí). Esta vez puedes usar también cartas de marrones anteriores de la temporada. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "marcos", "t": "He hablado con el entrenador. Le he dicho que llego al segundo tiempo. Me ha dicho que vale pero que no se lo cuente a nadie, porque si no todos pedirán lo mismo. Y ahí me he dado cuenta de algo.", "ok": "todos", "pista": "¿Qué prueba ha hecho el entrenador sin querer?", "por": "La del «¿y si todos?». El entrenador la ha hecho sin querer: si todos pidieran lo mismo, no habría equipo. Marcos se ha dado cuenta de que una excepción que no puede ser para todos tiene algo raro. Buena pregunta para el entrenador también." },
+            { "q": "raquel", "t": "He vuelto a mirar casas en el campo. Las mismas que no podemos pagar. Lo hago cada otoño. No es un plan: es la promesa dando señales de vida.", "ok": "palabra", "pista": "¿Qué mantiene viva una promesa de quince años?", "por": "Que se sigue intentando, aunque cueste y aunque no llegue. Una promesa es «cuenta conmigo aunque me cueste». Raquel lo está contando. Y Javi, mirando casas." },
+            { "q": "elsa", "t": "He hecho cuentas: si Marcos va al festival, Aroa feliz, equipo un poco menos, él fastidiado. Si va al partido, equipo feliz, Aroa hecha polvo, él culpable. Me sale empate. La balanza no sirve para esto.", "ok": "balanza", "pista": "¿Qué método ha usado Elsa y dónde se ha atascado?", "por": "La balanza. Y se ha atascado donde se atasca siempre: cuando lo que pesa no se puede pesar. Que te salga empate ya es información: algo más está decidiendo." },
+            { "q": "javi", "t": "Hoy he dicho una mentira piadosa a un vecino sobre su coche nuevo (es horrible). Lo pongo aquí para que conste que el puente también lo rompemos los padres.", "ok": "confianza", "pista": "Esta carta es de otro marrón. ¿Qué pierde Javi con cada «qué bonito»?", "por": "Una tabla del puente. Esta carta era de la tarta de sal, pero vale igual para los coches de los vecinos. Las cartas no caducan; eso es lo bueno." },
+            { "q": "aroa", "t": "Marcos viene al festival. Me lo ha dicho. Luego se va corriendo al partido. Me ha pedido que baile la primera, pero yo bailo la cuarta y no puedo cambiarlo. Dice que entonces ve la cuarta y llega tarde.", "ok": "legal", "pista": "¿Esconde algo o es el plan de Marcos?", "por": "Legal. Es el plan de Marcos, y es un plan que cuesta: llegar tarde a una final. Eso es lo que lo hace promesa. Aroa, baila fuerte." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Vamos a ver, una promesa a una niña de diez años sobre un festival de baile no puede valer lo mismo que una final con doce personas que cuentan contigo. Las promesas se hacen sin saber el futuro; cuando el futuro cambia, cambia la promesa. Eso no es fallar: es ser razonable. 🫱",
+        "objetivo": "Que piense qué hace que una promesa valga (justo que cueste), cuándo es razonable romperla (hay casos) y quién decide eso (¿el que prometió, solo?). Que use la balanza y vea dónde se atasca. Que mire la trampa de hacerse una excepción. Si decide ir al partido, que diga qué le debe a Aroa después y cómo lo paga.",
+        "concede": ["Que hay promesas que es razonable romper, y lo honrado es decirlo a la cara y pagar el precio.", "Que el equipo también cuenta: no son «doce fastidiados», son doce que confiaban.", "Que la solución de Marcos (festival y luego partido tarde) es imperfecta y por eso mismo es honrada."],
+        "deja_pensando": "¿Qué promesa te han hecho a ti que aún esperas? ¿Cómo sabes si está rota o solo en marcha?",
+        "evitar": ["Decidir por Marcos.", "Nombrar métodos famosos ni a sus autores.", "Hacer que Aroa parezca una cría por querer que vayan a verla."]
+      },
+      "papel": "Escribe en papel una promesa que hiciste tú y te costó cumplir (o no cumpliste). Debajo: ¿qué pesaba en cada lado?, ¿te hiciste una excepción?, ¿qué le debías al otro después? Y una promesa que te hicieron a ti y que sigues esperando. Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas lo que Marcos debería decirle al equipo (no a Aroa: al equipo) para contar por qué llega tarde a la final sin hacerse la víctima ni pedir perdón de más.",
+        "rubrica": { "1": "Dice por qué llega tarde.", "2": "Lo dice con honradez, sin victimismo y respetando al equipo.", "3": "Honrado, respetuoso, con una frase que el entrenador recordaría, y se ve que ha pensado en los doce. Lo ha currado de verdad." }
+      }
+    }
+  ],
+  "ficha": {
+    "titulo": "¿Tú qué harías?",
+    "idea": "No hay una báscula mágica que diga qué está bien. Pero hay tres preguntas que ayudan: ¿qué querías?, ¿qué pasó?, ¿y si todos hicieran lo mismo? Cuando las tres discuten, ahí empieza lo difícil. Y ahí es donde se ve quién eres.",
+    "claves": ["🌍 ¿Y si todos hicieran lo mismo?", "👵 El dinero (y el daño) siempre es de alguien: ponle cara", "✋ Desviar no es empujar: nadie es una herramienta", "🌉 Las mentiras pequeñas rompen tu palabra, no al otro", "🫱 Una promesa es promesa justo cuando cuesta"],
+    "pregunta_cena": "¿Hay alguna mentira que esté bien decir? Pon una de verdad, de esta semana."
+  }
+}

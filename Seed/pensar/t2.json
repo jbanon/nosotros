@@ -1,0 +1,294 @@
+{
+  "temporada": 2,
+  "titulo": "¿Sigo siendo yo?",
+  "subtitulo": "Si cambias de cuerpo, de ideas y de amigos, ¿quién queda?",
+  "emoji": "🚲",
+  "disfrazado": {
+    "apodo": "El del río",
+    "pistas": [
+      "Un señor que se pasa las tardes en el puente mirando el agua. Dice que nadie se baña dos veces en el mismo río. Elsa le dijo que ella se baña en la piscina.",
+      "Dice que lo único que no cambia es que todo cambia. Raquel le contestó que su lista de la compra tampoco cambia, y él sonrió como si hubiera ganado.",
+      "A veces llora mirando el río. No de pena, dice: de ver cómo se va.",
+      "Habla en frases cortas y raras, como acertijos. Marcos dice que es porque le gusta que le pregunten qué ha querido decir.",
+      "Dice que el camino de subida y el de bajada son el mismo camino. Aroa le preguntó si entonces la cuesta de la plaza también, y él dijo que exactamente."
+    ]
+  },
+  "marrones": [
+    {
+      "id": "bici",
+      "titulo": "La bici de Marcos",
+      "emoji": "🚲",
+      "teaser": "A la bici de Marcos le han cambiado todas las piezas en un año. Elsa ha guardado las viejas. Ahora hay dos bicis y una pregunta.",
+      "narra": "Sábado en el trastero. Hay una bici roja colgada (la de Marcos) y, en el suelo, una bici roja hecha de piezas viejas que Elsa ha montado con un vídeo y mucha paciencia. Yo he olido las dos. Huelen igual: a Marcos.",
+      "cartas": [
+        { "id": "rio", "emo": "🌊", "nom": "El río", "txt": "Un río cambia de agua todo el rato y sigue siendo el río. Tú cambias de piel, de altura y de ideas y sigues siendo tú. ¿Qué es lo que sigue, si el agua no?" },
+        { "id": "piezas", "emo": "🧩", "nom": "Más que sus piezas", "txt": "Una cosa no es solo el montón de sus piezas: también es su historia, para qué se usa y quién la ha tenido. Por eso dos bicis iguales no son la misma bici." },
+        { "id": "celulas", "emo": "🫀", "nom": "Tú también cambias de piezas", "txt": "Casi todo lo que te forma se renueva con los años: piel, sangre, hasta huesos. Eres una bici a la que le cambian las piezas despacito. Y nadie te ha devuelto a la tienda." },
+        { "id": "nombre", "emo": "🏷️", "nom": "El nombre que se queda", "txt": "A veces lo único que no cambia es cómo lo llamamos y quién dice que es suyo. Un nombre es un acuerdo. Y los acuerdos valen… mientras todos los acepten." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Ya no hay trampas: aquí hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "marcos", "t": "¿Qué hace mi bici en el suelo? ¿Y por qué hay otra colgada?" },
+            { "q": "elsa", "t": "La colgada es la tuya. La del suelo la he montado yo con tus piezas viejas: el cuadro doblado (lo he enderezado), las ruedas, el sillín, el timbre… Todo lo que papá fue cambiando este año." },
+            { "q": "marcos", "t": "Pues la mía es la mía. La tengo desde los nueve. Es la misma de siempre.", "carta": "rio" },
+            { "q": "elsa", "t": "No le queda ni un tornillo de la original. Todo lo de siempre está en la del suelo." },
+            { "q": "naia", "t": "Entonces la del suelo es la bici de Marcos y la colgada es una impostora. Qué fuerte, Marcos, llevas meses con una desconocida." },
+            { "q": "marcos", "t": "No es solo las piezas. Es la bici con la que me caí en la cuesta, la que llevé al río, la que tiene la pegatina del dragón… aunque la pegatina sea nueva.", "carta": "piezas" },
+            { "acot": "Javi aparece con un café y cara de que esto va a durar." },
+            { "q": "javi", "t": "A ver, para que lo entendáis: tú, Marcos, has cambiado casi todas tus piezas desde que naciste. Piel, pelo, sangre… Y no te hemos devuelto a la tienda.", "carta": "celulas" },
+            { "q": "marcos", "t": "Porque no tengo ticket." },
+            { "q": "aroa", "t": "Es la de Marcos porque Marcos dice que es la de Marcos y todos decimos que vale. Si mañana decimos que es la de Elsa, pues es la de Elsa.", "carta": "nombre" },
+            { "q": "elsa", "t": "Me gusta cómo piensa esta niña." },
+            { "q": "elsa", "t": "Por cierto, el señor que está siempre en el puente me ha dicho que nadie se baña dos veces en el mismo río. Le he dicho que yo me baño en la piscina. Se ha quedado pensando." }
+          ]
+        },
+        {
+          "tipo": "escala",
+          "pregunta": "¿Cuánto sigue siendo la bici de Marcos SU bici?",
+          "extremos": ["0 = ya es otra bici", "10 = es la misma de siempre"],
+          "pasos": [
+            "Javi le cambia el timbre, que sonaba a pato enfermo.",
+            "Pinchazo doble en la plaza: ruedas nuevas, las dos.",
+            "Sillín nuevo. El viejo pinchaba en sitios de los que no se habla en la cena.",
+            "Marcos dobla el cuadro contra el bordillo. Cuadro nuevo. Ya no queda ni una pieza de la original.",
+            "Elsa recoge todas las piezas viejas del trastero y monta una bici que anda. Ahora hay dos bicis rojas. ¿Cuánto es la colgada la de Marcos?"
+          ],
+          "por": "No hay número bueno. Lo interesante es dónde te ha dado el bajón: ¿con el cuadro?, ¿cuando apareció la de Elsa? Justo ahí está tu idea de qué hace que una cosa sea esa cosa. Guárdala, que la vamos a usar."
+        },
+        {
+          "tipo": "grupo",
+          "intro": "En el grupo, esa tarde, todo el mundo tiene una bici en la cabeza. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "naia", "t": "Mi guitarra lleva cuerdas nuevas, clavijas nuevas y una pegatina tapando un golpe. Sigue siendo mi guitarra porque es la que sonó en mi primer cumple con público, no por la madera.", "ok": "piezas", "pista": "¿Qué dice que la hace suya: las piezas o lo que ha vivido con ella?", "por": "Lo que la hace suya es la historia, no la madera. Por eso una guitarra igual de la tienda no sería esa guitarra." },
+            { "q": "miranda", "t": "El grupo de baile se llama igual que hace tres años, pero no queda ninguna de las de entonces. Solo el nombre y la monitora. Pues es el mismo grupo, ¿no?", "ok": "nombre", "pista": "¿Qué es lo único que no ha cambiado?", "por": "Lo único que sigue es el nombre y que todos lo llaman igual. Un nombre es un acuerdo: vale mientras lo aceptemos." },
+            { "q": "javi", "t": "Nuestro grupo de la familia se llama «Los 7 + Briska» desde que Aroa tenía 3 años. Lo abrí yo. Es una foto de este chat.", "ok": "legal", "pista": "¿Esconde alguna idea o es solo una foto?", "por": "Legal: es solo Javi poniéndose tierno con un chat. Pasa a veces." },
+            { "q": "raquel", "t": "Me he mirado en una foto de hace 20 años y no me reconozco ni en una peca. Y aun así soy yo. ¿Qué es lo que sigue, si todo lo demás se ha ido?", "ok": "rio", "pista": "Todo cambia y algo sigue. ¿Qué carta era esa?", "por": "El río: el agua se va toda y el río sigue. Raquel ha cambiado hasta las pecas y Raquel sigue. ¿Qué es lo que sigue? Esa es la pregunta de la temporada." },
+            { "q": "marcos", "t": "He leído que en diez años no te queda casi ninguna célula de las de ahora. O sea que el Marcos de 24 años será un desconocido que se queda mi habitación.", "ok": "celulas", "pista": "¿De qué piezas habla ahora?", "por": "De las tuyas. Cambias de piezas despacito, como la bici, y nadie te devuelve a la tienda. Al de 24 años dale recuerdos." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Te lo pongo fácil: la bici de Marcos es la del suelo. Punto. Son SUS piezas, las de verdad, las que compró con sus ahorros. La colgada es un recambio con pegatina. ¿O a ti te vale cualquier cosa que tenga el mismo nombre? 🚲",
+        "objetivo": "Que vea que hay por lo menos tres respuestas razonables (las piezas, la continuidad poco a poco, la historia y el uso) y que ninguna gana del todo. Si se agarra a las piezas: ¿y tú, que has cambiado casi todas? Si se agarra a la historia: ¿entonces si Elsa le cuenta a la del suelo todas las aventuras, cambia de dueño?",
+        "concede": ["Que lo de las piezas tiene fuerza: si te roban la bici y te dan una igual, no te da igual.", "Que la continuidad (cambiar poco a poco) cuenta bien por qué la colgada parece la misma: nunca hubo un salto.", "Que el nombre y el acuerdo importan de verdad: es como funciona casi todo lo que tenemos."],
+        "deja_pensando": "Si pudieran cambiarte a ti todas las piezas de golpe, en un segundo, por otras iguales… ¿seguirías siendo tú? ¿Y si lo hacen despacito, como ya está pasando?",
+        "evitar": ["Nombrar barcos famosos ni cuentos antiguos.", "Dar una respuesta final.", "Burlarse de Marcos por la pegatina del dragón."]
+      },
+      "papel": "Busca en casa una cosa que lleve mucho tiempo con vosotros y a la que le hayan cambiado piezas (una bici, una lámpara, un peluche recosido, el sofá con la funda nueva). Dibújala en papel y marca con un color lo que es original y con otro lo que es nuevo. Debajo: ¿sigue siendo la misma? ¿Por qué? Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas el argumento más convincente para que la bici de Elsa (la de las piezas viejas) sea la verdadera bici de Marcos. Después, una línea que lo desmonte.",
+        "rubrica": { "1": "Da una razón clara a favor de la del suelo.", "2": "La razón es buena, está bien contada y la última línea le hace daño de verdad.", "3": "Argumento sólido, réplica afilada y, además, se ve que ha pensado qué hace que una cosa sea esa cosa. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "foto",
+      "titulo": "La foto de los cinco años",
+      "emoji": "📸",
+      "teaser": "Raquel encuentra una caja de fotos. Aroa con dos años no se acuerda de nada. Naia con cinco odiaba las guitarras. ¿Son ellas?",
+      "narra": "Domingo de lluvia. Raquel ha bajado del altillo una caja que pone «FOTOS (no tirar)». Dentro hay cinco niños que ya no existen y siguen viviendo aquí. Yo no salgo en ninguna: eran tiempos oscuros, sin perra.",
+      "cartas": [
+        { "id": "hilo", "emo": "🧵", "nom": "El hilo de la memoria", "txt": "Lo que cose a la Aroa de 2 años con la de hoy es que la de hoy se acuerda (o le han contado) lo que hizo la de 2. ¿Y lo que no recuerdas? ¿Lo hiciste tú o alguien que se parecía?" },
+        { "id": "otra", "emo": "👧", "nom": "La otra tú", "txt": "Puedes tener los gustos justo al revés que tu yo de hace años y seguir siendo tú. Así que tú no eres tus gustos. Entonces, ¿qué eres?" },
+        { "id": "cuerpo", "emo": "🦶", "nom": "El mismo cuerpo (más o menos)", "txt": "Eres tú porque es tu cuerpo, que ha ido creciendo sin saltos: nunca te fuiste a dormir siendo uno y te despertaste siendo otro. El cuerpo es el hilo que no se corta… ¿o sí?" },
+        { "id": "promesa", "emo": "🤞", "nom": "La promesa de la de antes", "txt": "Si la Naia de 9 años prometió algo, ¿la de 14 tiene que cumplirlo? Si dices que no, estás diciendo que eran dos personas. Si dices que sí, estás diciendo que cargas con todo lo que hiciste." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "raquel", "t": "Mirad esta: Aroa con dos años, metida en la bañera con un calcetín en la cabeza." },
+            { "q": "aroa", "t": "Yo no me acuerdo de eso. Si no me acuerdo, igual no fui yo. Igual fue otra niña con mi cara.", "carta": "hilo" },
+            { "q": "miranda", "t": "Fuiste tú, Aroa. Te lo digo yo, que te puse el calcetín." },
+            { "q": "raquel", "t": "Y esta: Naia con cinco años llorando porque le regalaron una guitarra de juguete. La tiró al suelo. Odiaba las guitarras." },
+            { "q": "naia", "t": "Esa niña y yo no tenemos nada en común. Ni los gustos, ni el pelo, ni el gusto para los calcetines. Y aun así dicen que soy yo.", "carta": "otra" },
+            { "q": "elsa", "t": "Eres tú porque es tu cuerpo. Has crecido sin saltos: cada día un poquito más alta, nunca te acostaste siendo una y te levantaste siendo otra.", "carta": "cuerpo" },
+            { "q": "marcos", "t": "Elsa, con esa lógica, Briska es la misma que el cachorro ese que mordía zapatillas. Pues no: ahora las huele y las respeta." },
+            { "acot": "Gracias, Marcos. Era respeto. Y un poco de hambre." },
+            { "q": "javi", "t": "Ah, mirad: una carta de Naia con nueve años. «Prometo que siempre, siempre, siempre me gustará Frozen y que cuidaré a Aroa». Firmado y con pegatinas." },
+            { "q": "naia", "t": "La segunda parte la cumplo. La primera la firmó otra persona. No me podéis pedir cuentas por lo que prometió una niña de nueve años.", "carta": "promesa" },
+            { "q": "aroa", "t": "Pues si la de nueve años era otra, la de dos años con el calcetín también era otra. Y entonces nadie de esta foto vive aquí." },
+            { "q": "raquel", "t": "Qué bien que bajé la caja." }
+          ]
+        },
+        {
+          "tipo": "rafaga",
+          "frases": [
+            { "t": "Si no te acuerdas de algo que hiciste, no lo hiciste tú.", "ok": "trola", "por": "Si fuera así, nadie habría nacido, porque nadie se acuerda de nacer. Aunque la memoria cose mucho, no lo cose todo." },
+            { "t": "Puedes cambiar de gustos del todo y seguir siendo la misma persona.", "ok": "verdad", "por": "Naia odiaba las guitarras y ahora vive con una. Si fueras tus gustos, Naia habría muerto a los seis. Pues aquí está." },
+            { "t": "Lo que prometiste hace cinco años te sigue obligando.", "ok": "depende", "por": "Depende de qué fuera: si prometiste cuidar a tu hermana, parece que sí; si prometiste que te gustaría Frozen siempre, parece que no. ¿Cuál es la diferencia? Buena pregunta para la cena." },
+            { "t": "El cuerpo es lo que te hace ser tú, porque es lo único que nunca se ha ido.", "ok": "depende", "por": "El cuerpo no se ha ido, pero ha cambiado casi todo (y casi todas sus piezas). Si fuera solo el cuerpo, un golpe en la cabeza que te borre todo no cambiaría quién eres. ¿Lo cambiaría?" },
+            { "t": "La Aroa de dos años y la de diez son la misma persona.", "ok": "verdad", "por": "Lo decimos todos y Aroa lo acepta (hoy). Pero fíjate en lo difícil que ha sido decir por qué. Que algo sea verdad no quiere decir que sea fácil." }
+          ]
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, la misma noche, todo el mundo nostálgico. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "elsa", "t": "He encontrado mi primera medalla. Con seis años. Yo no me acuerdo de la carrera, pero mamá me la ha contado tantas veces que ya me acuerdo de la historia de mamá.", "ok": "hilo", "pista": "¿Qué es lo que une a la Elsa de 6 con la de ahora?", "por": "El hilo de la memoria, y encima un hilo prestado: se acuerda de lo que le han contado. Mucho de lo que recordamos de pequeños es así: cosido por otros." },
+            { "q": "marcos", "t": "Con siete años me daban miedo los perros. Ahora duermo con una encima. Si me viera el de siete, no me reconocería.", "ok": "otra", "pista": "¿Qué ha cambiado del todo y sin embargo…?", "por": "Gustos y miedos justo al revés, y sigue siendo Marcos. Entonces Marcos no es sus miedos. Algo más hay." },
+            { "q": "raquel", "t": "El del río me ha dicho que lo único que no cambia es que todo cambia. Le he dicho que mi lista de la compra tampoco cambia. Ha sonreído como si hubiera ganado.", "ok": "legal", "pista": "¿Esconde una carta o es solo una anécdota?", "por": "Legal: es solo Raquel y el señor del puente. Aunque lo de la lista de la compra… cada semana compráis lo mismo y nunca es la misma compra. Ahí lo dejo." },
+            { "q": "javi", "t": "Con 20 años prometí a un amigo que iríamos juntos a un concierto. Lo cumplí a los 45. Me sentí obligado por el de 20, aunque ya no me gustara el grupo.", "ok": "promesa", "pista": "¿Quién hizo la promesa y quién la pagó?", "por": "La hizo el de 20 y la pagó el de 45. Si Javi se sintió obligado, es que para él eran el mismo. ¿Lo eran?" },
+            { "q": "aroa", "t": "Mamá dice que crecí 3 centímetros este año. Pero no me vi crecer. ¿Cuándo pasó? ¿Mientras dormía?", "ok": "cuerpo", "pista": "¿De qué habla: de recuerdos, de gustos o de…?", "por": "Del cuerpo, que cambia sin saltos y por eso parece que no cambia. Si crecieras 3 centímetros de golpe un martes, te lo pensarías dos veces antes de decir que eres la misma." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Mira, es muy sencillo: tú eres tus recuerdos. Lo que no recuerdas no es tuyo. Por eso Aroa tiene razón: la del calcetín era otra. Y la Naia que prometió lo de Frozen, otra. Caso cerrado. 🧵",
+        "objetivo": "Que ponga a prueba «eres tus recuerdos» con casos: ¿y lo que te cuentan?, ¿y si olvidas una promesa, deja de valer?, ¿y si te inventas un recuerdo? Y que pruebe la otra: «eres tu cuerpo» tampoco aguanta. Que llegue a «quizá es el hilo entero, no una hebra».",
+        "concede": ["Que la memoria es una parte enorme de quién eres: sin ella no sabrías ni tu nombre.", "Que las promesas de los nueve años no obligan igual que las de los catorce, y eso dice algo.", "Que puede que no haya UNA cosa que te hace tú, sino varias hebras trenzadas."],
+        "deja_pensando": "Si mañana te borraran todos los recuerdos pero siguieras con tu cuerpo, tu casa y tu familia… ¿quién se despertaría en tu cama?",
+        "evitar": ["Hablar de enfermedades reales de la memoria con nombre.", "Asustar.", "Cerrar la pregunta."]
+      },
+      "papel": "Pide una foto tuya de cuando tenías la mitad de años que ahora. Pégala o dibújala en un papel y escribe a los lados: tres cosas que tenéis en común y tres que no. Debajo, una frase: lo que te hace la misma persona que ese niño o niña es… Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe una carta de 3–5 líneas a tu yo de dentro de diez años. Pídele una cosa concreta que tenga que cumplir, y dile por qué debería hacerte caso aunque haya cambiado.",
+        "rubrica": { "1": "Hay una petición y una razón.", "2": "La razón habla de verdad de por qué el de dentro de diez años sigue siendo tú.", "3": "Carta con gracia, petición concreta y una razón que hace pensar a los jueces sobre sus propios yos de 20 años. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "cuerpo",
+      "titulo": "El cambio de cuerpo",
+      "emoji": "🔄",
+      "teaser": "Si mañana te despiertas en el cuerpo de tu hermana, ¿quién va a entrenar y quién va al ensayo? Y Briska tiene un chip con un número.",
+      "narra": "Noche de viernes, peli de intercambio de cuerpos. Miranda y Elsa han decidido que ellas serían las mejores intercambiándose. Yo tengo un chip debajo de la piel con un número de quince cifras. Dicen que soy ese número. Yo creo que soy la que huele las zapatillas.",
+      "cartas": [
+        { "id": "dentro", "emo": "🧠", "nom": "Lo de dentro", "txt": "Si te cambian de cuerpo pero sigues con tus recuerdos y tu forma de pensar, casi todos dirían que eres tú. Entonces tú eres lo de dentro… ¿aunque nadie pueda verlo?" },
+        { "id": "fuera", "emo": "🪞", "nom": "Lo que ven los demás", "txt": "Para todos los demás, tú eres tu cara, tu voz y tus maneras. Si te cambian el cuerpo, para ellos has desaparecido. Así que una parte de quién eres la tienen los otros." },
+        { "id": "copia", "emo": "👯", "nom": "La copia exacta", "txt": "Si hacen una copia perfecta de ti, con tus recuerdos y todo, hay dos que creen ser tú. No pueden ser los dos. ¿O sí? ¿Y si la original se borra en el proceso?" },
+        { "id": "chip", "emo": "📟", "nom": "El chip de Briska", "txt": "Un chip, un DNI, un nombre: son maneras de que los demás te encuentren, no lo que eres. Si a Briska le cambian el número, sigue oliendo igual de bien las zapatillas." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "miranda", "t": "Si mañana me despierto en el cuerpo de Elsa, yo voy al ensayo de baile igual, aunque sea con sus piernas. Yo sigo siendo yo, solo que más rápida." },
+            { "q": "elsa", "t": "Y yo iría a entrenar con tu cuerpo y te lo devolvería con agujetas." },
+            { "q": "naia", "t": "O sea que las dos pensáis que sois lo de dentro: los recuerdos, las ganas, la forma de pensar. El cuerpo es como el pijama.", "carta": "dentro" },
+            { "q": "marcos", "t": "Pues para el entrenador de Elsa, la que llega al campo es Elsa. Le da igual quién esté dentro. Y si Miranda-en-Elsa se pone a bailar en la pista, el que ha cambiado para él es Elsa, no Miranda.", "carta": "fuera" },
+            { "q": "aroa", "t": "¿Y si en vez de cambiaros os copian? Una máquina que hace una Miranda igual, con los mismos recuerdos. ¿Cuál va al ensayo?" },
+            { "q": "miranda", "t": "Las dos. Y la monitora flipa." },
+            { "q": "naia", "t": "Pero las dos creen ser la de verdad. Y si la máquina, para copiarte, tiene que borrar a la primera… ¿has viajado o te has muerto y hay otra que lo niega?", "carta": "copia" },
+            { "acot": "Silencio. Hasta la pulga de mi oreja se ha quedado quieta. (Se llama Bripulgosa. Tampoco sabe quién es.)" },
+            { "q": "javi", "t": "Mirad, Briska tiene un chip con un número. Para el veterinario, Briska es ese número. Si lo cambiaran, seguiría siendo Briska. El número es para encontrarla, no es ella.", "carta": "chip" },
+            { "q": "raquel", "t": "Pues igual tu DNI. Lo renuevas y nadie te hace una fiesta de bienvenida." },
+            { "q": "elsa", "t": "Vale, resumen: Miranda es lo de dentro, para el entrenador soy lo de fuera, y para el veterinario Briska es un número. ¿Alguien tiene una respuesta de verdad o seguimos con la peli?" },
+            { "q": "aroa", "t": "Seguimos con la peli. Pero ahora la veo distinta." }
+          ]
+        },
+        {
+          "tipo": "escala",
+          "pregunta": "¿Cuánto sigues siendo tú?",
+          "extremos": ["0 = esa persona ya no soy yo", "10 = soy yo del todo"],
+          "pasos": [
+            "Te cortan el pelo al cero. (Miranda ya está sufriendo.)",
+            "Te despiertas en el cuerpo de un hermano o hermana, con tus recuerdos y tu cabeza.",
+            "Sigues en tu cuerpo, pero te han borrado todos los recuerdos desde los cinco años.",
+            "Una máquina te copia perfectamente. Hay dos. Tú eres… la copia.",
+            "Te copian y borran la original al instante. La copia se despierta en tu cama y desayuna tus cereales."
+          ],
+          "por": "Casi todo el mundo baja en picado entre el pelo y la copia. Fíjate en el paso de los recuerdos: si ahí pusiste poco, crees que eres lo de dentro; si pusiste mucho, crees que eres el cuerpo o lo que ven los demás. No hay número bueno, pero el tuyo dice mucho de ti."
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, después de la peli. Todo el mundo quiere intercambiarse con alguien. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "marcos", "t": "He cambiado el nombre de mi usuario del juego por cuarta vez. Mis amigos me encuentran igual: juego igual de bien (mal). El nombre es para buscarme, no soy yo.", "ok": "chip", "pista": "¿De qué sirve un nombre de usuario?", "por": "Un nombre de usuario es un chip: sirve para que te encuentren. Lo que eres es cómo juegas. (Mal, dice él.)" },
+            { "q": "naia", "t": "Si grabo mi voz y mis canciones y mis respuestas y hacen un programa que habla como yo, cuando yo esté de viaje podéis hablar con ella. ¿Soy yo esa?", "ok": "copia", "pista": "¿Cuántas Naias habría?", "por": "Una copia que habla como tú no es tú… pero si fuera tan perfecta que nadie notara la diferencia, ¿quién lo decide? Tú, desde el viaje. Ella diría lo mismo." },
+            { "q": "raquel", "t": "Cuando conocí a Javi por el chat, durante meses solo era palabras en una pantalla. Y lo quería ya. ¿A quién quería: a lo de dentro, sin haber visto nunca lo de fuera?", "ok": "dentro", "pista": "¿Qué conocía Raquel de Javi y qué no?", "por": "Solo lo de dentro: cómo pensaba, qué contaba, cómo hacía reír. Lo de fuera llegó después. Y aquí estáis, así que algo de razón tienen Miranda y Elsa." },
+            { "q": "javi", "t": "Hoy me he afeitado la barba después de siete años y Aroa ha llorado porque «ese señor no es papá». Lo de dentro sigue igual, pero para ella he desaparecido un rato.", "ok": "fuera", "pista": "¿Para quién ha cambiado Javi?", "por": "Para Aroa, Javi es una cara con barba. Una parte de quién eres la tienen los demás, y cuando la cambias, les cuesta." },
+            { "q": "elsa", "t": "Me he cortado el pelo cinco centímetros. Sigo corriendo igual. Fin del comunicado.", "ok": "legal", "pista": "¿Esconde algo o es solo un corte de pelo?", "por": "Legal: es solo un corte de pelo. No todo lo que cambia es una pregunta gorda. Aunque Miranda discrepe." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Venga, que esto es fácil: tú eres lo de dentro, tus recuerdos y tu forma de pensar. El cuerpo es un envoltorio. Si mañana te pasan a otro cuerpo, sigues siendo tú. Dime que no. 🧠",
+        "objetivo": "Que lleve «soy lo de dentro» hasta el caso de la copia: si hay dos con lo mismo dentro, ¿cuál eres? Y si la original se borra, ¿has viajado o te has ido? Después que pruebe «soy el cuerpo» y vea que tampoco aguanta (la pérdida de recuerdos). Que llegue a que quizá «yo» no es una cosa escondida en un sitio.",
+        "concede": ["Que si te cambian de cuerpo con tus recuerdos, casi todo el mundo diría que eres tú.", "Que lo de fuera importa de verdad para los demás, y uno no es solo para sí mismo.", "Que la copia perfecta es un caso que no existe y a lo mejor por eso no tenemos respuesta."],
+        "deja_pensando": "Si te ofrecen un viaje al norte en una máquina que te copia allí y borra la de aquí en el mismo instante (nadie se da cuenta de nada, ni tú), ¿te subes? ¿Y por qué dudas, si eres lo de dentro?",
+        "evitar": ["Hablar de la muerte más de lo que aparece en la pregunta.", "Nombrar pelis de ciencia ficción concretas.", "Hacer que parezca que hay una respuesta correcta."]
+      },
+      "papel": "Haz dos columnas en un papel: «Lo que soy por dentro» (cosas que nadie ve: recuerdos, miedos, gustos) y «Lo que soy por fuera» (lo que vería alguien que no me conoce). Pon al menos cinco en cada una. Debajo rodea las tres que, si te las quitaran, dejarías de ser tú. Foto.",
+      "lia_jueces": {
+        "consigna": "Te ofrecen la máquina del viaje perfecto (te copia allí y borra la de aquí; nadie se da cuenta de nada). Escribe en 3–5 líneas por qué te subes o por qué no, y una línea con lo que te diría tu hermano o hermana más listillo para fastidiarte.",
+        "rubrica": { "1": "Toma una decisión y da una razón.", "2": "La razón está pensada y la réplica del hermano le hace daño de verdad.", "3": "Decisión, razón sólida, réplica afilada y una última vuelta de tuerca que no se esperaban los jueces. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "cuento",
+      "titulo": "El cuento que te cuentas",
+      "emoji": "📖",
+      "teaser": "Marcos es «el del basket», Elsa «la rápida». Naia escribe una canción sobre sí misma y se da cuenta de que la letra manda.",
+      "narra": "Martes por la tarde. Naia está escribiendo una canción que se titula «Yo» y lleva dos horas con la primera frase. Elsa lleva una escayola en el tobillo (se cayó en una carrera) y una cara de no saber quién es sin correr. Yo me huelo que estas dos cosas van juntas.",
+      "cartas": [
+        { "id": "cromo", "emo": "🃏", "nom": "Más que un cromo", "txt": "«El del basket», «la rápida», «la graciosa»: una etiqueta es cómoda, pero si eres solo eso, el día que no puedas serlo no te queda nada. Eres un álbum, no un cromo." },
+        { "id": "historia", "emo": "📖", "nom": "El cuento que te cuentas", "txt": "Cada uno va contándose quién es, como una canción que se escribe mientras suena. Y el que escribe la letra… eres tú. Puedes cambiar la estrofa que viene." },
+        { "id": "manana", "emo": "🌅", "nom": "El de mañana", "txt": "No eres solo lo que has sido: también eres lo que estás a punto de ser. Un río no se define por el agua que ya pasó, sino también por hacia dónde va." },
+        { "id": "brote", "emo": "🌱", "nom": "Cambiar no es traicionarte", "txt": "Dejar de gustarte algo, cambiar de amigos o de opinión no te vuelve falso: te vuelve vivo. Lo raro sería ser a los 14 lo mismo que a los 9." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "elsa", "t": "Seis semanas sin correr. Seis. No sé qué hacer con las tardes. Es que yo soy la que corre. Si no corro, ¿qué soy?" },
+            { "q": "marcos", "t": "Pues la que no corre. Igual que yo soy el del basket. Si mañana me lesiono, soy el del basket lesionado. Sigo siendo el del basket." },
+            { "q": "naia", "t": "Eso es lo que me pasa con la canción: empiezo «yo soy la que canta» y suena a cromo. Un cromo. Si solo eres una cosa, el día que no puedas serlo te quedas en blanco, como Elsa.", "carta": "cromo" },
+            { "q": "elsa", "t": "Gracias por lo de en blanco." },
+            { "q": "raquel", "t": "Elsa, cuando yo tenía tu edad era «la de las mates». Lo dejé a los veinte y tardé un año en saber qué era. Al final descubrí que era la que organiza fiestas. Nadie lo vio venir. Yo menos." },
+            { "q": "naia", "t": "O sea que uno va contándose quién es, y la historia se puede seguir escribiendo. Como mi canción: la frase de ahora no es la última.", "carta": "historia" },
+            { "q": "miranda", "t": "Pues yo quiero ser la graciosa Y la de los vídeos Y la que baila Y la que se maquilla raro. Un álbum entero, para que no me falte nunca un cromo." },
+            { "q": "javi", "t": "A mí lo que me parece es que Elsa no es solo lo que ha corrido hasta hoy. También es lo que va a hacer con seis semanas de tobillo. Eso también cuenta como ser Elsa.", "carta": "manana" },
+            { "acot": "El señor del río, por lo visto, se pasa las tardes mirando el agua y a veces llora. Naia dice que ella también lloraría si viera el río de aquí." },
+            { "q": "aroa", "t": "Yo antes quería ser veterinaria y ahora quiero ser de las guerreras del k-pop. ¿Soy una traidora?" },
+            { "q": "naia", "t": "Eres una niña que ha cambiado de idea. Lo raro sería que con diez años quisieras lo mismo que con cinco. Cambiar no es traicionarse, Aroa. Es seguir viva.", "carta": "brote" },
+            { "q": "elsa", "t": "Vale. Seis semanas. Igual me pongo a montar bicis con piezas viejas. Alguien tiene que hacerlo." }
+          ]
+        },
+        {
+          "tipo": "rafaga",
+          "frases": [
+            { "t": "Si dejas de hacer lo que mejor haces, dejas de ser tú.", "ok": "trola", "por": "Si fuera verdad, Raquel habría dejado de existir a los veinte. Eres más que tu mejor cromo." },
+            { "t": "Lo que piensas ser dentro de cinco años también forma parte de quién eres ahora.", "ok": "verdad", "por": "Hacia dónde vas es parte de quién eres, como la dirección del río. Por eso cambiar de planes se siente como cambiar un poco de persona." },
+            { "t": "Cambiar de gustos muy a menudo quiere decir que no sabes quién eres.", "ok": "depende", "por": "Depende de si cambias porque descubres cosas o porque cambias según con quién estés. Lo primero es crecer; lo segundo tiene otra carta, y llegará en otra temporada." },
+            { "t": "La historia que cuentas de ti mismo la puedes cambiar.", "ok": "depende", "por": "Lo que pasó no se cambia; cómo lo cuentas y qué estrofa viene después, sí. Elsa puede contar las seis semanas como un desastre o como el verano de las bicis." },
+            { "t": "Los demás también escriben parte de tu historia.", "ok": "verdad", "por": "«La rápida» se lo pusieron a Elsa, no se lo puso ella. Parte de tu cuento lo escriben otros. La pregunta es cuánto les dejas." }
+          ]
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, el martes por la noche. Elsa ha cambiado su foto de perfil por una bici. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "marcos", "t": "Me he dado cuenta de que todos mis amigos me conocen como «el del basket» y ninguno sabe que dibujo. Igual es que solo les he enseñado un cromo.", "ok": "cromo", "pista": "¿Qué ve la gente de Marcos y qué no?", "por": "Un cromo. Los demás solo pueden ver el álbum si lo abres. Y Marcos dibuja, para quien no lo supiera." },
+            { "q": "aroa", "t": "Antes me daba miedo la oscuridad y ahora no. No he cambiado: he mejorado.", "ok": "brote", "pista": "¿Cambiar es traicionarse o…?", "por": "Cambiar no es traicionarte, es seguir viva. Aunque Aroa insiste en que la luz del pasillo se queda encendida igual, por si acaso." },
+            { "q": "javi", "t": "Cuando conocí a Raquel yo era «el tímido». Ella decidió que yo era «el que cuenta historias largas». Y me lo creí. Y aquí estamos, contándoos historias largas.", "ok": "historia", "pista": "¿Quién escribió la letra de Javi y quién se la cree?", "por": "La letra la cambió Raquel y Javi la siguió cantando. El cuento que te cuentas lo escribís varios, pero tú decides qué estrofa sigue." },
+            { "q": "naia", "t": "Ya tengo la primera frase de la canción: «No soy lo que fui, soy lo que estoy a punto de ser». Luego ya veré si rima con algo.", "ok": "manana", "pista": "¿De qué tiempo habla la frase: del pasado o del futuro?", "por": "Del de mañana. Lo que estás a punto de ser también es tú. Y si no rima, que rime la siguiente." },
+            { "q": "elsa", "t": "He montado el freno delantero de la bici de piezas viejas. Funciona. Nadie me lo había pedido.", "ok": "legal", "pista": "¿Esconde algo o es solo un freno?", "por": "Legal. Es solo un freno. Pero ha costado seis semanas y un tobillo. (Y a lo mejor es la primera frase de otro cuento.)" }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Mucho cuento con «eres lo que estás a punto de ser». Mentira: eres lo que has hecho. Elsa es la que corre porque ha corrido mil veces, no porque un día vaya a hacer otra cosa. Lo demás son letras de canción. 📖",
+        "objetivo": "Que pruebe las dos: «eres lo que has hecho» (entonces no se puede cambiar) y «eres lo que vas a hacer» (entonces eres humo). Que llegue a que uno es una historia en marcha: pasado que no se borra y estrofa siguiente que se elige. Y que vea el peligro de la etiqueta cómoda.",
+        "concede": ["Que lo que has hecho pesa y no se borra con una frase bonita.", "Que a veces la etiqueta ayuda: saber que eres «la que corre» te saca de la cama a las 7.", "Que no todo lo que uno quiere ser lo acaba siendo, y hay que contar con eso."],
+        "deja_pensando": "Si pudieras elegir el cromo con el que te conoce todo el mundo, ¿cuál sería? ¿Y es el mismo con el que te conoces tú?",
+        "evitar": ["Convertirlo en una charla de autoestima.", "Decirle quién es.", "Cursilerías sobre sueños."]
+      },
+      "papel": "Dibuja tu álbum de cromos en un papel: al menos seis cromos de cosas que eres (una por cromo, con dibujo o nombre). Marca con una estrella el que la gente conoce más y con un corazón el que tú crees que es más tú. Déjalo con un cromo vacío que ponga «de mañana» y escribe debajo qué podría ir ahí. Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe la primera estrofa (3–5 líneas) de una canción que se titule «Yo». No puede llevar la palabra «soy» y tiene que mencionar algo que ya no eres y algo que todavía no eres.",
+        "rubrica": { "1": "Cumple las reglas: nada de «soy», algo pasado y algo futuro.", "2": "Además suena a canción y dice algo de verdad de quien la escribe.", "3": "Suena, dice algo verdadero, tiene una imagen que se queda y Naia pediría la melodía. Lo ha currado de verdad." }
+      }
+    }
+  ],
+  "ficha": {
+    "titulo": "¿Sigo siendo yo?",
+    "idea": "Cambias de piezas, de gustos y de talla y sigues siendo tú. Lo que te hace tú no es una pieza ni un cromo: es el hilo que las va juntando. Y la próxima puntada la das tú.",
+    "claves": ["🌊 El agua se va toda y el río sigue", "🧩 Una cosa es más que sus piezas: es su historia", "🧵 La memoria cose, pero no lo cose todo", "🃏 Eres un álbum, no un cromo", "🌅 También eres lo que estás a punto de ser"],
+    "pregunta_cena": "¿Qué cosa de ti no ha cambiado nada desde que tenías cinco años? ¿Seguro?"
+  }
+}

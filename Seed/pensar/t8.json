@@ -1,0 +1,330 @@
+{
+  "temporada": 8,
+  "titulo": "Lo que de verdad importa",
+  "subtitulo": "¿Tener más cosas nos hace más felices o más ocupados?",
+  "emoji": "🧸",
+  "disfrazado": {
+    "apodo": "El del jardín",
+    "pistas": [
+      "Un señor con un jardín pequeño detrás de la plaza. La puerta está siempre abierta y entra quien quiere. Briska entró y le dio agua. Dice que es lo que más tiene.",
+      "Dice que con pan, agua y un amigo ya tiene un banquete. Raquel le llevó una tarta y dijo que eso ya era un exceso. Se la comió entera.",
+      "Tiene escrito en la puerta que ahí lo más importante es pasarlo bien. Y luego te da lentejas. Marcos dice que es publicidad engañosa.",
+      "Dice que lo que necesitamos de verdad es poquísimo y lo que creemos necesitar es un montón, y que casi todos los disgustos vienen de confundir las dos listas.",
+      "Dice que no hay que tener miedo de lo que no vas a sentir. Aroa le preguntó si eso valía para las inyecciones y él dijo que las inyecciones sí se sienten, así que no."
+    ]
+  },
+  "marrones": [
+    {
+      "id": "peluches",
+      "titulo": "Todos los peluches del mundo",
+      "emoji": "🧸",
+      "teaser": "Aroa tiene 47 peluches y quiere el 48. Marcos quiere la consola nueva. Miranda, el pintalabios que le falta. Cada uno sabe exactamente qué le falta para ser feliz.",
+      "narra": "Sábado por la mañana. Aroa ha contado sus peluches: 47. Quiere el 48, uno concreto, y dice que con ese ya. Marcos dice lo mismo de una consola. Miranda, de un pintalabios. Javi, de una herramienta que no sabe para qué sirve. Yo tengo un hueso. Uno. Lo escondo y lo pierdo y lo encuentro. Es un sistema perfecto.",
+      "cartas": [
+        { "id": "unomas", "emo": "🧸", "nom": "Uno más y ya", "txt": "El peluche 48 da la misma alegría que dio el 47, y dura lo mismo: unos días. Luego aparece el 49. «Uno más y ya» es la frase que más veces se ha dicho en la historia y nunca ha sido verdad." },
+        { "id": "cinta", "emo": "🏃", "nom": "La cinta de correr", "txt": "Consigues algo, te alegras, te acostumbras, vuelves al mismo sitio y quieres otra cosa. Corres y corres y la cinta te deja donde estabas. Saberlo no te baja de la cinta, pero te deja ver que estás en una." },
+        { "id": "pan", "emo": "🍞", "nom": "Pan, agua y una amiga", "txt": "Hay deseos que son de verdad necesarios (comer, dormir, alguien con quien hablar), otros que son naturales pero no necesarios (que el pan sea de chocolate) y otros que son humo (que sea el pan más caro). Los del tercer grupo nunca se llenan: por eso cansan." },
+        { "id": "polvo", "emo": "🧹", "nom": "Lo que tienes te tiene", "txt": "Cada cosa que tienes pide algo: sitio, limpieza, cuidado, miedo a perderla. Cuarenta y siete peluches son cuarenta y siete sitios y un montón de polvo. A veces lo que tienes acaba teniéndote a ti." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "aroa", "t": "Tengo 47. Si consigo el 48, el zorro con bufanda, ya está. Ya no quiero más. Ese es el último." },
+            { "q": "naia", "t": "Eso dijiste del 46. Y del 40. Y del oso de la bufanda, que ahora tiene bufanda y no te acuerdas de él." },
+            { "q": "aroa", "t": "Esta vez es distinto." },
+            { "q": "elsa", "t": "El 48 te va a dar la misma alegría que el 47 y va a durar lo mismo: una semana. Luego llega el 49. «Uno más y ya» es la frase que más veces se ha dicho en el mundo y no ha sido verdad ni una.", "carta": "unomas" },
+            { "q": "marcos", "t": "Lo mío es distinto. La consola nueva sí cambia todo. Con la que tengo ya no soy feliz." },
+            { "q": "javi", "t": "Con la que tienes fuiste el niño más feliz del mundo durante tres semanas. Lo tengo en vídeo. Luego te acostumbraste y volviste a estar como siempre. Eso es una cinta de correr: corres, corres y te deja en el mismo sitio.", "carta": "cinta" },
+            { "q": "marcos", "t": "Pues quiero correr en una cinta mejor." },
+            { "q": "miranda", "t": "Yo solo quiero un pintalabios. Uno. Es el que me falta de la colección. No es tanto." },
+            { "q": "raquel", "t": "Miranda, hay cosas que necesitas de verdad: comer, dormir, alguien con quien hablar. Hay cosas que te gustan y no necesitas: que el pan sea de chocolate. Y hay cosas que son humo: que sea el pintalabios de la colección. Las de humo nunca llenan. Por eso cansan.", "carta": "pan" },
+            { "q": "miranda", "t": "El mío es de los del medio. Como mínimo." },
+            { "acot": "Javi sale del trastero con una herramienta que compró hace un año, aún en su caja." },
+            { "q": "javi", "t": "No sé para qué sirve. La compré porque estaba de oferta." },
+            { "q": "naia", "t": "Papá, esa herramienta lleva un año ocupando sitio, hay que limpiarla y te da remordimientos cada vez que abres el trastero. No la tienes tú: te tiene ella. Como los 47 peluches de Aroa, que hay que quitarles el polvo cada sábado.", "carta": "polvo" },
+            { "q": "aroa", "t": "A mis peluches les quito el polvo yo. Y me gusta." },
+            { "q": "naia", "t": "A todos?" },
+            { "q": "aroa", "t": "…A doce. Los otros no sé ni cómo se llaman." },
+            { "q": "raquel", "t": "El señor del jardín de la plaza dice que con pan, agua y un amigo ya tiene un banquete. Le llevé una tarta y dijo que era un exceso. Se la comió entera, eso sí." }
+          ]
+        },
+        {
+          "tipo": "escala",
+          "pregunta": "¿Cuánto más feliz sería Aroa?",
+          "extremos": ["0 = igual que ahora", "10 = muchísimo más feliz"],
+          "pasos": [
+            "Le regalan el peluche 48: el zorro con bufanda.",
+            "Le regalan diez peluches de golpe.",
+            "Le regalan cien. Hay que meterlos en el pasillo.",
+            "Le regalan todos los peluches del mundo. Todos. La casa ya no cabe.",
+            "Le quitan los 47 y le dejan solo tres: los que ella elija.",
+            "Le dejan los 47 y, además, una tarde entera para jugar con ellos con Miranda."
+          ],
+          "por": "Mira la curva: casi todo el mundo sube con el 48, poco con los diez, nada con los cien y baja con todos. Luego sube otra vez con «solo tres» y con «una tarde con Miranda». Si tu curva hace eso, acabas de descubrir algo: lo que sube la felicidad de Aroa no es el número. Es otra cosa que ya tenía."
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, esa tarde. Aroa ha elegido a sus tres favoritos y los ha puesto en la cama; el resto, en la estantería. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "marcos", "t": "He mirado el vídeo de cuando me regalaron la consola. Estaba como loco. Hoy la miro y es un trasto. ¿Cuánto me va a durar la nueva? He calculado: tres semanas. Lo pone en el vídeo.", "ok": "cinta", "pista": "¿Qué ha descubierto Marcos mirando el vídeo?", "por": "Que está en una cinta de correr: alegría, costumbre, mismo sitio. Lo bueno es que lo ha visto él solo con un vídeo viejo. Saberlo no le baja de la cinta, pero ya sabe dónde está." },
+            { "q": "miranda", "t": "He contado mis pintalabios. Tengo 23. Uso 2. Los otros 21 están en una caja que no abro. ¿Para qué los tengo? Para tenerlos, creo.", "ok": "polvo", "pista": "¿Quién tiene a quién, Miranda a los pintalabios o…?", "por": "Los pintalabios a Miranda: una caja, un sitio, un «para qué» sin respuesta. Veintiuno te tienen a ti. Los dos que usas, los tienes tú." },
+            { "q": "aroa", "t": "Mis tres: el oso viejo, el conejo sin oreja y la perra negra que se parece a Briska. Con esos duermo. Los otros 44 están bien en la estantería, pero no les hablo.", "ok": "pan", "pista": "¿De qué grupo son los tres de la cama y de cuál los 44?", "por": "Los tres son de los necesarios (compañía para dormir); los 44 son de los que gustan y no hacen falta, o de humo. Aroa ha hecho las dos listas sin saberlo. Y la perra negra, buena elección." },
+            { "q": "javi", "t": "He devuelto la herramienta de la caja. Me han dado un vale. Con el vale me he comprado otra herramienta. Es un problema.", "ok": "unomas", "pista": "¿Qué frase está diciendo Javi sin decirla?", "por": "«Una más y ya». Devuelve una, compra otra, misma caja, mismo trastero. Lo bueno: lo ha escrito él. Reconocer la cinta es el primer paso para bajarse. El segundo es más difícil." },
+            { "q": "elsa", "t": "Esta tarde Aroa y Miranda han jugado tres horas con los peluches de la cama. Tres. Sin pantallas. Lo dejo aquí porque me ha parecido bonito y no sé en qué carta va.", "ok": "legal", "pista": "¿Esconde algo o es una tarde bonita?", "por": "Legal. Es una tarde bonita, y no va en ninguna carta. Es lo que estaba debajo de todas." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Querer cosas es lo que mueve el mundo. Si Aroa no quisiera el peluche 48, no querría nada, y la gente que no quiere nada es la más triste. Lo de «pan, agua y una amiga» es lo que dicen los que no pueden comprarse otra cosa. Querer más no es malo: es estar vivo. 🧸",
+        "objetivo": "Que distinga entre querer (bueno, mueve) y querer siempre una cosa más (cinta). Que haga sus propias listas: lo que necesita, lo que le gusta y lo que es humo, con cosas suyas. Que vea que la felicidad del paso de la escala subía con «tres elegidos» y con «una tarde con Miranda», no con cien. Si se pone del lado de no desear nada, apretar: ¿y los deseos de hacer cosas, de ver gente?",
+        "concede": ["Que desear mueve, y que no querer nada no es sabiduría sino tristeza.", "Que un regalo da una alegría real, aunque dure tres semanas.", "Que es más fácil decir «pan y agua» cuando la nevera está llena."],
+        "deja_pensando": "De las cosas que tienes, ¿cuáles te tienen a ti? ¿Y cuál es la última cosa que te hizo feliz y no se podía comprar?",
+        "evitar": ["Sermonear contra el consumismo.", "Hablar de pobreza real.", "Decirle a Aroa que sus peluches no importan: los tres de la cama importan muchísimo."]
+      },
+      "papel": "Haz tres columnas en un papel: «lo necesito de verdad», «me gusta pero no me hace falta» y «es humo». Mete en ellas las últimas diez cosas que has querido (o pedido). Luego, al lado de cada una de las que tienes: ¿cuánto te duró la alegría? Rodea la que más te duró y escribe por qué. Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas el anuncio de un producto que de verdad haría más feliz a esta familia durante más de tres semanas. Tiene que ser algo que no se pueda comprar. Que suene a anuncio igual.",
+        "rubrica": { "1": "Hay un «producto» que no se compra y suena a anuncio.", "2": "Es algo de verdad de esta casa y se ve por qué duraría.", "3": "Verdadero, con gracia, suena a anuncio y los jueces lo «comprarían» hoy. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "lluvia",
+      "titulo": "Lo que depende de ti",
+      "emoji": "☔",
+      "teaser": "Elsa pierde una carrera por la lluvia. Marcos, un partido por el árbitro. A Javi le cancelan el vuelo al norte. Raquel: el pan no sube. ¿Qué de todo eso era suyo?",
+      "narra": "Fin de semana de desastres. Elsa ha perdido una carrera que iba a ganar porque ha llovido a mitad. A Marcos le han robado un partido (dice él) por un árbitro. A Javi le han cancelado el vuelo de la semana del norte. A Raquel no le ha subido el pan. Cuatro personas enfadadas con cosas que no les han preguntado nada. Yo me he mojado también. No me he enfadado con la lluvia: la lluvia no me conoce.",
+      "cartas": [
+        { "id": "tuyo", "emo": "🎒", "nom": "Lo que es tuyo y lo que no", "txt": "Hay cosas que dependen de ti (cómo entrenas, qué dices, qué haces después) y cosas que no (la lluvia, el árbitro, el vuelo). Gastar la rabia en las segundas es tirar la rabia. Gastarla en las primeras es usarla." },
+        { "id": "lluvianoes", "emo": "🌧️", "nom": "La lluvia no es personal", "txt": "La lluvia no sabía que corrías. El árbitro no te conoce. El avión no se canceló para fastidiarte. Casi nada de lo que te sale mal iba contra ti; solo pasó. Quitarle el «contra mí» le quita la mitad del veneno." },
+        { "id": "tecuentas", "emo": "🗯️", "nom": "Lo que pasa y lo que te cuentas", "txt": "Lo que pasa es una cosa: llovió, perdiste. Lo que te cuentas después es otra: «siempre me pasa a mí», «no valgo». Lo primero no lo eliges. Lo segundo, sí. Y lo segundo es lo que más duele." },
+        { "id": "presente", "emo": "⏱️", "nom": "Hoy es el único día que hay", "txt": "El vuelo de la semana que viene y la carrera de ayer no existen ahora mismo: uno aún no ha llegado y la otra ya se fue. Lo único donde puedes hacer algo es hoy. Suena a frase de taza, y las tazas a veces tienen razón." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "elsa", "t": "Iba primera. Empezó a llover en la segunda vuelta y resbalé. Segunda. Por la lluvia. Si no llueve, gano." },
+            { "q": "marcos", "t": "Y a mí me han robado el partido. El árbitro no pitó dos faltas. Si las pita, ganamos." },
+            { "q": "javi", "t": "Y a nosotros nos han cancelado el vuelo al norte. La semana que llevamos esperando todo el año." },
+            { "q": "raquel", "t": "Y el pan no me ha subido. Pero eso lo digo solo para estar en el grupo de los enfadados." },
+            { "q": "naia", "t": "A ver, hagamos dos montones. Lo que depende de vosotros: cómo entrenas, cómo juegas, qué haces esta tarde. Lo que no: la lluvia, el árbitro, el avión, la levadura. Estáis gastando toda la rabia en el segundo montón. Es tirarla.", "carta": "tuyo" },
+            { "q": "elsa", "t": "Es que me ha fastidiado a mí. A mí." },
+            { "q": "aroa", "t": "La lluvia no sabía que corrías, Elsa. El árbitro no conoce a Marcos. El avión no se ha cancelado para fastidiar a papá. Nada de eso iba contra vosotros. Solo pasó.", "carta": "lluvianoes" },
+            { "q": "marcos", "t": "El árbitro sí iba contra mí. Lo vi en su cara." },
+            { "q": "miranda", "t": "Marcos, has dicho eso de los últimos cuatro árbitros." },
+            { "q": "elsa", "t": "Lo peor no es haber perdido. Es que me he pasado el viaje de vuelta pensando «siempre me pasa a mí», «no valgo para esto». Y eso es mentira, y me lo decía igual." },
+            { "q": "raquel", "t": "Eso es lo que te cuentas, Elsa. Lo que pasó fue: llovió y llegaste segunda. Lo de «siempre» y «no valgo» lo has añadido tú en el coche. Lo primero no lo eliges. Lo segundo, sí. Y es lo que más duele.", "carta": "tecuentas" },
+            { "acot": "Javi mira el móvil buscando otro vuelo. Lo deja. Lo coge. Lo deja." },
+            { "q": "javi", "t": "La semana del norte era la semana que viene y ya la estoy viviendo mal hoy. Y ni siquiera existe todavía." },
+            { "q": "naia", "t": "Ni la carrera de ayer existe ya ni el vuelo de la semana que viene existe aún. Lo único donde podéis hacer algo es hoy. Suena a frase de taza, lo sé. Las tazas a veces tienen razón.", "carta": "presente" },
+            { "q": "elsa", "t": "Hoy puedo entrenar en mojado. Para la próxima lluvia." },
+            { "q": "marcos", "t": "Hoy puedo… no, el árbitro sigue siendo malo." },
+            { "q": "miranda", "t": "Marcos." },
+            { "q": "marcos", "t": "Hoy puedo practicar tiros libres, que fallé tres." }
+          ]
+        },
+        {
+          "tipo": "dilema",
+          "situacion": "Eres Elsa. Has perdido la carrera que ibas a ganar porque llovió y resbalaste. Te queda la tarde del sábado por delante. ¿Qué haces con ella?",
+          "opciones": [
+            { "id": "a", "t": "Me quedo en mi cuarto rumiando. Tengo derecho a estar fastidiada.", "replica": "Tienes derecho, sí. Pero fíjate en lo que haces con la tarde: se la das a la lluvia, que ya te quitó la carrera. ¿Cuánto más le vas a dar? ¿Y qué te cuentas mientras rumias: «llovió» o «no valgo»?" },
+            { "id": "b", "t": "Salgo a entrenar en mojado. Que la próxima vez no me pille.", "replica": "Rabia bien usada: va al montón de lo tuyo. Pero cuidado con una cosa: ¿entrenas porque es lo tuyo o para demostrar algo a una lluvia que no te conoce? Si es lo segundo, sigues en el segundo montón con zapatillas." },
+            { "id": "c", "t": "Me olvido de la carrera y hago otra cosa: peli con Aroa, lo que sea.", "replica": "Hoy es el único día que hay, y lo usas. Bien. Pero «me olvido» a veces es «lo guardo para rumiarlo esta noche». ¿Lo has soltado o lo has escondido? La diferencia se descubre a las once en la cama." },
+            { "id": "d", "t": "Escribo al entrenador para que me diga qué hice mal en el resbalón.", "replica": "Buscas lo que depende de ti dentro de lo que no dependía. Fino. ¿Y si te dice «nada, fue la lluvia»? ¿Lo aceptas o insistes en que tiene que haber algo tuyo? A veces no hay. Y aceptar eso también es tuyo." }
+          ],
+          "giro": {
+            "situacion": "Ahora eres Javi. Han cancelado el vuelo de la única semana del año que pasas con Raquel en el norte. No hay otro vuelo hasta dentro de dos meses. Es sábado por la tarde.",
+            "opciones": [
+              { "id": "a", "t": "Me paso la tarde buscando vuelos imposibles y enfadado con la aerolínea.", "replica": "Si para Elsa elegiste entrenar o soltar y para Javi eliges rumiar, fíjate: le pides a una niña de doce años lo que un adulto no hace. Y la aerolínea no te conoce, igual que la lluvia. ¿Qué parte de esta tarde es tuya?" },
+              { "id": "b", "t": "Busco una alternativa para la semana: un sitio al que se llegue en coche. Con Raquel, hoy mismo.", "replica": "Lo tuyo, usado. Pero ojo: ¿la semana era el norte o era estar con Raquel? Si era lo segundo, no has perdido nada que no se pueda rehacer. Si era lo primero… ¿por qué el norte? Esa pregunta es más interesante que el vuelo." },
+              { "id": "c", "t": "Me olvido del viaje y hago la cena con los niños. Ya veremos.", "replica": "Hoy, aquí, con estos. Vale. Pero «ya veremos» con Raquel al lado, que también esperaba el viaje, puede sonar a que te da igual. Soltar lo que no es tuyo no es soltar a la gente. ¿Se lo has dicho a ella?" },
+              { "id": "d", "t": "Llamo a la aerolínea a ver qué hice mal con la reserva.", "replica": "Buscar lo tuyo dentro de lo que no lo era. Como Elsa con el entrenador. Y si te dicen «nada, fue la niebla»… ¿lo aceptas igual que le pediste a Elsa que lo aceptara? Aquí es donde se ve si lo creías." }
+            ]
+          }
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, el domingo. Elsa ha entrenado en mojado. Javi y Raquel tienen un plan B en coche. El árbitro sigue siendo malo. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "elsa", "t": "He entrenado una hora bajo la lluvia a propósito. He resbalado dos veces y he visto cómo apoyar. La lluvia sigue ahí. Yo ya no resbalo igual.", "ok": "tuyo", "pista": "¿En qué montón ha gastado Elsa la rabia esta vez?", "por": "En el suyo: cómo apoya. La lluvia no cambia; Elsa sí. Eso es usar la rabia en vez de tirarla." },
+            { "q": "javi", "t": "Hemos reservado una casa rural a tres horas en coche. No es el norte. Pero resulta que lo que quería era una semana con vuestra madre, y eso cabe en un coche.", "ok": "presente", "pista": "¿Dónde ha puesto Javi la cabeza: en el vuelo que no hay o…?", "por": "En lo que hay: una semana, una persona, un coche. El vuelo de dentro de dos meses y el de ayer no existen. La casa rural, sí. Y Raquel, también." },
+            { "q": "marcos", "t": "He visto el partido grabado. Las dos faltas eran discutibles. Una no era falta. Yo fallé tres tiros libres que no eran discutibles. El árbitro sigue sin caerme bien, pero ya no es el culpable de todo.", "ok": "lluvianoes", "pista": "¿Qué le ha quitado Marcos al árbitro al ver la grabación?", "por": "El «contra mí». El árbitro no iba a por Marcos: pitó lo que vio, bien o mal. Quitarle lo personal le quita la mitad del veneno. La otra mitad son tres tiros libres, y esos sí son suyos." },
+            { "q": "raquel", "t": "El pan ha subido hoy. Lo digo porque ayer me conté a mí misma que «nunca me sale nada» y hoy me he reído de la Raquel de ayer con una barra en la mano.", "ok": "tecuentas", "pista": "¿Qué era lo que dolía ayer: el pan o lo que Raquel se decía?", "por": "Lo que se decía: «nunca me sale nada». El pan no subió, que es un hecho pequeño; el cuento era enorme. Hoy hay barra y la Raquel de ayer parece otra. Era la misma, con otro cuento." },
+            { "q": "aroa", "t": "Ha llovido hoy también. Me he puesto las botas y he saltado en los charcos con Briska. La lluvia no es personal, pero los charcos sí son míos.", "ok": "legal", "pista": "¿Esconde algo o son charcos?", "por": "Legal. Son charcos, y son de Aroa. Lo que pasa no se elige; lo que haces con las botas, sí. Esto ya no es una carta: es Aroa." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Eso de «lo que depende de ti» es una excusa para conformarse. Si Elsa acepta que la lluvia no es suya, mañana aceptará que la injusticia tampoco, ni la mala suerte, ni nada. Enfadarse con lo que no depende de ti es lo que hace que las cosas cambien. Los conformistas no cambian nada. ☔",
+        "objetivo": "Que distinga entre aceptar lo que no depende de uno (la lluvia) y resignarse ante lo que sí (el entrenamiento, hablar con el árbitro, protestar una norma injusta: eso sí era suyo, en otra temporada). Que vea que hay cosas que parecen del segundo montón y tienen un trozo en el primero. Y que mire el cuento que se cuenta: ¿«llovió» o «no valgo»?",
+        "concede": ["Que hay cosas que no dependen de ti pero sí de muchos, y ahí enfadarse junto a otros sí cambia cosas.", "Que aceptar demasiado rápido puede ser una forma de no intentarlo.", "Que la rabia es una energía real y no hay que avergonzarse de tenerla; solo decidir dónde va."],
+        "deja_pensando": "La última vez que te enfadaste de verdad, ¿con qué fue? Pon ese enfado en uno de los dos montones. ¿Cuánto de él era tuyo?",
+        "evitar": ["Decir «estoico» ni nombrar a emperadores.", "Convertirlo en consejos de autoayuda.", "Decir que enfadarse está mal."]
+      },
+      "papel": "Dibuja en papel dos mochilas: «lo mío» y «lo que no es mío». Mete en ellas todo lo que te ha fastidiado esta semana (una cosa por línea). Luego, en la mochila de «lo que no es mío», busca si alguna cosa tiene un trocito que sí sea tuyo y pásalo con una flecha. Debajo, el cuento que te contaste con la peor de todas y cómo lo contarías hoy. Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas la carta que Elsa le escribiría a la lluvia después de la carrera. Sin insultos. Que se vea que ha entendido qué era de la lluvia y qué era suyo.",
+        "rubrica": { "1": "Separa lo que era de la lluvia y lo que era de Elsa.", "2": "Tiene gracia y se ve el cambio del cuento que se contaba.", "3": "Gracia, cambio verdadero y una frase final que haría sonreír a Elsa en la siguiente carrera mojada. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "enchufe",
+      "titulo": "La máquina de la vida perfecta",
+      "emoji": "🔌",
+      "teaser": "Marcos encuentra un juego en el que siempre ganas, siempre gustas y todo sale bien. Lo deja a los veinte minutos. Naia hace la pregunta: ¿y si fuera la vida entera?",
+      "narra": "Jueves noche. Marcos ha probado un juego nuevo donde no se puede perder: ganas siempre, te quieren todos y todo sale bien. Lo ha dejado a los veinte minutos, aburrido. Naia ha dicho: «¿y si te ofrecen eso pero para la vida entera, y nunca te das cuenta de la diferencia?». Se ha hecho el silencio de los jueves. Yo, mientras, dormía. Estaba soñando que me daban la salchicha. Me he despertado y no. Prefiero el no.",
+      "cartas": [
+        { "id": "enchufe", "emo": "🔌", "nom": "El enchufe de la felicidad", "txt": "Imagina una máquina que te da una vida perfecta por dentro (sientes que ganas, que te quieren, que todo sale) sin que pase nada de verdad. Nunca lo notarías. Casi nadie se enchufa. Y nadie sabe decir muy bien por qué. Esa dificultad es la pregunta." },
+        { "id": "deverdad", "emo": "🪨", "nom": "Querer que sea de verdad", "txt": "Queremos ser felices, sí. Pero también queremos que la felicidad venga de algo real: que la carrera la hayas corrido tú, que el amigo exista, que la canción la hayas hecho. Sentir no es lo único que importa: importa que sea de algo." },
+        { "id": "amigos", "emo": "🫂", "nom": "Los amigos no se descargan", "txt": "De todo lo que hace una vida buena, la gente que te quiere y a la que quieres es lo que más pesa y lo que menos se puede comprar, copiar ni enchufar. Un amigo de la máquina no se entera cuando te pasa algo. Uno de verdad, sí." },
+        { "id": "placer", "emo": "🍦", "nom": "El placer no es lo que creías", "txt": "Pasarlo bien no es el subidón del helado: es sobre todo que no te duela nada, no tener miedo y estar con quien quieres. El subidón se acaba y pide otro; lo otro se queda. Confundirlos es la fuente de medio aburrimiento del mundo." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "marcos", "t": "He probado un juego donde no se puede perder. Ganas siempre, todos te adoran, cada partida es perfecta. Lo he dejado a los veinte minutos. Es un aburrimiento." },
+            { "q": "naia", "t": "Pues ahora imagina que te ofrecen eso para la vida entera: una máquina que te hace sentir que ganas, que te quieren, que todo sale bien. Y nunca te das cuenta de que es una máquina. ¿Te enchufas?" },
+            { "q": "aroa", "t": "No." },
+            { "q": "naia", "t": "¿Por qué no? Serías feliz todo el rato." },
+            { "q": "aroa", "t": "Porque no sería verdad. No sé decirlo mejor." },
+            { "q": "javi", "t": "Casi nadie se enchufa cuando se lo preguntan. Y casi nadie sabe decir por qué. Esa dificultad es justo lo interesante: algo queremos además de sentirnos bien.", "carta": "enchufe" },
+            { "q": "elsa", "t": "Yo quiero que la carrera la haya corrido yo. Si me enchufan y siento que gano sin correr… es como si me regalaran la medalla de otra. No la quiero." },
+            { "q": "miranda", "t": "O sea que no basta con sentir. Hace falta que venga de algo que haya pasado de verdad. Que la carrera exista, que el amigo exista, que la canción la hayas hecho tú.", "carta": "deverdad" },
+            { "q": "marcos", "t": "En el juego perfecto todos me adoraban. Y me daba igual, porque sabía que estaban hechos para adorarme. Un amigo del juego no se entera cuando te pasa algo. Uno de verdad, sí." },
+            { "q": "raquel", "t": "Eso es lo que más pesa de todo, Marcos. La gente que te quiere y a la que quieres. Es lo que menos se puede comprar, copiar ni enchufar.", "carta": "amigos" },
+            { "acot": "Yo me acabo de despertar de un sueño con salchicha. No era de verdad. Prefiero esta cocina sin salchicha." },
+            { "q": "aroa", "t": "¿Y entonces pasarlo bien qué es? Porque yo pensaba que era el helado." },
+            { "q": "javi", "t": "El helado es el subidón: se acaba y pide otro. Pasarlo bien de verdad es más aburrido de contar: que no te duela nada, no tener miedo, estar con quien quieres. Eso se queda. Lo del helado, no. Confundir los dos es la fuente de medio aburrimiento del mundo.", "carta": "placer" },
+            { "q": "marcos", "t": "Pues ahora mismo no me duele nada, no tengo miedo y estoy con vosotros. Supongo que lo estoy pasando bien. Qué raro." },
+            { "q": "naia", "t": "Bienvenido." }
+          ]
+        },
+        {
+          "tipo": "dilema",
+          "situacion": "Te ofrecen la máquina: una vida entera en la que sientes que todo te sale bien, que te quieren y que ganas. Por fuera, estás tumbado en un sillón. Nunca notarías la diferencia. ¿Te enchufas?",
+          "opciones": [
+            { "id": "a", "t": "Sí. Si no noto la diferencia, es una vida feliz. Es lo que todo el mundo quiere.", "replica": "Coherente. Pero piensa: tus hermanos de verdad, los de fuera, te verían tumbado veinte años. Ellos sí notarían la diferencia. ¿La felicidad es solo lo que sientes tú, o también lo que eres para otros? Y otra: dentro de la máquina, ¿quién decide qué sientes? Alguien que no eres tú." },
+            { "id": "b", "t": "No. Quiero que lo que me pase sea de verdad, aunque sea peor.", "replica": "Casi todos dicen esto. Ahora dime por qué, sin usar la palabra «verdad»: si lo sientes igual, ¿qué pierdes? Si contestas «a la gente», bien: ¿entonces lo que querías no era ser feliz, sino estar con ellos?" },
+            { "id": "c", "t": "Sí, pero solo un rato: una semana al año, de vacaciones.", "replica": "Entonces ya lo haces: se llama peli, juego, novela. La pregunta era la vida entera. ¿Por qué una semana sí y una vida no? Lo que te frena ahí es lo que de verdad valoras. Dilo." }
+          ],
+          "giro": {
+            "situacion": "Ahora la máquina no es para ti: es para Briska. Pueden enchufarla a una vida de perro perfecta (salchichas infinitas, paseos eternos, nunca sola) o dejarla seguir con su entrenamiento duro para ser perra guía de alguien que no ve. Tú decides por ella.",
+            "opciones": [
+              { "id": "a", "t": "La enchufo. Es una perra: lo que importa es que sea feliz.", "replica": "Si para ti dijiste que no a la máquina y para Briska dices que sí, entonces crees que a ella solo le importa sentir y a ti también lo real. Puede ser. Pero fíjate en lo que pierde la persona que iba a cruzar la calle con ella. ¿Eso no cuenta en la felicidad de Briska? ¿Cuenta en la tuya?" },
+              { "id": "b", "t": "No la enchufo. Su vida de verdad, con alguien a quien guiar, vale más que un sueño de salchichas.", "replica": "Entonces crees que una vida con algo que hacer por alguien es mejor que una vida de puro placer… para un perro. ¿Lo crees también para ti? ¿Qué es lo que haces tú por alguien que no cambiarías por la máquina?" },
+              { "id": "c", "t": "Que decida ella, de alguna manera.", "replica": "Briska no puede decidir eso, y tú lo sabes. «Que decida ella» es no decidir. Y no decidir, como vimos hace unas temporadas, también es decidir: la máquina se queda apagada o encendida según lo que haya por defecto. ¿Qué hay por defecto?" }
+            ]
+          }
+        },
+        {
+          "tipo": "rafaga",
+          "frases": [
+            { "t": "Si te sientes feliz, eres feliz.", "ok": "depende", "por": "Por dentro, sí. Pero casi nadie quiere la máquina, así que algo más queremos: que la felicidad venga de algo que pasó de verdad. Sentir es necesario; no parece ser suficiente." },
+            { "t": "Lo que más pesa en una vida buena es la gente.", "ok": "verdad", "por": "Es lo que dice casi todo el mundo cuando se le pregunta en serio, y lo que nadie consigue meter en la máquina. Un amigo de la máquina no se entera de nada tuyo." },
+            { "t": "Pasarlo bien es tener muchos subidones.", "ok": "trola", "por": "Los subidones se acaban y piden otro. Pasarlo bien de verdad es más tranquilo: que no te duela nada, no tener miedo, estar con quien quieres. Menos espectacular, mucho más largo." },
+            { "t": "Una peli, un juego o una novela son una máquina de la felicidad pequeñita.", "ok": "verdad", "por": "Lo son: sientes cosas que no te pasan. Y las usamos todos. La diferencia es que sales, y que lo sabes. La pregunta era qué pasa si no sales nunca." },
+            { "t": "Un perro guía es menos feliz que un perro con salchichas infinitas.", "ok": "depende", "por": "Depende de qué llames feliz. Si es el subidón, el de las salchichas gana. Si es tener algo que hacer, alguien al lado y ningún miedo… el guía va bastante bien. Briska, al menos, no se ha quejado." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Si la máquina es perfecta y nunca te das cuenta de la diferencia, no enchufarse es de tontos. Es como rechazar una vida feliz por una superstición: «es que no es de verdad». ¿Y qué? Tú sientes lo mismo. Lo de «la verdad» es un lujo de gente que ya es feliz. 🔌",
+        "objetivo": "Que intente decir por qué no se enchufa sin recurrir a «no es de verdad», y vea que lo que sale es: la gente, hacer cosas uno mismo, que su vida sea suya. Que acepte que las pelis y los juegos son máquinas pequeñas y piense dónde está la diferencia (salir, saberlo). Si dice que sí se enchufa, preguntarle por los que se quedan fuera mirando el sillón.",
+        "concede": ["Que sentirse bien importa de verdad, y nadie quiere una vida real pero horrible por principio.", "Que todos usamos máquinas pequeñas (pelis, juegos) y no pasa nada.", "Que no saber decir por qué no te enchufas no te quita la razón: a veces se sabe antes de poder decirlo."],
+        "deja_pensando": "¿Qué cosa de tu vida de ahora, que no es perfecta, no cambiarías por su versión perfecta en la máquina? Esa cosa es lo que de verdad te importa. ¿Lo sabías?",
+        "evitar": ["Nombrar al de la máquina ni películas de simulaciones.", "Decir que los videojuegos son malos.", "Resolver el dilema."]
+      },
+      "papel": "Escribe en papel cómo sería tu día perfecto dentro de la máquina (todo sale bien). Debajo, tu día de ayer, el real, con lo que salió mal. Luego rodea en el día real las tres cosas que no cambiarías por las de la máquina. Escribe por qué, sin usar la palabra «verdad». Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas el argumento más convincente para enchufarse a la máquina. Hazlo bien, que dé miedo. Y la última línea: lo que te frena a ti, en una frase, sin la palabra «verdad».",
+        "rubrica": { "1": "Hay un argumento a favor y un freno.", "2": "El argumento convence de verdad (incomoda) y el freno es propio y concreto.", "3": "Argumento que haría dudar a los jueces, freno que los emociona y gracia. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "casita",
+      "titulo": "La casita en el campo",
+      "emoji": "🏡",
+      "teaser": "Javi y Raquel llevan quince años soñando con una casita en el campo. «Cuando la tengamos…». Briska cuenta, por fin, para qué se está preparando. Y el último grupo de todos.",
+      "narra": "Domingo, el último de este juego. Hay una cena larga y Javi ha dicho «cuando tengamos la casita en el campo» por tercera vez. Yo tengo que contaros una cosa que no he dicho en ocho temporadas: me estoy preparando para irme. No pronto, pero sí. Seré los ojos de alguien que no ve. Por eso las salchichas, los semáforos y los gatos. Por eso tantas normas. No os lo había dicho porque no sabía cómo. Hoy sí sé: era de esto de lo que iba todo.",
+      "cartas": [
+        { "id": "cuando", "emo": "🗓️", "nom": "El «cuando» que nunca llega", "txt": "«Cuando tenga la casita», «cuando acabe esto», «cuando sea mayor»: el «cuando» es una manera de vivir en un sitio que no existe. Si la vida buena empieza siempre después, nunca empieza. Y mientras, pasa." },
+        { "id": "basta", "emo": "🥖", "nom": "Saber cuándo es bastante", "txt": "Hay una pregunta que casi nadie se hace: ¿cuánto es suficiente? Si no la contestas, la respuesta es siempre «más». El que sabe cuánto es bastante es el único que puede dejar de correr. Y no es el que menos tiene: es el que lo sabe." },
+        { "id": "paraque", "emo": "🧭", "nom": "Para qué", "txt": "Pasarlo bien llena un rato. Tener algo que hacer que importe a alguien llena de otra manera: más tranquila y más larga. Briska no entrena por salchichas: entrena para que alguien cruce. Eso es un «para qué». Es lo que más dura de todo." },
+        { "id": "hoy", "emo": "☀️", "nom": "Hoy, aquí, con estos", "txt": "La casita en el campo igual llega y igual no. Lo que sí hay, seguro, es esta mesa, esta noche y esta gente. Lo que de verdad importa casi siempre ya lo tienes. Lo difícil es darse cuenta mientras pasa." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Último marrón. Hay 4 frases que esconden algo gordo. Tócalas cuando las veas. Y luego, el grupo de todos los grupos.",
+          "lineas": [
+            { "q": "javi", "t": "Cuando tengamos la casita en el campo, vamos a tener un huerto. Y una mesa fuera. Y cenaremos así todos los días." },
+            { "q": "naia", "t": "Papá, llevas quince años diciendo «cuando tengamos la casita». Lo sé porque me lo dices desde antes de que yo supiera lo que era una casita." },
+            { "q": "raquel", "t": "Y mientras, hemos cenado así, con mesa dentro y sin huerto, unas cinco mil veces. Si la vida buena empieza siempre después de algo, no empieza nunca. Y mientras, pasa.", "carta": "cuando" },
+            { "q": "javi", "t": "Ya. Pero soñar está bien." },
+            { "q": "raquel", "t": "Soñar sí. Vivir en el sueño, no." },
+            { "q": "marcos", "t": "¿Y cuánto tendríamos que tener para dejar de querer más? La casita, el huerto, la mesa fuera… ¿y luego?" },
+            { "q": "elsa", "t": "Esa pregunta no se la hace casi nadie: cuánto es suficiente. Si no la contestas, la respuesta es siempre «más». El único que puede dejar de correr es el que sabe cuánto es bastante.", "carta": "basta" },
+            { "q": "miranda", "t": "A mí me basta con dos pintalabios. Lo descubrí hace tres marrones." },
+            { "q": "aroa", "t": "A mí con tres peluches. Y con vosotros." },
+            { "acot": "Me levanto. Me pongo en medio de la cocina. No sé hacer esto, así que lo hago." },
+            { "q": "briska", "t": "Tengo que contaros una cosa. Las salchichas que no miro, los semáforos, los gatos que no persigo: no son por ser buena. Son porque un día me iré con alguien que no ve, y seré sus ojos. Ese es mi para qué. Por eso lo aguanto todo. Me gusta más eso que las salchichas. No sé por qué, pero es así." },
+            { "q": "aroa", "t": "…Lo sabíamos, Briska. Lo sabíamos desde el principio. Pero no sabíamos que tú lo sabías." },
+            { "q": "naia", "t": "Pasarlo bien llena un rato. Tener algo que hacer que le importe a alguien llena de otra manera. Más tranquila. Más larga. Briska no entrena por salchichas: entrena para que alguien cruce.", "carta": "paraque" },
+            { "q": "javi", "t": "Pues igual la casita en el campo llega y igual no. Pero esto, esta mesa, esta noche, vosotros siete y una perra que habla… esto sí lo tenemos. Hoy. Aquí. Con estos.", "carta": "hoy" },
+            { "q": "raquel", "t": "Y el señor del jardín, que tiene la puerta abierta a cualquiera, dice que con pan, agua y un amigo tiene un banquete. Esta noche hay pan, hay agua y hay siete amigos y una perra. Nos sobra banquete." },
+            { "q": "briska", "t": "Me conformo con que me paséis un trozo de pan. Por debajo de la mesa, como siempre. No se lo digáis al entrenador." },
+            { "q": "marcos", "t": "Briska, cuando te vayas… ¿quién va a ser la narradora?" },
+            { "q": "briska", "t": "Vosotros. Ya sabéis mirar despacio. Lo he visto." }
+          ]
+        },
+        {
+          "tipo": "rafaga",
+          "frases": [
+            { "t": "Para ser feliz hace falta tener algo que hacer que importe a alguien.", "ok": "depende", "por": "Casi todo el mundo que lo tiene dice que sí. Pero hay días en que basta con no tener miedo y estar con los tuyos. Las dos cosas son verdad: una llena el rato y otra llena la vida. Briska tiene las dos." },
+            { "t": "Si la vida buena empieza «cuando…», no empieza nunca.", "ok": "verdad", "por": "El «cuando» siempre se mueve: cuando la casita, cuando el huerto, cuando lo otro. La única manera de que empiece es que empiece hoy, con lo que hay." },
+            { "t": "El que sabe cuánto es bastante es el que menos tiene.", "ok": "trola", "por": "Es el que lo sabe, tenga lo que tenga. Puedes tener cuarenta y siete peluches y saber que te bastan tres. Lo de menos es la cantidad; lo de más, saberlo." },
+            { "t": "Soñar con la casita en el campo es malo.", "ok": "trola", "por": "Soñar mueve, como querer. Lo malo es vivir en el sueño y dejar pasar la cena de hoy. Javi puede soñar la casita y cenar aquí. Las dos cosas." },
+            { "t": "Lo que de verdad importa casi siempre ya lo tienes.", "ok": "depende", "por": "Casi siempre, sí: la gente, un sitio, algo que hacer. Pero hay quien no lo tiene, y a esa persona no se le puede decir «ya lo tienes». Por eso Briska se va: para que alguien tenga algo que le falta." }
+          ]
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El último grupo de todos. Esta vez la mano es todo tu álbum: cualquier carta de las ocho temporadas. ¿Qué carta esconde cada mensaje? Ojo: algunos son legales. Y uno es de Briska.",
+          "mensajes": [
+            { "q": "marcos", "t": "Hoy he ganado y llevaba las zapatillas viejas. Está claro: las viejas son las de la suerte. Vuelven las zapatillas.", "ok": "pata", "pista": "Esta es muy antigua. ¿Después quiere decir por eso?", "por": "La pata de conejo, del primer marrón de todos. Ganaste llevándolas, no gracias a ellas. Ocho temporadas y las zapatillas siguen ahí. Marcos también. Esto es lo que se llama coherencia." },
+            { "q": "miranda", "t": "He dejado de seguir a la chica de la piscina. No porque sea mala: porque ya sé qué hay detrás de la pared y prefiero mirar otras cosas. Me ha costado seis meses.", "ok": "salir", "pista": "¿De dónde ha salido Miranda, al final?", "por": "De la cueva, con la luz picando seis meses. Salir a la luz pica, decía la carta. Miranda ha salido despacio, que es como se sale de verdad." },
+            { "q": "naia", "t": "Tengo cuatro acordes y una letra. La canción se llama «Río». Habla de que nadie se baña dos veces en el mismo. La toco el sábado para vosotros, no para nadie más.", "ok": "rio", "pista": "¿Qué carta de la segunda temporada es el título?", "por": "El río, de la segunda temporada. El agua se va toda y el río sigue. Naia ha cambiado todas sus piezas desde el primer marrón y aquí está, con cuatro acordes. El sábado, todos." },
+            { "q": "elsa", "t": "He hecho la lista de la nevera para el mes que viene sin saber qué turno me tocará. Me ha salido rarísima: lo más fácil para la que entrena a las siete, que igual soy yo o igual no. Que conste que lo he hecho a ciegas.", "ok": "venda", "pista": "¿Con qué ha hecho Elsa la lista?", "por": "Con la venda puesta, de la temporada de las normas. Hacer la norma sin saber quién serás es la prueba de que es justa. Rarísima y justa. Pega en la nevera." },
+            { "q": "javi", "t": "He vuelto a mirar casas en el campo. Una hora. Luego he cerrado el ordenador y he venido a cenar. Las dos cosas. Sin sentirme culpable por ninguna.", "ok": "hoy", "pista": "¿Dónde ha acabado Javi después de mirar casas?", "por": "Hoy, aquí, con estos. Soñar la casita una hora y cenar con los siete. No es renunciar: es saber dónde está lo que ya tiene. Las dos cosas. Sin culpa. Eso es lo difícil." },
+            { "q": "raquel", "t": "Me he puesto segurísima de una cosa y antes de decirla he buscado el recibo. No lo tenía. Me la he callado. Es la primera vez en mi vida, creo.", "ok": "porque", "pista": "¿Qué ha buscado Raquel antes de hablar?", "por": "El recibo, de la temporada de «¿lo sabes o lo crees?». Segurísima sin recibo es una creencia. Raquel se ha callado una. Es la primera vez y cuenta doble." },
+            { "q": "aroa", "t": "Ayer no quería ir a una cosa que iban todas y no fui, y dije por qué. Hoy dos han dicho que ellas tampoco querían. Otra vez. Funciona casi siempre. Y cuando no funciona, también.", "ok": "decirno", "pista": "¿Qué carta de la temporada de la libertad es esta?", "por": "Decir no también dice quién eres. Aroa lo hizo con la peli de miedo hace cuatro temporadas y lo sigue haciendo. Y cuando no funciona, también: eso lo ha añadido ella. Es lo mejor de la frase." },
+            { "q": "briska", "t": "Hoy me han puesto la salchicha delante, en la calle, con un gato enfrente y un semáforo en rojo. No he mirado nada. He mirado a Aroa, que me miraba. Eso no es una carta. Es para lo que eran todas.", "ok": "legal", "pista": "¿Esconde una carta o es Briska?", "por": "Legal. No es una carta: es para lo que eran todas. Fin del grupo. Fin del juego. Dale la vuelta a la última ficha y, luego, hay una cosa más que contarte." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Mucho «hoy, aquí, con estos», mucho pan y agua. Muy bonito. Pero el que no quiere la casita en el campo es porque no puede pagarla. La gente que dice que le basta con lo que tiene es la que no ha podido tener más. Admítelo: tú también querrías la casita. 🏡",
+        "objetivo": "Que admita que querer la casita es legítimo (soñar mueve) y a la vez vea la trampa del «cuando». Que distinga saber cuánto es bastante de no poder tener más. Que piense su propio «para qué» (algo que hace que importe a alguien), con Briska de ejemplo. Y que mire si lo que de verdad le importa ya lo tiene. Es el último Liante: puede ser un poco más tierno, pero sin perder la contraria.",
+        "concede": ["Que querer la casita está bien y que decir «me basta» con la nevera llena es fácil.", "Que algunos «cuando» son planes de verdad y hace falta tenerlos.", "Que no todo el mundo tiene lo que importa, y a esos no se les dice «ya lo tienes»: se les ayuda a tenerlo (como hace Briska)."],
+        "deja_pensando": "Si tuvieras que decir cuánto es bastante para ti (cosas, gente, planes), ¿sabrías decirlo? Dilo. Y luego mira cuánto de eso ya tienes hoy, aquí, con estos.",
+        "evitar": ["Nombrar al del jardín ni a nadie.", "Ponerse cursi: Briska se va, pero es una buena noticia para alguien.", "Cerrar la conversación como si ya estuviera todo pensado: queda la revelación."]
+      },
+      "papel": "Escribe en un papel tu «cuánto es bastante»: qué cosas, qué gente y qué planes necesitas de verdad para que tu vida sea buena. Sé honrado. Luego, al lado de cada una, marca ✔ si ya la tienes. Debajo, tu «para qué»: una cosa que haces (o podrías hacer) que le importe a alguien. Y una última línea para Briska. Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas la carta que le darías a Briska el día que se vaya con la persona a la que va a guiar. Sin cursilerías: que se vea lo que has pensado en estas ocho temporadas y qué le deseas de verdad.",
+        "rubrica": { "1": "Hay una despedida y un deseo.", "2": "Sin cursilería, con algo de lo pensado en el juego y un deseo concreto.", "3": "Lo anterior, con gracia, y los jueces tienen que levantarse a por agua. Lo ha currado de verdad." }
+      }
+    }
+  ],
+  "ficha": {
+    "titulo": "Lo que de verdad importa",
+    "idea": "Tener más cosas te hace más ocupado, no más feliz. Lo que de verdad llena es poco y casi siempre ya lo tienes: unos pocos que te quieren, algo que hacer que le importe a alguien y darte cuenta mientras pasa.",
+    "claves": ["🧸 «Uno más y ya» nunca ha sido verdad", "🎒 Gasta la rabia en lo que es tuyo; lo demás, suéltalo", "🪨 Querer que sea de verdad: sentir no basta", "🥖 Saber cuánto es bastante es lo que te baja de la cinta", "🧭 Un «para qué» dura más que cualquier subidón"],
+    "pregunta_cena": "Si esta semana fuera la única que te quedara, ¿qué harías igual y qué dejarías de hacer? ¿Y por qué no lo dejas ya?"
+  }
+}

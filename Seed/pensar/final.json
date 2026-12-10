@@ -1,0 +1,86 @@
+{
+  "titulo": "Los disfrazados se quitan el disfraz",
+  "intro": "Durante ocho temporadas han aparecido ocho raros por la plaza: uno que solo preguntaba, uno que lloraba mirando el río, una señora con un tranvía sin frenos… Ninguno era un vecino. Todos eran gente que vivió hace mucho (o no tanto) y que se hizo exactamente las mismas preguntas que tú te has hecho buscando las zapatillas de Marcos. Aquí están, sin disfraz.",
+  "disfrazados": [
+    {
+      "temporada": 1,
+      "apodo": "El pesado de la plaza",
+      "quien": "Sócrates",
+      "epoca": "Atenas, hace unos 2.400 años",
+      "revelacion": "Se pasaba el día en la plaza de Atenas haciendo preguntas a cualquiera que pasara, hasta que el otro se daba cuenta de que no sabía lo que creía saber. No escribió ni una línea: todo lo que sabemos de él lo contaron sus amigos. Lo echaron de muchos sitios por pesado, y al final la ciudad lo condenó a muerte por «hacer pensar demasiado a los jóvenes». Lo tuyo con las zapatillas de la suerte, el experto del móvil y la sartén de Javi era exactamente lo suyo: pararse a preguntar «¿y eso por qué?» cuando todo el mundo lo da por hecho. Él lo llamaba poner a prueba las ideas. Nosotros, pillar la trampa.",
+      "cita": "«Solo sé que no sé nada.» (Paráfrasis; la idea aparece en la Apología que escribió su amigo Platón, pero la frase exacta no se ha encontrado.)"
+    },
+    {
+      "temporada": 2,
+      "apodo": "El del río",
+      "quien": "Heráclito",
+      "epoca": "Éfeso (hoy Turquía), hace unos 2.500 años",
+      "revelacion": "Decía que todo fluye y que nada permanece: que el río que ves ahora ya no es el de hace un segundo, porque el agua es otra. Y aun así lo seguimos llamando río. Escribía frases cortas y oscuras a propósito, para que la gente tuviera que pensarlas; por eso Marcos decía que el señor del puente hablaba en acertijos. La bici de Marcos con todas las piezas cambiadas, las fotos de los cinco años, el cuento que te cuentas: todo eso es su pregunta. Por cierto, lo del barco al que le cambian todas las tablas es otra historia antigua, la del barco de Teseo; Elsa la hizo con una bici y le salió igual de bien.",
+      "cita": "«No es posible bañarse dos veces en el mismo río.» (Paráfrasis de uno de sus fragmentos; el texto que se conserva dice algo así como «en los mismos ríos entramos y no entramos, somos y no somos».)"
+    },
+    {
+      "temporada": 3,
+      "apodo": "El que dudaba hasta de su sombra",
+      "quien": "René Descartes",
+      "epoca": "Francia y Holanda, siglo XVII (hace unos 400 años)",
+      "revelacion": "Era verdad lo de la cama hasta mediodía: pensaba mejor acostado y calentito, y cuenta que sus mejores ideas le vinieron en un cuarto con estufa. Un día decidió dudar de absolutamente todo (sus ojos, sus manos, el mundo entero: ¿y si un genio malvado me engaña con todo?) para ver qué quedaba en pie. Quedó una sola cosa: que si dudaba, alguien estaba dudando. Es exactamente lo que dijo Javi a Naia aquella mañana de las dos despertadas: «si te lo preguntas, hay alguien preguntándoselo». Y lo de las sombras en la pared, la cueva y la tele es más antiguo todavía: una historia de Platón, el amigo de Sócrates, sobre unos presos que solo veían sombras y creían que eran el mundo.",
+      "cita": "«Pienso, luego existo.» (Auténtica; Discurso del método, 1637.)"
+    },
+    {
+      "temporada": 4,
+      "apodo": "El del café",
+      "quien": "Jean-Paul Sartre",
+      "epoca": "París, siglo XX (hace unos 80 años)",
+      "revelacion": "Escribía en cafés, de verdad, y en uno de sus libros describe a un camarero que «hace de camarero» con tanto esmero que parece una actuación: lo usaba para contar cómo nos ponemos etiquetas y luego hacemos de ellas, en vez de elegir. Decía que estamos «condenados a ser libres»: que no elegir también es elegir, y que «yo soy así» es una manera de esconderse. Marcos y la silla, Miranda haciendo de graciosa, Javi con el ADN de su padre: todo eso lo había visto él en París. Y sí: le dieron el premio Nobel y lo rechazó, porque no quería que le colgaran una etiqueta. Lo de la libertad como músculo que se entrena repitiendo es más antiguo: lo dijo Aristóteles, otro griego, hace 2.300 años, y Briska lo demuestra con cada salchicha.",
+      "cita": "«El hombre está condenado a ser libre.» (Auténtica; El existencialismo es un humanismo, 1946.)"
+    },
+    {
+      "temporada": 5,
+      "apodo": "La del tranvía",
+      "quien": "Philippa Foot",
+      "epoca": "Inglaterra, siglo XX (murió en 2010)",
+      "revelacion": "Fue ella quien inventó el tranvía sin frenos, en 1967: una manera de hacer que la gente se agobiara pensando si es lo mismo desviar un daño que causarlo. Vuestro carrito del súper es su tranvía con yogures. Decía que no es lo mismo hacer daño que dejar que pase, y que ser buena persona es como estar sano: también te viene bien a ti. Dentro de la cabeza de la del tranvía discutían dos que no llevaban disfraz: Immanuel Kant, el de la regla sin excepciones y el «¿y si todos hicieran lo mismo?» (un señor tan puntual que los vecinos ponían el reloj por sus paseos), y John Stuart Mill, el de la balanza de la felicidad. Elsa con los 50 euros, Raquel con la tarta de sal y Marcos con la promesa y el partido los tuvieron a los tres sentados a la mesa sin saberlo.",
+      "cita": "«No es lo mismo hacer daño a alguien que no evitárselo.» (Paráfrasis de la idea central de su artículo de 1967 sobre el problema del doble efecto.)"
+    },
+    {
+      "temporada": 6,
+      "apodo": "El de la venda",
+      "quien": "John Rawls",
+      "epoca": "Estados Unidos, siglo XX (murió en 2002)",
+      "revelacion": "Propuso un truco para saber si una norma es justa: imaginar que la eliges detrás de un «velo de ignorancia», sin saber si vas a ser rico o pobre, fuerte o débil, el que friega o el que come. La norma que elegirías así, a ciegas, es la justa. Y añadió la pregunta que tanto fastidiaba a Marcos: ¿cómo le va, con esta norma, al que peor le va? Era un hombre muy tímido que no se metía en las fotos, y creía que nacer en una casa o en otra es suerte, no mérito, y que las normas deben acordarse de eso. La lista de la nevera, la caja de los móviles y el último yogur eran sus preguntas. Lo del fin de semana sin normas en el que gana el más fuerte lo había pensado otro, trescientos años antes: Thomas Hobbes, que decía que sin normas la vida es «una guerra de todos contra todos» y que por eso hacemos un pacto. Marcos lo descubrió a las once y media con hambre.",
+      "cita": "«La justicia es la primera virtud de las instituciones sociales.» (Auténtica; Teoría de la justicia, 1971.)"
+    },
+    {
+      "temporada": 7,
+      "apodo": "El de la caja de estropajos",
+      "quien": "Arthur Danto",
+      "epoca": "Nueva York, siglo XX (murió en 2013)",
+      "revelacion": "En 1964 entró en una galería y vio unas cajas de estropajos Brillo, iguales que las del súper, expuestas como obras de arte. Se quedó pasmado, y de ahí sacó su idea: lo que convierte algo en arte no se ve con los ojos; hace falta saber dónde está, qué quiere decir y qué historia lleva detrás: lo que él llamó «el mundo del arte». El plátano de Miranda, la zapatilla de Marcos y las patatas de Aroa son sus cajas. Dijo que el arte «se había acabado» (quería decir que ya no había una sola manera de hacerlo) y siguió yendo a museos cada semana. Sin disfraz se colaron también David Hume, que decía que sobre gustos sí hay algo escrito (los buenos jueces se hacen mirando mucho), León Tolstói, que decía que el arte es contagiar lo que sientes (la canción triste de Raquel), y Walter Benjamin, que se preguntó qué pierde una copia perfecta: lo que él llamaba el «aura» y Javi llamó «alguien que estuvo ahí». Lo del acantilado que te deja pequeño tiene nombre antiguo: lo sublime.",
+      "cita": "«Ver algo como arte exige algo que el ojo no puede ver: una atmósfera de teoría artística, un conocimiento de la historia del arte: un mundo del arte.» (Auténtica, traducida; El mundo del arte, 1964.)"
+    },
+    {
+      "temporada": 8,
+      "apodo": "El del jardín",
+      "quien": "Epicuro",
+      "epoca": "Atenas, hace unos 2.300 años",
+      "revelacion": "Tenía un jardín en Atenas con la puerta abierta a cualquiera (mujeres, esclavos, extranjeros: raro para su época), y en la puerta ponía que allí el placer era el mayor bien. Luego te daba pan y agua, porque para él «placer» no era el subidón del helado sino no sufrir, no tener miedo y estar con amigos. Dividía los deseos en los necesarios, los naturales pero no necesarios y los de humo, exactamente como las tres columnas de Raquel. Y decía que la amistad es lo que más pesa de todo. Los peluches de Aroa, la cinta de correr de Marcos y la casita en el campo son su jardín. Sin disfraz pasaron por aquí los estoicos (Epicteto, un esclavo, y Marco Aurelio, un emperador: los dos decían lo mismo sobre separar lo que depende de ti de lo que no, como Elsa con la lluvia), y Robert Nozick, que en 1974 inventó «la máquina de experiencias» para preguntar por qué casi nadie se enchufa. Epicuro también dijo que a la muerte no hay que temerla porque cuando está ella no estás tú; Aroa le preguntó por las inyecciones y él no tenía respuesta para eso.",
+      "cita": "«Mándame un poco de queso, para que pueda darme un banquete cuando quiera.» (Auténtica; fragmento de una carta suya que se conserva.)"
+    }
+  ],
+  "colados": [
+    { "quien": "Platón", "donde": "T3, la tele de la cueva", "que": "La historia de los presos que solo ven sombras en la pared y creen que son el mundo; y el que sale, se deslumbra y cuando vuelve nadie le cree." },
+    { "quien": "John Locke", "donde": "T2, la foto de los cinco años", "que": "Que lo que te hace la misma persona a lo largo del tiempo es la memoria: el hilo que cose a la Aroa del calcetín con la de hoy." },
+    { "quien": "Aristóteles", "donde": "T4, es que yo soy así", "que": "Que uno se hace valiente haciendo cosas valientes: la libertad como músculo, las salchichas de Briska." },
+    { "quien": "Immanuel Kant y John Stuart Mill", "donde": "T5, toda la temporada", "que": "El de la regla sin excepciones y el «¿y si todos?» frente al de la balanza de la felicidad. Discutían dentro de la cabeza de la del tranvía." },
+    { "quien": "Thomas Hobbes", "donde": "T6, un fin de semana sin normas", "que": "Que sin normas la vida es una guerra de todos contra todos y gana el más fuerte; por eso hacemos un pacto." },
+    { "quien": "David Hume, León Tolstói y Walter Benjamin", "donde": "T7, gustos, la canción triste y la máquina", "que": "Que sobre gustos sí hay algo escrito; que el arte contagia lo que sientes; que a la copia perfecta le falta algo que no se ve." },
+    { "quien": "Epicteto y Marco Aurelio", "donde": "T8, lo que depende de ti", "que": "Separar lo que depende de ti de lo que no, y no gastar la rabia en la lluvia." },
+    { "quien": "Robert Nozick", "donde": "T8, la máquina de la vida perfecta", "que": "La máquina de experiencias: si nadie se enchufa, es que queremos algo más que sentirnos bien." },
+    { "quien": "Ulises (de Homero) y el anillo de Giges (de Platón)", "donde": "T4, el nudo al mástil; T5, cuando nadie mira", "que": "Atarse al mástil para cuando canten las sirenas; y qué harías si un anillo te hiciera invisible." }
+  ],
+  "final": {
+    "titulo": "Pensando en el día a día…",
+    "texto": "Durante ocho temporadas no has hecho nada raro. Has buscado unas zapatillas, has discutido por una sartén, has decidido qué hacer con 50 euros, has visto un plátano pegado a la pared y has cenado con una perra que al final habló. Pero cada una de esas cosas era una pregunta que la gente lleva haciéndose miles de años, y las preguntas tienen un nombre. Pensando en el día a día… has aprendido filosofía. No la de los libros gordos: la de verdad, la que empieza cuando alguien dice «blanco y en botella» y tú contestas «¿seguro?». Las cartas del álbum son tuyas. El Liante seguirá por ahí, llevándote la contraria. Y Briska, cuando se vaya, dejará la narración en vuestras manos: ya sabéis mirar despacio.",
+    "cierre": "Ahora ya lo sabes: lo tuyo tiene nombre. Y la plaza sigue llena de pesados haciendo preguntas. Uno de ellos eres tú."
+  }
+}

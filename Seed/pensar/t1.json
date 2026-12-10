@@ -1,0 +1,258 @@
+{
+  "temporada": 1,
+  "titulo": "Que no te la cuelen",
+  "subtitulo": "Por qué nos convencen cosas que son mentira",
+  "emoji": "🕵️",
+  "disfrazado": {
+    "apodo": "El pesado de la plaza",
+    "pistas": [
+      "Un señor mayor que se pasa el día en la plaza y no suelta afirmaciones: solo preguntas. Si le dices que hace buen día te pregunta qué es «bueno».",
+      "Dice que lo único que sabe seguro es que no sabe nada. Naia opina que entonces va sobrado.",
+      "A Javi le preguntó «¿y por qué?» tres veces seguidas sobre la pasta de dientes. Javi se fue a la cuarta.",
+      "Los del bar de la plaza lo echaron una tarde por pesado. Volvió al día siguiente con más preguntas.",
+      "Nunca ha escrito nada. Dice que lo que vale pasa hablando, cara a cara, hasta que el otro se queda callado y piensa."
+    ]
+  },
+  "marrones": [
+    {
+      "id": "zapatillas",
+      "titulo": "Las zapatillas de la suerte",
+      "emoji": "👟",
+      "teaser": "Marcos tiene partido y no encuentra LAS zapatillas. Lo que viene después huele peor que ellas.",
+      "narra": "Sábado, 9:47. Marcos lleva veinte minutos buscando unas zapatillas. No unas cualquiera: LAS zapatillas. Yo las olí hace rato, pero nadie me pregunta a mí.",
+      "cartas": [
+        { "id": "pata", "emo": "🍀", "nom": "La pata de conejo", "txt": "Que algo pase después no quiere decir que pase por eso. Ese sábado Marcos también desayunó tostadas, y nadie le ha montado un altar al pan." },
+        { "id": "nocuentan", "emo": "🙈", "nom": "Esas no cuentan", "txt": "Contar solo las veces que te dan la razón y tirar a la papelera las que no. Así cualquiera acierta siempre. Hasta el horóscopo." },
+        { "id": "golpe", "emo": "🥊", "nom": "Golpe bajo", "txt": "Atacar a quien habla en vez de a lo que dice. Que Elsa corra en círculos no cambia nada sobre las zapatillas (ni sobre su olor a queso)." },
+        { "id": "rebano", "emo": "🐑", "nom": "El rebaño", "txt": "Que mucha gente haga algo no lo vuelve verdad. Si todo el equipo se lavara los dientes con Nocilla, la Nocilla seguiría sin ser pasta de dientes." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Aquí alguien se está liando solo. Hay 4 trampas: toca las frases que no cuelan.",
+          "lineas": [
+            { "q": "marcos", "t": "¿Alguien ha visto mis zapatillas de la suerte? ¡Que hoy hay partido!" },
+            { "q": "elsa", "t": "¿Las que huelen a queso azul?" },
+            { "q": "marcos", "t": "El sábado pasado las llevé y metí 14 puntos. Blanco y en botella.", "carta": "pata" },
+            { "acot": "Naia, sin levantar la vista del móvil:" },
+            { "q": "naia", "t": "¿Y hace dos semanas? Perdisteis de veinte y las llevabas puestas." },
+            { "q": "marcos", "t": "Ese partido no cuenta: el árbitro era malísimo y yo tenía mocos.", "carta": "nocuentan" },
+            { "q": "elsa", "t": "Yo corro con las primeras que pillo y gano igual." },
+            { "q": "marcos", "t": "Tú qué vas a saber de basket, si lo tuyo es correr en círculos.", "carta": "golpe" },
+            { "q": "marcos", "t": "Además, en mi equipo todos tienen amuleto. El entrenador lleva una pulsera rarísima. Por algo será.", "carta": "rebano" },
+            { "q": "aroa", "t": "Están en la terraza. Las saqué yo porque olían a muerto 🤢" },
+            { "acot": "Aroa, de camino a la terraza, a nadie en particular:" },
+            { "q": "aroa", "t": "Un señor mayor de la plaza me ha preguntado si la suerte se puede meter en la lavadora. Y luego qué era la suerte. Y luego se ha ido." }
+          ]
+        },
+        {
+          "tipo": "grupo",
+          "intro": "Mientras tanto, en el grupo de la familia. Contesta con tus cartas: ¿qué trampa hay en cada mensaje? Ojo, que alguno puede ser legal.",
+          "mensajes": [
+            { "q": "javi", "t": "Esa serie no pienso verla: el protagonista sale en un anuncio de yogures.", "ok": "golpe", "pista": "Fíjate: ¿habla de la serie o del actor?", "por": "¿Y qué tienen que ver los yogures con la serie? Ataca al que sale, no a lo que pasa." },
+            { "q": "miranda", "t": "Me puse la sudadera verde y me salió la coreo a la primera. Desde hoy, sudadera verde en todos los ensayos 💚", "ok": "pata", "pista": "¿Qué pasó antes y qué pasó después? ¿Seguro que una cosa trae la otra?", "por": "Te salió llevando la sudadera, no gracias a la sudadera. ¿Y las veinte veces que la ensayaste en el pasillo?" },
+            { "q": "naia", "t": "Todas mis amigas se acuestan a la una. No será tan malo.", "ok": "rebano", "pista": "¿Qué usa como prueba? Cuenta cabezas.", "por": "Que lo hagan todas no dice nada de si es bueno o malo. Solo dice que lo hacen todas. Y que mañana irán todas con cara de sueño." },
+            { "q": "raquel", "t": "Coged paraguas: la AEMET da lluvia y el cielo está negro como Briska.", "ok": "legal", "pista": "Lee despacio. ¿Hay alguna trampa o solo razones?", "por": "Esta era legal: dos buenas razones y ninguna trampa. No todo es trola 😉 (Y gracias por lo de negra, que es un cumplido.)" },
+            { "q": "aroa", "t": "Mi osito me quita las pesadillas. Bueno, el martes tuve una, pero el martes estaba resfriada y eso no cuenta.", "ok": "nocuentan", "pista": "¿Qué hace con la vez que falló?", "por": "Cuando falla, «no cuenta». Así el osito no falla nunca. Un chollo de osito." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Pues yo te digo que las zapatillas SÍ dan suerte. Los mejores de la NBA tienen manías rarísimas: calcetines del revés, el mismo chicle, no pisar las líneas. ¿Me vas a decir que están todos equivocados? 😏",
+        "objetivo": "Que distinga entre «la zapatilla funciona» y «creer en la zapatilla me tranquiliza y por eso juego mejor». Si llega ahí, apretar: entonces la suerte era suya, no de la zapatilla; ¿y si le cambian las zapatillas sin que se entere?",
+        "concede": ["Que creer en un amuleto puede calmar los nervios y eso sí mejora el juego (pero lo que funciona es la calma).", "Que mucha gente famosa tiene rituales y no por eso son tontos.", "Que una racha de aciertos puede ser casualidad y hace falta mirar también las veces que falló."],
+        "deja_pensando": "Si te cambio las zapatillas por otras idénticas sin que lo sepas y metes los mismos puntos, ¿de quién era la suerte?",
+        "evitar": ["Decirle la respuesta.", "Reírse de Marcos o de nadie de casa.", "Usar palabras técnicas de ningún tipo.", "Dar la razón sin pelear: si le da la razón, es porque el jugador se la ha ganado con un argumento."]
+      },
+      "papel": "Esta semana caza una trampa de verdad: en la calle, en la tele, en un vídeo o en la cena. Apunta en un papel quién la dijo, qué dijo exactamente y qué carta es. Si la pillas en casa y la persona lo reconoce, firma debajo. Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe la frase más tramposa que se te ocurra para convencer a Javi de que hoy toca pizza. Tiene que llevar al menos dos trampas de las cuatro cartas, escondidas, que no se noten.",
+        "rubrica": { "1": "Hay una trampa reconocible y la frase se entiende.", "2": "Hay dos trampas distintas y suena a algo que alguien diría de verdad.", "3": "Dos o más trampas tan bien escondidas que cuela a la primera y hace gracia. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "experto",
+      "titulo": "El experto del móvil",
+      "emoji": "📱",
+      "teaser": "Un tío con bata blanca y dos millones de seguidores sabe cómo te crece el pelo tres centímetros en una semana.",
+      "narra": "Domingo por la tarde. Miranda lleva una toalla en la cabeza, un bol de algo verde en la mano y la seguridad de quien ha visto un vídeo entero sin saltarse el anuncio.",
+      "cartas": [
+        { "id": "bata", "emo": "🥼", "nom": "La bata blanca", "txt": "«Lo dice un experto» solo vale si sabemos quién es, de qué es experto y por qué lo dice. Una bata se compra en cualquier sitio. La mía la llevo puesta de nacimiento." },
+        { "id": "envoltorio", "emo": "🎁", "nom": "El envoltorio", "txt": "Que algo suene profesional, con palabras largas y gráficos, no lo hace verdad. Un regalo bien envuelto también puede ser una piedra." },
+        { "id": "blindado", "emo": "🛡️", "nom": "La trola blindada", "txt": "Si funciona, es que funciona; si no funciona, es que lo hiciste mal. Una idea que no puede fallar nunca no está demostrando nada: está escondiéndose." },
+        { "id": "prima", "emo": "👩", "nom": "A mi prima le funcionó", "txt": "Que a una persona le haya ido bien no demuestra nada: siempre hay alguien a quien le ha ido bien con cualquier cosa. Para saber si algo funciona hay que mirar a muchos, también a los que les fue mal." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Aquí hay 4 trampas. Algunas vienen de un vídeo, otras son de cosecha propia. Toca las frases que no cuelan.",
+          "lineas": [
+            { "q": "miranda", "t": "Con esta mascarilla de aguacate el pelo crece tres centímetros en una semana. Lo dice un dermatólogo, que para eso lleva bata.", "carta": "bata" },
+            { "q": "naia", "t": "¿Qué dermatólogo? ¿Cómo se llama?" },
+            { "q": "miranda", "t": "No sé, uno. Pero habla de folículos, de queratina y de pH. Y tiene gráficos. Se ve que sabe.", "carta": "envoltorio" },
+            { "q": "elsa", "t": "Yo me puse aguacate una vez y lo único que creció fue la factura del champú." },
+            { "q": "miranda", "t": "Es que si no te funciona es porque no lo hiciste bien. A la gente que lo hace bien le funciona siempre.", "carta": "blindado" },
+            { "acot": "Raquel, desde la cocina, con voz de haber oído esto antes:" },
+            { "q": "raquel", "t": "¿Y cómo se sabe quién lo ha hecho bien?" },
+            { "q": "miranda", "t": "Pues los que tienen pelazo. Además, a una amiga de mi amiga le creció un montón. Está demostrado.", "carta": "prima" },
+            { "q": "aroa", "t": "A mí me gusta el aguacate en tostada 🥑" },
+            { "q": "marcos", "t": "Miranda, el vídeo dura cuatro minutos y el anuncio de la mascarilla, dos. Un poco sospechoso, ¿no?" },
+            { "q": "miranda", "t": "…Vale. Pero huelo de maravilla." }
+          ]
+        },
+        {
+          "tipo": "grupo",
+          "intro": "En el grupo, esta tarde, cada uno con su experto de bolsillo. ¿Qué trampa hay en cada mensaje?",
+          "mensajes": [
+            { "q": "marcos", "t": "Para el partido me he comprado unas pastillas de energía. Las anuncia un jugador buenísimo, así que funcionan.", "ok": "bata", "pista": "¿Experto en qué es ese jugador: en jugar o en pastillas?", "por": "Un jugador buenísimo es experto en jugar, no en pastillas. Y además le pagan por decirlo. Dos veces sospechoso." },
+            { "q": "javi", "t": "He visto un vídeo que dice que el café quita el sueño. Lo cuenta un médico, Antonio García, que trabaja en un hospital de Madrid y enseña los datos.", "ok": "legal", "pista": "Lee despacio: ¿sabemos quién habla y de qué?", "por": "Esta era legal: sabemos quién es, de qué sabe y enseña los datos. Que lo diga un experto de verdad sí es una razón (aunque no sea la definitiva)." },
+            { "q": "naia", "t": "Este cantante no puede ser malo: su vídeo tiene millones de visitas, lo entrevistan con luces, y hablan de «producción vocal» y de «textura».", "ok": "envoltorio", "pista": "¿Todo eso dice algo de cómo canta o de cómo lo envuelven?", "por": "Luces, palabras largas y millones de visitas: eso es el envoltorio. Lo que hay dentro se sabe escuchándolo." },
+            { "q": "elsa", "t": "Mi entrenador dice que si corres descalza en la hierba corres más. A él le pasó. Mañana descalza.", "ok": "prima", "pista": "¿Cuántas personas lo han probado?", "por": "Una persona (aunque sea el entrenador) es una historia, no una prueba. Habría que ver qué pasa con muchas. Y con las ortigas." },
+            { "q": "raquel", "t": "Mi crema antiarrugas funciona fijo. Si no se ve es porque las arrugas que no me han salido son invisibles.", "ok": "blindado", "pista": "¿Hay alguna manera de que esa crema falle?", "por": "Si se ve, funciona; si no se ve, también. Una crema que no puede fallar no se puede comprobar. Raquel, te queremos igual." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Oye, que no todo es trola. Los expertos existen. Si te duele una muela vas al dentista, no te pones a dudar de todo como un pesado. ¿O ahora vas a hacerte las muelas tú? 🦷",
+        "objetivo": "Que separe «hacer caso a expertos» (razonable) de «hacer caso a cualquiera que se vista de experto» (trampa). Preguntas útiles: ¿quién es?, ¿de qué sabe?, ¿gana algo diciéndolo?, ¿qué dicen otros que saben de lo mismo?",
+        "concede": ["Que es imposible comprobarlo todo uno mismo y hay que confiar en alguien.", "Que un experto de verdad se equivoca a veces y aun así es mejor pista que un desconocido.", "Que pedir el nombre y la especialidad ya es un filtro buenísimo."],
+        "deja_pensando": "Si un experto de verdad te dice algo y no te da ninguna razón, ¿le crees? ¿Y si un desconocido te da una razón buenísima?",
+        "evitar": ["Convertirlo en una charla sobre salud o sobre cremas.", "Dejar que crea que ningún experto vale nada.", "Mencionar marcas o personas reales."]
+      },
+      "papel": "Elige un vídeo (o anuncio, o cartel) donde alguien dé un consejo. Apunta en papel: ¿quién habla?, ¿de qué sabe?, ¿gana algo si le crees?, ¿enseña pruebas o solo envoltorio? Puntúa su credibilidad de 0 a 10 y escribe por qué. Foto.",
+      "lia_jueces": {
+        "consigna": "Inventa un producto absurdo (calcetines que hacen fotosíntesis, lo que sea) y escribe su anuncio en 3–5 líneas usando bata, envoltorio y la prima. Que suene real.",
+        "rubrica": { "1": "Se reconoce el producto y hay una trampa clara.", "2": "Las tres trampas están y suena a anuncio de verdad.", "3": "Es tan convincente que da miedo, y además tiene gracia. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "excusa",
+      "titulo": "La excusa imbatible",
+      "emoji": "🧦",
+      "teaser": "Hay una sartén con restos de algo en la cocina. Javi y Raquel tienen cada uno una teoría. Ninguna es sobre la sartén.",
+      "narra": "Lunes, 21:40. Sartén sucia, tapa en el suelo y un calcetín (un calcetín) encima de la vitrocerámica. Los sospechosos: todos. Los que discuten: dos. Los que disfrutan: cinco.",
+      "cartas": [
+        { "id": "ytumas", "emo": "🪃", "nom": "Y tú más", "txt": "Contestar a una queja con otra queja. Puede que los dos tengan razón, pero la sartén sigue sucia y nadie ha hablado de la sartén." },
+        { "id": "pendiente", "emo": "🎿", "nom": "La pendiente resbaladiza", "txt": "«Si pasa esto, luego pasará aquello, y luego lo otro, y acabaremos todos en la ruina». Cada paso de la cuesta hay que demostrarlo, no basta con que suene a peli." },
+        { "id": "oesto", "emo": "🔀", "nom": "O esto o nada", "txt": "Presentar solo dos opciones cuando hay veinte. «O friegas ahora o te da igual la familia». Siempre hay una tercera: fregar en diez minutos, por ejemplo." },
+        { "id": "paja", "emo": "🧟", "nom": "El muñeco de paja", "txt": "Inventarte una versión exagerada de lo que dijo el otro para pegarle a esa. Es fácil ganar contra un muñeco. Nadie dijo «quiero vivir entre basura»." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Esta vez los que se lían son los mayores. Hay 4 trampas: toca las frases que no cuelan.",
+          "lineas": [
+            { "q": "raquel", "t": "Javi. La sartén. Otra vez." },
+            { "q": "javi", "t": "¿Yo? Perdona, pero tú dejaste el bote de la pasta de dientes abierto en 2019 y aún no he dicho nada.", "carta": "ytumas" },
+            { "q": "raquel", "t": "Lo acabas de decir. Y no hablamos de dientes, hablamos de sartenes." },
+            { "q": "javi", "t": "Es que si la friego ahora, mañana la fregaré otra vez, pasado también, y en un mes seré el friegasartenes oficial de esta casa y perderé mi dignidad.", "carta": "pendiente" },
+            { "acot": "Elsa, pasando con una manzana, sin frenar:" },
+            { "q": "elsa", "t": "Qué película más buena." },
+            { "q": "raquel", "t": "Mira, o la friegas ahora mismo o te da exactamente igual que vivamos en una pocilga.", "carta": "oesto" },
+            { "q": "javi", "t": "¡Ah, o sea que para ti soy un guarro al que le encanta vivir entre basura! Pues vale, muy bonito.", "carta": "paja" },
+            { "q": "raquel", "t": "Yo no he dicho eso." },
+            { "q": "marcos", "t": "Esto está mejor que la tele. ¿Alguien quiere palomitas?" },
+            { "q": "naia", "t": "El calcetín es mío. La sartén, de Aroa, que ha hecho tortitas. Pero por favor seguid, que esto se os da de maravilla." },
+            { "q": "aroa", "t": "Las tortitas estaban buenísimas, por cierto." }
+          ]
+        },
+        {
+          "tipo": "grupo",
+          "intro": "Al día siguiente, el grupo sigue caliente. ¿Qué trampa hay en cada mensaje? (Alguno es legal.)",
+          "mensajes": [
+            { "q": "marcos", "t": "Si me quitáis la consola un día, al siguiente me quitaréis el móvil, luego los amigos, y acabaré viviendo en una cueva hablando con las piedras.", "ok": "pendiente", "pista": "¿Cuántos pasos hay entre la consola y la cueva? ¿Se ha demostrado alguno?", "por": "Consola → móvil → amigos → cueva. Cada flecha está inventada. Las cuestas abajo hay que demostrarlas escalón a escalón." },
+            { "q": "javi", "t": "El pesado de la plaza otra vez. Le he contado lo de la sartén y me ha preguntado «¿y por qué?» tres veces seguidas. Me he ido a la cuarta.", "ok": "legal", "pista": "Cuidado: ¿hay trampa o solo una historia?", "por": "Legal: es solo una historia. Un señor que pregunta «¿por qué?» tres veces no está haciendo trampa; está haciendo algo mucho más molesto." },
+            { "q": "miranda", "t": "Naia, ¿que no te gusta mi vídeo? Pues tú cantas desafinada en la ducha, así que no opines.", "ok": "ytumas", "pista": "¿Contesta a lo que dijo Naia o le devuelve otra cosa?", "por": "Puede que Naia desafine en la ducha. Eso no dice nada de si el vídeo es bueno. Es un bumerán: lo lanzas y no soluciona nada." },
+            { "q": "raquel", "t": "O vamos todos a ver a los abuelos el domingo o es que esta familia ya no significa nada para vosotros.", "ok": "oesto", "pista": "¿Solo hay dos opciones en el mundo?", "por": "Entre «ir todos el domingo» y «la familia no significa nada» hay cien opciones: ir el sábado, ir tres, llamar por vídeo… O esto o nada casi nunca es verdad." },
+            { "q": "elsa", "t": "Marcos dice que los entrenamientos a las 7 son muy pronto. O sea, que quiere que durmamos todos hasta mediodía y no hagamos nada en la vida. Vale, Marcos.", "ok": "paja", "pista": "¿Qué dijo Marcos de verdad y qué dice Elsa que dijo?", "por": "Marcos dijo «muy pronto». Elsa ha construido un Marcos vago que duerme hasta mediodía y le ha pegado a ese. Al de verdad ni lo ha tocado." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "A ver, listo: en una discusión de verdad todo vale. Si tu hermano te saca una cosa, tú le sacas otra. ¿O te vas a quedar callado como un pasmarote mientras te acusan? Eso no es trampa, eso es defenderse. 🪃",
+        "objetivo": "Que distinga «defenderse» de «cambiar de asunto». Que vea que las trampas de la discusión no son mentiras: son maniobras para no hablar de lo que toca. Y que pruebe a decir qué habría dicho Javi sin trampas (algo como: «vale, la friego, pero quiero que hablemos de cómo repartimos esto»).",
+        "concede": ["Que a veces el otro también tiene cosas que reprocharte y es justo decirlas… después, no en vez de.", "Que algunas cuestas abajo existen de verdad (hay que demostrarlas, no negarlas).", "Que discutir sin trampas es más difícil y a veces se pierde."],
+        "deja_pensando": "Si en una discusión usas una trampa y ganas, ¿has ganado la discusión o solo has ganado?",
+        "evitar": ["Ponerse de parte de Javi o de Raquel.", "Convertirlo en consejos de pareja.", "Hablar de la sartén más de lo necesario."]
+      },
+      "papel": "Esta semana, en alguna discusión de casa (aunque sea tuya), apunta en papel: qué se discutía de verdad, en qué momento alguien cambió de asunto y con qué carta. Y debajo: qué podría haber dicho sin la trampa. Si eres tú el que la hizo, doble mérito. Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe una discusión de 4 líneas entre dos de casa (tú eliges quiénes) en la que uno use «y tú más» y el otro «el muñeco de paja». Que parezca real.",
+        "rubrica": { "1": "Se reconoce una de las dos trampas.", "2": "Están las dos y parece una discusión de verdad de esta casa.", "3": "Las dos trampas, creíble, con gracia y además una quinta línea donde alguien lo arregla sin trampas. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "piloto",
+      "titulo": "El piloto automático",
+      "emoji": "🛩️",
+      "teaser": "Un acertijo que todos fallan, una sudadera «rebajada» y un avión que no se cae. Hoy las trampas las hace tu propio cerebro.",
+      "narra": "Viernes, cena. Hoy no hay nadie engañando a nadie. Hoy el que engaña es el cerebro de cada uno, que a estas horas va con el piloto automático puesto. Lo sé porque yo también tengo uno: se llama «comida».",
+      "cartas": [
+        { "id": "piloto", "emo": "🛩️", "nom": "El piloto automático", "txt": "La primera respuesta que te sale disparada suele venir de la parte vaga del cerebro. Antes de soltarla, pregunta: ¿esto lo he pensado o se me ha escapado?" },
+        { "id": "gafas", "emo": "👓", "nom": "Las gafas que dan la razón", "txt": "Cuando ya crees algo, ves por todas partes cosas que lo confirman y las que no, ni las miras. No es mala fe: son unas gafas que todos llevamos puestas sin saberlo." },
+        { "id": "ancla", "emo": "⚓", "nom": "El ancla", "txt": "El primer número que oyes se te queda clavado y todo lo comparas con él. «Antes 80, ahora 40» parece un chollo… aunque nunca valiera 80." },
+        { "id": "tele", "emo": "📺", "nom": "Lo que sale en la tele", "txt": "Lo que ves mucho te parece que pasa mucho. Los aviones salen en las noticias cuando se caen, no los miles que aterrizan cada día aburridísimos." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hoy nadie hace trampas a nadie: las hace el cerebro solo. Hay 4. Toca las frases que no cuelan.",
+          "lineas": [
+            { "q": "naia", "t": "Acertijo: un bate y una pelota cuestan 1,10 €. El bate cuesta un euro más que la pelota. ¿Cuánto cuesta la pelota?" },
+            { "q": "marcos", "t": "Diez céntimos. Siguiente.", "carta": "piloto" },
+            { "q": "naia", "t": "Entonces el bate cuesta 1,10 y los dos juntos 1,20. Gracias por participar." },
+            { "acot": "Aroa cuenta con los dedos, se le pone cara de haber visto un fantasma y dice «cinco céntimos» muy bajito. Nadie la oye salvo yo." },
+            { "q": "elsa", "t": "Me he comprado la sudadera del equipo. Estaba a 80 y la he pillado a 40. Chollazo." },
+            { "q": "javi", "t": "¿Y cuánto vale una sudadera así en otra tienda?" },
+            { "q": "elsa", "t": "No lo sé, pero es que ERA de 80. He ahorrado 40 euros.", "carta": "ancla" },
+            { "q": "raquel", "t": "Este verano no cojo avión. Cada semana hay uno que se cae, lo veo en las noticias." },
+            { "q": "marcos", "t": "Mamá, cada día aterrizan cien mil aviones y no salen en ninguna noticia porque son un aburrimiento." },
+            { "q": "raquel", "t": "Pues yo los veo caerse todo el rato. Está claro que ahora se caen más.", "carta": "tele" },
+            { "q": "miranda", "t": "Lo que está claro es que Aroa siempre tiene suerte en el parchís. Mira, ha sacado un 6. ¿Lo veis? Siempre." },
+            { "q": "aroa", "t": "He sacado un 6 una vez. Las otras doce, no." },
+            { "q": "miranda", "t": "Ya, pero el 6 lo he visto yo con mis ojos. Las otras no las estaba mirando.", "carta": "gafas" }
+          ]
+        },
+        {
+          "tipo": "rafaga",
+          "frases": [
+            { "t": "Si una respuesta te sale al instante, seguro que está mal.", "ok": "trola", "por": "El piloto automático acierta muchísimas veces (por eso existe). El problema es que no avisa cuando falla. Lo listo es saber cuándo mirar dos veces." },
+            { "t": "Cuanto más veces ves algo en las noticias, más veces pasa en el mundo.", "ok": "trola", "por": "Las noticias cuentan lo raro, no lo normal. Si pasara todo el rato, no sería noticia." },
+            { "t": "«Antes costaba 80» es una razón para comprarlo.", "ok": "depende", "por": "Depende de si de verdad valía 80 en algún sitio y de si tú lo querías antes de ver el cartel. Si no, el ancla te está comprando la sudadera." },
+            { "t": "Cuando ya crees algo, es más fácil ver pruebas a favor que en contra.", "ok": "verdad", "por": "Las gafas que dan la razón las llevamos todos. Quitárselas un rato cuesta, pero se puede: busca a propósito la prueba que te fastidiaría." },
+            { "t": "Aroa tiene suerte en el parchís.", "ok": "depende", "por": "Depende de si contamos todas las tiradas o solo la que vimos. Con todas, Aroa tiene exactamente la suerte de un dado." }
+          ]
+        },
+        {
+          "tipo": "grupo",
+          "intro": "Grupo de la familia, viernes noche. Esta vez puedes usar cualquier carta de la temporada. ¿Qué trampa hay en cada mensaje?",
+          "mensajes": [
+            { "q": "javi", "t": "He visto tres coches rojos seguidos en el semáforo. Ya sabía yo que este año se compra más rojo.", "ok": "gafas", "pista": "¿Cuántos coches no rojos ha visto y no ha contado?", "por": "Tres rojos seguidos se ven porque los estabas buscando. Los veinte grises de en medio no los ha visto nadie." },
+            { "q": "aroa", "t": "¿Cuántos animales de cada tipo metió Moisés en el arca? Marcos ha dicho «dos» sin pensar. ¿Y tú?", "ok": "piloto", "pista": "Lee despacio… ¿quién dice Aroa que metió los animales?", "por": "¿Moisés? El del arca era Noé. Si has contestado «dos» sin fijarte en el nombre, el piloto iba conduciendo. Como Marcos." },
+            { "q": "naia", "t": "Este móvil valía 900 y lo venden por 600. Si no lo compro ahora pierdo 300 euros.", "ok": "ancla", "pista": "¿Cuánto dinero pierde si no compra nada?", "por": "Si no lo compras, pierdes exactamente cero euros. Los 300 que «pierdes» son el ancla tirando de ti." },
+            { "q": "miranda", "t": "No pienso ir a la piscina: hay tiburones. Me he visto cuatro vídeos de ataques esta semana.", "ok": "tele", "pista": "¿Dónde hay más tiburones: en la piscina o en el móvil?", "por": "Cuatro vídeos de ataques de tiburón en una semana y cero tiburones en la piscina municipal. Lo que ves mucho te parece que pasa mucho." },
+            { "q": "elsa", "t": "He mirado los tiempos de todas mis carreras del año, las buenas y las malas, y la media baja desde marzo. Algo estoy haciendo bien.", "ok": "legal", "pista": "¿Ha contado todo o solo lo que le gusta?", "por": "Legal, y además de las buenas: todas las carreras, las buenas y las malas, y una media. Así se mira sin gafas." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Mira, el piloto automático es lo mejor que tienes. Si tuvieras que pensar despacio para todo, tardarías una hora en atarte los cordones. Así que déjalo en paz: él sabe lo que hace. 🛩️",
+        "objetivo": "Que descubra que el piloto es bueno casi siempre y que el problema no es tenerlo, sino no saber cuándo apagarlo. Que proponga señales de alarma: cuando hay dinero por medio, cuando te da mucha razón, cuando la respuesta sale demasiado fácil, cuando tienes prisa o estás enfadado.",
+        "concede": ["Que sin piloto automático no podríamos vivir.", "Que pensar despacio todo el rato es agotador y a veces peor.", "Que las gafas de la razón las lleva todo el mundo, también los jueces de este juego."],
+        "deja_pensando": "¿Cómo sabes que una idea tuya la has pensado tú y no te la ha soltado el piloto? ¿Hay alguna que puedas asegurar?",
+        "evitar": ["Palabras de ciencia o de cerebro técnicas.", "Hacer sentir tonto a quien falló el acertijo (lo falla casi todo el mundo).", "Dar una lista de reglas: que las saque el jugador."]
+      },
+      "papel": "Haz el acertijo del bate y la pelota a tres personas distintas (fuera de casa vale). Apunta en papel qué dijo cada una al instante, cuánto tardó, y si cambió al pensarlo. Y debajo, una vez de esta semana en la que TÚ hayas contestado algo con el piloto puesto y te hayas dado cuenta después. Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe un anuncio de rebajas de 2–4 líneas para vender un bote de aire. Usa el ancla y lo que sale en la tele. Que dé ganas de comprarlo.",
+        "rubrica": { "1": "Hay un ancla reconocible.", "2": "Están las dos trampas y el anuncio suena a anuncio.", "3": "Las dos trampas, gracia, y un cierre que haría dudar a Raquel en el súper. Lo ha currado de verdad." }
+      }
+    }
+  ],
+  "ficha": {
+    "titulo": "Que no te la cuelen",
+    "idea": "Que algo suene bien, lo diga mucha gente o lo diga alguien muy seguro no lo hace verdad. Antes de tragártelo, pregunta: ¿esto es una razón o un truco?",
+    "claves": ["🍀 Después no es lo mismo que por eso", "🙈 Las que no te dan la razón también cuentan", "🥊 Ataca a la idea, no a la persona", "🐑 Mucha gente no es lo mismo que verdad", "🛩️ Cuando hay prisa, dinero o enfado: apaga el piloto"],
+    "pregunta_cena": "¿Cuál es la última cosa que te has creído sin tener ninguna razón de verdad? (Vale «la crema de mamá».)"
+  }
+}

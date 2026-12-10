@@ -1,0 +1,316 @@
+{
+  "temporada": 7,
+  "titulo": "¿Eso es arte?",
+  "subtitulo": "¿El arte tiene que ser bonito o tiene que hacerte algo?",
+  "emoji": "🍌",
+  "disfrazado": {
+    "apodo": "El de la caja de estropajos",
+    "pistas": [
+      "Un señor que se quedó pasmado en un museo delante de una caja de estropajos igual que las del súper. Dice que desde ese día no ve igual el pasillo de la limpieza.",
+      "Nunca pregunta «¿es bonito?». Pregunta «¿de qué va?» y «¿qué quiere decir?». Miranda dice que así no se puede ir con él a ningún sitio.",
+      "Dice que lo que convierte algo en arte no se ve con los ojos: que hace falta saber dónde está y qué historia tiene detrás.",
+      "Dijo una vez que el arte se había acabado. Y luego siguió yendo a museos todas las semanas. Naia dice que eso es muy de él.",
+      "De joven pintaba. Después se dedicó a escribir en un periódico sobre lo que pintaban los demás. Dice que se le daba mejor mirar que pintar."
+    ]
+  },
+  "marrones": [
+    {
+      "id": "platano",
+      "titulo": "El plátano de la pared",
+      "emoji": "🍌",
+      "teaser": "Miranda pega un plátano a la pared con cinta porque uno igual se vendió por una fortuna. Marcos dice que eso lo hace él. Aroa se lo come.",
+      "narra": "Martes por la tarde. En la pared del salón hay un plátano pegado con cinta americana. Debajo, un cartel: «OBRA. NO TOCAR. Miranda». Miranda ha visto que uno igual se vendió en un museo por una cantidad con muchos ceros. Yo llevo diez minutos mirándolo. No por el arte.",
+      "cartas": [
+        { "id": "donde", "emo": "🖼️", "nom": "Depende de dónde esté", "txt": "El mismo plátano en el frutero es merienda; en el museo, con un título, es una pregunta. Lo que convierte algo en arte no siempre se ve en el objeto: a veces está en el sitio, el título y la historia que lleva detrás." },
+        { "id": "yolohago", "emo": "🤌", "nom": "Eso lo hago yo", "txt": "Puede. Pero no lo hiciste. Ni se te ocurrió, ni te atreviste, ni pensaste qué significaba. En muchas obras lo difícil no es la mano: es la idea y el valor de ponerla delante de la gente." },
+        { "id": "pregunta", "emo": "❓", "nom": "Lo que te hace preguntar", "txt": "Hay arte hecho para que digas «qué bonito» y arte hecho para que digas «¿y esto por qué?». Lo segundo también cuenta, aunque te fastidie. A veces una obra es, sobre todo, la pregunta que te deja." },
+        { "id": "comer", "emo": "🍽️", "nom": "Se lo comieron y siguió siendo arte", "txt": "Al plátano del museo se lo comió alguien. Pusieron otro. La obra no era el plátano: era la idea. Hay arte que vive en el objeto (una guitarra) y arte que vive en la idea (y el objeto es solo su percha)." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "marcos", "t": "¿Un plátano con cinta? Eso lo hago yo con los ojos cerrados." },
+            { "q": "naia", "t": "Pues hazlo. Ah, no, que ya lo ha hecho Miranda. Y antes, un señor en un museo. Lo difícil no era pegarlo, Marcos: era que se te ocurriera y atreverte a ponerlo delante de la gente.", "carta": "yolohago" },
+            { "q": "marcos", "t": "A mí se me ocurren cosas mejores." },
+            { "q": "naia", "t": "Enséñanos una." },
+            { "q": "miranda", "t": "El del museo valía una fortuna y el mío cuesta treinta céntimos. Y son el mismo plátano. ¿Qué diferencia hay?" },
+            { "q": "elsa", "t": "El sitio. El tuyo está en el salón al lado del calendario; el otro estaba en un museo con un título y gente mirándolo. El mismo plátano en el frutero es merienda; en el museo es una pregunta.", "carta": "donde" },
+            { "q": "javi", "t": "Pues yo lo miro y me da rabia. Me parece una tomadura de pelo." },
+            { "q": "raquel", "t": "Y llevas cinco minutos hablando de él. ¿Cuánto llevabas hablando del cuadro del pasillo? Hay arte para que digas «qué bonito» y arte para que digas «¿y esto por qué?». Lo segundo también cuenta.", "carta": "pregunta" },
+            { "q": "javi", "t": "Pues ha funcionado. Me ha fastidiado un montón." },
+            { "acot": "Aroa pasa por detrás, despega el plátano, se lo come y vuelve a pegar la cinta en la pared." },
+            { "q": "aroa", "t": "Tenía hambre." },
+            { "q": "miranda", "t": "¡Aroa! ¡Mi obra!" },
+            { "q": "aroa", "t": "Al del museo también se lo comieron. Lo leí. Pusieron otro y siguió siendo la obra. Así que tu obra sigue ahí, pero más ligera." },
+            { "q": "naia", "t": "Es verdad: la obra no era el plátano, era la idea. El plátano era la percha. Hay arte que vive en el objeto, como mi guitarra, y arte que vive en la idea.", "carta": "comer" },
+            { "q": "miranda", "t": "Pues voy a poner otro. Y debajo escribo «el primero se lo comió mi hermana». Ahora es mejor." },
+            { "q": "miranda", "t": "Por cierto, el señor de la plaza, el que se quedó pasmado delante de una caja de estropajos en un museo, dice que desde ese día no ve igual el pasillo de la limpieza del súper. Lo entiendo mejor hoy." }
+          ]
+        },
+        {
+          "tipo": "rafaga",
+          "frases": [
+            { "t": "Un atardecer precioso es arte.", "ok": "trola", "por": "Es precioso, pero nadie lo ha hecho para que lo mires ni quiere decir nada. Una foto del atardecer, hecha por alguien que eligió el momento y el encuadre, ya es otra cosa." },
+            { "t": "La coreo de las guerreras del k-pop es arte.", "ok": "verdad", "por": "Alguien la pensó, la hizo para que la vieran y dice algo (fuerza, grupo, juego). Que sea popular y que la baile Aroa en el pasillo no le quita nada." },
+            { "t": "El plátano pegado en el museo es arte.", "ok": "depende", "por": "En el museo, con su título y su pregunta, mucha gente dice que sí (aunque le fastidie). El de tu frutero, no. Lo que lo hace arte no es el plátano: es dónde está y qué hace que te preguntes." },
+            { "t": "Si yo puedo hacerlo, no es arte.", "ok": "trola", "por": "Casi cualquiera puede pegar un plátano. Lo que no es tan fácil es que se te ocurra, atreverte y que signifique algo. Si «yo puedo hacerlo» valiera, media música del mundo no sería música." },
+            { "t": "El dibujo de Aroa en la nevera es arte.", "ok": "depende", "por": "Si lo hizo para que lo miraran y quiere decir algo (que nos queremos, aunque parezcamos patatas), hay quien dirá que sí. Si lo hizo por hacer, es un dibujo. La diferencia no está en el papel." }
+          ]
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, el martes noche. Hay un plátano nuevo en la pared y un cartel más largo. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "javi", "t": "He puesto el cuadro del pasillo en el salón y la foto de la boda en el pasillo. Ahora todo el mundo mira el cuadro y nadie la foto. Son los mismos. Ha cambiado el sitio.", "ok": "donde", "pista": "¿Qué ha cambiado para que miren el cuadro?", "por": "Dónde está. Mismo cuadro, otra pared, otra atención. El sitio es parte de la obra más de lo que parece." },
+            { "q": "marcos", "t": "He pegado una zapatilla a la pared de mi cuarto con un cartel que pone «LA SUERTE». Me siento ridículo y a la vez estoy contento. No entiendo nada.", "ok": "yolohago", "pista": "¿Qué ha hecho Marcos esta vez, además de decirlo?", "por": "Hacerlo. Pasar de «eso lo hago yo» a hacerlo es lo que separa al que habla del que hace. Y lo del ridículo y contento a la vez: así se siente casi todo el que pone algo delante de la gente." },
+            { "q": "elsa", "t": "El plátano de Miranda me ha hecho pensar una hora en qué es arte. El cuadro bonito del salón, cero minutos en catorce años. Me fastidia reconocerlo.", "ok": "pregunta", "pista": "¿Para qué servía el plátano, según Elsa?", "por": "Para hacer preguntar. Una hora de pregunta contra catorce años de «qué bonito». A Elsa le fastidia, y eso es parte de la obra." },
+            { "q": "aroa", "t": "Me he comido el segundo plátano también. Miranda dice que ahora la obra se llama «Aroa». Yo digo que entonces soy una obra.", "ok": "comer", "pista": "¿Qué ha pasado con la obra cuando se comieron el objeto?", "por": "Que sigue viva, porque vivía en la idea y no en el plátano. Y ahora se llama «Aroa», que es un título mejor. El objeto era la percha." },
+            { "q": "raquel", "t": "Compro plátanos. Ya no quedan. Por motivos artísticos.", "ok": "legal", "pista": "¿Esconde algo o es la compra?", "por": "Legal. Es la compra. Aunque el motivo tenga su gracia." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "El plátano es una estafa. Un tío lo pega, un museo lo pone, unos ricos lo compran, y a ti te dicen que si no lo entiendes es que eres tonto. El arte es lo que está bien hecho y es bonito. Lo demás es humo con cartel. 🍌",
+        "objetivo": "Que pelee las dos cosas: por qué el plátano puede ser arte (idea, sitio, pregunta) y por qué es razonable sospechar (dinero, pose). Que llegue a que «bonito» y «bien hecho» no bastan ni son necesarios, y que busque qué sí: ¿hecho para ser mirado?, ¿quiere decir algo?, ¿te deja algo? Que se quede con que puede ser arte Y una tomadura de pelo a la vez.",
+        "concede": ["Que hay mucho humo y mucho dinero alrededor del arte, y sospechar es sano.", "Que lo bien hecho y lo bonito también cuentan, y mucho.", "Que una obra que necesita un cartel de dos páginas para funcionar tiene un problema."],
+        "deja_pensando": "Si el plátano del museo es arte por lo que te hace preguntar… ¿el plátano de Miranda, en el salón, con el cartel, también? ¿Y la zapatilla de Marcos? ¿Dónde acaba la cosa? ¿O no acaba?",
+        "evitar": ["Nombrar al artista del plátano ni al de la caja.", "Decir cifras de dinero reales.", "Resolver qué es arte."]
+      },
+      "papel": "Haz tu propia obra con algo de casa (un objeto cualquiera) y un cartel con título. Colócala en un sitio visible un día entero. Apunta en papel qué dijo cada uno al verla (sin avisar de que es una obra). Debajo: ¿era arte? ¿Por qué sí o por qué no? Foto de la obra y del papel.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas el cartel de museo del plátano de Miranda (ahora llamado «Aroa»): título, de qué va y qué quiere decir. Que un desconocido se quede mirándolo un minuto.",
+        "rubrica": { "1": "Hay título y una idea de qué va.", "2": "El cartel hace que el plátano signifique algo y tiene gracia.", "3": "Título, idea y una frase que haría que Javi lo mirara más de cinco minutos (y le fastidiara). Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "gustos",
+      "titulo": "Sobre gustos no hay nada escrito (¿o sí?)",
+      "emoji": "🎧",
+      "teaser": "Naia dice que su música es mejor que la de Javi y que eso es un hecho. Raquel llora con una canción que todos odian. Aroa pone k-pop. Se discute.",
+      "narra": "Viaje en coche, dos horas. Un cable para la música y siete opiniones. Naia dice que su música es objetivamente mejor que la de Javi. Javi dice que la suya tiene cuarenta años de ventaja. Raquel llora con una canción que todos los demás odian. Aroa quiere k-pop. Yo voy en el maletero oyendo todo igual de alto.",
+      "cartas": [
+        { "id": "gustos", "emo": "👅", "nom": "Sobre gustos… algo hay escrito", "txt": "«Sobre gustos no hay nada escrito» sirve para no discutir, pero no es del todo verdad: hay gente que ha oído más, mira mejor y distingue cosas que tú aún no. Su gusto no manda, pero pesa. El tuyo también puede entrenarse." },
+        { "id": "segundavez", "emo": "🔂", "nom": "La segunda vez", "txt": "Lo que te gusta a la primera suele ser lo que ya conocías. Lo que te gusta a la quinta suele ser lo que te ha cambiado un poco. Juzgar una canción con una sola escucha es como juzgar a una persona por el saludo." },
+        { "id": "llorar", "emo": "😭", "nom": "¿Por qué pagamos por llorar?", "txt": "Nadie quiere estar triste y, sin embargo, buscamos canciones y pelis que nos hacen llorar. Será que llorar con una historia no es lo mismo que llorar con la vida: te deja sacar algo sin que te pase nada. Raro y muy antiguo." },
+        { "id": "megusta", "emo": "👍", "nom": "Me gusta no es lo mismo que es bueno", "txt": "Puedes reconocer que algo está muy bien hecho y que a ti no te gusta. Y que algo te gusta aunque sea bastante malo. Separar las dos cosas es el primer paso para hablar de arte sin pegarse." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "naia", "t": "Mi música es mejor que la tuya, papá. No es opinión. Es un hecho." },
+            { "q": "javi", "t": "Mi música lleva cuarenta años sonando. La tuya, cuarenta días." },
+            { "q": "marcos", "t": "Sobre gustos no hay nada escrito. Fin. Pon la mía." },
+            { "q": "elsa", "t": "Eso sirve para no discutir, pero no es del todo verdad. Hay gente que ha oído muchísimo más que nosotros y distingue cosas que nosotros aún no. Su gusto no manda, pero pesa. Y el nuestro se puede entrenar.", "carta": "gustos" },
+            { "q": "marcos", "t": "Mi gusto está entrenadísimo." },
+            { "q": "naia", "t": "Tu gusto son tres canciones de un videojuego." },
+            { "q": "javi", "t": "Pongo la mía. Escuchad. Esta canción la odiabais hace un mes y ahora la tararea Elsa en la ducha." },
+            { "q": "elsa", "t": "No la tarareo." },
+            { "q": "miranda", "t": "La tararea. Yo creo que lo que nos gusta a la primera es lo que ya conocíamos. Lo que nos gusta a la quinta es lo que nos ha cambiado un poco. Esta canción iba por la cuarta.", "carta": "segundavez" },
+            { "acot": "Suena una canción muy triste. Raquel llora. Lo hace cada vez. Todos la miran como se mira una fuente." },
+            { "q": "aroa", "t": "Mamá, si te pone triste, ¿por qué la pones?" },
+            { "q": "raquel", "t": "Porque llorar con una canción no es llorar con la vida. Es como sacar algo que tenías dentro sin que te pase nada. Luego estoy mejor. Es raro y es muy antiguo.", "carta": "llorar" },
+            { "q": "marcos", "t": "Yo lloré con una peli de un robot y no se lo he contado a nadie hasta ahora." },
+            { "q": "aroa", "t": "Pues ahora pongo yo. Guerreras del k-pop." },
+            { "q": "naia", "t": "Vale, lo reconozco: la canción está hecha con una precisión brutal. Cada sonido en su sitio. No me gusta nada. Las dos cosas a la vez. Está muy bien hecha Y no me gusta.", "carta": "megusta" },
+            { "q": "aroa", "t": "Pues a mí me gusta y me da igual si está bien hecha." },
+            { "q": "javi", "t": "Y las dos tenéis razón. Lo cual, en este coche, es un milagro." }
+          ]
+        },
+        {
+          "tipo": "escala",
+          "pregunta": "¿Cómo de buena es la canción?",
+          "extremos": ["0 = malísima", "10 = una maravilla"],
+          "pasos": [
+            "Oyes una canción nueva por primera vez en el coche. No te dice nada.",
+            "Te la ponen tres veces en una semana. Ahora te sale sola.",
+            "Te enteras de que la escribió alguien la semana que se le murió el perro.",
+            "La oyes con Raquel llorando a tu lado.",
+            "Descubres que la canta el cantante que menos soportas del mundo.",
+            "La escuchas tú solo, de noche, con cascos, sin nadie que opine."
+          ],
+          "por": "Mira la curva: la canción es exactamente la misma en los seis pasos. Lo que ha cambiado eres tú: las veces, la historia, la gente, el prejuicio, el silencio. Si sube con el perro y baja con el cantante, lo que puntúas no es solo la canción. Y aun así tu número del último paso vale algo: es el tuyo, a solas."
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, al llegar. Dos horas de coche, siete gustos, nadie ha ganado. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "marcos", "t": "Vale: la canción de papá está bien hecha. Lo admito. Sigue sin gustarme. Pero está bien hecha. Son dos frases distintas y lo he tardado dos horas en ver.", "ok": "megusta", "pista": "¿Qué dos cosas ha separado Marcos?", "por": "Que algo esté bien hecho y que te guste. Dos horas, pero lo ha visto. Es el primer paso para hablar de arte sin pegarse (o sin cambiar la canción cada treinta segundos)." },
+            { "q": "elsa", "t": "He puesto la canción que odiaba de Naia por sexta vez para ver qué pasaba. Me gusta. Me fastidia muchísimo decirlo en este grupo.", "ok": "segundavez", "pista": "¿Qué ha hecho Elsa seis veces?", "por": "Darle la segunda oportunidad (y la tercera, y la sexta). Lo que gusta a la sexta suele ser lo que te ha cambiado. A Elsa la ha cambiado, y le fastidia, lo cual es señal de que era de verdad." },
+            { "q": "raquel", "t": "El señor del jardín de la plaza me ha oído la canción triste y me ha dicho que llorar con una canción es como estirar antes de correr. Luego me ha dado una lenteja. No sé qué quería decir con la lenteja.", "ok": "llorar", "pista": "¿De qué habla el señor cuando habla de estirar?", "por": "De por qué pagamos por llorar: sacar algo sin que te pase nada, como estirar antes del golpe. Lo de la lenteja… guárdalo. Ese señor aparece en la siguiente temporada." },
+            { "q": "javi", "t": "He pedido a Naia que me ponga tres canciones suyas y las he escuchado enteras sin hablar. Una me ha gustado. No sé si es que tiene razón o que estoy entrenando el gusto. Igual es lo mismo.", "ok": "gustos", "pista": "¿Qué ha hecho Javi con su gusto?", "por": "Entrenarlo: escuchar más, callado, a lo que no conocía. Sobre gustos sí hay algo escrito: que se pueden mover si los mueves. Una de tres ya es movimiento." },
+            { "q": "aroa", "t": "Mañana en el coche pongo yo primero. Lo he decidido. Son veinte minutos y llevo cinta de k-pop.", "ok": "legal", "pista": "¿Esconde algo o es la cola del coche?", "por": "Legal. Es Aroa pidiendo su turno. Mañana, veinte minutos de guerreras. Nadie ha dicho que fuera fácil." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Mira, sobre gustos no hay nada escrito y punto. A ti te gusta una cosa, a mí otra, y nadie puede decir cuál es mejor. Lo de «hay gente que distingue más» es lo que dicen los pedantes para que te sientas inferior. Pon lo que te guste y pasa de todo. 🎧",
+        "objetivo": "Que separe «me gusta» de «es bueno» con ejemplos propios, y que se pregunte si su gusto ha cambiado alguna vez y por qué (más veces, alguien que le enseñó, una historia). Que vea que «sobre gustos no hay nada escrito» protege de los pedantes pero también te deja encerrado en lo que ya conocías. Que piense qué tiene una canción que crece y qué tiene una que se gasta.",
+        "concede": ["Que nadie puede obligarte a que te guste algo, y que el que lo intenta es un pesado.", "Que lo popular no es malo por ser popular (el k-pop está hecho con una precisión enorme).", "Que a veces una canción que no está bien hecha te toca más que una perfecta, y eso también cuenta."],
+        "deja_pensando": "¿Qué canción, peli o cosa te gustó más la quinta vez que la primera? ¿Qué cambió entre la primera y la quinta: la canción o tú?",
+        "evitar": ["Nombrar grupos reales ni cantantes reales.", "Decir que un gusto es mejor que otro.", "Pedantería."]
+      },
+      "papel": "Elige una canción que no te guste nada de alguien de casa. Escúchala entera cinco veces en una semana, una por día, sin hacer otra cosa. Apunta en papel después de cada escucha una puntuación de 0 a 10 y una frase. Al final: ¿ha cambiado la puntuación? ¿Qué ha cambiado? Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas por qué una canción que te gusta mucho es, en realidad, bastante mala (y te gusta igual). Honradez total. Y la última línea: por qué eso no te quita nada.",
+        "rubrica": { "1": "Separa «me gusta» de «es buena».", "2": "La crítica es honrada y concreta, y la última línea se sostiene.", "3": "Honrado, concreto, con gracia, y Naia pediría escuchar la canción. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "maquina",
+      "titulo": "La canción que hizo la máquina",
+      "emoji": "🤖",
+      "teaser": "Naia enseña una canción nueva y a todos les encanta. Luego cuenta que la compuso un programa. Marcos dice que ya no cuenta. ¿Y si fuera suya pero copiada sin querer?",
+      "narra": "Domingo por la tarde. Naia ha puesto una canción nueva en el salón y la casa se ha quedado quieta: Raquel con la mano en el pecho, Javi tarareando, Aroa bailando. Al acabar, Naia ha dicho «la ha hecho un programa, yo solo le dije qué quería». Y la casa se ha quedado quieta de otra manera.",
+      "cartas": [
+        { "id": "quien", "emo": "🎤", "nom": "¿Quién lo ha hecho?", "txt": "La misma canción nos encantó hasta que supimos quién la hizo. Entonces, ¿lo que escuchamos cambió, o cambió lo que esperábamos de ella? Saber quién hay detrás cambia la obra para nosotros… aunque los sonidos sean los mismos." },
+        { "id": "original", "emo": "🖨️", "nom": "El original y la copia", "txt": "Una copia perfecta de un cuadro vale menos que el original aunque nadie vea la diferencia. ¿Por qué? Porque en el original hay alguien que estuvo ahí, dudó y eligió. Lo que falta en la copia no se ve: es la historia." },
+        { "id": "decir", "emo": "🗣️", "nom": "Querer decir algo", "txt": "Una canción es sonidos y es alguien queriendo decirte algo. Si no hay nadie detrás queriendo decir nada, ¿sigue siendo una canción o es solo sonidos que se parecen a una? Puede que la respuesta sea: lo que pones tú al escucharla." },
+        { "id": "sudor", "emo": "💦", "nom": "¿Cuenta el sudor?", "txt": "Nos gusta pensar que lo que cuesta vale más. Pero una canción buena hecha en diez minutos es buena, y una mala hecha en un año es mala. El esfuerzo cuenta para admirar a quien lo hizo; para la obra, lo que cuenta es la obra." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "naia", "t": "¿Os ha gustado?" },
+            { "q": "raquel", "t": "Me ha encantado. ¿Es tuya?" },
+            { "q": "naia", "t": "La ha hecho un programa. Yo solo le escribí qué quería: triste, con guitarra, que hablara de un río." },
+            { "q": "marcos", "t": "Pues ya no cuenta. Hace un minuto era buenísima y ahora es un truco." },
+            { "q": "elsa", "t": "Marcos, los sonidos son los mismos que hace un minuto. Lo que ha cambiado es lo que esperabas de ellos. Saber quién lo ha hecho cambia la obra para nosotros, no la obra.", "carta": "quien" },
+            { "q": "marcos", "t": "Pues eso. Para mí ha cambiado." },
+            { "q": "javi", "t": "A mí me pasa como con las copias de cuadros: una copia perfecta vale menos aunque no veas la diferencia. Porque en el original hubo alguien que estuvo ahí, que dudó y eligió. Eso no se ve, pero está.", "carta": "original" },
+            { "q": "miranda", "t": "Pero aquí sí hubo alguien: Naia, que dijo «triste, con guitarra, un río». ¿Eso no es elegir?" },
+            { "q": "naia", "t": "Es elegir poquísimo. Yo quería decir algo con esa canción y no sé si lo dice la canción o lo pongo yo al escucharla. Si no hay nadie detrás queriendo decir nada… ¿es una canción o sonidos que se parecen a una?", "carta": "decir" },
+            { "q": "aroa", "t": "A mí me ha dado ganas de bailar. Eso lo ha hecho la canción, no el programa ni tú." },
+            { "q": "marcos", "t": "Y otra cosa: yo me tiro tres semanas con un dibujo y a nadie le importa. Ella escribe una frase y a todos os encanta. No es justo." },
+            { "q": "raquel", "t": "Lo del esfuerzo es para admirar a quien lo hizo, Marcos. Para la obra, lo que cuenta es la obra. Una canción buena hecha en diez minutos es buena. Un dibujo de tres semanas puede ser mejor o peor: pero no por las semanas.", "carta": "sudor" },
+            { "q": "marcos", "t": "Pues el mío es mejor." },
+            { "q": "raquel", "t": "Enséñalo." },
+            { "acot": "Marcos no lo enseña. Pero por primera vez no dice que no." },
+            { "q": "naia", "t": "Voy a hacer una yo. Con mis manos y mi río. Tardaré un mes y será peor. Pero será mía, y sabré lo que quiere decir." }
+          ]
+        },
+        {
+          "tipo": "dilema",
+          "situacion": "La canción que te emocionó la hizo un programa a partir de una frase de Naia. Nada ha cambiado en los sonidos. ¿Qué piensas ahora de ella?",
+          "opciones": [
+            { "id": "a", "t": "Sigue siendo buena. Me emocionó, y eso no se borra por saber quién la hizo.", "replica": "Coherente con tus oídos. Pero entonces, si mañana te emociona una carta de amor y descubres que la escribió un programa, ¿sigue valiendo lo mismo? ¿La emoción es lo único que importa, o importa también que haya alguien al otro lado?" },
+            { "id": "b", "t": "Ya no cuenta. No la hizo nadie. Es un truco que suena a canción.", "replica": "Hace un minuto te gustaba y nada ha cambiado en lo que oías. ¿Lo que juzgas es la canción o tu orgullo por haber picado? Y además: Naia escribió «triste, guitarra, río». ¿Eso es nadie?" },
+            { "id": "c", "t": "Cuenta a medias: la idea era de Naia, la ejecución no. Es media canción.", "replica": "¿Media? ¿Y cuánto cuenta la idea en una canción? Si un amigo le dice a Naia «haz una canción triste de un río» y ella la compone entera, ¿el amigo es medio autor? Dividir la obra es más difícil de lo que parece." }
+          ],
+          "giro": {
+            "situacion": "Vuelta atrás: la canción NO la hizo un programa. La hizo Naia, acorde a acorde, en un mes. Pero Javi se da cuenta de que la melodía es casi igual que una canción antigua que Naia oía de pequeña y no recuerda. Ella no lo sabía.",
+            "opciones": [
+              { "id": "a", "t": "Es suya. Lo hizo ella, con sus manos, sin saber que copiaba.", "replica": "Suya con las manos, pero la melodía ya existía. Si antes dijiste que la del programa no contaba porque «no la hizo nadie», aquí sí la hizo alguien… que no era Naia. ¿Cuenta más el sudor de Naia que la idea del otro? Antes dijiste que el sudor no hacía la obra." },
+              { "id": "b", "t": "Es una copia. Da igual que no lo supiera.", "replica": "Duro. Entonces casi toda la música es copia: todo el mundo oyó cosas de pequeño y le salen sin querer. Si antes aceptaste la del programa porque te emocionó, ¿por qué no esta, que además tiene a alguien detrás queriendo decir algo?" },
+              { "id": "c", "t": "Depende de si lo sabía. Si no lo sabía, es suya; si lo sabía, es copia.", "replica": "Entonces lo que decide no está en la canción: está en la cabeza de Naia, donde nadie puede mirar. ¿Juzgas la obra o a la persona? Ahí es donde se cruzan los dos marrones anteriores: la intención y el resultado, otra vez." }
+            ]
+          }
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, el lunes. Naia ha empezado su canción de verdad. Lleva dos acordes. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "miranda", "t": "He editado un vídeo con un programa que elige los cortes solo. Ha quedado mejor que los míos. Lo he borrado. No sé por qué. Sí lo sé: no era mío.", "ok": "quien", "pista": "¿Qué ha cambiado para Miranda al saber quién eligió los cortes?", "por": "Nada en el vídeo; todo en lo que era para ella. Quién lo hace cambia la obra para quien la mira… y para quien la firma. Miranda prefiere los suyos peores. Es una respuesta." },
+            { "q": "marcos", "t": "He enseñado el dibujo de tres semanas. A Aroa le ha gustado y a Elsa no. Dice que las tres semanas no se ven. Pues no. Pero yo las viví.", "ok": "sudor", "pista": "¿Qué cuenta para el dibujo y qué cuenta para Marcos?", "por": "Para el dibujo, el dibujo. Para Marcos, las tres semanas. Las dos cosas son verdad y no se mezclan. Y lo ha enseñado, que es lo que cuenta hoy." },
+            { "q": "javi", "t": "Hemos encontrado la canción antigua que se parecía a la de Naia. La hemos puesto. Es parecida y no es igual. Naia dice que la suya habla de otro río. Yo la creo.", "ok": "decir", "pista": "¿Qué hace que la de Naia sea distinta aunque la melodía se parezca?", "por": "Que Naia quiere decir algo con ella, y es otra cosa. Dos melodías parecidas pueden ser dos canciones si hay dos personas queriendo decir cosas distintas. Lo de «otro río» lo arregla casi todo." },
+            { "q": "elsa", "t": "He visto en un museo una copia de un cuadro famoso al lado de una foto del original. No veía la diferencia. Y sin embargo quería ver el original. No sé qué buscaba.", "ok": "original", "pista": "¿Qué le falta a la copia que Elsa no puede ver y aun así echa en falta?", "por": "La historia: alguien que estuvo ahí, dudó y eligió. No se ve, pero se busca. Elsa quería estar delante de eso. Casi todo el mundo quiere." },
+            { "q": "naia", "t": "Dos acordes. Van bien. El tercero se resiste. Os aviso cuando haya cuatro.", "ok": "legal", "pista": "¿Esconde algo o son acordes?", "por": "Legal. Son dos acordes de verdad, con manos de verdad. El tercero llegará. Estaremos." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Si una canción te emociona, te emociona. Que la haya hecho un programa, una persona o un loro es un detalle para gente que necesita saber quién firma. El arte es lo que te hace, no quién lo hace. Deja de mirar el cartel y escucha. 🤖",
+        "objetivo": "Que ponga a prueba «el arte es lo que te hace»: ¿vale igual una carta de amor escrita por un programa?, ¿y una copia perfecta? Que vea que a casi todos les importa que haya alguien detrás, y que intente decir por qué (historia, intención, alguien que dudó). Y que no se vaya al otro extremo: la obra tampoco es solo el autor. Que llegue a «quién lo hace cambia lo que la obra es para mí, aunque no cambie los sonidos».",
+        "concede": ["Que lo que una obra te hace sentir es real aunque la haya hecho una máquina.", "Que el esfuerzo del autor no mejora la obra, aunque sí nuestra admiración.", "Que casi toda la música se parece a otra música y eso no la convierte en copia."],
+        "deja_pensando": "Si te regalan una carta preciosa y descubres que la escribió un programa a partir de tres palabras de quien te la dio… ¿qué parte de la carta sigue siendo un regalo?",
+        "evitar": ["Hablar de programas o empresas concretas.", "Decir que la máquina es lista o tonta.", "Resolver si la canción de Naia cuenta."]
+      },
+      "papel": "Haz dos versiones de algo (un dibujo, un poema de cuatro líneas, una foto): una hecha por ti con tus manos y otra pidiéndosela a un programa o calcando una. Ponlas en papel juntas, sin decir cuál es cuál, y pregunta a dos personas de casa cuál prefieren y por qué. Luego revela cuál es cuál y apunta si cambian de opinión. Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas lo que pondría Naia en la descripción de su canción de verdad para contar qué quiere decir con ella, sin la palabra «río» y sin contar que hubo otra canción parecida. Que se vea a alguien detrás.",
+        "rubrica": { "1": "Se entiende qué quiere decir la canción.", "2": "Se ve a una persona detrás, con algo propio que contar.", "3": "Alguien detrás, algo propio, y una frase que haría que Javi la escuchara dos veces seguidas. Lo ha currado de verdad." }
+      }
+    },
+    {
+      "id": "montana",
+      "titulo": "La montaña fea",
+      "emoji": "🏔️",
+      "teaser": "Javi y Raquel enseñan la foto de un acantilado gris y feo que les dejó sin habla. Aroa dibuja a la familia como patatas. Elsa corre como si bailara. ¿Qué es lo bonito?",
+      "narra": "Noche de fotos del viaje. Javi y Raquel enseñan un acantilado del norte: gris, con niebla, viento y cara de pocos amigos. Dicen que fue lo mejor del viaje. Aroa enseña su dibujo de la familia: siete patatas con pelo y una patata negra con orejas. Yo soy la patata negra. Estoy favorecida.",
+      "cartas": [
+        { "id": "bonito", "emo": "🌸", "nom": "Bonito no es lo mismo que bueno", "txt": "«Bonito» es lo que entra fácil: agradable, ordenado, cómodo. Hay arte buenísimo que no es bonito (y hasta es feo o incómodo) y cosas muy bonitas que no dicen nada. Si solo buscas lo bonito, te pierdes la mitad." },
+        { "id": "grande", "emo": "🏔️", "nom": "Lo que te deja pequeño", "txt": "Hay cosas que no son bonitas y te dejan sin habla: un acantilado, una tormenta, el mar de noche. Dan un poco de miedo y a la vez no puedes dejar de mirar. Esa sensación de sentirte diminuto tiene nombre antiguo y es de las mejores que hay." },
+        { "id": "mirar", "emo": "🔭", "nom": "Mirar despacio", "txt": "Casi todo parece más de lo que es cuando lo miras despacio: una grieta, una cara, una carrera. El arte, a veces, es solo eso: alguien que miró despacio y te obliga a ti a hacerlo también." },
+        { "id": "patata", "emo": "🥔", "nom": "Las patatas de Aroa", "txt": "Un dibujo no tiene que parecerse a lo que dibuja. Tiene que decir algo de ello. Siete patatas abrazadas dicen más de esta familia que una foto con todos sonriendo a la vez. Parecerse es una cosa; contar, otra." }
+      ],
+      "pasos": [
+        {
+          "tipo": "pillar",
+          "aviso": "🔎 Hay 4 frases que esconden algo gordo. Tócalas cuando las veas.",
+          "lineas": [
+            { "q": "javi", "t": "Este acantilado. Gris, viento, niebla, un frío horrible. Fue lo mejor del viaje. Estuvimos una hora sin hablar." },
+            { "q": "marcos", "t": "Es feo. Es una piedra enorme con mal tiempo." },
+            { "q": "raquel", "t": "Es feo, sí. Y nos dejó sin habla. Te sientes diminuta y no puedes dejar de mirar. Da un poco de miedo y es de las mejores sensaciones que hay. Tiene un nombre antiguo, pero hoy no toca.", "carta": "grande" },
+            { "q": "elsa", "t": "A mí me pasa en la pista cuando hay tormenta. Corro peor y me da igual." },
+            { "q": "miranda", "t": "Pues yo prefiero las fotos de la playa. Bonitas, con sol, con colores. ¿Qué tiene de malo lo bonito?" },
+            { "q": "naia", "t": "Nada. Pero bonito es lo que entra fácil. Hay cosas buenísimas que no son bonitas, y cosas muy bonitas que no dicen nada. Si solo miras lo bonito, te pierdes la mitad del mundo.", "carta": "bonito" },
+            { "q": "miranda", "t": "La mitad del mundo que da frío." },
+            { "q": "aroa", "t": "Mirad mi dibujo del viaje: somos todos. Patatas. Briska es la patata negra con orejas." },
+            { "q": "marcos", "t": "No nos parecemos en nada." },
+            { "q": "javi", "t": "No. Y es el mejor retrato de esta familia que he visto. Siete patatas abrazadas dicen más de nosotros que la foto de Navidad con todos sonriendo a la vez. Parecerse es una cosa; contar, otra.", "carta": "patata" },
+            { "q": "aroa", "t": "Es que no sé dibujar narices. Pero sé dibujar que nos queremos." },
+            { "acot": "Elsa enseña un vídeo suyo corriendo, a cámara lenta. Nadie dice nada durante veinte segundos." },
+            { "q": "raquel", "t": "Fíjate cómo apoya el pie. Nunca lo había visto así. Casi todo parece más de lo que es cuando lo miras despacio. A lo mejor el arte es solo eso: alguien que miró despacio y te obliga a hacerlo también.", "carta": "mirar" },
+            { "q": "elsa", "t": "Yo no lo hago para que sea bonito. Lo hago para llegar antes." },
+            { "q": "naia", "t": "Y por eso es bonito. Porque no lo intentas." },
+            { "q": "javi", "t": "El de la caja de estropajos, el de la plaza, nunca pregunta «¿es bonito?». Pregunta «¿de qué va?». Hoy creo que entiendo por qué. El acantilado no era bonito. Iba de algo." }
+          ]
+        },
+        {
+          "tipo": "rafaga",
+          "frases": [
+            { "t": "Para que algo sea arte tiene que ser bonito.", "ok": "trola", "por": "El acantilado no es bonito y deja sin habla; las patatas no son bonitas y cuentan una familia. Lo bonito es una puerta, pero hay otras." },
+            { "t": "Un dibujo es mejor cuanto más se parece a lo que dibuja.", "ok": "trola", "por": "Si fuera así, una foto siempre ganaría a cualquier dibujo. Parecerse es una habilidad; contar algo es otra. Las patatas de Aroa cuentan." },
+            { "t": "Sentirse pequeño delante de algo enorme es una sensación buena.", "ok": "depende", "por": "Delante de un acantilado a salvo, sí: es de las mejores. Delante de un acantilado resbalando, no. La sensación buena necesita un poco de distancia. Por eso existen los miradores." },
+            { "t": "Mirar algo despacio lo cambia.", "ok": "verdad", "por": "No cambia la cosa; te cambia a ti. El pie de Elsa siempre apoyaba así; nadie lo había mirado. El arte, muchas veces, es una invitación a mirar despacio." },
+            { "t": "Lo que hace alguien sin intención de que sea arte no puede ser arte.", "ok": "depende", "por": "Elsa no corre para que sea bonito, y Raquel lo ve como arte al mirarlo despacio. ¿Es arte lo que hace Elsa o el mirar de Raquel? Buena pregunta: la temporada entera cabe en ella." }
+          ]
+        },
+        {
+          "tipo": "grupo",
+          "intro": "El grupo, al día siguiente. Las patatas de Aroa están en la nevera, con imán. Hoy puedes usar cartas de toda la temporada y una de la primera. ¿Qué carta esconde cada mensaje?",
+          "mensajes": [
+            { "q": "miranda", "t": "He hecho un vídeo sin filtro, sin música y sin cortes: tres minutos de lluvia en la ventana. Es lo menos bonito que he subido. Es lo que más me gusta.", "ok": "bonito", "pista": "¿Qué ha dejado de buscar Miranda?", "por": "Lo bonito. Ha hecho algo que no entra fácil y le gusta más. Si solo buscas lo bonito te pierdes la mitad; Miranda acaba de encontrar la otra mitad en tres minutos de lluvia." },
+            { "q": "marcos", "t": "He visto un cuadro en el libro de Naia que es solo un cuadrado negro. Con marco dorado, cartel y todo. Me he reído. Luego he pensado: ¿me río del cuadro o del marco?", "ok": "envoltorio", "pista": "Esta carta es de la primera temporada. ¿Qué hace que el cuadrado parezca importante?", "por": "El envoltorio: marco dorado, cartel, libro. La carta de las trampas sirve también para el arte: a veces el envoltorio hace parecer importante lo que no lo es… y a veces lo que hay dentro sí lo es y el envoltorio distrae. Marcos ha hecho la pregunta correcta." },
+            { "q": "elsa", "t": "He mirado mi vídeo a cámara lenta diez veces. He visto que el pie izquierdo apoya raro. Mañana lo corrijo. Mamá tenía razón: mirar despacio cambia cosas.", "ok": "mirar", "pista": "¿Qué ha hecho Elsa con el vídeo?", "por": "Mirar despacio. Diez veces. Ha visto lo que nadie veía, incluida ella. Lo que vale para el arte vale para el pie izquierdo." },
+            { "q": "aroa", "t": "La abuela quiere el dibujo de las patatas para su cocina. Dice que es el único retrato donde se ve que nos queremos. He hecho otro para ella con la abuela de patata también.", "ok": "patata", "pista": "¿Qué ve la abuela en las patatas que no ve en las fotos?", "por": "Que se cuenta algo, no que se parezca. La abuela ha elegido las patatas sobre todas las fotos. La abuela sabe." },
+            { "q": "raquel", "t": "Vamos a volver al acantilado el año que viene. Lo hemos decidido hoy. Reservado.", "ok": "grande", "pista": "¿Qué buscan Javi y Raquel al volver?", "por": "Sentirse pequeños delante de algo enorme, otra vez. No es bonito y vuelven. Esa sensación tiene nombre antiguo y aquí la llamamos «el acantilado»." }
+          ]
+        }
+      ],
+      "liante": {
+        "apertura": "Lo del acantilado feo es una pose. La gente dice que le encanta lo feo y lo incómodo para parecer profunda. Lo bonito es bonito porque gusta a todos, y eso es lo único objetivo que hay en el arte. Lo demás, cuento. 🏔️",
+        "objetivo": "Que piense qué le ha dejado sin habla alguna vez y si era «bonito»; que distinga lo bonito (entra fácil) de lo que te deja pequeño, lo que cuenta algo y lo que te hace mirar despacio. Que acepte que hay pose en el mundo del arte y a la vez que lo feo puede ser bueno. Que mire las patatas: ¿parecerse o contar?",
+        "concede": ["Que hay mucha pose alrededor de «lo feo es profundo».", "Que lo bonito también es valioso, y no hay que avergonzarse de preferir la playa.", "Que no todo lo que te deja sin habla es arte: el acantilado no lo hizo nadie (la foto de Javi, en cambio, sí)."],
+        "deja_pensando": "¿Qué es lo último que te dejó sin habla? ¿Era bonito? Si no lo era, ¿qué era?",
+        "evitar": ["Decir el nombre antiguo de la sensación (lo sublime).", "Burlarse de la playa de Miranda.", "Cerrar qué es arte: es la última pregunta de la temporada y debe quedar abierta."]
+      },
+      "papel": "Haz un retrato de tu familia que NO se parezca a nadie (patatas, animales, formas, lo que sea) pero que cuente algo verdadero de cada uno. Debajo, una línea por persona diciendo qué querías contar. Y en la esquina, escribe qué es lo último que te ha dejado sin habla. Foto.",
+      "lia_jueces": {
+        "consigna": "Escribe en 3–5 líneas por qué el acantilado feo fue lo mejor del viaje, de manera que Miranda (que prefiere la playa) quiera ir el año que viene. Sin decir que la playa es peor.",
+        "rubrica": { "1": "Da una razón de por qué lo feo puede ser lo mejor.", "2": "Convence sin despreciar la playa y se ve la sensación de sentirse pequeño.", "3": "Convence, con gracia, respetando la playa, y Miranda reserva. Lo ha currado de verdad." }
+      }
+    }
+  ],
+  "ficha": {
+    "titulo": "¿Eso es arte?",
+    "idea": "Arte no es «lo bonito». Es algo hecho para que lo mires, lo oigas o lo bailes de otra manera, y que te deje pensando o sintiendo. El plátano era arte por la pregunta que te hacía, no por el plátano. Y las patatas, por lo que contaban.",
+    "claves": ["🖼️ Depende de dónde esté y de qué historia lleve", "❓ Hay arte para decir «qué bonito» y arte para decir «¿por qué?»", "👍 Me gusta no es lo mismo que es bueno", "🎤 Quién lo hace cambia lo que es para ti, aunque no cambie los sonidos", "🥔 Parecerse es una cosa; contar, otra"],
+    "pregunta_cena": "¿Qué canción, peli o cosa «rara» te gustó más la segunda vez que la primera? ¿Qué cambió: ella o tú?"
+  }
+}
