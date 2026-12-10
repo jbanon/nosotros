@@ -12,7 +12,7 @@ namespace Love.Pages.Juegos.Marrones;
 /// (js/marrones.js); aquí se guarda al acabar (cartas, cocos, aciertos a la primera) y, sobre la marcha, las
 /// elecciones de los dilemas y las escalas, para enseñar lo que eligió el resto de la familia.
 /// </summary>
-public class JugarModel(MR mr) : PageModel
+public class JugarModel(MR mr, MarronesEntregas entregas) : PageModel
 {
     public MarronesContenido.Marron M { get; private set; } = null!;
     public MarronesContenido.Temporada T { get; private set; } = null!;
@@ -76,6 +76,7 @@ public class JugarModel(MR mr) : PageModel
             fin = Request.Query["fin"] == "1",
             hecho = prog.Hechos.TryGetValue(m.Id, out var hh) ? new { cocos = hh.Cocos + (prog.LianteCocos.TryGetValue(m.Id, out var lc) ? lc : 0), prim = hh.Prim, tot = hh.Tot } : null,
             mias = m.Cartas.Where(prog.Cartas.Contains).ToArray(),
+            entregas = new { papel = MarronesEntregas.Vista(await entregas.Una(Yo, m.Id, "papel")), escrito = MarronesEntregas.Vista(await entregas.Una(Yo, m.Id, "escrito")) },
             liante = new { mejor = prog.LianteCocos.TryGetValue(m.Id, out var lm) ? lm : (int?)null },
             yo = Enum.TryParse<Love.Models.Rol>(User.FindFirstValue(ClaimTypes.Role), out var rol) ? MR.SlugDe(rol) : null,
         });
@@ -133,6 +134,45 @@ public class JugarModel(MR mr) : PageModel
         await mr.Escala(Yo, clave, e.Valores);
         var todos = await mr.DeTodos();
         return new JsonResult(todos.Where(x => x.Value.Esc.ContainsKey(clave)).Select(x => new { q = x.Key, v = x.Value.Esc[clave] }));
+    }
+
+    // ---------- Entregas a los jueces: foto del papel y escrito (cuando el marrón está hecho) ----------
+    string Slug => Enum.TryParse<Love.Models.Rol>(User.FindFirstValue(ClaimTypes.Role), out var r) ? MR.SlugDe(r) ?? "" : "";
+
+    async Task<MarronesContenido.Marron?> Hecho(string id)
+    {
+        var m = await Cargar(id);
+        return m != null && (MR.Explora(User) || (await mr.De(Yo)).Hechos.ContainsKey(m.Id)) ? m : null;
+    }
+
+    [RequestSizeLimit(14 * 1024 * 1024)]
+    public async Task<IActionResult> OnPostPapel(string id, IFormFile? foto)
+    {
+        var m = await Hecho(id);
+        if (m == null || foto == null) return Forbid();
+        var (e, motivo) = await entregas.SubirPapel(Yo, Slug, m.Id, foto);
+        return new JsonResult(new { entrega = MarronesEntregas.Vista(e), motivo });
+    }
+
+    public record Escrito(string? T);
+
+    public async Task<IActionResult> OnPostEscrito(string id, [FromBody] Escrito t)
+    {
+        var m = await Hecho(id);
+        if (m == null) return Forbid();
+        var (e, motivo) = await entregas.Escribir(Yo, Slug, m.Id, t.T ?? "");
+        return new JsonResult(new { entrega = MarronesEntregas.Vista(e), motivo });
+    }
+
+    /// <summary>La foto de un papel: la ve quien la subió y los jueces.</summary>
+    public async Task<IActionResult> OnGetFoto(string id, int u)
+    {
+        if (!await mr.Puede(User) || (u != Yo && !MR.Explora(User))) return Forbid();
+        var e = await entregas.Una(u, id, "papel");
+        if (e == null || entregas.RutaFoto(e) is not { } ruta || !System.IO.File.Exists(ruta)) return NotFound();
+        Response.Headers.CacheControl = "private, max-age=86400";
+        var ext = Path.GetExtension(ruta).ToLowerInvariant();
+        return PhysicalFile(ruta, ext == ".png" ? "image/png" : ext == ".webp" ? "image/webp" : "image/jpeg");
     }
 
     static uint Hash(string s) { uint h = 2166136261; foreach (var ch in s) h = (h ^ ch) * 16777619; return h; }

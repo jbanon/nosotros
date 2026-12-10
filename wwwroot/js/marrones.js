@@ -323,12 +323,12 @@ window.marrones = (() => {
           <a class="mr-btn mr-lila" href="/Juegos/Marrones/Liante/${url}">${D.liante?.mejor != null ? 'Otra charla' : 'Venga, que se atreva'}</a></div>
 
         <div class="mr-bloque papel"><h3>📝 Misión de papel</h3><p>${esc(M.papel)}</p>
-          <div id="mr-papel"><button type="button" class="mr-btn mr-marron-btn" disabled>📷 Subir la foto del papel · próximamente</button></div>
+          <div id="mr-papel"></div>
           <p class="mr-mini-txt">⚖️ Los jueces son Javi y Raquel. Papel aprobado = 🎁 más cerca.</p></div>
 
         <div class="mr-bloque jueces"><h3>✍️ Lía a los jueces</h3><p>${esc(J.consigna)}</p>
           ${J.rubrica ? `<details><summary>¿Qué miran los jueces?</summary><ul class="mr-rubrica">${[1, 2, 3].map(n => `<li><b>${'⭐'.repeat(n)}</b> ${esc(J.rubrica[n])}</li>`).join('')}</ul></details>` : ''}
-          <div id="mr-escrito"><button type="button" class="mr-btn mr-claro" disabled>Escribirlo · próximamente</button></div></div>
+          <div id="mr-escrito"></div></div>
 
         ${r.todo ? '<a class="mr-btn mr-lila" href="/Juegos/Marrones/Final">🎭 ¡Los disfrazados se quitan el disfraz!</a>' : ''}
         ${D.sig && !r.todo ? `<a class="mr-btn" href="/Juegos/Marrones/Jugar/${encodeURIComponent(D.sig.id)}">Siguiente: ${esc(D.sig.emoji)} ${esc(D.sig.titulo)} →</a>` : ''}
@@ -336,7 +336,7 @@ window.marrones = (() => {
         <a class="mr-btn mr-claro" href="/Juegos/Marrones">Volver a los marrones</a></div>`;
       $('mr-ver-cartas').onclick = () => album(misCartas, 'Cartas de este marrón');
       $('mr-cont').textContent = '🥥 ' + r.cocos;
-      window.marrones.entregas?.(D, M);
+      entregas(D, M);
       if (!recien) return;
       confeti();
       if (r.temporada) {
@@ -456,5 +456,68 @@ window.marrones = (() => {
     pintar(); vigilar();
   }
 
-  return { portada, jugar, repaso, liante };
+  // ================= ENTREGAS A LOS JUECES (papel y escrito) =================
+  async function reducir(f) {
+    try {
+      const bmp = await createImageBitmap(f, { imageOrientation: 'from-image' });
+      const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      return await new Promise(r => c.toBlob(r, 'image/jpeg', 0.84)) || f;
+    } catch { return f; }
+  }
+
+  function veredicto(e) {
+    if (!e?.juzgada) return '<p class="mr-espera">⚖️ En manos de los jueces. Cuando lo lean, aquí verás sus estrellas.</p>';
+    return `<div class="mr-veredicto">${e.votos.map(v => `<div class="fila"><b>${esc(v.juez)}</b><span class="est">${'★'.repeat(v.e)}<i>${'★'.repeat(3 - v.e)}</i></span>${v.c ? `<p>«${esc(v.c)}»</p>` : ''}</div>`).join('')}
+      ${e.currada ? '<p class="sello mr-comic">⭐⭐⭐ de los dos: ¡currado de verdad!</p>' : e.aprobada ? '<p class="sello ok mr-comic">✅ Aprobado</p>' : '<p class="sello no">Esta vez no ha colado. ¡El próximo!</p>'}</div>`;
+  }
+
+  function entregas(D, M) {
+    const id = encodeURIComponent(M.id);
+    // --- papel ---
+    const pp = $('mr-papel');
+    const pintarPapel = (e, msg) => {
+      pp.innerHTML = `${e?.foto ? `<div class="mr-polaroid"><img src="${esc(e.foto)}" alt="Tu papel"></div>` : ''}
+        ${e ? veredicto(e) : ''}
+        ${!e?.juzgada ? `<label class="mr-btn mr-marron-btn">${e ? '📷 Cambiar la foto' : '📷 Subir la foto del papel'}<input type="file" accept="image/*" capture="environment" hidden id="mr-foto"></label>` : ''}
+        <p class="mr-res mal" id="mr-papel-msg">${esc(msg ?? '')}</p>`;
+      $('mr-foto')?.addEventListener('change', async ev => {
+        const f = ev.target.files?.[0]; if (!f) return;
+        pp.querySelector('label').classList.add('cargando'); pp.querySelector('label').firstChild.textContent = 'Subiendo… 🐾';
+        const fd = new FormData(); fd.append('foto', await reducir(f), 'papel.jpg');
+        try {
+          const r = await (await fetch(`/Juegos/Marrones/Jugar/${id}?handler=Papel`, { method: 'POST', headers: { 'RequestVerificationToken': token() }, body: fd })).json();
+          pintarPapel(r.entrega ?? e, r.motivo);
+        } catch { pintarPapel(e, 'No se ha podido subir. ¿Hay conexión?'); }
+      });
+    };
+    if (pp) pintarPapel(D.entregas?.papel);
+
+    // --- escrito ---
+    const pe = $('mr-escrito');
+    const pintarEscrito = (e, editar, msg) => {
+      if (e && !editar) {
+        pe.innerHTML = `<div class="mr-escrito-papel">${esc(e.texto)}</div>${veredicto(e)}
+          ${!e.juzgada ? '<button type="button" class="mr-btn mr-claro" id="mr-esc-cambiar">✏️ Cambiarlo</button>' : ''}`;
+        $('mr-esc-cambiar')?.addEventListener('click', () => pintarEscrito(e, true));
+        return;
+      }
+      pe.innerHTML = `<textarea class="mr-area" id="mr-esc-t" rows="5" maxlength="700" placeholder="Entre 2 y 5 líneas. Que se note que es tuyo.">${esc(e?.texto ?? '')}</textarea>
+        <button type="button" class="mr-btn" id="mr-esc-ok">✍️ Mandárselo a los jueces</button><p class="mr-res mal" id="mr-esc-msg">${esc(msg ?? '')}</p>`;
+      $('mr-esc-ok').onclick = async () => {
+        const t = $('mr-esc-t').value.trim();
+        $('mr-esc-ok').disabled = true;
+        try {
+          const r = await post('Escrito', { t });
+          if (r.motivo && !r.entrega?.juzgada) { pintarEscrito(e, true, r.motivo); $('mr-esc-t').value = t; return; }
+          pintarEscrito(r.entrega, false);
+        } catch { $('mr-esc-ok').disabled = false; $('mr-esc-msg').textContent = 'No se ha podido mandar. ¿Hay conexión?'; }
+      };
+    };
+    if (pe) pintarEscrito(D.entregas?.escrito, false);
+  }
+
+  return { portada, jugar, repaso, liante, entregas };
 })();

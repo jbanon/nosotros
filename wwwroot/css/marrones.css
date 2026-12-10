@@ -381,3 +381,19 @@ body:has(nav.barra) .mr-aviso { bottom: 84px; }
 .mr-jcharla.alerta { border-color: var(--rojo); background: #fff3f0; }
 .mr-jalerta { color: var(--rojo-t); font-weight: 600; margin: 8px 0 0; }
 .mr-jnota { background: #f7f1e8; border-radius: 10px; padding: 6px 10px; font-size: 14px; margin: 8px 0 0; }
+
+/* ---------- entregas (papel y escrito) ---------- */
+.mr-polaroid { background: #fff; padding: 8px 8px 26px; border: 1px solid #ddd; box-shadow: 0 4px 10px #0003; transform: rotate(-2deg); margin: 6px auto 12px; max-width: 240px; }
+.mr-polaroid img { width: 100%; display: block; }
+.mr-espera { font-size: 14px; color: var(--suave); background: #fff; border: 2px dashed var(--borde); border-radius: 12px; padding: 8px 10px; margin: 8px 0 0 !important; }
+.mr-veredicto { background: #fff; border: 2px solid var(--tinta); border-radius: 14px; padding: 8px 10px; margin-top: 8px; }
+.mr-veredicto .fila { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding: 4px 0; }
+.mr-veredicto .est { color: #f5a623; letter-spacing: 2px; font-size: 18px; margin-left: auto; }
+.mr-veredicto .est i { color: #ddd; font-style: normal; }
+.mr-veredicto .fila p { flex-basis: 100%; margin: 0 !important; font-size: 14px; font-style: italic; }
+.mr-veredicto .sello { margin: 6px 0 0 !important; font-size: 18px; color: var(--naranja-t); text-align: center; }
+.mr-veredicto .sello.ok { color: var(--verde-t); }
+.mr-veredicto .sello.no { font-size: 14px; color: var(--suave); }
+.mr-area { width: 100%; font: inherit; font-size: 16px; border: 2.5px solid var(--tinta); border-radius: 14px; padding: 10px 12px; background: #fffdf4; color: var(--tinta); resize: vertical; }
+.mr-escrito-papel { background: #fffdf4 repeating-linear-gradient(transparent 0 25px, #cfe0f2 25px 26px); border: 2px solid var(--borde); border-radius: 10px; padding: 4px 10px; line-height: 26px; white-space: pre-wrap; font-size: 15px; }
+.mr-btn.cargando { opacity: .7; pointer-events: none; }

@@ -1,0 +1,111 @@
+using System.Text.Json;
+using Love.Data;
+using Microsoft.EntityFrameworkCore;
+
+namespace Love.Services;
+
+/// <summary>
+/// Lo que se entrega a los jueces en «Marrones de casa»: la foto de la misión de papel y el escrito de «Lía a los
+/// jueces». Uno de cada por marrón y persona, en Config["marrones:entrega:{u}:{marrón}:{papel|escrito}"]; las fotos, en
+/// adjuntos/pensar/papeles. Mientras no lo ha juzgado nadie se puede cambiar. Jueces: Javi y Raquel (1 a 3 ⭐ y un
+/// comentario). Aprobado = algún juez con ⭐⭐ o más; «currado de verdad» = ⭐⭐⭐ de los dos.
+/// </summary>
+public class MarronesEntregas(AppDb db, ConfigService cfg, FileStorage files, Marrones mr)
+{
+    const string Prefijo = "marrones:entrega:";
+    public static readonly string[] Jueces = ["javi", "raquel"];
+    static readonly JsonSerializerOptions Js = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
+
+    public class Voto
+    {
+        public int E { get; set; }
+        public string? C { get; set; }
+        public DateTime F { get; set; }
+    }
+
+    public class Entrega
+    {
+        public int U { get; set; }
+        public string Q { get; set; } = "";
+        public string M { get; set; } = "";
+        public string Tipo { get; set; } = "";   // papel · escrito
+        public DateTime F { get; set; }
+        public string Dia { get; set; } = "";
+        public string? Foto { get; set; }
+        public string? Texto { get; set; }
+        public Dictionary<string, Voto> Votos { get; set; } = [];
+        public bool Juzgada => Votos.Count > 0;
+        public bool Aprobada => Votos.Values.Any(v => v.E >= 2);
+        public bool Currada => Jueces.All(j => Votos.TryGetValue(j, out var v) && v.E == 3);
+        public string Clave => $"{Prefijo}{U}:{M}:{Tipo}";
+    }
+
+    static Entrega? Leer(string? v)
+    {
+        if (string.IsNullOrWhiteSpace(v)) return null;
+        try { return JsonSerializer.Deserialize<Entrega>(v, Js); } catch { return null; }
+    }
+
+    Task Guardar(Entrega e) => cfg.Set(e.Clave, JsonSerializer.Serialize(e, Js));
+
+    public async Task<Entrega?> Una(int u, string m, string tipo) => Leer(await cfg.Get($"{Prefijo}{u}:{m}:{tipo}"));
+
+    public async Task<List<Entrega>> Todas() =>
+        (await db.Configs.AsNoTracking().Where(x => x.Clave.StartsWith(Prefijo)).Select(x => x.Valor).ToListAsync())
+        .Select(Leer).OfType<Entrega>().ToList();
+
+    public async Task<List<Entrega>> De(int u) =>
+        (await db.Configs.AsNoTracking().Where(x => x.Clave.StartsWith($"{Prefijo}{u}:")).Select(x => x.Valor).ToListAsync())
+        .Select(Leer).OfType<Entrega>().ToList();
+
+    /// <summary>Lo que le falta por juzgar a este juez (lo suyo propio no cuenta).</summary>
+    public async Task<List<Entrega>> PorJuzgar(string juez) =>
+        (await Todas()).Where(e => e.Q != juez && !e.Votos.ContainsKey(juez)).OrderBy(e => e.F).ToList();
+
+    public async Task<(Entrega? e, string? motivo)> SubirPapel(int u, string slug, string m, IFormFile foto)
+    {
+        if (foto.Length == 0 || foto.Length > 12 * 1024 * 1024) return (null, "La foto no ha llegado bien (¿muy grande?).");
+        if (!foto.ContentType.StartsWith("image/")) return (null, "Eso no parece una foto.");
+        var e = await Una(u, m, "papel");
+        if (e?.Juzgada == true) return (e, "Este ya lo han juzgado: no se puede cambiar.");
+        var (rel, _) = await files.Guardar(foto, Path.Combine("pensar", "papeles"));
+        if (e?.Foto != null) files.Borrar(e.Foto);
+        e ??= new Entrega { U = u, Q = slug, M = m, Tipo = "papel" };
+        e.Foto = rel; e.F = DateTime.UtcNow; e.Dia = mr.Hoy.ToString("yyyy-MM-dd");
+        await Guardar(e);
+        return (e, null);
+    }
+
+    public async Task<(Entrega? e, string? motivo)> Escribir(int u, string slug, string m, string texto)
+    {
+        texto = (texto ?? "").Replace("\r", "").Trim();
+        if (texto.Length < 10) return (null, "Un poco más, que los jueces se aburren con tan poco.");
+        if (texto.Length > 700) texto = texto[..700];
+        var e = await Una(u, m, "escrito");
+        if (e?.Juzgada == true) return (e, "Este ya lo han juzgado: no se puede cambiar.");
+        e ??= new Entrega { U = u, Q = slug, M = m, Tipo = "escrito" };
+        e.Texto = texto; e.F = DateTime.UtcNow; e.Dia = mr.Hoy.ToString("yyyy-MM-dd");
+        await Guardar(e);
+        return (e, null);
+    }
+
+    public async Task<Entrega?> Votar(int u, string m, string tipo, string juez, int estrellas, string? comentario)
+    {
+        if (!Jueces.Contains(juez)) return null;
+        var e = await Una(u, m, tipo);
+        if (e == null) return null;
+        e.Votos[juez] = new Voto { E = Math.Clamp(estrellas, 1, 3), C = string.IsNullOrWhiteSpace(comentario) ? null : comentario.Trim()[..Math.Min(300, comentario.Trim().Length)], F = DateTime.UtcNow };
+        await Guardar(e);
+        return e;
+    }
+
+    public string? RutaFoto(Entrega e) => e.Foto == null ? null : files.RutaAbsoluta(e.Foto);
+
+    /// <summary>Lo que ve quien lo entregó (y la pantalla del marrón).</summary>
+    public static object? Vista(Entrega? e) => e == null ? null : new
+    {
+        tipo = e.Tipo, texto = e.Texto, foto = e.Foto != null ? $"/Juegos/Marrones/Jugar/{e.M}?handler=Foto&u={e.U}&v={e.F.Ticks}" : null,
+        juzgada = e.Juzgada, aprobada = e.Aprobada, currada = e.Currada,
+        votos = Jueces.Where(e.Votos.ContainsKey).Select(j => new { juez = j == "javi" ? "Javi" : "Raquel", e = e.Votos[j].E, c = e.Votos[j].C }),
+    };
+}
