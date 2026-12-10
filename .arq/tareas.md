@@ -68,6 +68,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-10 | Marrones: Briska tapaba el rótulo de la tarjeta (la clase `.briska` global de app.css es `position:fixed; inset:0`); renombrada a `.mr-briska` en la tarjeta y en las caras del juego | — |
 | 2026-12-10 | Marrones: título visible «¿Tú qué harías?» + «cosas de casa» (portada, tarjeta de Juegos, títulos, Admin, `liante.md`); tamaño del cartel con clamp para el móvil | — |
 | 2026-12-10 | Marrones fase 2 · bloque 5 (cierra la fase 2): premio de la quincena (`MarronesPremios`, Config `marrones:premio:{u}:{aaaa-mm-1|2}`). El camino de la portada se pinta con el estado real (papel ⏳ si está en manos de los jueces); el niño elige paga o moto y ve «pídeselo a Javi»; Javi lo marca como canjeado en Jueces (con fecha, se puede deshacer); la ficha muestra los premios de sus quincenas. Javi y Raquel no ven el camino | — |
 | 2026-12-10 | Marrones fase 2 · bloque 4: jueces en `/Juegos/Marrones/Jueces` (Javi y Raquel): por juzgar primero con la consigna y la rúbrica a la vista, 1–3 ⭐ y comentario, se ve lo que puso el otro juez; ya juzgadas (se puede cambiar el voto). Aviso «⚖️ N por juzgar» en la tarjeta de Juegos y en la portada | — |

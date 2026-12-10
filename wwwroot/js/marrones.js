@@ -90,7 +90,7 @@ window.marrones = (() => {
     const T1 = D.temporada === 1;
 
     const cara = q => G[q]?.cara ? `<img class="mr-cara" src="/Juegos/Marrones/Cara/${q}" alt="${esc(G[q].n)}">`
-      : q === 'briska' ? `<img class="mr-cara briska" src="${BRISKA}" alt="Briska">`
+      : q === 'briska' ? `<img class="mr-cara mr-briska" src="${BRISKA}" alt="Briska">`
       : `<span class="mr-cara">${esc((G[q]?.n ?? q)[0].toUpperCase())}</span>`;
     const nombre = q => q === 'briska' ? 'Briska' : G[q]?.n ?? q;
     const colorDe = q => q === 'briska' ? '#3b3b3b' : G[q]?.c ?? '#7d7084';

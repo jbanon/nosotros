@@ -43,7 +43,7 @@ body:has(.mr) { background: #fff4e4 radial-gradient(#e9d2b4 1.2px, transparent 1
 .mr-miembro small { display: block; color: var(--suave); font-size: 11px; }
 .mr-anillo { width: 54px; height: 54px; border-radius: 50%; padding: 3px; margin: 0 auto 3px; background: conic-gradient(var(--verde) calc(var(--p) * 1%), #e3d6c4 0); }
 .mr-cara { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; background: #f6e7d4; font-weight: 700; color: var(--marron); font-size: 20px; }
-.mr-cara.briska { background: #fff; object-fit: contain; }
+.mr-cara.mr-briska { background: #fff; object-fit: contain; }
 .mr-miembro.yo .mr-anillo { outline: 3px solid var(--naranja); outline-offset: 1px; }
 .mr-miembro.yo { font-weight: 700; }
 
@@ -337,7 +337,7 @@ body:has(nav.barra) .mr-aviso { bottom: 84px; }
 .mr-tarjeta .caras { display: flex; margin: 10px 0 0; padding-bottom: 10px; position: relative; z-index: 1; min-height: 12px; }
 .mr-tarjeta .caras img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2.5px solid #241a2e; margin-right: -10px; background: #fff; }
 .mr-tarjeta .caras img:nth-child(odd) { transform: rotate(-6deg) translateY(3px); }
-.mr-tarjeta .briska { position: absolute; right: -6px; bottom: -4px; width: 100px; }
+.mr-tarjeta .mr-briska { position: absolute; right: -6px; bottom: -4px; width: 100px; }
 .mr-tarjeta .sello { position: absolute; right: 10px; top: 10px; background: #e23d3d; color: #fff; font-family: Bangers, sans-serif; letter-spacing: 1px; padding: 1px 9px; border-radius: 8px; border: 2px solid #241a2e; transform: rotate(8deg); font-size: 15px; z-index: 2; }
 
 /* ---------- ¿Te acuerdas…? ---------- */
