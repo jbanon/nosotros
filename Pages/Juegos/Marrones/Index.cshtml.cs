@@ -10,7 +10,7 @@ namespace Love.Pages.Juegos.Marrones;
 /// <summary>Portada de «Marrones de casa»: quién juega, el camino al premio, temporadas, fichas, disfrazados y álbum.</summary>
 public class IndexModel(MR mr) : PageModel
 {
-    public record FilaMarron(MarronesContenido.Marron M, string Estado);   // hecho · nuevo · abierto · cerrado
+    public record FilaMarron(MarronesContenido.Marron M, string Estado);   // hecho · nuevo · abierto · repaso · fecha · orden
     public record Jugador(MR.Persona P, int Hechos, int Cartas, int Cocos, bool Cara, bool Yo);
 
     public MarronesContenido C => mr.C;
@@ -22,6 +22,10 @@ public class IndexModel(MR mr) : PageModel
     public int EnQuincena { get; private set; }
     public int DiasQuedan { get; private set; }
     public bool Revelacion { get; private set; }
+    public int? Repaso { get; private set; }
+    public DateOnly Hoy { get; private set; }
+    /// <summary>«el lunes» si se abre el lunes que viene; si no, la fecha.</summary>
+    public string CuandoAbre(MarronesContenido.Marron m) { var d = MR.AbreEl(m); return d.DayNumber - Hoy.DayNumber <= 7 ? "el lunes" : "el " + d.ToString("d/M"); }
     public string[] ConCara { get; private set; } = [];
     public string AlbumJson { get; private set; } = "[]";
 
@@ -40,13 +44,16 @@ public class IndexModel(MR mr) : PageModel
             Familia.Add(new(g, p.Hechos.Count, p.Cartas.Count, p.Cocos, ConCara.Contains(g.Slug), g.Slug == miSlug));
         }
 
-        var siguiente = C.Todos.FirstOrDefault(m => !Prog.Hechos.ContainsKey(m.Id));
-        TemporadaActual = siguiente?.Temporada ?? C.Temporadas.LastOrDefault()?.Numero ?? 1;
+        var estados = C.Todos.ToDictionary(m => m.Id, m => mr.Estado(User, Prog, m));
+        var siguiente = C.Todos.FirstOrDefault(m => estados[m.Id] is "abierto" or "repaso");
+        TemporadaActual = (siguiente ?? C.Todos.FirstOrDefault(m => estados[m.Id] != "hecho"))?.Temporada ?? C.Temporadas.LastOrDefault()?.Numero ?? 1;
         foreach (var t in C.Temporadas)
             Filas[t.Numero] = t.Marrones.Select(m => new FilaMarron(m,
-                Prog.Hechos.ContainsKey(m.Id) ? "hecho" : m == siguiente ? "nuevo" : mr.Abierto(User, Prog, m) ? "abierto" : "cerrado")).ToList();
+                estados[m.Id] == "abierto" && m == siguiente ? "nuevo" : estados[m.Id])).ToList();
+        Repaso = mr.RepasoPendiente(User, Prog);
 
-        var hoy = Reloj.Hoy;
+        var hoy = mr.Hoy;
+        Hoy = hoy;
         EnQuincena = MR.HechosEnQuincena(Prog, hoy);
         DiasQuedan = MR.Quincena(hoy).hasta.DayNumber - hoy.DayNumber + 1;
         Revelacion = Explora || mr.TodoHecho(Prog);

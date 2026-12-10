@@ -68,6 +68,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-10 | Marrones fase 2 · bloque 0: 2 marrones por semana para los niños (semana 1 = 7-12-2026; «🔒 el lunes» o la fecha con su teaser) y «🧠 ¿Te acuerdas…?» antes de cada semana nueva (`MarronesRepaso`: 5 preguntas de lo hecho, 4 para pasar, otra ronda sin castigo, 1 🥥 por acierto en la primera ronda). Fecha simulable con `Marrones:Hoy` | — |
 | 2026-12-10 | Marrones abiertos a todos: los niños lo ven por defecto (Admin puede cerrarlo) y fuera el aviso de que Javi y Raquel lo tienen todo abierto | — |
 | 2026-12-10 | Marrones: caricaturas al repo (`Seed/pensar/img/`), la app las sirve de ahí; ya no hay que copiar nada al servidor | — |
 | 2026-12-10 | Marrones de casa, fase 1: tarjeta cartel en Juegos bajo Récords (Javi y Raquel; niños con `marrones:ninos` desde Admin › Configuración), portada (quién juega, camino al premio, temporadas, fichas, disfrazados, álbum), los 5 tipos de paso, final con Liante/papel/Lía a los jueces en «próximamente», ficha al cerrar temporada y revelación. Contenido: `MarronesContenido`; progreso en Config `marrones:prog:{id}`; caras en `App_Data/pensar/{slug}-cara.jpg` | — |

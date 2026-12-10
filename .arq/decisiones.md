@@ -886,6 +886,9 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   orden (cada marrón se abre al terminar el anterior); invitados nunca. Cocos: 2 por carta, 1 por acierto a la primera
   (grupo y ráfaga), 2 por escala y 2 por dilema; al repetir se queda la mejor marca. El grupo no deja seguir hasta leer
   (espera según la longitud). Los dilemas y las escalas enseñan lo que eligió el resto de la familia.
+- **Ritmo, montaje** (Opus, 2026-12-10): el marrón n se abre el lunes de la semana ⌈n/2⌉ (semana 1 = 7-12-2026) y
+  dentro de lo abierto se va en orden. El «¿Te acuerdas…?» se pide una vez por semana de calendario (pareja de marrones):
+  quien va atrasado lo hace antes de cada pareja. Para probar fechas, `Marrones:Hoy` en la configuración.
 
 ## Regalo para Raquel: 5 tiradas extra (Javier, 2026-12-10)
 - «Ha tirado el dado un montón de veces y ni un 6»: 5 tiradas extra del dado de la BriskaFama, por guapa y por ser el

@@ -342,5 +342,51 @@ window.marrones = (() => {
     pintarPaso();
   }
 
-  return { portada, jugar };
+  // ================= ¿TE ACUERDAS…? =================
+  function repaso() {
+    const paso = $('mr-paso');
+    let preguntas = JSON.parse($('mr-preguntas').textContent), i = 0, aciertos = 0, ronda = 1;
+    const BIEN = ['¡Eso es!', '¡Clavada!', '¡Memoria de Briska oliendo salchichas!', '¡Bingo!', '¡Exacto!'];
+    const una = () => {
+      const p = preguntas[i];
+      $('mr-cont').textContent = `${i + 1}/${preguntas.length}`;
+      paso.innerHTML = `<div class="mr-rafaga mr-preg"><p class="mr-preg-t">${esc(p.texto)}</p>${p.cita ? `<div class="mr-cita">«${esc(p.cita)}»</div>` : ''}
+        <div class="mr-opciones mr-preg-op${p.tipo === 'desc' ? ' largas' : ''}">${p.opciones.map(o => `<button type="button" data-o="${esc(o.id)}">${esc(o.t)}</button>`).join('')}</div><div id="mr-p-sig"></div></div>`;
+      paso.querySelector('.mr-opciones').addEventListener('click', e => {
+        const b = e.target.closest('button[data-o]'); if (!b || paso.dataset.r) return;
+        paso.dataset.r = '1';
+        const bien = b.dataset.o === p.ok;
+        if (bien) aciertos++;
+        paso.querySelectorAll('.mr-opciones button').forEach(x => { x.disabled = true; x.classList.toggle('acierto', x.dataset.o === p.ok); x.classList.toggle('fallo', x === b && !bien); });
+        $('mr-p-sig').insertAdjacentHTML('beforebegin', `<div class="mr-res ${bien ? 'bien' : 'mal'}">${bien ? '✔ ' + BIEN[Math.floor(Math.random() * BIEN.length)] : '✘ Era la que está en verde.'}</div>${p.por ? `<div class="mr-expl solo"><img src="${BRISKA}" alt=""><div>${esc(p.por)}</div></div>` : ''}`);
+        const sig = document.createElement('button');
+        sig.type = 'button'; sig.className = 'mr-btn'; sig.textContent = i < preguntas.length - 1 ? 'Siguiente →' : 'Ver cómo ha ido →';
+        sig.onclick = () => { delete paso.dataset.r; i++; if (i < preguntas.length) una(); else fin(); };
+        $('mr-p-sig').appendChild(sig);
+      });
+    };
+    async function fin() {
+      paso.innerHTML = '<p class="mr-sub" style="text-align:center;margin-top:30px">Contando… 🐾</p>';
+      let r = { superado: aciertos >= 4, cocos: 0 };
+      try { r = await (await fetch('/Juegos/Marrones/Repaso?handler=Fin', { method: 'POST', headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token() }, body: JSON.stringify({ ronda, aciertos }) })).json(); } catch { }
+      if (r.superado) {
+        paso.innerHTML = `<div class="mr-fin"><div class="trofeo">🐘</div><h2 class="mr-comic">¡Memoria de elefante!</h2>
+          <p class="mr-sub">${aciertos} de ${preguntas.length}. ${r.cocos ? `+${r.cocos} 🥥. ` : ''}Los marrones nuevos ya están abiertos.</p>
+          <a class="mr-btn" href="/Juegos/Marrones">A por los marrones nuevos →</a></div>`;
+        confeti();
+      } else {
+        paso.innerHTML = `<div class="mr-fin"><div class="trofeo">🤏</div><h2 class="mr-comic">Casi…</h2>
+          <p class="mr-sub">${aciertos} de ${preguntas.length}. ${r.cocos ? `Te llevas ${r.cocos} 🥥 igual. ` : ''}¿Otra ronda? Son preguntas nuevas.</p>
+          <button type="button" class="mr-btn" id="mr-otra">🔁 Otra ronda</button><a class="mr-btn mr-claro" href="/Juegos/Marrones">Luego</a></div>`;
+        $('mr-otra').onclick = async () => {
+          $('mr-otra').disabled = true;
+          try { preguntas = await (await fetch('/Juegos/Marrones/Repaso?handler=Preguntas')).json(); } catch { $('mr-otra').disabled = false; return; }
+          ronda++; i = 0; aciertos = 0; una();
+        };
+      }
+    }
+    if (preguntas.length) una(); else paso.innerHTML = '<p class="mr-sub">Todavía no hay nada que recordar. 🐾</p>';
+  }
+
+  return { portada, jugar, repaso };
 })();

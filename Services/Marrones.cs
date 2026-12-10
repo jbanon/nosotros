@@ -22,7 +22,7 @@ public class MarronesContenido(IWebHostEnvironment env)
     public record Temporada(int Numero, string Titulo, string Subtitulo, string Emoji, string Apodo, string[] Pistas,
                             JsonObject Ficha, List<Marron> Marrones);
 
-    public static readonly JsonSerializerOptions Js = new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
+    public static readonly JsonSerializerOptions Js = new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping, PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
     /// <summary>JSON para meter en un &lt;script type="application/json"&gt; sin que un «&lt;/» lo cierre.</summary>
     public static string JsonScript(object o) => JsonSerializer.Serialize(o, Js).Replace("</", "<\\/");
 
@@ -83,7 +83,7 @@ public class MarronesContenido(IWebHostEnvironment env)
 /// aciertos a la primera), cartas, elecciones de los dilemas y respuestas de las escalas. Javi y Raquel lo tienen todo
 /// abierto para explorar; los niños lo ven solo si Config["marrones:ninos"] = "1" (Admin › Configuración) y van en orden.
 /// </summary>
-public class Marrones(MarronesContenido contenido, ConfigService cfg, AppDb db, IWebHostEnvironment env)
+public class Marrones(MarronesContenido contenido, ConfigService cfg, AppDb db, IWebHostEnvironment env, IConfiguration conf)
 {
     public const string ClaveNinos = "marrones:ninos";
     static string Clave(int u) => $"marrones:prog:{u}";
@@ -112,7 +112,13 @@ public class Marrones(MarronesContenido contenido, ConfigService cfg, AppDb db, 
         public List<string> Cartas { get; set; } = [];
         public Dictionary<string, string> Elec { get; set; } = [];
         public Dictionary<string, int[]> Esc { get; set; } = [];
-        public int Cocos => Hechos.Values.Sum(h => h.Cocos);
+        /// <summary>Semanas (bloques de 2 marrones) cuyo «¿Te acuerdas…?» ya está superado.</summary>
+        public List<int> Repasos { get; set; } = [];
+        /// <summary>Cocos de la primera ronda de cada «¿Te acuerdas…?» (por semana; solo cuenta la primera).</summary>
+        public Dictionary<string, int> RepasoCocos { get; set; } = [];
+        /// <summary>Mejores cocos de las charlas con el Liante (por marrón).</summary>
+        public Dictionary<string, int> LianteCocos { get; set; } = [];
+        public int Cocos => Hechos.Values.Sum(h => h.Cocos) + RepasoCocos.Values.Sum() + LianteCocos.Values.Sum();
     }
 
     static readonly JsonSerializerOptions JsProg = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
@@ -154,12 +160,50 @@ public class Marrones(MarronesContenido contenido, ConfigService cfg, AppDb db, 
         return r;
     }
 
-    /// <summary>¿Puede jugar este marrón? Javi y Raquel, todos; el resto, en orden (abierto si el anterior está hecho).</summary>
-    public bool Abierto(ClaimsPrincipal u, Progreso p, MarronesContenido.Marron m)
+    // ---------- Ritmo (Javier, 2026-12-10): 2 marrones nuevos por semana para los niños ----------
+    /// <summary>La semana 1 del calendario común (marrones 1 y 2); cada lunes se abren 2 más.</summary>
+    public static readonly DateOnly Semana1 = new(2026, 12, 7);
+    /// <summary>Hoy (hora de Madrid). Para probar quincenas y semanas se puede fijar con <c>Marrones:Hoy</c> en la configuración.</summary>
+    public DateOnly Hoy => DateOnly.TryParse(conf["Marrones:Hoy"], out var d) ? d : Reloj.Hoy;
+    /// <summary>Semana del calendario en que se abre el marrón (1 = la del 7-12-2026).</summary>
+    public static int Bloque(MarronesContenido.Marron m) => m.Orden / 2 + 1;
+    public static DateOnly AbreEl(MarronesContenido.Marron m) => Semana1.AddDays(7 * (Bloque(m) - 1));
+
+    /// <summary>
+    /// Estado de un marrón para alguien: hecho · abierto · repaso (toca antes «¿Te acuerdas…?») · fecha (aún no es su
+    /// semana) · orden (falta el anterior). Javi y Raquel lo tienen todo abierto.
+    /// </summary>
+    public string Estado(ClaimsPrincipal u, Progreso p, MarronesContenido.Marron m)
     {
-        if (Explora(u) || m.Orden == 0 || p.Hechos.ContainsKey(m.Id)) return true;
+        if (p.Hechos.ContainsKey(m.Id)) return "hecho";
+        if (Explora(u)) return "abierto";
+        if (AbreEl(m) > Hoy) return "fecha";
         var anterior = contenido.Todos.FirstOrDefault(x => x.Orden == m.Orden - 1);
-        return anterior != null && p.Hechos.ContainsKey(anterior.Id);
+        if (anterior != null && !p.Hechos.ContainsKey(anterior.Id)) return "orden";
+        if (Bloque(m) >= 2 && !p.Repasos.Contains(Bloque(m))) return "repaso";
+        return "abierto";
+    }
+
+    /// <summary>¿Puede jugar este marrón ahora?</summary>
+    public bool Abierto(ClaimsPrincipal u, Progreso p, MarronesContenido.Marron m) => Estado(u, p, m) is "hecho" or "abierto";
+
+    /// <summary>La semana cuyo «¿Te acuerdas…?» le toca ahora (null si no le toca ninguno).</summary>
+    public int? RepasoPendiente(ClaimsPrincipal u, Progreso p) =>
+        contenido.Todos.FirstOrDefault(m => Estado(u, p, m) == "repaso") is { } m ? Bloque(m) : null;
+
+    /// <summary>Superado (o no) un «¿Te acuerdas…?». Javi y Raquel lo prueban sin que se guarde nada.</summary>
+    public async Task<(bool superado, int cocos)> Repaso(ClaimsPrincipal u, int yo, int ronda, int aciertos)
+    {
+        aciertos = Math.Clamp(aciertos, 0, MarronesRepaso.Preguntas);
+        var bien = aciertos >= MarronesRepaso.Minimo;
+        if (Explora(u)) return (bien, 0);
+        var p = await De(yo);
+        if (RepasoPendiente(u, p) is not int b) return (bien, 0);
+        var cocos = 0;
+        if (ronda == 1 && !p.RepasoCocos.ContainsKey(b.ToString())) p.RepasoCocos[b.ToString()] = cocos = aciertos;
+        if (bien && !p.Repasos.Contains(b)) p.Repasos.Add(b);
+        await Guardar(yo, p);
+        return (bien, cocos);
     }
 
     public bool TemporadaHecha(Progreso p, MarronesContenido.Temporada t) => t.Marrones.All(m => p.Hechos.ContainsKey(m.Id));
@@ -176,7 +220,7 @@ public class Marrones(MarronesContenido contenido, ConfigService cfg, AppDb db, 
         var validas = cartas.Where(c => m.Cartas.Contains(c)).Distinct().ToList();
         var prim = Math.Clamp(grupoPrim, 0, m.Grupo) + Math.Clamp(rafagaOk, 0, m.Rafaga);
         var cocos = 2 * validas.Count + prim + 2 * m.Escalas + 2 * m.Dilemas;
-        var h = new Hecho { F = Reloj.Hoy.ToString("yyyy-MM-dd"), Cocos = cocos, Prim = prim, Tot = m.Grupo + m.Rafaga };
+        var h = new Hecho { F = Hoy.ToString("yyyy-MM-dd"), Cocos = cocos, Prim = prim, Tot = m.Grupo + m.Rafaga };
         var nuevo = !p.Hechos.TryGetValue(m.Id, out var antes);
         if (antes != null)
         {

@@ -59,11 +59,15 @@
         </details>
     </div>
 
+    @if (Model.Repaso != null)
+    {
+        <a class="mr-aviso-repaso" href="/Juegos/Marrones/Repaso"><span class="ico">🧠</span><span><b>¿Te acuerdas…?</b><small>Hay marrones nuevos esperando. Antes, cinco preguntas rápidas de los que ya has hecho.</small></span></a>
+    }
     @foreach (var t in Model.C.Temporadas)
     {
         var filas = Model.Filas[t.Numero];
         var hechasT = filas.Count(f => f.Estado == "hecho");
-        var bloqueada = filas.All(f => f.Estado == "cerrado");
+        var bloqueada = filas.All(f => f.Estado is "fecha" or "orden");
         <details class="mr-temporada@(bloqueada ? " bloqueada" : "")" @(t.Numero == Model.TemporadaActual ? "open" : "")>
             <summary>
                 <span class="mr-cinta mr-comic">Temporada @t.Numero</span>
@@ -73,9 +77,13 @@
             </summary>
             @foreach (var f in filas)
             {
-                if (f.Estado == "cerrado")
+                if (f.Estado is "fecha" or "orden")
                 {
-                    <div class="mr-marron cerrado"><span class="mr-ico">@f.M.Emoji</span><span><b>@f.M.Titulo</b><small>🔒 Se abre al terminar el anterior</small></span></div>
+                    <div class="mr-marron cerrado"><span class="mr-ico">@f.M.Emoji</span><span><b>@f.M.Titulo</b><small>@f.M.Teaser</small><small class="mr-candado">🔒 @(f.Estado == "fecha" ? Model.CuandoAbre(f.M) : "al terminar el anterior")</small></span></div>
+                }
+                else if (f.Estado == "repaso")
+                {
+                    <a class="mr-marron repaso" href="/Juegos/Marrones/Repaso"><span class="mr-ico">@f.M.Emoji</span><span><b>@f.M.Titulo</b><small>@f.M.Teaser</small><small class="mr-candado">🧠 Antes, ¿te acuerdas…?</small></span></a>
                 }
                 else
                 {
@@ -115,6 +123,10 @@
         <a class="mr-btn mr-lila mr-revelar" href="/Juegos/Marrones/Final">🎭 Quitarles el disfraz</a>
     }
 
+    @if (Model.Explora)
+    {
+        <a class="mr-btn mr-claro" href="/Juegos/Marrones/Repaso">🧠 ¿Te acuerdas…?</a>
+    }
     <button type="button" class="mr-btn mr-claro" id="mr-album-btn">🃏 Mi álbum · @Model.Prog.Cartas.Count de @Model.C.Cartas.Count</button>
     <p class="mr-pie">@hechos de @total marrones · @Model.Prog.Cocos 🥥</p>
 </div>

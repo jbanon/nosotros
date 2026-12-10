@@ -339,3 +339,15 @@ body:has(nav.barra) .mr-aviso { bottom: 84px; }
 .mr-tarjeta .caras img:nth-child(odd) { transform: rotate(-6deg) translateY(3px); }
 .mr-tarjeta .briska { position: absolute; right: -6px; bottom: -4px; width: 100px; }
 .mr-tarjeta .sello { position: absolute; right: 10px; top: 10px; background: #e23d3d; color: #fff; font-family: Bangers, sans-serif; letter-spacing: 1px; padding: 1px 9px; border-radius: 8px; border: 2px solid #241a2e; transform: rotate(8deg); font-size: 15px; z-index: 2; }
+
+/* ---------- ¿Te acuerdas…? ---------- */
+.mr-preg-t { font-size: 17px; font-weight: 600; margin: 0 0 10px; }
+.mr-cita { background: #fff6d6; border: 2.5px solid var(--tinta); border-radius: 16px; padding: 9px 12px; margin: 0 0 12px; font-size: 16px; transform: rotate(-.5deg); }
+.mr-preg-op.largas button { font-weight: 500; font-size: 14px; }
+.mr-opciones button.acierto { opacity: 1; background: var(--verde2); border-color: var(--verde); color: var(--verde-t); }
+.mr-opciones button.fallo { opacity: 1; background: #fde2e2; border-color: var(--rojo); color: var(--rojo-t); }
+.mr-aviso-repaso { display: flex; gap: 10px; align-items: center; text-decoration: none; background: var(--lila2); border: 2.5px solid var(--tinta); border-radius: 18px; padding: 10px 12px; box-shadow: 0 4px 0 var(--tinta); margin: 0 0 6px; }
+.mr-aviso-repaso .ico { font-size: 34px; }
+.mr-aviso-repaso small { display: block; color: var(--suave); font-size: 13px; }
+.mr-marron.repaso { background: var(--lila2); border-color: var(--tinta); box-shadow: 0 3px 0 var(--tinta); }
+.mr-candado { color: var(--naranja-t) !important; font-weight: 600; margin-top: 2px; }

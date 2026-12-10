@@ -1,0 +1,21 @@
+@page
+@model Love.Pages.Juegos.Marrones.RepasoModel
+@{ ViewData["Title"] = "¿Te acuerdas…? · Marrones de casa"; }
+@section Head {
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/marrones.css" asp-append-version="true" />
+}
+<div class="mr mr-repaso" id="mr-repaso">
+    <div class="mr-cab">
+        <a class="mr-volver" href="/Juegos/Marrones" aria-label="Volver">‹</a>
+        <div class="mr-tit"><small>Antes de los marrones nuevos</small><b>🧠 ¿Te acuerdas…?</b></div>
+        <span class="mr-contador" id="mr-cont">1/5</span>
+    </div>
+    <div class="mr-narra"><img src="/img/briska/presentadora.webp" alt="Briska"><p>Cinco preguntas rápidas de marrones pasados. Con cuatro, os abro los nuevos. Y si no, otra ronda y ya está: aquí no se castiga a nadie (salvo a Marcos, cuando esconde las zapatillas).</p></div>
+    <div id="mr-paso"></div>
+</div>
+<script type="application/json" id="mr-preguntas">@Html.Raw(Model.PreguntasJson)</script>
+@section Scripts {
+    <script src="/js/marrones.js" asp-append-version="true"></script>
+    <script>marrones.repaso();</script>
+}
