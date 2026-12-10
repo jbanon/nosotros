@@ -1,0 +1,97 @@
+@page "{t:int}"
+@model Love.Pages.Juegos.Marrones.CierreModel
+@using M = Love.Pages.Juegos.Marrones.CierreModel
+@using E = Love.Services.MarronesEntregas
+@{
+    ViewData["Title"] = $"Temporada {Model.T.Numero} · Marrones de casa";
+    var t = Model.T;
+    var sig = Model.Siguiente;
+    var misCartas = Model.Filas.SelectMany(f => f.Cartas).DistinctBy(c => c.Id).ToList();
+    var nCartas = misCartas.Count;
+    var totCartas = t.Marrones.SelectMany(m => m.Cartas).Distinct().Count();
+}
+@functions {
+    void Entrega(string titulo, E.Entrega? e, string marron)
+    {
+        <div class="mr-centrega">
+            <b>@titulo</b>
+            @if (e == null) { <p class="mr-suave">Sin entregar. <a href="/Juegos/Marrones/Jugar/@marron?fin=1">Aún estás a tiempo →</a></p> }
+            else if (!e.Viva) { <p class="mr-crepetir">🗑️ A repetir@(e.Tirada != null ? $": «{e.Tirada.C}»" : "")</p> }
+            else
+            {
+                @if (e.Foto != null) { <img class="mr-cfoto" src="/Juegos/Marrones/Jugar/@marron?handler=Foto&u=@e.U&v=@e.F.Ticks" alt="Tu papel" loading="lazy" /> }
+                @if (e.Texto != null) { <div class="mr-escrito-papel">@e.Texto</div> }
+                @if (!e.Juzgada) { <p class="mr-espera">⏳ Esperando a los jueces</p> }
+                else
+                {
+                    <div class="mr-veredicto">
+                        @foreach (var j in E.Jueces.Where(e.Votos.ContainsKey))
+                        {
+                            var v = e.Votos[j];
+                            <div class="fila"><b>@(j == "javi" ? "Javi" : "Raquel")</b><span class="est">@(new string('★', v.E))<i>@(new string('★', 3 - v.E))</i></span>@if (v.C != null) { <p>«@v.C»</p> }</div>
+                        }
+                        @if (e.Currada) { <p class="sello mr-comic">⭐⭐⭐ de los dos: ¡currado de verdad!</p> }
+                        else if (e.Aprobada) { <p class="sello ok mr-comic">✅ ¡Visto bueno de los jueces!</p> }
+                    </div>
+                }
+            }
+        </div>
+    }
+}
+@section Head {
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/marrones.css" asp-append-version="true" />
+}
+<div class="mr mr-cierre">
+    <div class="mr-cab">
+        <a class="mr-volver" href="/Juegos/Marrones" aria-label="Volver">‹</a>
+        <div class="mr-tit"><small>Temporada @t.Numero · cerrada</small><b>@t.Emoji @t.Titulo</b></div>
+    </div>
+
+    <div class="mr-cportada">
+        <p class="mr-comic">🎬 Lo que te llevas de esta temporada</p>
+        <h1 class="mr-comic">@Model.S("titulo")</h1>
+        <p class="idea">@Model.S("idea")</p>
+        <div class="mr-premios"><div><b>@Model.Cocos</b>🥥 cocos</div><div><b>@nCartas/@totCartas</b>🃏 cartas</div><div><b>@Model.Filas.Count(f => f.H != null)/@t.Marrones.Count</b>🏆 marrones</div></div>
+    </div>
+
+    <h2 class="mr-h2">🔑 Las claves</h2>
+    <ul class="mr-cclaves">@foreach (var k in Model.Claves) { <li>@k</li> }</ul>
+
+    <h2 class="mr-h2">🃏 Tus cartas</h2>
+    <div class="mr-ccartas">
+        @foreach (var c in misCartas) { <div class="mr-ccarta"><span>@c.Emo</span><b>@c.Nom</b></div> }
+        @if (nCartas == 0) { <p class="mr-suave">Esta vez no ha caído ninguna. Se pueden volver a jugar los marrones.</p> }
+    </div>
+
+    <h2 class="mr-h2">📦 Marrón a marrón</h2>
+    @foreach (var f in Model.Filas)
+    {
+        <div class="mr-cmarron">
+            <div class="mr-ccab"><span class="mr-ico">@f.M.Emoji</span><b>@f.M.Titulo</b><small>🥥 @((f.H?.Cocos ?? 0) + (f.Liante ?? 0))</small></div>
+            <p class="mr-cliante">🥸 @M.Liante(f.Liante)</p>
+            @{ Entrega("📝 Misión de papel", f.Papel, f.M.Id); Entrega("✍️ Lía a los jueces", f.Escrito, f.M.Id); }
+        </div>
+    }
+
+    <div class="mr-cfinal">
+        <p class="silueta">Te acompañó <b>«@t.Apodo»</b>. Quién era… se sabrá al final.</p>
+        @if (sig == null)
+        {
+            <p class="mr-comic gordo">¡Temporadas completas!</p>
+            <a class="mr-btn mr-lila" href="/Juegos/Marrones/Final">🎭 ¡Los disfrazados se quitan el disfraz!</a>
+        }
+        else if (Model.Explora || Love.Services.Marrones.AbreTemporada(sig.Numero) <= Model.Hoy)
+        {
+            <p class="mr-comic gordo">La temporada @sig.Numero ya está esperando</p>
+            <p>@sig.Emoji @sig.Titulo</p>
+            <a class="mr-btn" href="/Juegos/Marrones">¡A por ella! →</a>
+        }
+        else
+        {
+            <p class="mr-comic gordo">La próxima temporada se abre @Love.Pages.Juegos.Marrones.IndexModel.CuandoAbre(Love.Services.Marrones.AbreTemporada(sig.Numero), Model.Hoy)</p>
+            <p>@sig.Emoji @sig.Titulo</p>
+            <a class="mr-btn mr-claro" href="/Juegos/Marrones">Volver a los marrones</a>
+        }
+    </div>
+</div>

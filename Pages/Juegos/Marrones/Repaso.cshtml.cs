@@ -6,8 +6,8 @@ using MR = Love.Services.Marrones;
 
 namespace Love.Pages.Juegos.Marrones;
 
-/// <summary>«🧠 ¿Te acuerdas…?»: el repaso de antes de los marrones de una semana nueva (ver <see cref="MarronesRepaso"/>).
-/// A los niños les abre la semana al acertar 4 de 5; Javi y Raquel lo prueban cuando quieran sin que cuente.</summary>
+/// <summary>«🧠 ¿Te acuerdas…?»: el repaso de antes de los marrones de una quincena nueva (ver <see cref="MarronesRepaso"/>).
+/// A los niños les abre la temporada al acertar 4 de 5; Javi y Raquel lo prueban cuando quieran sin que cuente.</summary>
 public class RepasoModel(MR mr) : PageModel
 {
     int Yo => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);

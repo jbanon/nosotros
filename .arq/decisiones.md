@@ -880,8 +880,10 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   canjeados —paga, moto— por detrás).
 - **Abierto a todos** (Javier, 2026-12-10): los niños van marrón a marrón; Javi y Raquel lo tienen todo abierto, pero
   la app **no lo dice** en ningún sitio. `marrones:ninos` = «0» lo cierra (Admin › Configuración).
-- **Ritmo** (Javier, 2026-12-10): 2 marrones nuevos por semana para los niños. Antes de los de una semana nueva, repaso
-  obligatorio y aleatorio de todo lo anterior («🧠 ¿Te acuerdas…?», 4 de 5, sin castigo). Fase 2 en `Seed/pensar/FASE2.md`.
+- **Ritmo** (Javier, 2026-12-10): una temporada por quincena, días 1 y 16; cierre de temporada en el juego. T1 del 1 al
+  15-12-2026, T2 el 16-12… T8 el 16-3-2027 (sustituye a los «2 por semana» de la mañana). Dentro de lo abierto, de uno en
+  uno; lo no hecho se acumula. Antes de cada temporada nueva, repaso obligatorio y aleatorio de todo lo anterior
+  («🧠 ¿Te acuerdas…?», 4 de 5, sin castigo). Fase 2 en `Seed/pensar/FASE2.md`.
 - **El Liante** es el agente con rol en `Seed/pensar/liante.md`; Javi y Raquel leen las charlas y reciben un aviso si
   algo preocupa.
 - Va en `/Juegos`, en un apartado **propio, grande y al principio**. Javi y Raquel pueden recorrerlo entero (todo abierto)
@@ -890,9 +892,9 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   orden (cada marrón se abre al terminar el anterior); invitados nunca. Cocos: 2 por carta, 1 por acierto a la primera
   (grupo y ráfaga), 2 por escala y 2 por dilema; al repetir se queda la mejor marca. El grupo no deja seguir hasta leer
   (espera según la longitud). Los dilemas y las escalas enseñan lo que eligió el resto de la familia.
-- **Ritmo, montaje** (Opus, 2026-12-10): el marrón n se abre el lunes de la semana ⌈n/2⌉ (semana 1 = 7-12-2026) y
-  dentro de lo abierto se va en orden. El «¿Te acuerdas…?» se pide una vez por semana de calendario (pareja de marrones):
-  quien va atrasado lo hace antes de cada pareja. Para probar fechas, `Marrones:Hoy` en la configuración.
+- **Ritmo, montaje** (Opus, 2026-12-10): `Marrones.AbreTemporada(t)` = 1-12-2026 + quincenas (días 1 y 16); un solo
+  sitio. El «¿Te acuerdas…?» se pide una vez por temporada (desde la 2): quien va atrasado lo hace antes de cada una.
+  El cierre visto se guarda en el progreso (`Cierres`). Para probar fechas, `Marrones:Hoy` en la configuración.
 - **Liante, montaje** (Opus, 2026-12-10): `Agente:LianteModelo`/`LianteEsfuerzo` (por defecto sonnet/low: medido
   2,7 s por turno; Haiku 5.5 tardaba 4–5 s). Va sin cola (máx. 3 a la vez), con `--system-prompt` = `liante.md`, sin
   herramientas, MCP ni ajustes. Solo se habla con él tras terminar el marrón (Javi y Raquel, cuando quieran). La

@@ -3,7 +3,7 @@ using System.Text.Json.Nodes;
 namespace Love.Services;
 
 /// <summary>
-/// «🧠 ¿Te acuerdas…?» (Javier, 2026-12-10): antes de los marrones de una semana nueva, 5 preguntas al azar de todo lo
+/// «🧠 ¿Te acuerdas…?» (Javier, 2026-12-10): antes de los marrones de una temporada nueva, 5 preguntas al azar de todo lo
 /// ya hecho, sacadas del propio contenido: qué carta le cae a un mensaje del grupo, verdad/trola/depende de una ráfaga,
 /// carta ↔ descripción y quién dijo una frase de la escena. Hay que acertar 4; si no, otra ronda sin castigo.
 /// </summary>

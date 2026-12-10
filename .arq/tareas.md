@@ -68,6 +68,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-10 | Marrones: ritmo de una temporada por quincena (días 1 y 16, desde T1 el 1-12-2026 hasta T8 el 16-3-2027; `Marrones.Inicio`/`AbreTemporada`), con «¿Te acuerdas…?» antes de cada temporada nueva. Cierre de temporada en `/Juegos/Marrones/Cierre/{t}` («🎬 Lo que te llevas de esta temporada»): sale una vez (aviso en la portada y botón con la ficha nueva) y se reabre desde la ficha | — |
 | 2026-12-10 | Marrones: guía de los jueces con una clase por temporada (filósofos, ideas, nombre real de las cartas, preguntas para la cena, libros) en `/Juegos/Marrones/Guia`, solo Javi y Raquel (niños → portada). Fuente en `Seed/pensar/padres/` | — |
 | 2026-12-10 | Briska rascándose ya no cruza en Juegos › Marrones («¿Tú qué harías?»): ahí se lee y se piensa (`briska-rasca.js`, por ruta) | — |
 | 2026-12-10 | Marrones · Jueces: «🤖 Pedir opinión a la IA» en cada entrega (rol `Seed/pensar/juez.md`, `MarronesJuezIA`). Trampas detectadas con su frase, ⭐ propuestas y motivo para el juez; el comentario para el niño se precarga, editable. Escritos ≈ 3,5–8 s; papeles con foto ≈ 7 s (la transcribe), leyendo en una carpeta aislada con solo la copia de la foto. Caché por entrega en Config, «otra opinión», 30 al día por juez; si el comentario lleva palabra de colegio, otra vuelta | 1cfe2a8 |

@@ -3,13 +3,13 @@
 Activa lo que en la fase 1 sale como «próximamente»: el Liante, la misión de papel, «Lía a los jueces» y el premio.
 Decisiones en `.arq/decisiones.md` (sección Marrones de casa). Mismas reglas de texto: nada que suene a clase.
 
-## 0. Ritmo: dos marrones por semana y «¿Te acuerdas…?» (Javier, 2026-12-10)
-- Para los niños se abren **2 marrones nuevos cada semana** (lunes a domingo, hora de Madrid). Calendario común: la
-  semana del lunes 7-12-2026 es la 1 (marrones 1 y 2), la del 14-12 la 2 (3 y 4)… Los atrasados se acumulan: quien se
-  salte una semana tiene cuatro esperándole. Dentro de lo abierto se sigue en orden. Javi y Raquel, todo abierto como
-  ahora (y sin decirlo).
-- Lo que aún no está abierto sale con su teaser y «🔒 el lunes» (o la fecha).
-- **Repaso obligatorio antes de empezar los marrones de una semana nueva** (desde la semana 2): «🧠 ¿Te acuerdas…?».
+## 0. Ritmo: una temporada por quincena y «¿Te acuerdas…?» (Javier, 2026-12-10)
+- Para los niños se abre **una temporada entera (4 marrones) cada quincena**, los días 1 y 16 (hora de Madrid), las
+  mismas quincenas del premio: T1 del 1 al 15 de diciembre de 2026 (abierta ya), T2 el 16-12, T3 el 1-1, T4 el 16-1,
+  T5 el 1-2, T6 el 16-2, T7 el 1-3 y T8 el 16-3. Lo no hecho se acumula. Dentro de lo abierto se sigue en orden. Javi y
+  Raquel, todo abierto como ahora (y sin decirlo). (Antes eran 2 marrones por semana; cambiado el mismo día.)
+- Lo que aún no está abierto sale con su teaser y «🔒 se abre el día 16» (o «el 1 de enero»).
+- **Repaso obligatorio antes de empezar los marrones de una temporada nueva** (desde la 2): «🧠 ¿Te acuerdas…?».
   - Son 5 preguntas al azar de **todos** los marrones ya hechos, sacadas de su contenido:
     - un mensaje de `grupo` o la situación de una carta → «¿qué carta era?»;
     - una frase de `rafaga` → verdad, trola o depende;
@@ -19,9 +19,12 @@ Decisiones en `.arq/decisiones.md` (sección Marrones de casa). Mismas reglas de
     «¡Memoria de elefante!» o «Casi… ¿otra ronda?».
   - Hay que acertar 4 de 5. Si no, otra ronda con preguntas nuevas, sin esperas ni castigo. Da 1 🥥 por acierto a la
     primera ronda (no cuenta para el premio).
-  - Se hace una vez por semana nueva. Al superarlo se abren los marrones de esa semana. Javi y Raquel pueden probarlo
+  - Se hace una vez por temporada nueva. Al superarlo se abren los marrones de esa temporada. Javi y Raquel pueden probarlo
     cuando quieran sin que bloquee nada.
-- Encaja con el premio: 2 marrones por semana son 4 por quincena, y para el premio hacen falta 2.
+- Encaja con el premio: 4 marrones por quincena, y para el premio hacen falta 2.
+- **Cierre de temporada**: al terminar el 4.º marrón de una temporada sale, una vez, «🎬 Lo que te llevas de esta
+  temporada» (idea y claves de la ficha, cartas, cocos, papeles y escritos con lo que dijeron los jueces, el Liante y
+  cuándo se abre la siguiente). Se vuelve a abrir desde la ficha (`/Juegos/Marrones/Cierre/{t}`).
 
 ## 1. El Liante (diálogo con el agente)
 - Rol y contexto del agente: `Seed/pensar/liante.md`. La app lo pasa tal cual como instrucciones. La semilla del marrón

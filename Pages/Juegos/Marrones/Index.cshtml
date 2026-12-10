@@ -88,6 +88,10 @@
     {
         <a class="mr-aviso-repaso" href="/Juegos/Marrones/Jueces"><span class="ico">⚖️</span><span><b>@Model.PorJuzgar por juzgar</b><small>Papeles y escritos esperando vuestras estrellas.</small></span></a>
     }
+    @if (Model.Cierre is int tc)
+    {
+        <a class="mr-aviso-repaso" href="/Juegos/Marrones/Cierre/@tc"><span class="ico">🎬</span><span><b>¡Temporada @tc cerrada!</b><small>Mira lo que te llevas de esta temporada.</small></span></a>
+    }
     @if (Model.Repaso != null)
     {
         <a class="mr-aviso-repaso" href="/Juegos/Marrones/Repaso"><span class="ico">🧠</span><span><b>¿Te acuerdas…?</b><small>Hay marrones nuevos esperando. Antes, cinco preguntas rápidas de los que ya has hecho.</small></span></a>
@@ -108,7 +112,7 @@
             {
                 if (f.Estado is "fecha" or "orden")
                 {
-                    <div class="mr-marron cerrado"><span class="mr-ico">@f.M.Emoji</span><span><b>@f.M.Titulo</b><small>@f.M.Teaser</small><small class="mr-candado">🔒 @(f.Estado == "fecha" ? Model.CuandoAbre(f.M) : "al terminar el anterior")</small></span></div>
+                    <div class="mr-marron cerrado"><span class="mr-ico">@f.M.Emoji</span><span><b>@f.M.Titulo</b><small>@f.M.Teaser</small><small class="mr-candado">🔒 @(f.Estado == "fecha" ? "se abre " + Model.CuandoAbre(f.M) : "al terminar el anterior")</small></span></div>
                 }
                 else if (f.Estado == "repaso")
                 {
@@ -132,7 +136,12 @@
                 <div class="mr-ficha cerrada"><div class="mr-giro"><div class="mr-cara1">🔒<br />Ficha @t.Numero<br /><b>@t.Titulo</b></div></div></div>
                 continue;
             }
-            <partial name="_Ficha" model="(Model.C, t, Model.Prog, Model.Premios)" />
+            <div class="mr-ficha-env"><partial name="_Ficha" model="(Model.C, t, Model.Prog, Model.Premios)" />
+                @if (Model.Explora || Model.C.Temporadas.First(x => x.Numero == t.Numero).Marrones.All(m => Model.Prog.Hechos.ContainsKey(m.Id)))
+                {
+                    <a class="mr-cierre-ficha" href="/Juegos/Marrones/Cierre/@t.Numero">🎬 Lo que te llevas</a>
+                }
+            </div>
         }
     </div>
 

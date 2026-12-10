@@ -478,3 +478,27 @@ body:has(nav.barra) .mr-aviso { bottom: 84px; }
   :root:not([data-tema]) .mr-volver, :root:not([data-tema]) .mr-escribe input, :root:not([data-tema]) .mr-area, :root:not([data-tema]) .mr-jcom { border-color: var(--borde); }
   :root:not([data-tema]) .mr-aviso { border: 2px solid var(--amarillo); }
 }
+
+/* ---------- cierre de temporada ---------- */
+.mr-cportada { background: var(--papel); border: 3px solid var(--trazo); border-radius: 22px; padding: 14px; text-align: center; box-shadow: 0 5px 0 var(--trazo); animation: mr-entra .4s; }
+.mr-cportada > .mr-comic:first-child { color: var(--naranja-t); font-size: 17px; margin: 0; letter-spacing: 1px; }
+.mr-cportada h1 { font-size: 34px; margin: 4px 0 6px; line-height: 1; }
+.mr-cportada .idea { font-size: 16px; margin: 0 0 10px; }
+.mr-cclaves { list-style: none; padding: 0; margin: 0; }
+.mr-cclaves li { background: var(--papel); border: 2px solid var(--borde); border-radius: 12px; padding: 7px 10px; margin: 6px 0; font-size: 15px; }
+.mr-ccartas { display: flex; flex-wrap: wrap; gap: 8px; }
+.mr-ccarta { background: var(--papel); border: 2.5px solid var(--trazo); border-radius: 12px; padding: 6px 10px; display: flex; align-items: center; gap: 6px; font-size: 14px; box-shadow: 0 2px 0 var(--trazo); }
+.mr-ccarta span { font-size: 20px; }
+.mr-cmarron { background: var(--papel); border: 2.5px solid var(--trazo); border-radius: 18px; padding: 10px 12px; margin: 10px 0; }
+.mr-ccab { display: flex; align-items: center; gap: 8px; } .mr-ccab b { flex: 1; } .mr-ccab small { color: var(--suave); white-space: nowrap; }
+.mr-cliante { font-size: 14px; margin: 6px 0; }
+.mr-centrega { border-top: 2px dashed var(--borde); padding-top: 6px; margin-top: 6px; font-size: 14.5px; }
+.mr-centrega p { margin: 4px 0; }
+.mr-cfoto { max-width: 160px; border-radius: 8px; border: 2px solid var(--trazo); display: block; margin: 6px 0; transform: rotate(-1.5deg); }
+.mr-crepetir { color: #c42b2b; font-weight: 600; }
+.mr-cfinal { text-align: center; margin: 22px 0 10px; }
+.mr-cfinal .gordo { font-size: 24px; color: var(--naranja-t); margin: 6px 0 2px; }
+.mr-cfinal .silueta { color: var(--suave); font-size: 14px; }
+.mr-cierre-ficha { display: block; text-align: center; margin: 6px 0 0; font-size: 14px; }
+.mr-ficha-env { flex: 0 0 280px; scroll-snap-align: start; display: flex; flex-direction: column; }
+.mr-ficha-env .mr-ficha { flex: 0 0 420px; }

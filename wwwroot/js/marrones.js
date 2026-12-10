@@ -343,7 +343,8 @@ window.marrones = (() => {
         try {
           const h = await (await fetch(`/Juegos/Marrones/Jugar/${url}?handler=Ficha`)).text();
           const c = $('mr-ficha-nueva');
-          c.innerHTML = `<div class="mr-ficha-sello mr-comic">¡Temporada completa! Ficha nueva 🗂️</div><div class="mr-fichas solo">${h}</div>`;
+          c.innerHTML = `<div class="mr-ficha-sello mr-comic">¡Temporada completa! Ficha nueva 🗂️</div><div class="mr-fichas solo">${h}</div>
+            <a class="mr-btn mr-lila" href="/Juegos/Marrones/Cierre/${D.temporada}">🎬 Lo que te llevas de esta temporada</a>`;
           fichas(c);
         } catch { }
       }
