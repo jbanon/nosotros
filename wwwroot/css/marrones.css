@@ -410,3 +410,15 @@ body:has(nav.barra) .mr-aviso { bottom: 84px; }
 .mr-jjuzgadas summary { cursor: pointer; }
 .mr-badge-jueces { display: inline-block; background: #e23d3d; color: #fff; border: 2px solid #241a2e; border-radius: 10px; padding: 0 8px; font-weight: 700; font-size: 13px; }
 .mr-tarjeta .jueces { position: absolute; left: 12px; bottom: 8px; z-index: 2; background: #fff; color: #241a2e; border: 2px solid #241a2e; border-radius: 10px; padding: 1px 8px; font-weight: 700; font-size: 13px; }
+
+/* ---------- premio ---------- */
+.mr-conseguido { background: #fff6d6; border: 2.5px solid var(--tinta); border-radius: 14px; padding: 8px 10px; margin: 0 0 10px; text-align: center; animation: mr-entra .3s; }
+.mr-conseguido p { margin: 4px 0; font-size: 15px; }
+.mr-conseguido .gordo { font-size: 22px; color: var(--naranja-t); }
+.mr-elige { display: flex; gap: 8px; } .mr-elige .mr-btn { margin-top: 6px; }
+.mr-enlace { background: none; border: 0; color: var(--suave) !important; text-decoration: underline; font-size: 13px; padding: 4px; cursor: pointer; }
+.mr-jpremio { background: #fff; border: 2.5px solid var(--tinta); border-radius: 16px; padding: 10px 12px; margin: 10px 0; box-shadow: 0 3px 0 var(--tinta); }
+.mr-jpremio small { display: block; color: var(--suave); font-size: 13px; }
+.mr-jpremio.hecho { background: var(--verde2); }
+.mr-jcanje { display: inline-block; margin-top: 6px; font-weight: 600; color: var(--verde-t); }
+.mr-jcanje.pend { color: var(--naranja-t); }

@@ -34,10 +34,10 @@ public class MarronesEntregas(AppDb db, ConfigService cfg, FileStorage files, Ma
         public string? Foto { get; set; }
         public string? Texto { get; set; }
         public Dictionary<string, Voto> Votos { get; set; } = [];
-        public bool Juzgada => Votos.Count > 0;
-        public bool Aprobada => Votos.Values.Any(v => v.E >= 2);
-        public bool Currada => Jueces.All(j => Votos.TryGetValue(j, out var v) && v.E == 3);
-        public string Clave => $"{Prefijo}{U}:{M}:{Tipo}";
+        [System.Text.Json.Serialization.JsonIgnore] public bool Juzgada => Votos.Count > 0;
+        [System.Text.Json.Serialization.JsonIgnore] public bool Aprobada => Votos.Values.Any(v => v.E >= 2);
+        [System.Text.Json.Serialization.JsonIgnore] public bool Currada => Jueces.All(j => Votos.TryGetValue(j, out var v) && v.E == 3);
+        [System.Text.Json.Serialization.JsonIgnore] public string Clave => $"{Prefijo}{U}:{M}:{Tipo}";
     }
 
     static Entrega? Leer(string? v)

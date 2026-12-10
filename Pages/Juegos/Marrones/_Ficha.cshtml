@@ -1,6 +1,9 @@
-@model (Love.Services.MarronesContenido C, Love.Services.MarronesContenido.Temporada T, Love.Services.Marrones.Progreso P)
+@model (Love.Services.MarronesContenido C, Love.Services.MarronesContenido.Temporada T, Love.Services.Marrones.Progreso P, List<Love.Services.MarronesPremios.Quincena>? Premios)
 @{
-    var (c, t, p) = Model;
+    var (c, t, p, premios) = Model;
+    // Las quincenas en que hizo marrones de esta temporada
+    var quincenas = t.Marrones.Where(m => p.Hechos.ContainsKey(m.Id)).Select(m => DateOnly.TryParse(p.Hechos[m.Id].F, out var d) ? Love.Services.MarronesPremios.ClaveDe(d) : null).ToHashSet();
+    var suyos = premios?.Where(q => quincenas.Contains(q.Clave) && q.Nivel > 0).ToList();
     var hechos = t.Marrones.Where(m => p.Hechos.ContainsKey(m.Id)).Select(m => p.Hechos[m.Id]).ToList();
     var cartasT = t.Marrones.SelectMany(m => m.Cartas).ToList();
     var mias = cartasT.Count(p.Cartas.Contains);
@@ -28,7 +31,17 @@
         </div>
         <h5>🍽️ Para sacar en la cena</h5>
         <p class="mr-cena">@S("pregunta_cena")</p>
-        <h5>🎁 Premios</h5>
-        <div class="mr-canje"><span class="pend">💶 Paga · 🏍️ Moto: con los jueces, muy pronto</span></div>
+        @if (suyos != null)
+        {
+            <h5>🎁 Premios</h5>
+            <div class="mr-canje">
+                @if (suyos.Count == 0) { <span class="pend">Ninguno en estas quincenas (todavía)</span> }
+                @foreach (var q in suyos)
+                {
+                    var que = q.Nivel == 2 ? "💶 Paga y 🏍️ moto" : q.Premio?.Eleccion == "moto" ? "🏍️ Moto" : q.Premio?.Eleccion == "paga" ? "💶 Paga" : "🎁 Por elegir";
+                    <span class="@(q.Canjeado ? "hecho" : "pend")">@que · @(q.Canjeado ? "canjeado el " + Love.Services.Reloj.Local(q.Premio!.Canjeado!.Value).ToString("d/M") : "por canjear")</span>
+                }
+            </div>
+        }
     </div>
 </div></div>

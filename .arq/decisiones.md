@@ -893,6 +893,9 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   2,7 s por turno; Haiku 5.5 tardaba 4–5 s). Va sin cola (máx. 3 a la vez), con `--system-prompt` = `liante.md`, sin
   herramientas, MCP ni ajustes. Solo se habla con él tras terminar el marrón (Javi y Raquel, cuando quieran). La
   `nota_jueces` no la ve el niño.
+- **Jueces y premio, montaje** (Opus, 2026-12-10): papel y escrito cuentan para la quincena del día en que se
+  entregaron (no del día en que se juzgan). Se cambian mientras ningún juez ha votado; los votos sí se pueden cambiar.
+  Cada juez no juzga lo suyo. Solo Javi marca canjeado.
 
 ## Regalo para Raquel: 5 tiradas extra (Javier, 2026-12-10)
 - «Ha tirado el dado un montón de veces y ni un 6»: 5 tiradas extra del dado de la BriskaFama, por guapa y por ser el

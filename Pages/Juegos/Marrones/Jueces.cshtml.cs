@@ -6,22 +6,32 @@ using MR = Love.Services.Marrones;
 namespace Love.Pages.Juegos.Marrones;
 
 /// <summary>Los jueces (Javi y Raquel): papeles y escritos por juzgar, premios por canjear y las charlas del Liante.</summary>
-public class JuecesModel(MR mr, MarronesLiante liante, MarronesEntregas entregas) : PageModel
+public class JuecesModel(MR mr, MarronesLiante liante, MarronesEntregas entregas, MarronesPremios premios) : PageModel
 {
     public MarronesContenido C => mr.C;
     public List<MarronesLiante.Charla> Charlas { get; private set; } = [];
     public List<MarronesEntregas.Entrega> Pendientes { get; private set; } = [];
     public List<MarronesEntregas.Entrega> Juzgadas { get; private set; } = [];
+    public List<MarronesPremios.Conseguido> Premios { get; private set; } = [];
     public string Juez => User.EsAdmin() ? "javi" : "raquel";
 
     public async Task<IActionResult> OnGet()
     {
         if (!MR.Explora(User)) return Redirect("/Juegos/Marrones");
         Charlas = (await liante.Todas()).OrderByDescending(c => c.Alerta && !c.AlertaVista).ThenByDescending(c => c.Inicio).ToList();
+        Premios = await premios.Conseguidos();
         var todas = await entregas.Todas();
         Pendientes = todas.Where(e => e.Q != Juez && !e.Votos.ContainsKey(Juez)).OrderBy(e => e.F).ToList();
         Juzgadas = todas.Where(e => e.Votos.ContainsKey(Juez)).OrderByDescending(e => e.Votos[Juez].F).ToList();
         return Page();
+    }
+
+    /// <summary>Javi marca un premio como canjeado (o lo desmarca si se equivocó).</summary>
+    public async Task<IActionResult> OnPostCanjear(int u, string q, bool si)
+    {
+        if (!User.EsAdmin()) return Forbid();
+        await premios.Canjear(u, q, si);
+        return Redirect("/Juegos/Marrones/Jueces#premios");
     }
 
     public async Task<IActionResult> OnPostVotar(int u, string m, string tipo, int e, string? c)

@@ -4,7 +4,6 @@
     ViewData["Title"] = "Marrones de casa";
     var total = Model.C.Total;
     var hechos = Model.Prog.Hechos.Count;
-    var cuantos = Model.EnQuincena;
 }
 @section Head {
     <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -41,23 +40,49 @@
         }
     </div>
 
-    <div class="mr-premio">
-        <div class="mr-premio-tt"><b class="mr-comic">🎁 El premio de la quincena</b><small>@(Model.DiasQuedan == 1 ? "último día" : $"quedan {Model.DiasQuedan} días")</small></div>
-        <div class="mr-camino">
-            <span class="mr-parada@(cuantos >= 1 ? " si" : "")">@(cuantos >= 1 ? "✔" : "1")<small>Marrón 1</small></span><span class="mr-tramo@(cuantos >= 1 ? " si" : "")"></span>
-            <span class="mr-parada@(cuantos >= 2 ? " si" : "")">@(cuantos >= 2 ? "✔" : "2")<small>Marrón 2</small></span><span class="mr-tramo@(cuantos >= 2 ? " si" : "")"></span>
-            <span class="mr-parada">📝<small>Papel aprobado</small></span><span class="mr-tramo"></span>
-            <span class="mr-parada gordo">🎁<small>Paga <b>o</b> moto</small></span><span class="mr-tramo"></span>
-            <span class="mr-parada gordo doble">🏍️<small><b>¡Las dos!</b></small></span>
+    @if (Model.Quincena is { } q)
+    {
+        var cuantosQ = q.Marrones;
+        <div class="mr-premio" id="premio">
+            <div class="mr-premio-tt"><b class="mr-comic">🎁 El premio de la quincena</b><small>@(Model.DiasQuedan == 1 ? "último día" : $"quedan {Model.DiasQuedan} días")</small></div>
+            <div class="mr-camino">
+                <span class="mr-parada@(cuantosQ >= 1 ? " si" : "")">@(cuantosQ >= 1 ? "✔" : "1")<small>Marrón 1</small></span><span class="mr-tramo@(cuantosQ >= 1 ? " si" : "")"></span>
+                <span class="mr-parada@(cuantosQ >= 2 ? " si" : "")">@(cuantosQ >= 2 ? "✔" : "2")<small>Marrón 2</small></span><span class="mr-tramo@(cuantosQ >= 2 ? " si" : "")"></span>
+                <span class="mr-parada@(q.PapelAprobado ? " si" : "")">@(q.PapelAprobado ? "✔" : q.PapelPendiente ? "⏳" : "📝")<small>@(q.PapelPendiente && !q.PapelAprobado ? "Papel: en manos de los jueces" : "Papel aprobado")</small></span><span class="mr-tramo@(q.Nivel >= 1 ? " si" : "")"></span>
+                <span class="mr-parada gordo@(q.Nivel >= 1 ? " si" : "")">🎁<small>Paga <b>o</b> moto</small></span><span class="mr-tramo@(q.Nivel >= 2 ? " si" : "")"></span>
+                <span class="mr-parada gordo doble@(q.Nivel >= 2 ? " si" : "")">🏍️<small><b>¡Las dos!</b></small></span>
+            </div>
+            @if (q.Nivel >= 1)
+            {
+                <div class="mr-conseguido">
+                    @if (q.Canjeado)
+                    {
+                        <p>✅ <b>Premio canjeado</b> el @Reloj.Local(q.Premio!.Canjeado!.Value).ToString("d/M")@(q.QueEs != null ? $": {q.QueEs}" : ""). ¡Disfrutado!</p>
+                    }
+                    else if (q.QueEs is { } que)
+                    {
+                        <p class="mr-comic gordo">🎉 ¡Conseguido!</p>
+                        <p>Te has ganado <b>@que</b>. Pídeselo a Javi.</p>
+                        @if (q.Nivel == 1) { <form method="post" asp-page-handler="Elegir"><input type="hidden" name="eleccion" value="@(q.Premio?.Eleccion == "moto" ? "paga" : "moto")" /><button class="mr-enlace">Mejor @(q.Premio?.Eleccion == "moto" ? "💶 la paga" : "🏍️ el paseo en moto")</button></form> }
+                    }
+                    else
+                    {
+                        <p class="mr-comic gordo">🎉 ¡Conseguido! ¿Cuál quieres?</p>
+                        <form method="post" asp-page-handler="Elegir" class="mr-elige">
+                            <button name="eleccion" value="paga" class="mr-btn">💶 Paga</button>
+                            <button name="eleccion" value="moto" class="mr-btn mr-lila">🏍️ Paseo en moto</button>
+                        </form>
+                    }
+                </div>
+            }
+            <details class="mr-reglas">
+                <summary>¿Cómo se gana?</summary>
+                <div>🎁 <b>Uno a elegir</b> (💶 paga o 🏍️ paseo en moto): 2 marrones en la quincena y una misión de papel que los jueces den por buena.</div>
+                <div>🎁🎁 <b>Los dos</b>: si además los jueces (Javi y Raquel) ven que lo has <b>currado de verdad</b>: ⭐⭐⭐ de los dos en el papel o en «Lía a los jueces».</div>
+                <div class="mr-suave">Los cocos 🥥 no compran el premio: son para el álbum y para presumir. Así no vale darle a botones sin pensar.</div>
+            </details>
         </div>
-        <details class="mr-reglas">
-            <summary>¿Cómo se gana?</summary>
-            <div>🎁 <b>Uno a elegir</b> (💶 paga o 🏍️ paseo en moto): 2 marrones en la quincena y una misión de papel que los jueces den por buena.</div>
-            <div>🎁🎁 <b>Los dos</b>: si además los jueces (Javi y Raquel) ven que lo has <b>currado de verdad</b>: ⭐⭐⭐ de los dos en el papel o en «Lía a los jueces».</div>
-            <div class="mr-suave">Los cocos 🥥 no compran el premio: son para el álbum y para presumir. Así no vale darle a botones sin pensar.</div>
-            <div class="mr-suave">📸 Lo de subir el papel y los jueces llega muy pronto.</div>
-        </details>
-    </div>
+    }
 
     @if (Model.PorJuzgar > 0)
     {
@@ -107,7 +132,7 @@
                 <div class="mr-ficha cerrada"><div class="mr-giro"><div class="mr-cara1">🔒<br />Ficha @t.Numero<br /><b>@t.Titulo</b></div></div></div>
                 continue;
             }
-            <partial name="_Ficha" model="(Model.C, t, Model.Prog)" />
+            <partial name="_Ficha" model="(Model.C, t, Model.Prog, Model.Premios)" />
         }
     </div>
 

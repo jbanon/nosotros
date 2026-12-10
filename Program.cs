@@ -73,6 +73,7 @@ builder.Services.AddSingleton<MarronesContenido>();
 builder.Services.AddScoped<Marrones>();
 builder.Services.AddScoped<MarronesLiante>();
 builder.Services.AddScoped<MarronesEntregas>();
+builder.Services.AddScoped<MarronesPremios>();
 builder.Services.AddSingleton<Ajedrez>();
 builder.Services.AddScoped<VinetaService>();
 builder.Services.AddScoped<ArteService>();

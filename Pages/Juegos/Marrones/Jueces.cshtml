@@ -57,6 +57,26 @@
         </details>
     }
 
+    <h2 class="mr-h2" id="premios">🎁 Premios de la quincena</h2>
+    @if (Model.Premios.Count == 0) { <p class="mr-sub">Nadie ha llegado todavía al premio.</p> }
+    @foreach (var pr in Model.Premios)
+    {
+        var q = pr.Q;
+        <div class="mr-jpremio@(q.Canjeado ? " hecho" : "")">
+            <div><b>@pr.Nombre</b> · del @q.Desde.ToString("d/M") al @q.Hasta.ToString("d/M")<small>@(q.Nivel == 2 ? "Los dos (lo ha currado de verdad)" : "Uno a elegir") · @(q.QueEs ?? "aún no ha elegido")</small></div>
+            @if (q.Canjeado)
+            {
+                <span class="mr-jcanje">✅ Canjeado el @Reloj.Local(q.Premio!.Canjeado!.Value).ToString("d/M")</span>
+                @if (User.EsAdmin()) { <form method="post" asp-page-handler="Canjear" asp-route-u="@pr.U" asp-route-q="@q.Clave" asp-route-si="false"><button class="mr-enlace">deshacer</button></form> }
+            }
+            else if (User.EsAdmin())
+            {
+                <form method="post" asp-page-handler="Canjear" asp-route-u="@pr.U" asp-route-q="@q.Clave" asp-route-si="true"><button class="mr-btn">Marcar como canjeado</button></form>
+            }
+            else { <span class="mr-jcanje pend">Por canjear (lo marca Javi)</span> }
+        </div>
+    }
+
     <h2 class="mr-h2">🥸 Charlas con el Liante</h2>
     @if (Model.Charlas.Count == 0) { <p class="mr-sub">Todavía nadie ha discutido con él.</p> }
     @foreach (var c in Model.Charlas)

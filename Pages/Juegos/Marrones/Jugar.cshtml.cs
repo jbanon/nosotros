@@ -12,7 +12,7 @@ namespace Love.Pages.Juegos.Marrones;
 /// (js/marrones.js); aquí se guarda al acabar (cartas, cocos, aciertos a la primera) y, sobre la marcha, las
 /// elecciones de los dilemas y las escalas, para enseñar lo que eligió el resto de la familia.
 /// </summary>
-public class JugarModel(MR mr, MarronesEntregas entregas) : PageModel
+public class JugarModel(MR mr, MarronesEntregas entregas, MarronesPremios premios) : PageModel
 {
     public MarronesContenido.Marron M { get; private set; } = null!;
     public MarronesContenido.Temporada T { get; private set; } = null!;
@@ -107,7 +107,8 @@ public class JugarModel(MR mr, MarronesEntregas entregas) : PageModel
         var m = await Cargar(id);
         if (m == null) return Forbid();
         var t = C.Temporadas.First(x => x.Numero == m.Temporada);
-        return Partial("_Ficha", (C, t, await mr.De(Yo)));
+        var p = await mr.De(Yo);
+        return Partial("_Ficha", (C, t, p, MR.Explora(User) ? null : await premios.Todas(Yo, p)));
     }
 
     public record Eleccion(int Paso, string A, string B);
