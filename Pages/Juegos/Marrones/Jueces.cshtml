@@ -1,7 +1,7 @@
 @page
 @model Love.Pages.Juegos.Marrones.JuecesModel
 @using J = Love.Pages.Juegos.Marrones.JuecesModel
-@{ ViewData["Title"] = "Jueces · Marrones de casa"; }
+@{ ViewData["Title"] = "Jueces · ¿Tú qué harías?"; }
 @functions {
     async Task Entrega(Love.Services.MarronesEntregas.Entrega e, bool hecha)
     {
@@ -43,7 +43,7 @@
 <div class="mr mr-jueces">
     <div class="mr-cab">
         <a class="mr-volver" href="/Juegos/Marrones" aria-label="Volver">‹</a>
-        <div class="mr-tit"><small>Marrones de casa</small><b>⚖️ Los jueces</b></div>
+        <div class="mr-tit"><small>¿Tú qué harías?</small><b>⚖️ Los jueces</b></div>
     </div>
 
     <h2 class="mr-h2" id="por-juzgar">⚖️ Por juzgar @(Model.Pendientes.Count > 0 ? $"({Model.Pendientes.Count})" : "")</h2>

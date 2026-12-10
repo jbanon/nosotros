@@ -30,7 +30,7 @@ body:has(.mr) { background: #fff4e4 radial-gradient(#e9d2b4 1.2px, transparent 1
 /* ---------- portada ---------- */
 .mr-cartel { position: relative; border: 3px solid var(--tinta); border-radius: 24px; overflow: hidden; padding: 18px 16px 0; box-shadow: 0 6px 0 var(--tinta);
   background: repeating-conic-gradient(from 0deg at 50% 110%, #ff8a4c 0 8deg, #ff6b35 8deg 16deg); min-height: 190px; }
-.mr-cartel h1 { margin: 0; font-size: 52px; line-height: .9; color: #fff; text-shadow: 3px 3px 0 var(--tinta), -1px -1px 0 var(--tinta), 1px -1px 0 var(--tinta), -1px 1px 0 var(--tinta); transform: rotate(-2deg); }
+.mr-cartel h1 { margin: 0; font-size: clamp(34px, 11vw, 52px); line-height: .9; color: #fff; text-shadow: 3px 3px 0 var(--tinta), -1px -1px 0 var(--tinta), 1px -1px 0 var(--tinta), -1px 1px 0 var(--tinta); transform: rotate(-2deg); }
 .mr-cartel h1 span { color: var(--amarillo); display: block; font-size: 40px; margin-left: 40px; }
 .mr-cartel p { position: relative; z-index: 1; background: #fff; border: 2.5px solid var(--tinta); border-radius: 12px; padding: 6px 10px; font-size: 14px; margin: 12px 100px 0 0; transform: rotate(1deg); }
 .mr-caras { display: flex; margin: 14px 0 0; padding-bottom: 10px; position: relative; z-index: 1; min-height: 20px; }
@@ -330,7 +330,7 @@ body:has(nav.barra) .mr-aviso { bottom: 84px; }
 .mr-tarjeta { display: block; position: relative; text-decoration: none; color: #241a2e; margin-bottom: 14px; border: 3px solid #241a2e; border-radius: 22px; overflow: hidden; padding: 14px 14px 0;
   box-shadow: 0 5px 0 #241a2e; background: repeating-conic-gradient(from 0deg at 50% 115%, #ff8a4c 0 8deg, #ff6b35 8deg 16deg); min-height: 150px; font-family: Fredoka, Nunito, system-ui, sans-serif; transition: transform .1s; }
 .mr-tarjeta:active { transform: translateY(3px); box-shadow: 0 2px 0 #241a2e; }
-.mr-tarjeta h2 { margin: 0; font-family: Bangers, Fredoka, sans-serif; font-weight: 400; letter-spacing: 1px; font-size: 40px; line-height: .9; color: #fff; transform: rotate(-2deg);
+.mr-tarjeta h2 { margin: 0; font-family: Bangers, Fredoka, sans-serif; font-weight: 400; letter-spacing: 1px; font-size: clamp(30px, 10vw, 40px); line-height: .9; color: #fff; transform: rotate(-2deg);
   text-shadow: 3px 3px 0 #241a2e, -1px -1px 0 #241a2e, 1px -1px 0 #241a2e, -1px 1px 0 #241a2e; }
 .mr-tarjeta h2 span { color: #ffd23f; display: block; font-size: 30px; margin-left: 30px; }
 .mr-tarjeta p { position: relative; z-index: 1; display: inline-block; background: #fff; border: 2.5px solid #241a2e; border-radius: 12px; padding: 4px 9px; font-size: 13.5px; margin: 10px 100px 0 0; transform: rotate(1deg); }

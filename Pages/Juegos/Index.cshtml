@@ -73,7 +73,7 @@
         @{ var mrJuzgar = Love.Services.Marrones.Explora(User) ? (await MrEntregas.PorJuzgar(User.EsAdmin() ? "javi" : "raquel")).Count : 0; }
         @if (mrJuzgar > 0) { <span class="sello">⚖️ @mrJuzgar por juzgar</span> }
         else if (mrHechos == 0) { <span class="sello">¡NUEVO!</span> } else { <span class="sello" style="background:#1f9e68">@mrHechos/@mrTotal</span> }
-        <h2>Marrones <span>de casa</span></h2>
+        <h2>¿Tú qué harías? <span>cosas de casa</span></h2>
         <p>Problemas del día a día. Ninguno es tan fácil como parece.</p>
         <div class="caras">@foreach (var s in Marrones.ConCara()) { <img src="/Juegos/Marrones/Cara/@s" alt="" loading="lazy" /> }</div>
         <img class="briska" src="/img/briska/presentadora.webp" alt="" loading="lazy" />

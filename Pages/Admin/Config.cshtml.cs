@@ -41,7 +41,7 @@ public class ConfigModel(ConfigService config, PinAuth auth, FileStorage files, 
     {
         await marrones.AbrirNinos(abrir);
         await Cargar();
-        Mensaje = abrir ? "Marrones de casa: abierto a los niños" : "Marrones de casa: solo Javi y Raquel";
+        Mensaje = abrir ? "¿Tú qué harías?: abierto a los niños" : "¿Tú qué harías?: solo Javi y Raquel";
         return Page();
     }
 

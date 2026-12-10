@@ -2,7 +2,7 @@
 @model Love.Pages.Juegos.Marrones.FinalModel
 @using M = Love.Pages.Juegos.Marrones.FinalModel
 @{
-    ViewData["Title"] = "Los disfrazados · Marrones de casa";
+    ViewData["Title"] = "Los disfrazados · ¿Tú qué harías?";
     var f = Model.F;
     var fin = f["final"];
 }
@@ -13,7 +13,7 @@
 <div class="mr mr-final">
     <div class="mr-cab">
         <a class="mr-volver" href="/Juegos/Marrones" aria-label="Volver">‹</a>
-        <div class="mr-tit"><small>Marrones de casa</small><b>🎭 @M.S(f, "titulo")</b></div>
+        <div class="mr-tit"><small>¿Tú qué harías?</small><b>🎭 @M.S(f, "titulo")</b></div>
     </div>
     <p class="mr-intro">@M.S(f, "intro")</p>
     <p class="mr-sub mr-centro">Toca cada silueta para quitarle el disfraz.</p>

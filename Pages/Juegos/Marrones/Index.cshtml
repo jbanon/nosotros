@@ -1,7 +1,7 @@
 @page
 @model Love.Pages.Juegos.Marrones.IndexModel
 @{
-    ViewData["Title"] = "Marrones de casa";
+    ViewData["Title"] = "¿Tú qué harías?";
     var total = Model.C.Total;
     var hechos = Model.Prog.Hechos.Count;
 }
@@ -18,7 +18,7 @@
     <div class="mr-arriba"><a class="mr-volver" href="/Juegos" aria-label="Volver">‹</a></div>
 
     <div class="mr-cartel">
-        <h1 class="mr-comic">Marrones <span>de casa</span></h1>
+        <h1 class="mr-comic">¿Tú qué harías? <span>cosas de casa</span></h1>
         <p>Problemas del día a día. Ninguno es tan fácil como parece.</p>
         <div class="mr-caras">
             @foreach (var g in Love.Services.Marrones.Gente.Where(g => Model.ConCara.Contains(g.Slug)))

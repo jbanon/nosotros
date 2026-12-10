@@ -860,6 +860,8 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 
 
 ## Marrones de casa: filosofía sin que lo parezca (Javier, 2026-12-10)
+
+- **Título visible: «¿Tú qué harías?» con «cosas de casa» debajo** (Javier, 2026-12-10: «Marrones de casa» no se entendía). Rutas, código y la palabra «marrón» para cada situación se quedan.
 - Curso de filosofía para los niños (10–14) que **no puede parecer una clase**: nada de «lección», «clase» ni «filosofía»
   hasta el final («Pensando en el día a día… has aprendido filosofía»). Problemas del día a día como acertijos.
 - Juego de los 7, cada uno individual y a su ritmo. Quien quiera pensar más, dialoga con el agente. **Nada de «el
