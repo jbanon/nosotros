@@ -514,7 +514,26 @@ public class AgenteService(IServiceScopeFactory scopes, IConfiguration cfg, File
     // ---------- Ejecución de claude -p ----------
     public record Resultado(JsonObject? Salida, decimal Coste, string? Error);
 
-    async Task<Resultado> Ejecutar(string prompt, string esquema, string herramientas, string? dirExtra, CancellationToken ct, int timeoutSeg)
+    // ---------- Charlas rápidas (el Liante de «Marrones de casa») ----------
+    // Sin cola: un chat no puede esperar detrás de una ficha de película. Como mucho 3 a la vez.
+    static readonly SemaphoreSlim charlas = new(3);
+    public string LianteModelo => cfg["Agente:LianteModelo"] ?? "sonnet";
+    public string LianteEsfuerzo => cfg["Agente:LianteEsfuerzo"] ?? "low";
+
+    /// <summary>
+    /// Un turno de charla: instrucciones de sistema propias, sin herramientas ni MCP ni ajustes de usuario (lo más
+    /// ligero posible) y salida JSON con el esquema. Con Sonnet y esfuerzo bajo tarda ~2,7 s (medido el 2026-12-10).
+    /// </summary>
+    public async Task<Resultado> Charla(string sistema, string prompt, string esquema, CancellationToken ct, int timeoutSeg = 60)
+    {
+        if (!Disponible) return new(null, 0, "El agente no está configurado en este servidor.");
+        await charlas.WaitAsync(ct);
+        try { return await Ejecutar(prompt, esquema, "", null, ct, timeoutSeg, LianteModelo, LianteEsfuerzo, sistema); }
+        finally { charlas.Release(); }
+    }
+
+    async Task<Resultado> Ejecutar(string prompt, string esquema, string herramientas, string? dirExtra, CancellationToken ct, int timeoutSeg,
+                                   string? modelo = null, string? esfuerzo = null, string? sistema = null)
     {
         var psi = new ProcessStartInfo(RutaClaude!)
         {
@@ -522,10 +541,13 @@ public class AgenteService(IServiceScopeFactory scopes, IConfiguration cfg, File
             WorkingDirectory = Path.Combine(files.Raiz, "agente"),
         };
         Directory.CreateDirectory(psi.WorkingDirectory);
-        foreach (var a in new[] { "-p", prompt, "--model", Modelo, "--effort", Esfuerzo, "--output-format", "json", "--json-schema", esquema,
-                                  "--no-session-persistence", "--max-turns", MaxTurnos.ToString(), "--permission-mode", "dontAsk" })
+        foreach (var a in new[] { "-p", prompt, "--model", modelo ?? Modelo, "--effort", esfuerzo ?? Esfuerzo, "--output-format", "json", "--json-schema", esquema,
+                                  "--no-session-persistence", "--max-turns", (sistema != null ? 3 : MaxTurnos).ToString(), "--permission-mode", "dontAsk" })
             psi.ArgumentList.Add(a);
-        if (!string.IsNullOrEmpty(herramientas)) { psi.ArgumentList.Add("--allowedTools"); psi.ArgumentList.Add(herramientas); }
+        if (sistema != null)
+            foreach (var a in new[] { "--system-prompt", sistema, "--tools", "", "--strict-mcp-config", "--setting-sources", "" })
+                psi.ArgumentList.Add(a);
+        else if (!string.IsNullOrEmpty(herramientas)) { psi.ArgumentList.Add("--allowedTools"); psi.ArgumentList.Add(herramientas); }
         else { psi.ArgumentList.Add("--disallowedTools"); psi.ArgumentList.Add("Bash,Edit,Write,Read,WebSearch,WebFetch,Agent"); }
         if (dirExtra != null) { psi.ArgumentList.Add("--add-dir"); psi.ArgumentList.Add(dirExtra); }
         // Si la app se lanzó desde una sesión de Claude Code, estas variables confunden al CLI hijo.

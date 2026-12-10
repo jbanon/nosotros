@@ -1,0 +1,43 @@
+@page
+@model Love.Pages.Juegos.Marrones.JuecesModel
+@using J = Love.Pages.Juegos.Marrones.JuecesModel
+@{ ViewData["Title"] = "Jueces · Marrones de casa"; }
+@section Head {
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/marrones.css" asp-append-version="true" />
+}
+<div class="mr mr-jueces">
+    <div class="mr-cab">
+        <a class="mr-volver" href="/Juegos/Marrones" aria-label="Volver">‹</a>
+        <div class="mr-tit"><small>Marrones de casa</small><b>⚖️ Los jueces</b></div>
+    </div>
+
+    <h2 class="mr-h2">🥸 Charlas con el Liante</h2>
+    @if (Model.Charlas.Count == 0) { <p class="mr-sub">Todavía nadie ha discutido con él.</p> }
+    @foreach (var c in Model.Charlas)
+    {
+        var m = Model.C.Buscar(c.M);
+        var alerta = c.Alerta && !c.AlertaVista;
+        <details class="mr-jcharla@(c.Alerta ? " alerta" : "")" id="charla-@c.U-@c.M-@c.N" @(alerta ? "open" : "")>
+            <summary>
+                <b>@J.Nombre(c.Q)</b> · @m?.Emoji @m?.Titulo
+                <small>@Reloj.Local(c.Inicio).ToString("d MMM, H:mm") · @(c.Fin ? (c.Alerta ? "⚠️ cortada" : c.Estado switch { "aguanta" => "🛡️ aguanta", "liado" => "🌀 liado", _ => "🤝 empate" }) : c.Pensando ? "pensando…" : "a medias") · @c.Respuestas/@MarronesLiante.MaxRespuestas@(c.Ms.Count > 0 ? $" · {c.Ms.Average() / 1000:0.0} s de media" : "")</small>
+            </summary>
+            @if (c.Alerta)
+            {
+                <p class="mr-jalerta">⚠️ El Liante dejó el juego porque contó algo que preocupa. @(c.AlertaVista ? "(Ya leída.)" : "")</p>
+            }
+            <div class="mr-lchat">
+                @foreach (var x in c.Mensajes)
+                {
+                    <div class="mr-lmsg2 @(x.Quien == "liante" ? "el" : "yo")">@x.T</div>
+                }
+            </div>
+            @if (!string.IsNullOrWhiteSpace(c.Nota)) { <p class="mr-jnota">📝 Para los jueces: @c.Nota</p> }
+            @if (alerta)
+            {
+                <form method="post" asp-page-handler="Vista" asp-route-u="@c.U" asp-route-m="@c.M" asp-route-n="@c.N"><button class="mr-btn">Leída: quitar el aviso</button></form>
+            }
+        </details>
+    }
+</div>

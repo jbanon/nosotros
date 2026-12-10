@@ -9,9 +9,9 @@ window.marrones = (() => {
   const color = n => COLORES[(n - 1) % COLORES.length];
   const BRISKA = '/img/briska/presentadora.webp';
 
-  async function post(handler, cuerpo) {
+  async function post(handler, cuerpo, pagina = 'Jugar') {
     const id = document.querySelector('[data-id]')?.dataset.id;
-    const r = await fetch(`/Juegos/Marrones/Jugar/${encodeURIComponent(id)}?handler=${handler}`, {
+    const r = await fetch(`/Juegos/Marrones/${pagina}/${encodeURIComponent(id)}?handler=${handler}`, {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token() }, body: JSON.stringify(cuerpo)
     });
     if (!r.ok) throw new Error(r.status);
@@ -300,38 +300,48 @@ window.marrones = (() => {
       let r;
       try { r = await post('Terminar', { cartas: [...ganadas], grupoPrim, rafagaOk }); }
       catch { paso.innerHTML = '<p class="mr-sub">No se ha podido guardar. ¿Hay conexión? <button type="button" class="mr-btn" id="mr-reint">Reintentar</button></p>'; $('mr-reint').onclick = terminar; return; }
+      pantallaFinal(r, true);
+    }
+
+    // Pantalla final: recién terminado o, con ?fin=1, la «casa» de un marrón ya hecho (Liante, papel, escrito)
+    async function pantallaFinal(r, recien) {
       subir();
-      const misCartas = Object.entries(CARTAS).filter(([k]) => M.cartas.some(c => c.id === k)).map(([id, c]) => ({ id, ...c, mia: ganadas.has(id) }));
-      const L = M.liante || {}, J = M.lia_jueces || {};
+      const misCartas = Object.entries(CARTAS).filter(([k]) => M.cartas.some(c => c.id === k)).map(([id, c]) => ({ id, ...c, mia: recien ? ganadas.has(id) : D.mias.includes(id) }));
+      const nCartas = misCartas.filter(c => c.mia).length;
+      const L = M.liante || {}, J = M.lia_jueces || {}, url = encodeURIComponent(M.id);
+      const lianteTxt = D.liante?.mejor != null ? (D.liante.mejor >= 3 ? '🛡️ Ya le has aguantado una vez. ¿Repetimos?' : D.liante.mejor >= 1 ? '🤝 La última quedó en empate. ¿La revancha?' : '🌀 La última vez te lió. ¿La revancha?') : 'Nadie sabe quién es. Aparece cuando todo parece clarísimo y lo enreda todo. Ya te ha dejado esto:';
       paso.innerHTML = `<div class="mr-fin">
-        <div class="trofeo">🏆</div><h2 class="mr-comic">¡Marrón resuelto!</h2>
-        ${D.ya ? '<p class="mr-sub">Ya lo tenías hecho: te quedas con tu mejor marca.</p>' : ''}
-        <div class="mr-premios"><div><b>${r.cocos}</b>🥥 cocos</div><div><b>${ganadas.size}</b>🃏 cartas</div><div><b>${r.prim}/${r.tot}</b>🎯 a la primera</div></div>
+        <div class="trofeo">🏆</div><h2 class="mr-comic">${recien ? '¡Marrón resuelto!' : 'Marrón resuelto'}</h2>
+        ${recien && D.ya ? '<p class="mr-sub">Ya lo tenías hecho: te quedas con tu mejor marca.</p>' : ''}
+        <div class="mr-premios"><div><b>${r.cocos}</b>🥥 cocos</div><div><b>${nCartas}</b>🃏 cartas</div><div><b>${r.prim}/${r.tot}</b>🎯 a la primera</div></div>
         <button type="button" class="mr-btn mr-claro" id="mr-ver-cartas">🃏 Ver las cartas de este marrón</button>
         <div id="mr-ficha-nueva"></div>
 
         <div class="mr-bloque liante"><span class="gordo">🥸</span><h3>El Liante quiere hablar contigo</h3>
-          <p>Nadie sabe quién es. Aparece cuando todo parece clarísimo y lo enreda todo. Ya te ha dejado esto:</p>
-          ${L.apertura ? `<div class="mr-lmsg">${esc(L.apertura)}</div>` : ''}
-          <button type="button" class="mr-btn mr-lila" disabled>Contestarle · próximamente</button></div>
+          <p>${esc(lianteTxt)}</p>
+          ${L.apertura && D.liante?.mejor == null ? `<div class="mr-lmsg">${esc(L.apertura)}</div>` : ''}
+          <a class="mr-btn mr-lila" href="/Juegos/Marrones/Liante/${url}">${D.liante?.mejor != null ? 'Otra charla' : 'Venga, que se atreva'}</a></div>
 
         <div class="mr-bloque papel"><h3>📝 Misión de papel</h3><p>${esc(M.papel)}</p>
-          <button type="button" class="mr-btn mr-marron-btn" disabled>📷 Subir la foto del papel · próximamente</button>
+          <div id="mr-papel"><button type="button" class="mr-btn mr-marron-btn" disabled>📷 Subir la foto del papel · próximamente</button></div>
           <p class="mr-mini-txt">⚖️ Los jueces son Javi y Raquel. Papel aprobado = 🎁 más cerca.</p></div>
 
         <div class="mr-bloque jueces"><h3>✍️ Lía a los jueces</h3><p>${esc(J.consigna)}</p>
           ${J.rubrica ? `<details><summary>¿Qué miran los jueces?</summary><ul class="mr-rubrica">${[1, 2, 3].map(n => `<li><b>${'⭐'.repeat(n)}</b> ${esc(J.rubrica[n])}</li>`).join('')}</ul></details>` : ''}
-          <button type="button" class="mr-btn mr-claro" disabled>Escribirlo · próximamente</button></div>
+          <div id="mr-escrito"><button type="button" class="mr-btn mr-claro" disabled>Escribirlo · próximamente</button></div></div>
 
         ${r.todo ? '<a class="mr-btn mr-lila" href="/Juegos/Marrones/Final">🎭 ¡Los disfrazados se quitan el disfraz!</a>' : ''}
         ${D.sig && !r.todo ? `<a class="mr-btn" href="/Juegos/Marrones/Jugar/${encodeURIComponent(D.sig.id)}">Siguiente: ${esc(D.sig.emoji)} ${esc(D.sig.titulo)} →</a>` : ''}
+        ${recien ? '' : `<a class="mr-btn mr-claro" href="/Juegos/Marrones/Jugar/${url}">🔁 Volver a jugarlo</a>`}
         <a class="mr-btn mr-claro" href="/Juegos/Marrones">Volver a los marrones</a></div>`;
       $('mr-ver-cartas').onclick = () => album(misCartas, 'Cartas de este marrón');
       $('mr-cont').textContent = '🥥 ' + r.cocos;
+      window.marrones.entregas?.(D, M);
+      if (!recien) return;
       confeti();
       if (r.temporada) {
         try {
-          const h = await (await fetch(`/Juegos/Marrones/Jugar/${encodeURIComponent(M.id)}?handler=Ficha`)).text();
+          const h = await (await fetch(`/Juegos/Marrones/Jugar/${url}?handler=Ficha`)).text();
           const c = $('mr-ficha-nueva');
           c.innerHTML = `<div class="mr-ficha-sello mr-comic">¡Temporada completa! Ficha nueva 🗂️</div><div class="mr-fichas solo">${h}</div>`;
           fichas(c);
@@ -339,6 +349,7 @@ window.marrones = (() => {
       }
     }
 
+    if (D.fin && D.hecho) { pantallaFinal({ ...D.hecho, todo: false }, false); return; }
     pintarPaso();
   }
 
@@ -388,5 +399,62 @@ window.marrones = (() => {
     if (preguntas.length) una(); else paso.innerHTML = '<p class="mr-sub">Todavía no hay nada que recordar. 🐾</p>';
   }
 
-  return { portada, jugar, repaso };
+  // ================= EL LIANTE =================
+  function liante() {
+    const D = JSON.parse($('mr-datos').textContent);
+    const chat = $('mr-lchat'), pie = $('mr-lpie');
+    let c = D.charla, quedan = D.quedanHoy, sondeo = null;
+    const FIN = {
+      aguanta: ['🛡️', '¡No te ha liado!', 'Has aguantado con razones. +3 🥥'],
+      empate: ['🤝', 'Empate', 'Ni tú a él ni él a ti. +1 🥥'],
+      liado: ['🌀', 'Te ha liado… esta vez', 'Le has comprado la trampa. La próxima la hueles de lejos.'],
+    };
+    function pintar() {
+      const ms = c ? c.mensajes : [{ quien: 'liante', t: D.apertura }];
+      chat.innerHTML = ms.map(m => `<div class="mr-lmsg2 ${m.quien === 'liante' ? 'el' : 'yo'}">${esc(m.t)}</div>`).join('')
+        + (c?.pensando ? '<div class="mr-lmsg2 el pensando">El Liante está pensando una de las suyas<span class="puntos"><i>.</i><i>.</i><i>.</i></span></div>' : '');
+      if (c?.fin) {
+        const f = FIN[c.estado] ?? FIN.empate;
+        pie.innerHTML = c.alerta
+          ? `<div class="mr-lfin"><p>Charla cerrada. Gracias por contarlo 💛</p></div><a class="mr-btn mr-claro" href="/Juegos/Marrones/Jugar/${encodeURIComponent(D.id)}?fin=1">Volver al marrón</a>`
+          : `<div class="mr-lfin"><div class="ico">${f[0]}</div><b class="mr-comic">${f[1]}</b><p>${f[2]}</p></div>
+            ${quedan > 0 ? '<button type="button" class="mr-btn mr-lila" id="mr-otra">🥸 Otra charla</button>' : '<p class="mr-sub mr-centro">Por hoy ya está bien de liarse. Mañana más.</p>'}
+            <a class="mr-btn mr-claro" href="/Juegos/Marrones/Jugar/${encodeURIComponent(D.id)}?fin=1">Volver al marrón</a>`;
+        if (!c.alerta && c.estado === 'aguanta') confeti();
+        $('mr-otra')?.addEventListener('click', () => { c = null; pintar(); });
+      } else if (c?.error) {
+        pie.innerHTML = `<p class="mr-res mal">${esc(c.error)}</p><button type="button" class="mr-btn mr-lila" id="mr-reint">Otra vez</button>`;
+        $('mr-reint').onclick = async () => { try { c = (await post('Reintentar&n=' + c.n, {}, 'Liante')).charla; } catch { } pintar(); vigilar(); };
+      } else {
+        const cuenta = c ? `${c.respuestas}/${c.max}` : `0/6`;
+        pie.innerHTML = `<form class="mr-escribe" id="mr-form"><input id="mr-in" maxlength="400" autocomplete="off" placeholder="${c?.pensando ? 'Espera, que está pensando…' : 'Contéstale con tus palabras…'}" ${c?.pensando ? 'disabled' : ''}><button ${c?.pensando ? 'disabled' : ''} aria-label="Enviar">➤</button></form>
+          <p class="mr-nota2">Respuestas: ${cuenta}${!c && quedan < 5 ? ` · charlas que te quedan hoy: ${quedan}` : ''}</p><p class="mr-res mal" id="mr-motivo"></p>`;
+        $('mr-form').onsubmit = async e => {
+          e.preventDefault();
+          const t = $('mr-in').value.trim(); if (!t) return;
+          $('mr-in').disabled = true;
+          try {
+            const r = await post('Decir', { t }, 'Liante');
+            if (r.motivo) { $('mr-motivo').textContent = r.motivo; $('mr-in').disabled = false; return; }
+            c = r.charla; quedan = r.quedanHoy;
+          } catch { $('mr-motivo').textContent = 'No hay conexión. Prueba otra vez.'; $('mr-in').disabled = false; return; }
+          pintar(); vigilar();
+        };
+        if (!c?.pensando) setTimeout(() => $('mr-in')?.focus({ preventScroll: true }), 50);
+      }
+      chat.lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+    function vigilar() {
+      clearTimeout(sondeo);
+      if (!c?.pensando) return;
+      sondeo = setTimeout(async () => {
+        try { const r = await (await fetch(`/Juegos/Marrones/Liante/${encodeURIComponent(D.id)}?handler=Estado&n=${c.n}`)).json(); if (r.charla) c = r.charla; } catch { }
+        if (!c.pensando) pintar();
+        vigilar();
+      }, 1000);
+    }
+    pintar(); vigilar();
+  }
+
+  return { portada, jugar, repaso, liante };
 })();

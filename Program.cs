@@ -71,6 +71,7 @@ builder.Services.AddSingleton<BriskaImagenes>();
 builder.Services.AddSingleton<MurdokusCasa>();
 builder.Services.AddSingleton<MarronesContenido>();
 builder.Services.AddScoped<Marrones>();
+builder.Services.AddScoped<MarronesLiante>();
 builder.Services.AddSingleton<Ajedrez>();
 builder.Services.AddScoped<VinetaService>();
 builder.Services.AddScoped<ArteService>();

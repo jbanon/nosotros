@@ -73,6 +73,10 @@ public class JugarModel(MR mr) : PageModel
             gente = MR.Gente.ToDictionary(g => g.Slug, g => new { n = g.Nombre, c = g.Color, cara = conCara.Contains(g.Slug) }),
             sig = sig == null ? null : new { id = sig.Id, titulo = sig.Titulo, emoji = sig.Emoji },
             ya = prog.Hechos.ContainsKey(m.Id),
+            fin = Request.Query["fin"] == "1",
+            hecho = prog.Hechos.TryGetValue(m.Id, out var hh) ? new { cocos = hh.Cocos + (prog.LianteCocos.TryGetValue(m.Id, out var lc) ? lc : 0), prim = hh.Prim, tot = hh.Tot } : null,
+            mias = m.Cartas.Where(prog.Cartas.Contains).ToArray(),
+            liante = new { mejor = prog.LianteCocos.TryGetValue(m.Id, out var lm) ? lm : (int?)null },
             yo = Enum.TryParse<Love.Models.Rol>(User.FindFirstValue(ClaimTypes.Role), out var rol) ? MR.SlugDe(rol) : null,
         });
         return Page();

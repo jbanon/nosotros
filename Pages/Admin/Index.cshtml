@@ -6,6 +6,10 @@
 {
     <div class="aviso mb fila"><span style="font-size:1.4rem">🎟️</span><span class="crece"><b>Raquel ha canjeado un vale:</b> «@v.Titulo» · @Reloj.Local(v.Cuando).ToString("d MMM, H:mm")</span></div>
 }
+@foreach (var a in Model.AlertasLiante)
+{
+    <a class="aviso mb fila" href="/Juegos/Marrones/Jueces#charla-@a.U-@a.M-@a.N" style="text-decoration:none;color:inherit"><span style="font-size:1.4rem">🥸</span><span class="crece"><b>El Liante ha cortado una charla de @(Love.Services.Marrones.Gente.FirstOrDefault(g => g.Slug == a.Q)?.Nombre ?? a.Q):</b> contó algo que conviene que leas · @Reloj.Local(a.Inicio).ToString("d MMM, H:mm")</span><span>›</span></a>
+}
 <div class="lista menu-admin">
     <a class="tarjeta enlace" href="/Admin/Mensajes"><span class="ico">💌</span><div class="crece"><b>Frases y poemas</b><div class="sub suave">@Model.NumMensajes mensajes, uno por día</div></div><span class="suave">›</span></a>
     <a class="tarjeta enlace" href="/Admin/Fechas"><span class="ico">📅</span><div class="crece"><b>Fechas especiales</b><div class="sub suave">@Model.NumFechas fechas con mensaje propio</div></div><span class="suave">›</span></a>

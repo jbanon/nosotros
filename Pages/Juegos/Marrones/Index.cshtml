@@ -87,7 +87,7 @@
                 }
                 else
                 {
-                    <a class="mr-marron @f.Estado" href="/Juegos/Marrones/Jugar/@f.M.Id"><span class="mr-ico">@f.M.Emoji</span><span><b>@f.M.Titulo</b><small>@f.M.Teaser</small></span>@if (f.Estado == "hecho") { <span class="mr-hecho">✔</span> }</a>
+                    <a class="mr-marron @f.Estado" href="/Juegos/Marrones/Jugar/@f.M.Id@(f.Estado == "hecho" ? "?fin=1" : "")"><span class="mr-ico">@f.M.Emoji</span><span><b>@f.M.Titulo</b><small>@f.M.Teaser</small></span>@if (f.Estado == "hecho") { <span class="mr-hecho">✔</span> }</a>
                 }
             }
         </details>
@@ -125,6 +125,7 @@
 
     @if (Model.Explora)
     {
+        <a class="mr-btn mr-claro" href="/Juegos/Marrones/Jueces">⚖️ Los jueces</a>
         <a class="mr-btn mr-claro" href="/Juegos/Marrones/Repaso">🧠 ¿Te acuerdas…?</a>
     }
     <button type="button" class="mr-btn mr-claro" id="mr-album-btn">🃏 Mi álbum · @Model.Prog.Cartas.Count de @Model.C.Cartas.Count</button>

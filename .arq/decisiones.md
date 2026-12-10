@@ -889,6 +889,10 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - **Ritmo, montaje** (Opus, 2026-12-10): el marrón n se abre el lunes de la semana ⌈n/2⌉ (semana 1 = 7-12-2026) y
   dentro de lo abierto se va en orden. El «¿Te acuerdas…?» se pide una vez por semana de calendario (pareja de marrones):
   quien va atrasado lo hace antes de cada pareja. Para probar fechas, `Marrones:Hoy` en la configuración.
+- **Liante, montaje** (Opus, 2026-12-10): `Agente:LianteModelo`/`LianteEsfuerzo` (por defecto sonnet/low: medido
+  2,7 s por turno; Haiku 5.5 tardaba 4–5 s). Va sin cola (máx. 3 a la vez), con `--system-prompt` = `liante.md`, sin
+  herramientas, MCP ni ajustes. Solo se habla con él tras terminar el marrón (Javi y Raquel, cuando quieran). La
+  `nota_jueces` no la ve el niño.
 
 ## Regalo para Raquel: 5 tiradas extra (Javier, 2026-12-10)
 - «Ha tirado el dado un montón de veces y ni un 6»: 5 tiradas extra del dado de la BriskaFama, por guapa y por ser el

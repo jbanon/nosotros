@@ -68,6 +68,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-10 | Marrones fase 2 · bloque 1: el Liante dialoga de verdad (`MarronesLiante` + `AgenteService.Charla`: sin cola, sin herramientas, rol `liante.md` como sistema; Sonnet esfuerzo bajo ≈ 2,7 s por turno, 3–5 s de punta a punta con el sondeo). 6 respuestas por charla, 5 charlas al día, cocos 3/1/0 (la mejor por marrón), alerta → aviso en Admin. Charlas en Config `marrones:charla:{u}:{marrón}:{n}`; los jueces las leen en `/Juegos/Marrones/Jueces`. Los marrones hechos abren su pantalla final (`?fin=1`) | — |
 | 2026-12-10 | Marrones fase 2 · bloque 0: 2 marrones por semana para los niños (semana 1 = 7-12-2026; «🔒 el lunes» o la fecha con su teaser) y «🧠 ¿Te acuerdas…?» antes de cada semana nueva (`MarronesRepaso`: 5 preguntas de lo hecho, 4 para pasar, otra ronda sin castigo, 1 🥥 por acierto en la primera ronda). Fecha simulable con `Marrones:Hoy` | — |
 | 2026-12-10 | Marrones abiertos a todos: los niños lo ven por defecto (Admin puede cerrarlo) y fuera el aviso de que Javi y Raquel lo tienen todo abierto | — |
 | 2026-12-10 | Marrones: caricaturas al repo (`Seed/pensar/img/`), la app las sirve de ahí; ya no hay que copiar nada al servidor | — |

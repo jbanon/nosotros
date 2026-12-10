@@ -1,0 +1,21 @@
+@page "{id}"
+@model Love.Pages.Juegos.Marrones.LianteModel
+@{ ViewData["Title"] = "El Liante · Marrones de casa"; }
+@section Head {
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/marrones.css" asp-append-version="true" />
+}
+<div class="mr mr-liante" data-id="@Model.M.Id">
+    <div class="mr-cab">
+        <a class="mr-volver" href="/Juegos/Marrones/Jugar/@Model.M.Id?fin=1" aria-label="Volver">‹</a>
+        <div class="mr-lbarra"><div class="lcara">🥸</div><div><b>El Liante</b><small>va de listo · a veces tiene razón</small></div></div>
+    </div>
+    <p class="mr-sub mr-centro">Sobre «@Model.M.Emoji @Model.M.Titulo». Si no te dejas liar, cocos extra.</p>
+    <div class="mr-lchat" id="mr-lchat"></div>
+    <div id="mr-lpie"></div>
+</div>
+<script type="application/json" id="mr-datos">@Html.Raw(Model.DatosJson)</script>
+@section Scripts {
+    <script src="/js/marrones.js" asp-append-version="true"></script>
+    <script>marrones.liante();</script>
+}
