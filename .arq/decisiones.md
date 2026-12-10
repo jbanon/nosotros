@@ -898,6 +898,8 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - **Jueces y premio, montaje** (Opus, 2026-12-10): papel y escrito cuentan para la quincena del día en que se
   entregaron (no del día en que se juzgan). Se cambian mientras ningún juez ha votado; los votos sí se pueden cambiar.
   Cada juez no juzga lo suyo. Solo Javi marca canjeado.
+- **Modo oscuro** (Javier, 2026-12-10): sigue el modo oscuro del móvil. De noche es viñeta nocturna (papel morado,
+  contornos de tinta, colores vivos), no gris plano; en claro, como siempre.
 - **Papelera** (Javi, 2026-12-10): los jueces pueden tirar a la papelera un papel o un escrito; el niño lo repite sin
   castigo (no pierde cocos ni progreso). Basta un juez, con un comentario de qué mejorar. Solo cuenta para el premio lo
   que reenvía y recibe el visto bueno.

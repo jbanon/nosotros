@@ -243,3 +243,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-08 | Ruta de Briska: manual de instrucciones gracioso «dictado por Briska» (📖 en la cabecera y en la sala) | b3d581a |
 | 2026-12-08 | Puzzle: el de la casa (126 piezas compartidas que se ganan jugando, máx. 5/día) y rápidos de 16/36/64 con récord; premio Briska Socorrista (Briskas especiales) | beb83d7 |
 | 2026-12-09 | Murdokus «Casos de película y de cuento»: 10 casos 4×4 de nivel medio-difícil (Vengadores, Potter, Crepúsculo, Anillos, Piratas, Sherlock, Alicia, Caperucita, Ricitos, Cenicienta), escalera propia y comprobados con `tools/murdokus` | — |
+| 2026-12-10 | «¿Tú qué harías?» en oscuro cuando el móvil está en oscuro (viñeta nocturna; colores fijos de `marrones.css` pasados a variables, incluidos velo y cartas) | — |
