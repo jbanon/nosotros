@@ -68,6 +68,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-10 | Marrones: caricaturas al repo (`Seed/pensar/img/`), la app las sirve de ahí; ya no hay que copiar nada al servidor | — |
 | 2026-12-10 | Marrones de casa, fase 1: tarjeta cartel en Juegos bajo Récords (Javi y Raquel; niños con `marrones:ninos` desde Admin › Configuración), portada (quién juega, camino al premio, temporadas, fichas, disfrazados, álbum), los 5 tipos de paso, final con Liante/papel/Lía a los jueces en «próximamente», ficha al cerrar temporada y revelación. Contenido: `MarronesContenido`; progreso en Config `marrones:prog:{id}`; caras en `App_Data/pensar/{slug}-cara.jpg` | — |
 | 2026-12-10 | Programadores: sesiones Nosotros-Arq/Opus/Sonnet con control remoto; worktrees `love-opus` y `love-sonnet` (puertos 5101/5102), guía `.arq/programadores.md` y arranque con la máquina `tools/sesiones/nosotros.sh` (crontab @reboot, retoman contexto) | — |
 | 2026-12-10 | Regalo para Raquel: 5 tiradas extra trucadas (3 seises → 3 Briskas) en `/Juegos/Regalo`, con aviso al entrar hasta que lo abre, tarjeta en Juegos bajo Récords (mientras le queden tiradas; Javi la ve en diciembre) y vista previa para Javi | — |

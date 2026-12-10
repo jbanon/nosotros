@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Love.Pages.Juegos.Marrones;
 
-/// <summary>Caricatura (recorte de la cara) de «Marrones de casa», servida desde App_Data/pensar (fuera del repo).</summary>
+/// <summary>Caricatura (recorte de la cara) de «Marrones de casa», servida desde Seed/pensar/img (en el repo).</summary>
 public class CaraModel(Love.Services.Marrones mr) : PageModel
 {
     public IActionResult OnGet(string q)

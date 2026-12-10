@@ -3,8 +3,8 @@
 Filosofía para los niños (10–14 años) **sin que lo parezca**: ni «lección», ni «clase», ni «filosofía» hasta el
 final. Al acabar se revela: «Pensando en el día a día… has aprendido filosofía». Juego de los 7, cada uno a su ritmo.
 
-- `boceto.html`: boceto estático (Javier, 2026-12-10). Las imágenes van en `img/` (fuera del repo, `.gitignore`);
-  los originales de las caricaturas, en `App_Data/pensar/originales/`.
+- `boceto.html`: boceto estático (Javier, 2026-12-10). Las imágenes van en `img/` (en el repo; la app
+  sirve de ahí las caras `*-cara.jpg`); los originales de las caricaturas, en `App_Data/pensar/originales/`.
 - Cada **marrón**: escena con la familia → tocar las frases tramposas (cada una da una carta) → «mientras tanto,
   en el grupo»: mensajes que se contestan con las cartas → premios (cocos 🥥, cartas). Opcional, para quien quiera
   pensar más: **el Liante** 🥸 (el agente le lleva la contraria y dialoga). Galería de «disfrazados» (filósofos

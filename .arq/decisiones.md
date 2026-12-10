@@ -864,7 +864,8 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   hasta el final («Pensando en el día a día… has aprendido filosofía»). Problemas del día a día como acertijos.
 - Juego de los 7, cada uno individual y a su ritmo. Quien quiera pensar más, dialoga con el agente. **Nada de «el
   Preguntón»**: en el boceto es «el Liante», que lleva la contraria.
-- Material en el subdirectorio `Seed/pensar/` (temario de 8 bloques en `LEEME.md`). Caricaturas fuera del repo.
+- Material en el subdirectorio `Seed/pensar/` (temario de 8 bloques en `LEEME.md`). Caricaturas **en el repo**, en
+  `Seed/pensar/img/` (Javier, 2026-12-10: «no importan»); los originales grandes siguen en `App_Data/pensar/originales/`.
 - Primero un boceto HTML; nada más costoso hasta que Javier lo vea.
 - Jueces de los escritos (misión de papel con foto, «Lía a los jueces»): **Javi y Raquel**. El grupo obliga a ir despacio
   (reintentar, explicación y espera para seguir).

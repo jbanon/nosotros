@@ -215,8 +215,8 @@ public class Marrones(MarronesContenido contenido, ConfigService cfg, AppDb db, 
         return p.Hechos.Values.Count(h => DateOnly.TryParse(h.F, out var f) && f >= a && f <= b);
     }
 
-    // ---------- Caricaturas: App_Data/pensar/{slug}-cara.jpg (fuera del repo) ----------
-    public string CarpetaCaras => Path.GetFullPath(Path.Combine(env.ContentRootPath, "App_Data", "pensar"));
+    // ---------- Caricaturas: Seed/pensar/img/{slug}-cara.jpg (en el repo: Javier, 2026-12-10) ----------
+    public string CarpetaCaras => Path.GetFullPath(Path.Combine(env.ContentRootPath, "Seed", "pensar", "img"));
     public string? RutaCara(string slug) =>
         Gente.Any(g => g.Slug == slug) && File.Exists(Path.Combine(CarpetaCaras, slug + "-cara.jpg")) ? Path.Combine(CarpetaCaras, slug + "-cara.jpg") : null;
     /// <summary>Slugs con caricatura (los que no, salen con su inicial).</summary>
