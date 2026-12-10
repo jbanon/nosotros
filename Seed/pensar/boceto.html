@@ -95,6 +95,21 @@ button{font:inherit;cursor:pointer}
 .msg b{display:block;font-size:12px;color:var(--marron)}
 .res{font-size:14px;text-align:center;margin:8px 0;min-height:20px;font-weight:600}
 .res.bien{color:var(--ok)} .res.mal{color:var(--mal)}
+.expl{display:flex;gap:6px;align-items:flex-end;margin:4px 0 10px 18px}
+.expl img{width:34px;flex:0 0 auto}
+.expl div{background:var(--ok2);border:2px solid var(--ok);border-radius:14px 14px 14px 4px;padding:7px 10px;font-size:15px}
+.siguiente{position:relative;overflow:hidden;margin-top:10px}
+.siguiente:disabled{background:#b9b0bd}
+.siguiente .barra{position:absolute;left:0;bottom:0;height:4px;background:var(--acento);width:0}
+.siguiente.carga .barra{animation:llena var(--t) linear forwards}
+@keyframes llena{to{width:100%}}
+.papel{background:#fffdf3;border:2px dashed var(--marron);border-radius:18px;padding:14px;text-align:left;margin:16px 0}
+.papel h3{margin:0 0 4px;color:var(--marron)}
+.papel p{margin:0 0 10px;font-size:15px}
+.papel label.btn{display:block;text-align:center;background:var(--marron)}
+.papel input{display:none}
+.papel img{width:100%;border-radius:12px;margin-top:10px;display:none;transform:rotate(-1.5deg);box-shadow:0 3px 8px #0003}
+.papel .ok{display:none;color:var(--ok);font-weight:600;margin-top:8px}
 
 /* final */
 .fin{text-align:center}
@@ -183,6 +198,7 @@ button{font:inherit;cursor:pointer}
   <div class="chat"><div class="grupo">🏠 Los 7 + Briska</div><div id="chat"></div></div>
   <div class="res" id="res"></div>
   <div class="mano" id="mano"></div>
+  <button class="btn siguiente" id="sig" hidden disabled><span id="sig-t">Léelo con calma…</span><span class="barra"></span></button>
 </section>
 
 <!-- ===== FINAL ===== -->
@@ -197,6 +213,13 @@ button{font:inherit;cursor:pointer}
     <h3>🥸 El Liante quiere hablar contigo</h3>
     <p>Nadie sabe quién es. Aparece cuando todo parece clarísimo y lo enreda todo. Si no te dejas liar, cocos extra. Si te lía… te lo dirá.</p>
     <button class="btn liante" data-ir="p-liante">Venga, que se atreva</button>
+  </div>
+  <div class="papel">
+    <h3>📝 Misión de papel</h3>
+    <p>Esta semana, caza una trampa <b>de verdad</b>: en clase, en la tele, en un vídeo o en la cena. Apúntala en un papel: <b>quién</b> la dijo, <b>qué</b> dijo y <b>qué carta</b> es. Hazle una foto y súbela.</p>
+    <label class="btn">📷 Subir la foto del papel<input type="file" accept="image/*" capture="environment" id="foto"></label>
+    <img id="foto-ver" alt="Tu papel">
+    <div class="ok" id="foto-ok">✔ Recibida. Cuando la vea papá: +5 🥥. <small style="color:var(--suave);font-weight:400">(En la app, la máquina también la leería y te diría algo.)</small></div>
   </div>
   <div class="extra gris">
     <h3>✍️ Lía tú a la máquina</h3>
@@ -292,25 +315,48 @@ document.getElementById('ver-cartas').onclick=()=>{
   document.getElementById('cerrar').onclick=()=>document.getElementById('velo').classList.remove('on');
 };
 
-// ráfaga
+// ráfaga: fallar deja reintentar; al acertar sale la explicación y hay que esperar para seguir
+let intentos=0;
+const sig=document.getElementById('sig');
 function pintarRafaga(){
-  const m=RAFAGA[iRaf];
+  const m=RAFAGA[iRaf]; intentos=0;
   document.getElementById('cont2').textContent=(iRaf+1)+'/5';
-  document.getElementById('chat').innerHTML += `<div class="msg"><b>${GENTE[m.q].n}</b>${m.t}</div>`;
-  document.getElementById('res').textContent=''; document.getElementById('res').className='res';
+  document.getElementById('chat').insertAdjacentHTML('beforeend',`<div class="msg"><b>${GENTE[m.q].n}</b>${m.t}</div>`);
+  const r=document.getElementById('res'); r.textContent=''; r.className='res';
   document.getElementById('mano').innerHTML = Object.entries(CARTAS).map(([k,c])=>`<button class="mini" data-k="${k}">${c.emo} ${c.nom}</button>`).join('') + `<button class="mini vale" data-k="legal">✅ Es legal</button>`;
+  document.getElementById('mano').hidden=false; sig.hidden=true;
 }
 document.getElementById('mano').addEventListener('click',e=>{
-  const b=e.target.closest('.mini'); if(!b || document.getElementById('mano').dataset.bloq) return;
+  const b=e.target.closest('.mini'); if(!b) return;
   const m=RAFAGA[iRaf], r=document.getElementById('res');
-  if(b.dataset.k===m.ok){ aciertos++; cocos+=1; r.className='res bien'; r.textContent='✔ '+m.por; }
-  else { r.className='res mal'; r.textContent='✘ No era esa. '+m.por; }
-  document.getElementById('mano').dataset.bloq=1;
-  setTimeout(()=>{ delete document.getElementById('mano').dataset.bloq; iRaf++;
-    if(iRaf<RAFAGA.length) pintarRafaga();
-    else { document.getElementById('cocos').textContent=cocos; document.getElementById('aciertos').textContent=aciertos+'/5'; document.getElementById('paga-n').textContent='1/2'; ir('p-fin'); }
-  }, 2600);
+  intentos++;
+  if(b.dataset.k!==m.ok){
+    b.disabled=true; b.style.opacity=.35;
+    r.className='res mal'; r.textContent = intentos===1 ? '✘ Esa no. Vuelve a leer el mensaje despacito.' : '✘ Tampoco. Pista: fíjate en qué usa como prueba.';
+    return;
+  }
+  if(intentos===1){ aciertos++; cocos+=1; }
+  r.className='res bien'; r.textContent = intentos===1 ? '✔ ¡A la primera! +1 🥥' : '✔ Esa es.';
+  document.getElementById('mano').hidden=true;
+  document.getElementById('chat').insertAdjacentHTML('beforeend',`<div class="expl"><img src="img/briska.webp" alt=""><div>${m.por}</div></div>`);
+  // espera proporcional a lo que hay que leer (mín. 3 s)
+  const t=Math.max(3000, m.por.length*55);
+  sig.hidden=false; sig.disabled=true; sig.style.setProperty('--t',t+'ms');
+  sig.classList.remove('carga'); void sig.offsetWidth; sig.classList.add('carga');
+  document.getElementById('sig-t').textContent='Léelo con calma…';
+  setTimeout(()=>{ sig.disabled=false; document.getElementById('sig-t').textContent = iRaf<RAFAGA.length-1 ? 'Siguiente mensaje →' : 'Ver cómo ha ido →'; }, t);
+  sig.scrollIntoView({behavior:'smooth',block:'end'});
 });
+sig.onclick=()=>{
+  iRaf++;
+  if(iRaf<RAFAGA.length) pintarRafaga();
+  else { document.getElementById('cocos').textContent=cocos; document.getElementById('aciertos').textContent=aciertos+'/5'; document.getElementById('paga-n').textContent='1/2'; ir('p-fin'); }
+};
+document.getElementById('foto').onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const im=document.getElementById('foto-ver'); im.src=URL.createObjectURL(f); im.style.display='block';
+  document.getElementById('foto-ok').style.display='block';
+};
 
 // el Liante (con guion en el boceto)
 const L = [
