@@ -1,6 +1,7 @@
 // Briska rascándose el culo contra el suelo: en un momento aleatorio (entre 2 y 8 minutos) cruza la pantalla por el medio, sentada en esa
 // postura, avanzando a empujoncitos durante unos 8 segundos. No dice nada: solo pasa, y estorba (es un handicap de los juegos: sale también
 // en plena partida, aunque no recibe toques). Dibujo en img/briska/rasca.webp (de tools/briskas/rasca.html).
+// No sale en Juegos › Marrones («¿Tú qué harías?»): ahí se lee y se piensa.
 // Prueba rápida: window.briskaRasca() o ?rasca=1 en la dirección.
 (() => {
   if (window.briskaRasca) return;
@@ -30,6 +31,7 @@
 
   function lanza() {
     if (activa || document.hidden) return;
+    if (/^\/juegos\/marrones/i.test(location.pathname)) return;   // en «¿Tú qué harías?» se piensa: Briska no cruza (Javier, 10-12-2026)
     try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch { }
     activa = true;
     const W = innerWidth, H = innerHeight, ancho = Math.min(180, Math.round(W * 0.44));
