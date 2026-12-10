@@ -54,9 +54,9 @@ export PATH=$PATH:~/.dotnet:~/.dotnet/tools DOTNET_ROOT=~/.dotnet   # .NET está
 dotnet build && dotnet run        # http://localhost:5100
 dotnet ef migrations add Nombre -o Data/Migrations
 ```
-- En segundo plano: `nohup dotnet run --no-build > /tmp/love.log &`. Para parar, en un Bash
-  aparte: `pkill -f "[n]et10.0/Love"` (si el comando contiene la cadena buscada, pkill mata la
-  propia shell).
+- En segundo plano: `(setsid nohup dotnet run --no-build > /tmp/love.log 2>&1 &)`. Para parar, matar el PID
+  del puerto: `kill $(ss -ltnp | grep ':5100 ' | grep -o 'pid=[0-9]*' | cut -d= -f2)`. Nunca `pkill`/`pgrep -f`.
+  Cada programador tiene su puerto (ver `programadores.md`).
 - Pruebas con curl y tarros de cookies: login en `/Login` con el PIN (token antiforgery
   raspado de la página), un tarro para Javi y otro para Raquel, y comprobar el HTML de cada
   página. Los handlers son `?handler=X` en la URL del `action` del formulario.

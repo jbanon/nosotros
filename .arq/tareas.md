@@ -68,6 +68,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-10 | Programadores: sesiones Nosotros-Arq/Opus/Sonnet con control remoto; worktrees `love-opus` y `love-sonnet` (puertos 5101/5102), guía `.arq/programadores.md` y arranque con la máquina `tools/sesiones/nosotros.sh` (crontab @reboot, retoman contexto) | — |
 | 2026-12-10 | Regalo para Raquel: 5 tiradas extra trucadas (3 seises → 3 Briskas) en `/Juegos/Regalo`, con aviso al entrar hasta que lo abre y vista previa para Javi | — |
 | 2026-12-10 | «Marrones de casa» (filosofía sin decirlo): boceto estático `Seed/pensar/boceto.html` con el marrón 1 (zapatillas de la suerte), cartas, grupo, el Liante con guion y temario en `Seed/pensar/LEEME.md` | — |
 | 2026-12-09 | Cacas al cubo rehecho a petición de Javier: perros en la azotea, depósitos de 3 por planta que se vacían hacia abajo hasta el cubo y ascensores que no paran (sin escalera); calibrado con el nuevo bot de `tools/cacas` | — |
