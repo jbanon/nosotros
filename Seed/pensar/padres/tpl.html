@@ -1,0 +1,251 @@
+<title>¿Tú qué harías? · Guía de los jueces</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: una columna de cómic (viñetas apiladas) con el papel punteado del juego de fondo; mismo mundo visual que la app. */
+:root {
+  --papel: #fff4e4; --punto: #e9d2b4; --vineta: #ffffff; --tinta: #241a2e; --suave: #6b5d72; --borde: #241a2e;
+  --naranja: #ff6b35; --naranja-t: #b83a0b; --amarillo: #ffd23f; --amarillo-suave: #fff3c4; --lila: #6c4cd6; --lila-t: #5a3cc4; --lila-suave: #efe9ff;
+  --verde: #157a50; --verde-suave: #dff5ea; --rojo-t: #b42323;
+  --f-comic: Bangers, "Fredoka", Impact, sans-serif; --f-texto: Fredoka, Nunito, system-ui, sans-serif;
+  --sombra: 4px 4px 0 var(--borde);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --papel: #1b1524; --punto: #2e2540; --vineta: #261e33; --tinta: #f3ecf8; --suave: #b6a9c2; --borde: #0c0812;
+  --naranja-t: #ff9a6e; --amarillo-suave: #3a3016; --lila-t: #b9a6ff; --lila-suave: #2f2650; --verde: #6fd3a4; --verde-suave: #1d3a2e; --rojo-t: #ff8f8f;
+  --sombra: 4px 4px 0 #000; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --papel: #1b1524; --punto: #2e2540; --vineta: #261e33; --tinta: #f3ecf8; --suave: #b6a9c2; --borde: #0c0812;
+  --naranja-t: #ff9a6e; --amarillo-suave: #3a3016; --lila-t: #b9a6ff; --lila-suave: #2f2650; --verde: #6fd3a4; --verde-suave: #1d3a2e; --rojo-t: #ff8f8f;
+  --sombra: 4px 4px 0 #000; color-scheme: dark; }
+body { background: var(--papel) radial-gradient(var(--punto) 1.2px, transparent 1.3px) 0 0/14px 14px; color: var(--tinta);
+  font-family: var(--f-texto); font-size: 17px; line-height: 1.5; }
+.pag { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 56px; display: grid; gap: 22px; }
+h1, h2, .comic { font-family: var(--f-comic); font-weight: 400; letter-spacing: 1px; text-wrap: balance; }
+h2 { font-size: 30px; line-height: 1; margin: 0 0 10px; color: var(--naranja-t); }
+h3 { margin: 14px 0 4px; font-size: 18px; }
+h4 { margin: 14px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--suave); }
+p { margin: 0 0 10px; max-width: 65ch; }
+.vineta { background: var(--vineta); border: 3px solid var(--borde); border-radius: 18px; box-shadow: var(--sombra); padding: 18px 18px 14px; min-width: 0; }
+
+/* Portada */
+.cartel { position: relative; overflow: hidden; border: 3px solid var(--borde); border-radius: 22px; box-shadow: var(--sombra); color: #fff;
+  background: repeating-conic-gradient(from 0deg at 18% 30%, #ff7a45 0 9deg, #f2602c 9deg 18deg); padding: 22px 18px 18px; }
+.cartel .para { display: inline-block; background: var(--amarillo); color: #241a2e; border: 2.5px solid #241a2e; border-radius: 10px; padding: 2px 10px; font-weight: 700; font-size: 14px; transform: rotate(-3deg); }
+.cartel h1 { margin: 10px 0 0; font-size: clamp(44px, 13vw, 76px); line-height: .9; text-shadow: 3px 3px 0 #241a2e, -1px -1px 0 #241a2e, 1px -1px 0 #241a2e, -1px 1px 0 #241a2e; transform: rotate(-2deg); }
+.cartel h1 span { display: block; color: var(--amarillo); font-size: .62em; margin-left: .6em; }
+.cartel .bocadillo { position: relative; z-index: 1; background: #fff; color: #241a2e; border: 2.5px solid #241a2e; border-radius: 14px; padding: 10px 12px; margin: 16px 110px 0 0; font-size: 16px; transform: rotate(.6deg); max-width: 460px; }
+.cartel .bocadillo b { color: #b83a0b; }
+.cartel img.briska { position: absolute; right: -4px; bottom: -6px; width: 130px; max-width: 32%; }
+@media (max-width: 420px) { .cartel .bocadillo { margin-right: 70px; font-size: 15px; } }
+
+/* Secreto */
+.secreto { background: var(--amarillo-suave); }
+.secreto .sello { display: inline-block; font-family: var(--f-comic); letter-spacing: 1px; font-size: 18px; color: #fff; background: #e23d3d; border: 2.5px solid var(--borde); border-radius: 8px; padding: 0 10px; transform: rotate(-4deg); margin-bottom: 8px; }
+.prohibidas { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.prohibidas li { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: #e23d3d; border: 2px solid var(--borde); border-radius: 999px; padding: 0 10px; font-size: 14px; background: var(--vineta); }
+
+/* Familia */
+.fam { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; margin: 10px 0 4px; }
+.fam figure { margin: 0; text-align: center; }
+.fam img { width: 100%; max-width: 84px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 3px solid var(--borde); background: #fff; }
+.fam figcaption { font-weight: 600; font-size: 14px; line-height: 1.1; }
+.fam small { display: block; color: var(--suave); font-weight: 400; font-size: 12px; }
+
+/* Pasos del marrón */
+.pasos { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; counter-reset: p; }
+.pasos li { display: grid; grid-template-columns: 38px 1fr; gap: 10px; align-items: start; }
+.pasos li::before { counter-increment: p; content: counter(p); font-family: var(--f-comic); font-size: 22px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 2.5px solid var(--borde); background: var(--amarillo); color: #241a2e; }
+.pasos b { display: block; }
+.pasos span { min-width: 0; }
+.pasos small { display: block; color: var(--suave); font-size: 15px; }
+
+/* Calendario */
+.datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 10px 0; }
+.dato { border: 2.5px solid var(--borde); border-radius: 14px; padding: 8px 10px; background: var(--lila-suave); }
+.dato b { display: block; font-family: var(--f-comic); font-size: 30px; letter-spacing: 1px; line-height: 1; color: var(--lila-t); font-variant-numeric: tabular-nums; }
+.dato small { font-size: 14px; color: var(--suave); }
+
+/* Temporadas */
+.temp { background: var(--vineta); border: 3px solid var(--borde); border-radius: 16px; box-shadow: var(--sombra); overflow: hidden; }
+.temp + .temp { margin-top: 12px; }
+.temp summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 12px 14px; }
+.temp summary::-webkit-details-marker { display: none; }
+.temp summary:focus-visible { outline: 3px solid var(--lila); outline-offset: -3px; }
+.tn { font-family: var(--f-comic); font-size: 22px; letter-spacing: 1px; background: var(--naranja); color: #fff; border: 2.5px solid var(--borde); border-radius: 10px; padding: 0 8px; text-shadow: 1px 1px 0 #241a2e; }
+.tt { min-width: 0; } .tt b { display: block; font-size: 17px; line-height: 1.2; } .tt small { display: block; color: var(--suave); font-size: 14px; line-height: 1.25; }
+.tq { font-size: 13px; font-weight: 600; color: var(--lila-t); text-align: right; max-width: 110px; line-height: 1.15; }
+.temp[open] summary { border-bottom: 2.5px dashed var(--punto); }
+.tbody { padding: 4px 14px 14px; }
+.tsub { font-style: italic; color: var(--suave); margin-top: 8px; }
+.mlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mlist li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; }
+.mlist .me { font-size: 20px; line-height: 1.3; } .mlist b { display: block; } .mlist small { display: block; color: var(--suave); font-size: 14.5px; line-height: 1.35; }
+.ficha { margin-top: 14px; border: 2.5px solid var(--borde); border-radius: 12px; background: var(--verde-suave); padding: 10px 12px; }
+.ficha p { margin-bottom: 6px; } .ficha ul { margin: 0; padding-left: 18px; font-size: 14.5px; }
+.disf { margin-top: 10px; border: 2.5px dashed var(--lila); border-radius: 12px; padding: 10px 12px; background: var(--lila-suave); }
+.disf p { margin: 0; } .ep { color: var(--suave); font-size: 14px; }
+.flabel { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: var(--suave); margin-bottom: 4px; }
+
+/* Jueces */
+.jueces-caras { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.jueces-caras img { width: 58px; height: 58px; border-radius: 50%; border: 3px solid var(--borde); object-fit: cover; background: #fff; }
+.jueces-caras img:nth-child(2) { transform: rotate(5deg); margin-left: -16px; }
+.estrellas { display: grid; gap: 6px; margin: 8px 0 10px; padding: 0; list-style: none; }
+.estrellas li { display: grid; grid-template-columns: 76px 1fr; gap: 8px; align-items: baseline; }
+.estrellas .st { font-size: 16px; letter-spacing: 1px; white-space: nowrap; }
+.premio { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0; }
+.premio > div { border: 2.5px solid var(--borde); border-radius: 14px; padding: 10px 12px; background: var(--amarillo-suave); }
+.premio b { display: block; font-size: 17px; }
+.premio small { color: var(--suave); font-size: 14.5px; }
+ul.lista { margin: 6px 0 10px; padding-left: 20px; } ul.lista li { margin-bottom: 4px; }
+
+/* Final */
+.final { background: #241a2e; color: #f6f0fa; border-color: #241a2e; }
+.final h2 { color: var(--amarillo); }
+.final .cita { font-size: 17px; border-left: 4px solid var(--amarillo); padding-left: 12px; margin: 10px 0; }
+.final .cierre { font-family: var(--f-comic); letter-spacing: 1px; font-size: 22px; color: var(--amarillo); line-height: 1.15; }
+.final small { color: #c9bcd6; }
+.firma { text-align: center; color: var(--suave); font-size: 15px; }
+@media (prefers-reduced-motion: no-preference) { .temp summary { transition: background .15s; } .temp summary:hover { background: var(--amarillo-suave); } }
+
+/* Clases */
+.indice { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 4px 12px; }
+.indice a { text-decoration: none; color: var(--tinta); border: 2px solid var(--borde); border-radius: 999px; padding: 2px 10px; font-size: 14px; font-weight: 600; background: var(--vineta); }
+.indice a:focus-visible, .aclase:focus-visible, .volver:focus-visible { outline: 3px solid var(--lila); outline-offset: 2px; }
+.clase { background: var(--vineta); border: 3px solid var(--borde); border-radius: 18px; box-shadow: var(--sombra); padding: 16px 18px 12px; scroll-margin-top: 12px; min-width: 0; }
+.clase + .clase { margin-top: 16px; }
+.clase header { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.clase header small { display: block; color: var(--suave); font-size: 14px; }
+.clase h3 { margin: 0; font-size: 22px; line-height: 1.2; text-wrap: balance; }
+.clase .entrada { font-size: 17.5px; }
+.clase h4 { margin-top: 18px; color: var(--naranja-t); }
+.clase p, .clase li { font-size: 16.5px; }
+.mapa { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); gap: 6px 14px; margin: 6px 0 4px; padding: 10px 12px; border: 2.5px solid var(--borde); border-radius: 12px; background: var(--verde-suave); font-size: 15.5px; }
+.mapa dt { font-weight: 700; } .mapa dd { margin: 0; }
+@media (max-width: 520px) { .mapa { grid-template-columns: minmax(0, 1fr); gap: 0; } .mapa dd { margin-bottom: 8px; } }
+.cena { list-style: none; padding: 0; margin: 4px 0; display: grid; gap: 6px; }
+.cena li { position: relative; padding: 6px 10px 6px 34px; background: var(--amarillo-suave); border-radius: 12px; border: 2px solid var(--borde); }
+.cena li::before { content: "🍽️"; position: absolute; left: 9px; top: 6px; }
+.libros { padding-left: 20px; margin: 4px 0; } .libros li { margin-bottom: 3px; }
+.aclase { display: inline-block; margin-top: 12px; font-weight: 700; color: var(--lila-t); text-decoration: none; border-bottom: 2px solid currentColor; }
+.volver { display: inline-block; color: var(--tinta); text-decoration: none; font-weight: 700; border: 2.5px solid var(--borde); border-radius: 999px; padding: 4px 14px; background: var(--vineta); box-shadow: 2px 2px 0 var(--borde); justify-self: start; }
+</style>
+
+<main class="pag">
+{{VOLVER}}
+
+<header class="cartel">
+  <span class="para">Solo para Javi y Raquel 🤫</span>
+  <h1>¿Tú qué harías? <span>cosas de casa</span></h1>
+  <div class="bocadillo">Parece un juego de los de Juegos. En realidad es un <b>recorrido de filosofía</b> para los cinco, de diciembre a primavera. Ellos no lo saben, y esa es la gracia.</div>
+  <img class="briska" src="{{BRISKA}}" alt="Briska con pajarita, la presentadora del juego">
+</header>
+
+<section class="vineta secreto">
+  <span class="sello">El secreto</span>
+  <h2>Nunca lo llamamos por su nombre</h2>
+  <p>La idea es que piensen como piensan los filósofos sin enterarse de que lo están haciendo. Cada «marrón» es un lío de esta casa: las zapatillas de la suerte de Marcos, 50 euros en el suelo del súper, quién friega siempre, un plátano pegado a la pared. Debajo de cada lío hay una pregunta que la gente lleva miles de años haciéndose.</p>
+  <p>En el juego no aparece ninguna de estas palabras, ni en la app ni en lo que dice la IA. Si te lo preguntan, tampoco:</p>
+  <ul class="prohibidas"><li>curso</li><li>clase</li><li>lección</li><li>estudiar</li><li>examen</li><li>profe</li><li>deberes</li><li>aprender</li><li>nota</li><li>aprobado</li><li>filosofía</li></ul>
+  <p>La palabra «filosofía» y los nombres de los filósofos solo salen al final, cuando terminen las ocho temporadas: <i>«Pensando en el día a día… has aprendido filosofía.»</i></p>
+</section>
+
+<section class="vineta">
+  <h2>Quién juega</h2>
+  <p>Juegan los siete, cada uno a su ritmo y con su propio progreso. Los protagonistas de las historias son la familia: todos la pifian alguna vez y todos la clavan alguna vez (vosotros dos también, y les va a encantar). Briska lo narra todo y Bripulgosa hace tres apariciones estelares.</p>
+  <div class="fam">{{FAM}}</div>
+  <p><b>Vosotros dos lo tenéis todo abierto</b> para curiosearlo y proponer mejoras. La app no lo dice en ningún sitio: los niños solo ven que van marrón a marrón.</p>
+</section>
+
+<section class="vineta">
+  <h2>Cómo es un marrón</h2>
+  <p>Todos los marrones siguen los mismos pasos:</p>
+  <ol class="pasos">
+    <li><span><b>Briska cuenta el lío</b><small>En una caja amarilla, como en un cómic.</small></span></li>
+    <li><span><b>Pillar la frase</b><small>Una escena con bocadillos. Hay que tocar las frases que esconden una trampa o una idea gorda. Cada una que pillan es una carta para su álbum (por ejemplo «La pata de conejo» o «El rebaño»).</small></span></li>
+    <li><span><b>Uno o dos retos</b><small>Una escala («¿cuánto has elegido tú, del 0 al 10?»), una ráfaga de preguntas rápidas o un dilema en el que ninguna opción es la buena. Después del dilema ven qué ha elegido el resto de la familia.</small></span></li>
+    <li><span><b>El grupo de la familia</b><small>Un chat de mentira entre vosotros en el que alguien suelta una trampa. Hay que contestar con la carta adecuada.</small></span></li>
+    <li><span><b>El Liante 🥸</b><small>Una IA que intenta liarles de verdad, con trampas, en una charla corta. Si aguantan sin dejarse liar se llevan cocos. Si se lían, el Liante les dice qué trampa les ha colado.</small></span></li>
+    <li><span><b>Misión de papel y «Lía a los jueces»</b><small>Escriben a mano una respuesta y suben una foto, o escriben un texto corto intentando liaros a vosotros con las trampas que han aprendido. Eso lo juzgáis vosotros dos.</small></span></li>
+  </ol>
+  <p style="margin-top:12px">Al terminar cada temporada se desbloquea su <b>ficha</b>: una tarjeta con la idea general, las claves y lo que han conseguido.</p>
+</section>
+
+<section class="vineta">
+  <h2>El ritmo</h2>
+  <div class="datos">
+    <div class="dato"><b>8</b><small>temporadas, 4 marrones cada una</small></div>
+    <div class="dato"><b>2</b><small>marrones nuevos por semana, desde el lunes 7 de diciembre</small></div>
+    <div class="dato"><b>16</b><small>semanas: acaban hacia finales de marzo</small></div>
+  </div>
+  <p>Antes de abrir los marrones de una semana nueva hay un repaso obligatorio que sale por sorpresa: <b>«🧠 ¿Te acuerdas…?»</b>. Son cinco preguntas al azar de lo que ya han hecho y hay que acertar cuatro. Si no llegan, otra ronda, sin castigo. Así lo de las primeras semanas no se olvida.</p>
+</section>
+
+<section>
+  <h2 style="padding: 0 4px">Las ocho temporadas</h2>
+  <p style="padding: 0 4px">Primero las herramientas para que no se la cuelen, luego qué hay (yo, el mundo), después qué hacer (libertad, el bien, las normas) y al final qué merece la pena (la belleza, lo que llena). Toca cada una para ver sus marrones. Más abajo tenéis la clase de cada una.</p>
+  {{TEMPS}}
+  <p style="padding: 8px 4px 0; font-size: 15px; color: var(--suave)">Además de los ocho disfrazados, hay «colados» sin disfraz que también se revelan al final: {{COLADOS}}.</p>
+</section>
+
+<section id="clases">
+  <h2 style="padding: 0 4px">Las clases, para vosotros</h2>
+  <p style="padding: 0 4px">Lo que hay debajo de cada temporada, para leerlo con calma: quién lo pensó, las ideas, cómo se llaman de verdad las cartas, preguntas para la cena y algún libro si os pica. Aquí sí se dice «filosofía».</p>
+  <nav class="indice">{{INDICE}}</nav>
+  {{CLASES}}
+</section>
+
+<section class="vineta">
+  <div class="jueces-caras"><img src="{{JAVI}}" alt="Javi"><img src="{{RAQUEL}}" alt="Raquel"></div>
+  <h2>Vosotros sois los jueces</h2>
+  <p>Lo que escriben en papel y en «Lía a los jueces» os llega a <b>Juegos › ¿Tú qué harías? › Los jueces</b>. En la tarjeta de Juegos sale «⚖️ N por juzgar» cuando hay algo esperando. Cada uno pone sus estrellas y un comentario; el niño ve las de los dos.</p>
+  <ul class="estrellas">
+    <li><span class="st">⭐</span><span>Se queda corto. Con que uno de los dos le dé ⭐⭐ ya tiene el <b>visto bueno</b>.</span></li>
+    <li><span class="st">⭐⭐</span><span>Bien pensado: visto bueno.</span></li>
+    <li><span class="st">⭐⭐⭐</span><span>Se lo ha currado. Si los dos le dais tres, cuenta como <b>currado de verdad</b>.</span></li>
+  </ul>
+  <h3>Herramientas que tenéis</h3>
+  <ul class="lista">
+    <li><b>🗑️ A la papelera.</b> Si algo es una patata, lo tiráis con un comentario de qué tiene que mejorar. Lo repite sin perder nada.</li>
+    <li><b>🤖 Opinión de la IA.</b> Os propone qué trampas ha usado, cuántas estrellas le daría y un comentario ya escrito que podéis cambiar. Las estrellas las ponéis vosotros y el niño no ve nada de la IA.</li>
+    <li><b>Las charlas con el Liante.</b> Las podéis leer todas. Si en una charla un niño dice algo que preocupa, el Liante la corta con cariño y a Javi le sale un aviso.</li>
+  </ul>
+  <p>Un consejo para los comentarios: primero lo que ha hecho bien y luego una pregunta que le haga pensar más, mejor que corregir. Es un juego y tiene que seguir pareciéndolo.</p>
+</section>
+
+<section class="vineta">
+  <h2>El premio de cada quincena</h2>
+  <p>Cada quincena (del 1 al 15 y del 16 a fin de mes) cada niño puede ganar un premio:</p>
+  <div class="premio">
+    <div><b>💶 Paga o 🏍️ paseo en moto</b><small>A elegir. Hacen falta 2 marrones y un papel con visto bueno en la quincena.</small></div>
+    <div><b>💶 + 🏍️ Las dos cosas</b><small>Si además ese papel lo habéis puntuado los dos con ⭐⭐⭐.</small></div>
+  </div>
+  <p>El niño elige en la app y le sale «pídeselo a Javi». Javi lo marca como canjeado y queda apuntado en su ficha. Vosotros no entráis en el premio.</p>
+</section>
+
+<section class="vineta">
+  <h2>Cómo ayudar</h2>
+  <ul class="lista">
+    <li><b>Jugar por delante.</b> Probad los marrones antes que ellos y apuntad lo que chirríe o lo que mejoraríais.</li>
+    <li><b>Hablarlo en la cena sin nombrarlo.</b> Si sale el tema de las zapatillas de Marcos o del billete del súper, que la conversación siga sola. Una pregunta tipo «¿y tú qué harías?» vale más que una respuesta.</li>
+    <li><b>Guardar el secreto.</b> Ni «filosofía» ni nombres de filósofos hasta el final.</li>
+  </ul>
+  <h3>Cosas que tenéis que decidir</h3>
+  <ul class="lista">
+    <li>Entre los ocho disfrazados hay siete hombres y una mujer. ¿Lo equilibramos?</li>
+    <li>En la última temporada Briska cuenta que se prepara para ser perra guía y que algún día se irá. ¿Os parece bien cómo está contado?</li>
+    <li>¿La duración de cada marrón os parece bien o se hace largo?</li>
+  </ul>
+</section>
+
+<section class="vineta final">
+  <h2>Y al final, esto</h2>
+  <p><small>Cuando terminen las ocho temporadas, los disfrazados se quitan el disfraz y aparece este texto:</small></p>
+  <p class="cita">{{FINAL}}</p>
+  <p class="cierre">{{CIERRE}}</p>
+</section>
+
+<p class="firma">Hecho en casa para la casa · diciembre de 2026</p>
+</main>

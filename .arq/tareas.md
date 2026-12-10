@@ -68,6 +68,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-10 | Marrones: guía de los jueces con una clase por temporada (filósofos, ideas, nombre real de las cartas, preguntas para la cena, libros) en `/Juegos/Marrones/Guia`, solo Javi y Raquel (niños → portada). Fuente en `Seed/pensar/padres/` | — |
 | 2026-12-10 | Briska rascándose ya no cruza en Juegos › Marrones («¿Tú qué harías?»): ahí se lee y se piensa (`briska-rasca.js`, por ruta) | — |
 | 2026-12-10 | Marrones · Jueces: «🤖 Pedir opinión a la IA» en cada entrega (rol `Seed/pensar/juez.md`, `MarronesJuezIA`). Trampas detectadas con su frase, ⭐ propuestas y motivo para el juez; el comentario para el niño se precarga, editable. Escritos ≈ 3,5–8 s; papeles con foto ≈ 7 s (la transcribe), leyendo en una carpeta aislada con solo la copia de la foto. Caché por entrega en Config, «otra opinión», 30 al día por juez; si el comentario lleva palabra de colegio, otra vuelta | 1cfe2a8 |
 | 2026-12-10 | Marrones: los jueces pueden tirar un papel o escrito «🗑️ A la papelera» (comentario obligatorio, con confirmación; basta un juez, nadie tira lo suyo). Se borran la foto/texto y los votos; el niño ve quién y por qué en la pantalla final, con el formulario otra vez activo, y «🗑️ a repetir» en la portada. Al reenviarlo vuelve a «por juzgar» y cuenta para la quincena del reenvío. Sin castigo | — |

@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>¿Tú qué harías? · Guía de los jueces</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: una columna de cómic (viñetas apiladas) con el papel punteado del juego de fondo; mismo mundo visual que la app. */
+:root {
+  --papel: #fff4e4; --punto: #e9d2b4; --vineta: #ffffff; --tinta: #241a2e; --suave: #6b5d72; --borde: #241a2e;
+  --naranja: #ff6b35; --naranja-t: #b83a0b; --amarillo: #ffd23f; --amarillo-suave: #fff3c4; --lila: #6c4cd6; --lila-t: #5a3cc4; --lila-suave: #efe9ff;
+  --verde: #157a50; --verde-suave: #dff5ea; --rojo-t: #b42323;
+  --f-comic: Bangers, "Fredoka", Impact, sans-serif; --f-texto: Fredoka, Nunito, system-ui, sans-serif;
+  --sombra: 4px 4px 0 var(--borde);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --papel: #1b1524; --punto: #2e2540; --vineta: #261e33; --tinta: #f3ecf8; --suave: #b6a9c2; --borde: #0c0812;
+  --naranja-t: #ff9a6e; --amarillo-suave: #3a3016; --lila-t: #b9a6ff; --lila-suave: #2f2650; --verde: #6fd3a4; --verde-suave: #1d3a2e; --rojo-t: #ff8f8f;
+  --sombra: 4px 4px 0 #000; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --papel: #1b1524; --punto: #2e2540; --vineta: #261e33; --tinta: #f3ecf8; --suave: #b6a9c2; --borde: #0c0812;
+  --naranja-t: #ff9a6e; --amarillo-suave: #3a3016; --lila-t: #b9a6ff; --lila-suave: #2f2650; --verde: #6fd3a4; --verde-suave: #1d3a2e; --rojo-t: #ff8f8f;
+  --sombra: 4px 4px 0 #000; color-scheme: dark; }
+body { background: var(--papel) radial-gradient(var(--punto) 1.2px, transparent 1.3px) 0 0/14px 14px; color: var(--tinta);
+  font-family: var(--f-texto); font-size: 17px; line-height: 1.5; }
+.pag { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 56px; display: grid; gap: 22px; }
+h1, h2, .comic { font-family: var(--f-comic); font-weight: 400; letter-spacing: 1px; text-wrap: balance; }
+h2 { font-size: 30px; line-height: 1; margin: 0 0 10px; color: var(--naranja-t); }
+h3 { margin: 14px 0 4px; font-size: 18px; }
+h4 { margin: 14px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--suave); }
+p { margin: 0 0 10px; max-width: 65ch; }
+.vineta { background: var(--vineta); border: 3px solid var(--borde); border-radius: 18px; box-shadow: var(--sombra); padding: 18px 18px 14px; min-width: 0; }
+
+/* Portada */
+.cartel { position: relative; overflow: hidden; border: 3px solid var(--borde); border-radius: 22px; box-shadow: var(--sombra); color: #fff;
+  background: repeating-conic-gradient(from 0deg at 18% 30%, #ff7a45 0 9deg, #f2602c 9deg 18deg); padding: 22px 18px 18px; }
+.cartel .para { display: inline-block; background: var(--amarillo); color: #241a2e; border: 2.5px solid #241a2e; border-radius: 10px; padding: 2px 10px; font-weight: 700; font-size: 14px; transform: rotate(-3deg); }
+.cartel h1 { margin: 10px 0 0; font-size: clamp(44px, 13vw, 76px); line-height: .9; text-shadow: 3px 3px 0 #241a2e, -1px -1px 0 #241a2e, 1px -1px 0 #241a2e, -1px 1px 0 #241a2e; transform: rotate(-2deg); }
+.cartel h1 span { display: block; color: var(--amarillo); font-size: .62em; margin-left: .6em; }
+.cartel .bocadillo { position: relative; z-index: 1; background: #fff; color: #241a2e; border: 2.5px solid #241a2e; border-radius: 14px; padding: 10px 12px; margin: 16px 110px 0 0; font-size: 16px; transform: rotate(.6deg); max-width: 460px; }
+.cartel .bocadillo b { color: #b83a0b; }
+.cartel img.briska { position: absolute; right: -4px; bottom: -6px; width: 130px; max-width: 32%; }
+@media (max-width: 420px) { .cartel .bocadillo { margin-right: 70px; font-size: 15px; } }
+
+/* Secreto */
+.secreto { background: var(--amarillo-suave); }
+.secreto .sello { display: inline-block; font-family: var(--f-comic); letter-spacing: 1px; font-size: 18px; color: #fff; background: #e23d3d; border: 2.5px solid var(--borde); border-radius: 8px; padding: 0 10px; transform: rotate(-4deg); margin-bottom: 8px; }
+.prohibidas { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.prohibidas li { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: #e23d3d; border: 2px solid var(--borde); border-radius: 999px; padding: 0 10px; font-size: 14px; background: var(--vineta); }
+
+/* Familia */
+.fam { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; margin: 10px 0 4px; }
+.fam figure { margin: 0; text-align: center; }
+.fam img { width: 100%; max-width: 84px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 3px solid var(--borde); background: #fff; }
+.fam figcaption { font-weight: 600; font-size: 14px; line-height: 1.1; }
+.fam small { display: block; color: var(--suave); font-weight: 400; font-size: 12px; }
+
+/* Pasos del marrón */
+.pasos { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; counter-reset: p; }
+.pasos li { display: grid; grid-template-columns: 38px 1fr; gap: 10px; align-items: start; }
+.pasos li::before { counter-increment: p; content: counter(p); font-family: var(--f-comic); font-size: 22px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 2.5px solid var(--borde); background: var(--amarillo); color: #241a2e; }
+.pasos b { display: block; }
+.pasos span { min-width: 0; }
+.pasos small { display: block; color: var(--suave); font-size: 15px; }
+
+/* Calendario */
+.datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 10px 0; }
+.dato { border: 2.5px solid var(--borde); border-radius: 14px; padding: 8px 10px; background: var(--lila-suave); }
+.dato b { display: block; font-family: var(--f-comic); font-size: 30px; letter-spacing: 1px; line-height: 1; color: var(--lila-t); font-variant-numeric: tabular-nums; }
+.dato small { font-size: 14px; color: var(--suave); }
+
+/* Temporadas */
+.temp { background: var(--vineta); border: 3px solid var(--borde); border-radius: 16px; box-shadow: var(--sombra); overflow: hidden; }
+.temp + .temp { margin-top: 12px; }
+.temp summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 12px 14px; }
+.temp summary::-webkit-details-marker { display: none; }
+.temp summary:focus-visible { outline: 3px solid var(--lila); outline-offset: -3px; }
+.tn { font-family: var(--f-comic); font-size: 22px; letter-spacing: 1px; background: var(--naranja); color: #fff; border: 2.5px solid var(--borde); border-radius: 10px; padding: 0 8px; text-shadow: 1px 1px 0 #241a2e; }
+.tt { min-width: 0; } .tt b { display: block; font-size: 17px; line-height: 1.2; } .tt small { display: block; color: var(--suave); font-size: 14px; line-height: 1.25; }
+.tq { font-size: 13px; font-weight: 600; color: var(--lila-t); text-align: right; max-width: 110px; line-height: 1.15; }
+.temp[open] summary { border-bottom: 2.5px dashed var(--punto); }
+.tbody { padding: 4px 14px 14px; }
+.tsub { font-style: italic; color: var(--suave); margin-top: 8px; }
+.mlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mlist li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; }
+.mlist .me { font-size: 20px; line-height: 1.3; } .mlist b { display: block; } .mlist small { display: block; color: var(--suave); font-size: 14.5px; line-height: 1.35; }
+.ficha { margin-top: 14px; border: 2.5px solid var(--borde); border-radius: 12px; background: var(--verde-suave); padding: 10px 12px; }
+.ficha p { margin-bottom: 6px; } .ficha ul { margin: 0; padding-left: 18px; font-size: 14.5px; }
+.disf { margin-top: 10px; border: 2.5px dashed var(--lila); border-radius: 12px; padding: 10px 12px; background: var(--lila-suave); }
+.disf p { margin: 0; } .ep { color: var(--suave); font-size: 14px; }
+.flabel { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: var(--suave); margin-bottom: 4px; }
+
+/* Jueces */
+.jueces-caras { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.jueces-caras img { width: 58px; height: 58px; border-radius: 50%; border: 3px solid var(--borde); object-fit: cover; background: #fff; }
+.jueces-caras img:nth-child(2) { transform: rotate(5deg); margin-left: -16px; }
+.estrellas { display: grid; gap: 6px; margin: 8px 0 10px; padding: 0; list-style: none; }
+.estrellas li { display: grid; grid-template-columns: 76px 1fr; gap: 8px; align-items: baseline; }
+.estrellas .st { font-size: 16px; letter-spacing: 1px; white-space: nowrap; }
+.premio { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0; }
+.premio > div { border: 2.5px solid var(--borde); border-radius: 14px; padding: 10px 12px; background: var(--amarillo-suave); }
+.premio b { display: block; font-size: 17px; }
+.premio small { color: var(--suave); font-size: 14.5px; }
+ul.lista { margin: 6px 0 10px; padding-left: 20px; } ul.lista li { margin-bottom: 4px; }
+
+/* Final */
+.final { background: #241a2e; color: #f6f0fa; border-color: #241a2e; }
+.final h2 { color: var(--amarillo); }
+.final .cita { font-size: 17px; border-left: 4px solid var(--amarillo); padding-left: 12px; margin: 10px 0; }
+.final .cierre { font-family: var(--f-comic); letter-spacing: 1px; font-size: 22px; color: var(--amarillo); line-height: 1.15; }
+.final small { color: #c9bcd6; }
+.firma { text-align: center; color: var(--suave); font-size: 15px; }
+@media (prefers-reduced-motion: no-preference) { .temp summary { transition: background .15s; } .temp summary:hover { background: var(--amarillo-suave); } }
+
+/* Clases */
+.indice { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 4px 12px; }
+.indice a { text-decoration: none; color: var(--tinta); border: 2px solid var(--borde); border-radius: 999px; padding: 2px 10px; font-size: 14px; font-weight: 600; background: var(--vineta); }
+.indice a:focus-visible, .aclase:focus-visible, .volver:focus-visible { outline: 3px solid var(--lila); outline-offset: 2px; }
+.clase { background: var(--vineta); border: 3px solid var(--borde); border-radius: 18px; box-shadow: var(--sombra); padding: 16px 18px 12px; scroll-margin-top: 12px; min-width: 0; }
+.clase + .clase { margin-top: 16px; }
+.clase header { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.clase header small { display: block; color: var(--suave); font-size: 14px; }
+.clase h3 { margin: 0; font-size: 22px; line-height: 1.2; text-wrap: balance; }
+.clase .entrada { font-size: 17.5px; }
+.clase h4 { margin-top: 18px; color: var(--naranja-t); }
+.clase p, .clase li { font-size: 16.5px; }
+.mapa { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); gap: 6px 14px; margin: 6px 0 4px; padding: 10px 12px; border: 2.5px solid var(--borde); border-radius: 12px; background: var(--verde-suave); font-size: 15.5px; }
+.mapa dt { font-weight: 700; } .mapa dd { margin: 0; }
+@media (max-width: 520px) { .mapa { grid-template-columns: minmax(0, 1fr); gap: 0; } .mapa dd { margin-bottom: 8px; } }
+.cena { list-style: none; padding: 0; margin: 4px 0; display: grid; gap: 6px; }
+.cena li { position: relative; padding: 6px 10px 6px 34px; background: var(--amarillo-suave); border-radius: 12px; border: 2px solid var(--borde); }
+.cena li::before { content: "🍽️"; position: absolute; left: 9px; top: 6px; }
+.libros { padding-left: 20px; margin: 4px 0; } .libros li { margin-bottom: 3px; }
+.aclase { display: inline-block; margin-top: 12px; font-weight: 700; color: var(--lila-t); text-decoration: none; border-bottom: 2px solid currentColor; }
+.volver { display: inline-block; color: var(--tinta); text-decoration: none; font-weight: 700; border: 2.5px solid var(--borde); border-radius: 999px; padding: 4px 14px; background: var(--vineta); box-shadow: 2px 2px 0 var(--borde); justify-self: start; }
+</style>
+
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}*{box-sizing:border-box}</style>
+</head>
+<body>
+<main class="pag">
+<a class="volver" href="/Juegos/Marrones/Jueces">← Volver a los jueces</a>
+
+<header class="cartel">
+  <span class="para">Solo para Javi y Raquel 🤫</span>
+  <h1>¿Tú qué harías? <span>cosas de casa</span></h1>
+  <div class="bocadillo">Parece un juego de los de Juegos. En realidad es un <b>recorrido de filosofía</b> para los cinco, de diciembre a primavera. Ellos no lo saben, y esa es la gracia.</div>
+  <img class="briska" src="/img/briska/presentadora.webp" alt="Briska con pajarita, la presentadora del juego">
+</header>
+
+<section class="vineta secreto">
+  <span class="sello">El secreto</span>
+  <h2>Nunca lo llamamos por su nombre</h2>
+  <p>La idea es que piensen como piensan los filósofos sin enterarse de que lo están haciendo. Cada «marrón» es un lío de esta casa: las zapatillas de la suerte de Marcos, 50 euros en el suelo del súper, quién friega siempre, un plátano pegado a la pared. Debajo de cada lío hay una pregunta que la gente lleva miles de años haciéndose.</p>
+  <p>En el juego no aparece ninguna de estas palabras, ni en la app ni en lo que dice la IA. Si te lo preguntan, tampoco:</p>
+  <ul class="prohibidas"><li>curso</li><li>clase</li><li>lección</li><li>estudiar</li><li>examen</li><li>profe</li><li>deberes</li><li>aprender</li><li>nota</li><li>aprobado</li><li>filosofía</li></ul>
+  <p>La palabra «filosofía» y los nombres de los filósofos solo salen al final, cuando terminen las ocho temporadas: <i>«Pensando en el día a día… has aprendido filosofía.»</i></p>
+</section>
+
+<section class="vineta">
+  <h2>Quién juega</h2>
+  <p>Juegan los siete, cada uno a su ritmo y con su propio progreso. Los protagonistas de las historias son la familia: todos la pifian alguna vez y todos la clavan alguna vez (vosotros dos también, y les va a encantar). Briska lo narra todo y Bripulgosa hace tres apariciones estelares.</p>
+  <div class="fam"><figure><img src="/Juegos/Marrones/Cara/naia" alt="Naia"><figcaption>Naia<small>14</small></figcaption></figure><figure><img src="/Juegos/Marrones/Cara/marcos" alt="Marcos"><figcaption>Marcos<small>14</small></figcaption></figure><figure><img src="/Juegos/Marrones/Cara/elsa" alt="Elsa"><figcaption>Elsa<small>12</small></figcaption></figure><figure><img src="/Juegos/Marrones/Cara/miranda" alt="Miranda"><figcaption>Miranda<small>12</small></figcaption></figure><figure><img src="/Juegos/Marrones/Cara/aroa" alt="Aroa"><figcaption>Aroa<small>10</small></figcaption></figure></div>
+  <p><b>Vosotros dos lo tenéis todo abierto</b> para curiosearlo y proponer mejoras. La app no lo dice en ningún sitio: los niños solo ven que van marrón a marrón.</p>
+</section>
+
+<section class="vineta">
+  <h2>Cómo es un marrón</h2>
+  <p>Todos los marrones siguen los mismos pasos:</p>
+  <ol class="pasos">
+    <li><span><b>Briska cuenta el lío</b><small>En una caja amarilla, como en un cómic.</small></span></li>
+    <li><span><b>Pillar la frase</b><small>Una escena con bocadillos. Hay que tocar las frases que esconden una trampa o una idea gorda. Cada una que pillan es una carta para su álbum (por ejemplo «La pata de conejo» o «El rebaño»).</small></span></li>
+    <li><span><b>Uno o dos retos</b><small>Una escala («¿cuánto has elegido tú, del 0 al 10?»), una ráfaga de preguntas rápidas o un dilema en el que ninguna opción es la buena. Después del dilema ven qué ha elegido el resto de la familia.</small></span></li>
+    <li><span><b>El grupo de la familia</b><small>Un chat de mentira entre vosotros en el que alguien suelta una trampa. Hay que contestar con la carta adecuada.</small></span></li>
+    <li><span><b>El Liante 🥸</b><small>Una IA que intenta liarles de verdad, con trampas, en una charla corta. Si aguantan sin dejarse liar se llevan cocos. Si se lían, el Liante les dice qué trampa les ha colado.</small></span></li>
+    <li><span><b>Misión de papel y «Lía a los jueces»</b><small>Escriben a mano una respuesta y suben una foto, o escriben un texto corto intentando liaros a vosotros con las trampas que han aprendido. Eso lo juzgáis vosotros dos.</small></span></li>
+  </ol>
+  <p style="margin-top:12px">Al terminar cada temporada se desbloquea su <b>ficha</b>: una tarjeta con la idea general, las claves y lo que han conseguido.</p>
+</section>
+
+<section class="vineta">
+  <h2>El ritmo</h2>
+  <div class="datos">
+    <div class="dato"><b>8</b><small>temporadas, 4 marrones cada una</small></div>
+    <div class="dato"><b>2</b><small>marrones nuevos por semana, desde el lunes 7 de diciembre</small></div>
+    <div class="dato"><b>16</b><small>semanas: acaban hacia finales de marzo</small></div>
+  </div>
+  <p>Antes de abrir los marrones de una semana nueva hay un repaso obligatorio que sale por sorpresa: <b>«🧠 ¿Te acuerdas…?»</b>. Son cinco preguntas al azar de lo que ya han hecho y hay que acertar cuatro. Si no llegan, otra ronda, sin castigo. Así lo de las primeras semanas no se olvida.</p>
+</section>
+
+<section>
+  <h2 style="padding: 0 4px">Las ocho temporadas</h2>
+  <p style="padding: 0 4px">Primero las herramientas para que no se la cuelen, luego qué hay (yo, el mundo), después qué hacer (libertad, el bien, las normas) y al final qué merece la pena (la belleza, lo que llena). Toca cada una para ver sus marrones. Más abajo tenéis la clase de cada una.</p>
+  
+<details class="temp" open>
+  <summary><span class="tn">T1</span><span class="tt"><b>🕵️ Que no te la cuelen</b><small>¿Qué es pensar bien?</small></span><span class="tq">Sócrates</span></summary>
+  <div class="tbody">
+    <p class="tsub">Por qué nos convencen cosas que son mentira</p>
+    <h4>Los cuatro marrones</h4>
+    <ul class="mlist"><li><span class="me">👟</span><span><b>Las zapatillas de la suerte</b><small>Marcos tiene partido y no encuentra LAS zapatillas. Lo que viene después huele peor que ellas.</small></span></li><li><span class="me">📱</span><span><b>El experto del móvil</b><small>Un tío con bata blanca y dos millones de seguidores sabe cómo te crece el pelo tres centímetros en una semana.</small></span></li><li><span class="me">🧦</span><span><b>La excusa imbatible</b><small>Hay una sartén con restos de algo en la cocina. Javi y Raquel tienen cada uno una teoría. Ninguna es sobre la sartén.</small></span></li><li><span class="me">🛩️</span><span><b>El piloto automático</b><small>Un acertijo que todos fallan, una sudadera «rebajada» y un avión que no se cae. Hoy las trampas las hace tu propio cerebro.</small></span></li></ul>
+    <div class="ficha"><span class="flabel">Ficha que se llevan al acabar</span><p>Que algo suene bien, lo diga mucha gente o lo diga alguien muy seguro no lo hace verdad. Antes de tragártelo, pregunta: ¿esto es una razón o un truco?</p><ul><li>🍀 Después no es lo mismo que por eso</li><li>🙈 Las que no te dan la razón también cuentan</li><li>🥊 Ataca a la idea, no a la persona</li><li>🐑 Mucha gente no es lo mismo que verdad</li><li>🛩️ Cuando hay prisa, dinero o enfado: apaga el piloto</li></ul></div>
+    <div class="disf"><span class="flabel">El disfrazado</span><p><b>«El pesado de la plaza»</b> es <b>Sócrates</b> <span class="ep">(Atenas, hace unos 2.400 años)</span>. Sale de pasada en las conversaciones; nunca se dice quién es hasta el final.</p></div>
+    <a class="aclase" href="#clase-1">📖 Leer la clase de esta temporada</a>
+  </div>
+</details>
+<details class="temp">
+  <summary><span class="tn">T2</span><span class="tt"><b>🚲 ¿Sigo siendo yo?</b><small>¿Qué me hace ser yo si todo cambia?</small></span><span class="tq">Heráclito</span></summary>
+  <div class="tbody">
+    <p class="tsub">Si cambias de cuerpo, de ideas y de amigos, ¿quién queda?</p>
+    <h4>Los cuatro marrones</h4>
+    <ul class="mlist"><li><span class="me">🚲</span><span><b>La bici de Marcos</b><small>A la bici de Marcos le han cambiado todas las piezas en un año. Elsa ha guardado las viejas. Ahora hay dos bicis y una pregunta.</small></span></li><li><span class="me">📸</span><span><b>La foto de los cinco años</b><small>Raquel encuentra una caja de fotos. Aroa con dos años no se acuerda de nada. Naia con cinco odiaba las guitarras. ¿Son ellas?</small></span></li><li><span class="me">🔄</span><span><b>El cambio de cuerpo</b><small>Si mañana te despiertas en el cuerpo de tu hermana, ¿quién va a entrenar y quién va al ensayo? Y Briska tiene un chip con un número.</small></span></li><li><span class="me">📖</span><span><b>El cuento que te cuentas</b><small>Marcos es «el del basket», Elsa «la rápida». Naia escribe una canción sobre sí misma y se da cuenta de que la letra manda.</small></span></li></ul>
+    <div class="ficha"><span class="flabel">Ficha que se llevan al acabar</span><p>Cambias de piezas, de gustos y de talla y sigues siendo tú. Lo que te hace tú no es una pieza ni un cromo: es el hilo que las va juntando. Y la próxima puntada la das tú.</p><ul><li>🌊 El agua se va toda y el río sigue</li><li>🧩 Una cosa es más que sus piezas: es su historia</li><li>🧵 La memoria cose, pero no lo cose todo</li><li>🃏 Eres un álbum, no un cromo</li><li>🌅 También eres lo que estás a punto de ser</li></ul></div>
+    <div class="disf"><span class="flabel">El disfrazado</span><p><b>«El del río»</b> es <b>Heráclito</b> <span class="ep">(Éfeso (hoy Turquía), hace unos 2.500 años)</span>. Sale de pasada en las conversaciones; nunca se dice quién es hasta el final.</p></div>
+    <a class="aclase" href="#clase-2">📖 Leer la clase de esta temporada</a>
+  </div>
+</details>
+<details class="temp">
+  <summary><span class="tn">T3</span><span class="tt"><b>💤 ¿Y si nada es real?</b><small>¿Qué sé de verdad y qué solo creo?</small></span><span class="tq">René Descartes</span></summary>
+  <div class="tbody">
+    <p class="tsub">Cómo sabes que no estás soñando (y qué sabes de verdad)</p>
+    <h4>Los cuatro marrones</h4>
+    <ul class="mlist"><li><span class="me">💤</span><span><b>Naia se despierta dos veces</b><small>Naia sueña que se despierta, baja a desayunar y Briska le habla. Luego se despierta otra vez. ¿Y ahora?</small></span></li><li><span class="me">🥤</span><span><b>El palo doblado</b><small>La pajita de Aroa se dobla en el vaso. El filtro de Miranda le cambia la cara. Y un perro que dice «mamá» en un vídeo.</small></span></li><li><span class="me">🕯️</span><span><b>La tele de la cueva</b><small>Un fin de semana de lluvia, sombras en la pared, una vida de influencer y una pareja que se conoció sin verse la cara.</small></span></li><li><span class="me">🧾</span><span><b>¿Lo sabes o lo crees?</b><small>Marcos «sabe» a qué hora es el partido. Javi «sabe» el camino sin GPS. A Raquel le duele la rodilla y «sabe» que va a llover. Solo uno de ellos lo sabe de verdad.</small></span></li></ul>
+    <div class="ficha"><span class="flabel">Ficha que se llevan al acabar</span><p>No puedes demostrar al cien por cien que no estás soñando, y no pasa nada. Lo que sí puedes es distinguir lo que sabes de lo que crees: saber es creer algo verdadero y, además, poder enseñar el recibo.</p><ul><li>🤏 El pellizco no sirve: todo lo que pruebas desde dentro está dentro</li><li>💡 Algo hay seguro: alguien está pensando esto</li><li>🤝 Lo real aguanta: desde otro lado, tocado, mirado por otros</li><li>🕯️ Lo que te enseñan no es todo lo que hay</li><li>🧾 Saber es creer con recibo</li></ul></div>
+    <div class="disf"><span class="flabel">El disfrazado</span><p><b>«El que dudaba hasta de su sombra»</b> es <b>René Descartes</b> <span class="ep">(Francia y Holanda, siglo XVII (hace unos 400 años))</span>. Sale de pasada en las conversaciones; nunca se dice quién es hasta el final.</p></div>
+    <a class="aclase" href="#clase-3">📖 Leer la clase de esta temporada</a>
+  </div>
+</details>
+<details class="temp">
+  <summary><span class="tn">T4</span><span class="tt"><b>🤖 ¿Quién decide por ti?</b><small>¿Soy libre o me empujan?</small></span><span class="tq">Jean-Paul Sartre</span></summary>
+  <div class="tbody">
+    <p class="tsub">El algoritmo, la pandilla, tus tripas… ¿y tú dónde estás?</p>
+    <h4>Los cuatro marrones</h4>
+    <ul class="mlist"><li><span class="me">📲</span><span><b>El vídeo que ya sabías que ibas a ver</b><small>Miranda dice que ella ve lo que quiere. Su móvil sabía lo que iba a ver antes que ella. Marcos recibe un regalo del juego justo a la hora de cenar.</small></span></li><li><span class="me">🎉</span><span><b>Todo el mundo va</b><small>Las amigas de Naia van todas a una fiesta que a ella no le apetece nada. Si no va, el lunes no entenderá ni una broma.</small></span></li><li><span class="me">🧬</span><span><b>Es que yo soy así</b><small>Marcos pierde y patea una silla: «tengo mucho carácter». Javi dice que es genético. Raquel no puede con el chocolate. Nadie en esta casa ha elegido nada, por lo visto.</small></span></li><li><span class="me">🍰</span><span><b>El plan de la tarta</b><small>Raquel esconde el chocolate de sí misma. Marcos pone un temporizador al juego. Elsa madruga odiando madrugar. ¿Quién es más libre: el que hace lo que le apetece o el que se ata?</small></span></li></ul>
+    <div class="ficha"><span class="flabel">Ficha que se llevan al acabar</span><p>El algoritmo, la pandilla y el hambre de tarta empujan. Pero empujar no es decidir. Entre el empujón y lo que haces hay un hueco diminuto: ahí vives tú. Y cada vez que lo usas, se hace más grande.</p><ul><li>⏸️ Entre el empujón y lo que haces hay un hueco: ahí estás tú</li><li>▶️ No elegir también es elegir (que elijan otros)</li><li>🧬 El ADN cuenta el empujón, no la caída</li><li>💪 La libertad es un músculo: cada vez cuesta menos</li><li>⛵ Atarte cuando estás fuerte es libertad por adelantado</li></ul></div>
+    <div class="disf"><span class="flabel">El disfrazado</span><p><b>«El del café»</b> es <b>Jean-Paul Sartre</b> <span class="ep">(París, siglo XX (hace unos 80 años))</span>. Sale de pasada en las conversaciones; nunca se dice quién es hasta el final.</p></div>
+    <a class="aclase" href="#clase-4">📖 Leer la clase de esta temporada</a>
+  </div>
+</details>
+<details class="temp">
+  <summary><span class="tn">T5</span><span class="tt"><b>💸 ¿Tú qué harías?</b><small>¿Qué está bien: la intención, el resultado o la regla?</small></span><span class="tq">Philippa Foot</span></summary>
+  <div class="tbody">
+    <p class="tsub">Intención, resultado o regla: cuando las tres discuten</p>
+    <h4>Los cuatro marrones</h4>
+    <ul class="mlist"><li><span class="me">💸</span><span><b>50 euros en el suelo del súper</b><small>Elsa encuentra un billete de 50 en el pasillo de los yogures. Nadie mira. Cinco hermanos, cinco teorías y un carro de la compra.</small></span></li><li><span class="me">🛒</span><span><b>El carrito sin frenos</b><small>Un carro lleno de latas se suelta en la rampa del parking. Va hacia cinco personas. Puedes desviarlo hacia una. Luego la cosa se pone peor.</small></span></li><li><span class="me">🎂</span><span><b>La mentira piadosa</b><small>Raquel ha hecho una tarta horrible y pregunta si está buena. Naia tiene una canción nueva. Aroa, un dibujo. Y un desconocido pregunta por Briska.</small></span></li><li><span class="me">🫱</span><span><b>La promesa y el partido</b><small>Marcos prometió ir al festival de baile de Aroa. Han puesto la final del equipo el mismo día. Javi prometió una casita en el campo hace quince años.</small></span></li></ul>
+    <div class="ficha"><span class="flabel">Ficha que se llevan al acabar</span><p>No hay una báscula mágica que diga qué está bien. Pero hay tres preguntas que ayudan: ¿qué querías?, ¿qué pasó?, ¿y si todos hicieran lo mismo? Cuando las tres discuten, ahí empieza lo difícil. Y ahí es donde se ve quién eres.</p><ul><li>🌍 ¿Y si todos hicieran lo mismo?</li><li>👵 El dinero (y el daño) siempre es de alguien: ponle cara</li><li>✋ Desviar no es empujar: nadie es una herramienta</li><li>🌉 Las mentiras pequeñas rompen tu palabra, no al otro</li><li>🫱 Una promesa es promesa justo cuando cuesta</li></ul></div>
+    <div class="disf"><span class="flabel">El disfrazado</span><p><b>«La del tranvía»</b> es <b>Philippa Foot</b> <span class="ep">(Inglaterra, siglo XX (murió en 2010))</span>. Sale de pasada en las conversaciones; nunca se dice quién es hasta el final.</p></div>
+    <a class="aclase" href="#clase-5">📖 Leer la clase de esta temporada</a>
+  </div>
+</details>
+<details class="temp">
+  <summary><span class="tn">T6</span><span class="tt"><b>🧽 Las normas de casa</b><small>¿Para qué sirven las normas si parecen injustas?</small></span><span class="tq">John Rawls</span></summary>
+  <div class="tbody">
+    <p class="tsub">Para qué sirven las normas si a veces parecen injustas</p>
+    <h4>Los cuatro marrones</h4>
+    <ul class="mlist"><li><span class="me">🧽</span><span><b>¿Por qué friega siempre el mismo?</b><small>Marcos dice que él hace más. Elsa, que ella también. Aroa no llega al armario de arriba. Hay que repartir y nadie quiere cortar la tarta.</small></span></li><li><span class="me">🏴‍☠️</span><span><b>Un fin de semana sin normas</b><small>Javi y Raquel proponen un sábado sin ninguna norma. A las once de la mañana, Marcos manda. A las doce, nadie come. A la una, se hace un trato.</small></span></li><li><span class="me">📵</span><span><b>La norma injusta</b><small>Móviles en la caja a las nueve, para todos: Naia (14) y Aroa (10) igual. Naia dice que es injusta. Javi, el que la puso, se la salta en la cena.</small></span></li><li><span class="me">🧊</span><span><b>La nevera de todos</b><small>El último yogur ha desaparecido. También el agua caliente y el wifi a las diez. Miranda confiesa. ¿Y ahora qué: castigo, perdón o las dos cosas?</small></span></li></ul>
+    <div class="ficha"><span class="flabel">Ficha que se llevan al acabar</span><p>Una norma es justa si la firmarías sin saber si te toca ser el grande, el pequeño o el que friega. Y las normas no son cadenas: son el trato que hace posible vivir siete (más una) sin matarse. Algunas, además, son alas.</p><ul><li>🧣 La norma buena es la que firmarías con la venda puesta</li><li>🦁 Sin normas no hay libertad: hay un león</li><li>👑 El que la pone también la cumple</li><li>📢 Protestar por dentro: cumplir mientras la cambias a la cara</li><li>🦮 Hay normas que son cadenas y normas que son alas</li></ul></div>
+    <div class="disf"><span class="flabel">El disfrazado</span><p><b>«El de la venda»</b> es <b>John Rawls</b> <span class="ep">(Estados Unidos, siglo XX (murió en 2002))</span>. Sale de pasada en las conversaciones; nunca se dice quién es hasta el final.</p></div>
+    <a class="aclase" href="#clase-6">📖 Leer la clase de esta temporada</a>
+  </div>
+</details>
+<details class="temp">
+  <summary><span class="tn">T7</span><span class="tt"><b>🍌 ¿Eso es arte?</b><small>¿Arte es lo bonito o lo que te mueve?</small></span><span class="tq">Arthur Danto</span></summary>
+  <div class="tbody">
+    <p class="tsub">¿El arte tiene que ser bonito o tiene que hacerte algo?</p>
+    <h4>Los cuatro marrones</h4>
+    <ul class="mlist"><li><span class="me">🍌</span><span><b>El plátano de la pared</b><small>Miranda pega un plátano a la pared con cinta porque uno igual se vendió por una fortuna. Marcos dice que eso lo hace él. Aroa se lo come.</small></span></li><li><span class="me">🎧</span><span><b>Sobre gustos no hay nada escrito (¿o sí?)</b><small>Naia dice que su música es mejor que la de Javi y que eso es un hecho. Raquel llora con una canción que todos odian. Aroa pone k-pop. Se discute.</small></span></li><li><span class="me">🤖</span><span><b>La canción que hizo la máquina</b><small>Naia enseña una canción nueva y a todos les encanta. Luego cuenta que la compuso un programa. Marcos dice que ya no cuenta. ¿Y si fuera suya pero copiada sin querer?</small></span></li><li><span class="me">🏔️</span><span><b>La montaña fea</b><small>Javi y Raquel enseñan la foto de un acantilado gris y feo que les dejó sin habla. Aroa dibuja a la familia como patatas. Elsa corre como si bailara. ¿Qué es lo bonito?</small></span></li></ul>
+    <div class="ficha"><span class="flabel">Ficha que se llevan al acabar</span><p>Arte no es «lo bonito». Es algo hecho para que lo mires, lo oigas o lo bailes de otra manera, y que te deje pensando o sintiendo. El plátano era arte por la pregunta que te hacía, no por el plátano. Y las patatas, por lo que contaban.</p><ul><li>🖼️ Depende de dónde esté y de qué historia lleve</li><li>❓ Hay arte para decir «qué bonito» y arte para decir «¿por qué?»</li><li>👍 Me gusta no es lo mismo que es bueno</li><li>🎤 Quién lo hace cambia lo que es para ti, aunque no cambie los sonidos</li><li>🥔 Parecerse es una cosa; contar, otra</li></ul></div>
+    <div class="disf"><span class="flabel">El disfrazado</span><p><b>«El de la caja de estropajos»</b> es <b>Arthur Danto</b> <span class="ep">(Nueva York, siglo XX (murió en 2013))</span>. Sale de pasada en las conversaciones; nunca se dice quién es hasta el final.</p></div>
+    <a class="aclase" href="#clase-7">📖 Leer la clase de esta temporada</a>
+  </div>
+</details>
+<details class="temp">
+  <summary><span class="tn">T8</span><span class="tt"><b>🧸 Lo que de verdad importa</b><small>¿Tener más nos hace más felices? ¿Qué llena de verdad?</small></span><span class="tq">Epicuro</span></summary>
+  <div class="tbody">
+    <p class="tsub">¿Tener más cosas nos hace más felices o más ocupados?</p>
+    <h4>Los cuatro marrones</h4>
+    <ul class="mlist"><li><span class="me">🧸</span><span><b>Todos los peluches del mundo</b><small>Aroa tiene 47 peluches y quiere el 48. Marcos quiere la consola nueva. Miranda, el pintalabios que le falta. Cada uno sabe exactamente qué le falta para ser feliz.</small></span></li><li><span class="me">☔</span><span><b>Lo que depende de ti</b><small>Elsa pierde una carrera por la lluvia. Marcos, un partido por el árbitro. A Javi le cancelan el vuelo al norte. Raquel: el pan no sube. ¿Qué de todo eso era suyo?</small></span></li><li><span class="me">🔌</span><span><b>La máquina de la vida perfecta</b><small>Marcos encuentra un juego en el que siempre ganas, siempre gustas y todo sale bien. Lo deja a los veinte minutos. Naia hace la pregunta: ¿y si fuera la vida entera?</small></span></li><li><span class="me">🏡</span><span><b>La casita en el campo</b><small>Javi y Raquel llevan quince años soñando con una casita en el campo. «Cuando la tengamos…». Briska cuenta, por fin, para qué se está preparando. Y el último grupo de todos.</small></span></li></ul>
+    <div class="ficha"><span class="flabel">Ficha que se llevan al acabar</span><p>Tener más cosas te hace más ocupado, no más feliz. Lo que de verdad llena es poco y casi siempre ya lo tienes: unos pocos que te quieren, algo que hacer que le importe a alguien y darte cuenta mientras pasa.</p><ul><li>🧸 «Uno más y ya» nunca ha sido verdad</li><li>🎒 Gasta la rabia en lo que es tuyo; lo demás, suéltalo</li><li>🪨 Querer que sea de verdad: sentir no basta</li><li>🥖 Saber cuánto es bastante es lo que te baja de la cinta</li><li>🧭 Un «para qué» dura más que cualquier subidón</li></ul></div>
+    <div class="disf"><span class="flabel">El disfrazado</span><p><b>«El del jardín»</b> es <b>Epicuro</b> <span class="ep">(Atenas, hace unos 2.300 años)</span>. Sale de pasada en las conversaciones; nunca se dice quién es hasta el final.</p></div>
+    <a class="aclase" href="#clase-8">📖 Leer la clase de esta temporada</a>
+  </div>
+</details>
+  <p style="padding: 8px 4px 0; font-size: 15px; color: var(--suave)">Además de los ocho disfrazados, hay «colados» sin disfraz que también se revelan al final: Platón, John Locke, Aristóteles, Immanuel Kant y John Stuart Mill, Thomas Hobbes, David Hume, León Tolstói y Walter Benjamin, Epicteto y Marco Aurelio, Robert Nozick, Ulises (de Homero) y el anillo de Giges (de Platón).</p>
+</section>
+
+<section id="clases">
+  <h2 style="padding: 0 4px">Las clases, para vosotros</h2>
+  <p style="padding: 0 4px">Lo que hay debajo de cada temporada, para leerlo con calma: quién lo pensó, las ideas, cómo se llaman de verdad las cartas, preguntas para la cena y algún libro si os pica. Aquí sí se dice «filosofía».</p>
+  <nav class="indice"><a href="#clase-1">T1 · Que no te la cuelen</a><a href="#clase-2">T2 · ¿Sigo siendo yo?</a><a href="#clase-3">T3 · ¿Y si nada es real?</a><a href="#clase-4">T4 · ¿Quién decide por ti?</a><a href="#clase-5">T5 · ¿Tú qué harías?</a><a href="#clase-6">T6 · Las normas de casa</a><a href="#clase-7">T7 · ¿Eso es arte?</a><a href="#clase-8">T8 · Lo que de verdad importa</a></nav>
+  <article class="clase" id="clase-1">
+  <header><span class="tn">T1</span><div><small>Que no te la cuelen</small><h3>Pensar bien: falacias y sesgos</h3></div></header>
+  <p class="entrada">La primera temporada es la caja de herramientas. Junta dos cosas que en la universidad van por separado: la <b>lógica informal</b>, que estudia los argumentos que parecen buenos y no lo son (las <i>falacias</i>), y la <b>psicología de los sesgos</b>, los atajos que toma el cerebro para ahorrarse trabajo. Es la única temporada con respuestas correctas: una falacia es una falacia. Por eso va primero, para que ganen confianza y un vocabulario propio antes de las preguntas sin respuesta.</p>
+  <h4>El disfrazado: Sócrates</h4>
+  <p>Atenas, siglo V antes de Cristo. No escribió nada; lo conocemos por lo que contaron sus discípulos, sobre todo Platón. Se pasaba el día en el ágora preguntando a la gente cosas que creían tener clarísimas (qué es la justicia, qué es el valor) hasta que el otro se daba cuenta de que no lo sabía. A eso se le llama <b>método socrático</b> o <i>elenchos</i>: no dar respuestas, sino hacer preguntas que desmontan las respuestas falsas. Decía que «una vida sin examen no merece ser vivida». En el año 399 a. C. lo condenaron a muerte por impiedad y por «corromper a los jóvenes», y bebió la cicuta.</p>
+  <p>Su papel en el juego es el tono de todo lo que viene: ante una frase que suena bien, preguntar «¿y eso por qué?».</p>
+  <h4>Las ideas</h4>
+  <p><b>Una razón no es lo mismo que un truco.</b> Un argumento es bueno si las razones son verdad y, además, llevan a la conclusión. Las falacias fallan en lo segundo: pueden decir cosas ciertas que no tienen nada que ver con lo que se discute (que Elsa corra en círculos no dice nada de las zapatillas).</p>
+  <p><b>El cerebro tiene dos marchas.</b> Daniel Kahneman, psicólogo y premio Nobel de Economía, lo llamó <i>sistema 1</i> (rápido, automático, intuitivo) y <i>sistema 2</i> (lento, costoso, el que razona). El sistema 1 acierta casi siempre y por eso nos fiamos de él, pero tiene fallos predecibles. El ejemplo clásico: un bate y una pelota cuestan 1,10 € y el bate cuesta 1 € más que la pelota. ¿Cuánto cuesta la pelota? Sale «10 céntimos» sin pensar, y es 5.</p>
+  <p><b>Una idea que no puede fallar no demuestra nada.</b> Karl Popper decía que una teoría científica tiene que poder ser desmentida por algún hecho. Si un remedio «funciona» cuando curas y «lo hiciste mal» cuando no, no hay forma de pillarlo: está blindado, y por eso mismo no vale.</p>
+  <h4>Las cartas y su nombre de verdad</h4>
+  <dl class="mapa">
+    <dt>La pata de conejo</dt><dd><i>Post hoc ergo propter hoc</i>: después de esto, luego por esto. Confundir correlación con causa.</dd>
+    <dt>Esas no cuentan</dt><dd>Selección de casos (<i>cherry picking</i>): contar solo los aciertos.</dd>
+    <dt>Golpe bajo</dt><dd><i>Ad hominem</i>: atacar a la persona y no al argumento.</dd>
+    <dt>El rebaño</dt><dd><i>Ad populum</i>: si lo hace mucha gente, será verdad.</dd>
+    <dt>La bata blanca</dt><dd>Falsa autoridad (<i>ad verecundiam</i>).</dd>
+    <dt>El envoltorio</dt><dd>Persuasión por la forma: jerga, gráficos y aspecto profesional en lugar de pruebas.</dd>
+    <dt>La trola blindada</dt><dd>Afirmación infalsable (Popper).</dd>
+    <dt>A mi prima le funcionó</dt><dd>Evidencia anecdótica.</dd>
+    <dt>Y tú más</dt><dd><i>Tu quoque</i>.</dd>
+    <dt>La pendiente resbaladiza</dt><dd>Pendiente resbaladiza: una cadena de consecuencias que nadie demuestra.</dd>
+    <dt>O esto o nada</dt><dd>Falso dilema.</dd>
+    <dt>El muñeco de paja</dt><dd>Hombre de paja: deformar lo que dijo el otro para rebatirlo mejor.</dd>
+    <dt>El piloto automático</dt><dd>Sistema 1 de Kahneman.</dd>
+    <dt>Las gafas que dan la razón</dt><dd>Sesgo de confirmación.</dd>
+    <dt>El ancla</dt><dd>Efecto ancla (Tversky y Kahneman).</dd>
+    <dt>Lo que sale en la tele</dt><dd>Heurística de disponibilidad: lo que recuerdas con facilidad te parece frecuente.</dd>
+  </dl>
+  <h4>Para la cena</h4>
+  <ul class="cena"><li>¿Qué anuncio o vídeo de esta semana tenía una bata blanca o un envoltorio muy bonito?</li><li>¿Tenéis algún amuleto o manía de partido? ¿Lo habéis puesto a prueba alguna vez, contando también las veces que no funcionó?</li><li>Cuando discutimos en casa, ¿quién usa más el «y tú más»? (Vale reírse de uno mismo.)</li></ul>
+  <h4>Ojo con</h4>
+  <p>Que se conviertan en cazadores de falacias para ganar discusiones. Nombrar la trampa no da la razón: que alguien use un «golpe bajo» no hace falsa su conclusión. Eso tiene nombre también (la <i>falacia de la falacia</i>) y vale la pena que lo descubran solos.</p>
+  <h4>Si queréis más</h4>
+  <ul class="libros"><li>Platón, <i>Apología de Sócrates</i>. Corto, se lee en una tarde: es la defensa de Sócrates en el juicio.</li><li>Daniel Kahneman, <i>Pensar rápido, pensar despacio</i>.</li><li>Arthur Schopenhauer, <i>El arte de tener razón</i>: un catálogo irónico de trucos para ganar discusiones.</li></ul>
+</article>
+
+<article class="clase" id="clase-2">
+  <header><span class="tn">T2</span><div><small>¿Sigo siendo yo?</small><h3>La identidad personal</h3></div></header>
+  <p class="entrada">Si te cambian todas las piezas, ¿sigues siendo tú? Es el problema de la <b>identidad a lo largo del tiempo</b>, uno de los clásicos de la metafísica. A los 12-14 años es una pregunta muy de verdad: cambian de cuerpo, de gustos y de amigos a toda velocidad.</p>
+  <h4>El disfrazado: Heráclito</h4>
+  <p>Éfeso, en la costa de la actual Turquía, hacia el 500 a. C. Solo nos han llegado fragmentos de lo que escribió, y eran tan crípticos que lo llamaban «el Oscuro». Pensaba que todo está en cambio constante y que lo que llamamos «cosas» son en realidad procesos. A él se le atribuye «no puedes bañarte dos veces en el mismo río» y el lema <i>panta rhei</i>, «todo fluye» (las dos cosas nos llegan resumidas por otros autores). El río es la imagen perfecta: el agua nunca es la misma y el río sí.</p>
+  <h4>Los colados</h4>
+  <p><b>El barco de Teseo.</b> Plutarco cuenta que los atenienses conservaban el barco de Teseo cambiando las tablas podridas por otras nuevas, hasta que no quedó ninguna original. ¿Era el mismo barco? Thomas Hobbes le añadió la vuelta de tuerca: si alguien guarda las tablas viejas y monta con ellas otro barco, ¿cuál es el de Teseo? Es exactamente la bici de Marcos con las piezas viejas de Elsa.</p>
+  <p><b>John Locke</b> (Inglaterra, siglo XVII) propuso que lo que nos hace la misma persona es la <b>memoria</b>: eres quien recuerda haber hecho lo que hiciste. Thomas Reid le puso una objeción famosa: un general recuerda su primera batalla, de joven recordaba que de niño le azotaron, pero de general ya no se acuerda de los azotes. Según Locke, el general es el joven y el joven es el niño, pero el general no es el niño. Algo falla.</p>
+  <h4>Las ideas</h4>
+  <p>Hay tres grandes respuestas, y el juego las va enseñando por turnos:</p>
+  <ul class="lista"><li><b>El cuerpo</b> (criterio físico): eres tú porque es tu cuerpo, que cambia sin saltos.</li><li><b>La mente</b> (criterio psicológico): eres tus recuerdos, tu carácter y tu forma de pensar. El cambio de cuerpo del marrón 3 lo pone a prueba.</li><li><b>La historia</b> (identidad narrativa): eres el relato que te cuentas de ti mismo. Paul Ricoeur y Alasdair MacIntyre lo defendieron en el siglo XX. Es la idea con la que cierra la temporada, y la más útil para un adolescente: el cuento se puede reescribir.</li></ul>
+  <p>Derek Parfit, en los años 80, planteó el experimento del <b>teletransportador</b> (una máquina que te destruye aquí y te reconstruye en Marte con todos tus recuerdos) y llegó a una conclusión sorprendente: quizá la identidad no es lo que importa, sino la continuidad de lo que eres. Es la carta «La copia exacta».</p>
+  <h4>Las cartas clave</h4>
+  <dl class="mapa">
+    <dt>El río</dt><dd>Heráclito: el cambio constante.</dd>
+    <dt>Más que sus piezas</dt><dd>El barco de Teseo.</dd>
+    <dt>El hilo de la memoria</dt><dd>Locke.</dd>
+    <dt>El mismo cuerpo (más o menos)</dt><dd>Criterio físico.</dd>
+    <dt>La copia exacta</dt><dd>El teletransportador de Parfit.</dd>
+    <dt>El cuento que te cuentas</dt><dd>Identidad narrativa (Ricoeur, MacIntyre).</dd>
+    <dt>La promesa de la de antes</dt><dd>Por qué la identidad importa para la responsabilidad.</dd>
+  </dl>
+  <h4>Para la cena</h4>
+  <ul class="cena"><li>Sacar fotos de cuando eran pequeños: ¿qué tenéis todavía en común con esa niña o ese niño?</li><li>¿Hay algo que os gustaba muchísimo y ahora no soportáis? ¿Os hace eso menos vosotros?</li><li>Si mañana os despertarais con todos vuestros recuerdos pero en el cuerpo de un hermano, ¿quién iría al entreno?</li></ul>
+  <h4>Ojo con</h4>
+  <p>Las etiquetas («el del basket», «la rápida»). La temporada termina diciendo que una etiqueta es cómoda pero pequeña. En casa también conviene no fijarlas.</p>
+  <h4>Si queréis más</h4>
+  <ul class="libros"><li>Jostein Gaarder, <i>El mundo de Sofía</i>: los capítulos de los presocráticos y de Locke.</li><li>Julian Baggini, <i>El cerdo que quería ser jamón</i>: 100 experimentos mentales cortos, varios de este tema.</li></ul>
+</article>
+
+<article class="clase" id="clase-3">
+  <header><span class="tn">T3</span><div><small>¿Y si nada es real?</small><h3>Qué podemos saber: escepticismo y conocimiento</h3></div></header>
+  <p class="entrada">Es la temporada de la <b>epistemología</b>, la parte de la filosofía que pregunta qué es saber algo y cómo distinguirlo de creerlo. Empieza con el vértigo (¿y si todo es un sueño?) y termina con algo muy práctico: saber es creer algo verdadero y poder enseñar el recibo.</p>
+  <h4>El disfrazado: René Descartes</h4>
+  <p>Francia y Holanda, siglo XVII. Se propuso dudar de todo lo que se pudiera dudar para ver si quedaba algo seguro. Primero los sentidos, que a veces engañan (el palo que parece doblado en el agua). Luego todo lo que vemos, porque podríamos estar soñando: en los sueños todo parece real. Luego hasta las matemáticas, imaginando un «genio maligno» que nos engañara siempre. Y encontró una sola cosa indudable: si estoy dudando, estoy pensando, y si pienso, existo. <i>Pienso, luego existo</i> (<i>cogito, ergo sum</i>). Es la carta «Algo hay seguro». Las pistas del juego son suyas: le gustaba quedarse en la cama pensando hasta tarde y escribió parte de su obra junto a una estufa.</p>
+  <h4>El colado: Platón y la caverna</h4>
+  <p>En <i>La República</i>, Platón imagina unos prisioneros encadenados en una cueva desde que nacieron, que solo ven sombras proyectadas en la pared y creen que eso es el mundo. Si uno se suelta y sale, el sol le ciega y le duele; si vuelve a contarlo, los demás se ríen de él. Es la idea de que lo que nos enseñan (una pantalla, un grupo) puede no ser todo lo que hay, y de que enterarse de la verdad a veces pica. El marrón «La tele de la cueva» lo trae a casa.</p>
+  <h4>Las ideas</h4>
+  <p><b>El argumento del sueño</b> no se puede refutar desde dentro, y eso está bien decirlo. La respuesta madura no es «sí que se puede demostrar», sino «¿y qué cambia?»: si el sueño es perfecto, por dentro hay que seguir desayunando y queriendo a la gente. Hoy la versión moderna es la hipótesis de la <b>simulación</b> (Nick Bostrom, 2003), la de <i>Matrix</i>.</p>
+  <p><b>Saber = creencia verdadera justificada.</b> Esta definición viene del <i>Teeteto</i> de Platón. Hacen falta tres cosas: que lo creas, que sea verdad y que tengas buenas razones. Acertar por chiripa no es saber. En 1963 Edmund Gettier publicó tres páginas con ejemplos en los que se cumplen las tres cosas y aun así no parece que haya conocimiento, y la discusión sigue abierta. Al juego le basta la idea práctica: «enséñame el recibo».</p>
+  <p><b>Lo real es lo que se resiste.</b> Lo que sigue ahí cuando lo tocas, cuando lo miras desde otro sitio y cuando lo miran otros. Es una idea muy útil para internet: contrastar fuentes, buscar el original («Dos relojes»), desconfiar de lo que solo ve uno.</p>
+  <h4>Las cartas clave</h4>
+  <dl class="mapa">
+    <dt>El sueño dentro del sueño</dt><dd>Argumento del sueño (Descartes).</dd>
+    <dt>Algo hay seguro</dt><dd><i>Cogito</i>.</dd>
+    <dt>Los ojos cuentan trolas</dt><dd>Ilusiones de los sentidos.</dd>
+    <dt>Las sombras de la pared · Salir a la luz pica</dt><dd>La caverna de Platón.</dd>
+    <dt>El mapa no es el campo</dt><dd>«El mapa no es el territorio» (Alfred Korzybski).</dd>
+    <dt>Acertar no es saber · Enséñame el recibo</dt><dd>Creencia verdadera justificada.</dd>
+    <dt>Seguro no es lo mismo que cierto</dt><dd>La certeza subjetiva no es una prueba.</dd>
+    <dt>Cambiar de idea no es perder</dt><dd>Falibilismo: cualquier creencia puede revisarse.</dd>
+  </dl>
+  <h4>Para la cena</h4>
+  <ul class="cena"><li>¿Habéis tenido alguna vez un sueño en el que soñabais que os despertabais?</li><li>Decid algo que sabéis seguro. Ahora, ¿cuál es el recibo?</li><li>¿Cuánto de lo que sabéis de un sitio lo sabéis por pantallas y cuánto por haber estado?</li></ul>
+  <h4>Ojo con</h4>
+  <p>Que acaben en «entonces nada se puede saber». El escepticismo es un punto de partida, no de llegada. La temporada cierra justo al revés: hay grados, y se puede saber bastante si se trabaja.</p>
+  <h4>Si queréis más</h4>
+  <ul class="libros"><li>René Descartes, <i>Meditaciones metafísicas</i>: la primera y la segunda son cortas y se entienden.</li><li>Platón, <i>La República</i>, libro VII (el mito de la caverna).</li></ul>
+</article>
+
+<article class="clase" id="clase-4">
+  <header><span class="tn">T4</span><div><small>¿Quién decide por ti?</small><h3>La libertad</h3></div></header>
+  <p class="entrada">¿Somos libres o nos empujan los genes, la pandilla y el algoritmo? Es el viejo debate entre <b>libre albedrío y determinismo</b>, traído a lo que más les afecta a esta edad: el móvil, el grupo y el «es que yo soy así».</p>
+  <h4>El disfrazado: Jean-Paul Sartre</h4>
+  <p>París, siglo XX. El gran nombre del <b>existencialismo</b>. Escribía en los cafés de Saint-Germain y en 1964 rechazó el Premio Nobel de Literatura (la pista del «premio gordo»). Su idea central: en el ser humano «la existencia precede a la esencia». Un cuchillo se fabrica para algo; una persona no viene con un manual, se va haciendo con lo que elige. Por eso decía que estamos <b>«condenados a ser libres»</b>: ni siquiera podemos dejar de elegir, porque no elegir también es elegir.</p>
+  <p>Llamaba <b>mala fe</b> a engañarse a uno mismo para no cargar con esa libertad. Su ejemplo más famoso es un camarero que actúa con gestos exagerados de camarero, como si ser camarero fuera su naturaleza y no un papel que elige cada mañana. Es la carta «El que hace de sí mismo», y el «es que yo soy así» de Marcos es mala fe de manual.</p>
+  <h4>Los colados</h4>
+  <p><b>Aristóteles</b>: somos lo que hacemos repetidamente; la virtud es un hábito. La libertad se entrena («La libertad es un músculo», «La salchicha de Briska»).</p>
+  <p><b>Ulises</b>: en la <i>Odisea</i> se hace atar al mástil para oír a las sirenas sin tirarse al mar. El filósofo Jon Elster lo usó para hablar del <b>precompromiso</b>: atarse cuando estás fuerte para cuando estés débil. Es esconder la tarta, poner un temporizador al juego o dejar el móvil fuera del cuarto.</p>
+  <p><b>Harry Frankfurt</b> (1971) definió a la persona por sus <b>deseos de segundo orden</b>: quiero la tarta (primer orden) y quiero no quererla tanto (segundo orden). Ser libre sería que ganen los deseos que tú apruebas. Es la carta «Querer querer».</p>
+  <h4>Las ideas</h4>
+  <p>Hay tres posturas clásicas. El <b>determinismo duro</b> dice que todo tiene causas, así que la libertad es una ilusión. El <b>libertarismo</b> (en sentido filosófico, no político) dice que sí elegimos de verdad. El <b>compatibilismo</b>, que es lo que defienden hoy muchos filósofos, dice que aunque haya causas, eres libre cuando actúas según lo que tú quieres tras pensarlo, y no forzado. El juego se queda con una idea intermedia y muy práctica: entre el empujón y lo que haces hay un hueco pequeño, «ahí vives tú», y cada vez que lo usas se hace más grande.</p>
+  <p>La temporada también enseña algo de psicología social: los experimentos de <b>Solomon Asch</b> (años 50) mostraron que muchísima gente da una respuesta claramente falsa solo porque el grupo la da. La carta «El rebaño» de T1 iba de creer; «La manada» de T4 va de hacer.</p>
+  <h4>Las cartas clave</h4>
+  <dl class="mapa">
+    <dt>Condenado a elegir</dt><dd>Sartre.</dd>
+    <dt>El que hace de sí mismo</dt><dd>La mala fe y el camarero de Sartre.</dd>
+    <dt>La libertad es un músculo</dt><dd>Aristóteles: la virtud como hábito.</dd>
+    <dt>El nudo al mástil</dt><dd>Ulises y el precompromiso (Elster).</dd>
+    <dt>Querer querer</dt><dd>Deseos de segundo orden (Frankfurt).</dd>
+    <dt>Te conoce, no te manda</dt><dd>Predecir no es obligar: la base del compatibilismo.</dd>
+    <dt>El anzuelo</dt><dd>Diseño persuasivo de las aplicaciones.</dd>
+  </dl>
+  <h4>Para la cena</h4>
+  <ul class="cena"><li>¿Qué parte de lo que habéis visto hoy en el móvil lo habéis elegido vosotros y qué parte os lo pusieron delante?</li><li>¿Alguna vez dijisteis que no al grupo? ¿Cómo os sentisteis después?</li><li>¿Qué «nudo al mástil» os vendría bien? (Y vosotros, ¿cuál os ponéis?)</li></ul>
+  <h4>Ojo con</h4>
+  <p>Usarlo como sermón contra el móvil. El juego no dice que el algoritmo sea malo; dice «te conoce, no te manda». Funciona mejor si confesáis vuestros propios anzuelos.</p>
+  <h4>Si queréis más</h4>
+  <ul class="libros"><li>Jean-Paul Sartre, <i>El existencialismo es un humanismo</i>: una conferencia corta y clara.</li><li>Fernando Savater, <i>Ética para Amador</i>: los primeros capítulos, sobre la libertad, están escritos para un hijo adolescente.</li></ul>
+</article>
+
+<article class="clase" id="clase-5">
+  <header><span class="tn">T5</span><div><small>¿Tú qué harías?</small><h3>Qué está bien: las tres grandes éticas</h3></div></header>
+  <p class="entrada">Es la temporada que da nombre al juego. Plantea dilemas sin respuesta buena para que descubran que hay <b>tres maneras clásicas de pensar sobre el bien</b>, y que a veces se pelean entre sí: ¿importa lo que querías, lo que pasó o la regla?</p>
+  <h4>La disfrazada: Philippa Foot</h4>
+  <p>Inglaterra, siglo XX (murió en 2010). En 1967 inventó el <b>dilema del tranvía</b>: un tranvía sin frenos va hacia cinco personas; si accionas una palanca, lo desvías hacia una vía donde hay una. ¿Lo haces? La mayoría dice que sí. Después Judith Jarvis Thomson añadió la versión del puente: puedes parar el tranvía empujando a una persona muy corpulenta a la vía. Mismo número de vidas, y casi todo el mundo dice que no. ¿Por qué? Ahí está el interés. En el juego el tranvía es un carrito del súper en una rampa, y nadie empuja a nadie: se hace con un maniquí, para no meter muertes en la mesa.</p>
+  <p>Foot también defendió la <b>ética de la virtud</b>: lo importante no es solo qué acto haces, sino qué clase de persona te vuelves al hacerlo.</p>
+  <h4>Las tres éticas</h4>
+  <p><b>Consecuencialismo</b> (Jeremy Bentham y John Stuart Mill, siglos XVIII y XIX). Está bien lo que produce más felicidad y menos daño para todos los afectados. Es «La balanza» y «Los números cuentan». Su problema: a veces la suma pide cosas horribles, como sacrificar a uno sin que lo sepa.</p>
+  <p><b>Deontología</b> (Immanuel Kant, siglo XVIII). Hay cosas que no se hacen aunque salgan bien. Kant propone dos pruebas. La primera: actúa solo de forma que pudieras querer que todo el mundo hiciera lo mismo («¿Y si todos?»). La segunda: trata siempre a las personas como fines y nunca solo como medios («Nadie es una herramienta»). Kant llegó a defender que no se puede mentir ni siquiera a un asesino que pregunta dónde se esconde tu amigo; es el desconocido que pregunta por Briska en «La mentira piadosa».</p>
+  <p><b>Ética de la virtud</b> (Aristóteles, y en el siglo XX Foot o Elizabeth Anscombe). La pregunta no es «qué regla aplico» sino «qué haría una persona buena, honesta y valiente aquí». En el juego aparece con el <b>anillo de Giges</b>, que Platón cuenta en <i>La República</i>: un pastor encuentra un anillo que le hace invisible y empieza a hacer lo que quiere. ¿Qué harías tú si nadie te viera? Es la carta «Cuando nadie mira».</p>
+  <h4>Dos ideas más</h4>
+  <p><b>La suerte moral</b> (Bernard Williams y Thomas Nagel, 1976): dos personas conducen igual de mal y a una se le cruza un niño. Las juzgamos de forma muy distinta, aunque hicieron lo mismo. ¿Es justo?</p>
+  <p><b>Los deberes que chocan</b>: W. D. Ross explicó que tenemos varios deberes a la vez (cumplir promesas, no hacer daño, ayudar) y que cuando chocan hay que sopesar. Es Marcos entre la promesa del festival de Aroa y la final del equipo.</p>
+  <h4>Las cartas clave</h4>
+  <dl class="mapa">
+    <dt>La balanza · Los números cuentan</dt><dd>Consecuencialismo (Bentham, Mill).</dd>
+    <dt>¿Y si todos?</dt><dd>Imperativo categórico de Kant (universalización).</dd>
+    <dt>Nadie es una herramienta</dt><dd>Kant: las personas como fines.</dd>
+    <dt>Desviar no es empujar</dt><dd>El tranvía y el puente (Foot, Thomson); doctrina del doble efecto.</dd>
+    <dt>Cuando nadie mira</dt><dd>El anillo de Giges (Platón).</dd>
+    <dt>La suerte moral</dt><dd>Williams y Nagel.</dd>
+    <dt>El que se hace una excepción</dt><dd>Kant otra vez: la regla que no te aplicas a ti.</dd>
+  </dl>
+  <h4>Para la cena</h4>
+  <ul class="cena"><li>Si encontrarais 50 € en el suelo del súper, ¿qué haríais? ¿Y si vierais a quién se le han caído?</li><li>¿Alguna mentira piadosa que hayáis dicho esta semana? ¿Estuvo bien?</li><li>Una promesa que os costó cumplir. ¿Por qué la cumplisteis (o no)?</li></ul>
+  <h4>Ojo con</h4>
+  <p>Dar la respuesta «buena». En esta temporada no la hay, y eso es lo que tienen que aprender. Lo que sí se puede pedir es <b>coherencia</b>: el juego les pregunta «antes dijiste A; ahora que te toca a ti, ¿sigue siendo A?». Esa pregunta funciona muy bien en la mesa.</p>
+  <h4>Si queréis más</h4>
+  <ul class="libros"><li>Michael Sandel, <i>Justicia: ¿hacemos lo que debemos?</i>: empieza con el tranvía y se lee como una novela.</li><li>Fernando Savater, <i>Ética para Amador</i>.</li><li>David Edmonds, <i>¿Mataría usted al hombre gordo?</i>: la historia completa del dilema del tranvía.</li></ul>
+</article>
+
+<article class="clase" id="clase-6">
+  <header><span class="tn">T6</span><div><small>Las normas de casa</small><h3>La justicia y el contrato social</h3></div></header>
+  <p class="entrada">¿Para qué sirven las normas si a veces parecen injustas? Es la <b>filosofía política</b> a escala de casa: el reparto de tareas, un fin de semana sin normas, el móvil a las nueve, el último yogur.</p>
+  <h4>El disfrazado: John Rawls</h4>
+  <p>Estados Unidos, siglo XX (murió en 2002). Su <i>Teoría de la justicia</i> (1971) es probablemente el libro de filosofía política más influyente del siglo. Propuso un experimento mental: el <b>velo de ignorancia</b>. Imagina que tienes que decidir las normas de una sociedad sin saber qué lugar vas a ocupar en ella: rico o pobre, sano o enfermo, el mayor o la pequeña. Las normas que elegirías así son las justas, porque nadie puede amañarlas a su favor. En el juego es «La venda».</p>
+  <p>De ahí sacó el <b>principio de la diferencia</b>: las desigualdades solo son justas si benefician a quien peor está (la pista: «¿y al que peor le va, cómo le va con esto?»). Por eso «Igual no siempre es justo»: Aroa no llega al armario de arriba.</p>
+  <h4>El colado: Thomas Hobbes</h4>
+  <p>Inglaterra, siglo XVII, en plena guerra civil. En el <i>Leviatán</i> imaginó el <b>estado de naturaleza</b>, la vida sin normas ni autoridad: una «guerra de todos contra todos» en la que la vida sería «solitaria, pobre, desagradable, brutal y breve». Para salir de ahí, cada uno cede parte de su libertad a cambio de seguridad: es el <b>contrato social</b>. El marrón «Un fin de semana sin normas» es Hobbes en un sábado: a las once manda Marcos y a la una se hace un trato.</p>
+  <h4>Las ideas</h4>
+  <p><b>Nadie ha firmado el contrato.</b> Es la objeción de David Hume: ¿qué contrato es ese que nadie firmó? La respuesta habitual es que lo aceptas de forma tácita al beneficiarte de él cada día (nadie te quita la cena, nadie entra en tu cuarto). La carta «Yo no he firmado nada» lo plantea tal cual.</p>
+  <p><b>¿Quién vigila al vigilante?</b> (Juvenal). Un trato necesita árbitro, pero ¿quién controla al árbitro? Es la norma del móvil que Javi se salta en la cena.</p>
+  <p><b>La desobediencia civil</b> (Henry David Thoreau, Martin Luther King): hay una forma legítima de protestar contra una norma injusta, que es hacerlo a la cara, aceptando las consecuencias, para cambiarla. «Protestar por dentro» separa eso de saltársela a escondidas.</p>
+  <p><b>La tragedia de los comunes</b> (Garrett Hardin, 1968): cuando algo es de todos, cada uno tiene la tentación de coger un poco más, y entre todos se agota. El último yogur, el agua caliente, el wifi y el planeta.</p>
+  <p><b>Para qué sirve un castigo.</b> Hay tres teorías: que el culpable pague (retribución), que no se repita (prevención) y arreglar el daño y la relación (justicia restaurativa). Miranda confiesa lo del yogur: ¿castigo, perdón o las dos cosas?</p>
+  <h4>Las cartas clave</h4>
+  <dl class="mapa">
+    <dt>La venda</dt><dd>El velo de ignorancia de Rawls.</dd>
+    <dt>Igual no siempre es justo</dt><dd>Igualdad frente a equidad; principio de la diferencia.</dd>
+    <dt>Quien corta no elige</dt><dd>El reparto justo clásico: «yo corto, tú eliges».</dd>
+    <dt>Sin normas gana el más fuerte</dt><dd>El estado de naturaleza de Hobbes.</dd>
+    <dt>Las normas son un trato</dt><dd>El contrato social.</dd>
+    <dt>Yo no he firmado nada</dt><dd>La objeción del consentimiento (Hume).</dd>
+    <dt>El último yogur</dt><dd>La tragedia de los comunes.</dd>
+    <dt>¿Para qué sirve el castigo?</dt><dd>Retribución, prevención y restauración.</dd>
+  </dl>
+  <h4>Para la cena</h4>
+  <ul class="cena"><li>Si tuvierais que repartir las tareas de casa sin saber cuál os iba a tocar, ¿cómo las repartiríais?</li><li>¿Qué norma de casa os parece injusta? ¿Cuál es su motivo? (Y aquí os toca escuchar de verdad.)</li><li>¿Qué pasaría en esta casa un sábado sin ninguna norma?</li></ul>
+  <h4>Ojo con</h4>
+  <p>Esta temporada os pone a prueba a vosotros: van a usar «una norma sin motivo es un capricho» y «el que la pone también la cumple». Es buena señal. Si alguna norma de casa no aguanta la pregunta «¿por qué?», quizá sea el momento de hablarla.</p>
+  <h4>Si queréis más</h4>
+  <ul class="libros"><li>Michael Sandel, <i>Justicia</i>, el capítulo sobre Rawls.</li><li>Thomas Hobbes, <i>Leviatán</i>, capítulo 13 (corto: el estado de naturaleza).</li></ul>
+</article>
+
+<article class="clase" id="clase-7">
+  <header><span class="tn">T7</span><div><small>¿Eso es arte?</small><h3>La estética: qué es el arte y qué es lo bello</h3></div></header>
+  <p class="entrada">Un plátano pegado a la pared con cinta, una canción hecha por una máquina, una montaña fea que deja sin habla. La <b>estética</b> pregunta qué hace que algo sea arte y si los gustos se pueden discutir. Es la temporada más ligera y la más de esta casa: guitarra, baile, k-pop, dibujos.</p>
+  <h4>El disfrazado: Arthur Danto</h4>
+  <p>Nueva York, siglo XX (murió en 2013). En 1964 vio en una galería las <i>Brillo Box</i> de Andy Warhol: cajas idénticas a las de estropajos Brillo del supermercado. Se quedó pasmado: si a simple vista son iguales, ¿qué hace que unas sean arte y las otras no? Su respuesta es que no está en el objeto, sino en lo que significa dentro de un contexto, lo que él llamó el <b>mundo del arte</b>: una teoría, una historia, una conversación. Una obra de arte trata «de algo». Por eso su pregunta era «¿de qué va?» y no «¿es bonito?».</p>
+  <p>Es la mejor respuesta al plátano. <i>Comedian</i>, de Maurizio Cattelan (2019), es un plátano de verdad pegado con cinta. Se vendió por un dineral, alguien se lo comió en la galería y pusieron otro: la obra era la idea, no el plátano. Antes, en 1917, Marcel Duchamp ya había presentado un urinario como obra, <i>La fuente</i>.</p>
+  <h4>Los colados</h4>
+  <p><b>David Hume</b> (Escocia, siglo XVIII), en <i>Sobre la norma del gusto</i>: los gustos son subjetivos, pero no todos valen lo mismo. Hay jueces mejores, con más práctica, más atención y menos prejuicios. Es «Sobre gustos… algo hay escrito».</p>
+  <p><b>León Tolstói</b>, en <i>¿Qué es el arte?</i> (1897): el arte es <b>contagiar un sentimiento</b>. Si el autor siente algo y consigue que tú lo sientas, es arte. Es la idea detrás de «Querer decir algo» y de la canción hecha por la máquina: si no hay nadie que sienta, ¿hay contagio?</p>
+  <p><b>Walter Benjamin</b> (1935) habló del <b>aura</b>: el original tiene algo que la copia perfecta no tiene, la huella de alguien que estuvo ahí. Es «El original y la copia».</p>
+  <h4>Las ideas</h4>
+  <p><b>Lo bello y lo sublime.</b> Edmund Burke e Immanuel Kant distinguieron lo bello (armonioso, agradable) de lo <b>sublime</b> (lo inmenso o terrible que te deja pequeño y a la vez te atrae: una tormenta, un acantilado, el mar de noche). Es la montaña fea de Javi y Raquel.</p>
+  <p><b>La paradoja de la tragedia.</b> ¿Por qué buscamos canciones y películas que nos hacen llorar? Aristóteles hablaba de <i>catarsis</i>, una especie de limpieza de las emociones a través de la ficción. Hume también le dedicó un ensayo.</p>
+  <p><b>Me gusta no es lo mismo que es bueno.</b> Separar el gusto personal de la calidad es el primer paso para discutir de arte sin pelearse.</p>
+  <h4>Las cartas clave</h4>
+  <dl class="mapa">
+    <dt>Depende de dónde esté</dt><dd>El mundo del arte (Danto) y la teoría institucional.</dd>
+    <dt>Se lo comieron y siguió siendo arte</dt><dd>Arte conceptual: <i>Comedian</i>, Duchamp.</dd>
+    <dt>Sobre gustos… algo hay escrito</dt><dd>Hume, la norma del gusto.</dd>
+    <dt>Querer decir algo</dt><dd>Tolstói: el arte como contagio.</dd>
+    <dt>El original y la copia</dt><dd>El aura (Benjamin).</dd>
+    <dt>Lo que te deja pequeño</dt><dd>Lo sublime (Burke, Kant).</dd>
+    <dt>¿Por qué pagamos por llorar?</dt><dd>La paradoja de la tragedia; catarsis.</dd>
+  </dl>
+  <h4>Para la cena</h4>
+  <ul class="cena"><li>Una canción que os encanta y que sabéis que es «mala». ¿Por qué os gusta?</li><li>¿Os cambia una canción saber que la ha hecho una máquina?</li><li>¿Algo que hayáis visto que no era bonito pero os dejó sin palabras?</li></ul>
+  <h4>Ojo con</h4>
+  <p>Ridiculizar sus gustos (o que ellos ridiculicen los vuestros). El marrón de Naia y la música de Javi va de eso. La clave es la carta «La segunda vez»: lo que te gusta a la quinta escucha suele ser lo que te ha cambiado un poco.</p>
+  <h4>Si queréis más</h4>
+  <ul class="libros"><li>Arthur Danto, <i>Qué es el arte</i>: su último libro, corto y para todos.</li><li>León Tolstói, <i>¿Qué es el arte?</i></li></ul>
+</article>
+
+<article class="clase" id="clase-8">
+  <header><span class="tn">T8</span><div><small>Lo que de verdad importa</small><h3>La felicidad y la vida buena</h3></div></header>
+  <p class="entrada">¿Tener más cosas nos hace más felices o solo más ocupados? La última temporada vuelve a la pregunta más antigua de la ética: <b>qué es una vida buena</b>. Recoge todo lo anterior: el último grupo se contesta con cartas de las ocho temporadas, y Briska cuenta por fin para qué se está preparando.</p>
+  <h4>El disfrazado: Epicuro</h4>
+  <p>Atenas, hacia el 300 a. C. Fundó una escuela en una casa con huerto, el <b>Jardín</b>, abierta a mujeres y esclavos, algo muy raro entonces. Hoy «epicúreo» suena a comilón, y es casi lo contrario de lo que decía. Para Epicuro el placer es el bien, pero el placer de verdad es sobre todo la <b>ausencia de dolor y de miedo</b>: estar tranquilo (<i>ataraxia</i>). Vivía de forma muy sencilla; en una carta pide que le manden un tarrito de queso para darse un banquete.</p>
+  <p>Clasificaba los deseos en tres tipos: <b>naturales y necesarios</b> (comer, dormir, amigos), <b>naturales pero no necesarios</b> (comida exquisita) y <b>vanos</b> (fama, riqueza sin límite). Los primeros se satisfacen fácil y dan paz; los últimos nunca se llenan. Es la carta «Pan, agua y una amiga». Y ponía la <b>amistad</b> por encima de todo: «Los amigos no se descargan».</p>
+  <h4>Los colados</h4>
+  <p><b>Los estoicos</b>, sobre todo <b>Epicteto</b> (un antiguo esclavo) y el emperador <b>Marco Aurelio</b>. Su enseñanza central: hay cosas que dependen de nosotros (lo que pensamos, decidimos y hacemos) y cosas que no (la lluvia, el árbitro, el vuelo). La sabiduría es poner la energía en las primeras. Epicteto añadía que no nos perturban las cosas, sino lo que pensamos de ellas. Son las cartas «Lo que es tuyo y lo que no» y «Lo que pasa y lo que te cuentas».</p>
+  <p><b>Robert Nozick</b> (1974) propuso la <b>máquina de experiencias</b>: un aparato que te da, conectado, la vida perfecta que quieras, sin que nada sea real. ¿Te conectarías para siempre? Casi nadie quiere, y eso enseña que no solo queremos sentirnos bien: queremos que lo que nos hace felices sea de verdad. Es «El enchufe de la felicidad».</p>
+  <h4>Las ideas</h4>
+  <p><b>La cinta de correr hedónica</b> (Brickman y Campbell, 1971): nos acostumbramos enseguida a lo que conseguimos y volvemos al mismo nivel de felicidad, así que siempre queremos lo siguiente. El peluche 48 de Aroa.</p>
+  <p><b>¿Cuánto es suficiente?</b> Sin una respuesta, la respuesta es siempre «más». Séneca, otro estoico, escribió sobre lo corta que parece la vida cuando se vive para el «cuando» («cuando tenga la casita…»).</p>
+  <p><b>Sentido además de placer.</b> La temporada termina con la idea de que lo que llena no es solo pasarlo bien, sino tener algo que hacer que le importe a alguien. Briska será perra guía: será los ojos de alguien.</p>
+  <h4>Las cartas clave</h4>
+  <dl class="mapa">
+    <dt>Pan, agua y una amiga</dt><dd>La clasificación de los deseos de Epicuro.</dd>
+    <dt>El placer no es lo que creías</dt><dd>Ataraxia: el placer como ausencia de dolor.</dd>
+    <dt>La cinta de correr</dt><dd>La adaptación hedónica.</dd>
+    <dt>Lo que es tuyo y lo que no</dt><dd>La dicotomía del control (Epicteto).</dd>
+    <dt>Lo que pasa y lo que te cuentas</dt><dd>Epicteto: lo que nos perturba es lo que pensamos de las cosas.</dd>
+    <dt>El enchufe de la felicidad</dt><dd>La máquina de experiencias (Nozick).</dd>
+    <dt>Hoy es el único día que hay</dt><dd><i>Carpe diem</i> (Horacio); el presente de los estoicos.</dd>
+  </dl>
+  <h4>Para la cena</h4>
+  <ul class="cena"><li>¿Qué es lo último que queríais muchísimo? ¿Cuánto os duró la alegría?</li><li>De lo que os salió mal esta semana, ¿qué dependía de vosotros?</li><li>¿Os conectaríais a una máquina que os diera una vida perfecta pero falsa?</li><li>Y la vuestra, de padres: ¿cuál es vuestra «casita en el campo»?</li></ul>
+  <h4>Ojo con</h4>
+  <p>El tono de despedida. La temporada roza la muerte solo de refilón (Briska que algún día se irá) y cierra con «hoy, aquí, con estos». Si alguno se pone triste, es buena ocasión para hablar, no para pasar página rápido.</p>
+  <h4>Si queréis más</h4>
+  <ul class="libros"><li>Epicuro, <i>Carta a Meneceo</i>: cuatro páginas con toda su ética.</li><li>Epicteto, <i>Enquiridión</i> (manual de bolsillo).</li><li>Marco Aurelio, <i>Meditaciones</i>.</li></ul>
+</article>
+
+</section>
+
+<section class="vineta">
+  <div class="jueces-caras"><img src="/Juegos/Marrones/Cara/javi" alt="Javi"><img src="/Juegos/Marrones/Cara/raquel" alt="Raquel"></div>
+  <h2>Vosotros sois los jueces</h2>
+  <p>Lo que escriben en papel y en «Lía a los jueces» os llega a <b>Juegos › ¿Tú qué harías? › Los jueces</b>. En la tarjeta de Juegos sale «⚖️ N por juzgar» cuando hay algo esperando. Cada uno pone sus estrellas y un comentario; el niño ve las de los dos.</p>
+  <ul class="estrellas">
+    <li><span class="st">⭐</span><span>Se queda corto. Con que uno de los dos le dé ⭐⭐ ya tiene el <b>visto bueno</b>.</span></li>
+    <li><span class="st">⭐⭐</span><span>Bien pensado: visto bueno.</span></li>
+    <li><span class="st">⭐⭐⭐</span><span>Se lo ha currado. Si los dos le dais tres, cuenta como <b>currado de verdad</b>.</span></li>
+  </ul>
+  <h3>Herramientas que tenéis</h3>
+  <ul class="lista">
+    <li><b>🗑️ A la papelera.</b> Si algo es una patata, lo tiráis con un comentario de qué tiene que mejorar. Lo repite sin perder nada.</li>
+    <li><b>🤖 Opinión de la IA.</b> Os propone qué trampas ha usado, cuántas estrellas le daría y un comentario ya escrito que podéis cambiar. Las estrellas las ponéis vosotros y el niño no ve nada de la IA.</li>
+    <li><b>Las charlas con el Liante.</b> Las podéis leer todas. Si en una charla un niño dice algo que preocupa, el Liante la corta con cariño y a Javi le sale un aviso.</li>
+  </ul>
+  <p>Un consejo para los comentarios: primero lo que ha hecho bien y luego una pregunta que le haga pensar más, mejor que corregir. Es un juego y tiene que seguir pareciéndolo.</p>
+</section>
+
+<section class="vineta">
+  <h2>El premio de cada quincena</h2>
+  <p>Cada quincena (del 1 al 15 y del 16 a fin de mes) cada niño puede ganar un premio:</p>
+  <div class="premio">
+    <div><b>💶 Paga o 🏍️ paseo en moto</b><small>A elegir. Hacen falta 2 marrones y un papel con visto bueno en la quincena.</small></div>
+    <div><b>💶 + 🏍️ Las dos cosas</b><small>Si además ese papel lo habéis puntuado los dos con ⭐⭐⭐.</small></div>
+  </div>
+  <p>El niño elige en la app y le sale «pídeselo a Javi». Javi lo marca como canjeado y queda apuntado en su ficha. Vosotros no entráis en el premio.</p>
+</section>
+
+<section class="vineta">
+  <h2>Cómo ayudar</h2>
+  <ul class="lista">
+    <li><b>Jugar por delante.</b> Probad los marrones antes que ellos y apuntad lo que chirríe o lo que mejoraríais.</li>
+    <li><b>Hablarlo en la cena sin nombrarlo.</b> Si sale el tema de las zapatillas de Marcos o del billete del súper, que la conversación siga sola. Una pregunta tipo «¿y tú qué harías?» vale más que una respuesta.</li>
+    <li><b>Guardar el secreto.</b> Ni «filosofía» ni nombres de filósofos hasta el final.</li>
+  </ul>
+  <h3>Cosas que tenéis que decidir</h3>
+  <ul class="lista">
+    <li>Entre los ocho disfrazados hay siete hombres y una mujer. ¿Lo equilibramos?</li>
+    <li>En la última temporada Briska cuenta que se prepara para ser perra guía y que algún día se irá. ¿Os parece bien cómo está contado?</li>
+    <li>¿La duración de cada marrón os parece bien o se hace largo?</li>
+  </ul>
+</section>
+
+<section class="vineta final">
+  <h2>Y al final, esto</h2>
+  <p><small>Cuando terminen las ocho temporadas, los disfrazados se quitan el disfraz y aparece este texto:</small></p>
+  <p class="cita">Durante ocho temporadas no has hecho nada raro. Has buscado unas zapatillas, has discutido por una sartén, has decidido qué hacer con 50 euros, has visto un plátano pegado a la pared y has cenado con una perra que al final habló. Pero cada una de esas cosas era una pregunta que la gente lleva haciéndose miles de años, y las preguntas tienen un nombre. Pensando en el día a día… has aprendido filosofía. No la de los libros gordos: la de verdad, la que empieza cuando alguien dice «blanco y en botella» y tú contestas «¿seguro?». Las cartas del álbum son tuyas. El Liante seguirá por ahí, llevándote la contraria. Y Briska, cuando se vaya, dejará la narración en vuestras manos: ya sabéis mirar despacio.</p>
+  <p class="cierre">Ahora ya lo sabes: lo tuyo tiene nombre. Y la plaza sigue llena de pesados haciendo preguntas. Uno de ellos eres tú.</p>
+</section>
+
+<p class="firma">Hecho en casa para la casa · diciembre de 2026</p>
+</main>
+
+</body>
+</html>
