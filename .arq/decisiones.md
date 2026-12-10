@@ -870,3 +870,8 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   (reintentar, explicación y espera para seguir).
 - Premio por quincena: **paga o paseo en moto** (a elegir) por los 2 marrones + un papel aprobado; **los dos** si los
   jueces ven que lo han currado de verdad (⭐⭐⭐ de ambos). Los cocos no compran el premio.
+- **Prohibida cualquier referencia a curso, clase, estudiar, lección, examen, profe…** (ni en los textos de las situaciones).
+- Al acabar cada temporada se desbloquea su **ficha** (flashcard: idea general por delante; claves, logros y premios
+  canjeados —paga, moto— por detrás).
+- Va en `/Juegos`, en un apartado **propio, grande y al principio**. Javi y Raquel pueden recorrerlo entero (todo abierto)
+  para proponer mejoras. El contenido completo lo escribe un agente con **Fable**, sin prisa y muy pensado.

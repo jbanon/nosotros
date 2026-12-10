@@ -85,6 +85,31 @@ button{font:inherit;cursor:pointer;color:inherit}
 .silueta .q{font-family:Bangers;font-size:26px;color:var(--amarillo);margin-top:8%}
 .silueta small{font-size:10px;line-height:1.1;background:#0008;border-radius:6px;padding:2px 3px}
 
+/* ---------- fichas (flashcards de temporada) ---------- */
+.fichas{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.ficha{flex:0 0 270px;height:360px;perspective:900px;cursor:pointer}
+.ficha .giro{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.ficha.vuelta .giro{transform:rotateY(180deg)}
+.ficha .cara1,.ficha .cara2{position:absolute;inset:0;backface-visibility:hidden;border:3px solid var(--tinta);border-radius:20px;box-shadow:0 5px 0 var(--tinta);padding:14px;overflow:hidden}
+.ficha .cara1{background:linear-gradient(160deg,#ff8a4c,#ff6b35 60%,#e2552a);color:#fff;display:flex;flex-direction:column}
+.ficha .cara1 .t{font-family:Bangers;letter-spacing:1px;font-size:15px;opacity:.9}
+.ficha .cara1 h4{font-family:Bangers;letter-spacing:1px;font-size:30px;line-height:1;margin:6px 0 10px;text-shadow:2px 2px 0 var(--tinta)}
+.ficha .cara1 .idea{background:#fff;color:var(--tinta);border:2.5px solid var(--tinta);border-radius:14px;padding:10px;font-size:16px;font-weight:500;transform:rotate(-1deg)}
+.ficha .cara1 .pie{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:12px}
+.ficha .cara1 .pie .sil{width:36px;height:46px;border-radius:8px;border:2px solid var(--tinta);background:radial-gradient(circle at 50% 38%,#4a3f57 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,#4a3f57 0 46%,transparent 47%),#1b1522}
+.ficha .cara2{background:#fffdf4;transform:rotateY(180deg);font-size:13.5px}
+.ficha .cara2 h5{margin:0 0 4px;font-size:14px}
+.ficha .cara2 ul{margin:0 0 8px;padding-left:18px}.ficha .cara2 li{margin:2px 0}
+.logros{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px}
+.logros div{background:#f7f1e8;border-radius:8px;padding:4px 6px;font-size:12px}
+.logros b{font-size:15px}
+.canje{display:flex;gap:6px;flex-wrap:wrap}
+.canje span{border:2px solid var(--tinta);border-radius:10px;padding:3px 7px;font-size:12px;font-weight:600}
+.canje .hecho{background:var(--verde2);border-color:var(--verde);color:var(--verde)}
+.canje .pend{background:#fff6d6}
+.ficha.cerrada{cursor:default}.ficha.cerrada .cara1{background:#e9e1d6;color:var(--suave);align-items:center;justify-content:center;text-align:center;font-size:14px}
+.girar{font-size:11px;opacity:.85}
+
 /* ---------- cabeceras ---------- */
 .cab{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .volver{border:2px solid var(--tinta);background:#fff;border-radius:50%;width:38px;height:38px;font-size:20px;flex:0 0 auto}
@@ -256,6 +281,30 @@ button{font:inherit;cursor:pointer;color:inherit}
     <div class="poster"><div class="e">🧸</div><span class="t">Temporada 8</span><b>Lo que de verdad importa</b>Aroa quiere TODOS los peluches del mundo.</div>
   </div>
 
+  <h2>🗂️ Fichas de temporada</h2>
+  <p class="sub" style="margin-top:-4px">Al acabar cada temporada se gana su ficha. Toca para darle la vuelta. <i>(Esta es de muestra.)</i></p>
+  <div class="fichas">
+    <div class="ficha" id="ficha1"><div class="giro">
+      <div class="cara1">
+        <span class="t">Ficha 1 · Temporada 1</span>
+        <h4>Que no te la cuelen</h4>
+        <div class="idea">Que algo suene bien, lo diga mucha gente o lo diga alguien muy seguro no lo hace verdad. Antes de tragártelo, pregunta: <b>¿esto es una razón o un truco?</b></div>
+        <div class="pie"><span class="sil"></span><span>Te acompañó <b>«El pesado de la plaza»</b>. Quién era… al final.</span></div>
+        <span class="girar">↻ toca para ver tus logros</span>
+      </div>
+      <div class="cara2">
+        <h5>🔑 Lo que te llevas</h5>
+        <ul><li>Después ≠ por eso 🍀</li><li>Las que no te dan la razón también cuentan 🙈</li><li>Ataca la idea, no a la persona 🥊</li><li>Mucha gente ≠ verdad 🐑</li></ul>
+        <h5>🏅 Tus logros</h5>
+        <div class="logros"><div><b>4/4</b> marrones</div><div><b>16/16</b> cartas</div><div><b>58</b> 🥥 cocos</div><div><b>17/20</b> a la primera</div><div><b>3</b> veces sin dejarte liar 🥸</div><div><b>2</b> papeles ⭐⭐⭐</div></div>
+        <h5>🎁 Premios</h5>
+        <div class="canje"><span class="hecho">💶 Paga · canjeada el 15/12</span><span class="pend">🏍️ Moto · por canjear</span></div>
+      </div>
+    </div></div>
+    <div class="ficha cerrada"><div class="giro"><div class="cara1">🔒<br>Ficha 2<br><b>¿Sigo siendo yo?</b></div></div></div>
+    <div class="ficha cerrada"><div class="giro"><div class="cara1">🔒<br>Ficha 3<br><b>¿Y si nada es real?</b></div></div></div>
+  </div>
+
   <h2>🕵️ Los disfrazados</h2>
   <p class="sub" style="margin-top:-4px">Gente rara que se cuela en los marrones. Quiénes son de verdad… se sabrá al final.</p>
   <div class="galeria">
@@ -308,7 +357,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   <div class="bloque papel">
     <h3>📝 Misión de papel</h3>
-    <p>Esta semana, caza una trampa <b>de verdad</b>: en clase, en la tele, en un vídeo o en la cena. Apunta en un papel <b>quién</b> la dijo, <b>qué</b> dijo y <b>qué carta</b> es. Hazle una foto.</p>
+    <p>Esta semana, caza una trampa <b>de verdad</b>: en la calle, en la tele, en un vídeo o en la cena. Apunta en un papel <b>quién</b> la dijo, <b>qué</b> dijo y <b>qué carta</b> es. Hazle una foto.</p>
     <label class="btn">📷 Subir la foto del papel<input type="file" accept="image/*" capture="environment" id="foto"></label>
     <div class="polaroid" id="polaroid"><img id="foto-ver" alt="Tu papel"></div>
     <div class="jueces" id="jueces">
@@ -370,7 +419,7 @@ const ESCENA = [
 
 const RAFAGA = [
   {q:'javi', h:'10:02', t:'Esa serie no pienso verla: el protagonista sale en un anuncio de yogures.', ok:'golpe', por:'¿Y qué tienen que ver los yogures con la serie?'},
-  {q:'miranda', h:'10:05', t:'Me puse la sudadera verde y saqué un 9. Desde hoy, sudadera verde en todos los exámenes 💚', ok:'pata', por:'Sacaste el 9 llevando la sudadera, no gracias a la sudadera. (Y además estudiaste, ¿o no?)'},
+  {q:'miranda', h:'10:05', t:'Me puse la sudadera verde y me salió la coreo a la primera. Desde hoy, sudadera verde en todos los ensayos 💚', ok:'pata', por:'Te salió llevando la sudadera, no gracias a la sudadera. (¿Y las veinte veces que la ensayaste en el pasillo?)'},
   {q:'naia', h:'10:11', t:'Todas mis amigas se acuestan a la una. No será tan malo.', ok:'rebano', por:'Que lo hagan todas no dice nada de si es bueno o malo. Solo dice que lo hacen todas.'},
   {q:'raquel', h:'10:12', t:'Coged paraguas: la AEMET da lluvia y el cielo está negro como Briska.', ok:'legal', por:'Esta era legal: dos buenas razones y ninguna trampa. No todo es trola 😉'},
   {q:'aroa', h:'10:20', t:'Mi osito me quita las pesadillas. Bueno, el martes tuve una, pero el martes estaba resfriada y eso no cuenta.', ok:'nocuentan', por:'Cuando falla, «no cuenta». Así el osito no falla nunca.'}
@@ -385,6 +434,8 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-ir]'); if
 $('caras').innerHTML = ['naia','marcos','elsa','miranda','aroa'].map(k=>`<img src="${GENTE[k].img}" alt="${GENTE[k].n}">`).join('');
 $('familia').innerHTML = Object.keys(GENTE).map(k=>`<button class="miembro${k==='marcos'?' yo':''}"><div class="anillo" style="--p:${PROG[k]/40*100}">${cara(k)}</div>${GENTE[k].n}</button>`).join('');
 $('familia').addEventListener('click',e=>{ const m=e.target.closest('.miembro'); if(!m) return; document.querySelectorAll('.miembro').forEach(x=>x.classList.toggle('yo',x===m)); });
+
+$('ficha1').onclick=()=>$('ficha1').classList.toggle('vuelta');
 
 // escena
 $('escena').innerHTML = ESCENA.map((l,i)=> l.acot ? `<div class="acot">${l.acot}</div>` :
