@@ -1,12 +1,12 @@
 # Genera la guía de los jueces (Javi y Raquel) de «¿Tú qué harías?»: tpl.html + clases.html + datos de t1..t8/final.json.
 #   python3 gen.py            → guia.html (la que sirve la app en /Juegos/Marrones/Guia; imágenes por URL de la app)
 #   python3 gen.py <salida>   → versión autónoma con las imágenes embebidas (para publicarla fuera de la app)
-import json, base64, html, os, re, sys
+import json, base64, hashlib, html, os, re, sys
 D = os.path.dirname(os.path.abspath(__file__)); P = os.path.dirname(D); WWW = os.path.join(P, '..', '..', 'wwwroot')
 autonoma = len(sys.argv) > 1
 def img(path, mime, url):
     return f"data:{mime};base64," + base64.b64encode(open(path, 'rb').read()).decode() if autonoma else url
-caras = {k: img(f'{P}/img/{k}-cara.jpg', 'image/jpeg', f'/Juegos/Marrones/Cara/{k}') for k in ['javi','raquel','naia','marcos','elsa','miranda','aroa']}
+caras = {k: img(f'{P}/img/{k}-cara.jpg', 'image/jpeg', f'/Juegos/Marrones/Cara/{k}?v=' + hashlib.md5(open(f'{P}/img/{k}-cara.jpg','rb').read()).hexdigest()[:8]) for k in ['javi','raquel','naia','marcos','elsa','miranda','aroa']}
 briska = img(os.path.join(WWW, 'img/briska/presentadora.webp'), 'image/webp', '/img/briska/presentadora.webp')
 fin = json.load(open(f'{P}/final.json'))
 dis = {d['temporada']: d for d in fin['disfrazados']}

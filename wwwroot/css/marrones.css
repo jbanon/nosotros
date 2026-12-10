@@ -28,6 +28,7 @@ body:has(.mr) { background: #fff4e4 radial-gradient(#e9d2b4 1.2px, transparent 1
   width: 100%; font-size: 17px; box-shadow: 0 4px 0 #000; transition: transform .08s; margin-top: 12px; }
 .mr-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #000; }
 .mr-btn:disabled { opacity: .55; cursor: default; }
+.mr-guia-btn { margin: 12px 0 4px; }
 .mr-btn.mr-claro { background: var(--papel); color: var(--tinta) !important; border: 2.5px solid var(--trazo); box-shadow: 0 4px 0 var(--trazo); }
 .mr-btn.mr-lila { background: var(--lila); box-shadow: 0 4px 0 #3e2a8a; }
 .mr-btn.mr-marron-btn { background: var(--marron); box-shadow: 0 4px 0 #5e361d; }
@@ -337,6 +338,7 @@ body:has(nav.barra) .mr-aviso { bottom: 84px; }
 /* ---------- tarjeta en /Juegos ---------- */
 .mr-tarjeta { display: block; position: relative; text-decoration: none; color: #241a2e; margin-bottom: 14px; border: 3px solid #241a2e; border-radius: 22px; overflow: hidden; padding: 14px 14px 0;
   box-shadow: 0 5px 0 #241a2e; background: repeating-conic-gradient(from 0deg at 50% 115%, #ff8a4c 0 8deg, #ff6b35 8deg 16deg); min-height: 150px; font-family: Fredoka, Nunito, system-ui, sans-serif; transition: transform .1s; }
+.mr-guia-enlace { display: block; margin: -6px 0 14px; padding: 8px 12px; text-align: center; font-weight: 600; font-size: 14px; color: inherit; text-decoration: underline; opacity: .85; }
 .mr-tarjeta:active { transform: translateY(3px); box-shadow: 0 2px 0 #241a2e; }
 .mr-tarjeta h2 { margin: 0; font-family: Bangers, Fredoka, sans-serif; font-weight: 400; letter-spacing: 1px; font-size: clamp(30px, 10vw, 40px); line-height: .9; color: #fff; transform: rotate(-2deg);
   text-shadow: 3px 3px 0 #241a2e, -1px -1px 0 #241a2e, 1px -1px 0 #241a2e, -1px 1px 0 #241a2e; }

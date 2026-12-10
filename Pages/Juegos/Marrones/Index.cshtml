@@ -1,4 +1,5 @@
 @page
+@inject Love.Services.Marrones Mr
 @model Love.Pages.Juegos.Marrones.IndexModel
 @{
     ViewData["Title"] = "¿Tú qué harías?";
@@ -11,7 +12,7 @@
 }
 @functions {
     Microsoft.AspNetCore.Html.IHtmlContent Cara(string slug, string nombre) => Model.ConCara.Contains(slug)
-        ? Html.Raw($"<img class=\"mr-cara\" src=\"/Juegos/Marrones/Cara/{slug}\" alt=\"{nombre}\" loading=\"lazy\" />")
+        ? Html.Raw($"<img class=\"mr-cara\" src=\"{Mr.UrlCara(slug)}\" alt=\"{nombre}\" loading=\"lazy\" />")
         : Html.Raw($"<span class=\"mr-cara\" aria-label=\"{nombre}\">{nombre[0]}</span>");
 }
 <div class="mr">
@@ -23,11 +24,15 @@
         <div class="mr-caras">
             @foreach (var g in Love.Services.Marrones.Gente.Where(g => Model.ConCara.Contains(g.Slug)))
             {
-                <img src="/Juegos/Marrones/Cara/@g.Slug" alt="@g.Nombre" />
+                <img src="@Mr.UrlCara(g.Slug)" alt="@g.Nombre" />
             }
         </div>
         <img class="mr-cartel-briska" src="/img/briska/presentadora.webp" alt="Briska" />
     </div>
+    @if (Model.Explora)
+    {
+        <a class="mr-btn mr-claro mr-guia-btn" href="/Juegos/Marrones/Guia">📖 Solo para Javi y Raquel: la guía y las clases de cada temporada</a>
+    }
 
     <div class="mr-quien">
         @foreach (var j in Model.Familia)

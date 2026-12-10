@@ -281,6 +281,8 @@ public class Marrones(MarronesContenido contenido, ConfigService cfg, AppDb db, 
     public string CarpetaCaras => Path.GetFullPath(Path.Combine(env.ContentRootPath, "Seed", "pensar", "img"));
     public string? RutaCara(string slug) =>
         Gente.Any(g => g.Slug == slug) && File.Exists(Path.Combine(CarpetaCaras, slug + "-cara.jpg")) ? Path.Combine(CarpetaCaras, slug + "-cara.jpg") : null;
+    /// <summary>URL de la caricatura con versión (fecha del fichero): si se cambia la foto, el móvil no tira de la caché vieja.</summary>
+    public string UrlCara(string slug) => RutaCara(slug) is { } r ? $"/Juegos/Marrones/Cara/{slug}?v={File.GetLastWriteTimeUtc(r).Ticks:x}" : "";
     /// <summary>Slugs con caricatura (los que no, salen con su inicial).</summary>
     public string[] ConCara() => Gente.Where(g => RutaCara(g.Slug) != null).Select(g => g.Slug).ToArray();
 }

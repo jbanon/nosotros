@@ -75,9 +75,13 @@
         else if (mrHechos == 0) { <span class="sello">¡NUEVO!</span> } else { <span class="sello" style="background:#1f9e68">@mrHechos/@mrTotal</span> }
         <h2>¿Tú qué harías? <span>cosas de casa</span></h2>
         <p>Problemas del día a día. Ninguno es tan fácil como parece.</p>
-        <div class="caras">@foreach (var s in Marrones.ConCara()) { <img src="/Juegos/Marrones/Cara/@s" alt="" loading="lazy" /> }</div>
+        <div class="caras">@foreach (var s in Marrones.ConCara()) { <img src="@Marrones.UrlCara(s)" alt="" loading="lazy" /> }</div>
         <img class="mr-briska" src="/img/briska/presentadora.webp" alt="" loading="lazy" />
     </a>
+    @if (Love.Services.Marrones.Explora(User))
+    {
+        <a class="mr-guia-enlace" href="/Juegos/Marrones/Guia">📖 Guía y clases de «¿Tú qué harías?» (solo vosotros)</a>
+    }
 }
 @{
     // Regalo para Raquel (2026-12-10): tarjeta mientras le queden tiradas; Javi la ve en vista previa durante diciembre

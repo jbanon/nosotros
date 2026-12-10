@@ -70,7 +70,7 @@ public class JugarModel(MR mr, MarronesEntregas entregas, MarronesPremios premio
             numero = m.Numero,
             cartas,
             totalCartas = C.Cartas.Count,
-            gente = MR.Gente.ToDictionary(g => g.Slug, g => new { n = g.Nombre, c = g.Color, cara = conCara.Contains(g.Slug) }),
+            gente = MR.Gente.ToDictionary(g => g.Slug, g => new { n = g.Nombre, c = g.Color, cara = conCara.Contains(g.Slug) ? mr.UrlCara(g.Slug) : null }),
             sig = sig == null ? null : new { id = sig.Id, titulo = sig.Titulo, emoji = sig.Emoji },
             ya = prog.Hechos.ContainsKey(m.Id),
             fin = Request.Query["fin"] == "1",
