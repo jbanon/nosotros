@@ -901,6 +901,10 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - **Papelera** (Javi, 2026-12-10): los jueces pueden tirar a la papelera un papel o un escrito; el niño lo repite sin
   castigo (no pierde cocos ni progreso). Basta un juez, con un comentario de qué mejorar. Solo cuenta para el premio lo
   que reenvía y recibe el visto bueno.
+- **Opinión de la IA en Jueces** (Javi, 2026-12-10): los jueces pueden pedir opinión a la IA; propone, no vota (las
+  estrellas las pulsa el juez y el niño solo ve el comentario como del juez). Montaje (Opus): `Agente:JuezModelo`/
+  `JuezEsfuerzo` (sonnet/medium). Para la foto, `claude -p` con `--tools Read` y `Read(<copia>)` en una carpeta nueva
+  (ruta real, sin enlaces) que solo contiene la copia; fuera del directorio de trabajo Read se deniega en modo dontAsk.
 
 ## Regalo para Raquel: 5 tiradas extra (Javier, 2026-12-10)
 - «Ha tirado el dado un montón de veces y ni un 6»: 5 tiradas extra del dado de la BriskaFama, por guapa y por ser el
