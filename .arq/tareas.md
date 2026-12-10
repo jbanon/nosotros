@@ -13,6 +13,7 @@
   decisiones → Comida); una skill propia de Alexa queda como opción si la piden.
 
 ## Hilos abiertos
+- **Marrones de casa**: Javier revisa el boceto. Faltan caricaturas de Javi y Raquel; la de Miranda, a rehacer (menos ojos y fondo más suave). Sin implementar en la app.
 - **La Ruta de Briska**: Javier la prueba en móviles reales (2-4). Ajustes de reglas con `tools/ruta` (ver LEEME). Ideas que quedan: modo tele, más misiones, Briska dibujada mejor en el mapa.
 - Riesgos apuntados por la revisión (sin tocar, poco probables): mensajes de la Fiesta con tipos raros dan 500; `Marcas.Importar` sin acotar; dos tiradas del dado a la vez; invitados comparten crucigrama.
 - **La Gran Fiesta de Briska**: fases 1-5 hechas. Queda la fase 6 opcional (modo tele, preguntas propias en Admin) de `.arq/borradores/fiesta.md`. Pendiente probarla en móviles reales con duelos y Disney.
@@ -67,6 +68,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-10 | «Marrones de casa» (filosofía sin decirlo): boceto estático `Seed/pensar/boceto.html` con el marrón 1 (zapatillas de la suerte), cartas, grupo, el Liante con guion y temario en `Seed/pensar/LEEME.md` | — |
 | 2026-12-09 | Cacas al cubo rehecho a petición de Javier: perros en la azotea, depósitos de 3 por planta que se vacían hacia abajo hasta el cubo y ascensores que no paran (sin escalera); calibrado con el nuevo bot de `tools/cacas` | — |
 | 2026-12-08 | Puzzle en ordenador: con pantalla ancha y apaisada (≥980 px), tablero a la izquierda y bandeja de piezas al lado (sticky); el tablero puede usar hasta el 80 % del alto | — |
 | 2026-12-08 | Ajedrez con reloj entre dos móviles (`/Juegos/Jaque`, `Services/Jaque.cs` + `AjedrezMotor.cs`, `js/jaque.js`): servidor árbitro con reglas completas y relojes 3/5/5+2/10; tablas, rendirse, revancha; marcador por pareja en Duelos y dado al ganador. Motor JS común `js/ajedrez-motor.js` | — |
