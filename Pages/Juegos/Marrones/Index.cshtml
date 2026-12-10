@@ -59,6 +59,10 @@
         </details>
     </div>
 
+    @if (Model.PorJuzgar > 0)
+    {
+        <a class="mr-aviso-repaso" href="/Juegos/Marrones/Jueces"><span class="ico">⚖️</span><span><b>@Model.PorJuzgar por juzgar</b><small>Papeles y escritos esperando vuestras estrellas.</small></span></a>
+    }
     @if (Model.Repaso != null)
     {
         <a class="mr-aviso-repaso" href="/Juegos/Marrones/Repaso"><span class="ico">🧠</span><span><b>¿Te acuerdas…?</b><small>Hay marrones nuevos esperando. Antes, cinco preguntas rápidas de los que ya has hecho.</small></span></a>
@@ -125,7 +129,7 @@
 
     @if (Model.Explora)
     {
-        <a class="mr-btn mr-claro" href="/Juegos/Marrones/Jueces">⚖️ Los jueces</a>
+        <a class="mr-btn mr-claro" href="/Juegos/Marrones/Jueces">⚖️ Los jueces@(Model.PorJuzgar > 0 ? $" · {Model.PorJuzgar} por juzgar" : "")</a>
         <a class="mr-btn mr-claro" href="/Juegos/Marrones/Repaso">🧠 ¿Te acuerdas…?</a>
     }
     <button type="button" class="mr-btn mr-claro" id="mr-album-btn">🃏 Mi álbum · @Model.Prog.Cartas.Count de @Model.C.Cartas.Count</button>

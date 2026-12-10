@@ -2,6 +2,40 @@
 @model Love.Pages.Juegos.Marrones.JuecesModel
 @using J = Love.Pages.Juegos.Marrones.JuecesModel
 @{ ViewData["Title"] = "Jueces · Marrones de casa"; }
+@functions {
+    async Task Entrega(Love.Services.MarronesEntregas.Entrega e, bool hecha)
+    {
+        var m = Model.C.Buscar(e.M);
+        var (tit, consigna, rubrica) = Model.Pedido(e);
+        var mio = e.Votos.GetValueOrDefault(Model.Juez);
+        var otro = Love.Services.MarronesEntregas.Jueces.First(j => j != Model.Juez);
+        <div class="mr-jentrega" id="e-@e.U-@e.M-@e.Tipo">
+            <div class="mr-jcab"><b>@J.Nombre(e.Q)</b> · @tit<small>@m?.Emoji @m?.Titulo · @Reloj.Local(e.F).ToString("d MMM, H:mm")</small></div>
+            <p class="mr-jconsigna">@consigna</p>
+            @if (e.Foto != null)
+            {
+                var url = $"/Juegos/Marrones/Jugar/{e.M}?handler=Foto&u={e.U}&v={e.F.Ticks}";
+                <a href="@url" target="_blank"><img class="mr-jfoto" src="@url" alt="Papel de @J.Nombre(e.Q)" loading="lazy" /></a>
+            }
+            @if (e.Texto != null) { <div class="mr-escrito-papel">@e.Texto</div> }
+            @if (e.Votos.TryGetValue(otro, out var vo))
+            {
+                <p class="mr-jotro">@J.Nombre(otro) le ha puesto @(new string('★', vo.E))@(vo.C != null ? $" · «{vo.C}»" : "")</p>
+            }
+            <form method="post" asp-page-handler="Votar" class="mr-jform">
+                <input type="hidden" name="u" value="@e.U" /><input type="hidden" name="m" value="@e.M" /><input type="hidden" name="tipo" value="@e.Tipo" />
+                <div class="mr-jest">
+                    @for (var n = 1; n <= 3; n++)
+                    {
+                        <label><input type="radio" name="e" value="@n" required @(mio?.E == n ? "checked" : "") /><span><b>@(new string('⭐', n))</b> @rubrica[n.ToString()]</span></label>
+                    }
+                </div>
+                <input class="mr-jcom" name="c" maxlength="300" placeholder="Comentario para @J.Nombre(e.Q) (opcional)" value="@mio?.C" />
+                <button class="mr-btn">@(hecha ? "Cambiar mi veredicto" : "⚖️ Juzgar")</button>
+            </form>
+        </div>
+    }
+}
 @section Head {
     <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/css/marrones.css" asp-append-version="true" />
@@ -11,6 +45,17 @@
         <a class="mr-volver" href="/Juegos/Marrones" aria-label="Volver">‹</a>
         <div class="mr-tit"><small>Marrones de casa</small><b>⚖️ Los jueces</b></div>
     </div>
+
+    <h2 class="mr-h2" id="por-juzgar">⚖️ Por juzgar @(Model.Pendientes.Count > 0 ? $"({Model.Pendientes.Count})" : "")</h2>
+    @if (Model.Pendientes.Count == 0) { <p class="mr-sub">Nada pendiente. Los jueces pueden irse a merendar.</p> }
+    @foreach (var e in Model.Pendientes) { await Entrega(e, false); }
+
+    @if (Model.Juzgadas.Count > 0)
+    {
+        <details class="mr-jjuzgadas"><summary class="mr-h2">✅ Ya juzgadas por ti (@Model.Juzgadas.Count)</summary>
+            @foreach (var e in Model.Juzgadas) { await Entrega(e, true); }
+        </details>
+    }
 
     <h2 class="mr-h2">🥸 Charlas con el Liante</h2>
     @if (Model.Charlas.Count == 0) { <p class="mr-sub">Todavía nadie ha discutido con él.</p> }

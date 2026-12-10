@@ -397,3 +397,16 @@ body:has(nav.barra) .mr-aviso { bottom: 84px; }
 .mr-area { width: 100%; font: inherit; font-size: 16px; border: 2.5px solid var(--tinta); border-radius: 14px; padding: 10px 12px; background: #fffdf4; color: var(--tinta); resize: vertical; }
 .mr-escrito-papel { background: #fffdf4 repeating-linear-gradient(transparent 0 25px, #cfe0f2 25px 26px); border: 2px solid var(--borde); border-radius: 10px; padding: 4px 10px; line-height: 26px; white-space: pre-wrap; font-size: 15px; }
 .mr-btn.cargando { opacity: .7; pointer-events: none; }
+.mr-jentrega { background: #fff; border: 2.5px solid var(--tinta); border-radius: 18px; padding: 12px; margin: 12px 0; box-shadow: 0 4px 0 var(--tinta); }
+.mr-jcab small { display: block; color: var(--suave); font-size: 12.5px; }
+.mr-jconsigna { font-size: 13.5px; background: #f7f1e8; border-radius: 10px; padding: 6px 10px; margin: 8px 0; }
+.mr-jfoto { width: 100%; border-radius: 10px; border: 2px solid var(--tinta); display: block; margin: 6px 0; }
+.mr-jotro { font-size: 13px; color: var(--suave); margin: 6px 0 0; }
+.mr-jest { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 6px; }
+.mr-jest label { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; background: #f7f1e8; border: 2px solid transparent; border-radius: 10px; padding: 6px 8px; cursor: pointer; }
+.mr-jest label:has(input:checked) { border-color: var(--naranja); background: #fff0e6; }
+.mr-jest input { margin-top: 3px; accent-color: var(--naranja); }
+.mr-jcom { width: 100%; font: inherit; font-size: 15px; border: 2px solid var(--tinta); border-radius: 12px; padding: 8px 10px; }
+.mr-jjuzgadas summary { cursor: pointer; }
+.mr-badge-jueces { display: inline-block; background: #e23d3d; color: #fff; border: 2px solid #241a2e; border-radius: 10px; padding: 0 8px; font-weight: 700; font-size: 13px; }
+.mr-tarjeta .jueces { position: absolute; left: 12px; bottom: 8px; z-index: 2; background: #fff; color: #241a2e; border: 2px solid #241a2e; border-radius: 10px; padding: 1px 8px; font-weight: 700; font-size: 13px; }

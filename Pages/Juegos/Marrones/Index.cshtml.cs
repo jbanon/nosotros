@@ -8,7 +8,7 @@ using MR = Love.Services.Marrones;
 namespace Love.Pages.Juegos.Marrones;
 
 /// <summary>Portada de «Marrones de casa»: quién juega, el camino al premio, temporadas, fichas, disfrazados y álbum.</summary>
-public class IndexModel(MR mr) : PageModel
+public class IndexModel(MR mr, MarronesEntregas entregas) : PageModel
 {
     public record FilaMarron(MarronesContenido.Marron M, string Estado);   // hecho · nuevo · abierto · repaso · fecha · orden
     public record Jugador(MR.Persona P, int Hechos, int Cartas, int Cocos, bool Cara, bool Yo);
@@ -23,6 +23,7 @@ public class IndexModel(MR mr) : PageModel
     public int DiasQuedan { get; private set; }
     public bool Revelacion { get; private set; }
     public int? Repaso { get; private set; }
+    public int PorJuzgar { get; private set; }
     public DateOnly Hoy { get; private set; }
     /// <summary>«el lunes» si se abre el lunes que viene; si no, la fecha.</summary>
     public string CuandoAbre(MarronesContenido.Marron m) { var d = MR.AbreEl(m); return d.DayNumber - Hoy.DayNumber <= 7 ? "el lunes" : "el " + d.ToString("d/M"); }
@@ -51,6 +52,7 @@ public class IndexModel(MR mr) : PageModel
             Filas[t.Numero] = t.Marrones.Select(m => new FilaMarron(m,
                 estados[m.Id] == "abierto" && m == siguiente ? "nuevo" : estados[m.Id])).ToList();
         Repaso = mr.RepasoPendiente(User, Prog);
+        if (Explora) PorJuzgar = (await entregas.PorJuzgar(User.EsAdmin() ? "javi" : "raquel")).Count;
 
         var hoy = mr.Hoy;
         Hoy = hoy;
