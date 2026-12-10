@@ -875,6 +875,10 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   canjeados —paga, moto— por detrás).
 - Va en `/Juegos`, en un apartado **propio, grande y al principio**. Javi y Raquel pueden recorrerlo entero (todo abierto)
   para proponer mejoras. El contenido completo lo escribe un agente con **Fable**, sin prisa y muy pensado.
+- **Montaje, fase 1** (Arq, 2026-12-10): niños solo con el interruptor `marrones:ninos` de Admin › Configuración, y en
+  orden (cada marrón se abre al terminar el anterior); invitados nunca. Cocos: 2 por carta, 1 por acierto a la primera
+  (grupo y ráfaga), 2 por escala y 2 por dilema; al repetir se queda la mejor marca. El grupo no deja seguir hasta leer
+  (espera según la longitud). Los dilemas y las escalas enseñan lo que eligió el resto de la familia.
 
 ## Regalo para Raquel: 5 tiradas extra (Javier, 2026-12-10)
 - «Ha tirado el dado un montón de veces y ni un 6»: 5 tiradas extra del dado de la BriskaFama, por guapa y por ser el

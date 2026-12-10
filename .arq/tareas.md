@@ -13,7 +13,7 @@
   decisiones → Comida); una skill propia de Alexa queda como opción si la piden.
 
 ## Hilos abiertos
-- **Marrones de casa**: fase 1 en la app encargada a Nosotros-Opus (2026-12-10; tarjeta bajo Récords a fila entera, solo Javi y Raquel). Contenido completo escrito (Fable): `Seed/pensar/guia.md`, `t1`–`t8.json`, `final.json`, comprobador `valida.py`. Pendiente: que Javi y Raquel lo recorran y respondan las dudas de `guia.md` (equilibrio de disfrazadas, despedida de Briska en T8, apodos nuevos en la galería). Faltan caricaturas de Javi y Raquel; Miranda, a rehacer. Después: montarlo en `/Juegos` (apartado propio arriba) con vista completa para Javi y Raquel.
+- **Marrones de casa**: fase 1 montada en `/Juegos/Marrones` (ver Resueltas). Pendiente: que Javi y Raquel lo recorran (dudas de `guia.md`: equilibrio de disfrazadas, despedida de Briska en T8, apodos) y decidan cuándo abrirlo a los niños (Admin › Configuración). **Fase 2**: subir la foto del papel, veredicto de los jueces (⭐ de Javi y Raquel), diálogo real con el Liante (agente) y canje del premio (paga o moto). Faltan caricaturas de Javi y Raquel (`App_Data/pensar/{javi,raquel}-cara.jpg`; sin ellas sale la inicial); Miranda, a rehacer.
 - **La Ruta de Briska**: Javier la prueba en móviles reales (2-4). Ajustes de reglas con `tools/ruta` (ver LEEME). Ideas que quedan: modo tele, más misiones, Briska dibujada mejor en el mapa.
 - Riesgos apuntados por la revisión (sin tocar, poco probables): mensajes de la Fiesta con tipos raros dan 500; `Marcas.Importar` sin acotar; dos tiradas del dado a la vez; invitados comparten crucigrama.
 - **La Gran Fiesta de Briska**: fases 1-5 hechas. Queda la fase 6 opcional (modo tele, preguntas propias en Admin) de `.arq/borradores/fiesta.md`. Pendiente probarla en móviles reales con duelos y Disney.
@@ -68,6 +68,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-10 | Marrones de casa, fase 1: tarjeta cartel en Juegos bajo Récords (Javi y Raquel; niños con `marrones:ninos` desde Admin › Configuración), portada (quién juega, camino al premio, temporadas, fichas, disfrazados, álbum), los 5 tipos de paso, final con Liante/papel/Lía a los jueces en «próximamente», ficha al cerrar temporada y revelación. Contenido: `MarronesContenido`; progreso en Config `marrones:prog:{id}`; caras en `App_Data/pensar/{slug}-cara.jpg` | — |
 | 2026-12-10 | Programadores: sesiones Nosotros-Arq/Opus/Sonnet con control remoto; worktrees `love-opus` y `love-sonnet` (puertos 5101/5102), guía `.arq/programadores.md` y arranque con la máquina `tools/sesiones/nosotros.sh` (crontab @reboot, retoman contexto) | — |
 | 2026-12-10 | Regalo para Raquel: 5 tiradas extra trucadas (3 seises → 3 Briskas) en `/Juegos/Regalo`, con aviso al entrar hasta que lo abre, tarjeta en Juegos bajo Récords (mientras le queden tiradas; Javi la ve en diciembre) y vista previa para Javi | — |
 | 2026-12-10 | «Marrones de casa» (filosofía sin decirlo): boceto estático `Seed/pensar/boceto.html` con el marrón 1 (zapatillas de la suerte), cartas, grupo, el Liante con guion y temario en `Seed/pensar/LEEME.md` | — |

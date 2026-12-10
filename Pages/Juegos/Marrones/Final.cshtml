@@ -1,0 +1,67 @@
+@page
+@model Love.Pages.Juegos.Marrones.FinalModel
+@using M = Love.Pages.Juegos.Marrones.FinalModel
+@{
+    ViewData["Title"] = "Los disfrazados · Marrones de casa";
+    var f = Model.F;
+    var fin = f["final"];
+}
+@section Head {
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/marrones.css" asp-append-version="true" />
+}
+<div class="mr mr-final">
+    <div class="mr-cab">
+        <a class="mr-volver" href="/Juegos/Marrones" aria-label="Volver">‹</a>
+        <div class="mr-tit"><small>Marrones de casa</small><b>🎭 @M.S(f, "titulo")</b></div>
+    </div>
+    <p class="mr-intro">@M.S(f, "intro")</p>
+    <p class="mr-sub mr-centro">Toca cada silueta para quitarle el disfraz.</p>
+
+    <div class="mr-revelados">
+        @foreach (var d in (f["disfrazados"] as System.Text.Json.Nodes.JsonArray ?? []).OfType<System.Text.Json.Nodes.JsonObject>())
+        {
+            <div class="mr-revelado" tabindex="0" role="button"><div class="mr-giro">
+                <div class="mr-cara1"><span class="t mr-comic">Temporada @d["temporada"]</span><div class="mr-sil-grande"><span class="q">?</span></div><b>@M.S(d, "apodo")</b><span class="girar">↻ toca para quitarle el disfraz</span></div>
+                <div class="mr-cara2">
+                    <small class="apodo">«@M.S(d, "apodo")» era…</small>
+                    <h3 class="mr-comic">@M.S(d, "quien")</h3>
+                    <small class="epoca">@M.S(d, "epoca")</small>
+                    <p>@M.S(d, "revelacion")</p>
+                    <blockquote>@M.S(d, "cita")</blockquote>
+                </div>
+            </div></div>
+        }
+    </div>
+
+    @if (f["colados"] is System.Text.Json.Nodes.JsonArray colados && colados.Count > 0)
+    {
+        <h2 class="mr-h2">🤫 Y los que se colaron sin disfraz</h2>
+        <div class="mr-colados">
+            @foreach (var c in colados.OfType<System.Text.Json.Nodes.JsonObject>())
+            {
+                <div class="mr-colado"><b>@M.S(c, "quien")</b><small>@M.S(c, "donde")</small><p>@M.S(c, "que")</p></div>
+            }
+        </div>
+    }
+
+    @if (fin != null)
+    {
+        <div class="mr-gran-final">
+            <h2 class="mr-comic">@M.S(fin, "titulo")</h2>
+            <p>@M.S(fin, "texto")</p>
+            <p class="cierre">@M.S(fin, "cierre")</p>
+            <img src="/img/briska/presentadora.webp" alt="Briska" />
+        </div>
+    }
+    <a class="mr-btn mr-claro" href="/Juegos/Marrones">Volver a los marrones</a>
+</div>
+@section Scripts {
+<script>
+document.querySelectorAll('.mr-revelado').forEach(r => {
+  const g = () => r.classList.toggle('vuelta');
+  r.addEventListener('click', g);
+  r.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g(); } });
+});
+</script>
+}

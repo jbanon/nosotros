@@ -1,0 +1,131 @@
+@page
+@model Love.Pages.Juegos.Marrones.IndexModel
+@{
+    ViewData["Title"] = "Marrones de casa";
+    var total = Model.C.Total;
+    var hechos = Model.Prog.Hechos.Count;
+    var cuantos = Model.EnQuincena;
+}
+@section Head {
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/marrones.css" asp-append-version="true" />
+}
+@functions {
+    Microsoft.AspNetCore.Html.IHtmlContent Cara(string slug, string nombre) => Model.ConCara.Contains(slug)
+        ? Html.Raw($"<img class=\"mr-cara\" src=\"/Juegos/Marrones/Cara/{slug}\" alt=\"{nombre}\" loading=\"lazy\" />")
+        : Html.Raw($"<span class=\"mr-cara\" aria-label=\"{nombre}\">{nombre[0]}</span>");
+}
+<div class="mr">
+    <div class="mr-arriba"><a class="mr-volver" href="/Juegos" aria-label="Volver">‹</a></div>
+
+    <div class="mr-cartel">
+        <h1 class="mr-comic">Marrones <span>de casa</span></h1>
+        <p>Problemas del día a día. Ninguno es tan fácil como parece.</p>
+        <div class="mr-caras">
+            @foreach (var g in Love.Services.Marrones.Gente.Where(g => Model.ConCara.Contains(g.Slug)))
+            {
+                <img src="/Juegos/Marrones/Cara/@g.Slug" alt="@g.Nombre" />
+            }
+        </div>
+        <img class="mr-cartel-briska" src="/img/briska/presentadora.webp" alt="Briska" />
+    </div>
+
+    <div class="mr-quien">
+        @foreach (var j in Model.Familia)
+        {
+            <div class="mr-miembro@(j.Yo ? " yo" : "")" title="@j.P.Nombre: @j.Hechos de @total marrones, @j.Cartas cartas, @j.Cocos cocos">
+                <div class="mr-anillo" style="--p:@((int)Math.Round(100.0 * j.Hechos / Math.Max(1, total)))">@Cara(j.P.Slug, j.P.Nombre)</div>
+                <span>@j.P.Nombre</span>
+                <small>@j.Hechos/@total</small>
+            </div>
+        }
+    </div>
+
+    <div class="mr-premio">
+        <div class="mr-premio-tt"><b class="mr-comic">🎁 El premio de la quincena</b><small>@(Model.DiasQuedan == 1 ? "último día" : $"quedan {Model.DiasQuedan} días")</small></div>
+        <div class="mr-camino">
+            <span class="mr-parada@(cuantos >= 1 ? " si" : "")">@(cuantos >= 1 ? "✔" : "1")<small>Marrón 1</small></span><span class="mr-tramo@(cuantos >= 1 ? " si" : "")"></span>
+            <span class="mr-parada@(cuantos >= 2 ? " si" : "")">@(cuantos >= 2 ? "✔" : "2")<small>Marrón 2</small></span><span class="mr-tramo@(cuantos >= 2 ? " si" : "")"></span>
+            <span class="mr-parada">📝<small>Papel aprobado</small></span><span class="mr-tramo"></span>
+            <span class="mr-parada gordo">🎁<small>Paga <b>o</b> moto</small></span><span class="mr-tramo"></span>
+            <span class="mr-parada gordo doble">🏍️<small><b>¡Las dos!</b></small></span>
+        </div>
+        <details class="mr-reglas">
+            <summary>¿Cómo se gana?</summary>
+            <div>🎁 <b>Uno a elegir</b> (💶 paga o 🏍️ paseo en moto): 2 marrones en la quincena y una misión de papel que los jueces den por buena.</div>
+            <div>🎁🎁 <b>Los dos</b>: si además los jueces (Javi y Raquel) ven que lo has <b>currado de verdad</b>: ⭐⭐⭐ de los dos en el papel o en «Lía a los jueces».</div>
+            <div class="mr-suave">Los cocos 🥥 no compran el premio: son para el álbum y para presumir. Así no vale darle a botones sin pensar.</div>
+            <div class="mr-suave">📸 Lo de subir el papel y los jueces llega muy pronto.</div>
+        </details>
+    </div>
+
+    @if (Model.Explora)
+    {
+        <p class="mr-explora">👀 Javi y Raquel lo tenéis todo abierto para explorar. Lo que juguéis cuenta como vuestro.</p>
+    }
+
+    @foreach (var t in Model.C.Temporadas)
+    {
+        var filas = Model.Filas[t.Numero];
+        var hechasT = filas.Count(f => f.Estado == "hecho");
+        var bloqueada = filas.All(f => f.Estado == "cerrado");
+        <details class="mr-temporada@(bloqueada ? " bloqueada" : "")" @(t.Numero == Model.TemporadaActual ? "open" : "")>
+            <summary>
+                <span class="mr-cinta mr-comic">Temporada @t.Numero</span>
+                <span class="mr-temp-emo">@t.Emoji</span>
+                <span class="mr-temp-tit"><b>@t.Titulo</b><small>@(bloqueada ? "🔒 " : "")@t.Subtitulo</small></span>
+                <span class="mr-temp-cuenta">@hechasT/@filas.Count</span>
+            </summary>
+            @foreach (var f in filas)
+            {
+                if (f.Estado == "cerrado")
+                {
+                    <div class="mr-marron cerrado"><span class="mr-ico">@f.M.Emoji</span><span><b>@f.M.Titulo</b><small>🔒 Se abre al terminar el anterior</small></span></div>
+                }
+                else
+                {
+                    <a class="mr-marron @f.Estado" href="/Juegos/Marrones/Jugar/@f.M.Id"><span class="mr-ico">@f.M.Emoji</span><span><b>@f.M.Titulo</b><small>@f.M.Teaser</small></span>@if (f.Estado == "hecho") { <span class="mr-hecho">✔</span> }</a>
+                }
+            }
+        </details>
+    }
+
+    <h2 class="mr-h2">🗂️ Fichas de temporada</h2>
+    <p class="mr-sub">Al acabar cada temporada se gana su ficha. Toca para darle la vuelta.</p>
+    <div class="mr-fichas">
+        @foreach (var t in Model.C.Temporadas)
+        {
+            if (!Model.FichaAbierta(t))
+            {
+                <div class="mr-ficha cerrada"><div class="mr-giro"><div class="mr-cara1">🔒<br />Ficha @t.Numero<br /><b>@t.Titulo</b></div></div></div>
+                continue;
+            }
+            <partial name="_Ficha" model="(Model.C, t, Model.Prog)" />
+        }
+    </div>
+
+    <h2 class="mr-h2">🕵️ Los disfrazados</h2>
+    <p class="mr-sub">Gente rara que se cuela en los marrones. Quiénes son de verdad… se sabrá al final.</p>
+    <div class="mr-galeria">
+        @foreach (var t in Model.C.Temporadas)
+        {
+            var ver = Model.PistasVisibles(t);
+            <button type="button" class="mr-silueta@(ver ? "" : " oculta")" data-apodo="@t.Apodo" data-t="@t.Numero" data-pistas="@(ver ? System.Text.Json.JsonSerializer.Serialize(t.Pistas, Love.Services.MarronesContenido.Js) : "[]")">
+                <span class="q">?</span><small>@(ver ? t.Apodo : "Temporada " + t.Numero)</small>
+            </button>
+        }
+    </div>
+    @if (Model.Revelacion)
+    {
+        <a class="mr-btn mr-lila mr-revelar" href="/Juegos/Marrones/Final">🎭 Quitarles el disfraz</a>
+    }
+
+    <button type="button" class="mr-btn mr-claro" id="mr-album-btn">🃏 Mi álbum · @Model.Prog.Cartas.Count de @Model.C.Cartas.Count</button>
+    <p class="mr-pie">@hechos de @total marrones · @Model.Prog.Cocos 🥥</p>
+</div>
+<div class="mr-velo" id="mr-velo"></div>
+<script type="application/json" id="mr-album">@Html.Raw(Model.AlbumJson)</script>
+@section Scripts {
+    <script src="/js/marrones.js" asp-append-version="true"></script>
+    <script>marrones.portada();</script>
+}

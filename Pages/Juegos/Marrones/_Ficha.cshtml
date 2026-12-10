@@ -1,0 +1,34 @@
+@model (Love.Services.MarronesContenido C, Love.Services.MarronesContenido.Temporada T, Love.Services.Marrones.Progreso P)
+@{
+    var (c, t, p) = Model;
+    var hechos = t.Marrones.Where(m => p.Hechos.ContainsKey(m.Id)).Select(m => p.Hechos[m.Id]).ToList();
+    var cartasT = t.Marrones.SelectMany(m => m.Cartas).ToList();
+    var mias = cartasT.Count(p.Cartas.Contains);
+    var ficha = t.Ficha;
+    string S(string k) => ficha[k]?.GetValue<string>() ?? "";
+    var claves = (ficha["claves"] as System.Text.Json.Nodes.JsonArray)?.Select(x => x!.GetValue<string>()).ToList() ?? [];
+}
+<div class="mr-ficha" tabindex="0" role="button" aria-label="Ficha @t.Numero: dar la vuelta"><div class="mr-giro">
+    <div class="mr-cara1">
+        <span class="t">Ficha @t.Numero · Temporada @t.Numero</span>
+        <h4>@S("titulo")</h4>
+        <div class="idea">@S("idea")</div>
+        <div class="pie"><span class="sil"></span><span>Te acompañó <b>«@t.Apodo»</b>. Quién era… al final.</span></div>
+        <span class="girar">↻ toca para ver tus logros</span>
+    </div>
+    <div class="mr-cara2">
+        <h5>🔑 Lo que te llevas</h5>
+        <ul>@foreach (var k in claves) { <li>@k</li> }</ul>
+        <h5>🏅 Tus logros</h5>
+        <div class="mr-logros">
+            <div><b>@hechos.Count/@t.Marrones.Count</b> marrones</div>
+            <div><b>@mias/@cartasT.Count</b> cartas</div>
+            <div><b>@hechos.Sum(h => h.Cocos)</b> 🥥 cocos</div>
+            <div><b>@hechos.Sum(h => h.Prim)/@hechos.Sum(h => h.Tot)</b> a la primera</div>
+        </div>
+        <h5>🍽️ Para sacar en la cena</h5>
+        <p class="mr-cena">@S("pregunta_cena")</p>
+        <h5>🎁 Premios</h5>
+        <div class="mr-canje"><span class="pend">💶 Paga · 🏍️ Moto: con los jueces, muy pronto</span></div>
+    </div>
+</div></div>

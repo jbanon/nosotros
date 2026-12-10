@@ -13,6 +13,7 @@
 @inject Love.Services.MurdokusCasa MkCasa
 @inject Love.Services.PuzzleCasa PuzzleCasa
 @inject Love.Services.Regalos Regalos
+@inject Love.Services.Marrones Marrones
 @{
     ViewData["Title"] = "Juegos";
     var yo = int.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
@@ -22,12 +23,20 @@
     var historiaMia = await Historia.DeSemana(yo, Reloj.Lunes(Reloj.Hoy));
     var historiaJugada = historiaMia?.Fin != null && !User.SinLimite();
     var miranda = User.EsNina();
+    var verMarrones = await Marrones.Puede(User);
     var diarios = new List<(JuegosDiarios.Juego j, DateOnly? bloq, Love.Models.JuegoPartida? hoy)>();
     foreach (var j in JuegosDiarios.Todos)
     {
         var bloq = User.EsAdmin() ? null : await Diarios.BloqueadoPara(j, Reloj.Hoy, User.SinLimite());
         if (bloq == DateOnly.MaxValue) continue;   // juego aún sin hacer
         diarios.Add((j, bloq, await Diarios.DeHoy(yo, j, Reloj.Hoy)));
+    }
+}
+@section Head {
+    @if (verMarrones)
+    {
+        <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="/css/marrones.css" asp-append-version="true" />
     }
 }
 <div class="cab"><h1>Juegos</h1><span class="jg-cab-acc"><button type="button" class="accion" id="jg-vista-btn">☰ Detalles</button>@if (User.EsAdmin()) { <a class="accion" href="/Juegos/Frases">✏️ Frases</a> }</span></div>
@@ -54,6 +63,19 @@
         <p>Podio, medallero, duelos cara a cara, quién lleva más Briskas… y el dado del día de cada juego 🎲</p>
     </div>
 </a>
+@if (verMarrones)
+{
+    // Marrones de casa (2026-12-10): apartado propio, grande y al principio (Javi y Raquel; los niños cuando Javi lo abra)
+    var mrHechos = (await Marrones.De(yo)).Hechos.Count;
+    var mrTotal = Marrones.C.Total;
+    <a class="mr-tarjeta" href="/Juegos/Marrones">
+        @if (mrHechos == 0) { <span class="sello">¡NUEVO!</span> } else { <span class="sello" style="background:#1f9e68">@mrHechos/@mrTotal</span> }
+        <h2>Marrones <span>de casa</span></h2>
+        <p>Problemas del día a día. Ninguno es tan fácil como parece.</p>
+        <div class="caras">@foreach (var s in Marrones.ConCara()) { <img src="/Juegos/Marrones/Cara/@s" alt="" loading="lazy" /> }</div>
+        <img class="briska" src="/img/briska/presentadora.webp" alt="" loading="lazy" />
+    </a>
+}
 @{
     // Regalo para Raquel (2026-12-10): tarjeta mientras le queden tiradas; Javi la ve en vista previa durante diciembre
     var rgN = Love.Services.Regalos.DadosRaquel.Length;

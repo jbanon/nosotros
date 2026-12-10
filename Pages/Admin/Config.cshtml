@@ -21,6 +21,12 @@
     <label class="campo"><span>Declaración permanente (una línea por verso; vacío para ocultarla)</span><textarea asp-for="Declaracion" rows="6"></textarea></label>
     <button class="btn primario ancho">Guardar</button>
 </form>
+<form method="post" asp-page-handler="Marrones" class="tarjeta">
+    <h2 class="mb">🕵️ Marrones de casa</h2>
+    <p class="suave peq cab-sub">@(Model.MarronesNinos ? "Abierto: los niños lo ven en Juegos y van marrón a marrón." : "Ahora solo lo veis Javi y Raquel (con todo abierto). Los niños no lo ven en Juegos.")</p>
+    <input type="hidden" name="abrir" value="@(Model.MarronesNinos ? "false" : "true")" />
+    <button class="btn @(Model.MarronesNinos ? "" : "primario ") ancho">@(Model.MarronesNinos ? "Cerrárselo a los niños" : "Abrírselo a los niños")</button>
+</form>
 <form method="post" asp-page-handler="Pin" class="tarjeta">
     <h2 class="mb">Cambiar PIN</h2>
     <label class="campo"><span>Usuario</span><select name="rol"><option value="Raquel">Raquel</option><option value="Admin">Javi</option><option value="Miranda">Miranda</option><option value="Aroa">Aroa</option><option value="Elsa">Elsa</option><option value="Marcos">Marcos</option><option value="Naia">Naia</option></select></label>

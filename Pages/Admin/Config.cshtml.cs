@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Love.Pages.Admin;
 
-public class ConfigModel(ConfigService config, PinAuth auth, FileStorage files, SeedService seed, AppDb db) : PageModel
+public class ConfigModel(ConfigService config, PinAuth auth, FileStorage files, SeedService seed, AppDb db, Love.Services.Marrones marrones) : PageModel
 {
     [BindProperty] public string Veva { get; set; } = "";
     [BindProperty] public string Hipoteca { get; set; } = "";
@@ -20,6 +20,7 @@ public class ConfigModel(ConfigService config, PinAuth auth, FileStorage files, 
     [BindProperty] public int RacionesLista { get; set; } = 12;
     [BindProperty] public string Declaracion { get; set; } = "";
     public string? Mensaje { get; set; }
+    public bool MarronesNinos { get; set; }
 
     public async Task OnGet() => await Cargar();
 
@@ -32,6 +33,16 @@ public class ConfigModel(ConfigService config, PinAuth auth, FileStorage files, 
         NombreElla = await config.Get(ConfigClaves.NombreElla, "Raquel");
         RacionesLista = (int)await config.GetDecimal(ConfigClaves.RacionesLista, 12);
         Declaracion = await config.Get(ConfigClaves.Declaracion, ConfigClaves.DeclaracionPorDefecto);
+        MarronesNinos = await marrones.NinosAbierto();
+    }
+
+    /// <summary>«Marrones de casa»: abrirlo (o cerrarlo) a los niños. Javi y Raquel lo ven siempre.</summary>
+    public async Task<IActionResult> OnPostMarrones(bool abrir)
+    {
+        await marrones.AbrirNinos(abrir);
+        await Cargar();
+        Mensaje = abrir ? "Marrones de casa: abierto a los niños" : "Marrones de casa: solo Javi y Raquel";
+        return Page();
     }
 
     static decimal D(string s, decimal def) => decimal.TryParse(s.Replace(',', '.'), NumberStyles.Any, CultureInfo.InvariantCulture, out var v) ? v : def;
