@@ -1,28 +1,64 @@
 @page
 @model Love.Pages.Juegos.PelotazoModel
-@{ ViewData["Title"] = "¡Pelotazo!"; }
+@inject IWebHostEnvironment Env
+@{ ViewData["Title"] = "Elsa's chaos"; }
 @section Head {
     <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/css/pelotazo.css" asp-append-version="true" />
+}
+@{
+    var elsa = Model.ListaTiradores.First(t => t.Id == "elsa");
+    string[] torre = ["javi", "raquel", "marcos", "naia", "miranda", "aroa"];
+    var nuevos = Model.ListaTiradores.Where(t => !t.Abierto && t.Superar != null)
+        .ToDictionary(t => t.Superar!.Value.ToString(), t => new { id = t.Id, nombre = t.Nombre, url = t.Url });
 }
 <div class="pz">
     <div class="pz-arriba"><a class="pz-volver" href="/Juegos" aria-label="Volver">‹</a></div>
 
     <div class="pz-cartel">
-        <h1>¡Pelotazo!</h1>
-        <p class="pz-sub">Briska contra el champú antipulgas</p>
+        <span class="pz-luna" aria-hidden="true"></span>
+        <h1>Elsa's chaos</h1>
+        <p class="pz-sub">Elsa contra la cara de todos los demás</p>
         <div class="pz-escena" aria-hidden="true">
-            <img class="pz-esc-briska" src="/img/briska/rasca.webp" alt="" />
-            <img class="pz-esc-pulga" src="/img/briska/premios/bripulgosa.webp" alt="" />
+            <img class="pz-esc-elsa" src="@elsa.Url" alt="" />
             <span class="pz-esc-bola"></span>
+            <div class="pz-esc-torre">
+                @for (var i = 0; i < torre.Length; i++)
+                {
+                    var url = Model.Caras.GetValueOrDefault(torre[i]);
+                    <span class="pz-esc-cara c@(i)">@if (!string.IsNullOrEmpty(url)) { <img src="@url" alt="" /> }</span>
+                }
+                <i class="pz-esc-viga v0"></i><i class="pz-esc-viga v1"></i>
+                <i class="pz-esc-pilar p0"></i><i class="pz-esc-pilar p1"></i><i class="pz-esc-pilar p2"></i><i class="pz-esc-pilar p3"></i>
+            </div>
         </div>
     </div>
 
     <section class="pz-hoja">
-        <p>Sábado, día de baño. Los <b>botes de champú antipulgas</b> se han atrincherado en casa detrás de cajas, libros y cojines.
-            Bripulgosa no piensa bañarse y Briska, menos.</p>
-        <p><b>Tira de la pelota hacia atrás y suéltala.</b> Cuanto más estires el calcetín, más fuerte sale. Tumba todos los botes con las pelotas que tienes: las que te sobren dan puntos de propina.</p>
+        <p>Esta noche, los demás se han subido a unas torres de tablas, cristales y ladrillos, y no piensan bajar. Elsa tiene un
+            <b>tirachinas gigante</b> y un montón de balones.</p>
+        <p><b>Tira de la goma hacia atrás y suéltala.</b> El balón sale en parábola: mira dónde cae y corrige el siguiente. Lo que cae
+            desde arriba hace más daño. Con el balón en el aire, <b>toca la pantalla</b> para usar el poder del tirador. Arrastra el
+            paisaje para mirar las torres.</p>
 
+        <h2 class="pz-tit">¿Quién tira?</h2>
+        <div class="pz-tiradores">
+            @foreach (var t in Model.ListaTiradores)
+            {
+                if (t.Abierto)
+                {
+                    <button type="button" class="pz-tir@(t.Id == "elsa" ? " si" : "")" data-id="@t.Id" aria-pressed="@(t.Id == "elsa" ? "true" : "false")">
+                        <img src="@t.Url" alt="" loading="lazy" /><b>@t.Nombre</b><small>@t.Poder</small>
+                    </button>
+                }
+                else
+                {
+                    <div class="pz-tir cerrado"><img src="@t.Url" alt="" loading="lazy" /><b>🔒 @t.Nombre</b><small>supera la pantalla @t.Superar</small></div>
+                }
+            }
+        </div>
+
+        <h2 class="pz-tit">Pantallas</h2>
         <div class="pz-pantallas">
             @foreach (var p in Model.Lista)
             {
@@ -34,17 +70,19 @@
                     <span class="pz-pant-e" aria-label="@est estrellas">@for (var i = 1; i <= 3; i++) { <i class="@(i <= est ? "si" : "")">★</i> }</span>
                 </button>
             }
-            <div class="pz-pant cerrada"><span class="pz-pant-n">2</span><span class="pz-pant-t"><b>🔒 Muy pronto</b><small>Los botes se cambian de habitación</small></span></div>
-            <div class="pz-pant cerrada"><span class="pz-pant-n">3</span><span class="pz-pant-t"><b>🔒 Muy pronto</b><small>El último fuerte</small></span></div>
+            <div class="pz-pant cerrada"><span class="pz-pant-n">2</span><span class="pz-pant-t"><b>🔒 Muy pronto</b><small>Un fuerte con petardos</small></span></div>
+            <div class="pz-pant cerrada"><span class="pz-pant-n">3</span><span class="pz-pant-t"><b>🔒 Muy pronto</b><small>La torre de cristal y los globos</small></span></div>
         </div>
-        <p class="pz-reto">⭐⭐⭐ en el salón: tirada del dado de Briska.</p>
+        <p class="pz-reto">⭐⭐⭐ en la pantalla 1: tirada del dado.</p>
     </section>
 </div>
 
-<div class="pz-juego" id="pz-juego" data-estrellas="@string.Join(",", Love.Pages.Juegos.PelotazoModel.Estrellas[0])" hidden>
+<div class="pz-juego" id="pz-juego" hidden data-gente="@Model.Gente" data-v="@Model.VersionNiveles(Env)"
+     data-tiradores="@System.Text.Json.JsonSerializer.Serialize(Model.ListaTiradores.ToDictionary(t => t.Id, t => t.Url))"
+     data-nuevos="@System.Text.Json.JsonSerializer.Serialize(nuevos)">
     <canvas id="pz-canvas"></canvas>
     <div class="pz-hud">
-        <div class="pz-bolas" id="pz-bolas" aria-label="Pelotas"></div>
+        <div class="pz-bolas" id="pz-bolas" aria-label="Balones"></div>
         <div class="pz-puntos" id="pz-puntos">0</div>
         <div class="pz-botones">
             <button type="button" class="pz-mini" id="pz-otra" aria-label="Empezar otra vez">↻</button>
@@ -60,6 +98,7 @@
             <div class="pz-fin-e" id="pz-fin-e"><i>★</i><i>★</i><i>★</i></div>
             <p class="pz-fin-p" id="pz-fin-p"></p>
             <p class="pz-fin-r" id="pz-fin-r"></p>
+            <div class="pz-fin-nuevo" id="pz-fin-nuevo" hidden><img alt="" /><b></b></div>
             <div class="pz-fin-b">
                 <button type="button" class="pz-btn" id="pz-fin-otra">↻ Otra vez</button>
                 <button type="button" class="pz-btn pz-claro" id="pz-fin-salir">Salir</button>
@@ -70,5 +109,8 @@
 @Html.AntiForgeryToken()
 @section Scripts {
     <script src="/js/vendor/planck.min.js" asp-append-version="true"></script>
+    <script src="/js/tirachinas/fisica.js" asp-append-version="true"></script>
+    <script src="/js/tirachinas/motor.js" asp-append-version="true"></script>
+    <script src="/js/tirachinas/tema-elsa.js" asp-append-version="true"></script>
     <script src="/js/pelotazo.js" asp-append-version="true"></script>
 }

@@ -827,16 +827,55 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   - **Rápidos**: 16/36/64 piezas (4×4, 6×6, 8×8) con cualquiera de los dos dibujos, contra el reloj; récords `puzzle16/36/64` (menos es mejor); el 36 y el 64 dan la tirada del día; **terminar uno de 64 da la socorrista**.
   - Piezas con pestañas de verdad dibujadas en canvas (`js/puzzle.js`, sin librerías): se arrastran a su sitio o se toca la pieza y luego su sitio; solo encajan en su sitio. «Guía» enseña la imagen en tenue; «Solo bordes» en los rápidos; «Acercar» (×2) en el de la casa para el móvil.
 
-## ¡Pelotazo! (Javier, 2026-12-11)
-- Juego de tirachinas con física, **propio**: nada de pájaros, cerdos, nombres, dibujos ni niveles de Angry Birds. Tema de casa:
-  Briska (rasca.webp) con Bripulgosa en la cabeza tira **pelotas de tenis** con un **tirachinas de palo mordido y calcetín** a
-  los fuertes de los **botes de champú antipulgas** (cajas, libros, tablas y cojines). Burbujas y «¡PLOP!» al caer un bote.
-- `/Juegos/Pelotazo`, `js/pelotazo.js` + `css/pelotazo.css`; física con **Planck.js 1.4.2** (Box2D, MIT) en
-  `js/vendor/planck.min.js`, sin CDN. Todo se dibuja en canvas con el estilo de viñeta (trazo grueso, sombra de celda, luz).
-- **Estética cuidada** (Javier: «el de los ascensores quedó fatal»): cada cambio visual se mira en capturas antes de subirlo.
-- Pantalla 1 «El fuerte del salón»: 4 pelotas, 4 botes (uno jefe con gorro de ducha y bigote). Puntos: bote 5000, jefe
-  8000, piezas 400-700, **pelota sobrante 10000**. Estrellas: 2★ ≥ 32000, 3★ ≥ 43000 (= ganar con 2 tiros). Récord «pelotazo»
-  (pts); **3★ = tirada del dado**. Las pantallas 2 y 3 salen como «Muy pronto» hasta que Javier las pida.
+## Elsa's chaos (Javier, 2026-12-11; sustituye a «¡Pelotazo!»)
+- Juego de tirachinas con física, **propio**. Del género se copia la sensación de juego:
+  - distancia larga lanzador-torre, con parábolas;
+  - cámara con barrido inicial, zoom al apuntar y seguimiento del proyectil;
+  - tirón, gravedad y masas;
+  - daño por golpe y por caída, y derrumbes en cadena;
+  - materiales frágiles, de madera y pesados;
+  - torres finas con vigas apoyadas, varios pisos, tejados en A, y rivales dentro o encima.
+
+  Nunca se copia la disposición de un nivel suyo pieza a pieza, ni sus pájaros, cerdos, nombres, dibujos, sonidos o
+  aspecto (mismo criterio que Cacas al cubo). Cuando Javier pasa una captura de referencia, se sacan **medidas y
+  rasgos** (proporciones, tipos de estructura, mecánicas) y la pantalla se diseña desde cero con otra disposición.
+- **Tira un miembro de la familia y los rivales son las caras de los demás**, sin Briska. Las caras son las
+  caricaturas de Marrones (`UrlCara`), en círculo con trazo grueso. Javi y Raquel son jefes, con corona y más grandes y
+  duros. Al recibir golpes salen tiritas y mareo con estrellitas; al caer, «¡PUF!», confeti y estrellas. Nunca sangre.
+  El tirador activo no sale de rival: si su cara está en el nivel, la sustituye Elsa.
+- **Tiradores**: cada uno es un recorte de su caricatura de cuerpo entero tirando de la goma de un **tirachinas gigante
+  de madera**, como en la imagen de Javier. Tiene un poder propio, que se usa tocando la pantalla con el balón en el aire:
+  - Elsa: acelerón; está desde el principio.
+  - Aroa: en picado (balón de plomo); se abre al superar la pantalla 1.
+  - Naia: rebote; al superar la 2.
+  - Marcos: el balón se parte en tres; al superar la 3.
+  - Miranda: balón gigante; al superar la 4.
+
+  Superar una pantalla es tener récord en ella (Marcas). Javi los tiene todos. Los cerrados salen en la portada con
+  candado y «supera la pantalla N». Al superarla, la pantalla final celebra «¡Nuevo tirador: X!».
+  - Los recortes (rembg, aprobado por Javier) son WebP de 460 px de alto y viven en `Seed/pensar/img/tirador-{id}.webp`,
+    **fuera de wwwroot**: se sirven solo con sesión (`?handler=Tirador`), como las caras.
+  - Las imágenes originales no se suben.
+- **Arquitectura reutilizable** (Javier: «una biblioteca para poder hacer muchas pantallas»), en `js/tirachinas/`:
+  - `fisica.js` (sin DOM): mundo Planck 1.4.2, materiales, daño por cambio de velocidad (golpes y caídas), prefabricados,
+    poderes, `simular` y `validar`;
+  - `motor.js`: `Tirachinas.crear({ canvas, nivel, tema, hud, alTerminar, cambia })`, con bucle, cámara, tirón en
+    píxeles, puntos, propina, estrellas, partículas y sonido sintetizado;
+  - `tema-elsa.js`: fondo de noche con luna y capas de paralaje, dibujo de materiales, rivales, tiradores y frases;
+  - `niveles/elsa-N.json`: una pantalla por fichero.
+- **Pantallas como datos**, escritas a mano a partir de un boceto: metros, suelo en y = 0, piezas apoyadas por el centro
+  de su base, y prefabricados (torre, tejado, puente, caja, pila). **Sin editor de pantallas** (Javier).
+  `tools/tirachinas/probar.py` valida (solapes, cosas flotando, que aguante sola) y equilibra con el bot (ver LEEME).
+- Pantalla 1, «Torres de medianoche»:
+  - 3 estructuras a 26, 34-40 y 43-46 m, con 29 piezas;
+  - 6 rivales: Aroa y Miranda delante, Marcos, Raquel y Naia en la torre, y Javi en la atalaya;
+  - 6 balones de fútbol, baloncesto y voleibol;
+  - puntos: rival 5.000, jefe 10.000, piezas de 200 a 800, balón sobrante 10.000;
+  - 2★ ≥ 60.000 y 3★ ≥ 80.000, que es ganar en 2 tiros; **3★ = tirada del dado**.
+
+  El récord «pelotazo» se mantiene (ruta e ids sin cambiar). Las pantallas 2 y 3 salen «Muy pronto»; las referencias de
+  Javier están anotadas en `tareas.md`.
+- Estética lo primero: cada cambio visual se mira en capturas antes de subirlo.
 
 ## Cacas al cubo (Javier, 2026-12-08; rehecho el 2026-12-09)
 - Javier pidió un clon tal cual de *Mario's Cement Factory*. **No se hacen clones** (ni su pantalla, ni su disposición, ni sus

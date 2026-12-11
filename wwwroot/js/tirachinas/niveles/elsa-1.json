@@ -1,0 +1,30 @@
+{
+  "id": "pelotazo",
+  "nombre": "Torres de medianoche",
+  "ancho": [-2.5, 51],
+  "lanzador": { "x": 3.8, "y": 2.3, "tiron": 1.75, "vmax": 23 },
+  "monton": { "x": 1.25, "paso": -0.72 },
+  "proyectiles": ["futbol", "basket", "voley", "futbol", "basket", "voley"],
+  "estrellas": [60000, 80000],
+  "jefes": ["javi", "raquel"],
+  "textos": { "inicio": "¡Esto es Elsa's chaos!", "rotulo": "Que no quede nadie en pie" },
+  "prefabs": [
+    { "tipo": "puente", "x": 29.6, "luz": 2.2, "alto": 2.0, "debajo": "aroa", "encima": "miranda" },
+    { "tipo": "torre", "x": 37.0, "y": 5.06, "pisos": 1, "ancho": 2.24, "alto": 1.5, "grosor": 0.24, "viga_grosor": 0.24, "rivales": ["naia"], "tejado": 0.9 },
+    { "tipo": "puente", "x": 44.5, "luz": 2.34, "alto": 3.2, "encima": null },
+    { "tipo": "pila", "x": 44.5, "n": 2, "w": 0.9, "h": 0.9, "material": "carton" }
+  ],
+  "piezas": [
+    ["cristal", 28.55, 2.26, 0.22, 0.9], ["carton", 30.55, 2.26, 0.7, 0.7],
+    ["madera", 34.5, 0, 0.26, 2.4], ["madera", 37.0, 0, 0.26, 2.4], ["madera", 39.5, 0, 0.26, 2.4],
+    ["carton", 38.25, 0, 0.9, 0.9], ["carton", 38.25, 0.9, 0.75, 0.75],
+    ["madera", 35.75, 2.4, 2.5, 0.26], ["madera", 38.25, 2.4, 2.5, 0.26],
+    ["cristal", 34.9, 2.66, 0.26, 2.1], ["madera", 37.0, 2.66, 0.26, 2.1], ["cristal", 39.1, 2.66, 0.26, 2.1],
+    ["carton", 38.05, 2.66, 0.8, 0.8],
+    ["ladrillo", 37.0, 4.76, 4.6, 0.3],
+    ["ladrillo", 43.45, 3.46, 0.5, 0.9], ["ladrillo", 45.55, 3.46, 0.5, 0.9]
+  ],
+  "rivales": [
+    ["marcos", 35.75, 0], ["raquel", 36.0, 2.66], ["javi", 44.5, 3.46]
+  ]
+}

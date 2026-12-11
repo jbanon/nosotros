@@ -1,27 +1,62 @@
 using System.Security.Claims;
+using System.Text.Json;
 using Love.Services;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Love.Pages.Juegos;
 
-/// <summary>¡Pelotazo!: Briska tumba a pelotazos (pelotas de tenis con un tirachinas de palo y calcetín) los fuertes que los
-/// botes de champú antipulgas montan en casa. Física con Planck.js (js/vendor/planck.min.js); todo el juego en js/pelotazo.js.
-/// Aquí solo se leen los récords («pelotazo», formato pts). De momento una pantalla (el salón); vendrán dos más.</summary>
-public class PelotazoModel(Marcas marcas) : PageModel
+/// <summary>Elsa's chaos (antes «¡Pelotazo!»; la ruta y el id «pelotazo» se quedan): Elsa tira balones con un tirachinas
+/// gigante a las torres donde se han subido los demás (sus caricaturas de Marrones). Motor en js/tirachinas/ (física con Planck.js,
+/// motor, tema y niveles JSON); la página en js/pelotazo.js. Aquí se leen los récords («pelotazo», pts) y se sirven
+/// las imágenes de los tiradores con sesión (viven en Seed/pensar/img, fuera de wwwroot, como las caras).</summary>
+public class PelotazoModel(Marcas marcas, Love.Services.Marrones mr) : PageModel
 {
-    public record Pantalla(int N, string Id, string Emoji, string Nombre, string Lugar, bool Hecha, int? Record);
-    public static readonly Pantalla[] Pantallas = [new(1, "pelotazo", "🛋️", "El fuerte del salón", "el salón", true, null)];
+    public record Pantalla(int N, string Id, string Emoji, string Nombre, int? Record);
+    public static readonly Pantalla[] Pantallas = [new(1, "pelotazo", "🌙", "Torres de medianoche", null)];
     /// <summary>Puntos para 2 y 3 estrellas en cada pantalla (también en el js).</summary>
-    public static readonly int[][] Estrellas = [[32000, 43000]];
+    public static readonly int[][] Estrellas = [[60000, 80000]];
+    /// <summary>Los rivales posibles (la familia); el tirador activo nunca sale de rival (el js lo cambia por Elsa).</summary>
+    public static readonly string[] Rivales = ["javi", "raquel", "naia", "marcos", "miranda", "aroa", "elsa"];
+    /// <summary>Tiradores: Elsa desde el principio; los demás se abren al superar una pantalla (tener récord en ella).
+    /// Javi los tiene todos. Sus medidas, frases y poder están en js/tirachinas/tema-elsa.js; la imagen, en
+    /// Seed/pensar/img/tirador-{id}.webp (fuera de wwwroot: se sirve solo con sesión).</summary>
+    public record Tirador(string Id, string Nombre, int? Superar, string Poder);
+    public static readonly Tirador[] Tiradores = [new("elsa", "Elsa", null, "Acelerón"), new("aroa", "Aroa", 1, "En picado"), new("naia", "Naia", 2, "Rebote"), new("marcos", "Marcos", 3, "Triple"), new("miranda", "Miranda", 4, "Balón gigante")];
+    public record TiradorVista(string Id, string Nombre, int? Superar, string Poder, string Url, bool Abierto);
+    public List<TiradorVista> ListaTiradores { get; } = [];
 
     public List<Pantalla> Lista { get; } = [];
+    public string Gente { get; private set; } = "[]";
+    public Dictionary<string, string> Caras { get; } = [];
 
     public async Task OnGetAsync()
     {
         var f = await marcas.FichaDe(int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!));
         foreach (var p in Pantallas)
             Lista.Add(p with { Record = f.J.TryGetValue(p.Id, out var m) && m.F != null ? m.M : null });
+        foreach (var g in Love.Services.Marrones.Gente) Caras[g.Slug] = mr.UrlCara(g.Slug);
+        foreach (var t in Tiradores)
+            ListaTiradores.Add(new(t.Id, t.Nombre, t.Superar, t.Poder, UrlTirador(t.Id),
+                t.Superar is not int n || User.EsAdmin() || (n <= Lista.Count && Lista[n - 1].Record != null)));
+        Gente = JsonSerializer.Serialize(Love.Services.Marrones.Gente.Where(g => Rivales.Contains(g.Slug))
+            .Select(g => new { slug = g.Slug, nombre = g.Nombre, color = g.Color, cara = Caras[g.Slug] }));
     }
+
+    /// <summary>Un tirador tirando de la goma (recorte de su caricatura de cuerpo entero), solo con sesión.</summary>
+    public IActionResult OnGetTirador(string id)
+    {
+        if (!Tiradores.Any(t => t.Id == id)) return NotFound();
+        var ruta = RutaTirador(id);
+        if (!System.IO.File.Exists(ruta)) return NotFound();
+        Response.Headers.CacheControl = "private, max-age=604800";
+        return PhysicalFile(ruta, "image/webp");
+    }
+    string RutaTirador(string id) => Path.Combine(mr.CarpetaCaras, $"tirador-{id}.webp");
+    string UrlTirador(string id) => $"/Juegos/Pelotazo?handler=Tirador&id={id}&v={System.IO.File.GetLastWriteTimeUtc(RutaTirador(id)).Ticks:x}";
+    /// <summary>Versión de los niveles JSON (para que el móvil no tire de la caché vieja).</summary>
+    public string VersionNiveles(IWebHostEnvironment env) =>
+        Directory.GetFiles(Path.Combine(env.WebRootPath, "js", "tirachinas", "niveles"), "*.json").Max(f => System.IO.File.GetLastWriteTimeUtc(f)).Ticks.ToString("x");
 
     public static int EstrellasDe(int n, int puntos) =>
         puntos <= 0 ? 0 : puntos >= Estrellas[n - 1][1] ? 3 : puntos >= Estrellas[n - 1][0] ? 2 : 1;
