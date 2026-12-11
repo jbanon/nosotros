@@ -827,6 +827,17 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   - **Rápidos**: 16/36/64 piezas (4×4, 6×6, 8×8) con cualquiera de los dos dibujos, contra el reloj; récords `puzzle16/36/64` (menos es mejor); el 36 y el 64 dan la tirada del día; **terminar uno de 64 da la socorrista**.
   - Piezas con pestañas de verdad dibujadas en canvas (`js/puzzle.js`, sin librerías): se arrastran a su sitio o se toca la pieza y luego su sitio; solo encajan en su sitio. «Guía» enseña la imagen en tenue; «Solo bordes» en los rápidos; «Acercar» (×2) en el de la casa para el móvil.
 
+## ¡Pelotazo! (Javier, 2026-12-11)
+- Juego de tirachinas con física, **propio**: nada de pájaros, cerdos, nombres, dibujos ni niveles de Angry Birds. Tema de casa:
+  Briska (rasca.webp) con Bripulgosa en la cabeza tira **pelotas de tenis** con un **tirachinas de palo mordido y calcetín** a
+  los fuertes de los **botes de champú antipulgas** (cajas, libros, tablas y cojines). Burbujas y «¡PLOP!» al caer un bote.
+- `/Juegos/Pelotazo`, `js/pelotazo.js` + `css/pelotazo.css`; física con **Planck.js 1.4.2** (Box2D, MIT) en
+  `js/vendor/planck.min.js`, sin CDN. Todo se dibuja en canvas con el estilo de viñeta (trazo grueso, sombra de celda, luz).
+- **Estética cuidada** (Javier: «el de los ascensores quedó fatal»): cada cambio visual se mira en capturas antes de subirlo.
+- Pantalla 1 «El fuerte del salón»: 4 pelotas, 4 botes (uno jefe con gorro de ducha y bigote). Puntos: bote 5000, jefe
+  8000, piezas 400-700, **pelota sobrante 10000**. Estrellas: 2★ ≥ 32000, 3★ ≥ 43000 (= ganar con 2 tiros). Récord «pelotazo»
+  (pts); **3★ = tirada del dado**. Las pantallas 2 y 3 salen como «Muy pronto» hasta que Javier las pida.
+
 ## Cacas al cubo (Javier, 2026-12-08; rehecho el 2026-12-09)
 - Javier pidió un clon tal cual de *Mario's Cement Factory*. **No se hacen clones** (ni su pantalla, ni su disposición, ni sus
   reglas una a una); sí un arcade propio del mismo género con mecánica parecida. La 1.ª versión (escalera libre + montacargas

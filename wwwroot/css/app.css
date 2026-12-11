@@ -2530,6 +2530,8 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .bp-nuevo { margin: 0 0 6px; color: #fde047; font-weight: 900; }
 .jg-bripulgosa .jg-vista { background: radial-gradient(120% 90% at 50% 100%, #e0f2fe 0 18%, #3f3f46 40%, #18181b 100%); overflow: hidden; }
 .jg-bripulgosa .jg-vista img { width: 104%; margin-top: -6%; filter: drop-shadow(0 4px 6px rgba(0,0,0,.45)); }
+.jg-pelotazo .jg-vista { background: repeating-conic-gradient(from 0deg at 50% 100%, #ffb03a 0 12deg, #ff9a2a 12deg 24deg); overflow: hidden; }
+.jg-pelotazo .jg-vista img { width: 92%; margin-top: 8%; filter: drop-shadow(0 4px 5px rgba(0,0,0,.35)); }
 /* Regalo de domingo */
 .regalo-cinta { display: inline-block; margin-bottom: 6px; padding: 3px 12px; border-radius: 999px; background: linear-gradient(90deg, #f472b6, #f59e0b); color: #fff; font-weight: 900; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
 /* Bripulgosa: selector de pantallas y barra de progreso horizontal (pantallas 2 y 3) */
@@ -2703,7 +2705,7 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .jg-menu.compacto .jg-rejilla .jg-badge { display: none; }
 .jg-menu.compacto .jg-rejilla .jg-badge.urge { display: block; position: absolute; top: 5px; right: 5px; margin: 0; font-size: .6rem; padding: 1px 6px; max-width: calc(100% - 10px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
 .jg-menu.compacto .jg-rejilla .jg-vista img { max-height: 66px; width: auto !important; margin: 0 !important; }
-.jg-menu.compacto .jg-rejilla .jg-fiesta .jg-vista img, .jg-menu.compacto .jg-rejilla .jg-bripulgosa .jg-vista img { max-height: none; width: 92% !important; margin-top: 16% !important; }
+.jg-menu.compacto .jg-rejilla .jg-fiesta .jg-vista img, .jg-menu.compacto .jg-rejilla .jg-bripulgosa .jg-vista img, .jg-menu.compacto .jg-rejilla .jg-pelotazo .jg-vista img { max-height: none; width: 92% !important; margin-top: 16% !important; }
 .jg-menu.compacto .jg-rejilla .jg-vista svg { height: 62px; width: auto; }
 .jg-menu.compacto .jg-rejilla .jg-fichas { display: none; }
 .jg-menu.compacto .jg-rejilla .cf-marcador.mini { transform: scale(.8); }

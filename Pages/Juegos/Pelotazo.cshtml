@@ -1,0 +1,74 @@
+@page
+@model Love.Pages.Juegos.PelotazoModel
+@{ ViewData["Title"] = "¡Pelotazo!"; }
+@section Head {
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/pelotazo.css" asp-append-version="true" />
+}
+<div class="pz">
+    <div class="pz-arriba"><a class="pz-volver" href="/Juegos" aria-label="Volver">‹</a></div>
+
+    <div class="pz-cartel">
+        <h1>¡Pelotazo!</h1>
+        <p class="pz-sub">Briska contra el champú antipulgas</p>
+        <div class="pz-escena" aria-hidden="true">
+            <img class="pz-esc-briska" src="/img/briska/rasca.webp" alt="" />
+            <img class="pz-esc-pulga" src="/img/briska/premios/bripulgosa.webp" alt="" />
+            <span class="pz-esc-bola"></span>
+        </div>
+    </div>
+
+    <section class="pz-hoja">
+        <p>Sábado, día de baño. Los <b>botes de champú antipulgas</b> se han atrincherado en casa detrás de cajas, libros y cojines.
+            Bripulgosa no piensa bañarse y Briska, menos.</p>
+        <p><b>Tira de la pelota hacia atrás y suéltala.</b> Cuanto más estires el calcetín, más fuerte sale. Tumba todos los botes con las pelotas que tienes: las que te sobren dan puntos de propina.</p>
+
+        <div class="pz-pantallas">
+            @foreach (var p in Model.Lista)
+            {
+                var est = p.Record is int r ? Love.Pages.Juegos.PelotazoModel.EstrellasDe(p.N, r) : 0;
+                <button type="button" class="pz-pant" data-n="@p.N" data-id="@p.Id">
+                    <span class="pz-pant-n">@p.N</span>
+                    <span class="pz-pant-t"><b>@p.Emoji @p.Nombre</b>
+                        <small>@(p.Record is int rr ? $"Récord: {rr:N0} puntos".Replace(",", ".") : "Sin jugar todavía")</small></span>
+                    <span class="pz-pant-e" aria-label="@est estrellas">@for (var i = 1; i <= 3; i++) { <i class="@(i <= est ? "si" : "")">★</i> }</span>
+                </button>
+            }
+            <div class="pz-pant cerrada"><span class="pz-pant-n">2</span><span class="pz-pant-t"><b>🔒 Muy pronto</b><small>Los botes se cambian de habitación</small></span></div>
+            <div class="pz-pant cerrada"><span class="pz-pant-n">3</span><span class="pz-pant-t"><b>🔒 Muy pronto</b><small>El último fuerte</small></span></div>
+        </div>
+        <p class="pz-reto">⭐⭐⭐ en el salón: tirada del dado de Briska.</p>
+    </section>
+</div>
+
+<div class="pz-juego" id="pz-juego" data-estrellas="@string.Join(",", Love.Pages.Juegos.PelotazoModel.Estrellas[0])" hidden>
+    <canvas id="pz-canvas"></canvas>
+    <div class="pz-hud">
+        <div class="pz-bolas" id="pz-bolas" aria-label="Pelotas"></div>
+        <div class="pz-puntos" id="pz-puntos">0</div>
+        <div class="pz-botones">
+            <button type="button" class="pz-mini" id="pz-otra" aria-label="Empezar otra vez">↻</button>
+            <button type="button" class="pz-mini" id="pz-mudo" aria-label="Sonido">🔊</button>
+            <button type="button" class="pz-mini" id="pz-salir" aria-label="Salir">✕</button>
+        </div>
+    </div>
+    <div class="pz-girar">📱 Mejor con el móvil en horizontal</div>
+    <div class="pz-rotulo" id="pz-rotulo" hidden></div>
+    <div class="pz-fin" id="pz-fin" hidden>
+        <div class="pz-fin-caja">
+            <h2 id="pz-fin-t"></h2>
+            <div class="pz-fin-e" id="pz-fin-e"><i>★</i><i>★</i><i>★</i></div>
+            <p class="pz-fin-p" id="pz-fin-p"></p>
+            <p class="pz-fin-r" id="pz-fin-r"></p>
+            <div class="pz-fin-b">
+                <button type="button" class="pz-btn" id="pz-fin-otra">↻ Otra vez</button>
+                <button type="button" class="pz-btn pz-claro" id="pz-fin-salir">Salir</button>
+            </div>
+        </div>
+    </div>
+</div>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script src="/js/vendor/planck.min.js" asp-append-version="true"></script>
+    <script src="/js/pelotazo.js" asp-append-version="true"></script>
+}
