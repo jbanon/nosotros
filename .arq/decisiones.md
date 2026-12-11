@@ -827,7 +827,8 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   - **Rápidos**: 16/36/64 piezas (4×4, 6×6, 8×8) con cualquiera de los dos dibujos, contra el reloj; récords `puzzle16/36/64` (menos es mejor); el 36 y el 64 dan la tirada del día; **terminar uno de 64 da la socorrista**.
   - Piezas con pestañas de verdad dibujadas en canvas (`js/puzzle.js`, sin librerías): se arrastran a su sitio o se toca la pieza y luego su sitio; solo encajan en su sitio. «Guía» enseña la imagen en tenue; «Solo bordes» en los rápidos; «Acercar» (×2) en el de la casa para el móvil.
 
-## Elsa's chaos (Javier, 2026-12-11; sustituye a «¡Pelotazo!»)
+## Caos familiar (Javier, 2026-12-11; antes «Elsa's chaos» y «¡Pelotazo!»)
+- **Nombre visible: «Caos familiar»** (Javier, 2026-12-11). Ruta `/Juegos/Pelotazo` e ids «pelotazo»/«elsa-N» se quedan.
 - Juego de tirachinas con física, **propio**. Del género se copia la sensación de juego:
   - distancia larga lanzador-torre, con parábolas;
   - cámara con barrido inicial, zoom al apuntar y seguimiento del proyectil;

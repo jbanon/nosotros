@@ -7,7 +7,7 @@
   "proyectiles": ["futbol", "basket", "voley", "futbol", "basket", "voley"],
   "estrellas": [60000, 80000],
   "jefes": ["javi", "raquel"],
-  "textos": { "inicio": "¡Esto es Elsa's chaos!", "rotulo": "Que no quede nadie en pie" },
+  "textos": { "inicio": "¡Esto es el Caos familiar!", "rotulo": "Que no quede nadie en pie" },
   "prefabs": [
     { "tipo": "puente", "x": 29.6, "luz": 2.2, "alto": 2.0, "debajo": "aroa", "encima": "miranda" },
     { "tipo": "torre", "x": 37.0, "y": 5.06, "pisos": 1, "ancho": 2.24, "alto": 1.5, "grosor": 0.24, "viga_grosor": 0.24, "rivales": ["naia"], "tejado": 0.9 },

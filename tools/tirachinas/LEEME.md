@@ -1,4 +1,4 @@
-# Tirachinas (Elsa's chaos): niveles, validador y bot
+# Tirachinas (Caos familiar): niveles, validador y bot
 
 El juego está en `wwwroot/js/tirachinas/`:
 - `fisica.js`: física con Planck, sin DOM. Contiene los materiales, el daño, los prefabricados, los poderes, `simular` y `validar`.

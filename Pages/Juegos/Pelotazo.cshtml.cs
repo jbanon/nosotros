@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Love.Pages.Juegos;
 
-/// <summary>Elsa's chaos (antes «¡Pelotazo!»; la ruta y el id «pelotazo» se quedan): Elsa tira balones con un tirachinas
+/// <summary>Caos familiar (antes «¡Pelotazo!»; la ruta y el id «pelotazo» se quedan): Elsa tira balones con un tirachinas
 /// gigante a las torres donde se han subido los demás (sus caricaturas de Marrones). Motor en js/tirachinas/ (física con Planck.js,
 /// motor, tema y niveles JSON); la página en js/pelotazo.js. Aquí se leen los récords («pelotazo», pts) y se sirven
 /// las imágenes de los tiradores con sesión (viven en Seed/pensar/img, fuera de wwwroot, como las caras).</summary>

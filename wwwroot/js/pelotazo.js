@@ -1,4 +1,4 @@
-// Elsa's chaos (ruta /Juegos/Pelotazo, ids «pelotazo»): la página. El juego es el motor de tirachinas
+// Caos familiar (ruta /Juegos/Pelotazo, ids «pelotazo»): la página. El juego es el motor de tirachinas
 // (js/tirachinas/fisica.js + motor.js) con el tema de Elsa (js/tirachinas/tema-elsa.js) y un nivel en JSON por pantalla
 // (js/tirachinas/niveles/elsa-N.json). Aquí: elegir tirador, HUD, pantalla de fin (con «¡Nuevo tirador!» al superar la
 // pantalla que lo abre), récord y botones.

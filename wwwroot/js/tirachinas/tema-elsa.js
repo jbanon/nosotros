@@ -1,4 +1,4 @@
-// Tirachinas · tema «Elsa's chaos»: noche con luna y capas de paralaje, materiales de viñeta, Elsa con el tirachinas
+// Tirachinas · tema «Caos familiar»: noche con luna y capas de paralaje, materiales de viñeta, Elsa con el tirachinas
 // gigante de madera (su caricatura) y las caras de los demás como rivales. Interfaz de un tema (la usa motor.js):
 //   trazo                                   color del trazo grueso
 //   manosEnReposo(lanzador) → {x, y}        dónde espera el proyectil (la bolsa) cuando nadie tira

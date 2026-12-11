@@ -13,7 +13,7 @@
   decisiones → Comida); una skill propia de Alexa queda como opción si la piden.
 
 ## Hilos abiertos
-- **Elsa's chaos: pantallas 2 y 3** (portada: «Muy pronto»). Se escriben en `wwwroot/js/tirachinas/niveles/elsa-N.json`
+- **Caos familiar: pantallas 2 y 3** (portada: «Muy pronto»). Se escriben en `wwwroot/js/tirachinas/niveles/elsa-N.json`
   y se comprueban con `tools/tirachinas/probar.py`. Las dos referencias de Javier, en medidas y rasgos y sin copiar:
   - **2, fuerte con petardos.** Vista única de unos 2,2:1:
     - lanzador sobre una tarima baja;
@@ -88,6 +88,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-11 | Elsa's chaos pasa a llamarse **Caos familiar** (título, tarjeta de Juegos, récords) | — |
 | 2026-12-11 | ¡Pelotazo! rehecho como **Elsa's chaos**: motor reutilizable (`js/tirachinas`: física, motor, tema y niveles JSON con prefabricados), validador y bot en `tools/tirachinas`, pantalla 1 «Torres de medianoche» de noche con paralaje, cámara que sigue al balón, caras de la familia de rivales y 5 tiradores recortados (Elsa, Aroa, Naia, Marcos, Miranda) que se abren al superar pantallas, cada uno con su poder; tarjeta pasada a Juegos › Tú solo | — |
 | 2026-12-11 | ¡Pelotazo!: juego de tirachinas con física (Planck.js) y tema de casa, primera pantalla «El fuerte del salón»; tarjeta en Juegos › Con Briska y récord con dado a 3★ | — |
 | 2026-12-10 | Marrones: las 16 cartas de trampa llevan un ejemplo (`ej` en `t1.json`), que sale en la carta al ganarla y en el álbum; el velo de la carta hace scroll si no cabe | — |
