@@ -15,8 +15,12 @@
 //     estrellas: [pts2, pts3], textos: {…}, jefes: [quien…] (más grandes y duros),
 //     suelo: [[x, y, w, h, wArriba?], …]  ← plataformas fijas apoyadas por su base; con wArriba, montículo en trapecio
 //     lanzador.base: altura de la tarima donde está el tirador (la tarima, como suelo),
-//     piezas: [[material, x, y, w, h, ang?], …]   ← (x, y) = centro de la base; ang en grados
-//     rivales: [[quien, x, y, "jefe"?], …]        ← (x, y) = punto donde se apoya
+//     piezas: [[material, x, y, w, h, ang?, forma?], …]   ← (x, y) = centro de la base; ang en grados
+//            forma: "tri" (triángulo con la punta arriba), "rampa" (sube hacia la derecha), "rampaI" (hacia la izquierda),
+//            "hueco" (cuadro hueco, paredes de un 20 % del lado menor)
+//     rivales: [[quien, x, y, "jefe" | "peque"?], …]  ← (x, y) = punto donde se apoya
+//     globos: [[x, y, cuerda?, color?], …]       ← (x, y) = punto de la pieza o rival que sujeta (su parte de arriba);
+//            el globo queda cuerda metros más arriba y la mantiene en el aire; al pincharlo, cae lo que sostiene
 //     prefabs: [{ tipo: "torre" | "tejado" | "puente" | "caja" | "pila", … }] }
 (() => {
   'use strict';
@@ -33,6 +37,11 @@
     petardos: { dens: .5, fric: .7, rest: .1, hp: 3, um: 2.5, pts: 1500, explota: { r: 3.0, dv: 8 } },
     rival: { dens: .9, fric: .6, rest: .25, hp: 5, um: 2.5, pts: 5000, malo: true, r: .46 },
     jefe: { dens: 1.1, fric: .6, rest: .2, hp: 10, um: 2.5, pts: 10000, malo: true, r: .62 },
+    peque: { dens: .9, fric: .6, rest: .25, hp: 3, um: 2.5, pts: 5000, malo: true, r: .32 },
+    // Globo: se pincha con casi nada; tira hacia arriba de lo que tiene atado (ver globos() en crear).
+    globo: { dens: .55, fric: .3, rest: .5, hp: .4, um: 1.2, pts: 500, globo: true, r: .42 },
+    // Objetos de propina: no hace falta romperlos para ganar, pero dan puntos.
+    zapatilla: { dens: .5, fric: .8, rest: .2, hp: 2.5, um: 2.5, pts: 3000, propina: true },
   };
   const PROYECTIL = { r: .32, dens: 4, fric: .5, rest: .3 };
   const PROPINA = 10000;
@@ -80,23 +89,33 @@
     // Pila de bloques iguales.
     pila(o, out) { let y = o.y || 0; for (let i = 0; i < (o.n || 3); i++) { pieza(out, o.material || 'carton', o.x, y, o.w || .8, o.h || .8); y += o.h || .8; } if (o.arriba) rival(out, o.arriba, o.x, y); },
   };
-  function pieza(out, m, x, y, w, h, angG = 0) {
+  function pieza(out, m, x, y, w, h, angG = 0, forma = null) {
     const a = angG * Math.PI / 180;
     // (x, y) es el centro de la base: el centro de la pieza queda h/2 «hacia arriba» de la pieza girada.
-    out.piezas.push({ m, cx: x - Math.sin(a) * h / 2, cy: y + Math.cos(a) * h / 2, w, h, ang: a });
+    out.piezas.push({ m, cx: x - Math.sin(a) * h / 2, cy: y + Math.cos(a) * h / 2, w, h, ang: a, forma });
+  }
+  // Polígonos convexos de una pieza en coordenadas locales (centro de la caja que la envuelve): uno, o cuatro si es hueca.
+  function formas(w, h, forma) {
+    const a = w / 2, b = h / 2;
+    if (forma === 'tri') return [[[-a, -b], [a, -b], [0, b]]];
+    if (forma === 'rampa') return [[[-a, -b], [a, -b], [a, b]]];
+    if (forma === 'rampaI') return [[[-a, -b], [a, -b], [-a, b]]];
+    const caja = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+    if (forma === 'hueco') { const g = Math.min(w, h) * .2; return [caja(-a, -b, a, -b + g), caja(-a, b - g, a, b), caja(-a, -b + g, -a + g, b - g), caja(a - g, -b + g, a, b - g)]; }
+    return [caja(-a, -b, a, b)];
   }
   function rival(out, q, x, y) {
-    let [quien, jefe] = Array.isArray(q) ? q : [q, false];
+    let [quien, tipo] = Array.isArray(q) ? q : [q, false];
     if (out.cambia?.[quien]) quien = out.cambia[quien];
-    const t = jefe || out.jefes.has(quien) ? 'jefe' : 'rival';
+    const t = tipo === 'peque' ? 'peque' : tipo || out.jefes.has(quien) ? 'jefe' : 'rival';
     const r = MATERIALES[t].r;
     out.rivales.push({ quien, t, cx: x, cy: y + r, r });
   }
   function expandir(nivel, cambia = {}) {
     const out = { piezas: [], rivales: [], jefes: new Set(nivel.jefes || []), cambia };
     for (const p of nivel.prefabs || []) { const f = PREFABS[p.tipo]; if (!f) throw new Error('Prefabricado desconocido: ' + p.tipo); f(p, out); }
-    for (const p of nivel.piezas || []) Array.isArray(p) ? pieza(out, ...p) : pieza(out, p.m, p.x, p.y, p.w, p.h, p.ang || 0);
-    for (const r of nivel.rivales || []) Array.isArray(r) ? rival(out, [r[0], r[3] === 'jefe'], r[1], r[2]) : rival(out, [r.quien, r.jefe], r.x, r.y);
+    for (const p of nivel.piezas || []) Array.isArray(p) ? pieza(out, ...p) : pieza(out, p.m, p.x, p.y, p.w, p.h, p.ang || 0, p.forma);
+    for (const r of nivel.rivales || []) Array.isArray(r) ? rival(out, [r[0], r[3]], r[1], r[2]) : rival(out, [r.quien, r.peque ? 'peque' : r.jefe], r.x, r.y);
     return out;
   }
 
@@ -147,8 +166,9 @@
     for (const d of ex.piezas) {
       const m = MATERIALES[d.m]; if (!m) throw new Error('Material desconocido: ' + d.m);
       const b = mundo.createBody({ type: 'dynamic', position: P.Vec2(d.cx, d.cy + .002), angle: d.ang });
-      b.createFixture(P.Box(d.w / 2, d.h / 2), { density: m.dens, friction: m.fric, restitution: m.rest });
-      const p = { t: d.m, w: d.w, h: d.h, m, body: b, hp: m.hp, golpe: 0, vivo: true, x0: d.cx, y0: d.cy };
+      for (const f of formas(d.w, d.h, d.forma))
+        b.createFixture(P.Polygon(f.map(([x, y]) => P.Vec2(x, y))), { density: m.dens, friction: m.fric, restitution: m.rest });
+      const p = { t: d.m, forma: d.forma, w: d.w, h: d.h, m, body: b, hp: m.hp, golpe: 0, vivo: true, x0: d.cx, y0: d.cy };
       b.setUserData(p); piezas.push(p);
     }
     for (const d of ex.rivales) {
@@ -159,9 +179,42 @@
       const p = { t: d.t, quien: d.quien, r: d.r, w: d.r * 2, h: d.r * 2, m, body: b, hp: m.hp, golpe: 0, vivo: true, x0: d.cx, y0: d.cy, fase: Math.random() * 6 };
       b.setUserData(p); piezas.push(p);
     }
+    // Globos: cada uno, atado con una cuerda (RopeJoint) a lo que hay en su punto, y empujado hacia arriba para mantener
+    // su altura (proporcional + derivada + integral, con un tope): aguanta lo que sujeta y un poco de lo que le caiga encima.
+    const globos = [];
+    for (const [gx, gy, cuerda = 1.4, color] of nivel.globos || []) {
+      let de = null;
+      mundo.queryAABB(P.AABB(P.Vec2(gx - .02, gy - .08), P.Vec2(gx + .02, gy - .04)), f => {
+        if (f.getBody().isDynamic() && f.testPoint(P.Vec2(gx, gy - .06))) { de = f.getBody().getUserData(); return false; }
+        return true;
+      });
+      if (!de) throw new Error(`El globo de (${gx}, ${gy}) no sujeta nada`);
+      const m = MATERIALES.globo, y0 = gy + cuerda + m.r;
+      const b = mundo.createBody({ type: 'dynamic', position: P.Vec2(gx, y0), fixedRotation: true, linearDamping: .6 });
+      b.createFixture(P.Circle(m.r), { density: m.dens, friction: m.fric, restitution: m.rest });
+      const junta = mundo.createJoint(P.RopeJoint({ maxLength: cuerda, localAnchorA: P.Vec2(0, -m.r), localAnchorB: de.body.getLocalPoint(P.Vec2(gx, gy)) }, b, de.body));
+      const M = b.getMass() + de.body.getMass();
+      const p = { t: 'globo', w: m.r * 2, h: m.r * 2, r: m.r, m, body: b, hp: m.hp, golpe: 0, vivo: true, x0: gx, y0, fase: Math.random() * 6,
+        color, de, junta, y: y0, ff: M * G, kp: 25 * M, kd: Math.min(8 * M, 90 * b.getMass()), ki: 10 * M, I: 0, tope: M * G + 12 };
+      b.setUserData(p); piezas.push(p); globos.push(p);
+    }
+    function subirGlobos(h) {
+      for (const g of globos) if (g.vivo) {
+        const b = g.body, y = b.getPosition().y;
+        if (!g.de.vivo) {  // lo que sujetaba ya no está: se va volando y explota más arriba
+          b.applyForceToCenter(P.Vec2(0, b.getMass() * G * 1.8), true);
+          if (y > g.y + 5) { g.hp = 0; romper(g); }
+          continue;
+        }
+        const e = g.y - y;
+        g.I = Math.max(-g.tope, Math.min(g.tope, g.I + g.ki * e * h));
+        const f = Math.max(0, Math.min(g.tope, g.ff + g.kp * e - g.kd * b.getLinearVelocity().y + g.I));
+        b.applyForceToCenter(P.Vec2(0, f), true);
+      }
+    }
     const [x0, x1] = nivel.ancho || [-3, 52];
     const F = {
-      nivel, mundo, piezas, bola: null, extras: [], puntos: 0, quedan: (nivel.proyectiles || [1, 1, 1]).length, t: 0, gracia: 99, lanzador: L,
+      nivel, mundo, piezas, globos, bola: null, extras: [], puntos: 0, quedan: (nivel.proyectiles || [1, 1, 1]).length, t: 0, gracia: 99, lanzador: L,
       vivos: () => piezas.filter(p => p.vivo && p.m.malo).length,
       quieto() {
         for (let b = mundo.getBodyList(); b; b = b.getNext()) {
@@ -196,9 +249,10 @@
       paso(h = PASO) {
         F.t += h;
         if (F.gracia > 0) F.gracia -= h;
+        subirGlobos(h);
         mundo.step(h, 10, 8);
         for (const p of rotos.splice(0)) romper(p);
-        for (const p of piezas) if (p.vivo) { const q = p.body.getPosition(); if (q.x > x1 + 8 || q.x < x0 - 6 || q.y < -3) { p.hp = 0; romper(p); } }
+        for (const p of piezas) if (p.vivo) { const q = p.body.getPosition(); if (q.x > x1 + 8 || q.x < x0 - 6 || q.y < -3 || q.y > 80) { p.hp = 0; romper(p); } }
         for (const e of F.extras.slice()) {
           const q = e.body.getPosition();
           e.vida += h; e.lenta = e.body.getLinearVelocity().length() < .4 ? e.lenta + h : 0;
@@ -258,7 +312,7 @@
       avisos.golpe?.(n);
     });
     // Se asienta sin daño antes de empezar.
-    for (let i = 0; i < 120; i++) mundo.step(PASO, 10, 8);
+    for (let i = 0; i < 120; i++) { subirGlobos(PASO); mundo.step(PASO, 10, 8); }
     F.gracia = .5;
     return F;
   }
@@ -284,17 +338,20 @@
     const errores = [], avisos = [];
     let ex;
     try { ex = expandir(nivel); } catch (e) { return { errores: [e.message], avisos }; }
-    const cajas = [...ex.piezas.map((p, i) => ({ ...p, id: `${p.m} #${i}` })), ...ex.rivales.map(r => ({ m: 'rival', cx: r.cx, cy: r.cy, w: r.r * 2, h: r.r * 2, ang: 0, id: r.quien, circ: true }))];
+    const cajas = [...ex.piezas.map((p, i) => ({ ...p, id: `${p.m} #${i}` })), ...ex.rivales.map(r => ({ m: 'rival', cx: r.cx, cy: r.cy, w: r.r * 2, h: r.r * 2, ang: 0, id: r.quien, circ: true })),
+      ...(nivel.globos || []).map(([x, y, c = 1.4], i) => { const r = MATERIALES.globo.r; return { m: 'globo', cx: x, cy: y + c + r, w: r * 2, h: r * 2, ang: 0, id: `globo #${i}`, circ: true, globo: true }; })];
     for (let i = 0; i < cajas.length; i++) for (let j = i + 1; j < cajas.length; j++) {
       const s = solape(cajas[i], cajas[j]);
       if (s > .02) errores.push(`Se solapan ${cajas[i].id} y ${cajas[j].id} (${s.toFixed(2)} m)`);
     }
-    for (const c of cajas) if (c.ang === 0 && !c.circ) {
+    const colgada = c => (nivel.globos || []).some(([x, y]) => Math.abs(y - (c.cy + c.h / 2)) < .05 && Math.abs(x - c.cx) < c.w / 2);
+    for (const c of cajas) if (c.ang === 0 && !c.circ && !c.globo && !colgada(c)) {
       const base = c.cy - c.h / 2;
       if (base > .01 && !cajas.some(o => o !== c && Math.abs((o.cy + (o.circ ? o.h / 2 : esquinaY(o))) - base) < .03 && Math.abs(o.cx - c.cx) < (o.w + c.w) / 2) && !(nivel.suelo || []).some(([x, y, w, h, wa]) => Math.abs(y + h - base) < .03 && Math.abs(x - c.cx) < ((wa ?? w) + c.w) / 2))
         avisos.push(`${c.id} parece flotar (base en y = ${base.toFixed(2)})`);
     }
-    const F = crear(nivel);
+    let F;
+    try { F = crear(nivel); } catch (e) { errores.push(e.message); return { errores, avisos }; }
     F.gracia = 0;
     for (let t = 0; t < 6; t += PASO) F.paso();
     const caidos = F.piezas.filter(p => !p.vivo).map(p => p.quien || p.t);
@@ -307,19 +364,24 @@
     return { errores, avisos, piezas: ex.piezas.length, rivales: ex.rivales.length };
   }
   const esquinaY = o => Math.abs(Math.sin(o.ang)) * o.w / 2 + Math.abs(Math.cos(o.ang)) * o.h / 2;
-  // Solape aproximado (eje separador) entre dos rectángulos girados; devuelve la penetración mínima.
+  // Solape (eje separador) entre dos piezas (sus polígonos convexos girados; los rivales, como cuadrados);
+  // devuelve la mayor penetración entre sus partes.
   function solape(a, b) {
-    const ejes = [a.ang, a.ang + Math.PI / 2, b.ang, b.ang + Math.PI / 2];
-    let min = Infinity;
-    for (const e of ejes) {
-      const ux = Math.cos(e), uy = Math.sin(e);
-      const pr = o => { const c = o.cx * ux + o.cy * uy, r = Math.abs(Math.cos(o.ang - e)) * o.w / 2 + Math.abs(Math.sin(o.ang - e)) * o.h / 2; return [c - r, c + r]; };
-      const [a0, a1] = pr(a), [b0, b1] = pr(b), s = Math.min(a1, b1) - Math.max(a0, b0);
-      if (s <= 0) return 0;
-      min = Math.min(min, s);
+    const pol = o => formas(o.w, o.h, o.forma).map(f => f.map(([x, y]) => [o.cx + x * Math.cos(o.ang) - y * Math.sin(o.ang), o.cy + x * Math.sin(o.ang) + y * Math.cos(o.ang)]));
+    let max = 0;
+    for (const pa of pol(a)) for (const pb of pol(b)) {
+      let min = Infinity;
+      for (const q of [pa, pb]) for (let i = 0; i < q.length; i++) {
+        const [x0, y0] = q[i], [x1, y1] = q[(i + 1) % q.length], l = Math.hypot(x1 - x0, y1 - y0), ux = -(y1 - y0) / l, uy = (x1 - x0) / l;
+        const pr = v => { const d = v.map(([x, y]) => x * ux + y * uy); return [Math.min(...d), Math.max(...d)]; };
+        const [a0, a1] = pr(pa), [b0, b1] = pr(pb), s = Math.min(a1, b1) - Math.max(a0, b0);
+        if (s <= 0) { min = 0; break; }
+        min = Math.min(min, s);
+      }
+      max = Math.max(max, min);
     }
-    return min;
+    return max;
   }
 
-  T.Fisica = { MATERIALES, PROYECTIL, PROPINA, PASO, PREFABS, PODERES, expandir, crear, simular, validar };
+  T.Fisica = { MATERIALES, PROYECTIL, PROPINA, PASO, PREFABS, PODERES, expandir, formas, crear, simular, validar };
 })();

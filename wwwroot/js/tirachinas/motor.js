@@ -32,7 +32,7 @@
     const TORRES = { x0: Math.min(...todas.map(p => p.cx - p.w / 2)), x1: Math.max(...todas.map(p => p.cx + p.w / 2)) };
     // Lo más alto del nivel (piezas, rivales, suelo y el tirador), para que la vista general quepa también en vertical.
     const ALTO = Math.max(L.y + 1.2, ...ex.piezas.map(p => p.cy + Math.abs(Math.sin(p.ang)) * p.w / 2 + Math.abs(Math.cos(p.ang)) * p.h / 2),
-      ...ex.rivales.map(r => r.cy + r.r), ...(nivel.suelo || []).map(([, y, , h]) => y + h));
+      ...ex.rivales.map(r => r.cy + r.r), ...(nivel.suelo || []).map(([, y, , h]) => y + h), ...(nivel.globos || []).map(([, y, c = 1.4]) => y + c + .9));
     const REPOSO = tema.manosEnReposo?.(L) || { x: L.x - .8, y: L.y - .5 };
     let zoomU = null;  // zoom elegido por el jugador (píxeles por metro) o null = automático  // dónde está la bolsa cuando nadie tira
 
@@ -65,6 +65,7 @@
       estira: k => tono(180 + k * 240, 200 + k * 260, .05, 'triangle', .05),
       suelta: () => { tono(520, 160, .22, 'triangle', .22); ruido(.15, 900, .12); },
       golpe: f => { tono(140 + Math.random() * 40, 60, .12, 'sine', Math.min(.35, .06 + f * .012)); ruido(.08, 500, Math.min(.2, f * .01)); },
+      plof: () => { ruido(.08, 2600, .35, .8); tono(900, 220, .1, 'triangle', .12); },
       rompe: t => t === 'cristal' ? (ruido(.3, 5200, .22, 1.2), tono(2400, 1800, .12, 'sine', .05)) : t === 'carton' ? ruido(.3, 900, .2, .7) : ruido(.3, t === 'ladrillo' ? 400 : 1300, .3, .9),
       ay: () => tono(700, 1100, .1, 'triangle', .08),
       pum: () => { ruido(.6, 160, .5, .6); ruido(.35, 2400, .2, .8); tono(90, 35, .5, 'sine', .4); [0, .08, .17, .24].forEach(r => setTimeout(() => ruido(.05, 3000 + Math.random() * 2000, .12, 2), (.25 + r) * 1000)); },
@@ -140,6 +141,13 @@
       romper(p) {
         hud.puntos?.(F.puntos);
         const { x, y, ang } = p.fin;
+        if (p.m.globo) {  // ¡plof!: trocitos de goma de su color
+          SON.plof();
+          texto(x, y + .3, '+' + p.m.pts.toLocaleString('es-ES'), '#fff', .7);
+          for (let i = 0; i < 10; i++) { const a = Math.random() * 7, v = 2 + Math.random() * 3; parts.push({ tipo: 'confeti', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v + 1, rot: Math.random() * 6, vr: (Math.random() - .5) * 14, vida: 1, dur: .8 + Math.random() * .4, tam: .08 + Math.random() * .06, c: tema.colorGlobo?.(p) || '#ff5c8a' }); }
+          return;
+        }
+        if (p.m.propina) texto(x, y + p.h + .9, tema.frases?.propina?.() || '¡Propina!', '#9dff6a', 1.1);
         if (p.m.malo || !textos.some(t => t.v < .5 && Math.hypot(t.x - x, t.y - y) < 1.6)) texto(x, y + p.h * .3, '+' + p.m.pts.toLocaleString('es-ES'), p.m.malo ? '#ffd23f' : '#fff', p.m.malo ? 1.25 : .7);
         if (p.m.malo) {
           SON.puf(); fiesta = Math.max(fiesta, .9);
@@ -313,11 +321,18 @@
       const eb = enBolsa();
       const L2 = { reposo: L, base: L.base, bolsa: { ...bolsa }, cargado: !!eb && !cargaAnim, salto: Math.sin(salto * Math.PI) * .25 + (estado === 'fin' && fiesta > 0 ? Math.abs(Math.sin(F.t * 7)) * .35 : 0) };
       const pose = tema.lanzador(ctx, V, L2, () => { if (eb) proyectil(eb.x, eb.y, eb.a, eb.tipo); });
+      // Cuerdas de los globos (del nudo al punto donde está atado)
+      ctx.strokeStyle = '#f4ead8cc'; ctx.lineWidth = Math.max(1, lw * .35);
+      for (const g of F.globos) if (g.vivo && g.de.vivo) {
+        const a = g.junta.getAnchorA(), b = g.junta.getAnchorB(), mx = (a.x + b.x) / 2 + Math.sin(F.t * 2 + g.fase) * .08;
+        ctx.beginPath(); ctx.moveTo(X(a.x), Y(a.y)); ctx.quadraticCurveTo(X(mx), Y((a.y + b.y) / 2), X(b.x), Y(b.y)); ctx.stroke();
+      }
       for (const p of F.piezas) if (p.vivo) {
         const q = p.body.getPosition(), a = p.body.getAngle(), dano = 1 - Math.max(0, p.hp) / p.m.hp;
         ctx.save(); ctx.translate(X(q.x), Y(q.y));
         if (p.m.malo) tema.rival(ctx, V, p, p.r * cam.s, a, dano);
-        else { ctx.rotate(-a); tema.pieza(ctx, V, p.t, p.w * cam.s, p.h * cam.s, dano); if (p.golpe > 0) { ctx.globalAlpha = p.golpe * 2; ctx.fillStyle = '#fff'; ctx.fillRect(-p.w * cam.s / 2, -p.h * cam.s / 2, p.w * cam.s, p.h * cam.s); ctx.globalAlpha = 1; } }
+        else if (p.m.globo) tema.globo(ctx, V, p, p.r * cam.s);
+        else { ctx.rotate(-a); tema.pieza(ctx, V, p.t, p.w * cam.s, p.h * cam.s, dano, p.forma); if (p.golpe > 0 && !p.forma) { ctx.globalAlpha = p.golpe * 2; ctx.fillStyle = '#fff'; ctx.fillRect(-p.w * cam.s / 2, -p.h * cam.s / 2, p.w * cam.s, p.h * cam.s); ctx.globalAlpha = 1; } }
         ctx.restore();
       }
       for (const b of [F.bola, ...F.extras]) if (b) { const q = b.body.getPosition(); ctx.save(); ctx.translate(X(q.x), Y(q.y)); tema.proyectil(ctx, b.tipo, b.r * cam.s, b.body.getAngle(), lw); ctx.restore(); }

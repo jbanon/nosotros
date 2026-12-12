@@ -39,11 +39,20 @@ una cosa encima de otra se suman alturas. Medidas de referencia:
   número, `ancho de arriba`, es un **montículo en trapecio** (tierra con césped).
 - `lanzador.base`: si el tirador está sobre una tarima, su altura (la tarima va aparte, en `suelo`). Súmala también a
   `lanzador.y`. El montón de balones va a `monton.y` (0 = en el suelo).
-- `piezas`: `[material, x, y base, ancho, alto, ángulo°?]`. Los materiales son `madera`, `cristal`, `carton`, `ladrillo`,
-  `piedra` (losas pesadas) y `petardos` (ver `MATERIALES` en `fisica.js`).
+- `piezas`: `[material, x, y base, ancho, alto, ángulo°?, forma?]`. Los materiales son `madera`, `cristal`, `carton`, `ladrillo`,
+  `piedra` (losas pesadas), `petardos` y `zapatilla` (ver `MATERIALES` en `fisica.js`). `forma`: `tri` (triángulo con
+  la punta arriba, para tejados en A), `rampa` (sube hacia la derecha), `rampaI` (hacia la izquierda) y `hueco` (cuadro
+  hueco con paredes del 20 % del lado menor). Sin forma, rectángulo.
+- **Objetos de propina** (`zapatilla`, la de Elsa): no cuentan para ganar; al romperlos dan puntos (3.000) y «¡Propina!».
+- `globos`: `[x, y, cuerda?, color?]`. `(x, y)` es el punto de arriba de la pieza o rival que sujeta; el globo queda
+  `cuerda` metros más arriba (1,4 por defecto), atado con una cuerda (RopeJoint), y empuja para mantener su altura:
+  aguanta lo que sujeta y algo más de lo que le caiga encima. Se pincha con casi nada (también con lo que le cae) y
+  entonces cae lo que sostenía. Si lo que sujeta se rompe, se va volando y explota más arriba. Las piezas colgadas no dan
+  aviso de «flotar».
 - **Caja de petardos** (`petardos`): frágil. Al romperse explota con confeti y da a todo lo que tiene a menos de 3 m un
   empujón hacia fuera que baja con la distancia y hace el mismo daño que un golpe de ese tamaño. Las cajas encadenan.
-- `rivales`: `[quien, x, y donde se apoya, "jefe"?]`. Los jefes (o los de `jefes`) son más grandes y aguantan el doble.
+- `rivales`: `[quien, x, y donde se apoya, "jefe" | "peque"?]`. Los jefes (o los de `jefes`) son más grandes y aguantan
+  el doble; los `peque`, más pequeños (r 0,32 m) y más frágiles.
   El tirador activo nunca sale de rival: si está en el nivel, ocupa su sitio Elsa.
 - Prefabricados, con `(x, y)` = centro de la base:
   - `torre`: pisos, ancho, alto (número o lista por piso), pilar y viga (material o lista), `centro` (pilar del medio),
@@ -85,3 +94,12 @@ Pantalla 2, «El fuerte de los petardos» (2026-12-12), con 5 balones y 2★ = 4
 Lo que se aprendió al equilibrarla: con los tres rivales juntos en el fuerte, un tiro bien puesto lo tiraba todo
 (las losas de piedra aplastan a los de abajo y los petardos encadenan). La caseta aparte lo arregló. Con 4 balones ganaba
 4 de 12.
+
+Pantalla 3, «La torre de cristal» (2026-12-12), con 4 balones y 2★ = 46.000, 3★ = 55.000:
+- el voraz gana en 2 tiros (26° y 62°) con 56.400 puntos (3★);
+- el mejor tiro solo no gana: Aroa, en una tabla colgada de dos globos detrás del montículo, pide una parábola alta;
+- el normal (±3°) gana 9-11 de 12, con 2,2-2,4 tiros de media.
+
+Con Aroa colgada encima de la torre lateral, un tiro a la caja de petardos lo tiraba todo (el cristal es muy frágil y
+los trozos pinchan los globos). Las cifras de las pantallas con petardos cambian algo de una pasada a otra: la explosión
+gira las piezas al azar.

@@ -13,20 +13,12 @@
   decisiones → Comida); una skill propia de Alexa queda como opción si la piden.
 
 ## Hilos abiertos
-- **Caos familiar: pantalla 3** (portada: «Muy pronto»). Se escribe en `wwwroot/js/tirachinas/niveles/elsa-3.json`
-  y se comprueba con `tools/tirachinas/probar.py`. La pantalla 2 ya está (petardos, montículo, tarima y zoom hechos).
-  Pendiente: que Javier pruebe el pellizco y la rueda en su móvil y ordenador. Referencias de Javier, en medidas y rasgos y sin copiar:
-  - **3, torre de cristal con globos.**
-    - Montículo ancho del 50 al 82 % y torre muy alta, de unas 3,5 veces el lanzador.
-    - Cristal dominante (pilares, losas, triángulos), con piedra que cae sobre él.
-    - Tejado en A de cristal y torres laterales con rampas.
-    - 4 rivales, 2 de ellos pequeños, y la caja explosiva en el piso medio.
-    - **Globos** que sujetan piezas o rivales y, al pincharlos, cae lo de encima.
-    - Un objeto de propina en el suelo, por ejemplo una zapatilla de Elsa.
-
-    Falta en el motor: globos (cuerdas o juntas de Planck), triángulos, rivales pequeños y objetos de propina.
-  - **Otra más adelante**: saliente de roca para el lanzador, tres torres irregulares unidas por tablones en voladizo,
-    pilar de roca, cuadrados huecos de cristal, muchos globos que sostienen plataformas y 5 rivales; pide parábola alta.
+- **Caos familiar: pantalla 4** (portada: «Muy pronto»). Se escribe en `wwwroot/js/tirachinas/niveles/elsa-4.json`
+  y se comprueba con `tools/tirachinas/probar.py`. Las pantallas 2 y 3 ya están; el motor tiene globos, triángulos,
+  rampas, cuadros huecos, rivales pequeños y propinas. Pendiente: que Javier pruebe el pellizco y la rueda en su móvil y
+  ordenador. Referencia de Javier, en medidas y rasgos y sin copiar: saliente de roca para el lanzador, tres torres
+  irregulares unidas por tablones en voladizo, pilar de roca, cuadrados huecos de cristal, muchos globos que sostienen
+  plataformas y 5 rivales; pide parábola alta.
 - **Marrones de casa**: fase 1 montada y abierta a todos. **Fase 2 encargada a Nosotros-Opus** (`Seed/pensar/FASE2.md`: 2 por semana + «¿Te acuerdas…?», Liante con agente según `liante.md`, papel con foto, Lía a los jueces, página de jueces, premio de la quincena). Pendiente: que Javi y Raquel lo recorran (dudas de `guia.md`: equilibrio de disfrazadas, despedida de Briska en T8, apodos) y decidan cuándo abrirlo a los niños (Admin › Configuración). **Fase 2**: subir la foto del papel, veredicto de los jueces (⭐ de Javi y Raquel), diálogo real con el Liante (agente) y canje del premio (paga o moto). Faltan caricaturas de Javi y Raquel (`App_Data/pensar/{javi,raquel}-cara.jpg`; sin ellas sale la inicial); Miranda, a rehacer.
 - **La Ruta de Briska**: Javier la prueba en móviles reales (2-4). Ajustes de reglas con `tools/ruta` (ver LEEME). Ideas que quedan: modo tele, más misiones, Briska dibujada mejor en el mapa.
 - Riesgos apuntados por la revisión (sin tocar, poco probables): mensajes de la Fiesta con tipos raros dan 500; `Marcas.Importar` sin acotar; dos tiradas del dado a la vez; invitados comparten crucigrama.
@@ -83,6 +75,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | Fecha | Tarea | Commit |
 |---|---|---|
 | 2026-12-11 | Elsa's chaos pasa a llamarse **Caos familiar** (título, tarjeta de Juegos, récords) | — |
+| 2026-12-12 | Caos familiar: pantalla 3 «La torre de cristal» (montículo ancho, torre de cristal con tejado en A y piedra encima, torres laterales con rampas, Aroa colgada de globos, zapatilla de propina), que se abre al superar la 2; motor con globos, triángulos y rampas, cuadros huecos, rivales pequeños y objetos de propina; récord «pelotazo3» | — |
 | 2026-12-12 | Caos familiar: zoom (pellizco, rueda y ⤢ «ver todo», mínimo según los límites del nivel; en vuelo se ven lanzador y objetivo) y pantalla 2 «El fuerte de los petardos» (caja de petardos que explota, losas de piedra, montículo en trapecio, tarima del tirador), que se abre al superar la 1; récord «pelotazo2» | — |
 | 2026-12-11 | ¡Pelotazo! rehecho como **Elsa's chaos**: motor reutilizable (`js/tirachinas`: física, motor, tema y niveles JSON con prefabricados), validador y bot en `tools/tirachinas`, pantalla 1 «Torres de medianoche» de noche con paralaje, cámara que sigue al balón, caras de la familia de rivales y 5 tiradores recortados (Elsa, Aroa, Naia, Marcos, Miranda) que se abren al superar pantallas, cada uno con su poder; tarjeta pasada a Juegos › Tú solo | — |
 | 2026-12-11 | ¡Pelotazo!: juego de tirachinas con física (Planck.js) y tema de casa, primera pantalla «El fuerte del salón»; tarjeta en Juegos › Con Briska y récord con dado a 3★ | — |

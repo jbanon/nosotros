@@ -6,11 +6,12 @@
 //   fondo(ctx, V)                           cielo, capas y suelo (V: X, Y, cam {x, s}, W, H, gy, t)
 //   suelo(ctx, V, lista)                    plataformas fijas del nivel: cajas = tarima, con wArriba = montículo de tierra
 //   lanzador(ctx, V, L, dibujarProyectil)   L: { reposo, bolsa, cargado, salto, base } → { ancla } (punto para el bocadillo)
-//   pieza(ctx, V, material, w, h, daño)     ya trasladado y girado al centro de la pieza
+//   pieza(ctx, V, material, w, h, daño, forma?)  ya trasladado y girado al centro de la pieza (forma: tri, rampa, rampaI, hueco)
 //   rival(ctx, V, p, r, ángulo, daño)       trasladado al centro, sin girar
+//   globo(ctx, V, p, r) / colorGlobo(p)     globo trasladado a su centro (la cuerda la pinta el motor)
 //   proyectil(ctx, tipo, r, ángulo, lw)     trasladado al centro
 //   trozo(ctx, material, tamaño, lw)        trocito que sale volando al romperse
-//   frases: { ko(quien), fallo(), ultimo(), gana(), pierde(), ay(), pum() }
+//   frases: { ko(quien), fallo(), ultimo(), gana(), pierde(), ay(), pum(), propina() }
 //
 //   Tirachinas.temaElsa({ elsa: url, gente: { slug: { nombre, color, cara } } }) → tema
 (() => {
@@ -377,10 +378,49 @@
         c.fillStyle = '#fff'; c.beginPath(); c.arc(w * .05, -h / 2 - s * .3, ch * .45, 0, 7); c.fill();
       },
     };
-    const pieza = (c, V, m, w, h, dano) => (MATS[m] || MATS.carton)(c, V, w, h, V.lw, dano);
+    // Zapatilla de Elsa (objeto de propina): rosa, suela blanca, cordones y una estrella.
+    MATS.zapatilla = (c, V, w, h, lw) => {
+      const s = V.cam.s, x0 = -w / 2, y0 = -h / 2, suela = h * .24;
+      c.beginPath();
+      c.moveTo(x0 + w * .04, h / 2 - suela); c.lineTo(x0 + w * .04, y0 + h * .12); c.quadraticCurveTo(x0 + w * .2, y0, x0 + w * .36, y0 + h * .1);
+      c.lineTo(x0 + w * .5, y0 + h * .36); c.quadraticCurveTo(x0 + w * .78, y0 + h * .38, x0 + w * .96, h / 2 - suela * 1.4); c.lineTo(x0 + w, h / 2 - suela); c.closePath();
+      c.fillStyle = '#ff6fae'; c.fill(); c.lineWidth = lw; c.strokeStyle = TRAZO; c.stroke();
+      rr(c, x0, h / 2 - suela, w, suela, suela * .45); c.fillStyle = '#fbf7ef'; c.fill(); c.stroke();
+      c.strokeStyle = '#fff'; c.lineWidth = Math.max(1, lw * .45);
+      for (let i = 0; i < 3; i++) { const px = x0 + w * (.3 + i * .08), py = y0 + h * (.2 + i * .1); c.beginPath(); c.moveTo(px - w * .05, py); c.lineTo(px + w * .05, py + h * .06); c.stroke(); }
+      T.estrella?.(c, x0 + w * .68, y0 + h * .58, Math.min(w, h) * .14, 0);
+      c.fillStyle = '#ffffff55'; c.beginPath(); c.ellipse(x0 + w * .2, y0 + h * .3, w * .05, h * .12, 0, 0, 7); c.fill();
+      void s;
+    };
+    // Formas no rectangulares: el material, recortado a la forma, y el trazo de la forma.
+    function camino(c, w, h, forma) {
+      c.beginPath();
+      for (const f of T.Fisica.formas(w, h, forma === 'hueco' ? null : forma)) { c.moveTo(f[0][0], -f[0][1]); for (const [x, y] of f.slice(1)) c.lineTo(x, -y); c.closePath(); }
+      if (forma === 'hueco') { const g = Math.min(w, h) * .2; c.rect(-w / 2 + g, -h / 2 + g, w - g * 2, h - g * 2); }
+    }
+    function pieza(c, V, m, w, h, dano, forma) {
+      const f = MATS[m] || MATS.carton;
+      if (!forma) return f(c, V, w, h, V.lw, dano);
+      c.save(); camino(c, w, h, forma); c.clip('evenodd');
+      f(c, V, w, h, V.lw, dano);
+      c.restore();
+      camino(c, w, h, forma); c.lineWidth = V.lw; c.lineJoin = 'round'; c.strokeStyle = TRAZO; c.stroke();
+    }
+    // Globos: de colores (o el que diga el nivel), con brillo, nudo y un leve vaivén.
+    const COLORES_GLOBO = ['#ff5c8a', '#ffd23f', '#5ce1ff', '#9dff6a', '#c77dff', '#ff9a3c'];
+    const colorGlobo = p => p.color || COLORES_GLOBO[Math.floor(p.x0 * 7 + p.y0 * 3) % COLORES_GLOBO.length];
+    function globo(c, V, p, r) {
+      const col = colorGlobo(p), lw = V.lw, sq = p.golpe > 0 ? 1 - p.golpe * .4 : 1;
+      c.save(); c.rotate(Math.sin(V.t * 1.6 + p.fase) * .06); c.scale(1 / sq, sq);
+      c.beginPath(); c.moveTo(0, r * 1.12); c.bezierCurveTo(r * 1.35, r * .55, r * 1.05, -r * 1.05, 0, -r * 1.05); c.bezierCurveTo(-r * 1.05, -r * 1.05, -r * 1.35, r * .55, 0, r * 1.12);
+      c.fillStyle = col; c.fill(); c.lineWidth = lw; c.strokeStyle = TRAZO; c.stroke();
+      c.fillStyle = '#ffffff70'; c.beginPath(); c.ellipse(-r * .38, -r * .45, r * .17, r * .3, -.5, 0, 7); c.fill();
+      c.beginPath(); c.moveTo(-r * .15, r * 1.25); c.lineTo(r * .15, r * 1.25); c.lineTo(0, r * 1.08); c.closePath(); c.fillStyle = col; c.fill(); c.lineWidth = lw * .6; c.stroke();
+      c.restore();
+    }
     function trozo(c, m, t, lw) {
       if (m === 'cristal') { c.fillStyle = '#d9f6ffcc'; c.beginPath(); c.moveTo(-t, t * .6); c.lineTo(t * .2, -t); c.lineTo(t, t * .4); c.closePath(); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 1; c.stroke(); return; }
-      c.fillStyle = { petardos: '#d8323c', piedra: '#8d8aa0', madera: '#b97a40', carton: '#c48a50', ladrillo: '#a9482f' }[m] || '#a8693a';
+      c.fillStyle = { zapatilla: '#ff6fae', petardos: '#d8323c', piedra: '#8d8aa0', madera: '#b97a40', carton: '#c48a50', ladrillo: '#a9482f' }[m] || '#a8693a';
       c.fillRect(-t, -t * .5, t * 2, t); c.strokeStyle = TRAZO; c.lineWidth = Math.max(1, lw * .4); c.strokeRect(-t, -t * .5, t * 2, t);
     }
 
@@ -469,7 +509,7 @@
       get poder() { return SPR.poder; },
       manosEnReposo: L => ({ x: L.x - .8, y: (L.base || 0) + M.LMANO * 1.03 + SOBRE }),
       redimensionar() { cielo = null; },
-      fondo, suelo, lanzador, pieza, rival, proyectil, trozo,
+      fondo, suelo, lanzador, pieza, rival, globo, colorGlobo, proyectil, trozo,
       frases: {
         inicio: () => fr('inicio'),
         ko: q => Math.random() < .7 && KO[q] ? azar(KO[q]) : azar(['¡Toma ya!', '¡Caos!', `¡Adiós, ${nombre(q)}!`]),
@@ -477,6 +517,7 @@
         ultimo: () => fr('ultimo'), gana: () => fr('gana'), pierde: () => fr('pierde'), poder: () => fr('poder'),
         ay: () => azar(['¡Ay!', '¡Uy!', '¡Ouch!']),
         pum: () => azar(['¡PUM!', '¡BUM!', '¡PATAPUM!']),
+        propina: () => azar(['¡Propina!', '¡La zapatilla de Elsa!']),
       },
     };
   };
