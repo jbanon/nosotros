@@ -36,7 +36,8 @@ una cosa encima de otra se suman alturas. Medidas de referencia:
 ```
 
 - `suelo`: plataformas fijas, como escalones, salientes o tarimas: `[x centro, y base, ancho, alto]`. Con un quinto
-  número, `ancho de arriba`, es un **montículo en trapecio** (tierra con césped).
+  número, `ancho de arriba`, es un **montículo en trapecio** (tierra con césped). Con un sexto, `"roca"`, se
+  pinta como roca (saliente para el lanzador o pilar); para una caja de roca, el quinto va a `null`.
 - `lanzador.base`: si el tirador está sobre una tarima, su altura (la tarima va aparte, en `suelo`). Súmala también a
   `lanzador.y`. El montón de balones va a `monton.y` (0 = en el suelo).
 - `piezas`: `[material, x, y base, ancho, alto, ángulo°?, forma?]`. Los materiales son `madera`, `cristal`, `carton`, `ladrillo`,
@@ -103,3 +104,13 @@ Pantalla 3, «La torre de cristal» (2026-12-12), con 4 balones y 2★ = 46.000,
 Con Aroa colgada encima de la torre lateral, un tiro a la caja de petardos lo tiraba todo (el cristal es muy frágil y
 los trozos pinchan los globos). Las cifras de las pantallas con petardos cambian algo de una pasada a otra: la explosión
 gira las piezas al azar.
+
+Pantalla 4, «Torres en el aire» (2026-12-12), con 6 balones y 2★ = 50.000, 3★ = 62.000:
+- el lanzador está en un saliente de roca (`lanzador.base` 3); hay tres torres unidas por tablones (uno en voladizo con
+  contrapeso de piedra), un pilar de roca, cuadros huecos de cristal y 7 globos (Miranda, Aroa, la caja de Marcos y unos
+  petardos, colgados);
+- el voraz gana en 3 tiros (24°, 45° para Javi, detrás de la torre del medio, y 14°) con 74.300 puntos (3★);
+- el mejor tiro solo deja 2;
+- el normal (±3°, 20 partidas) gana 12, con 5,2 tiros de media. Javi y Naia son los que más aguantan (`quedanAlPerder`).
+
+El bot normal dice ahora quién queda en pie cuando pierde (`quedanAlPerder`).

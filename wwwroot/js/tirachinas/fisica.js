@@ -13,7 +13,8 @@
 // Formato del nivel (JSON, pensado para escribirlo a mano a partir de un boceto; ver tools/tirachinas/LEEME.md):
 //   { id, nombre, ancho: [x0, x1], lanzador: { x, y, tiron, vmax }, monton: { x, paso }, proyectiles: [tipo…],
 //     estrellas: [pts2, pts3], textos: {…}, jefes: [quien…] (más grandes y duros),
-//     suelo: [[x, y, w, h, wArriba?], …]  ← plataformas fijas apoyadas por su base; con wArriba, montículo en trapecio
+//     suelo: [[x, y, w, h, wArriba?, estilo?], …]  ← plataformas fijas apoyadas por su base; con wArriba, montículo en
+//            trapecio (wArriba null = caja); estilo "roca" = saliente o pilar de roca (solo cambia el dibujo)
 //     lanzador.base: altura de la tarima donde está el tirador (la tarima, como suelo),
 //     piezas: [[material, x, y, w, h, ang?, forma?], …]   ← (x, y) = centro de la base; ang en grados
 //            forma: "tri" (triángulo con la punta arriba), "rampa" (sube hacia la derecha), "rampaI" (hacia la izquierda),

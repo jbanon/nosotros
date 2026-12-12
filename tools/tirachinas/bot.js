@@ -34,7 +34,7 @@
     // Jugador «normal»: en cada tiro elige el mejor de una rejilla gruesa (como quien mira y apunta) y falla un poco al
     // soltar: ± ruido grados y ± ruido/40 de fuerza.
     const n = O.semillas || 12, err = O.ruido ?? 3;
-    let gana = 0, tirosMedia = 0, puntosMedia = 0; const estrellas = [0, 0, 0, 0];
+    let gana = 0, tirosMedia = 0, puntosMedia = 0; const estrellas = [0, 0, 0, 0], quedan = {};
     let semilla = 7; const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
     for (let s = 0; s < n; s++) {
       const tiros = []; let r = null;
@@ -48,10 +48,10 @@
         r = F.simular(N, tiros);
         if (r.gana) break;
       }
-      if (r.gana) { gana++; tirosMedia += r.tiros; puntosMedia += r.puntos; }
+      if (r.gana) { gana++; tirosMedia += r.tiros; puntosMedia += r.puntos; } else for (const q of r.vivos) quedan[q] = (quedan[q] || 0) + 1;
       estrellas[r.gana ? est(r.puntos) : 0]++;
     }
-    out.normal = { partidas: n, ruido: err, ganadas: gana, tirosMedia: gana ? +(tirosMedia / gana).toFixed(2) : null, puntosMedia: gana ? Math.round(puntosMedia / gana) : null, estrellas: { '0': estrellas[0], '1': estrellas[1], '2': estrellas[2], '3': estrellas[3] } };
+    out.normal = { partidas: n, ruido: err, ganadas: gana, tirosMedia: gana ? +(tirosMedia / gana).toFixed(2) : null, puntosMedia: gana ? Math.round(puntosMedia / gana) : null, estrellas: { '0': estrellas[0], '1': estrellas[1], '2': estrellas[2], '3': estrellas[3] }, quedanAlPerder: quedan };
   }
   out.segundos = +((performance.now() - t0) / 1000).toFixed(1);
   document.getElementById('r').textContent = JSON.stringify(out, null, 1);

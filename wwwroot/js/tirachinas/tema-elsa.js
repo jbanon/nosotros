@@ -4,7 +4,8 @@
 //   manosEnReposo(lanzador) → {x, y}        dónde espera el proyectil (la bolsa) cuando nadie tira
 //   redimensionar(V)                        al cambiar el tamaño
 //   fondo(ctx, V)                           cielo, capas y suelo (V: X, Y, cam {x, s}, W, H, gy, t)
-//   suelo(ctx, V, lista)                    plataformas fijas del nivel: cajas = tarima, con wArriba = montículo de tierra
+//   suelo(ctx, V, lista)                    plataformas fijas del nivel: cajas = tarima, con wArriba = montículo de tierra;
+//                                           estilo "roca" = roca gris con grietas (caja o trapecio)
 //   lanzador(ctx, V, L, dibujarProyectil)   L: { reposo, bolsa, cargado, salto, base } → { ancla } (punto para el bocadillo)
 //   pieza(ctx, V, material, w, h, daño, forma?)  ya trasladado y girado al centro de la pieza (forma: tri, rampa, rampaI, hueco)
 //   rival(ctx, V, p, r, ángulo, daño)       trasladado al centro, sin girar
@@ -231,7 +232,8 @@
     // ---------- Suelo del nivel: tarimas (cajas) y montículos de tierra con césped (trapecios) ----------
     function suelo(c, V, lista) {
       const s = V.cam.s, lw = V.lw;
-      for (const [x, y, w, h, wa] of lista) {
+      for (const [x, y, w, h, wa, estilo] of lista) {
+        if (estilo === 'roca') { roca(c, V, x, y, w, h, wa ?? w); continue; }
         if (wa == null) {
           // tarima de tablones sobre patas
           const x0 = V.X(x - w / 2), y0 = V.Y(y + h), ww = w * s, hh = h * s, tb = Math.min(hh, .3 * s);
@@ -267,6 +269,30 @@
         c.strokeStyle = '#2f5e3a'; c.lineWidth = Math.max(1.2, s * .035); c.lineCap = 'round';
         for (let t = x - wa / 2 + .3; t < x + wa / 2 - .2; t += .7) { const px = V.X(t), py = V.Y(y + h), hh = (.12 + hash(t * 9) * .12) * s; c.beginPath(); c.moveTo(px, py); c.lineTo(px - hh * .3, py - hh); c.moveTo(px + hh * .3, py); c.lineTo(px + hh * .5, py - hh * .9); c.stroke(); }
       }
+    }
+
+    // Roca: trapecio (o caja) gris con bloques, grietas y un poco de musgo arriba.
+    function roca(c, V, x, y, w, h, wa) {
+      const s = V.cam.s, lw = V.lw;
+      const pts = [[x - w / 2, y], [x - wa / 2, y + h], [x + wa / 2, y + h], [x + w / 2, y]].map(([a, b]) => [V.X(a), V.Y(b)]);
+      const camino = () => { c.beginPath(); c.moveTo(...pts[0]); for (const p of pts.slice(1)) c.lineTo(...p); c.closePath(); };
+      camino();
+      const g = c.createLinearGradient(0, pts[1][1], 0, pts[0][1]); g.addColorStop(0, '#7d7890'); g.addColorStop(1, '#3d3850');
+      c.fillStyle = g; c.fill();
+      c.save(); camino(); c.clip();
+      const n = Math.min(60, Math.round(w * h * 1.2) + 4);
+      for (let i = 0; i < n; i++) {
+        const px = V.X(x + (hash(i + x * 5) - .5) * w), py = V.Y(y + hash(i * 3 + 7 + x) * h), r2 = (.2 + hash(i + 21) * .3) * s;
+        c.fillStyle = i % 3 ? '#6a6580' : '#8f8aa3'; c.beginPath(); c.ellipse(px, py, r2 * 1.4, r2, hash(i) * 2, 0, 7); c.fill();
+      }
+      c.strokeStyle = '#2a2638'; c.lineWidth = Math.max(1, lw * .5);
+      for (let i = 0; i < Math.min(8, Math.round(h * 1.5)); i++) {
+        const px = x + (hash(i * 9 + x) - .5) * wa * .8, py = y + h * (.15 + hash(i * 5 + 2) * .8);
+        c.beginPath(); c.moveTo(V.X(px), V.Y(py)); c.lineTo(V.X(px + .2), V.Y(py - .35)); c.lineTo(V.X(px + .05), V.Y(py - .7)); c.stroke();
+      }
+      c.restore();
+      camino(); c.lineWidth = lw; c.strokeStyle = TRAZO; c.stroke();
+      c.fillStyle = '#4f7a4c'; rr(c, pts[1][0], pts[1][1] - Math.max(2, s * .05), pts[2][0] - pts[1][0], Math.max(4, s * .14), s * .05); c.fill(); c.lineWidth = lw * .6; c.stroke();
     }
 
     // ---------- Materiales ----------
