@@ -65,6 +65,8 @@
   }
   function pintarMudo() { $('pz-mudo').textContent = mudo ? '🔇' : '🔊'; }
   $('pz-mudo').onclick = () => { mudo = !mudo; juego?.mudo(mudo); try { localStorage.setItem('pz-mudo', mudo ? '1' : '0'); } catch { } pintarMudo(); };
+  // ⤢ ver todo: vista general (lanzador y torres) ↔ zoom automático. También con pellizco o rueda.
+  $('pz-todo').onclick = () => { const si = juego?.verTodo(); $('pz-todo').setAttribute('aria-pressed', !!si); $('pz-todo').classList.toggle('si', !!si); };
   const otra = () => { $('pz-fin').hidden = true; juego?.reiniciar(); };
   $('pz-otra').onclick = otra; $('pz-fin-otra').onclick = otra;
   const salir = () => {

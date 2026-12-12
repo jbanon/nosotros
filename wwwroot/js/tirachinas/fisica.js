@@ -6,13 +6,15 @@
 //                                            → partida: { mundo, piezas, bola, puntos, quedan, paso(h), lanzar(ang, k, tipo),
 //                                               lanzarDesde(x, y, tipo), poder(nombre), vivos(), quieto(), desde(ang, k) }
 //       cambia: { quien: otro } cambia rivales (el tirador no puede ser a la vez rival)
-//       avisos: { romper(p), herir(p, d), golpe(n) } (opcionales; el motor los usa para partículas y sonido)
+//       avisos: { romper(p), herir(p, d), golpe(n), explota(x, y, r) } (opcionales; el motor los usa para partículas y sonido)
 //   Tirachinas.Fisica.simular(nivel, tiros)  → tiros = [[ángulo°, fuerza 0-1], …] → { puntos, gana, vivos, tiros, porTiro }
 //   Tirachinas.Fisica.validar(nivel)         → { errores: [...], avisos: [...] } (solapes, cosas flotando, que aguante sola)
 //
 // Formato del nivel (JSON, pensado para escribirlo a mano a partir de un boceto; ver tools/tirachinas/LEEME.md):
 //   { id, nombre, ancho: [x0, x1], lanzador: { x, y, tiron, vmax }, monton: { x, paso }, proyectiles: [tipo…],
-//     estrellas: [pts2, pts3], textos: {…}, jefes: [quien…] (más grandes y duros), suelo: [[x, y, w, h], …] (plataformas fijas, apoyadas por su base),
+//     estrellas: [pts2, pts3], textos: {…}, jefes: [quien…] (más grandes y duros),
+//     suelo: [[x, y, w, h, wArriba?], …]  ← plataformas fijas apoyadas por su base; con wArriba, montículo en trapecio
+//     lanzador.base: altura de la tarima donde está el tirador (la tarima, como suelo),
 //     piezas: [[material, x, y, w, h, ang?], …]   ← (x, y) = centro de la base; ang en grados
 //     rivales: [[quien, x, y, "jefe"?], …]        ← (x, y) = punto donde se apoya
 //     prefabs: [{ tipo: "torre" | "tejado" | "puente" | "caja" | "pila", … }] }
@@ -26,6 +28,9 @@
     cristal: { dens: .8, fric: .3, rest: .05, hp: 4, um: 2.5, pts: 300 },
     carton: { dens: .3, fric: .8, rest: .1, hp: 7, um: 4, pts: 200 },
     ladrillo: { dens: 2.2, fric: .9, rest: .02, hp: 10, um: 2.5, pts: 800 },
+    piedra: { dens: 2.4, fric: .9, rest: .02, hp: 12, um: 3, pts: 600 },
+    // Caja de petardos: frágil; al romperse explota (confeti) y empuja y hiere lo que tiene a menos de r metros.
+    petardos: { dens: .5, fric: .7, rest: .1, hp: 3, um: 2.5, pts: 1500, explota: { r: 3.0, dv: 8 } },
     rival: { dens: .9, fric: .6, rest: .25, hp: 5, um: 2.5, pts: 5000, malo: true, r: .46 },
     jefe: { dens: 1.1, fric: .6, rest: .2, hp: 10, um: 2.5, pts: 10000, malo: true, r: .62 },
   };
@@ -135,7 +140,9 @@
     const mundo = new P.World({ gravity: P.Vec2(0, -G) });
     const suelo = mundo.createBody();
     suelo.createFixture(P.Edge(P.Vec2(-60, 0), P.Vec2(200, 0)), { friction: .9 });
-    for (const [x, y, w, h] of nivel.suelo || []) suelo.createFixture(P.Box(w / 2, h / 2, P.Vec2(x, y + h / 2), 0), { friction: .9 });
+    for (const [x, y, w, h, wa] of nivel.suelo || [])
+      suelo.createFixture(wa == null ? P.Box(w / 2, h / 2, P.Vec2(x, y + h / 2), 0)
+        : P.Polygon([P.Vec2(x - w / 2, y), P.Vec2(x + w / 2, y), P.Vec2(x + wa / 2, y + h), P.Vec2(x - wa / 2, y + h)]), { friction: .9 });
     const ex = expandir(nivel, cambia), piezas = [];
     for (const d of ex.piezas) {
       const m = MATERIALES[d.m]; if (!m) throw new Error('Material desconocido: ' + d.m);
@@ -223,6 +230,21 @@
       mundo.destroyBody(p.body);
       F.puntos += p.m.pts;
       avisos.romper?.(p);
+      if (p.m.explota) explotar(p.fin.x, p.fin.y, p.m.explota);
+    }
+    // Onda: cambio de velocidad hacia fuera que baja con la distancia, y el mismo daño que un choque de ese tamaño.
+    function explotar(x, y, { r, dv }) {
+      avisos.explota?.(x, y, r);
+      for (let b = mundo.getBodyList(); b; b = b.getNext()) {
+        if (!b.isDynamic()) continue;
+        const q = b.getPosition(), dx = q.x - x, dy = q.y - y, d = Math.hypot(dx, dy);
+        if (d > r || d < 1e-3) continue;
+        const f = 1 - d / r, v = b.getLinearVelocity(), k = dv * f / d;
+        b.setLinearVelocity(P.Vec2(v.x + dx * k, v.y + dy * k + dv * f * .25));
+        b.setAngularVelocity(b.getAngularVelocity() + (Math.random() - .5) * dv * f);
+        b.setAwake(true);
+        herir(b.getUserData(), dv * f * 1.1);
+      }
     }
     // El daño es el cambio de velocidad del choque (impulso / masa): una caída de 2 m duele como un balonazo flojo,
     // y lo pesado aguanta más que lo ligero con el mismo golpe.
@@ -269,7 +291,7 @@
     }
     for (const c of cajas) if (c.ang === 0 && !c.circ) {
       const base = c.cy - c.h / 2;
-      if (base > .01 && !cajas.some(o => o !== c && Math.abs((o.cy + (o.circ ? o.h / 2 : esquinaY(o))) - base) < .03 && Math.abs(o.cx - c.cx) < (o.w + c.w) / 2) && !(nivel.suelo || []).some(([x, y, w, h]) => Math.abs(y + h - base) < .03 && Math.abs(x - c.cx) < (w + c.w) / 2))
+      if (base > .01 && !cajas.some(o => o !== c && Math.abs((o.cy + (o.circ ? o.h / 2 : esquinaY(o))) - base) < .03 && Math.abs(o.cx - c.cx) < (o.w + c.w) / 2) && !(nivel.suelo || []).some(([x, y, w, h, wa]) => Math.abs(y + h - base) < .03 && Math.abs(x - c.cx) < ((wa ?? w) + c.w) / 2))
         avisos.push(`${c.id} parece flotar (base en y = ${base.toFixed(2)})`);
     }
     const F = crear(nivel);

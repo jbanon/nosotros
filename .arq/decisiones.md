@@ -874,8 +874,18 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   - puntos: rival 5.000, jefe 10.000, piezas de 200 a 800, balón sobrante 10.000;
   - 2★ ≥ 60.000 y 3★ ≥ 80.000, que es ganar en 2 tiros; **3★ = tirada del dado**.
 
-  El récord «pelotazo» se mantiene (ruta e ids sin cambiar). Las pantallas 2 y 3 salen «Muy pronto»; las referencias de
-  Javier están anotadas en `tareas.md`.
+  El récord «pelotazo» se mantiene (ruta e ids sin cambiar).
+- Pantalla 2, «El fuerte de los petardos» (récord «pelotazo2»), sacada de la referencia 1 de Javier por medidas y rasgos:
+  - tirador sobre una tarima baja y fuerte de dos pisos sobre un montículo en trapecio;
+  - pilares finos de madera, losas finas de piedra apoyadas y una caja de petardos que explota;
+  - Naia y Javi (jefe) en el fuerte, y Marcos en una caseta de piedra detrás;
+  - 5 balones; 2★ ≥ 48.000 y 3★ ≥ 58.000, que es ganar en 2 tiros.
+- **Cada pantalla se abre al superar la anterior** (tener récord en ella); Javi las tiene todas. Las cerradas salen con
+  candado y «supera la pantalla N». 3★ en cualquier pantalla = tirada del dado. La 3 sigue «Muy pronto».
+- **Zoom** (Javier, 2026-12-12: hay que poder ver a la vez el lanzador y el objetivo). Pellizco con dos dedos, rueda en el
+  ordenador y botón ⤢ «ver todo». El zoom mínimo sale de los límites del nivel (de su borde izquierdo a la última
+  estructura con margen, y de alto todo lo que hay), no de una constante. Con el balón en el aire la cámara enseña a la
+  vez el lanzador y el objetivo. El tirón sigue en píxeles.
 - Estética lo primero: cada cambio visual se mira en capturas antes de subirlo.
 
 ## Cacas al cubo (Javier, 2026-12-08; rehecho el 2026-12-09)

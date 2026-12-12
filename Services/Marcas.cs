@@ -36,6 +36,7 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         new("bripulgosa2", "Bripulgosa: la aspiradora", "🧹", "seg", "llegar al plato", "/Juegos/Bripulgosa#2"),
         new("bripulgosa3", "Bripulgosa: el paseo", "🌳", "seg", "llegar a la cabeza", "/Juegos/Bripulgosa#3"),
         new("pelotazo", "Caos familiar: pantalla 1", "💥", "pts", "tres estrellas en la pantalla 1", "/Juegos/Pelotazo"),
+        new("pelotazo2", "Caos familiar: pantalla 2", "🧨", "pts", "tres estrellas en la pantalla 2", "/Juegos/Pelotazo"),
         new("cacas", "Cacas al cubo", "💩", "pts", $"hacer {Pages.Juegos.CacasModel.Reto} puntos", "/Juegos/Cacas"),
         new("ruta", "La Ruta de Briska", "🐾", "victorias", "ganar una partida", "/Juegos/Ruta"),
         new("puzzle16", "Puzzle de 16", "🧩", "seg", null, "/Juegos/Puzzle"),

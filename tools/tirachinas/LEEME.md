@@ -35,9 +35,14 @@ una cosa encima de otra se suman alturas. Medidas de referencia:
 }
 ```
 
-- `suelo`: plataformas fijas, como montículos, escalones o salientes: `[x centro, y base, ancho, alto]`.
-- `piezas`: `[material, x, y base, ancho, alto, ángulo°?]`. Los materiales son `madera`, `cristal`, `carton` y `ladrillo`
-  (ver `MATERIALES` en `fisica.js`).
+- `suelo`: plataformas fijas, como escalones, salientes o tarimas: `[x centro, y base, ancho, alto]`. Con un quinto
+  número, `ancho de arriba`, es un **montículo en trapecio** (tierra con césped).
+- `lanzador.base`: si el tirador está sobre una tarima, su altura (la tarima va aparte, en `suelo`). Súmala también a
+  `lanzador.y`. El montón de balones va a `monton.y` (0 = en el suelo).
+- `piezas`: `[material, x, y base, ancho, alto, ángulo°?]`. Los materiales son `madera`, `cristal`, `carton`, `ladrillo`,
+  `piedra` (losas pesadas) y `petardos` (ver `MATERIALES` en `fisica.js`).
+- **Caja de petardos** (`petardos`): frágil. Al romperse explota con confeti y da a todo lo que tiene a menos de 3 m un
+  empujón hacia fuera que baja con la distancia y hace el mismo daño que un golpe de ese tamaño. Las cajas encadenan.
 - `rivales`: `[quien, x, y donde se apoya, "jefe"?]`. Los jefes (o los de `jefes`) son más grandes y aguantan el doble.
   El tirador activo nunca sale de rival: si está en el nivel, ocupa su sitio Elsa.
 - Prefabricados, con `(x, y)` = centro de la base:
@@ -71,3 +76,12 @@ Pantalla 1, «Torres de medianoche», con 6 balones y 2★ = 60.000, 3★ = 80.0
 - el normal (±3°) gana 8 de 12, con 5,5 tiros de media y 55.000 puntos: 5 con 1★ y 3 con 2★.
 
 Con 5 balones ganaba 4 de 12, demasiado duro para una primera pantalla.
+
+Pantalla 2, «El fuerte de los petardos» (2026-12-12), con 5 balones y 2★ = 48.000, 3★ = 58.000:
+- el voraz gana en 2 tiros (28° y 70°) con 60.500 puntos (3★);
+- el mejor tiro solo no gana: Marcos, en la caseta de piedra detrás del montículo, pide un segundo tiro en parábola;
+- el normal (±3°) gana 6 de 12, con 2,8 tiros de media.
+
+Lo que se aprendió al equilibrarla: con los tres rivales juntos en el fuerte, un tiro bien puesto lo tiraba todo
+(las losas de piedra aplastan a los de abajo y los petardos encadenan). La caseta aparte lo arregló. Con 4 balones ganaba
+4 de 12.

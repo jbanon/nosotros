@@ -4,12 +4,13 @@
 //   manosEnReposo(lanzador) → {x, y}        dónde espera el proyectil (la bolsa) cuando nadie tira
 //   redimensionar(V)                        al cambiar el tamaño
 //   fondo(ctx, V)                           cielo, capas y suelo (V: X, Y, cam {x, s}, W, H, gy, t)
-//   lanzador(ctx, V, L, dibujarProyectil)   L: { reposo, bolsa, cargado, salto } → { ancla } (punto para el bocadillo)
+//   suelo(ctx, V, lista)                    plataformas fijas del nivel: cajas = tarima, con wArriba = montículo de tierra
+//   lanzador(ctx, V, L, dibujarProyectil)   L: { reposo, bolsa, cargado, salto, base } → { ancla } (punto para el bocadillo)
 //   pieza(ctx, V, material, w, h, daño)     ya trasladado y girado al centro de la pieza
 //   rival(ctx, V, p, r, ángulo, daño)       trasladado al centro, sin girar
 //   proyectil(ctx, tipo, r, ángulo, lw)     trasladado al centro
 //   trozo(ctx, material, tamaño, lw)        trocito que sale volando al romperse
-//   frases: { ko(quien), fallo(), ultimo(), gana(), pierde(), ay() }
+//   frases: { ko(quien), fallo(), ultimo(), gana(), pierde(), ay(), pum() }
 //
 //   Tirachinas.temaElsa({ elsa: url, gente: { slug: { nombre, color, cara } } }) → tema
 (() => {
@@ -27,7 +28,7 @@
   // los pies a la coronilla. poder: lo que pasa al tocar la pantalla con el balón en el aire (ver fisica.js › PODERES).
   const TIRADORES = {
     elsa: { nombre: 'Elsa', alto: 2.45, pie: { x: 231, y: 452 }, bolsa: { x: 236, y: 164 }, gomaA: { x: 219, y: 148 }, gomaB: { x: 257, y: 153 }, cabeza: { x: 131, y: 28 }, poder: 'aceleron',
-      frases: { inicio: '¡Esto es Elsa\'s chaos!', gana: '¡Caos total!', pierde: '¡Mañana, revancha!', ultimo: '¡El último, a tope!', poder: '¡Acelerón!' } },
+      frases: { inicio: '¡Esto es el Caos familiar!', gana: '¡Caos total!', pierde: '¡Mañana, revancha!', ultimo: '¡El último, a tope!', poder: '¡Acelerón!' } },
     aroa: { nombre: 'Aroa', alto: 2.25, pie: { x: 226, y: 448 }, bolsa: { x: 236, y: 171 }, gomaA: { x: 220, y: 160 }, gomaB: { x: 258, y: 165 }, cabeza: { x: 130, y: 30 }, poder: 'plomo',
       frases: { inicio: '¡Ahora tiro yo!', gana: '¡Lo sabía!', pierde: '¡Otra, otra!', ultimo: '¡Este no falla!', poder: '¡En picado!' } },
     naia: { nombre: 'Naia', alto: 2.5, pie: { x: 110, y: 449 }, bolsa: { x: 242, y: 207 }, gomaA: { x: 230, y: 197 }, gomaB: { x: 256, y: 203 }, cabeza: { x: 190, y: 22 }, poder: 'rebote',
@@ -206,7 +207,11 @@
       p(); c.lineWidth = ancho; c.strokeStyle = '#d8b679'; c.stroke();
       p(); c.lineWidth = ancho * .3; c.strokeStyle = '#f1dcae'; c.stroke();
     }
-    function lanzador(c, V, L, dibujarProyectil) {
+    function lanzador(c, V0, L0, dibujarProyectil) {
+      // Sobre una tarima (L.base > 0) se dibuja igual, todo subido esa altura.
+      const b = L0.base || 0;
+      const V = b ? { X: V0.X, Y: y => V0.Y(y + b), cam: V0.cam, W: V0.W, H: V0.H, gy: V0.gy, t: V0.t, lw: V0.lw } : V0;
+      const L = b ? { ...L0, reposo: { ...L0.reposo, y: L0.reposo.y - b }, bolsa: { x: L0.bolsa.x, y: L0.bolsa.y - b } } : L0;
       const g = geo(L.reposo), pose = poseElsa(L), lw = V.lw;
       tirachinas(c, V, g, lw);
       goma(c, V, g.puntaB, pose.gB, lw);
@@ -219,7 +224,48 @@
       }
       dibujarProyectil();
       goma(c, V, g.puntaA, pose.gA, lw);
-      return { ancla: pose.ancla };
+      return { ancla: { x: pose.ancla.x, y: pose.ancla.y + b } };
+    }
+
+    // ---------- Suelo del nivel: tarimas (cajas) y montículos de tierra con césped (trapecios) ----------
+    function suelo(c, V, lista) {
+      const s = V.cam.s, lw = V.lw;
+      for (const [x, y, w, h, wa] of lista) {
+        if (wa == null) {
+          // tarima de tablones sobre patas
+          const x0 = V.X(x - w / 2), y0 = V.Y(y + h), ww = w * s, hh = h * s, tb = Math.min(hh, .3 * s);
+          c.fillStyle = '#3a2440'; c.fillRect(x0 + ww * .06, y0 + tb, ww * .88, hh - tb);
+          c.fillStyle = '#6b4226';
+          for (const f of [.1, .5, .9]) { const px = x0 + ww * f - s * .12; c.fillRect(px, y0 + tb, s * .24, hh - tb); c.strokeStyle = TRAZO; c.lineWidth = lw * .8; c.strokeRect(px, y0 + tb, s * .24, hh - tb); }
+          c.strokeStyle = '#6b4226'; c.lineWidth = Math.max(1.5, s * .07);
+          c.beginPath(); c.moveTo(x0 + ww * .1, y0 + hh); c.lineTo(x0 + ww * .5, y0 + tb); c.lineTo(x0 + ww * .9, y0 + hh); c.stroke();
+          rr(c, x0 - s * .05, y0, ww + s * .1, tb, s * .05); c.fillStyle = '#b0773f'; c.fill(); c.lineWidth = lw; c.strokeStyle = TRAZO; c.stroke();
+          c.strokeStyle = '#7d4f27'; c.lineWidth = lw * .5;
+          for (let k = 1; k < Math.round(w / .7); k++) { const px = x0 + ww * k / Math.round(w / .7); c.beginPath(); c.moveTo(px, y0 + 2); c.lineTo(px, y0 + tb - 2); c.stroke(); }
+          continue;
+        }
+        // montículo: tierra oscura con piedras, césped arriba
+        const pts = [[x - w / 2, y], [x - wa / 2, y + h], [x + wa / 2, y + h], [x + w / 2, y]].map(([a, b]) => [V.X(a), V.Y(b)]);
+        const camino = () => { c.beginPath(); c.moveTo(...pts[0]); for (const p of pts.slice(1)) c.lineTo(...p); c.closePath(); };
+        camino();
+        const g = c.createLinearGradient(0, pts[1][1], 0, pts[0][1]); g.addColorStop(0, '#5a3d33'); g.addColorStop(1, '#2e1f26');
+        c.fillStyle = g; c.fill();
+        c.save(); camino(); c.clip();
+        for (let i = 0; i < Math.round(w * h * 1.4); i++) {
+          const px = V.X(x + (hash(i + x * 7) - .5) * w), py = V.Y(y + hash(i * 3 + 11 + x) * h * .9), rr2 = (.12 + hash(i + 40) * .16) * s;
+          c.fillStyle = i % 3 ? '#6e5148' : '#4a3a42'; c.beginPath(); c.ellipse(px, py, rr2 * 1.3, rr2, 0, 0, 7); c.fill();
+        }
+        c.restore();
+        camino(); c.lineWidth = lw; c.strokeStyle = TRAZO; c.stroke();
+        // césped
+        const cg = Math.max(4, s * .22);
+        c.beginPath(); c.moveTo(pts[1][0] - cg * .3, pts[1][1] - 1);
+        c.lineTo(pts[2][0] + cg * .3, pts[2][1] - 1); c.lineTo(pts[2][0] + cg * .3 + (pts[3][0] - pts[2][0]) * .12, pts[2][1] + cg);
+        c.lineTo(pts[1][0] - cg * .3 + (pts[0][0] - pts[1][0]) * .12, pts[1][1] + cg); c.closePath();
+        c.fillStyle = '#3f7a4c'; c.fill(); c.lineWidth = lw * .8; c.strokeStyle = TRAZO; c.stroke();
+        c.strokeStyle = '#2f5e3a'; c.lineWidth = Math.max(1.2, s * .035); c.lineCap = 'round';
+        for (let t = x - wa / 2 + .3; t < x + wa / 2 - .2; t += .7) { const px = V.X(t), py = V.Y(y + h), hh = (.12 + hash(t * 9) * .12) * s; c.beginPath(); c.moveTo(px, py); c.lineTo(px - hh * .3, py - hh); c.moveTo(px + hh * .3, py); c.lineTo(px + hh * .5, py - hh * .9); c.stroke(); }
+      }
     }
 
     // ---------- Materiales ----------
@@ -295,11 +341,46 @@
         c.restore();
         rr(c, -w / 2, -h / 2, w, h, s * .04); c.lineWidth = lw; c.strokeStyle = TRAZO; c.stroke();
       },
+      piedra(c, V, w, h, lw, dano) {
+        const s = V.cam.s;
+        rr(c, -w / 2, -h / 2, w, h, s * .06); c.fillStyle = '#8d8aa0'; c.fill();
+        c.save(); c.clip();
+        c.fillStyle = '#ffffff2e'; c.fillRect(-w / 2, -h / 2, w, Math.min(h * .3, s * .1));
+        c.fillStyle = '#2a223844'; c.fillRect(-w / 2, h / 2 - Math.min(h * .3, s * .1), w, Math.min(h * .3, s * .1));
+        const n = Math.min(40, Math.max(2, Math.round(w * h / (s * s) * 12)));
+        for (let i = 0; i < n; i++) { c.fillStyle = i % 2 ? '#6f6c84' : '#a9a6bb'; c.beginPath(); c.arc((hash(i + w * 13) - .5) * w * .9, (hash(i * 7 + h * 5) - .5) * h * .8, Math.max(1, s * (.03 + hash(i + 3) * .03)), 0, 7); c.fill(); }
+        grietas(c, w, h, dano, lw, '#2a2238');
+        c.restore();
+        rr(c, -w / 2, -h / 2, w, h, s * .06); c.lineWidth = lw; c.strokeStyle = TRAZO; c.stroke();
+      },
+      // Caja de petardos: roja, con banda amarilla, «PUM» y mechas asomando.
+      petardos(c, V, w, h, lw, dano) {
+        const s = V.cam.s, t = V.t || 0;
+        rr(c, -w / 2, -h / 2, w, h, s * .05); c.fillStyle = '#d8323c'; c.fill();
+        c.save(); c.clip();
+        c.fillStyle = '#a81f2b'; c.fillRect(-w / 2, h * .25, w, h * .25);
+        c.fillStyle = '#ffd23f'; c.fillRect(-w / 2, -h * .14, w, h * .3);
+        c.fillStyle = '#ffffff40'; c.fillRect(-w / 2, -h / 2, w, h * .12);
+        c.fillStyle = TRAZO; c.font = `${Math.max(7, Math.round(Math.min(w * .3, h * .25)))}px Bangers, Fredoka, sans-serif`;
+        c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('PUM!', 0, h * .02);
+        // petardos asomando por arriba
+        for (const f of [-.28, 0, .28]) {
+          rr(c, w * f - w * .07, -h / 2 - 1, w * .14, h * .26, 2); c.fillStyle = f ? '#5ce1ff' : '#9dff6a'; c.fill(); c.lineWidth = lw * .5; c.strokeStyle = TRAZO; c.stroke();
+        }
+        grietas(c, w, h, dano, lw, '#3a0610');
+        c.restore();
+        rr(c, -w / 2, -h / 2, w, h, s * .05); c.lineWidth = lw; c.strokeStyle = TRAZO; c.stroke();
+        // mecha con chispa
+        c.strokeStyle = '#3b2a1a'; c.lineWidth = Math.max(1.2, lw * .5); c.beginPath(); c.moveTo(0, -h / 2); c.quadraticCurveTo(w * .12, -h / 2 - s * .18, w * .05, -h / 2 - s * .3); c.stroke();
+        const ch = s * (.07 + .04 * Math.abs(Math.sin(t * 17)));
+        c.fillStyle = '#ffd23f'; c.beginPath(); c.arc(w * .05, -h / 2 - s * .3, ch, 0, 7); c.fill();
+        c.fillStyle = '#fff'; c.beginPath(); c.arc(w * .05, -h / 2 - s * .3, ch * .45, 0, 7); c.fill();
+      },
     };
     const pieza = (c, V, m, w, h, dano) => (MATS[m] || MATS.carton)(c, V, w, h, V.lw, dano);
     function trozo(c, m, t, lw) {
       if (m === 'cristal') { c.fillStyle = '#d9f6ffcc'; c.beginPath(); c.moveTo(-t, t * .6); c.lineTo(t * .2, -t); c.lineTo(t, t * .4); c.closePath(); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 1; c.stroke(); return; }
-      c.fillStyle = { madera: '#b97a40', carton: '#c48a50', ladrillo: '#a9482f' }[m] || '#a8693a';
+      c.fillStyle = { petardos: '#d8323c', piedra: '#8d8aa0', madera: '#b97a40', carton: '#c48a50', ladrillo: '#a9482f' }[m] || '#a8693a';
       c.fillRect(-t, -t * .5, t * 2, t); c.strokeStyle = TRAZO; c.lineWidth = Math.max(1, lw * .4); c.strokeRect(-t, -t * .5, t * 2, t);
     }
 
@@ -386,15 +467,16 @@
       usar(id) { quien = TIRADORES[id] ? id : 'elsa'; SPR = TIRADORES[quien]; M = medidas(); },
       get tirador() { return quien; },
       get poder() { return SPR.poder; },
-      manosEnReposo: L => ({ x: L.x - .8, y: M.LMANO * 1.03 + SOBRE }),
+      manosEnReposo: L => ({ x: L.x - .8, y: (L.base || 0) + M.LMANO * 1.03 + SOBRE }),
       redimensionar() { cielo = null; },
-      fondo, lanzador, pieza, rival, proyectil, trozo,
+      fondo, suelo, lanzador, pieza, rival, proyectil, trozo,
       frases: {
         inicio: () => fr('inicio'),
         ko: q => Math.random() < .7 && KO[q] ? azar(KO[q]) : azar(['¡Toma ya!', '¡Caos!', `¡Adiós, ${nombre(q)}!`]),
         fallo: () => azar(['¡Casi!', '¡Más alto!', '¡Uf, por poco!', '¡Ahora sí que sí!', 'Apunta a los de arriba']),
         ultimo: () => fr('ultimo'), gana: () => fr('gana'), pierde: () => fr('pierde'), poder: () => fr('poder'),
         ay: () => azar(['¡Ay!', '¡Uy!', '¡Ouch!']),
+        pum: () => azar(['¡PUM!', '¡BUM!', '¡PATAPUM!']),
       },
     };
   };

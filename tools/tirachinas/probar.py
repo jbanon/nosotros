@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Valida y equilibra una pantalla del tirachinas (Elsa's chaos) con la física real del juego, en Chromium sin interfaz.
+"""Valida y equilibra una pantalla del tirachinas (Caos familiar) con la física real del juego, en Chromium sin interfaz.
 
     tools/tirachinas/probar.py wwwroot/js/tirachinas/niveles/elsa-1.json            # validar + bot
     tools/tirachinas/probar.py nivel.json --solo-validar

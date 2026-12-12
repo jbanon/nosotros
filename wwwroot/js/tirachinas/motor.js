@@ -10,9 +10,10 @@
 //   });
 //   Con el proyectil en el aire, tocar la pantalla usa el poder del tirador (tema.poder; ver fisica.js › PODERES).
 //   juego.empezar(); juego.reiniciar(); juego.parar(); juego.mudo(sí/no); juego.redimensionar();
+//   juego.verTodo() alterna la vista general (lanzador y última estructura con margen) ↔ zoom automático; juego.zoom(f).
 //
 // Hace: bucle a 60 Hz, cámara (barrido inicial por las torres, zoom al apuntar, sigue al proyectil, se puede arrastrar el
-// paisaje para mirar), el tirón (en píxeles: no depende del zoom), puntería corta y rastro del tiro anterior, puntos,
+// paisaje para mirar; pellizco y rueda para acercar o alejar, hasta ver el nivel entero), el tirón (en píxeles: no depende del zoom), puntería corta y rastro del tiro anterior, puntos,
 // propina por proyectil sobrante, estrellas, partículas, textos flotantes, bocadillos y sonido sintetizado.
 (() => {
   'use strict';
@@ -21,15 +22,19 @@
 
   T.crear = function (o) {
     const cv = o.canvas, ctx = cv.getContext('2d'), padre = cv.parentElement, tema = o.tema, nivel = o.nivel, hud = o.hud || {};
-    const L = { tiron: 1.75, vmax: 23, ...nivel.lanzador };
+    const L = { tiron: 1.75, vmax: 23, base: 0, ...nivel.lanzador };
     const [MX0, MX1] = nivel.ancho || [-3, 52];
     const ESTRELLAS = nivel.estrellas || [1e9, 1e9];
     const PROY = nivel.proyectiles || ['bola', 'bola', 'bola'];
-    const MONTON = { x: L.x - 2.5, paso: -.72, ...nivel.monton };
+    const MONTON = { x: L.x - 2.5, paso: -.72, y: L.base, ...nivel.monton };
     const ex = Fz.expandir(nivel, o.cambia);
     const todas = [...ex.piezas, ...ex.rivales.map(r => ({ cx: r.cx, w: r.r * 2 }))];
     const TORRES = { x0: Math.min(...todas.map(p => p.cx - p.w / 2)), x1: Math.max(...todas.map(p => p.cx + p.w / 2)) };
-    const REPOSO = tema.manosEnReposo?.(L) || { x: L.x - .8, y: L.y - .5 };  // dónde está la bolsa cuando nadie tira
+    // Lo más alto del nivel (piezas, rivales, suelo y el tirador), para que la vista general quepa también en vertical.
+    const ALTO = Math.max(L.y + 1.2, ...ex.piezas.map(p => p.cy + Math.abs(Math.sin(p.ang)) * p.w / 2 + Math.abs(Math.cos(p.ang)) * p.h / 2),
+      ...ex.rivales.map(r => r.cy + r.r), ...(nivel.suelo || []).map(([, y, , h]) => y + h));
+    const REPOSO = tema.manosEnReposo?.(L) || { x: L.x - .8, y: L.y - .5 };
+    let zoomU = null;  // zoom elegido por el jugador (píxeles por metro) o null = automático  // dónde está la bolsa cuando nadie tira
 
     let F, estado, introT, quietoT, esperaT, tiro = null, bolsa = { ...REPOSO }, panear = null, panT = 0;
     let rastro = [], rastroViejo = [], parts = [], textos = [], bocadillo = null, temblor = 0, salto = 0, fiesta = 0, cargaAnim = null;
@@ -62,6 +67,7 @@
       golpe: f => { tono(140 + Math.random() * 40, 60, .12, 'sine', Math.min(.35, .06 + f * .012)); ruido(.08, 500, Math.min(.2, f * .01)); },
       rompe: t => t === 'cristal' ? (ruido(.3, 5200, .22, 1.2), tono(2400, 1800, .12, 'sine', .05)) : t === 'carton' ? ruido(.3, 900, .2, .7) : ruido(.3, t === 'ladrillo' ? 400 : 1300, .3, .9),
       ay: () => tono(700, 1100, .1, 'triangle', .08),
+      pum: () => { ruido(.6, 160, .5, .6); ruido(.35, 2400, .2, .8); tono(90, 35, .5, 'sine', .4); [0, .08, .17, .24].forEach(r => setTimeout(() => ruido(.05, 3000 + Math.random() * 2000, .12, 2), (.25 + r) * 1000)); },
       puf: () => { ruido(.35, 1800, .25, .5); tono(500, 200, .2, 'sine', .15); [880, 1175, 1568].forEach((f, i) => tono(f, f, .1, 'triangle', .06, .12 + i * .06)); },
       carga: () => tono(400, 700, .12, 'sine', .08),
       poder: () => { tono(300, 1400, .25, 'sawtooth', .08); ruido(.2, 2500, .12); },
@@ -75,19 +81,27 @@
     const vista = (ancho, cx, k = 3) => { obj.s = sDe(ancho); obj.x = cx; obj.k = k; };
     function limitar(c) {
       const a = W / c.s, lo = MX0 + a / 2, hi = MX1 - a / 2;
-      c.x = lo > hi ? (MX0 + MX1) / 2 : Math.max(lo, Math.min(hi, c.x));
+      c.x = lo > hi ? (TODO.x0 + TODO.x1) / 2 : Math.max(lo, Math.min(hi, c.x));
     }
     const izq = MX0 + 1;
-    const V_BASE = () => vista(20, izq + 10), V_APUNTA = () => vista(30, izq + 15, 2.5);
+    // Vista general: del borde izquierdo a la última estructura con 2,5 m de margen, y de alto todo lo que hay.
+    const TODO = { x0: MX0, x1: Math.min(MX1, TORRES.x1 + 2.5) };
+    const sTodo = () => Math.min(W / (TODO.x1 - TODO.x0), (gy - Math.max(30, H * .1)) / (ALTO + 1));
+    const sMin = () => sTodo() * .92, sMax = () => sDe(12);
+    const fijaZoom = z => { zoomU = Math.max(sMin(), Math.min(sMax(), z)); };
+    // Con zoom del jugador, el lanzador queda a la izquierda (limitar lo pega al borde del nivel).
+    const V_JUGADOR = (k = 3) => { obj.s = zoomU; obj.x = MX0 + W / zoomU / 2; obj.k = k; };
+    const V_BASE = () => zoomU ? V_JUGADOR() : vista(20, izq + 10), V_APUNTA = () => zoomU ? V_JUGADOR(2.5) : vista(30, izq + 15, 2.5);
     const V_TORRES = () => { const a = Math.max(22, TORRES.x1 - TORRES.x0 + 6); vista(a, (TORRES.x0 + TORRES.x1) / 2, 2.5); };
     function camara(dt) {
-      if (panear) return;
+      if (panear || pellizco) return;
       if (estado === 'intro') { introT < 1.5 ? V_TORRES() : V_BASE(); }
       else if (tiro) V_APUNTA();
       else if (F.bola && estado === 'vuela') {
-        const q = F.bola.body.getPosition(), v = F.bola.body.getLinearVelocity();
-        obj.s = Math.min(sDe(26), (gy - 30) / Math.max(1, q.y + 3.2));
-        obj.x = Math.max(cam.x, q.x + Math.max(0, v.x) * .18 + 2); obj.k = 5;
+        // En vuelo se ve a la vez el lanzador y el objetivo (y el balón, si sube mucho o se pasa).
+        const q = F.bola.body.getPosition(), x1 = Math.max(TODO.x1, q.x + 3);
+        obj.s = Math.min(zoomU || 1e9, sDe(14), W / (x1 - MX0), (gy - 30) / Math.max(1, q.y + 2, ALTO + 1));
+        obj.x = Math.max(MX0 + W / obj.s / 2, q.x + 3 - W / obj.s / 2); obj.k = 3;
       } else if (estado === 'fin') V_TORRES();
       else if (estado === 'espera') { }
       else if (panT > 0) panT -= dt;
@@ -105,6 +119,7 @@
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       gy = H - Math.max(26, H * .09);
       tema.redimensionar?.(V, cv, dpr);
+      if (zoomU) fijaZoom(zoomU);
     }
 
     // ---------- Partida ----------
@@ -143,6 +158,14 @@
           for (let i = 0; i < 4; i++) parts.push({ tipo: 'polvo', x: x + (Math.random() - .5) * p.w, y: y + (Math.random() - .5) * p.h, vx: (Math.random() - .5) * 1.5, vy: Math.random(), vida: 1, dur: .7, tam: .2 + Math.random() * .2 });
         }
       },
+      explota(x, y, r) {
+        SON.pum(); temblor = Math.min(.9, temblor + .6); fiesta = Math.max(fiesta, .6);
+        parts.push({ tipo: 'onda', x, y, vx: 0, vy: 0, vida: 1, dur: .45, tam: r });
+        for (let i = 0; i < 46; i++) { const a = Math.random() * 7, v = 3 + Math.random() * 7; parts.push({ tipo: 'confeti', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v + 3, rot: Math.random() * 6, vr: (Math.random() - .5) * 16, vida: 1, dur: 1.6 + Math.random(), tam: .08 + Math.random() * .06, c: ['#ffd23f', '#ff5c8a', '#5ce1ff', '#9dff6a', '#ffffff', '#ff9a3c'][i % 6] }); }
+        for (let i = 0; i < 12; i++) { const a = Math.random() * 7, v = 2 + Math.random() * 5; parts.push({ tipo: 'estrella', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v + 2, rot: Math.random() * 6, vr: (Math.random() - .5) * 8, vida: 1, dur: .9 + Math.random() * .5, tam: .14 + Math.random() * .12 }); }
+        for (let i = 0; i < 8; i++) parts.push({ tipo: 'polvo', x: x + (Math.random() - .5) * 1.2, y: y + (Math.random() - .5) * 1.2, vx: (Math.random() - .5) * 3, vy: Math.random() * 2, vida: 1, dur: 1.1, tam: .5 + Math.random() * .5 });
+        texto(x, y + 1.2, tema.frases?.pum?.() || '¡PUM!', '#ffd23f', 1.8);
+      },
       fuera(b) {
         const q = b.body.getPosition();
         for (let i = 0; i < 7; i++) parts.push({ tipo: 'polvo', x: q.x + (Math.random() - .5) * .5, y: q.y, vx: (Math.random() - .5) * 1.4, vy: Math.random() * .8, vida: 1, dur: .6, tam: .2 + Math.random() * .2 });
@@ -164,7 +187,7 @@
       if (F.quedan <= 0) return;
       estado = 'carga'; cargaAnim = { t: 0 }; SON.carga();
     }
-    const monton = j => ({ x: MONTON.x + j * MONTON.paso, y: Fz.PROYECTIL.r });
+    const monton = j => ({ x: MONTON.x + j * MONTON.paso, y: MONTON.y + Fz.PROYECTIL.r });
     function disparar() {
       const t = tiro; tiro = null;
       if (!t || !F.lanzarDesde(t.b.x, t.b.y, tipoDe(usados()))) return;
@@ -216,6 +239,7 @@
       for (const p of F.piezas) if (p.vivo) p.golpe = Math.max(0, p.golpe - dt);
       for (const q of parts) {
         q.vida -= dt / q.dur;
+        if (q.tipo === 'onda') continue;
         if (q.tipo === 'polvo') { q.vx *= .95; q.vy *= .95; }
         else if (q.tipo === 'confeti') { q.vx *= .97; q.vy = q.vy * .96 - 4 * dt; q.vx += Math.sin(q.vida * 9 + q.rot) * dt * 3; }
         else if (q.tipo === 'estrella') { q.vx *= .96; q.vy = q.vy * .96 - 3 * dt; }
@@ -239,7 +263,7 @@
         if (i < extra) {
           F.puntos += Fz.PROPINA; hud.puntos?.(F.puntos); SON.bonus(i);
           hud.proyectiles?.(PROY, extra - i - 1);
-          texto(monton(i).x, 1.4, '+' + Fz.PROPINA.toLocaleString('es-ES'), '#c6ff4a', 1.1);
+          texto(monton(i).x, MONTON.y + 1.4, '+' + Fz.PROPINA.toLocaleString('es-ES'), '#c6ff4a', 1.1);
           i++; setTimeout(propina, 420);
         } else setTimeout(() => { SON.gana(); fin(true); }, 500);
       };
@@ -278,6 +302,7 @@
       const tx = temblor > 0 ? (Math.random() - .5) * temblor * cam.s * .4 : 0, ty = temblor > 0 ? (Math.random() - .5) * temblor * cam.s * .4 : 0;
       ctx.save(); ctx.translate(tx, ty);
       tema.fondo(ctx, V);
+      if (nivel.suelo) tema.suelo?.(ctx, V, nivel.suelo);
       const lw = V.lw;
       ctx.fillStyle = '#05030c55';
       for (const p of F.piezas) if (p.vivo) { const q = p.body.getPosition(); if (q.y < p.h + .5) { ctx.beginPath(); ctx.ellipse(X(q.x), gy + cam.s * .03, p.w * cam.s * .55, cam.s * .07, 0, 0, 7); ctx.fill(); } }
@@ -286,7 +311,7 @@
       const proyectil = (x, y, a, tipo) => { ctx.save(); ctx.translate(X(x), Y(y)); tema.proyectil(ctx, tipo, r, a, lw); ctx.restore(); };
       for (const e of esperando()) proyectil(e.x, e.y, 0, e.tipo);
       const eb = enBolsa();
-      const L2 = { reposo: L, bolsa: { ...bolsa }, cargado: !!eb && !cargaAnim, salto: Math.sin(salto * Math.PI) * .25 + (estado === 'fin' && fiesta > 0 ? Math.abs(Math.sin(F.t * 7)) * .35 : 0) };
+      const L2 = { reposo: L, base: L.base, bolsa: { ...bolsa }, cargado: !!eb && !cargaAnim, salto: Math.sin(salto * Math.PI) * .25 + (estado === 'fin' && fiesta > 0 ? Math.abs(Math.sin(F.t * 7)) * .35 : 0) };
       const pose = tema.lanzador(ctx, V, L2, () => { if (eb) proyectil(eb.x, eb.y, eb.a, eb.tipo); });
       for (const p of F.piezas) if (p.vivo) {
         const q = p.body.getPosition(), a = p.body.getAngle(), dano = 1 - Math.max(0, p.hp) / p.m.hp;
@@ -327,7 +352,13 @@
       for (const q of parts) {
         ctx.globalAlpha = Math.max(0, Math.min(1, q.vida * 1.6));
         const x = X(q.x), y = Y(q.y), t = q.tam * cam.s;
-        if (q.tipo === 'polvo') { ctx.fillStyle = '#efe6ff'; ctx.beginPath(); ctx.arc(x, y, t * (1.6 - q.vida * .6), 0, 7); ctx.fill(); }
+        if (q.tipo === 'onda') {
+          const e = 1 - q.vida, rr = t * (.35 + e * .75);
+          const g = ctx.createRadialGradient(x, y, 0, x, y, rr); g.addColorStop(0, '#fff6c8'); g.addColorStop(.45, '#ffcf4a99'); g.addColorStop(1, '#ff7a2f00');
+          ctx.globalAlpha = q.vida; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rr, 0, 7); ctx.fill();
+          ctx.strokeStyle = '#fff3c4'; ctx.lineWidth = Math.max(2, cam.s * .12 * q.vida); ctx.beginPath(); ctx.arc(x, y, rr * 1.05, 0, 7); ctx.stroke();
+        }
+        else if (q.tipo === 'polvo') { ctx.fillStyle = '#efe6ff'; ctx.beginPath(); ctx.arc(x, y, t * (1.6 - q.vida * .6), 0, 7); ctx.fill(); }
         else if (q.tipo === 'estrella') estrella(ctx, x, y, t * 1.3, q.rot);
         else { ctx.save(); ctx.translate(x, y); ctx.rotate(q.rot); if (q.tipo === 'confeti') { ctx.fillStyle = q.c; ctx.fillRect(-t, -t * .45, t * 2, t * .9); } else tema.trozo(ctx, q.tipo, t, lw); ctx.restore(); }
       }
@@ -370,10 +401,27 @@
     let ultimoK = 0;
     const quitar = new AbortController(), sig = { signal: quitar.signal };
     const punto = e => { const r = cv.getBoundingClientRect(); return { sx: e.clientX - r.left, sy: e.clientY - r.top }; };
+    // Dos dedos: pellizco (zoom alrededor del punto medio). Rueda: lo mismo en el ordenador.
+    const dedos = new Map();
+    let pellizco = null;
+    const zoomEn = (z, sx) => { const wx = cam.x + (sx - W / 2) / cam.s; fijaZoom(z); cam.s = obj.s = zoomU; cam.x = wx - (sx - W / 2) / cam.s; limitar(cam); obj.x = cam.x; panT = 1.6; };
+    function empiezaPellizco() {
+      const [a, b] = [...dedos.values()];
+      tiro = null; panear = null;
+      pellizco = { d0: Math.max(20, Math.hypot(a.sx - b.sx, a.sy - b.sy)), s0: cam.s };
+    }
+    cv.addEventListener('wheel', e => {
+      if (!F || estado === 'intro' || tiro) return;
+      e.preventDefault();
+      zoomEn(cam.s * Math.exp(-Math.max(-120, Math.min(120, e.deltaY)) * .002), punto(e).sx);
+    }, { ...sig, passive: false });
     cv.addEventListener('pointerdown', e => {
       audio();
       if (!F) return;
       const { sx, sy } = punto(e);
+      dedos.set(e.pointerId, { sx, sy });
+      if (dedos.size === 2 && estado !== 'intro' && estado !== 'fin') { cv.setPointerCapture(e.pointerId); empiezaPellizco(); return; }
+      if (dedos.size > 1) return;
       if (estado === 'intro') { introT = 3.1; return; }
       if (estado === 'fin') return;
       if (estado === 'vuela' && F.bola) { usarPoder(); return; }
@@ -391,18 +439,30 @@
     }
     function mover(e) {
       const { sx, sy } = punto(e);
+      if (dedos.has(e.pointerId)) dedos.set(e.pointerId, { sx, sy });
+      if (pellizco) {
+        if (dedos.size < 2) return;
+        const [a, b] = [...dedos.values()];
+        zoomEn(pellizco.s0 * Math.hypot(a.sx - b.sx, a.sy - b.sy) / pellizco.d0, (a.sx + b.sx) / 2);
+        return;
+      }
       if (panear) { cam.x = panear.cx - (sx - panear.sx) / cam.s; limitar(cam); obj.x = cam.x; return; }
       if (!tiro) return;
       const k0 = pxPorM();
       let px = REPOSO.x - L.x + (sx - tiro.sx) / k0, py = REPOSO.y - L.y - (sy - tiro.sy) / k0;
       const l = Math.hypot(px, py); if (l > L.tiron) { px *= L.tiron / l; py *= L.tiron / l; }
-      tiro.b = { x: L.x + px, y: Math.max(Fz.PROYECTIL.r + .6, Math.min(L.y + .4, L.y + py)) };
+      tiro.b = { x: L.x + px, y: Math.max(L.base + Fz.PROYECTIL.r + .6, Math.min(L.y + .4, L.y + py)) };
       const k = Math.min(1, Math.hypot(tiro.b.x - L.x, tiro.b.y - L.y) / L.tiron);
       if (Math.abs(k - ultimoK) > .1) { SON.estira(k); ultimoK = k; }
     }
     cv.addEventListener('pointermove', mover, sig);
-    cv.addEventListener('pointerup', () => { if (panear) { panear = null; panT = 1.6; return; } if (tiro) { disparar(); ultimoK = 0; } }, sig);
-    cv.addEventListener('pointercancel', () => { tiro = null; panear = null; }, sig);
+    cv.addEventListener('pointerup', e => {
+      dedos.delete(e.pointerId);
+      if (pellizco) { if (!dedos.size) { pellizco = null; panT = 1.6; } return; }
+      if (panear) { panear = null; panT = 1.6; return; }
+      if (tiro) { disparar(); ultimoK = 0; }
+    }, sig);
+    cv.addEventListener('pointercancel', e => { dedos.delete(e.pointerId); tiro = null; panear = null; if (!dedos.size) pellizco = null; }, sig);
 
     return {
       empezar() { audio(); redimensionar(); reiniciar(); if (!corriendo) { corriendo = true; ultimo = performance.now(); requestAnimationFrame(bucle); } },
@@ -413,6 +473,9 @@
       tirar(ang, k) { if (estado !== 'listo') return false; tiro = { b: F.desde(ang, k) }; bolsa = { ...tiro.b }; disparar(); return true; },
       apuntar(ang, k) { tiro = { b: F.desde(ang, k), sx: 0, sy: 0 }; bolsa = { ...tiro.b }; },
       poder: () => estado === 'vuela' && usarPoder(),
+      // Vista general ↔ zoom automático. Devuelve si queda la vista general.
+      verTodo() { if (zoomU && zoomU <= sTodo() * 1.02) { zoomU = null; return false; } zoomU = sTodo(); panT = 0; return true; },
+      zoom(f) { fijaZoom((zoomU || cam.s) * f); panT = 0; return zoomU; },
       estado: () => ({ estado, puntos: F.puntos, quedan: F.quedan, vivos: F.vivos(), cam: { ...cam } }),
       pantalla: (x, y) => ({ x: X(x), y: Y(y) }),
     };

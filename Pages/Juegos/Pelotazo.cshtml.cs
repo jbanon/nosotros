@@ -12,10 +12,11 @@ namespace Love.Pages.Juegos;
 /// las imágenes de los tiradores con sesión (viven en Seed/pensar/img, fuera de wwwroot, como las caras).</summary>
 public class PelotazoModel(Marcas marcas, Love.Services.Marrones mr) : PageModel
 {
-    public record Pantalla(int N, string Id, string Emoji, string Nombre, int? Record);
-    public static readonly Pantalla[] Pantallas = [new(1, "pelotazo", "🌙", "Torres de medianoche", null)];
+    /// <summary>Una pantalla se abre al superar la anterior (tener récord en ella); Javi las tiene todas.</summary>
+    public record Pantalla(int N, string Id, string Emoji, string Nombre, int? Record, bool Abierta = true);
+    public static readonly Pantalla[] Pantallas = [new(1, "pelotazo", "🌙", "Torres de medianoche", null), new(2, "pelotazo2", "🧨", "El fuerte de los petardos", null)];
     /// <summary>Puntos para 2 y 3 estrellas en cada pantalla (también en el js).</summary>
-    public static readonly int[][] Estrellas = [[60000, 80000]];
+    public static readonly int[][] Estrellas = [[60000, 80000], [48000, 58000]];
     /// <summary>Los rivales posibles (la familia); el tirador activo nunca sale de rival (el js lo cambia por Elsa).</summary>
     public static readonly string[] Rivales = ["javi", "raquel", "naia", "marcos", "miranda", "aroa", "elsa"];
     /// <summary>Tiradores: Elsa desde el principio; los demás se abren al superar una pantalla (tener récord en ella).
@@ -34,7 +35,8 @@ public class PelotazoModel(Marcas marcas, Love.Services.Marrones mr) : PageModel
     {
         var f = await marcas.FichaDe(int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!));
         foreach (var p in Pantallas)
-            Lista.Add(p with { Record = f.J.TryGetValue(p.Id, out var m) && m.F != null ? m.M : null });
+            Lista.Add(p with { Record = f.J.TryGetValue(p.Id, out var m) && m.F != null ? m.M : null,
+                Abierta = p.N == 1 || User.EsAdmin() || Lista[p.N - 2].Record != null });
         foreach (var g in Love.Services.Marrones.Gente) Caras[g.Slug] = mr.UrlCara(g.Slug);
         foreach (var t in Tiradores)
             ListaTiradores.Add(new(t.Id, t.Nombre, t.Superar, t.Poder, UrlTirador(t.Id),

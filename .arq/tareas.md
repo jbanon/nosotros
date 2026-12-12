@@ -13,15 +13,9 @@
   decisiones → Comida); una skill propia de Alexa queda como opción si la piden.
 
 ## Hilos abiertos
-- **Caos familiar: pantallas 2 y 3** (portada: «Muy pronto»). Se escriben en `wwwroot/js/tirachinas/niveles/elsa-N.json`
-  y se comprueban con `tools/tirachinas/probar.py`. Las dos referencias de Javier, en medidas y rasgos y sin copiar:
-  - **2, fuerte con petardos.** Vista única de unos 2,2:1:
-    - lanzador sobre una tarima baja;
-    - torre a unas 2,5 veces su ancho, sobre un montículo trapezoidal bajo (`suelo`) y de 1,8 veces la altura del lanzador;
-    - dos pisos de pilares finos de madera (1:8, algunos en tramos), losas finas de piedra apoyadas sin más y bloques sueltos arriba;
-    - 3 rivales (uno en cada hueco de abajo y otro arriba) y 3-4 proyectiles.
-
-    Falta en el motor: la **caja de petardos** que explota en confeti y empuja lo de alrededor.
+- **Caos familiar: pantalla 3** (portada: «Muy pronto»). Se escribe en `wwwroot/js/tirachinas/niveles/elsa-3.json`
+  y se comprueba con `tools/tirachinas/probar.py`. La pantalla 2 ya está (petardos, montículo, tarima y zoom hechos).
+  Pendiente: que Javier pruebe el pellizco y la rueda en su móvil y ordenador. Referencias de Javier, en medidas y rasgos y sin copiar:
   - **3, torre de cristal con globos.**
     - Montículo ancho del 50 al 82 % y torre muy alta, de unas 3,5 veces el lanzador.
     - Cristal dominante (pilares, losas, triángulos), con piedra que cae sobre él.
@@ -89,6 +83,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | Fecha | Tarea | Commit |
 |---|---|---|
 | 2026-12-11 | Elsa's chaos pasa a llamarse **Caos familiar** (título, tarjeta de Juegos, récords) | — |
+| 2026-12-12 | Caos familiar: zoom (pellizco, rueda y ⤢ «ver todo», mínimo según los límites del nivel; en vuelo se ven lanzador y objetivo) y pantalla 2 «El fuerte de los petardos» (caja de petardos que explota, losas de piedra, montículo en trapecio, tarima del tirador), que se abre al superar la 1; récord «pelotazo2» | — |
 | 2026-12-11 | ¡Pelotazo! rehecho como **Elsa's chaos**: motor reutilizable (`js/tirachinas`: física, motor, tema y niveles JSON con prefabricados), validador y bot en `tools/tirachinas`, pantalla 1 «Torres de medianoche» de noche con paralaje, cámara que sigue al balón, caras de la familia de rivales y 5 tiradores recortados (Elsa, Aroa, Naia, Marcos, Miranda) que se abren al superar pantallas, cada uno con su poder; tarjeta pasada a Juegos › Tú solo | — |
 | 2026-12-11 | ¡Pelotazo!: juego de tirachinas con física (Planck.js) y tema de casa, primera pantalla «El fuerte del salón»; tarjeta en Juegos › Con Briska y récord con dado a 3★ | — |
 | 2026-12-10 | Marrones: las 16 cartas de trampa llevan un ejemplo (`ej` en `t1.json`), que sale en la carta al ganarla y en el álbum; el velo de la carta hace scroll si no cabe | — |
