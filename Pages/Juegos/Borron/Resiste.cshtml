@@ -1,0 +1,49 @@
+@page
+@model Love.Pages.Juegos.Borron.ResisteModel
+@{
+    ViewData["Title"] = "Qué se les resiste";
+    string Dia(string d) => DateOnly.TryParse(d, out var f) ? f.ToString("d MMM") : "";
+}
+<div class="cab"><a class="volver" href="/Juegos/Borron">‹</a><h1>Qué se les resiste</h1></div>
+<p class="suave peq cab-sub">Lo que va saliendo en El Borrón. Solo lo veis vosotros dos. Ellos no saben que se apunta nada.</p>
+
+@foreach (var a in Model.Alertas)
+{
+    <div class="aviso mb" id="alerta">
+        <b>🥸 @(Model.Gente.FirstOrDefault(g => g.U == a.U)?.Nombre ?? "Alguien") escribió algo que conviene que leáis</b>
+        <p style="white-space:pre-line;margin:6px 0">«@a.Texto»</p>
+        <form method="post" asp-page-handler="Vista"><input type="hidden" name="clave" value="@a.Clave" /><span class="suave peq">@Reloj.Local(a.F).ToString("d MMM, H:mm")</span> <button class="btn pequeno">Leído</button></form>
+    </div>
+}
+@if (User.EsAdmin())
+{
+    <form method="post" asp-page-handler="Abrir" class="tarjeta fila">
+        <span class="crece"><b>@(Model.Abierto ? "Abierto a los niños" : "Cerrado a los niños")</b><br /><span class="suave peq">@(Model.Abierto ? "Ya les sale en Juegos." : "De momento solo lo veis tú y Raquel.")</span></span>
+        <input type="hidden" name="si" value="@(Model.Abierto ? "false" : "true")" /><button class="btn pequeno">@(Model.Abierto ? "Cerrar" : "Abrir")</button>
+    </form>
+}
+@foreach (var g in Model.Gente)
+{
+    var l = g.R.Where(x => x.Value.V > 0 && Model.C.Buscar(x.Key) != null).Select(x => (R: Model.C.Buscar(x.Key)!, F: x.Value)).ToList();
+    var cuesta = l.Where(x => x.F.Caja <= 1 && x.F.V > x.F.B).OrderByDescending(x => x.F.V - x.F.B).ToList();
+    var marcha = l.Where(x => !cuesta.Contains(x) && x.F.Caja < Love.Services.Borron.CajaDominada).ToList();
+    var domina = l.Where(x => x.F.Caja >= Love.Services.Borron.CajaDominada).ToList();
+    <section class="tarjeta">
+        <h2>@g.Nombre <span class="suave peq">· sale del nivel @g.Nivel · @g.E.Caps.Values.Sum() @(g.E.Caps.Values.Sum() == 1 ? "capítulo" : "capítulos") · @g.E.Piezas.Count/24 piezas</span></h2>
+        @if (l.Count == 0) { <p class="suave peq" style="margin:6px 0 0">Aún no ha jugado.</p> }
+        @if (cuesta.Count > 0)
+        {
+            <p class="etiqueta" style="margin:10px 0 4px">Se le resiste</p>
+            @foreach (var (r, f) in cuesta)
+            {
+                <details>
+                    <summary><b>@r.Nombre</b> <span class="suave peq">· @f.B de @f.V a la primera</span></summary>
+                    <p class="suave peq" style="margin:4px 0">@r.Truco</p>
+                    <ul style="margin:4px 0 10px;padding-left:18px">@foreach (var x in f.Faltas) { <li>@x.Texto → <b>@x.Correcto</b> <span class="suave peq">@Dia(x.Dia)</span></li> }</ul>
+                </details>
+            }
+        }
+        @if (marcha.Count > 0) { <p class="etiqueta" style="margin:10px 0 4px">En marcha</p><p class="peq" style="margin:0">@string.Join(" · ", marcha.Select(x => $"{x.R.Nombre} ({x.F.B}/{x.F.V})"))</p> }
+        @if (domina.Count > 0) { <p class="etiqueta" style="margin:10px 0 4px">Lo domina</p><p class="peq" style="margin:0">@string.Join(" · ", domina.Select(x => x.R.Nombre))</p> }
+    </section>
+}

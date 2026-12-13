@@ -1,0 +1,1157 @@
+{
+ "ha": [
+  {
+   "frase": "Briska se {0} sentado en el bocadillo.",
+   "runa": "HABER",
+   "ok": [
+    "ha"
+   ],
+   "reglas": [
+    "ha"
+   ],
+   "malas": [
+    {
+     "si": [
+      "a",
+      "ah"
+     ],
+     "regla": "ha"
+    }
+   ]
+  },
+  {
+   "frase": "La mancha va {0} pedir perdón.",
+   "runa": "«hacia eso», con una sola letra",
+   "ok": [
+    "a"
+   ],
+   "reglas": [
+    "ha"
+   ],
+   "malas": [
+    {
+     "si": [
+      "ha",
+      "ah"
+     ],
+     "regla": "ha"
+    }
+   ]
+  }
+ ],
+ "he": [
+  {
+   "frase": "Yo no {0} sido: ha sido el gato del cuadro.",
+   "runa": "HABER, yo",
+   "ok": [
+    "he"
+   ],
+   "reglas": [
+    "he"
+   ],
+   "malas": [
+    {
+     "si": [
+      "e"
+     ],
+     "regla": "he"
+    }
+   ]
+  },
+  {
+   "frase": "¡Que no {0} tocado nada!",
+   "runa": "HABER, yo",
+   "ok": [
+    "he"
+   ],
+   "reglas": [
+    "he"
+   ],
+   "malas": [
+    {
+     "si": [
+      "e"
+     ],
+     "regla": "he"
+    }
+   ]
+  }
+ ],
+ "hay": [
+  {
+   "frase": "{0} pelos de perra en la sopa.",
+   "runa": "HABER",
+   "ok": [
+    "hay"
+   ],
+   "reglas": [
+    "hay"
+   ],
+   "malas": [
+    {
+     "si": [
+      "ay",
+      "ahí",
+      "ahi"
+     ],
+     "regla": "hay"
+    }
+   ]
+  },
+  {
+   "frase": "La galleta estaba {0} y ya no está.",
+   "runa": "«en ese sitio»",
+   "ok": [
+    "ahí"
+   ],
+   "reglas": [
+    "hay"
+   ],
+   "malas": [
+    {
+     "si": [
+      "hay",
+      "ay"
+     ],
+     "regla": "hay"
+    }
+   ]
+  }
+ ],
+ "hecho": [
+  {
+   "frase": "He {0} croquetas para un regimiento.",
+   "runa": "HACER",
+   "ok": [
+    "hecho"
+   ],
+   "reglas": [
+    "hecho"
+   ],
+   "malas": [
+    {
+     "si": [
+      "echo"
+     ],
+     "regla": "hecho"
+    }
+   ]
+  },
+  {
+   "frase": "Le {0} sal al Borrón y estornuda.",
+   "runa": "ECHAR, yo, ahora",
+   "ok": [
+    "echo"
+   ],
+   "reglas": [
+    "hecho"
+   ],
+   "malas": [
+    {
+     "si": [
+      "hecho"
+     ],
+     "regla": "hecho"
+    }
+   ]
+  }
+ ],
+ "aver": [
+  {
+   "frase": "Vamos {0} qué esconde la marquesa.",
+   "runa": "«a mirar»",
+   "ok": [
+    "a ver"
+   ],
+   "reglas": [
+    "aver"
+   ],
+   "malas": [
+    {
+     "si": [
+      "haber",
+      "aver"
+     ],
+     "regla": "aver"
+    }
+   ]
+  },
+  {
+   "frase": "Tiene que {0} otra galleta.",
+   "runa": "HABER",
+   "ok": [
+    "haber"
+   ],
+   "reglas": [
+    "aver"
+   ],
+   "malas": [
+    {
+     "si": [
+      "a ver",
+      "aver",
+      "haver"
+     ],
+     "regla": "aver"
+    }
+   ]
+  }
+ ],
+ "aba": [
+  {
+   "frase": "La marquesa {0} en camisón.",
+   "runa": "IR, ella, ayer",
+   "ok": [
+    "iba"
+   ],
+   "reglas": [
+    "aba"
+   ],
+   "malas": [
+    {
+     "si": [
+      "iva",
+      "hiba"
+     ],
+     "regla": "aba"
+    }
+   ]
+  },
+  {
+   "frase": "El fantasma {0} por el pasillo, en calcetines.",
+   "runa": "BAILAR, él, ayer",
+   "ok": [
+    "bailaba"
+   ],
+   "reglas": [
+    "aba"
+   ],
+   "malas": [
+    {
+     "si": [
+      "bailava"
+     ],
+     "regla": "aba"
+    }
+   ]
+  }
+ ],
+ "yendo": [
+  {
+   "frase": "El bigote se está {0} de vacaciones.",
+   "runa": "IR",
+   "ok": [
+    "yendo"
+   ],
+   "reglas": [
+    "yendo"
+   ],
+   "malas": [
+    {
+     "si": [
+      "llendo",
+      "iendo"
+     ],
+     "regla": "yendo"
+    }
+   ]
+  },
+  {
+   "frase": "Sigue {0} hacia la cocina.",
+   "runa": "IR",
+   "ok": [
+    "yendo"
+   ],
+   "reglas": [
+    "yendo"
+   ],
+   "malas": [
+    {
+     "si": [
+      "llendo",
+      "iendo"
+     ],
+     "regla": "yendo"
+    }
+   ]
+  }
+ ],
+ "bv": [
+  {
+   "frase": "El fantasma no {0} sin gafas.",
+   "runa": "VER, él, ahora",
+   "ok": [
+    "ve"
+   ],
+   "reglas": [
+    "bv"
+   ]
+  },
+  {
+   "frase": "El lobo tiene la {0} llena de pintura.",
+   "runa": "«por ahí come»",
+   "ok": [
+    "boca"
+   ],
+   "reglas": [
+    "bv"
+   ]
+  }
+ ],
+ "h": [
+  {
+   "frase": "Briska ha enterrado un {0}.",
+   "runa": "«los perros lo roen»",
+   "ok": [
+    "hueso"
+   ],
+   "reglas": [
+    "h"
+   ]
+  },
+  {
+   "frase": "El fantasma pide un {0} de fresa.",
+   "runa": "«frío, dulce y en cucurucho»",
+   "ok": [
+    "helado"
+   ],
+   "reglas": [
+    "h"
+   ]
+  }
+ ],
+ "lly": [
+  {
+   "frase": "El lobo desayuna un {0} de fresa.",
+   "runa": "«se toma con cucharilla y es primo de la leche»",
+   "ok": [
+    "yogur"
+   ],
+   "reglas": [
+    "lly"
+   ]
+  },
+  {
+   "frase": "Esta noche hay luna {0}.",
+   "runa": "«lo contrario de vacía»",
+   "ok": [
+    "llena"
+   ],
+   "reglas": [
+    "lly"
+   ]
+  }
+ ],
+ "gj": [
+  {
+   "frase": "En el museo no cabe más {0}.",
+   "runa": "«personas»",
+   "ok": [
+    "gente"
+   ],
+   "reglas": [
+    "gj"
+   ]
+  },
+  {
+   "frase": "La {0} del cuadro asoma el cuello.",
+   "runa": "«amarilla, con manchas y altísima»",
+   "ok": [
+    "jirafa"
+   ],
+   "reglas": [
+    "gj"
+   ]
+  }
+ ],
+ "czq": [
+  {
+   "frase": "Huele a {0} desde la escalera.",
+   "runa": "«lo roba el ratón»",
+   "ok": [
+    "queso"
+   ],
+   "reglas": [
+    "czq"
+   ]
+  },
+  {
+   "frase": "El Guardia ha perdido un {0}.",
+   "runa": "«va en el pie»",
+   "ok": [
+    "zapato"
+   ],
+   "reglas": [
+    "czq"
+   ]
+  }
+ ],
+ "mp": [
+  {
+   "frase": "El fantasma ha roto la {0}.",
+   "runa": "«da luz y se cuelga del techo»",
+   "ok": [
+    "lámpara"
+   ],
+   "reglas": [
+    "mp"
+   ]
+  },
+  {
+   "frase": "Briska corre por el {0}.",
+   "runa": "«hierba, vacas y aire libre»",
+   "ok": [
+    "campo"
+   ],
+   "reglas": [
+    "mp"
+   ]
+  }
+ ],
+ "rr": [
+  {
+   "frase": "La marquesa vive en una {0}.",
+   "runa": "«muy alta, en los castillos»",
+   "ok": [
+    "torre"
+   ],
+   "reglas": [
+    "rr"
+   ]
+  },
+  {
+   "frase": "El ratón se asoma y {0} a esconderse.",
+   "runa": "CORRER, él, ahora",
+   "ok": [
+    "corre"
+   ],
+   "reglas": [
+    "rr"
+   ],
+   "malas": [
+    {
+     "si": [
+      "core"
+     ],
+     "regla": "rr"
+    }
+   ]
+  }
+ ],
+ "mayus": [
+  {
+   "frase": "La perra del cuento se llama {0}.",
+   "runa": "su nombre",
+   "ok": [
+    "Briska"
+   ],
+   "mayus": true,
+   "reglas": [
+    "mayus"
+   ]
+  },
+  {
+   "frase": "La hache se fue de viaje a {0}.",
+   "runa": "«ciudad del sur con mucho mar»: C…",
+   "ok": [
+    "Cádiz"
+   ],
+   "mayus": true,
+   "reglas": [
+    "mayus"
+   ]
+  }
+ ],
+ "juntas": [
+  {
+   "frase": "{0} el bigote se peina solo.",
+   "runa": "«algunas veces», en dos palabras",
+   "ok": [
+    "a veces"
+   ],
+   "reglas": [
+    "juntas"
+   ]
+  },
+  {
+   "frase": "¿Lo dices {0}?",
+   "runa": "«sin broma», en dos palabras",
+   "ok": [
+    "en serio"
+   ],
+   "reglas": [
+    "juntas"
+   ]
+  }
+ ],
+ "haya": [
+  {
+   "frase": "Ojalá {0} postre.",
+   "runa": "HABER",
+   "ok": [
+    "haya"
+   ],
+   "reglas": [
+    "haya"
+   ],
+   "malas": [
+    {
+     "si": [
+      "halla",
+      "allá",
+      "aya"
+     ],
+     "regla": "haya"
+    }
+   ]
+  },
+  {
+   "frase": "Espero que el lobo {0} cenado.",
+   "runa": "HABER",
+   "ok": [
+    "haya"
+   ],
+   "reglas": [
+    "haya"
+   ],
+   "malas": [
+    {
+     "si": [
+      "halla",
+      "allá",
+      "aya"
+     ],
+     "regla": "haya"
+    }
+   ]
+  }
+ ],
+ "vaya": [
+  {
+   "frase": "Que {0} el Guardia, que tiene linterna.",
+   "runa": "IR",
+   "ok": [
+    "vaya"
+   ],
+   "reglas": [
+    "vaya"
+   ],
+   "malas": [
+    {
+     "si": [
+      "valla",
+      "baya"
+     ],
+     "regla": "vaya"
+    }
+   ]
+  },
+  {
+   "frase": "Briska saltó la {0} del jardín.",
+   "runa": "«cerca de madera»",
+   "ok": [
+    "valla"
+   ],
+   "reglas": [
+    "vaya"
+   ],
+   "malas": [
+    {
+     "si": [
+      "vaya",
+      "baya"
+     ],
+     "regla": "vaya"
+    }
+   ]
+  }
+ ],
+ "tu": [
+  {
+   "frase": "Esta galleta es para {0}.",
+   "runa": "«yo», pero detrás de «para»",
+   "ok": [
+    "mí"
+   ],
+   "reglas": [
+    "tu"
+   ]
+  },
+  {
+   "frase": "El Borrón siempre quiere {0} tinta.",
+   "runa": "«lo contrario de menos»",
+   "ok": [
+    "más"
+   ],
+   "reglas": [
+    "tu"
+   ]
+  }
+ ],
+ "que": [
+  {
+   "frase": "¿{0} se llama el bigote?",
+   "runa": "«¿de qué manera?»",
+   "ok": [
+    "cómo"
+   ],
+   "reglas": [
+    "que"
+   ]
+  },
+  {
+   "frase": "¿{0} hora es en el cuadro?",
+   "runa": "«¿cuál?», en tres letras",
+   "ok": [
+    "qué"
+   ],
+   "reglas": [
+    "que"
+   ]
+  }
+ ],
+ "tildes": [
+  {
+   "frase": "El {0} pide una tirita.",
+   "runa": "«tiene tronco y hojas»",
+   "ok": [
+    "árbol"
+   ],
+   "reglas": [
+    "tildes"
+   ]
+  },
+  {
+   "frase": "La marquesa canta una {0} muy triste.",
+   "runa": "«letra y música»",
+   "ok": [
+    "canción"
+   ],
+   "reglas": [
+    "tildes"
+   ]
+  }
+ ],
+ "hiatos": [
+  {
+   "frase": "Los peces del cuadro nadan en el {0}.",
+   "runa": "«lleva agua hasta el mar»",
+   "ok": [
+    "río"
+   ],
+   "reglas": [
+    "hiatos"
+   ]
+  },
+  {
+   "frase": "La marquesa guarda la peluca en un {0}.",
+   "runa": "«caja grande con tapa, de piratas»",
+   "ok": [
+    "baúl"
+   ],
+   "reglas": [
+    "hiatos"
+   ]
+  }
+ ],
+ "tambien": [
+  {
+   "frase": "Yo {0} quiero una cola nueva.",
+   "runa": "«además», en una palabra",
+   "ok": [
+    "también"
+   ],
+   "reglas": [
+    "tambien"
+   ],
+   "malas": [
+    {
+     "si": [
+      "tan bien",
+      "tambien"
+     ],
+     "regla": "tambien"
+    }
+   ]
+  },
+  {
+   "frase": "El loro actúa {0} que aplauden los cuadros.",
+   "runa": "«tan mal», pero al revés",
+   "ok": [
+    "tan bien"
+   ],
+   "reglas": [
+    "tambien"
+   ],
+   "malas": [
+    {
+     "si": [
+      "también",
+      "tambien"
+     ],
+     "regla": "tambien"
+    }
+   ]
+  }
+ ],
+ "gjverbos": [
+  {
+   "frase": "Voy a {0} la pluma antes de que se seque.",
+   "runa": "«agarrar»: C…",
+   "ok": [
+    "coger"
+   ],
+   "reglas": [
+    "gjverbos"
+   ]
+  },
+  {
+   "frase": "Yo {0} la galleta y tú corres.",
+   "runa": "COGER, yo, ahora",
+   "ok": [
+    "cojo"
+   ],
+   "reglas": [
+    "gjverbos"
+   ],
+   "malas": [
+    {
+     "si": [
+      "cogo"
+     ],
+     "regla": "gjverbos"
+    }
+   ]
+  }
+ ],
+ "dijiste": [
+  {
+   "frase": "Ayer {0} al museo en pijama.",
+   "runa": "IR, la persona que está leyendo, ayer",
+   "ok": [
+    "fuiste"
+   ],
+   "reglas": [
+    "dijiste"
+   ],
+   "malas": [
+    {
+     "si": [
+      "fuistes"
+     ],
+     "regla": "dijiste"
+    }
+   ]
+  },
+  {
+   "frase": "Tú {0} que el lobo no mordía.",
+   "runa": "DECIR, ayer",
+   "ok": [
+    "dijiste"
+   ],
+   "reglas": [
+    "dijiste"
+   ],
+   "malas": [
+    {
+     "si": [
+      "dijistes"
+     ],
+     "regla": "dijiste"
+    }
+   ]
+  }
+ ],
+ "haiga": [
+  {
+   "frase": "Que no {0} ruido, que duerme la marquesa.",
+   "runa": "HABER",
+   "ok": [
+    "haya"
+   ],
+   "reglas": [
+    "haiga"
+   ],
+   "malas": [
+    {
+     "si": [
+      "haiga"
+     ],
+     "regla": "haiga"
+    }
+   ]
+  },
+  {
+   "frase": "No creo que {0} más manchas.",
+   "runa": "HABER",
+   "ok": [
+    "haya"
+   ],
+   "reglas": [
+    "haiga"
+   ],
+   "malas": [
+    {
+     "si": [
+      "haiga"
+     ],
+     "regla": "haiga"
+    }
+   ]
+  }
+ ],
+ "porque": [
+  {
+   "frase": "¿{0} lloras, Borrón?",
+   "runa": "«¿cuál es el motivo?», en dos palabras",
+   "ok": [
+    "por qué"
+   ],
+   "reglas": [
+    "porque"
+   ],
+   "malas": [
+    {
+     "si": [
+      "porque",
+      "porqué",
+      "por que"
+     ],
+     "regla": "porque"
+    }
+   ]
+  },
+  {
+   "frase": "Lloro {0} soy una mancha sensible.",
+   "runa": "«ya que»",
+   "ok": [
+    "porque"
+   ],
+   "reglas": [
+    "porque"
+   ],
+   "malas": [
+    {
+     "si": [
+      "por qué",
+      "porqué",
+      "por que"
+     ],
+     "regla": "porque"
+    }
+   ]
+  }
+ ],
+ "sino": [
+  {
+   "frase": "Corre; {0}, te pilla el bigote.",
+   "runa": "«en caso contrario», en dos palabras",
+   "ok": [
+    "si no"
+   ],
+   "reglas": [
+    "sino"
+   ],
+   "malas": [
+    {
+     "si": [
+      "sino"
+     ],
+     "regla": "sino"
+    }
+   ]
+  },
+  {
+   "frase": "No es un lobo, {0} una alfombra con orejas.",
+   "runa": "«es más bien», en una palabra",
+   "ok": [
+    "sino"
+   ],
+   "reglas": [
+    "sino"
+   ],
+   "malas": [
+    {
+     "si": [
+      "si no"
+     ],
+     "regla": "sino"
+    }
+   ]
+  }
+ ],
+ "aparte": [
+  {
+   "frase": "{0} de la galleta, no falta nada.",
+   "runa": "«además», con pe",
+   "ok": [
+    "aparte"
+   ],
+   "reglas": [
+    "aparte"
+   ],
+   "malas": [
+    {
+     "si": [
+      "a parte"
+     ],
+     "regla": "aparte"
+    }
+   ]
+  },
+  {
+   "frase": "Deja esa pluma {0}, que muerde.",
+   "runa": "«a un lado», con pe",
+   "ok": [
+    "aparte"
+   ],
+   "reglas": [
+    "aparte"
+   ],
+   "malas": [
+    {
+     "si": [
+      "a parte"
+     ],
+     "regla": "aparte"
+    }
+   ]
+  }
+ ],
+ "callaos": [
+  {
+   "frase": "¡{0}, retratos, que viene alguien!",
+   "runa": "CALLAR, una orden a vosotros",
+   "ok": [
+    "callaos"
+   ],
+   "reglas": [
+    "callaos"
+   ],
+   "malas": [
+    {
+     "si": [
+      "callaros",
+      "callarse"
+     ],
+     "regla": "callaos"
+    }
+   ]
+  },
+  {
+   "frase": "¡{0}, que empieza la función!",
+   "runa": "SENTAR, una orden a vosotros",
+   "ok": [
+    "sentaos"
+   ],
+   "reglas": [
+    "callaos"
+   ],
+   "malas": [
+    {
+     "si": [
+      "sentaros",
+      "sentarse"
+     ],
+     "regla": "callaos"
+    }
+   ]
+  }
+ ],
+ "habia": [
+  {
+   "frase": "En el sótano {0} tres fantasmas con frío.",
+   "runa": "HABER, aquel día y durante un rato",
+   "ok": [
+    "había",
+    "hubo"
+   ],
+   "reglas": [
+    "habia"
+   ],
+   "malas": [
+    {
+     "si": [
+      "habían",
+      "habian",
+      "hubieron"
+     ],
+     "regla": "habia"
+    }
+   ]
+  },
+  {
+   "frase": "Anoche {0} dos alarmas seguidas.",
+   "runa": "HABER, anoche, de golpe",
+   "ok": [
+    "hubo",
+    "había"
+   ],
+   "reglas": [
+    "habia"
+   ],
+   "malas": [
+    {
+     "si": [
+      "hubieron",
+      "habían",
+      "habian"
+     ],
+     "regla": "habia"
+    }
+   ]
+  }
+ ],
+ "deber": [
+  {
+   "frase": "El lobo {0} estar dormido: ronca.",
+   "runa": "DEBER, en dos palabras: lo suponemos",
+   "ok": [
+    "debe de"
+   ],
+   "reglas": [
+    "deber"
+   ]
+  },
+  {
+   "frase": "El Guardia {0} vigilar toda la noche: es su trabajo.",
+   "runa": "DEBER, en una palabra: es su obligación",
+   "ok": [
+    "debe"
+   ],
+   "reglas": [
+    "deber"
+   ],
+   "malas": [
+    {
+     "si": [
+      "debe de"
+     ],
+     "regla": "deber"
+    }
+   ]
+  }
+ ],
+ "aun": [
+  {
+   "frase": "El bigote {0} no ha desayunado.",
+   "runa": "«todavía», en tres letras",
+   "ok": [
+    "aún"
+   ],
+   "reglas": [
+    "aun"
+   ],
+   "malas": [
+    {
+     "si": [
+      "aun"
+     ],
+     "regla": "aun"
+    }
+   ]
+  },
+  {
+   "frase": "¿{0} estás ahí, mancha?",
+   "runa": "«todavía», en tres letras",
+   "ok": [
+    "aún"
+   ],
+   "reglas": [
+    "aun"
+   ],
+   "malas": [
+    {
+     "si": [
+      "aun"
+     ],
+     "regla": "aun"
+    }
+   ]
+  }
+ ],
+ "sede": [
+  {
+   "frase": "Yo no {0} nadar, dijo el barco.",
+   "runa": "SABER, yo",
+   "ok": [
+    "sé"
+   ],
+   "reglas": [
+    "sede"
+   ],
+   "malas": [
+    {
+     "si": [
+      "se"
+     ],
+     "regla": "sede"
+    }
+   ]
+  },
+  {
+   "frase": "Que alguien le {0} un pañuelo al Borrón.",
+   "runa": "DAR, ahora",
+   "ok": [
+    "dé"
+   ],
+   "reglas": [
+    "sede"
+   ],
+   "malas": [
+    {
+     "si": [
+      "de"
+     ],
+     "regla": "sede"
+    }
+   ]
+  }
+ ],
+ "coma": [
+  {
+   "frase": "Ven{0} Briska, que hay galletas.",
+   "runa": "«un respiro»: un solo signo",
+   "ok": [
+    ","
+   ],
+   "punt": true,
+   "reglas": [
+    "coma"
+   ]
+  },
+  {
+   "frase": "Hola{0} lobo, qué cola más larga.",
+   "runa": "«un respiro»: un solo signo",
+   "ok": [
+    ","
+   ],
+   "punt": true,
+   "reglas": [
+    "coma"
+   ]
+  }
+ ],
+ "xs": [
+  {
+   "frase": "El ratón salió de {0} por el museo.",
+   "runa": "«viaje de un día con bocadillo»",
+   "ok": [
+    "excursión"
+   ],
+   "reglas": [
+    "xs"
+   ]
+  },
+  {
+   "frase": "La marquesa se baña en una {0} de tinta.",
+   "runa": "«se nada en ella, y tiene trampolín»",
+   "ok": [
+    "piscina"
+   ],
+   "reglas": [
+    "xs"
+   ]
+  }
+ ]
+}

@@ -15,6 +15,7 @@
 @inject Love.Services.Regalos Regalos
 @inject Love.Services.Marrones Marrones
 @inject Love.Services.MarronesEntregas MrEntregas
+@inject Love.Services.Borron Borron
 @{
     ViewData["Title"] = "Juegos";
     var yo = int.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
@@ -97,6 +98,16 @@
         <span class="jg-regalo-ico" aria-hidden="true">🎁</span>
         <span><b>@(User.EsAdmin() ? "El regalo de Raquel" : "Tienes un regalo 💝")</b>
         <small>@(User.EsAdmin() ? "Vista previa: 5 tiradas extra (3 seises)" : rgT == null ? "5 tiradas extra del dado, solo para ti" : $"Te quedan {rgN - rgT.Usadas} tiradas extra")</small></span>
+    </a>
+}
+@if (await Borron.Puede(User))
+{
+    // El Borrón (2026-12-13): solo Javi y Raquel hasta que Javi lo abra a los niños
+    var boE = await Borron.De(yo);
+    <link rel="stylesheet" href="/css/borron-tarjeta.css" asp-append-version="true" />
+    <a class="bo2-tarjeta" href="/Juegos/Borron">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><path class="bo2-t-cuerpo" d="M60 14c18-2 22 12 34 18s18 18 12 32 2 20-8 30-18 4-22 14-14 6-18-2-14 2-24-6-4-18-12-26-6-24 4-32 6-18 16-22 10-5 18-6z"/><path d="M84 40c10 6 12 18 8 28" fill="none" stroke="#7f8ee8" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="54" r="15" fill="#fff" stroke="#0a0d22" stroke-width="4"/><circle cx="77" cy="54" r="13" fill="#fff" stroke="#0a0d22" stroke-width="4"/><g class="bo2-t-ojos"><circle cx="49" cy="56" r="7"/><circle cx="79" cy="56" r="6"/></g><path d="M42 78q18 16 38-1" fill="none" stroke="#ffd9a0" stroke-width="4.5" stroke-linecap="round"/></svg>
+        <span><b>El Borrón</b><small>@(boE.Cap != null ? "Lo has dejado a medias. Está goteando." : boE.Caps.Count > 0 ? $"Llevas {boE.Piezas.Count} de 24 piezas de tu retrato" : "Se ha comido tu cara. Y dice que estaba riquísima.")</small></span>
     </a>
 }
 <h2 class="jg-seccion">En compañía <span class="suave peq" style="font-weight:600">· cada uno en su móvil</span></h2>

@@ -1,0 +1,221 @@
+{
+ "id": "c1", "n": 1, "titulo": "Se busca cara", "inicio": "museo",
+ "gags": {
+  "borronazo": { "quien": "borron", "txt": "¡Uy, qué rica! Esa me la como yo. ¿Tienes más?" },
+  "gelatina": { "quien": "narra", "txt": "Ha salido de gelatina. Se dobla, tiembla… y te saluda con mucha educación." },
+  "maleta": { "quien": "hache", "txt": "¿Otra vez sin mí? Muy bonito. Me voy a Cádiz con mi hermana, que allí me leen." },
+  "vuela": { "quien": "briska", "txt": "¡Que sale volando la mesa! ¡Y mi galleta! ¡Sobre todo mi galleta!" },
+  "lomo": { "quien": "briska", "txt": "Me ha salido una hache en el lomo. ¿Es grave? ¿Se quita con champú?" },
+  "iva": { "quien": "cobrador", "txt": "Buenas noches. Ha dicho usted IVA. Serán veintiuno de cada cien, gracias." },
+  "globo": { "quien": "briska", "txt": "¡Me estoy llenando! ¡Que alguien me pinche! ¡No, espera, que nadie me pinche!" },
+  "explorador": { "quien": "explorador", "txt": "¡Lo hallé! ¡Lo hallé! …No sé qué, pero lo hallé. Buenas noches." },
+  "tirita": { "quien": "arbol", "txt": "¡Ay! ¡Ay! ¿Quién me ha llamado? ¿No tendréis una tirita?" },
+  "contable": { "quien": "contable", "txt": "Un momento, que lo apunto en el haber. Una linterna, dos sustos, media perra…" },
+  "pitonisa": { "quien": "pitonisa", "txt": "¿Alguien ha preguntado por su sino? Veo… veo… una palabra partida en dos." },
+  "sombrero": { "quien": "puerta", "txt": "¿Qué me has hecho? ¡Tengo un ombligo! ¡Y lleva sombrero!" },
+  "baca": { "quien": "loro", "txt": "¡Cuidado, que cae! Eso es la baca de un coche. Yo he dicho la otra, la de los cuernos." },
+  "hundido": { "quien": "loro", "txt": "El barco tiene un agujero. Mira cómo saluda. Qué elegancia hundiéndose." },
+  "gusanos": { "quien": "gusanos", "txt": "¿Tenias? ¿Nos llamabas? Somos largas, pero buena gente." },
+  "tuque": { "quien": "loro", "txt": "¿Tu qué? ¿Tu abuela? ¿Tu zapato? ¡Acaba la frase, que me quedo sin aire!" },
+  "loro": { "quien": "loro", "txt": "¡NOOO! ¡Eso no es lo que siente mi personaje! Desde el principio. Con alma." },
+  "crece": { "quien": "borron", "txt": "¡Ja! Esa me la trago. ¿Has visto qué hombros se me están poniendo?" },
+  "aliento": { "quien": "puerta", "txt": "¡Puaj! Eso tiene un hueso dentro. Casi me atraganto." }
+ },
+ "escenas": [
+  { "id": "museo", "fondo": "museo", "actores": ["briska", "borron"], "sigue": "puerta",
+    "antes": [
+     { "q": "narra", "t": "Es de noche en el museo de la familia. Todos los retratos sonríen." },
+     { "q": "narra", "t": "Todos menos el tuyo. El tuyo está en blanco. Y una mancha negra se relame.", "ev": "relame" },
+     { "q": "borron", "t": "¡Uy! ¿Esa cara era tuya? Estaba riquísima." },
+     { "q": "narra", "t": "Y se cuela por debajo de una puerta cerrada, como una carta con prisa.", "ev": "seva" },
+     { "q": "narra", "t": "Briska te trae una pluma en la boca. Está un poco babeada.", "ev": "pluma" },
+     { "q": "narra", "t": "En el mango pone: «Lo que escribas, pasará. Al pie de la letra. No se admiten reclamaciones»." } ] },
+
+  { "id": "puerta", "fondo": "puerta", "actores": ["briska"], "sigue": "excusa", "gag": "gelatina",
+    "antes": [
+     { "q": "narra", "t": "La puerta está cerrada. Al otro lado se oye a alguien chuparse los dedos." },
+     { "q": "briska", "t": "Escríbelo, a ver si es verdad. Aunque sea con babas." } ],
+    "reto": { "modo": "dibujo", "variantes": {
+     "A": { "frase": "Haría falta una {0}.", "huecos": [ { "ok": ["llave"], "dibujo": "llave", "reglas": ["lly"], "runa": "abre puertas" } ] },
+     "B": { "frase": "Haría falta un {0}.", "huecos": [ { "ok": ["hacha"], "dibujo": "hacha", "reglas": ["h"], "runa": "la de los leñadores" } ] },
+     "C": { "frase": "Haría falta una {0}.", "huecos": [ { "ok": ["ganzúa"], "dibujo": "ganzua", "reglas": ["hiatos"], "runa": "gancho de abrir sin llave, muy de ladrones" } ] } } },
+    "despues": [ { "q": "narra", "t": "Cae del papel con un «clonc», y la puerta se abre del susto.", "ev": "abre" } ] },
+
+  { "id": "excusa", "fondo": "alarma", "actores": ["briska", "marquesa"], "sigue": "guardia",
+    "antes": [
+     { "q": "narra", "t": "¡NINONINONINO! Salta la alarma. Un cuadro se despierta de muy mal humor.", "ev": "alarma" },
+     { "q": "marquesa", "t": "¡Trescientos años intentando dormir! ¿Quién ha sido? Quiero una explicación. Por escrito." } ],
+    "reto": { "modo": "runa", "variantes": {
+     "A": { "frase": "Briska se {0} comido la alarma.", "huecos": [
+       { "ok": ["ha"], "runa": "HABER", "reglas": ["ha"], "malas": [ { "si": ["a", "ah"], "regla": "ha", "gag": "maleta", "pista": "Mmm. Ahí falta alguien muy callado." } ] } ] },
+     "B": { "frase": "Yo no he {0} nada. Briska ha {1} a correr.", "huecos": [
+       { "ok": ["hecho"], "runa": "HACER", "reglas": ["hecho"], "malas": [ { "si": ["echo"], "regla": "hecho", "gag": "vuela", "pista": "Eso es lanzar cosas, y mira cómo ha quedado la mesa. Yo digo de HACER." } ] },
+       { "ok": ["echado"], "runa": "ECHAR", "reglas": ["hecho"], "malas": [ { "si": ["hechado"], "regla": "hecho", "gag": "lomo", "pista": "A esa palabra le ha crecido algo que no es suyo." } ] } ] },
+     "C": { "frase": "No he {0} ruido: {1} {2} un vistazo y ya está.", "huecos": [
+       { "ok": ["hecho"], "runa": "HACER", "reglas": ["hecho"], "malas": [ { "si": ["echo"], "regla": "hecho", "gag": "vuela", "pista": "Eso es lanzar cosas, y mira cómo ha quedado la mesa. Yo digo de HACER." } ] },
+       { "ok": ["he"], "runa": "HABER", "reglas": ["he"], "malas": [ { "si": ["e", "eh"], "regla": "he", "gag": "maleta", "pista": "Mmm. Ahí falta alguien muy callado." } ] },
+       { "ok": ["echado"], "runa": "ECHAR", "reglas": ["hecho"], "malas": [ { "si": ["hechado"], "regla": "hecho", "gag": "lomo", "pista": "A esa palabra le ha crecido algo que no es suyo." } ] } ] } } },
+    "despues": [ { "q": "marquesa", "t": "Me vale. Una perra es una perra. Y apagad eso, que tengo el cutis delicado.", "ev": "calla" } ] },
+
+  { "id": "guardia", "fondo": "pasillo", "actores": ["briska", "guardia"], "sigue": null,
+    "antes": [
+     { "q": "narra", "t": "Por el pasillo avanza un bigote enorme. Detrás, si te fijas, hay un guardia." },
+     { "q": "guardia", "t": "¡Alto! ¿Adónde se supone que iba usted?" } ],
+    "reto": { "modo": "runa", "variantes": {
+     "A": { "frase": "Yo {0} a buscar mi cara.", "huecos": [
+       { "ok": ["iba"], "runa": "IR", "reglas": ["aba"], "malas": [ { "si": ["iva", "hiva"], "regla": "aba", "gag": "iva", "pista": "Eso se paga en las tiendas. Yo preguntaba por IR, pero ayer." }, { "si": ["hiba"], "regla": "aba", "pista": "Por ahí se ha colado alguien que no hace ruido." } ] } ] },
+     "B": { "frase": "Estaba {0} a buscar mi cara.", "huecos": [
+       { "ok": ["yendo"], "runa": "IR", "reglas": ["yendo"], "malas": [ { "si": ["llendo"], "regla": "yendo", "gag": "globo", "pista": "Eso parece de llenar, y se nos ha llenado la perra. Es de IR." }, { "si": ["iendo", "hiendo"], "regla": "yendo", "pista": "Casi. Ir es una palabra rara: al moverse cambia de letra." } ] } ] },
+     "C": { "frase": "{0} {1} a buscar mi cara.", "huecos": [
+       { "ok": ["estábamos"], "runa": "ESTAR, nosotros", "reglas": ["tildes", "aba"], "malas": [ { "si": ["estávamos", "estavamos"], "regla": "aba", "pista": "Esto ya pasó, y entonces se escribía con otra letra." } ] },
+       { "ok": ["yendo"], "runa": "IR", "reglas": ["yendo"], "malas": [ { "si": ["llendo"], "regla": "yendo", "gag": "globo", "pista": "Eso parece de llenar, y se nos ha llenado la perra. Es de IR." }, { "si": ["iendo", "hiendo"], "regla": "yendo", "pista": "Casi. Ir es una palabra rara: al moverse cambia de letra." } ] } ] } } },
+    "despues": [
+     { "q": "guardia", "t": "¿Una cara? Hace un rato ha pasado una, sí. Iba dentro de una mancha." },
+     { "q": "narra", "t": "El pasillo se parte en dos. Briska olfatea a un lado y luego al otro. Te toca." } ],
+    "decision": { "clave": "d1", "opciones": [
+      { "id": "bosque", "t": "El Bosque Pintado", "ico": "bosque", "sigue": "bosque" },
+      { "id": "sotano", "t": "El Sótano de los Marcos Rotos", "ico": "sotano", "sigue": "sotano" } ] } },
+
+  { "id": "bosque", "fondo": "bosque", "actores": ["briska", "lobo"], "sigue": "acertijo",
+    "antes": [
+     { "q": "narra", "t": "Es un cuadro tan grande que se puede entrar. Huele a óleo y a pino." },
+     { "q": "narra", "t": "Detrás de un árbol se mueve algo. Algo con orejas.", "ev": "asoma" } ],
+    "reto": { "modo": "runa", "variantes": {
+     "A": { "frase": "{0} un lobo {1} detrás.", "huecos": [
+       { "ok": ["hay"], "runa": "HABER", "reglas": ["hay"], "malas": [ { "si": ["ay"], "regla": "hay", "gag": "tirita", "pista": "Has gritado «¡ay!» y el árbol se ha dado por aludido. Yo digo de HABER." }, { "si": ["ahí", "ahi", "hai", "ai"], "regla": "hay", "pista": "Eso es un sitio, o casi. Aquí decimos que existe un lobo." } ] },
+       { "ok": ["ahí"], "runa": "«en ese sitio»", "reglas": ["hay"], "malas": [ { "si": ["hay", "hai", "ai", "aí"], "regla": "hay", "pista": "Suena parecido, pero señalas un sitio con la pata." }, { "si": ["ay"], "regla": "hay", "gag": "tirita", "pista": "Eso es un grito. Yo quiero señalar un sitio." } ] } ] },
+     "B": { "frase": "Ojalá no {0} nadie {1}.", "huecos": [
+       { "ok": ["haya"], "runa": "HABER", "reglas": ["haya"], "malas": [ { "si": ["halla", "alla", "allá"], "regla": "haya", "gag": "explorador", "pista": "Eso es encontrar cosas, y ya has visto quién viene. Es de HABER." }, { "si": ["haiga"], "regla": "haiga", "pista": "Esa palabra se jubiló con el bisabuelo del árbol." }, { "si": ["aya"], "regla": "haya", "pista": "Falta alguien muy callado delante." } ] },
+       { "ok": ["ahí"], "runa": "«en ese sitio»", "reglas": ["hay"], "malas": [ { "si": ["hay", "hai", "ai", "aí"], "regla": "hay", "pista": "Suena parecido, pero señalas un sitio con la pata." }, { "si": ["ay"], "regla": "hay", "gag": "tirita", "pista": "Eso es un grito. Yo quiero señalar un sitio." } ] } ] },
+     "C": { "frase": "No creo que {0} nadie. ¡{1}! Pues sí que lo {2}.", "huecos": [
+       { "ok": ["haya"], "runa": "HABER", "reglas": ["haya"], "malas": [ { "si": ["halla", "alla", "allá"], "regla": "haya", "gag": "explorador", "pista": "Eso es encontrar cosas, y ya has visto quién viene. Es de HABER." }, { "si": ["haiga"], "regla": "haiga", "pista": "Esa palabra se jubiló con el bisabuelo del árbol." }, { "si": ["aya"], "regla": "haya", "pista": "Falta alguien muy callado delante." } ] },
+       { "ok": ["ay"], "runa": "«grito de susto»", "reglas": ["hay"], "malas": [ { "si": ["hay", "ahí", "ahi", "ai", "hai"], "regla": "hay", "pista": "Nadie grita así. Cuando te pillas un dedo, no te paras a poner adornos." } ] },
+       { "ok": ["hay"], "runa": "HABER", "reglas": ["hay"], "malas": [ { "si": ["ay"], "regla": "hay", "gag": "tirita", "pista": "Has gritado «¡ay!» y el árbol se ha dado por aludido. Yo digo de HABER." }, { "si": ["ahí", "ahi", "hai", "ai"], "regla": "hay", "pista": "Eso es un sitio, o casi. Aquí decimos que existe alguien." } ] } ] } } },
+    "despues": [
+     { "q": "lobo", "t": "Tranquilidad. Estoy pintado y soy vegetariano. Es que nadie me terminó la cola.", "ev": "lobo" },
+     { "q": "narra", "t": "Con la pluma, en dos trazos, le pones una cola preciosa. Se la mira y se la mira.", "ev": "cola" },
+     { "q": "lobo", "t": "Por ahí se va a la guarida. Y si veis a mi pintor, decidle que le falta también la cena." } ] },
+
+  { "id": "sotano", "fondo": "sotano", "actores": ["briska", "fantasma"], "sigue": "acertijo",
+    "antes": [
+     { "q": "narra", "t": "Bajáis. Está negro como el sobaco de un calamar." },
+     { "q": "narra", "t": "Crujen los marcos rotos. Uno suspira. Briska dice que ella no ha sido.", "ev": "asoma" } ],
+    "reto": { "modo": "runa", "variantes": {
+     "A": { "frase": "Vamos {0} qué {1}.", "huecos": [
+       { "ok": ["a ver"], "runa": "«a mirar»", "reglas": ["aver"], "malas": [ { "si": ["haber"], "regla": "aver", "gag": "contable", "pista": "Ese señor apunta cosas. Nosotros queríamos mirar." }, { "si": ["aver", "aber", "haver", "a haber", "ha ver", "a ber"], "regla": "aver", "pista": "Queríamos ir a mirar. Eso que has puesto no mira nada." } ] },
+       { "ok": ["hay"], "runa": "HABER", "reglas": ["hay"], "malas": [ { "si": ["ay", "ahí", "ahi", "hai", "ai"], "regla": "hay", "pista": "Eso es un grito, o un sitio. Aquí preguntamos qué existe." } ] } ] },
+     "B": { "frase": "{0} si va a {1} fantasmas.", "huecos": [
+       { "ok": ["a ver"], "runa": "«a mirar»", "reglas": ["aver"], "malas": [ { "si": ["haber"], "regla": "aver", "gag": "contable", "pista": "Ese señor apunta cosas. Nosotros queríamos mirar." }, { "si": ["aver", "aber", "haver", "a haber", "ha ver", "a ber"], "regla": "aver", "pista": "Queríamos ir a mirar. Eso que has puesto no mira nada." } ] },
+       { "ok": ["haber"], "runa": "HABER", "reglas": ["aver"], "malas": [ { "si": ["a ver", "aver", "haver", "aber", "a haber"], "regla": "aver", "pista": "Aquí nadie mira: es que igual existen. De HABER." } ] } ] },
+     "C": { "frase": "Tiene que {0} una salida. {1}, gritamos.", "huecos": [
+       { "ok": ["haber"], "runa": "HABER", "reglas": ["aver"], "malas": [ { "si": ["a ver", "aver", "haver", "aber", "a haber"], "regla": "aver", "pista": "Aquí nadie mira: es que tiene que existir. De HABER." } ] },
+       { "ok": ["si no"], "runa": "«en caso contrario»", "reglas": ["sino"], "malas": [ { "si": ["sino"], "regla": "sino", "gag": "pitonisa", "pista": "Esa señora lee el futuro. Nosotros decíamos «en caso contrario»." } ] } ] } } },
+    "despues": [
+     { "q": "fantasma", "t": "¿Uuuh? Perdón. Es que me da miedo la oscuridad. Y aquí hay muchísima.", "ev": "lobo" },
+     { "q": "narra", "t": "Le prestáis la luz de la pluma. Se le pone cara de domingo por la mañana.", "ev": "luz" },
+     { "q": "fantasma", "t": "La salida es por aquí. Llevo siglos atravesando paredes. Lo de las puertas es nuevo para mí." } ] },
+
+  { "id": "acertijo", "fondo": "bocaza", "actores": ["briska", "puerta"], "sigue": "loro", "gag": "aliento",
+    "antes": [
+     { "q": "narra", "t": "Otra puerta. Esta tiene boca, dientes y muy mal aliento.", "ev": "aliento" },
+     { "q": "puerta", "t": "Haaaola. Quien quiera pasar, que me conteste. Y no me miréis los empastes." } ],
+    "reto": { "modo": "acertijo", "otra": "Mmm, no. Pero me ha gustado.", "variantes": {
+     "A": { "frase": "Es el {0}.", "enunciado": "Blanco por fuera, amarillo por dentro. Si quieres conocerme, tienes que romperme.", "huecos": [ { "ok": ["huevo"], "dibujo": "huevo", "reglas": ["h", "bv"] } ] },
+     "B": { "frase": "Es el {0}.", "enunciado": "Lo llevas en mitad de la barriga y no sirve para nada, salvo para guardar pelusa.", "huecos": [ { "ok": ["ombligo"], "dibujo": "ombligo", "reglas": ["h", "mp"], "malas": [ { "si": ["hombligo", "honbligo"], "regla": "h", "gag": "sombrero", "pista": "Quítale el sombrero, anda, que no hace sol." } ] } ] },
+     "C": { "frase": "Es el {0}.", "enunciado": "Abre bocas y no da de comer. Si empieza uno, acaban todos.", "huecos": [ { "ok": ["bostezo"], "dibujo": "bostezo", "reglas": ["bv", "czq"] } ] } } },
+    "despues": [ { "q": "puerta", "t": "¡Correcto! Pasad, pasad. Sin rozarme las muelas, por favor.", "ev": "abre" } ] },
+
+  { "id": "loro", "fondo": "caja", "actores": ["briska", "loro"], "sigue": null, "gag": "loro",
+    "antes": [
+     { "q": "narra", "t": "Una caja fuerte. Encima, un loro con fular que se cree actor." },
+     { "q": "loro", "t": "Se abre escribiendo lo que yo diga. Con sentimiento. ¡Silencio en la sala!" } ],
+    "reto": { "modo": "voz", "voz": "loro", "variantes": {
+     "A": { "dicta": "La vaca va en barco.", "reglas": { "vaca": ["bv"], "va": ["bv"], "barco": ["bv"] },
+       "malas": [ { "en": "vaca", "si": ["baca"], "regla": "bv", "gag": "baca", "pista": "Esa va encima de los coches. La mía da leche." }, { "en": "barco", "si": ["varco"], "regla": "bv", "gag": "hundido", "pista": "Con esa letra hace agua. Prueba con la otra." } ],
+       "sinVoz": { "frase": "La {0} {1} en {2}.", "huecos": [
+         { "ok": ["vaca"], "runa": "«da leche y dice mu»", "reglas": ["bv"], "malas": [ { "si": ["baca"], "regla": "bv", "gag": "baca", "pista": "Esa va encima de los coches. La mía da leche." } ] },
+         { "ok": ["va"], "runa": "IR, ella, ahora", "reglas": ["bv"] },
+         { "ok": ["barco"], "runa": "«flota y lleva velas»", "reglas": ["bv"], "malas": [ { "si": ["varco"], "regla": "bv", "gag": "hundido", "pista": "Con esa letra hace agua. Prueba con la otra." } ] } ] } },
+     "B": { "dicta": "Mi tía sabía que tú tenías sueño.", "reglas": { "tía": ["hiatos"], "sabía": ["hiatos", "bv"], "tú": ["tu"], "tenías": ["hiatos"] },
+       "malas": [ { "en": "tenías", "si": ["tenias"], "regla": "hiatos", "gag": "gusanos", "pista": "Son dos gusanos larguísimos. A la otra palabra le falta un paraguas." }, { "en": "tú", "si": ["tu"], "regla": "tu", "gag": "tuque", "pista": "Así parece que falta algo detrás. Es una persona: tiene que notarse." } ],
+       "sinVoz": { "frase": "Mi {0} {1} que {2} {3} sueño.", "huecos": [
+         { "ok": ["tía"], "runa": "«la hermana de mamá»", "reglas": ["hiatos"] },
+         { "ok": ["sabía"], "runa": "SABER, ella, ayer", "reglas": ["hiatos", "bv"] },
+         { "ok": ["tú"], "runa": "«la persona que está leyendo»", "reglas": ["tu"], "malas": [ { "si": ["tu"], "regla": "tu", "gag": "tuque", "pista": "Así parece que falta algo detrás. Es una persona: tiene que notarse." } ] },
+         { "ok": ["tenías"], "runa": "TENER, ayer", "reglas": ["hiatos"], "malas": [ { "si": ["tenias"], "regla": "hiatos", "gag": "gusanos", "pista": "Son dos gusanos larguísimos. A la otra palabra le falta un paraguas." } ] } ] } },
+     "C": { "dicta": "No sé por_qué te ríes. Será porque eres tú.", "reglas": { "sé": ["sede"], "por qué": ["porque"], "ríes": ["hiatos"], "será": ["tildes"], "porque": ["porque"], "tú": ["tu"] },
+       "malas": [ { "en": "tú", "si": ["tu"], "regla": "tu", "gag": "tuque", "pista": "Así parece que falta algo detrás. Es una persona: tiene que notarse." }, { "en": "por qué", "si": ["porque", "porqué", "por que"], "regla": "porque", "pista": "Hay cuatro iguales. Esta es la que pregunta, aunque sea en voz baja." }, { "en": "porque", "si": ["por qué", "porqué", "por que"], "regla": "porque", "pista": "Hay cuatro iguales. Esta no pregunta: contesta." } ],
+       "sinVoz": { "frase": "No {0} {1} te {2}. Será {3} eres {4}.", "huecos": [
+         { "ok": ["sé"], "runa": "SABER, yo", "reglas": ["sede"] },
+         { "ok": ["por qué"], "runa": "«¿cuál es el motivo?», en dos palabras", "reglas": ["porque"], "malas": [ { "si": ["porque", "porqué", "por que"], "regla": "porque", "pista": "Hay cuatro iguales. Esta es la que pregunta, aunque sea en voz baja." } ] },
+         { "ok": ["ríes"], "runa": "REÍR, la persona que está leyendo", "reglas": ["hiatos"] },
+         { "ok": ["porque"], "runa": "«ya que»", "reglas": ["porque"], "malas": [ { "si": ["por qué", "porqué", "por que"], "regla": "porque", "pista": "Hay cuatro iguales. Esta no pregunta: contesta." } ] },
+         { "ok": ["tú"], "runa": "«la persona que está leyendo»", "reglas": ["tu"], "malas": [ { "si": ["tu"], "regla": "tu", "gag": "tuque", "pista": "Así parece que falta algo detrás. Es una persona: tiene que notarse." } ] } ] } } } },
+    "despues": [
+     { "q": "loro", "t": "Y… ¡telón! Gracias, gracias. No merezco tanto. Bueno, sí.", "ev": "abre" },
+     { "q": "narra", "t": "Dentro de la caja hay una escalera. Y al final, otra vez, el bigote del Guardia." },
+     { "q": "guardia", "t": "Por aquí no pasa nadie. Salvo que me convenzan. Por escrito, que de oídas me lían." } ],
+    "decision": { "clave": "d2", "opciones": [
+      { "id": "excusa", "t": "Contarle una excusa", "ico": "excusa", "sigue": "carta" },
+      { "id": "amor", "t": "Escribirle una carta de amor a su bigote", "ico": "amor", "sigue": "carta" } ] } },
+
+  { "id": "carta", "fondo": "guarida", "actores": ["briska", "guardia"], "sigue": "borron",
+    "antes": [
+     { "si": "d2=excusa", "q": "guardia", "t": "A ver esa excusa. Le advierto que me las sé todas. Sobre todo las de los deberes." },
+     { "si": "d2=amor", "q": "guardia", "t": "¿Una carta? ¿Para mi bigote? Nadie le había escrito nunca. Se está rizando." } ],
+    "reto": { "modo": "libre", "min": { "A": 5, "B": 12, "C": 20 },
+      "invita": { "excusa": "Escribe tu excusa. Cuanto más rara, mejor.", "amor": "Querido bigote:" },
+      "situacion": { "excusa": "De noche, en un museo. El Guardia del Pasillo no deja pasar al jugador a la guarida del Borrón, la mancha que se ha comido la cara de su retrato. El jugador le escribe una EXCUSA para que le deje pasar.", "amor": "De noche, en un museo. El Guardia del Pasillo no deja pasar al jugador a la guarida del Borrón, la mancha que se ha comido la cara de su retrato. El jugador le escribe una CARTA DE AMOR a su bigote, que es enorme, para que le deje pasar." },
+      "reserva": "Llevo veinte años en este pasillo y es lo más bonito que me han escrito. Pase. Y límpiese los pies.",
+      "arreglo": "Pase, pase. Pero antes sóplele a la tinta, que se ha corrido un poco." },
+    "despues": [ { "q": "narra", "t": "El bigote se aparta con una reverencia. El Guardia, también, porque va pegado.", "ev": "abre" } ] },
+
+  { "id": "borron", "fondo": "tintero", "actores": ["briska", "borron"], "sigue": null, "gag": "crece",
+    "antes": [
+     { "q": "narra", "t": "La guarida del Borrón. Gotea todo. Tu cara flota en un charco, un poco aburrida." },
+     { "q": "borron", "t": "¡Otra vez tú! ¿Vienes a por el postre?", "ev": "relame" },
+     { "q": "briska", "t": "Yo te chivo lo que hay que decirle. Tú escribe fuerte." } ],
+    "reto": { "modo": "voz", "voz": "briska", "encoge": true, "variantes": {
+     "A": { "dicta": "¡Quiero mi cara ya!", "reglas": { "quiero": ["czq"], "cara": ["rr"], "ya": ["lly"] },
+       "sinVoz": { "frase": "¡{0} mi cara {1}!", "huecos": [
+         { "ok": ["quiero"], "runa": "QUERER, yo", "reglas": ["czq"] },
+         { "ok": ["ya"], "runa": "«ahora mismo», en dos letras", "reglas": ["lly"] } ] } },
+     "B": { "dicta": "¡Devuélveme mi cara! ¿Qué has hecho con ella?", "reglas": { "devuélveme": ["tildes", "bv"], "qué": ["que"], "has": ["ha"], "hecho": ["hecho"], "ella": ["lly"] },
+       "sinVoz": { "frase": "¡{0} mi cara! ¿{1} {2} {3} con ella?", "huecos": [
+         { "ok": ["devuélveme"], "runa": "DEVOLVER, una orden, a mí", "reglas": ["tildes", "bv"] },
+         { "ok": ["qué"], "runa": "«¿cuál cosa?», en una palabra", "reglas": ["que"] },
+         { "ok": ["has"], "runa": "HABER, tú", "reglas": ["ha"] },
+         { "ok": ["hecho"], "runa": "HACER", "reglas": ["hecho"] } ] } },
+     "C": { "dicta": "Si_no me la devuelves, te echaré lejía. ¡Y aún no he hecho más que empezar!", "reglas": { "si no": ["sino"], "devuelves": ["bv"], "echaré": ["hecho", "tildes"], "lejía": ["hiatos", "gj"], "aún": ["aun"], "he": ["he"], "hecho": ["hecho"], "más": ["tu"], "empezar": ["mp"] },
+       "malas": [ { "en": "echaré", "si": ["hecharé", "hechare"], "regla": "hecho", "gag": "lomo", "pista": "A esa palabra le ha crecido algo que no es suyo." }, { "en": "hecho", "si": ["echo"], "regla": "hecho", "gag": "vuela", "pista": "Eso es lanzar cosas. Aquí es de HACER." } ],
+       "sinVoz": { "frase": "{0} me la devuelves, te {1} {2}. ¡Y {3} no he {4} más que empezar!", "huecos": [
+         { "ok": ["si no"], "runa": "«en caso de que no»", "reglas": ["sino"] },
+         { "ok": ["echaré"], "runa": "ECHAR, yo, mañana", "reglas": ["hecho", "tildes"], "malas": [ { "si": ["hecharé", "hechare"], "regla": "hecho", "gag": "lomo", "pista": "A esa palabra le ha crecido algo que no es suyo." } ] },
+         { "ok": ["lejía"], "runa": "«limpia, blanquea y huele fuerte»", "reglas": ["hiatos", "gj"] },
+         { "ok": ["aún"], "runa": "«todavía», en tres letras", "reglas": ["aun"] },
+         { "ok": ["hecho"], "runa": "HACER", "reglas": ["hecho"], "malas": [ { "si": ["echo"], "regla": "hecho", "gag": "vuela", "pista": "Eso es lanzar cosas. Aquí es de HACER." } ] } ] } } } },
+    "despues": [
+     { "q": "narra", "t": "El Borrón encoge, encoge y encoge. Se queda del tamaño de una aceituna.", "ev": "encoge" },
+     { "q": "borron", "t": "¡Buaaa! ¡Con lo grande y lo guapo que era yo! ¡Y me lloran los dos ojos!", "ev": "llora" } ],
+    "decision": { "clave": "d3", "opciones": [
+      { "id": "panuelo", "t": "Darle un pañuelo", "ico": "panuelo", "sigue": "mancha" },
+      { "id": "cosquillas", "t": "Hacerle cosquillas", "ico": "cosquillas", "sigue": "mancha" } ] } },
+
+  { "id": "mancha", "fondo": "tintero", "actores": ["briska", "borron"], "sigue": "final",
+    "antes": [
+     { "q": "narra", "t": "Un momento. Queda una mancha rebelde agarrada a tu retrato. Quiere pelea." } ],
+    "reto": { "modo": "mancha" },
+    "despues": [ { "q": "narra", "t": "La mancha se rinde, se hace bolita y Briska se la quita de una patada." } ] },
+
+  { "id": "final", "fondo": "final", "actores": ["briska", "borron"], "final": true,
+    "antes": [
+     { "si": "d3=panuelo", "q": "borron", "t": "Gracias. Qué detalle. Aaa… aaa… ¡ATCHÍS!", "ev": "estornuda" },
+     { "si": "d3=cosquillas", "q": "borron", "t": "¡No, ahí no! ¡Jajaja! ¡Que me descompongo! ¡Jajajaja!", "ev": "rie" },
+     { "si": "piezas", "q": "narra", "t": "Con el temblor, salen volando tres piezas de tu retrato y caen al papel.", "ev": "piezas" },
+     { "si": "repetido", "q": "narra", "t": "Salen volando migas, un botón y medio chiste. Piezas, ninguna: las de aquí ya son tuyas." } ],
+    "despues": [
+     { "si": "piezas", "q": "borron", "t": "Las demás las tengo muy bien guardadas. Bueno, guardadas no. Las he perdido." },
+     { "si": "repetido", "q": "borron", "t": "Las demás no las tengo aquí. Bueno, ni aquí ni en ningún sitio. Las he perdido." },
+     { "q": "narra", "t": "Y se mete en el tintero y cierra la tapa por dentro. Continuará." } ] }
+ ]
+}

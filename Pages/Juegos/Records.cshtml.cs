@@ -41,6 +41,7 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
         "nivel" => $"nivel {v}",
         "seg" => v < 60 ? $"{v} s" : v < 3600 ? $"{v / 60}:{v % 60:00}" : $"{v / 3600} h {v % 3600 / 60:00} min",
         "aciertos" => $"{v} aciertos",
+        "conjuros" => v == 1 ? "1 conjuro" : $"{v} conjuros",
         "victorias" => v == 1 ? "1 victoria" : $"{v} victorias",
         _ => $"{v} pts",
     };
@@ -171,6 +172,7 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
             exito = m["exito"]?.GetValue<bool>() ?? false;
         }
         catch (Exception e) when (e is InvalidOperationException or FormatException) { return BadRequest(); }
+        if (juego == "borron") return BadRequest();   // lo apunta el servidor al acabar el capítulo
         var (record, mejor, dado) = await marcas.Apuntar(Yo, juego, valor, exito);
         return new JsonResult(new { record, mejor, dado });
     }

@@ -21,8 +21,9 @@
 - Riesgos apuntados por la revisión (sin tocar, poco probables): mensajes de la Fiesta con tipos raros dan 500; `Marcas.Importar` sin acotar; dos tiradas del dado a la vez; invitados comparten crucigrama.
 - **La Gran Fiesta de Briska**: fases 1-5 hechas. Queda la fase 6 opcional (modo tele, preguntas propias en Admin) de `.arq/borradores/fiesta.md`. Pendiente probarla en móviles reales con duelos y Disney.
 - Inventar un juego nuevo para la casilla del día 13 del adviento (el Arkanoid ya está abierto en Juegos desde el 21-11).
-- **El Borrón (juego de ortografía)**: fase 1 encargada a Nosotros-Sonnet el 2026-12-13 (motor y capítulo 1 en tres niveles). Diseño y
-  guion en `.arq/borradores/borron.md`. Después lo prueba Javier; la fase 2 son los capítulos escritos por el agente.
+- **El Borrón (juego de ortografía)**: fase 1 hecha (motor y capítulo 1 en tres niveles); solo lo ven Javi y Raquel. Pendiente:
+  que Javier lo pruebe en el móvil (dibujos, voz del loro, dificultad) y lo abra a los niños en «Qué se les resiste». La fase 2
+  (capítulos escritos por el agente) espera a eso. Diseño en `.arq/borradores/borron.md`.
 - **Arte por temas: encargado a Nosotros-Opus el 2026-12-13**, tarea a tarea, en `.arq/borradores/arte-temas.md`. El plan está en
   decisiones → "Arte por temas". Falta implementar:
   - Contenido, empezando por los tours generales. Hechos los tours de Japón, Luz del Norte, Impresionismo, Lo fantástico y Simbolismo (falta pasar las imágenes de `japon/`, `norte/`, `impresionismo/`, `fantastico/` y `simbolismo/` al servidor e importarlas).
@@ -70,6 +71,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-13 | **El Borrón**, fase 1 (`/Juegos/Borron`): capítulo 1 en niveles A/B/C, bromas por fallo, escritura libre leída por el agente, puzzle de su retrato y página de padres `/Juegos/Borron/Resiste`. Contenido en `Seed/borron/`, todo en Config (`borron:*`), sin migración. El motor del puzzle pasa a `puzzle-motor.js` (lo usan los dos) | — |
 | 2026-12-11 | Elsa's chaos pasa a llamarse **Caos familiar** (título, tarjeta de Juegos, récords) | — |
 | 2026-12-12 | Caos familiar: pantalla 4 «Torres en el aire» (lanzador en saliente de roca, tres torres unidas por tablones, pilar de roca, cuadros huecos de cristal, 7 globos y 5 rivales; Javi pide tiro alto), que se abre al superar la 3; estilo «roca» para el suelo; récord «pelotazo4» | — |
 | 2026-12-12 | Caos familiar: pantalla 3 «La torre de cristal» (montículo ancho, torre de cristal con tejado en A y piedra encima, torres laterales con rampas, Aroa colgada de globos, zapatilla de propina), que se abre al superar la 2; motor con globos, triángulos y rampas, cuadros huecos, rivales pequeños y objetos de propina; récord «pelotazo3» | — |
