@@ -124,9 +124,15 @@ namespace Love.Data.Migrations
                     b.Property<DateOnly?>("Publicacion")
                         .HasColumnType("date");
 
+                    b.Property<int?>("TemaId")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Texto")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<int>("Tipo")
+                        .HasColumnType("integer");
 
                     b.Property<string>("Titulo")
                         .IsRequired()
@@ -138,6 +144,8 @@ namespace Love.Data.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("Origen");
+
+                    b.HasIndex("TemaId");
 
                     b.ToTable("Capitulos");
                 });
@@ -1115,6 +1123,29 @@ namespace Love.Data.Migrations
                     b.ToTable("TareasAgente");
                 });
 
+            modelBuilder.Entity("Love.Models.TemaArte", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Orden")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Origen")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Temas");
+                });
+
             modelBuilder.Entity("Love.Models.TicketLinea", b =>
                 {
                     b.Property<int>("Id")
@@ -1304,6 +1335,16 @@ namespace Love.Data.Migrations
                     b.ToTable("VinetaDias");
                 });
 
+            modelBuilder.Entity("Love.Models.Capitulo", b =>
+                {
+                    b.HasOne("Love.Models.TemaArte", "Tema")
+                        .WithMany("Capitulos")
+                        .HasForeignKey("TemaId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Tema");
+                });
+
             modelBuilder.Entity("Love.Models.ListaElemento", b =>
                 {
                     b.HasOne("Love.Models.Lista", "Lista")
@@ -1458,6 +1499,11 @@ namespace Love.Data.Migrations
                     b.Navigation("Lista");
 
                     b.Navigation("Recetas");
+                });
+
+            modelBuilder.Entity("Love.Models.TemaArte", b =>
+                {
+                    b.Navigation("Capitulos");
                 });
 
             modelBuilder.Entity("Love.Models.Vineta", b =>

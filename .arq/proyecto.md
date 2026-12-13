@@ -38,7 +38,7 @@ Fechas clave: juntos desde 20/05/2024; cumpleaños de Raquel 03/09/1980.
   fecha, cifrado de criptofrases, rejilla de crucigramas, comprobaciones y pistas), `AgenteService`
   (BackgroundService que lanza `claude -p`; prompts, esquemas JSON, póster de Wikipedia, crear receta),
   `VinetaService` (reparto semanal con semilla, juegos viables, importación de catálogos), `ArteService`
-  (calendario de domingos, imágenes en dos tamaños con ImageSharp, importación de `Seed/arte.json`).
+  (calendario: capítulos los domingos, obras sueltas los miércoles; temas; imágenes en dos tamaños con ImageSharp, importación de `Seed/arte.json`).
 - `Pages/Amor` (página de Raquel), `Pages/Menu` (Semana, Lista, Recetas; `Recetas/Agente` pide recetas
   al agente), `Pages/Peliculas` (Index, Ficha, Poster), `Pages/Vinetas` (álbum, Ver, Imagen, Hoy=juego), `Pages/Admin/Vinetas`, `Pages/Arte` (Index, Ver=visor,
   Imagen) y `Pages/Admin/Arte` (calendario, editor de paradas; JS en `wwwroot/js/arte.js` y `arte-visor.js`), `Pages/Gastos`

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Love.Services;
 
-public class SeedService(AppDb db, IWebHostEnvironment env, IConfiguration cfg, ILogger<SeedService> log, FileStorage files)
+public class SeedService(AppDb db, IWebHostEnvironment env, IConfiguration cfg, ILogger<SeedService> log, FileStorage files, ArteService arte)
 {
     string Ruta(string f) => Path.Combine(env.ContentRootPath, "Seed", f);
 
@@ -109,6 +109,8 @@ public class SeedService(AppDb db, IWebHostEnvironment env, IConfiguration cfg, 
         await PrefijoInvitados("migr:invitados-prefijo");
         await SembrarListas();
         await LimpiarMesesAnteriores();
+        if (!await Hecha("migr:arte-miercoles")) { await arte.FijarPublicadas(); await Marcar("migr:arte-miercoles"); }
+        if (!await Hecha("migr:arte-temas")) { await arte.EstrenarTemas(); await Marcar("migr:arte-temas"); }
     }
 
     /// <summary>Una sola vez: pasa todas las recetas a las raciones de la lista (12) multiplicando sus cantidades.</summary>

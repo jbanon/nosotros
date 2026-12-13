@@ -31,6 +31,7 @@ public class AppDb : DbContext
     public DbSet<Obra> Obras => Set<Obra>();
     public DbSet<ParadaObra> ParadasObra => Set<ParadaObra>();
     public DbSet<Capitulo> Capitulos => Set<Capitulo>();
+    public DbSet<TemaArte> Temas => Set<TemaArte>();
     public DbSet<DueloRonda> DueloRondas => Set<DueloRonda>();
     public DbSet<CrucigramaPartida> CrucigramaPartidas => Set<CrucigramaPartida>();
     public DbSet<JuegoPartida> JuegoPartidas => Set<JuegoPartida>();
@@ -66,6 +67,7 @@ public class AppDb : DbContext
         b.Entity<JuegoPartida>().Property(p => p.Juego).HasMaxLength(20);
         b.Entity<Obra>().HasOne(o => o.Capitulo).WithMany(c => c.Obras).OnDelete(DeleteBehavior.SetNull);
         b.Entity<Capitulo>().HasIndex(c => c.Origen);
+        b.Entity<Capitulo>().HasOne(c => c.Tema).WithMany(t => t.Capitulos).OnDelete(DeleteBehavior.SetNull);
         b.Entity<PildoraFrances>().HasIndex(p => p.Fecha);
         b.Entity<Efemeride>().HasIndex(e => new { e.Mes, e.Dia }).IsUnique();
         b.Entity<PildoraEntrega>().HasIndex(e => new { e.PildoraId, e.UsuarioId }).IsUnique();

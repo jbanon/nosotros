@@ -40,7 +40,7 @@
             <div class="cap-planos" aria-hidden="true"><span>@inicial</span></div>
         }
         <div class="cap-placa">
-            <span class="cap-sobre">Capítulo @Model.Numero@(fecha != null ? $" · {fecha}" : "")</span>
+            <span class="cap-sobre">@(c.Tipo == Love.Models.TipoCapitulo.Tour ? "Tour general" : c.Tema != null ? c.Tema.Nombre : "Capítulo " + Model.Numero)@(fecha != null ? $" · {fecha}" : "")</span>
             <h1>@c.Artista</h1>
             @if (!string.IsNullOrWhiteSpace(c.Titulo)) { <p class="cap-titulo">@c.Titulo</p> }
             <p class="cap-meta">@(c.Fechas != null ? c.Fechas + " · " : "")@Model.MinutosLectura min de lectura</p>

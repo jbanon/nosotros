@@ -12,6 +12,8 @@ public class CapituloModel(AppDb db, ArteService arte) : PageModel
 {
     [BindProperty] public Capitulo C { get; set; } = new();
     public List<Obra> Obras { get; set; } = new();
+    public List<TemaArte> Temas { get; set; } = new();
+    [BindProperty] public string? TemaNuevo { get; set; }
     public DateOnly ProximoLibre { get; set; }
     public bool Nuevo => C.Id == 0;
     public string? Error { get; set; }
@@ -23,6 +25,7 @@ public class CapituloModel(AppDb db, ArteService arte) : PageModel
             C = await db.Capitulos.FirstOrDefaultAsync(c => c.Id == i) ?? throw new InvalidOperationException();
             Obras = await db.Obras.Include(o => o.Paradas).Where(o => o.CapituloId == i).OrderBy(o => o.Orden).ThenBy(o => o.Id).ToListAsync();
         }
+        Temas = await db.Temas.OrderBy(t => t.Orden).ThenBy(t => t.Id).ToListAsync();
         ProximoLibre = await arte.ProximoDomingoLibre(Reloj.Hoy, C.Id == 0 ? null : C.Id);
     }
 
@@ -41,13 +44,15 @@ public class CapituloModel(AppDb db, ArteService arte) : PageModel
         else c = await db.Capitulos.FindAsync(C.Id) ?? throw new InvalidOperationException();
         c.Artista = C.Artista.Trim(); c.Titulo = string.IsNullOrWhiteSpace(C.Titulo) ? c.Artista : C.Titulo.Trim();
         c.Fechas = L(C.Fechas); c.Entradilla = L(C.Entradilla); c.Texto = (C.Texto ?? "").Trim(); c.Activo = C.Activo;
-        c.PortadaObraId = C.PortadaObraId;
+        c.PortadaObraId = C.PortadaObraId; c.Tipo = C.Tipo; c.TemaId = C.TemaId;
+        if (L(TemaNuevo) is string nuevo)
+            c.Tema = await db.Temas.FirstOrDefaultAsync(t => t.Nombre == nuevo) ?? new TemaArte { Nombre = nuevo, Orden = (await db.Temas.MaxAsync(t => (int?)t.Orden) ?? 0) + 1 };
         c.Publicacion = C.Publicacion is DateOnly p ? ArteService.DomingoDe(p) : null;
         await db.SaveChangesAsync();
         return Redirect($"/Admin/Arte/Capitulo/{c.Id}");
     }
 
-    /// <summary>"Está listo": sale el próximo domingo libre (las obras sueltas de la cola se apartan una semana).</summary>
+    /// <summary>"Está listo": sale el próximo domingo libre.</summary>
     public async Task<IActionResult> OnPostPublicar(int id)
     {
         var c = await db.Capitulos.FindAsync(id);
@@ -65,7 +70,13 @@ public class CapituloModel(AppDb db, ArteService arte) : PageModel
     public async Task<IActionResult> OnPostBorrar(int id)
     {
         var c = await db.Capitulos.FindAsync(id);
-        if (c != null) { db.Capitulos.Remove(c); await db.SaveChangesAsync(); } // sus obras quedan como sueltas (inactivas no: se respetan)
+        if (c != null)
+        {
+            // Sus obras quedan como sueltas (inactivas no: se respetan); si ya se habían publicado, con la fecha del capítulo.
+            if (c.Activo && c.Publicacion is DateOnly f && f <= Reloj.Hoy)
+                foreach (var o in await db.Obras.Where(o => o.CapituloId == id && o.Publicacion == null).ToListAsync()) o.Publicacion = f;
+            db.Capitulos.Remove(c); await db.SaveChangesAsync();
+        }
         return Redirect("/Admin/Arte");
     }
 

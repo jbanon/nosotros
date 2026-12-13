@@ -24,12 +24,12 @@ public class IndexModel(AppDb db, ArteService arte) : PageModel
             .OrderBy(o => Calendario.TryGetValue(o.Id, out var f) ? f : DateOnly.MaxValue).ThenBy(o => o.Orden).ToList();
         Seed = await arte.EstadoSeed();
         CalCapitulos = await arte.CalendarioCapitulos();
-        Capitulos = await db.Capitulos.Include(c => c.Obras).OrderBy(c => c.Publicacion == null).ThenBy(c => c.Publicacion).ThenByDescending(c => c.Id).ToListAsync();
+        Capitulos = await db.Capitulos.Include(c => c.Tema).Include(c => c.Obras).OrderBy(c => c.Publicacion == null).ThenBy(c => c.Publicacion).ThenByDescending(c => c.Id).ToListAsync();
     }
 
     public async Task<IActionResult> OnPostImportar() => RedirectToPage(new { importadas = await arte.ImportarSeed() });
 
-    /// <summary>Mover una obra en la cola (solo afecta a las que no tienen domingo fijado).</summary>
+    /// <summary>Mover una obra en la cola (solo afecta a las que no tienen día fijado).</summary>
     public async Task<IActionResult> OnPostMover(int id, int dir)
     {
         var cola = await db.Obras.Where(o => o.Activa && o.Publicacion == null && o.CapituloId == null).OrderBy(o => o.Orden).ThenBy(o => o.Id).ToListAsync();

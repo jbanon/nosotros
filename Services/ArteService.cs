@@ -8,7 +8,7 @@ using SixLabors.ImageSharp.Processing;
 
 namespace Love.Services;
 
-/// <summary>"Disfruta la vista": obras con recorrido de detalles, una por semana (domingo), sin caducar.</summary>
+/// <summary>"Disfruta la vista": capítulos los domingos y obras sueltas, con recorrido de detalles, los miércoles. Sin caducar.</summary>
 public class ArteService(AppDb db, FileStorage files, IWebHostEnvironment env, ILogger<ArteService> log)
 {
     public const int LadoGrande = 4096;
@@ -20,24 +20,55 @@ public class ArteService(AppDb db, FileStorage files, IWebHostEnvironment env, I
 
     public static DateOnly DomingoDe(DateOnly d) => d.AddDays(-(int)d.DayOfWeek);
 
+    static DateOnly MiercolesDesde(DateOnly d) => d.AddDays((3 - (int)d.DayOfWeek + 7) % 7);
+
+    /// <summary>Lo publicado en los últimos siete días (hoy incluido) es "lo de esta semana".</summary>
+    public static bool DeEstaSemana(DateOnly fecha, DateOnly hoy) => fecha <= hoy && fecha > hoy.AddDays(-7);
+
     /// <summary>
-    /// Fecha de publicación efectiva de las obras sueltas (las de un capítulo salen con él): la fijada, o el
-    /// siguiente domingo libre siguiendo el orden de la cola. Los domingos de los capítulos cuentan como ocupados.
+    /// Fecha de publicación efectiva de las obras sueltas (las de un capítulo salen con él): la fijada, o el siguiente
+    /// miércoles libre, de hoy en adelante, siguiendo el orden de la cola. Al llegar su día la fecha se guarda en la obra:
+    /// lo publicado ya no se mueve aunque cambie la cola.
     /// </summary>
     public async Task<Dictionary<int, DateOnly>> Calendario()
     {
+        var hoy = Reloj.Hoy;
+        var obras = await db.Obras.AsNoTracking().Where(o => o.Activa && o.CapituloId == null).OrderBy(o => o.Orden).ThenBy(o => o.Id)
+                                  .Select(o => new { o.Id, o.Publicacion, o.Creada }).ToListAsync();
+        var res = obras.Where(o => o.Publicacion != null).ToDictionary(o => o.Id, o => o.Publicacion!.Value);
+        var ocupados = res.Values.ToHashSet();
+        var primero = MiercolesDesde(hoy < Estreno ? Estreno : hoy);
+        foreach (var o in obras.Where(o => o.Publicacion == null))
+        {
+            // Una obra añadida hoy no sale hoy mismo: da tiempo a terminarla.
+            var creada = DateOnly.FromDateTime(Reloj.Local(o.Creada));
+            var d = primero;
+            while (ocupados.Contains(d) || d <= creada) d = d.AddDays(7);
+            res[o.Id] = d; ocupados.Add(d);
+            if (d <= hoy) await db.Obras.Where(x => x.Id == o.Id && x.Publicacion == null).ExecuteUpdateAsync(s => s.SetProperty(x => x.Publicacion, d));
+        }
+        return res;
+    }
+
+    /// <summary>
+    /// Una sola vez (13/12/2026), al pasar las obras sueltas de los domingos a los miércoles: calcula el calendario como
+    /// hasta entonces y deja fijada la fecha de lo ya publicado, para que no cambie ni desaparezca. Las fechas puestas a
+    /// mano se guardan en su domingo, que es cuando salían.
+    /// </summary>
+    public async Task FijarPublicadas()
+    {
+        var hoy = Reloj.Hoy;
         var obras = await db.Obras.Where(o => o.Activa && o.CapituloId == null).OrderBy(o => o.Orden).ThenBy(o => o.Id).ToListAsync();
-        var res = new Dictionary<int, DateOnly>();
-        var ocupados = obras.Where(o => o.Publicacion != null).Select(o => DomingoDe(o.Publicacion!.Value))
-                            .Concat((await CalendarioCapitulos()).Values).ToHashSet();
-        foreach (var o in obras.Where(o => o.Publicacion != null)) res[o.Id] = DomingoDe(o.Publicacion!.Value);
+        foreach (var o in obras.Where(o => o.Publicacion != null)) o.Publicacion = DomingoDe(o.Publicacion!.Value);
+        var ocupados = obras.Where(o => o.Publicacion != null).Select(o => o.Publicacion!.Value).Concat((await CalendarioCapitulos()).Values).ToHashSet();
         var d = Estreno;
         foreach (var o in obras.Where(o => o.Publicacion == null))
         {
             while (ocupados.Contains(d)) d = d.AddDays(7);
-            res[o.Id] = d; ocupados.Add(d); d = d.AddDays(7);
+            if (d > hoy) break;
+            o.Publicacion = d; d = d.AddDays(7);
         }
-        return res;
+        await db.SaveChangesAsync();
     }
 
     /// <summary>Domingo de cada capítulo activo con fecha (sin fecha = en preparación).</summary>
@@ -59,14 +90,11 @@ public class ArteService(AppDb db, FileStorage files, IWebHostEnvironment env, I
     {
         var cal = (await CalendarioCapitulos()).Where(kv => kv.Value <= hoy).ToDictionary();
         var ids = cal.Keys.ToList();
-        var caps = await db.Capitulos.Include(c => c.Obras.Where(o => o.Activa)).ThenInclude(o => o.Paradas).Where(c => ids.Contains(c.Id)).ToListAsync();
+        var caps = await db.Capitulos.Include(c => c.Tema).Include(c => c.Obras.Where(o => o.Activa)).ThenInclude(o => o.Paradas).Where(c => ids.Contains(c.Id)).ToListAsync();
         return caps.Select(c => (c, cal[c.Id])).OrderByDescending(x => x.Item2).ToList();
     }
 
-    public async Task<(Obra obra, DateOnly fecha)?> DeLaSemana(DateOnly hoy) =>
-        (await Publicadas(hoy)).Cast<(Obra, DateOnly)?>().FirstOrDefault(x => x!.Value.Item2 == DomingoDe(hoy));
-
-    /// <summary>Una obra suelta se ve desde su domingo; la de un capítulo, desde el del capítulo.</summary>
+    /// <summary>Una obra suelta se ve desde su día; la de un capítulo, desde el del capítulo.</summary>
     public async Task<bool> PuedeVer(int obraId, DateOnly hoy, bool admin)
     {
         if (admin) return true;
@@ -78,11 +106,11 @@ public class ArteService(AppDb db, FileStorage files, IWebHostEnvironment env, I
     public async Task<bool> PuedeVerCapitulo(int capId, DateOnly hoy, bool admin) =>
         admin || (await CalendarioCapitulos()).TryGetValue(capId, out var f) && f <= hoy;
 
-    /// <summary>Primer domingo futuro sin capítulo ni obra con fecha fijada (las obras de la cola se apartan).</summary>
+    /// <summary>Primer domingo futuro sin capítulo ni obra suelta con ese día fijado a mano.</summary>
     public async Task<DateOnly> ProximoDomingoLibre(DateOnly hoy, int? excepto = null)
     {
         var fijos = (await db.Obras.Where(o => o.Activa && o.CapituloId == null && o.Publicacion != null).Select(o => o.Publicacion!.Value).ToListAsync())
-            .Select(DomingoDe).Concat((await CalendarioCapitulos()).Where(kv => kv.Key != excepto).Select(kv => kv.Value)).ToHashSet();
+            .Concat((await CalendarioCapitulos()).Where(kv => kv.Key != excepto).Select(kv => kv.Value)).ToHashSet();
         var d = DomingoDe(hoy).AddDays(7);
         if (d < Estreno) d = Estreno;
         while (fijos.Contains(d)) d = d.AddDays(7);
@@ -188,6 +216,37 @@ public class ArteService(AppDb db, FileStorage files, IWebHostEnvironment env, I
 
     static string? S(JsonElement e, string k) => e.TryGetProperty(k, out var x) && x.ValueKind == JsonValueKind.String ? x.GetString() : null;
 
+    static TipoCapitulo TipoDe(JsonElement c) => S(c, "tipo") == "tour" ? TipoCapitulo.Tour : TipoCapitulo.Autor;
+    static int? TemaDe(JsonElement c, Dictionary<string, TemaArte> temas) => S(c, "tema") is string k && temas.TryGetValue(k, out var t) ? t.Id : null;
+
+    /// <summary>Crea los temas de Seed/arte.json que falten y los devuelve por su clave.</summary>
+    async Task<Dictionary<string, TemaArte>> AsegurarTemas(JsonDocument doc)
+    {
+        var temas = await db.Temas.Where(t => t.Origen != null).ToDictionaryAsync(t => t.Origen!);
+        if (!doc.RootElement.TryGetProperty("temas", out var jt)) return temas;
+        var orden = 0;
+        foreach (var t in jt.EnumerateArray())
+        {
+            var clave = t.GetProperty("clave").GetString()!; orden++;
+            if (!temas.ContainsKey(clave)) db.Temas.Add(temas[clave] = new TemaArte { Origen = clave, Nombre = S(t, "nombre") ?? clave, Orden = orden });
+        }
+        await db.SaveChangesAsync();
+        return temas;
+    }
+
+    /// <summary>Una sola vez, al estrenar los temas: los crea y coloca en el suyo los capítulos que ya estaban importados.</summary>
+    public async Task EstrenarTemas()
+    {
+        using var doc = LeerSeed();
+        if (doc == null) return;
+        var temas = await AsegurarTemas(doc);
+        if (!doc.RootElement.TryGetProperty("capitulos", out var jc)) return;
+        var caps = await db.Capitulos.Where(c => c.Origen != null && c.TemaId == null).ToDictionaryAsync(c => c.Origen!);
+        foreach (var c in jc.EnumerateArray())
+            if (caps.TryGetValue(c.GetProperty("clave").GetString()!, out var cap)) { cap.Tipo = TipoDe(c); cap.TemaId = TemaDe(c, temas); }
+        await db.SaveChangesAsync();
+    }
+
     /// <summary>
     /// Importa de Seed/arte.json los capítulos que no existan aún y las obras (sueltas o de capítulo) cuya imagen esté
     /// en App_Data/entrada/arte. Se puede repetir: lo ya importado se salta (por su clave).
@@ -196,6 +255,7 @@ public class ArteService(AppDb db, FileStorage files, IWebHostEnvironment env, I
     {
         using var doc = LeerSeed();
         if (doc == null) return 0;
+        var temas = await AsegurarTemas(doc);
         // Capítulos (sin fecha: se publican desde Admin cuando estén listos)
         var caps = await db.Capitulos.Where(c => c.Origen != null).ToDictionaryAsync(c => c.Origen!);
         if (doc.RootElement.TryGetProperty("capitulos", out var jc))
@@ -207,7 +267,8 @@ public class ArteService(AppDb db, FileStorage files, IWebHostEnvironment env, I
                 if (S(c, "textoFichero") is string tf && File.Exists(Path.Combine(env.ContentRootPath, "Seed", tf)))
                     texto = await File.ReadAllTextAsync(Path.Combine(env.ContentRootPath, "Seed", tf));
                 var cap = new Capitulo { Origen = clave, Artista = S(c, "artista") ?? clave, Titulo = S(c, "titulo") ?? S(c, "artista") ?? clave,
-                                         Fechas = S(c, "fechas"), Entradilla = S(c, "entradilla"), Texto = texto ?? "" };
+                                         Fechas = S(c, "fechas"), Entradilla = S(c, "entradilla"), Texto = texto ?? "",
+                                         Tipo = TipoDe(c), TemaId = TemaDe(c, temas) };
                 db.Capitulos.Add(cap); await db.SaveChangesAsync();
                 caps[clave] = cap;
                 log.LogInformation("Capítulo importado: {Titulo}", cap.Titulo);

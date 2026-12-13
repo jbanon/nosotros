@@ -1,5 +1,31 @@
 {
  "nota": "Imágenes en App_Data/entrada/arte/<fichero> (fuera del repo). Se importan desde Admin → Disfruta la vista. Coordenadas x,y en fracción 0–1; zoom respecto a la obra entera.",
+ "temas": [
+  {
+   "clave": "japon",
+   "nombre": "Japón: del oro al grabado"
+  },
+  {
+   "clave": "norte",
+   "nombre": "Luz del Norte"
+  },
+  {
+   "clave": "impresionismo",
+   "nombre": "Impresionismo"
+  },
+  {
+   "clave": "fantastico",
+   "nombre": "Lo fantástico"
+  },
+  {
+   "clave": "simbolismo",
+   "nombre": "Simbolismo y Art Nouveau"
+  },
+  {
+   "clave": "nabis",
+   "nombre": "Postimpresionismo y nabis"
+  }
+ ],
  "obras": [
   {
    "clave": "paseo",
@@ -718,6 +744,8 @@
  "capitulos": [
   {
    "clave": "vallotton",
+   "tema": "nabis",
+   "tipo": "autor",
    "artista": "Félix Vallotton",
    "titulo": "El nabi extranjero",
    "fechas": "Lausana, 1865 – Neuilly-sur-Seine, 1925",
@@ -963,6 +991,8 @@
   },
   {
    "clave": "japon",
+   "tema": "japon",
+   "tipo": "tour",
    "artista": "Japón",
    "titulo": "Del oro al grabado",
    "fechas": "Siglos XVII – XIX",
@@ -1197,6 +1227,8 @@
   },
   {
    "clave": "norte",
+   "tema": "norte",
+   "tipo": "tour",
    "artista": "Luz del Norte",
    "titulo": "Donde la luz es un acontecimiento",
    "fechas": "Hacia 1890 – 1915",

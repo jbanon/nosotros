@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Love.Pages.Arte;
 
-/// <summary>"Disfruta la vista": la obra de la semana y el álbum de las anteriores.</summary>
+/// <summary>"Disfruta la vista": lo de esta semana (capítulo del domingo y obra del miércoles) y el álbum de lo anterior, por temas.</summary>
 public class IndexModel(ArteService arte) : PageModel
 {
     public List<(Obra obra, DateOnly fecha)> Publicadas { get; set; } = new();
@@ -22,9 +22,9 @@ public class IndexModel(ArteService arte) : PageModel
     {
         var hoy = Reloj.Hoy;
         Publicadas = await arte.Publicadas(hoy);
-        Semana = Publicadas.Cast<(Obra, DateOnly)?>().FirstOrDefault(p => p!.Value.Item2 == ArteService.DomingoDe(hoy));
+        Semana = Publicadas.Cast<(Obra, DateOnly)?>().FirstOrDefault(p => ArteService.DeEstaSemana(p!.Value.Item2, hoy));
         Capitulos = await arte.CapitulosPublicados(hoy);
-        CapituloSemana = Capitulos.Cast<(Capitulo, DateOnly)?>().FirstOrDefault(p => p!.Value.Item2 == ArteService.DomingoDe(hoy));
+        CapituloSemana = Capitulos.Cast<(Capitulo, DateOnly)?>().FirstOrDefault(p => ArteService.DeEstaSemana(p!.Value.Item2, hoy));
         var cal = (await arte.Calendario()).Values.Concat((await arte.CalendarioCapitulos()).Values);
         Proxima = cal.Where(f => f > hoy).OrderBy(f => f).Cast<DateOnly?>().FirstOrDefault();
     }

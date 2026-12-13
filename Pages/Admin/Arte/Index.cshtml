@@ -13,19 +13,19 @@
 }
 @if (nuevas > 0) { <form method="post" asp-page-handler="Vistas" class="mb"><button class="btn pequeno">💬 @nuevas respuesta@(nuevas == 1 ? "" : "s") nueva@(nuevas == 1 ? "" : "s") · marcar vistas</button></form> }
 <div class="fila mb" style="align-items:center"><h2 class="crece" style="margin:0">Capítulos</h2><a class="btn pequeno" href="/Admin/Arte/Capitulo">+ Capítulo</a></div>
-@if (!Model.Capitulos.Any()) { <p class="suave peq">Un capítulo es un artista explicado con varias obras. Cuando hay uno listo, sale ese domingo en lugar de una obra suelta.</p> }
+@if (!Model.Capitulos.Any()) { <p class="suave peq">Un capítulo es un artista, o el tour general de un tema, con varias obras. Salen los domingos, cuando están listos.</p> }
 <div class="lista mb">
     @foreach (var c in Model.Capitulos)
     {
         var fc = Model.CalCapitulos.TryGetValue(c.Id, out var x) ? x : (DateOnly?)null;
         <a class="tarjeta" href="/Admin/Arte/Capitulo/@c.Id" style="color:inherit;padding:10px 14px;display:block">
             <b>🎨 @c.Artista</b> <span class="suave peq">· @c.Titulo</span>
-            <div class="sub suave">@(fc == null ? (c.Activo ? "en preparación" : "inactivo") : (fc <= hoy ? "publicado el " : "sale el domingo ") + fc.Value.ToString("d MMM")) · @c.Obras.Count obras@(c.VistoEl != null ? " · visto ✓" : "")</div>
+            <div class="sub suave">@(c.Tema != null ? c.Tema.Nombre + " · " : "")@(c.Tipo == Love.Models.TipoCapitulo.Tour ? "tour general · " : "")@(fc == null ? (c.Activo ? "en preparación" : "inactivo") : (fc <= hoy ? "publicado el " : "sale el domingo ") + fc.Value.ToString("d MMM")) · @c.Obras.Count obras@(c.VistoEl != null ? " · visto ✓" : "")</div>
         </a>
     }
 </div>
 <h2 class="mb">Obras sueltas</h2>
-<p class="suave peq">Una obra cada domingo. Las que no tienen fecha fija van en el orden de la cola (flechas).</p>
+<p class="suave peq">Una obra cada miércoles. Las que no tienen fecha fija van en el orden de la cola (flechas).</p>
 <div class="lista">
     @foreach (var o in Model.Obras.Where(o => o.CapituloId == null))
     {
@@ -36,7 +36,7 @@
                 @if (o.ReducidaPath != null) { <img src="/Arte/Imagen/@o.Id?t=r" class="miniatura" alt="" loading="lazy" style="width:64px;height:64px" /> }
                 <div class="crece" style="min-width:0">
                     <b>@o.Titulo</b> <span class="suave peq">· @o.Autor</span>
-                    <div class="sub suave">@(f == null ? "inactiva" : (publicada ? "publicada el " : "domingo ") + f.Value.ToString("d MMM"))@(o.Publicacion != null ? " 📌" : "") · @o.Paradas.Count paradas@(string.IsNullOrWhiteSpace(o.FraseMia) ? " · ⚠️ sin tu frase" : "")@(o.VistaEl != null ? " · vista ✓" : "")@(o.Favorita ? " · ♥" : "")</div>
+                    <div class="sub suave">@(f == null ? "inactiva" : (publicada ? "publicada el " : "") + f.Value.ToString("ddd d MMM"))@(o.Publicacion != null ? " 📌" : "") · @o.Paradas.Count paradas@(string.IsNullOrWhiteSpace(o.FraseMia) ? " · ⚠️ sin tu frase" : "")@(o.VistaEl != null ? " · vista ✓" : "")@(o.Favorita ? " · ♥" : "")</div>
                     @if (o.RespuestaRaquel != null) { <div class="sub" style="margin-top:4px;padding:6px 8px;border-radius:8px;background:var(--acento-claro)">💬 @o.RespuestaRaquel</div> }
                 </div>
             </a>

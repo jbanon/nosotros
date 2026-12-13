@@ -293,8 +293,9 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   desarrollo; para producción hay que copiar esas carpetas a `/opt/love/App_Data/entrada/` e importar.
 
 ## Disfruta la vista (arte)
-- Sección propia `/Arte`, una obra cada domingo desde el 15/11/2026 (`ArteService.Estreno`). La fecha es la
-  fijada en la obra o el siguiente domingo libre según el orden de la cola (Admin → flechas). Las obras
+- Sección propia `/Arte`, desde el 15/11/2026 (`ArteService.Estreno`): capítulos los domingos y obras sueltas los miércoles. La fecha de
+  una suelta es la fijada a mano (cualquier día) o el siguiente miércoles libre según la cola (Admin → flechas); al llegar
+  su día se guarda en la obra, así que lo publicado no se mueve. «Esta semana» = los últimos 7 días. Las obras
   pasadas no caducan. Aviso en la portada la semana de la obra mientras no la haya visto; enlace "🎨 Arte" en
   el pie. No ocupa botón en la barra inferior.
 - Visor: una sola `<img>` con `translate3d + scale` (transform-origin 0 0) y transición de 1,3 s; `will-change`
@@ -314,7 +315,8 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   familia) + imágenes en `App_Data/entrada/arte/` (fuera del repo); se importan desde Admin → Disfruta la vista.
 
 
-## Arte por temas (Javier, 2026-11-15; sin implementar)
+## Arte por temas (Javier, 2026-11-15; en la app desde 2026-12-13)
+- `TemaArte` + `Capitulo.Tipo` (autor o tour). Los temas y el tema de cada capítulo van en `Seed/arte.json` (`temas`, `tema`, `tipo`).
 - **Domingos: capítulo completo de un artista**, como el de Vallotton. **Miércoles: una obra suelta** (más rápida).
 - Tono siempre desenfadado, con pinceladas cómicas. Texto de contexto ~60 % del de Vallotton (~500 palabras).
 - Los capítulos se agrupan en **temas (movimientos)**. Cada tema tiene un **tour general** (obras de varios

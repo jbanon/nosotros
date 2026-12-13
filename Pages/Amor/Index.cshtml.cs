@@ -75,10 +75,10 @@ public class IndexModel(MensajeService mensajes, ConfigService config, AppDb db,
         JuegosPendientes = (await vinetas.Pendientes(Fecha)).Count(d => d.Fecha != Fecha);
         var publicadas = await arte.Publicadas(Fecha);
         ObrasPublicadas = publicadas.Count;
-        ObraSemana = publicadas.Where(p => p.fecha == ArteService.DomingoDe(Fecha) && p.obra.VistaEl == null).Select(p => p.obra).FirstOrDefault();
+        ObraSemana = publicadas.Where(p => ArteService.DeEstaSemana(p.fecha, Fecha) && p.obra.VistaEl == null).Select(p => p.obra).FirstOrDefault();
         var capitulos = await arte.CapitulosPublicados(Fecha);
         ObrasPublicadas += capitulos.Count;
-        CapituloSemana = capitulos.Where(p => p.fecha == ArteService.DomingoDe(Fecha) && p.cap.VistoEl == null).Select(p => p.cap).FirstOrDefault();
+        CapituloSemana = capitulos.Where(p => ArteService.DeEstaSemana(p.fecha, Fecha) && p.cap.VistoEl == null).Select(p => p.cap).FirstOrDefault();
 
         var h = Reloj.Ahora.Hour;
         Saludo = h < 6 ? "Buenas noches" : h < 13 ? "Buenos días" : h < 21 ? "Buenas tardes" : "Buenas noches";

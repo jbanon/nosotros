@@ -52,7 +52,8 @@ public class EditarModel(AppDb db, ArteService arte, FileStorage files) : PageMo
         if (string.IsNullOrWhiteSpace(O.Titulo)) { Error = "Ponle título."; return Page(); }
         o.Titulo = O.Titulo.Trim(); o.Autor = L(O.Autor); o.Anio = L(O.Anio); o.Museo = L(O.Museo); o.FuenteUrl = L(O.FuenteUrl); o.Licencia = L(O.Licencia);
         o.Intro = L(O.Intro); o.FraseMia = L(O.FraseMia); o.Activa = O.Activa; o.CapituloId = O.CapituloId;
-        o.Publicacion = O.Publicacion is DateOnly p ? ArteService.DomingoDe(p) : null;
+        // Lo ya publicado no vuelve a la cola aunque se vacíe la fecha.
+        o.Publicacion = O.Publicacion ?? (o.Publicacion <= Reloj.Hoy ? o.Publicacion : null);
         if (Imagen != null && Imagen.Length > 0)
         {
             await using var s = Imagen.OpenReadStream();

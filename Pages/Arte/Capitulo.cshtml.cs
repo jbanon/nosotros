@@ -28,7 +28,7 @@ public class CapituloModel(AppDb db, ArteService arte) : PageModel
     {
         var admin = User.EsAdmin();
         if (!await arte.PuedeVerCapitulo(id, Reloj.Hoy, admin)) return Redirect("/Arte");
-        var c = await db.Capitulos.Include(x => x.Obras.Where(o => o.Activa)).ThenInclude(o => o.Paradas).FirstOrDefaultAsync(x => x.Id == id);
+        var c = await db.Capitulos.Include(x => x.Tema).Include(x => x.Obras.Where(o => o.Activa)).ThenInclude(o => o.Paradas).FirstOrDefaultAsync(x => x.Id == id);
         if (c == null) return Redirect("/Arte");
         C = c;
         var cal = await arte.CalendarioCapitulos();

@@ -431,7 +431,7 @@ public class Obra
     public string? ReducidaPath { get; set; }
     public int Ancho { get; set; }
     public int Alto { get; set; }
-    /// <summary>Domingo en que se publica (vacío = siguiente hueco de la cola).</summary>
+    /// <summary>Día en que se publica (vacío = siguiente miércoles libre de la cola; al publicarse queda fijado).</summary>
     public DateOnly? Publicacion { get; set; }
     public int Orden { get; set; }
     public bool Activa { get; set; } = true;
@@ -449,9 +449,23 @@ public class Obra
     public Capitulo? Capitulo { get; set; }
 }
 
+/// <summary>Un tema de "Disfruta la vista" (un movimiento: Impresionismo, Japón…): un tour general y varios autores.</summary>
+public class TemaArte
+{
+    public int Id { get; set; }
+    public string Nombre { get; set; } = "";
+    public int Orden { get; set; }
+    /// <summary>Clave en Seed/arte.json.</summary>
+    public string? Origen { get; set; }
+    public List<Capitulo> Capitulos { get; set; } = new();
+}
+
+/// <summary>Capítulo sobre un autor o tour general de un tema (obras de varios autores).</summary>
+public enum TipoCapitulo { Autor = 0, Tour = 1 }
+
 /// <summary>
 /// Un capítulo de "Disfruta la vista": un artista explicado (contexto, movimiento, claves) y una selección de obras,
-/// unas con paseo por los detalles y otras solo con reseña. Se publica un domingo, en lugar de una obra suelta.
+/// unas con paseo por los detalles y otras solo con reseña. Se publica un domingo (las obras sueltas, los miércoles).
 /// </summary>
 public class Capitulo
 {
@@ -474,6 +488,9 @@ public class Capitulo
     public string? Origen { get; set; }
     public DateTime Creado { get; set; } = DateTime.UtcNow;
     public List<Obra> Obras { get; set; } = new();
+    public TipoCapitulo Tipo { get; set; }
+    public int? TemaId { get; set; }
+    public TemaArte? Tema { get; set; }
 }
 
 /// <summary>Una parada del recorrido: punto de la obra (fracción 0–1), zoom y bocadillo.</summary>
