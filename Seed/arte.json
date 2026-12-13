@@ -1953,6 +1953,242 @@
      "museo": "National Gallery of Art, Washington"
     }
    ]
+  },
+  {
+   "clave": "simbolismo",
+   "tema": "simbolismo",
+   "tipo": "tour",
+   "artista": "Simbolismo y Art Nouveau",
+   "titulo": "Soñar con los ojos abiertos (y el pelo muy largo)",
+   "fechas": "De Moreau a Klimt, 1876 – 1915",
+   "entradilla": "Una cabeza que flota, un gigante enamorado, una isla donde nadie quiere atracar y el calendario más bonito de la historia. Hoy, el tour general de los que, en plena era de las máquinas, prefirieron los misterios. Y de los que pensaron que hasta un anuncio podía ser precioso.",
+   "textoFichero": "capitulos/simbolismo.md",
+   "portada": "simbolismo-zodiaco",
+   "obras": [
+    {
+     "clave": "simbolismo-zodiaco",
+     "fichero": "simbolismo/simbolismo-zodiaco.jpg",
+     "titulo": "Zodíaco",
+     "autor": "Alphonse Mucha",
+     "anio": "1896-1897",
+     "intro": "Es un calendario. De los que se cuelgan en la cocina, para entendernos. Mucha lo diseñó para su impresor, la revista *La Plume* compró los derechos y fue un éxito enorme en 1897. Ha pasado más de un siglo y sigue vendiéndose en láminas, tazas e imanes. Ningún otro calendario ha llegado tan lejos.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_La_Plume,_1896-97.jpg",
+     "licencia": "Dominio público",
+     "museo": "Litografía; ejemplares en varias colecciones",
+     "paradas": [
+      {
+       "x": 0.42,
+       "y": 0.37,
+       "zoom": 3.2,
+       "titulo": "El perfil",
+       "texto": "Seria, de perfil, como la reina de una moneda. No mira el calendario ni falta que le hace: el tiempo pasa alrededor de ella."
+      },
+      {
+       "x": 0.58,
+       "y": 0.36,
+       "zoom": 3,
+       "titulo": "Las joyas",
+       "texto": "Cristales colgando, estrellas, rubíes, una diadema imposible. Mucha también diseñó joyas de verdad. Estas pesarían unos tres kilos y ella ni se inmuta."
+      },
+      {
+       "x": 0.22,
+       "y": 0.36,
+       "zoom": 3,
+       "titulo": "Los signos",
+       "texto": "Detrás de la cabeza, como una aureola, los signos del zodíaco. En la parte izquierda se ven Leo, Cáncer y Géminis. Busca el tuyo. Si eres Piscis, lo siento: queda detrás del hombro."
+      },
+      {
+       "x": 0.2,
+       "y": 0.7,
+       "zoom": 2.6,
+       "titulo": "El pelo",
+       "texto": "El famoso pelo de Mucha: no cae, crece. Se enrosca, se sale del marco y hace lo que quiere. Hay anuncios de champú que siguen viviendo de esta idea."
+      },
+      {
+       "x": 0.5,
+       "y": 0.9,
+       "zoom": 2,
+       "titulo": "El calendario",
+       "texto": "Y aquí abajo, en pequeñito, los doce meses de 1897, santo por santo. Era la excusa de todo lo demás."
+      },
+      {
+       "x": 0.835,
+       "y": 0.9,
+       "zoom": 4.5,
+       "titulo": "La luna",
+       "texto": "A un lado, la luna; al otro, el sol, con forma de girasol. El día y la noche, cada uno en su esquina. Hasta donde no mira nadie, Mucha remata."
+      }
+     ]
+    },
+    {
+     "clave": "simbolismo-muerte",
+     "fichero": "simbolismo/simbolismo-muerte.jpg",
+     "titulo": "Muerte y vida",
+     "autor": "Gustav Klimt",
+     "anio": "1910-1915",
+     "intro": "A la izquierda, la muerte. A la derecha, un montón de gente abrazada que no le hace ni caso. Con una primera versión ganó un premio en Roma en 1911, y cualquier otro lo habría dejado estar. Klimt no: años después volvió a coger los pinceles y cambió el fondo, que era dorado, por este gris. Y mejoró.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt_-_Death_and_Life_-_Google_Art_Project.jpg",
+     "licencia": "Dominio público",
+     "museo": "Leopold Museum, Viena",
+     "paradas": [
+      {
+       "x": 0.2,
+       "y": 0.14,
+       "zoom": 3.8,
+       "titulo": "La muerte",
+       "texto": "Una calavera inclinada, con un garrote en las manos. Se le escapa una sonrisa. No tiene prisa, y eso es lo que más fastidia de ella."
+      },
+      {
+       "x": 0.16,
+       "y": 0.6,
+       "zoom": 2.8,
+       "titulo": "La túnica",
+       "texto": "Va vestida de cruces sobre azul y morado. Hay que reconocerle el gusto: de noche, en una fiesta, iría estupenda."
+      },
+      {
+       "x": 0.36,
+       "y": 0.5,
+       "zoom": 2.8,
+       "titulo": "El hueco",
+       "texto": "Entre la muerte y los demás no hay nada, solo gris. Todo el cuadro está en esta distancia. Klimt podía haberla puesto más cerca. Gracias, Gustav."
+      },
+      {
+       "x": 0.485,
+       "y": 0.16,
+       "zoom": 5,
+       "titulo": "La que la ha visto",
+       "texto": "Todos duermen o tienen los ojos cerrados, menos ella. Está despierta, con los ojos como platos y una sonrisa rara. Parece la única que sabe quién ha llegado, y no despierta a nadie."
+      },
+      {
+       "x": 0.69,
+       "y": 0.17,
+       "zoom": 3.8,
+       "titulo": "La madre y el niño",
+       "texto": "Arriba, en lo más alto del montón, un bebé dormido con los mofletes aplastados. El mejor argumento de este lado del cuadro."
+      },
+      {
+       "x": 0.745,
+       "y": 0.26,
+       "zoom": 5,
+       "titulo": "La abuela",
+       "texto": "Entre tanto cuerpo joven, una mujer mayor con un pañuelo azul y la cabeza baja. También cuenta: aquí está la vida entera, no solo la parte bonita."
+      },
+      {
+       "x": 0.75,
+       "y": 0.52,
+       "zoom": 2.6,
+       "titulo": "El abrazo",
+       "texto": "Él la sujeta, ella esconde la cara. No sabemos si la consuela o si se han quedado así, sin más. Es lo más parecido que hay en el cuadro a un escudo."
+      }
+     ]
+    },
+    {
+     "clave": "simbolismo-aparicion",
+     "fichero": "simbolismo/simbolismo-aparicion.jpg",
+     "titulo": "La aparición",
+     "autor": "Gustave Moreau",
+     "anio": "1876",
+     "intro": "Salomé ha bailado para Herodes y ha pedido de premio la cabeza de Juan el Bautista. Y la cabeza se presenta, flotando. En el Salón de 1876 fue una sensación. Es una acuarela de un metro de alto, y no se sabe si la visión es de verdad, si la imagina ella o si la ven todos y disimulan.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau_-_The_Apparition_-_Google_Art_Project.jpg",
+     "licencia": "Dominio público",
+     "museo": "Musée d'Orsay, París",
+     "paradas": [
+      {
+       "x": 0.66,
+       "y": 0.475,
+       "zoom": 2.8,
+       "titulo": "La cabeza",
+       "texto": "Con aureola, con rayos y mirándola fijamente. Ni un reproche, solo esa mirada. Es la peor manera de discutir que existe."
+      },
+      {
+       "x": 0.32,
+       "y": 0.6,
+       "zoom": 2.4,
+       "titulo": "Salomé",
+       "texto": "Lleva encima media joyería y casi nada de tela. Señala a la cabeza con el brazo estirado: puede ser un paso de baile, o puede ser un «yo no he sido»."
+      },
+      {
+       "x": 0.14,
+       "y": 0.55,
+       "zoom": 2.5,
+       "titulo": "Herodes y Herodías",
+       "texto": "En el trono, Herodes; debajo, Herodías, la madre de Salomé, que era quien quería la cabeza. Se comportan como si no pasara nada raro. Son familia."
+      },
+      {
+       "x": 0.46,
+       "y": 0.74,
+       "zoom": 3.6,
+       "titulo": "La música",
+       "texto": "Una mujer con un laúd, sentada al fondo. Le habían dicho que era un cumpleaños, y es verdad: era el de Herodes."
+      },
+      {
+       "x": 0.86,
+       "y": 0.64,
+       "zoom": 2.5,
+       "titulo": "El verdugo",
+       "texto": "Con la cara tapada y la espada apoyada en el suelo. Ha terminado su turno y es el más tranquilo del palacio."
+      },
+      {
+       "x": 0.74,
+       "y": 0.84,
+       "zoom": 4.5,
+       "titulo": "La bandeja",
+       "texto": "En el suelo, la bandeja donde debería estar la cabeza. Solo queda un paño. Es el detalle que más miedo da de todos, y casi nadie baja la vista a verlo."
+      },
+      {
+       "x": 0.14,
+       "y": 0.15,
+       "zoom": 2.6,
+       "titulo": "Las paredes",
+       "texto": "El palacio de Herodes se inspira en la Alhambra de Granada. Juan el Bautista no estuvo nunca en Granada, pero la decoración le habría gustado."
+      }
+     ]
+    },
+    {
+     "clave": "simbolismo-isla",
+     "fichero": "simbolismo/simbolismo-isla.jpg",
+     "titulo": "La isla de los muertos",
+     "autor": "Arnold Böcklin",
+     "anio": "1880",
+     "intro": "Una barca, una figura de blanco y una isla con cipreses adonde nadie tiene prisa por llegar. Böcklin decía que el cuadro debía producir tanto silencio que te sobresaltara que llamaran a la puerta. Gustó tanto que hizo cinco versiones; esta es la primera. Freud tenía una reproducción en la consulta, y Nabokov escribió que la había en todas las casas de Berlín. Qué alegres, los berlineses.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Arnold_B%C3%B6cklin_-_Die_Toteninsel_I_(Basel,_Kunstmuseum).jpg",
+     "licencia": "Dominio público",
+     "museo": "Kunstmuseum Basel, Basilea"
+    },
+    {
+     "clave": "simbolismo-ciclope",
+     "fichero": "simbolismo/simbolismo-ciclope.jpg",
+     "titulo": "El cíclope",
+     "autor": "Odilon Redon",
+     "anio": "hacia 1914",
+     "intro": "Polifemo, el gigante de un solo ojo, está enamorado de la ninfa Galatea. Ella duerme entre flores y él se asoma por detrás del monte, sin atreverse a acercarse. En otros cuadros es un monstruo. Aquí es un tímido enorme, con cara de haber ensayado una frase toda la tarde y no encontrar el momento.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Le_Cyclope.jpeg",
+     "licencia": "Dominio público",
+     "museo": "Kröller-Müller Museum, Otterlo"
+    },
+    {
+     "clave": "simbolismo-pecado",
+     "fichero": "simbolismo/simbolismo-pecado.jpg",
+     "titulo": "El pecado",
+     "autor": "Franz von Stuck",
+     "anio": "1893",
+     "intro": "Mira primero a la mujer, que te mira a ti. Luego mira lo que lleva por bufanda. Es Eva, la serpiente también te está mirando, y parece que las dos se llevan muy bien. Causó sensación en Múnich, y Stuck, que no era tonto, pintó una docena de versiones. Una de ellas la puso en su estudio, en un altar dorado.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Franz_von_Stuck_-_Die_S%C3%BCnde_(1893).jpg",
+     "licencia": "Dominio público",
+     "museo": "Neue Pinakothek, Múnich"
+    },
+    {
+     "clave": "simbolismo-gismonda",
+     "fichero": "simbolismo/simbolismo-gismonda.jpg",
+     "titulo": "Gismonda",
+     "autor": "Alphonse Mucha",
+     "anio": "1894",
+     "intro": "Navidad de 1894. La actriz Sarah Bernhardt necesita un cartel para el 1 de enero y en la imprenta están todos de vacaciones, menos un checo que corregía pruebas. Le toca a él. Entrega esto: más de dos metros de alto, Sarah casi a tamaño natural y vestida de noble bizantina. El día de Año Nuevo París amaneció empapelado, y ella le firmó un contrato de seis años. Moraleja: alguien tiene que quedarse en la oficina.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:24._Alfons_Mucha,_Plak%C3%A1t_Gismonda._Sarah_Bernhardt,_1894,_Um%C4%9Bleckopr%C5%AFmyslov%C3%A9_muzeum_v_Praze.jpg",
+     "licencia": "Dominio público",
+     "museo": "Uměleckoprůmyslové museum, Praga"
+    }
+   ]
   }
  ]
 }

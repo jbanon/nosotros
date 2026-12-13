@@ -7,7 +7,7 @@ el hash; luego, la siguiente sin esperar. Criterios: `decisiones.md` → «Disfr
 2. [x] En la app: **temas** y **miércoles**
 3. [x] Tour **Impresionismo**
 4. [x] Tour **Lo fantástico**
-5. [ ] Tour **Simbolismo y Art Nouveau**
+5. [x] Tour **Simbolismo y Art Nouveau**
 6. [ ] Tour **Postimpresionismo y nabis**
 
 ## Cada tour
