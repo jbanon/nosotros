@@ -1194,6 +1194,247 @@
      "museo": "The Metropolitan Museum of Art, Nueva York"
     }
    ]
+  },
+  {
+   "clave": "norte",
+   "artista": "Luz del Norte",
+   "titulo": "Donde la luz es un acontecimiento",
+   "fechas": "Hacia 1890 – 1915",
+   "entradilla": "Una hoguera en la playa, un caballo desbocado en la nieve, cuatro genios con resaca y una mujer leyendo junto a la ventana. En el norte la luz sobra en verano y falta en invierno, así que cuando aparece la pintan como quien recibe una visita. Enciende una vela: hoy toca tour general.",
+   "textoFichero": "capitulos/norte.md",
+   "portada": "norte-hogueras",
+   "obras": [
+    {
+     "clave": "norte-hogueras",
+     "fichero": "norte/norte-hogueras.jpg",
+     "titulo": "La hoguera de San Juan en la playa de Skagen",
+     "autor": "Peder Severin Krøyer",
+     "anio": "1906",
+     "intro": "Noche de San Juan en la punta de Dinamarca: todo el pueblo alrededor del fuego, los artistas y la gente importante a la izquierda y los demás a la derecha. Krøyer hizo un primer boceto en 1892 y terminó el cuadro catorce años después. Es una foto de familia con hoguera, luna y un culebrón al fondo.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Midsummer_Eve_bonfire_on_Skagen%27s_beach_-_P.S._Kr%C3%B8yer_-_Google_Cultural_Institute.jpg",
+     "licencia": "Dominio público",
+     "museo": "Skagens Museum, Skagen",
+     "paradas": [
+      {
+       "x": 0.555,
+       "y": 0.25,
+       "zoom": 2.4,
+       "titulo": "El fuego",
+       "texto": "Todo lo que ves está iluminado por esto. El viento tumba las llamas hacia la izquierda y Krøyer las pinta con pegotes de blanco y amarillo. Acércate: de cerca no es fuego, es pintura con mucha prisa."
+      },
+      {
+       "x": 0.073,
+       "y": 0.53,
+       "zoom": 4,
+       "titulo": "Vibeke",
+       "texto": "La niña rubia de blanco, en primera fila y con el sombrero en la mano, es Vibeke, la hija del pintor. Su padre le dio el mejor sitio. Enchufe, sí, pero muy bien iluminado."
+      },
+      {
+       "x": 0.145,
+       "y": 0.42,
+       "zoom": 3.6,
+       "titulo": "Anna Ancher",
+       "texto": "De espaldas, con capa verde, Anna Ancher: pintora excelente y la única del grupo nacida en Skagen. Los demás habían descubierto el sitio. Ella vivía allí."
+      },
+      {
+       "x": 0.265,
+       "y": 0.32,
+       "zoom": 3.8,
+       "titulo": "El poeta",
+       "texto": "Barba blanca, capa hasta los pies y bastón: solo puede ser poeta. Es Holger Drachmann. Al firmarse el cuadro brindó y tiró la copa al suelo, y la copa no se rompió. Krøyer le pidió que se lo pensara dos veces antes de tirar las copas de los demás."
+      },
+      {
+       "x": 0.402,
+       "y": 0.36,
+       "zoom": 4.2,
+       "titulo": "El culebrón",
+       "texto": "Apoyados en una barca, un hombre de oscuro y una mujer de blanco. Ella es Marie, la exmujer de Krøyer. Él, Hugo Alfvén, el compositor por el que lo dejó. Se habían separado el año anterior, y Krøyer los pintó igualmente, del brazo, con el humo yendo hacia ellos."
+      },
+      {
+       "x": 0.9,
+       "y": 0.36,
+       "zoom": 3.8,
+       "titulo": "El otro pintor",
+       "texto": "El del sombrero blanco es Laurits Tuxen, también pintor, dibujando la escena en su cuaderno. A su lado, Frederikke, su mujer, lo mira encantada. Su cuadro existe: sale Krøyer pintando la hoguera."
+      },
+      {
+       "x": 0.883,
+       "y": 0.085,
+       "zoom": 4.5,
+       "titulo": "La luna",
+       "texto": "Y arriba, sin pedir nada, la luna, con su caminito de luz en el mar. A Krøyer el cielo le parecía demasiado oscuro. A nosotros nos parece una noche de verano."
+      }
+     ]
+    },
+    {
+     "clave": "norte-simposio",
+     "fichero": "norte/norte-simposio.jpg",
+     "titulo": "Problema (Symposion)",
+     "autor": "Akseli Gallen-Kallela",
+     "anio": "1894",
+     "intro": "Cuatro amigos arreglando el mundo a las tantas, con botellas. Los amigos son lo mejor de la cultura finlandesa, Sibelius incluido. Se reunían en el hotel Kämp de Helsinki y lo llamaban «Symposion», que en griego suena a filosofía. Cuando se expuso otra versión del cuadro, más acabada, media Finlandia vio simplemente a cuatro señores de resaca.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Akseli_Gallen-Kallela_-_Problem_(Symposium).jpg",
+     "licencia": "Dominio público",
+     "museo": "Serlachius, Mänttä (Finlandia)",
+     "paradas": [
+      {
+       "x": 0.065,
+       "y": 0.25,
+       "zoom": 3.4,
+       "titulo": "El autor",
+       "texto": "El de la mirada de villano es el propio Gallen-Kallela, que entonces se llamaba Axel Gallén. Es el único que nos mira. Él mismo dijo que el cuadro era una bomba y que los trozos le caerían encima. Acertó."
+      },
+      {
+       "x": 0.19,
+       "y": 0.5,
+       "zoom": 3.2,
+       "titulo": "El que ya no está",
+       "texto": "Oskar Merikanto, compositor, ha abandonado la conversación. Cabeza hacia atrás, mano en la frente, boca abierta. En todas las reuniones hay uno."
+      },
+      {
+       "x": 0.585,
+       "y": 0.36,
+       "zoom": 3,
+       "titulo": "El director",
+       "texto": "Robert Kajanus, director de orquesta y jefe de la pandilla, se sujeta la cabeza. O está pensando en el futuro del arte finlandés o está calculando la cuenta."
+      },
+      {
+       "x": 0.885,
+       "y": 0.6,
+       "zoom": 3,
+       "titulo": "Sibelius",
+       "texto": "El despeinado es Jean Sibelius, con 28 años. El cuadro le colgó fama de bebedor, y contaba que hasta le costó más que le prestaran dinero. Aun así, siempre recordó aquellas noches con cariño."
+      },
+      {
+       "x": 0.37,
+       "y": 0.77,
+       "zoom": 2.8,
+       "titulo": "La bodega",
+       "texto": "Una botella de pie, otra tumbada y una tercera con su sello rojo: licor benedictino, según cuentan. La tumbada explica bastante bien el resto del cuadro."
+      },
+      {
+       "x": 0.43,
+       "y": 0.09,
+       "zoom": 3.2,
+       "titulo": "La visión",
+       "texto": "Un planeta rosa y, delante, una figura que levanta los brazos. Es la parte simbolista: el alma, el cosmos, el más allá. También es la hora que era."
+      },
+      {
+       "x": 0.1,
+       "y": 0.1,
+       "zoom": 3,
+       "titulo": "El ala",
+       "texto": "Esta ala roja con su ojo verde entra en la escena sin presentarse. En esta primera versión había además una figura de mujer, y el museo cuenta que el pintor cortó con un cuchillo una tira del borde. También cuenta que el lienzo acabó envolviendo un teléfono. Sobrevivió a todo."
+      }
+     ]
+    },
+    {
+     "clave": "norte-caballo",
+     "fichero": "norte/norte-caballo.jpg",
+     "titulo": "Caballo al galope",
+     "autor": "Edvard Munch",
+     "anio": "1910-1912",
+     "intro": "Munch no es solo *El grito*. Después de una temporada malísima y de ocho meses en una clínica, se instaló en Kragerø, en la costa noruega, y volvió a mirar hacia fuera. Aquí, un camino estrecho lleno de nieve y un caballo que viene directo hacia ti. Apártate.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Galloping_Horse_-_Google_Art_Project.jpg",
+     "licencia": "Dominio público",
+     "museo": "Munchmuseet, Oslo",
+     "paradas": [
+      {
+       "x": 0.57,
+       "y": 0.33,
+       "zoom": 2.6,
+       "titulo": "El susto",
+       "texto": "El ojo redondo, las orejas atrás, la crin volando. ¿Está asustado o es que va lanzado? Munch pintaba como nadie el miedo de las personas, y resulta que también el de los caballos."
+      },
+      {
+       "x": 0.335,
+       "y": 0.35,
+       "zoom": 3.8,
+       "titulo": "El conductor",
+       "texto": "De pie, detrás, el hombre que se supone que manda. Es pequeño, azul y casi no tiene cara. Se le nota en la postura que hoy conduce el caballo."
+      },
+      {
+       "x": 0.34,
+       "y": 0.6,
+       "zoom": 3.8,
+       "titulo": "El trineo",
+       "texto": "Del trineo solo se ven dos trozos a un lado. Lo demás lo tapa el caballo. Como en una foto hecha demasiado cerca y demasiado tarde."
+      },
+      {
+       "x": 0.86,
+       "y": 0.46,
+       "zoom": 3,
+       "titulo": "Las del margen",
+       "texto": "A la derecha, dos niñas se pegan a la roca para dejar sitio. A una, Munch le pone la cara con cuatro toques rojos. No hacen falta más para entenderla."
+      },
+      {
+       "x": 0.1,
+       "y": 0.38,
+       "zoom": 3,
+       "titulo": "Los que pasaban",
+       "texto": "Al otro lado, dos caminantes se han apartado a tiempo. Tienen la calma de quien ve este caballo todos los martes."
+      },
+      {
+       "x": 0.49,
+       "y": 0.78,
+       "zoom": 2.8,
+       "titulo": "Las patas",
+       "texto": "Las pezuñas llegan casi al borde del cuadro. El cuerpo se encoge hacia atrás y la cabeza se agranda: así consigue que un lienzo quieto se te eche encima."
+      },
+      {
+       "x": 0.57,
+       "y": 0.19,
+       "zoom": 4.5,
+       "titulo": "La casa roja",
+       "texto": "Arriba del todo, una casita roja con el tejado nevado. Ahí dentro seguro que hace calor. Es lo único del cuadro que no tiene prisa."
+      }
+     ]
+    },
+    {
+     "clave": "norte-interior",
+     "fichero": "norte/norte-interior.jpg",
+     "titulo": "Interior, Strandgade 30",
+     "autor": "Vilhelm Hammershøi",
+     "anio": "1900",
+     "intro": "Ida lee junto a la ventana de su casa de Copenhague y el sol dibuja los cristales en el suelo. No pasa nada más, y no hace falta. Le preguntaron una vez por qué usaba tan pocos colores y contestó que, francamente, no lo sabía. En 2019 este cuadro de 52 por 45 centímetros se vendió por 31,5 millones de coronas, récord de una subasta en Dinamarca. El silencio cotiza.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Vilhelm_Hammersh%C3%B8i,_Interi%C3%B8r_fra_Strandgade_30,_1900.jpg",
+     "licencia": "Dominio público",
+     "museo": "Colección particular"
+    },
+    {
+     "clave": "norte-keitele",
+     "fichero": "norte/norte-keitele.jpg",
+     "titulo": "El lago Keitele",
+     "autor": "Akseli Gallen-Kallela",
+     "anio": "1905",
+     "intro": "Finlandia en estado puro: un lago, una isla y nadie. Esas bandas grises en zigzag las hace el viento al cruzarse con las corrientes, pero un finlandés ve otra cosa: la estela de la barca de Väinämöinen, el héroe cantor de la *Kalevala*, que acaba de pasar. Pintó cuatro versiones. Abajo a la izquierda aún firma como Axel Gallén.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Akseli_Gallen-Kallela_-_Lake_Keitele,_1905.JPG",
+     "licencia": "Dominio público",
+     "museo": "The National Gallery, Londres"
+    },
+    {
+     "clave": "norte-baile",
+     "fichero": "norte/norte-baile.jpg",
+     "titulo": "Baile de San Juan",
+     "autor": "Anders Zorn",
+     "anio": "1897",
+     "intro": "Son las tantas, es de día y aquí no se acuesta nadie. En Morkarlby, al lado del pueblo de Zorn, se baila en el patio hasta que sale el sol: mira cómo ya se enciende en las ventanas de la casa roja. Zorn regalaba el mayo que se ve al fondo y consideraba su «deber solemne» estar presente cuando lo vestían. Hay deberes peores.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Anders_Zorn_-_Midsummer_Dance_-_Google_Art_Project.jpg",
+     "licencia": "Dominio público",
+     "museo": "Nationalmuseum, Estocolmo"
+    },
+    {
+     "clave": "norte-cisne",
+     "fichero": "norte/norte-cisne.jpg",
+     "titulo": "El cisne, n.º 17",
+     "autor": "Hilma af Klint",
+     "anio": "1915",
+     "intro": "Sí, es un cisne. La serie empieza con dos, uno blanco y otro negro, que se van encontrando cuadro a cuadro hasta llegar a esto: un círculo partido por la mitad, con dos mundos que encajan. Hilma sabía pintar flores y paisajes impecables, pero también asistía a sesiones de espiritismo con cuatro amigas, y de ahí salió una de las primeras pintoras abstractas. Dos mitades distintas, un solo círculo: no está mal visto.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint,_1915,_Svanen,_No._17.jpg",
+     "licencia": "Dominio público",
+     "museo": "Fundación Hilma af Klint, Estocolmo"
+    }
+   ]
   }
  ]
 }

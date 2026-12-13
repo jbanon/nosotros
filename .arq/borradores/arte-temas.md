@@ -3,7 +3,7 @@
 Todo lo hace Opus, **una tarea cada vez y en este orden**. Al acabar cada una: commit, push y aviso a Nosotros-Arq con
 el hash; luego, la siguiente sin esperar. Criterios: `decisiones.md` → «Disfruta la vista (arte)» y «Arte por temas».
 
-1. [ ] Tour **Luz del Norte** (adelantado por las fechas: nieve, noches largas, velas)
+1. [x] Tour **Luz del Norte** (adelantado por las fechas: nieve, noches largas, velas)
 2. [ ] En la app: **temas** y **miércoles**
 3. [ ] Tour **Impresionismo**
 4. [ ] Tour **Lo fantástico**

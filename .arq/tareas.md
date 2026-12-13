@@ -28,7 +28,7 @@
   - Entidad Tema, con el capítulo de tipo "tour general" o "autor".
   - Calendario: capítulos los domingos, alternando temas; obras sueltas los miércoles.
   - Álbum agrupado por tema.
-  - Contenido, empezando por los tours generales. Hecho: Japón (falta pasar las imágenes al servidor e importarlas).
+  - Contenido, empezando por los tours generales. Hechos: Japón y Luz del Norte (falta pasar las imágenes de `japon/` y `norte/` al servidor e importarlas).
   - Fuentes de imágenes: Javier mira mucho WikiArt; también valen Met Open Access y Commons (comprobar la licencia).
 - **Arte en producción:** copiar `App_Data/entrada/arte/` (12 jpg, ~52 MB) al servidor en
   `/opt/love/App_Data/entrada/arte/` y pulsar Importar en Admin → Disfruta la vista antes del domingo 15/11.
@@ -260,3 +260,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-08 | Puzzle: el de la casa (126 piezas compartidas que se ganan jugando, máx. 5/día) y rápidos de 16/36/64 con récord; premio Briska Socorrista (Briskas especiales) | beb83d7 |
 | 2026-12-09 | Murdokus «Casos de película y de cuento»: 10 casos 4×4 de nivel medio-difícil (Vengadores, Potter, Crepúsculo, Anillos, Piratas, Sherlock, Alicia, Caperucita, Ricitos, Cenicienta), escalera propia y comprobados con `tools/murdokus` | — |
 | 2026-12-10 | «¿Tú qué harías?» en oscuro cuando el móvil está en oscuro (viñeta nocturna; colores fijos de `marrones.css` pasados a variables, incluidos velo y cartas) | — |
+| 2026-12-13 | Arte: tour general Luz del Norte (3 paseos: hoguera de San Juan de Krøyer, Problema de Gallen-Kallela, Caballo al galope de Munch; 4 reseñas: Hammershøi, Keitele, Zorn, Hilma af Klint). Imágenes en `App_Data/entrada/arte/norte/` (Commons, dominio público) | — |
