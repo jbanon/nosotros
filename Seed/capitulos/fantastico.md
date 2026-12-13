@@ -5,7 +5,7 @@ Esto no es un movimiento. Nadie se reunió en un café a fundar lo fantástico, 
 ## La familia
 
 ### El Bosco, el abuelo
-Holandés, de hacia 1450, y pintor de mucho éxito en vida. Llenó sus cuadros de bichos con embudos, pájaros con patines y pecadores con muy mala suerte. No sabemos casi nada de él, ni hay prueba de que tomara nada raro; lo más probable es que avisara de los pecados. Lo que pasa es que los pintaba tan bien que **dan ganas de mirarlos todos**. Su *Jardín* ya lo has visto aquí.
+Holandés, de hacia 1450, y pintor de mucho éxito en vida. Llenó sus cuadros de bichos con embudos, pájaros con patines y pecadores con muy mala suerte. No sabemos casi nada de él, ni hay prueba de que tomara nada raro; lo más probable es que avisara de los pecados. Lo que pasa es que los pintaba tan bien que **dan ganas de mirarlos todos**. Su *Jardín de las delicias* va aparte, con recorrido propio.
 
 ### Bruegel, el que se ríe
 Nace cuando el Bosco ya ha muerto y aprende de él, pero sus monstruos llevan delantal. Le interesa la gente: la que come, la que baila y, sobre todo, la que hace tonterías con toda la seriedad del mundo.
