@@ -324,7 +324,8 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   (un domingo de uno, el siguiente de otro) y se van completando poco a poco.
 - Temas elegidos (todos de dominio público; 2026-11-15 Javier pidió cambiar holandeses, españoles y
   Renacimiento por algo más llamativo y exótico, con Japón):
-  1. **Postimpresionismo y nabis**: Vallotton (ya hecho), Bonnard, Vuillard, Gauguin, Van Gogh, Cézanne.
+  1. **Postimpresionismo y nabis**: Vallotton (ya hecho), Vuillard, Gauguin, Van Gogh, Cézanne.
+     Bonnard, fuera por derechos hasta el 1-1-2028 (murió en enero de 1947); se propone Toulouse-Lautrec en su lugar.
   2. **Impresionismo**: Monet, Renoir, Degas, Berthe Morisot, Pissarro, Caillebotte.
   3. **Japón: del oro al grabado** (2026-11-15, Javier quiere lo más vistoso y no solo ukiyo-e): Hokusai,
      Rimpa (Ogata Kōrin y Sōtatsu: biombos de oro, *Lirios*, *Dioses del viento y del trueno*), Kuniyoshi,
@@ -340,7 +341,7 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Orden de los domingos (vueltas: un capítulo de cada tema; primero los tours generales):
   1. Tours: Japón · Luz del Norte (adelantado el 2026-12-13, por las fechas) · Impresionismo · Lo fantástico · Simbolismo · Nabis.
   2. Hokusai · Monet · El Bosco · Munch · Klimt · Van Gogh.
-  3. Rimpa (Kōrin) · Degas · Arcimboldo · Hammershøi · Mucha · Bonnard.
+  3. Rimpa (Kōrin) · Degas · Arcimboldo · Hammershøi · Mucha · Toulouse-Lautrec (propuesto, en lugar de Bonnard).
   4. Kuniyoshi · Morisot · Bruegel · Gallen-Kallela · Redon · Gauguin.
   5. Jakuchū · Renoir · Füssli · Hilma af Klint · Böcklin · Vuillard.
   6. Hiroshige · Caillebotte · Blake · Krøyer · Moreau · Cézanne.
