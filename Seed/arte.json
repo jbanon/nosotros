@@ -1467,6 +1467,249 @@
      "museo": "Fundación Hilma af Klint, Estocolmo"
     }
    ]
+  },
+  {
+   "clave": "impresionismo",
+   "tema": "impresionismo",
+   "tipo": "tour",
+   "artista": "Impresionismo",
+   "titulo": "Pintar deprisa antes de que se vaya la luz",
+   "fechas": "París, 1874 – 1886",
+   "entradilla": "Les dijeron que no sabían pintar, que aquello estaba sin terminar y que un papel pintado tenía más mérito. Ellos se fueron a comer al río. Un puerto con niebla, una sobremesa larguísima, unas bailarinas agotadas y una urraca en la nieve: hoy, el tour general de los que cambiaron la pintura por no quedarse en casa.",
+   "textoFichero": "capitulos/impresionismo.md",
+   "portada": "impresionismo-remeros",
+   "obras": [
+    {
+     "clave": "impresionismo-sol",
+     "fichero": "impresionismo/impresionismo-sol.jpg",
+     "titulo": "Impresión, sol naciente",
+     "autor": "Claude Monet",
+     "anio": "1872",
+     "intro": "El cuadro que dio nombre a todo. Es el puerto de Le Havre, la ciudad donde creció Monet, visto desde la ventana de un hotel. Cuando le pidieron un título para el catálogo, pensó que aquello no podía pasar por una vista de Le Havre y dijo: «Ponga *Impresión*». Y así, sin darle más vueltas, bautizó un siglo.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Monet_-_Impression,_Sunrise.jpg",
+     "licencia": "Dominio público",
+     "museo": "Musée Marmottan Monet, París",
+     "paradas": [
+      {
+       "x": 0.609,
+       "y": 0.31,
+       "zoom": 4.2,
+       "titulo": "El sol",
+       "texto": "Parece lo más brillante del cuadro y no lo es: si lo pasas a blanco y negro, el sol casi desaparece, porque tiene la misma claridad que el cielo. Brilla solo porque es naranja sobre gris azulado. Es un truco, y funciona desde hace siglo y medio."
+      },
+      {
+       "x": 0.607,
+       "y": 0.67,
+       "zoom": 3,
+       "titulo": "El reflejo",
+       "texto": "El sol en el agua son unos cuantos brochazos naranjas, uno debajo de otro. Puedes contarlos. Y, sin embargo, el agua se mueve."
+      },
+      {
+       "x": 0.478,
+       "y": 0.72,
+       "zoom": 4,
+       "titulo": "La barca",
+       "texto": "Dos figuras en una barca, hechas con cuatro manchas oscuras. No sabemos quiénes son ni adónde van. Madrugadores, eso seguro."
+      },
+      {
+       "x": 0.25,
+       "y": 0.32,
+       "zoom": 2.8,
+       "titulo": "El humo",
+       "texto": "Al fondo no hay un paisaje romántico: hay chimeneas, mástiles y humo. Es un puerto trabajando. A Monet le parecía tan bonito como un bosque."
+      },
+      {
+       "x": 0.72,
+       "y": 0.41,
+       "zoom": 3.4,
+       "titulo": "Las grúas",
+       "texto": "Estas rayas sueltas son el puerto, a medio salir de la niebla. El crítico que vio un papel pintado sin terminar estaba mirando justo esto."
+      },
+      {
+       "x": 0.145,
+       "y": 0.94,
+       "zoom": 4.2,
+       "titulo": "La firma y la fecha",
+       "texto": "«Claude Monet, 72». Un astrónomo estudió el sol, la marea y el tiempo que hizo, y propuso un momento exacto: 13 de noviembre de 1872, hacia las 7:35 de la mañana. Es lo más probable, no una certeza. Pero qué ganas de creérselo."
+      }
+     ]
+    },
+    {
+     "clave": "impresionismo-remeros",
+     "fichero": "impresionismo/impresionismo-remeros.jpg",
+     "titulo": "El almuerzo de los remeros",
+     "autor": "Pierre-Auguste Renoir",
+     "anio": "1880-1881",
+     "intro": "La sobremesa perfecta: un balcón sobre el Sena, en el restaurante Fournaise de Chatou, y todos los amigos de Renoir hablando a la vez. Ya han comido, nadie tiene prisa y nadie ha pedido la cuenta. En 1923 un coleccionista americano pagó por él 125.000 dólares, después de diez años detrás del cuadro.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg",
+     "licencia": "Dominio público",
+     "museo": "The Phillips Collection, Washington",
+     "paradas": [
+      {
+       "x": 0.23,
+       "y": 0.56,
+       "zoom": 3,
+       "titulo": "Aline y el perro",
+       "texto": "La del sombrero con flores que le pone morritos al perro es Aline Charigot, costurera. Renoir había pintado ahí a otra modelo, se enfadó con ella y puso a Aline. Años después se casaron. El perro no opinó, pero se le ve conforme."
+      },
+      {
+       "x": 0.14,
+       "y": 0.22,
+       "zoom": 3,
+       "titulo": "El del restaurante",
+       "texto": "Con brazos de remar y sombrero de paja, Alphonse Fournaise, el hijo de los dueños. Se encargaba de alquilar las barcas. Lleva toda la comida apoyado ahí, vigilando que nadie se vaya sin pagar."
+      },
+      {
+       "x": 0.395,
+       "y": 0.3,
+       "zoom": 3.3,
+       "titulo": "Alphonsine",
+       "texto": "Su hermana, apoyada en la barandilla. Fíjate en la barandilla: parte el cuadro en dos, a un lado casi nadie y al otro todo el barullo. Ella está justo en la frontera, la más lista de la mesa."
+      },
+      {
+       "x": 0.63,
+       "y": 0.33,
+       "zoom": 3.8,
+       "titulo": "La que bebe",
+       "texto": "En pleno centro, la actriz Ellen Andrée apurando la copa. Nadie brinda, nadie posa. Es ese momento de la comida en el que cada uno está a lo suyo y todos están juntos."
+      },
+      {
+       "x": 0.685,
+       "y": 0.16,
+       "zoom": 4,
+       "titulo": "El de la chistera",
+       "texto": "¿Quién va a comer al río con chistera? Charles Ephrussi, coleccionista e historiador del arte. Todos tenemos un amigo que no entendió el código de vestimenta."
+      },
+      {
+       "x": 0.93,
+       "y": 0.18,
+       "zoom": 4,
+       "titulo": "La que no quiere oír",
+       "texto": "Arriba a la derecha, la actriz Jeanne Samary se lleva las manos enguantadas a las orejas mientras dos amigos de Renoir le dicen cosas. No sabemos qué cosas. Por los guantes, se pueden imaginar."
+      },
+      {
+       "x": 0.83,
+       "y": 0.55,
+       "zoom": 2.6,
+       "titulo": "Caillebotte",
+       "texto": "Sentado al revés en la silla, Gustave Caillebotte: pintor, remero de verdad y el amigo que pagaba las facturas del grupo. Lo tienes también en este capítulo, como autor. Aquí viene solo a comer."
+      },
+      {
+       "x": 0.46,
+       "y": 0.74,
+       "zoom": 2.6,
+       "titulo": "La mesa",
+       "texto": "Uvas, copas a medias, servilletas arrugadas. Renoir empezó pintando porcelana y se le nota: es una de las mejores sobremesas de la historia, y nadie ha recogido un plato."
+      }
+     ]
+    },
+    {
+     "clave": "impresionismo-danza",
+     "fichero": "impresionismo/impresionismo-danza.jpg",
+     "titulo": "La clase de danza",
+     "autor": "Edgar Degas",
+     "anio": "1873-1876",
+     "intro": "Nada de tutús volando ni de aplausos: el final de una clase, cuando ya nadie puede más. Degas no pinta el espectáculo, pinta lo que cuesta. Las bailarinas se estiran, se rascan, bostezan. Solo una sigue trabajando, y el maestro la mira a ella.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_The_Ballet_Class_-_Google_Art_Project.jpg",
+     "licencia": "Dominio público",
+     "museo": "Musée d'Orsay, París",
+     "paradas": [
+      {
+       "x": 0.75,
+       "y": 0.5,
+       "zoom": 2.6,
+       "titulo": "El maestro",
+       "texto": "El señor del bastón es Jules Perrot, que había sido una estrella de la danza. Degas pintó primero a otro profesor y luego lo tapó para poner a este. El bastón sirve para marcar el compás y, de paso, para imponer."
+      },
+      {
+       "x": 0.54,
+       "y": 0.47,
+       "zoom": 3.4,
+       "titulo": "La que trabaja",
+       "texto": "En el hueco de la puerta, una bailarina sigue con su ejercicio. Es la única. Todas hemos conocido a una así, y todas la hemos admirado y un poco odiado."
+      },
+      {
+       "x": 0.19,
+       "y": 0.36,
+       "zoom": 3,
+       "titulo": "La del piano",
+       "texto": "Sentada encima del piano, con la barbilla al techo, esta se rasca la espalda sin ningún disimulo. Degas vio mil veces este gesto y le pareció más interesante que un salto."
+      },
+      {
+       "x": 0.34,
+       "y": 0.56,
+       "zoom": 2.2,
+       "titulo": "La del lazo verde",
+       "texto": "De espaldas, en primer plano, flor roja en el pelo y lazo verde. No le vemos la cara y da igual: se le nota en los brazos en jarras que lleva dos horas de pie."
+      },
+      {
+       "x": 0.425,
+       "y": 0.89,
+       "zoom": 4.8,
+       "titulo": "El perrito",
+       "texto": "Entre las piernas de las bailarinas asoma un perro diminuto y peludo. Nadie sabe qué pinta en una clase de danza. Es lo mejor del cuadro y que nadie me lo discuta."
+      },
+      {
+       "x": 0.075,
+       "y": 0.91,
+       "zoom": 3.8,
+       "titulo": "La regadera",
+       "texto": "No es para las plantas: se mojaba el suelo de madera para que no levantara polvo. Y mira bien abajo: Degas ha firmado ahí, en la regadera."
+      },
+      {
+       "x": 0.95,
+       "y": 0.31,
+       "zoom": 4.2,
+       "titulo": "Las madres",
+       "texto": "Al fondo, las madres de las niñas, esperando a que acabe la clase. Llevan ahí desde 1873. Hay cosas que no han cambiado nada."
+      }
+     ]
+    },
+    {
+     "clave": "impresionismo-verano",
+     "fichero": "impresionismo/impresionismo-verano.jpg",
+     "titulo": "Día de verano",
+     "autor": "Berthe Morisot",
+     "anio": "hacia 1879",
+     "intro": "Dos mujeres en una barca del Bois de Boulogne. Eran modelos, no amigas, pero da gusto verlas. Mira los patos: cuatro pinceladas con prisa y ya nadan. En 1956, dos estudiantes irlandeses se lo llevaron de la Tate, donde estaba expuesto, para reclamar que volviera a Dublín. Apareció después en la embajada de Irlanda, dejado por alguien que no dio su nombre. Morisot habría pedido, como mínimo, que no lo mojaran.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Berthe_Morisot_-_Jour_d%27%C3%A9t%C3%A9,_1879.jpg",
+     "licencia": "Dominio público",
+     "museo": "The National Gallery, Londres"
+    },
+    {
+     "clave": "impresionismo-noche",
+     "fichero": "impresionismo/impresionismo-noche.jpg",
+     "titulo": "El bulevar Montmartre de noche",
+     "autor": "Camille Pissarro",
+     "anio": "1897",
+     "intro": "Con 66 años, Pissarro alquiló una habitación de hotel con vistas y pintó el mismo bulevar catorce veces: con sol, con niebla, en carnaval. Esta es la única de noche. Ha llovido, las farolas se deshacen en el suelo y los coches de caballos hacen cola junto a la acera. Entrecierra los ojos y se enciende.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro,_The_Boulevard_Montmartre_at_Night,_1897.jpg",
+     "licencia": "Dominio público",
+     "museo": "The National Gallery, Londres"
+    },
+    {
+     "clave": "impresionismo-cepillo",
+     "fichero": "impresionismo/impresionismo-cepillo.jpg",
+     "titulo": "Los acuchilladores de parqué",
+     "autor": "Gustave Caillebotte",
+     "anio": "1875",
+     "intro": "Tres hombres lijando un suelo y una botella de vino esperando su turno. El Salón lo rechazó: que salieran campesinos, pase, pero obreros sin camisa en un piso de París les pareció vulgar. Caillebotte se fue a exponer con los impresionistas. Hoy casi nadie recuerda los cuadros que sí entraron aquel año, y este suelo brilla como el primer día.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_The_Floor_Planers_-_Google_Art_Project.jpg",
+     "licencia": "Dominio público",
+     "museo": "Musée d'Orsay, París"
+    },
+    {
+     "clave": "impresionismo-urraca",
+     "fichero": "impresionismo/impresionismo-urraca.jpg",
+     "titulo": "La urraca",
+     "autor": "Claude Monet",
+     "anio": "1868-1869",
+     "intro": "Una cerca, una casa nevada y una urraca que se ha quedado con el mejor asiento. Monet lo pintó un invierno en Étretat, en Normandía, y lo importante no es el pájaro: son las sombras, que son azules. Hoy nos parece normal. En 1869, el jurado del Salón lo rechazó. La urraca, como se ve, ni se inmutó.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_The_Magpie_-_Google_Art_Project.jpg",
+     "licencia": "Dominio público",
+     "museo": "Musée d'Orsay, París"
+    }
+   ]
   }
  ]
 }
