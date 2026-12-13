@@ -38,7 +38,8 @@ cerrados con Javi: mandan) y `.arq/tareas.md` (hilos abiertos). `DISEÑO.md`, so
 - Commits en castellano, descriptivos, con las líneas `Co-Authored-By` y `Claude-Session` que indique vuestro entorno.
 - **Nunca `pkill` ni `pgrep -f`**. Para parar vuestro servidor, matad el PID de **vuestro** puerto (abajo). No toquéis los
   puertos de los demás.
-- Respuestas a Javi **cortas y esquemáticas**, en castellano. Nada de capturas ni auditorías visuales propias: Javi
+- Respuestas a Javi **cortas y esquemáticas**, en castellano: solo el esquema final o lo que él tenga que hacer. Nada
+  verboso ni narrar el proceso (Javi, 2026-12-13). Nada de capturas ni auditorías visuales propias: Javi
   prueba lo visual en el móvil. Decid qué habéis probado y qué no.
 - Subagentes, solo si Javi los pide.
 - **No inventéis personas ni mascotas.** La familia está en `decisiones.md` (Javi, Raquel, Naia, Marcos, Elsa, Miranda,
