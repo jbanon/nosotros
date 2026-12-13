@@ -336,7 +336,7 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   6. **Luz del Norte** (en lugar de Romanticismo, 2026-11-15): Munch, Hammershøi, Hilma af Klint,
      Gallen-Kallela, Krøyer, Zorn (DP en España: muertos antes de 1945).
 - Orden de los domingos (vueltas: un capítulo de cada tema; primero los tours generales):
-  1. Tours: Japón · Impresionismo · Lo fantástico · Luz del Norte (cae en diciembre) · Simbolismo · Nabis.
+  1. Tours: Japón · Luz del Norte (adelantado el 2026-12-13, por las fechas) · Impresionismo · Lo fantástico · Simbolismo · Nabis.
   2. Hokusai · Monet · El Bosco · Munch · Klimt · Van Gogh.
   3. Rimpa (Kōrin) · Degas · Arcimboldo · Hammershøi · Mucha · Bonnard.
   4. Kuniyoshi · Morisot · Bruegel · Gallen-Kallela · Redon · Gauguin.

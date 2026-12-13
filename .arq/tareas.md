@@ -21,7 +21,7 @@
 - Riesgos apuntados por la revisión (sin tocar, poco probables): mensajes de la Fiesta con tipos raros dan 500; `Marcas.Importar` sin acotar; dos tiradas del dado a la vez; invitados comparten crucigrama.
 - **La Gran Fiesta de Briska**: fases 1-5 hechas. Queda la fase 6 opcional (modo tele, preguntas propias en Admin) de `.arq/borradores/fiesta.md`. Pendiente probarla en móviles reales con duelos y Disney.
 - Inventar un juego nuevo para la casilla del día 13 del adviento (el Arkanoid ya está abierto en Juegos desde el 21-11).
-- **Arte por temas: trabajarlo la semana del 16 de noviembre de 2026** (Javier). El plan y el orden están en
+- **Arte por temas: encargado a Nosotros-Opus el 2026-12-13**, tarea a tarea, en `.arq/borradores/arte-temas.md`. El plan está en
   decisiones → "Arte por temas". Falta implementar:
   - Entidad Tema, con el capítulo de tipo "tour general" o "autor".
   - Calendario: capítulos los domingos, alternando temas; obras sueltas los miércoles.
