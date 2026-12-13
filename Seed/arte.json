@@ -1710,6 +1710,249 @@
      "museo": "Musée d'Orsay, París"
     }
    ]
+  },
+  {
+   "clave": "fantastico",
+   "tema": "fantastico",
+   "tipo": "tour",
+   "artista": "Lo fantástico",
+   "titulo": "Gente rara con muy buena mano",
+   "fechas": "De El Bosco a Blake, 1490 – 1820",
+   "entradilla": "Un emperador con nariz de pera, un pueblo entero haciendo refranes, un demonio sentado donde no debe y una pulga que posa para un retrato. Hoy, el tour general de los pintores que miraban el mundo y veían otra cosa. Se recomienda no cenar mucho.",
+   "textoFichero": "capitulos/fantastico.md",
+   "portada": "fantastico-vertumno",
+   "obras": [
+    {
+     "clave": "fantastico-proverbios",
+     "fichero": "fantastico/fantastico-proverbios.jpg",
+     "titulo": "Los proverbios flamencos",
+     "autor": "Pieter Bruegel el Viejo",
+     "anio": "1559",
+     "intro": "Un pueblo entero haciendo tonterías, y cada tontería es un refrán pintado al pie de la letra. Los expertos han identificado más de cien; algunos se han perdido con el idioma y ya nadie sabe qué significan. Bruegel no explica ninguno. Es como un grupo de WhatsApp familiar de 1559.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Pieter_Brueghel_the_Elder_-_The_Dutch_Proverbs_-_Google_Art_Project.jpg",
+     "licencia": "Dominio público",
+     "museo": "Gemäldegalerie, Berlín",
+     "paradas": [
+      {
+       "x": 0.464,
+       "y": 0.75,
+       "zoom": 4.5,
+       "titulo": "La capa azul",
+       "texto": "En el centro, una mujer de rojo le pone una capa azul a su marido. Parece un detalle cariñoso. En la Flandes de entonces significaba que lo estaba engañando. El cuadro se llamó también así, *La capa azul*, y él sigue sin enterarse."
+      },
+      {
+       "x": 0.165,
+       "y": 0.85,
+       "zoom": 5,
+       "titulo": "Contra la pared",
+       "texto": "Este se da cabezazos contra un muro de ladrillo. El refrán lo seguimos usando casi igual, casi quinientos años después. El muro también sigue ahí."
+      },
+      {
+       "x": 0.253,
+       "y": 0.68,
+       "zoom": 6,
+       "titulo": "El cascabel al gato",
+       "texto": "Un soldado con armadura completa le pone el cascabel al gato. Aquí también decimos que alguien tendrá que hacerlo. Él, por lo menos, ha venido equipado."
+      },
+      {
+       "x": 0.605,
+       "y": 0.78,
+       "zoom": 4.8,
+       "titulo": "Rosas a los cerdos",
+       "texto": "Nosotros les echamos margaritas; en Flandes, rosas. El resultado es el mismo: los cerdos, encantados, y las flores, desperdiciadas."
+      },
+      {
+       "x": 0.525,
+       "y": 0.88,
+       "zoom": 4.8,
+       "titulo": "El pozo del ternero",
+       "texto": "Está tapando el pozo con muchísimo interés. El ternero ya se ha ahogado: se le ve dentro. Es el refrán de todas las reuniones que empiezan con «a partir de ahora»."
+      },
+      {
+       "x": 0.48,
+       "y": 0.55,
+       "zoom": 6.5,
+       "titulo": "Confesarse con el diablo",
+       "texto": "Bajo el templete, uno se arrodilla a contarle sus secretos al diablo. Quería decir confiar en tu enemigo. El diablo, hay que reconocerlo, escucha muy bien."
+      },
+      {
+       "x": 0.9,
+       "y": 0.435,
+       "zoom": 6,
+       "titulo": "La anguila por la cola",
+       "texto": "Agarrar una anguila por la cola: meterse en algo dificilísimo. Mírale la postura. Ya se ha dado cuenta."
+      },
+      {
+       "x": 0.812,
+       "y": 0.915,
+       "zoom": 5.5,
+       "titulo": "Las gachas",
+       "texto": "Se le han caído las gachas y las está recogiendo del suelo. La moraleja es que no se pueden recoger todas. La cara es de saberlo perfectamente."
+      },
+      {
+       "x": 0.186,
+       "y": 0.11,
+       "zoom": 4.6,
+       "titulo": "El tejado de tartas",
+       "texto": "Un tejado cubierto de tartas: vivir en la abundancia. De los cien refranes del cuadro, es el único que apetece."
+      }
+     ]
+    },
+    {
+     "clave": "fantastico-vertumno",
+     "fichero": "fantastico/fantastico-vertumno.jpg",
+     "titulo": "Vertumno",
+     "autor": "Giuseppe Arcimboldo",
+     "anio": "1591",
+     "intro": "Este señor es Rodolfo II, emperador del Sacro Imperio. Otro habría mandado encarcelar al pintor; él aceptó el cuadro, porque la broma llevaba dentro un halago enorme: lo retrata como Vertumno, el dios romano de las estaciones, con frutas de todo el año a la vez. El ejército sueco se lo llevó al saquear Praga, y en Suecia sigue.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Giuseppe_Arcimboldo_-_Rudolf_II_of_Habsburg_as_Vertumnus_-_Google_Art_Project.jpg",
+     "licencia": "Dominio público",
+     "museo": "Skoklosters slott, Suecia",
+     "paradas": [
+      {
+       "x": 0.449,
+       "y": 0.305,
+       "zoom": 4,
+       "titulo": "La nariz",
+       "texto": "Una pera. A los lados, dos mofletes colorados de fruta madura. Cualquiera que haya tenido un tío con esa nariz lo reconoce al momento."
+      },
+      {
+       "x": 0.47,
+       "y": 0.25,
+       "zoom": 4,
+       "titulo": "Los ojos",
+       "texto": "Los párpados son vainas de guisante y las cejas, espigas. Tápate la mitad de abajo del cuadro y verás que, encima, tiene cara de pocos amigos."
+      },
+      {
+       "x": 0.45,
+       "y": 0.43,
+       "zoom": 4,
+       "titulo": "La boca",
+       "texto": "Dos cerezas por labios, bigote vegetal y, en la barbilla, un erizo de castaña. Dar un beso a un emperador nunca fue tan arriesgado."
+      },
+      {
+       "x": 0.72,
+       "y": 0.29,
+       "zoom": 3.2,
+       "titulo": "La oreja",
+       "texto": "Una mazorca de maíz, que venía de América y era entonces un lujo raro. No es casualidad: tener maíz en la oreja era presumir de medio mundo."
+      },
+      {
+       "x": 0.68,
+       "y": 0.62,
+       "zoom": 3,
+       "titulo": "Los hombros",
+       "texto": "Cebollas, puerros y una alcachofa a modo de hombrera. Es, literalmente, una menestra con cargo institucional."
+      },
+      {
+       "x": 0.27,
+       "y": 0.65,
+       "zoom": 2.8,
+       "titulo": "La banda de flores",
+       "texto": "Cruzándole el pecho, una banda de flores, como las de las condecoraciones. Lirio, rosas, claveles. En las fotos oficiales de hoy solo falta la coliflor."
+      }
+     ]
+    },
+    {
+     "clave": "fantastico-pesadilla",
+     "fichero": "fantastico/fantastico-pesadilla.jpg",
+     "titulo": "La pesadilla",
+     "autor": "Johann Heinrich Füssli",
+     "anio": "1781",
+     "intro": "Se expuso en Londres en 1782 y la gente salió horrorizada, es decir, encantada. Füssli lo vendió por veinte guineas; el editor que hizo los grabados ganó más de quinientas libras. Desde entonces es la imagen oficial de haber cenado demasiado.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Johann_Heinrich_F%C3%BCssli_-_The_Nightmare_55.5.A-d1-2019-04-15.jpg",
+     "licencia": "Dominio público",
+     "museo": "Detroit Institute of Arts",
+     "paradas": [
+      {
+       "x": 0.66,
+       "y": 0.2,
+       "zoom": 3.4,
+       "titulo": "El que se sienta encima",
+       "texto": "Es un íncubo, un demonio que, según la creencia popular, se sentaba en el pecho de los que dormían y no los dejaba respirar. Y te mira a ti, con la cara de quien ha sido interrumpido."
+      },
+      {
+       "x": 0.265,
+       "y": 0.23,
+       "zoom": 3.4,
+       "titulo": "El caballo",
+       "texto": "Asoma entre las cortinas con los ojos en blanco. Puede ser un juego de palabras: *nightmare*, pesadilla, suena a «yegua de la noche», aunque la palabra viene de otro espíritu, la *mara*. En el primer boceto no estaba. Llegó tarde y se ha llevado todo el protagonismo."
+      },
+      {
+       "x": 0.86,
+       "y": 0.63,
+       "zoom": 3.2,
+       "titulo": "La que duerme",
+       "texto": "La cabeza colgando y el cuello al aire. Dormir boca arriba tenía entonces muy mala fama: se pensaba que traía pesadillas. Aquí, desde luego, no ha ayudado."
+      },
+      {
+       "x": 0.81,
+       "y": 0.9,
+       "zoom": 4,
+       "titulo": "La mano",
+       "texto": "La mano llega casi al suelo, sin fuerza ninguna. Ella es toda luz, y lo demás es oscuridad: es el truco del cuadro, y por eso no puedes dejar de mirarla."
+      },
+      {
+       "x": 0.53,
+       "y": 0.2,
+       "zoom": 2.4,
+       "titulo": "La sombra",
+       "texto": "Fíjate en la cortina roja: hay una sombra con orejas. Es la del demonio. Para ser un sueño, proyecta una sombra preocupantemente real."
+      },
+      {
+       "x": 0.095,
+       "y": 0.63,
+       "zoom": 4,
+       "titulo": "La mesilla",
+       "texto": "Un frasco, un bote y un espejo a oscuras. Una habitación normal, a la moda de su época. Eso es lo que da miedo: que podría ser cualquier dormitorio. El tuyo no, tranquila."
+      }
+     ]
+    },
+    {
+     "clave": "fantastico-nave",
+     "fichero": "fantastico/fantastico-nave.jpg",
+     "titulo": "La nave de los locos",
+     "autor": "El Bosco",
+     "anio": "hacia 1490-1500",
+     "intro": "Una monja y un fraile cantan a gritos delante de una torta que cuelga de un hilo, los demás beben y nadie, absolutamente nadie, lleva el barco. El mástil es un árbol, arriba hay un pollo atado y una lechuza lo mira todo. Es un trozo de un retablo que alguien serró: el resto anda repartido por otros museos. Cinco siglos después, seguimos reconociendo a los pasajeros.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:La_Nef_des_fous_-_J%C3%A9r%C3%B4me_Bosch_-_Mus%C3%A9e_du_Louvre_Peintures_RF_2218.jpg",
+     "licencia": "Dominio público",
+     "museo": "Musée du Louvre, París"
+    },
+    {
+     "clave": "fantastico-bibliotecario",
+     "fichero": "fantastico/fantastico-bibliotecario.jpg",
+     "titulo": "El bibliotecario",
+     "autor": "Giuseppe Arcimboldo (o copia de su época)",
+     "anio": "hacia 1566",
+     "intro": "Un señor hecho de libros, con uno abierto por sombrero y unas cintas por oreja. Se cree que es Wolfgang Lazius, historiador de la corte, y no está claro si era un homenaje o una burla a los que compran libros y no los leen. Un estudio de 2011 concluyó que es una copia antigua y que el original se ha perdido. Seguramente lo tiene alguien a quien se lo prestaron.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Guiseppe_Arcimboldo,_copy%3F,_after%3F_-_The_Librarian_-_Google_Art_Project.jpg",
+     "licencia": "Dominio público",
+     "museo": "Skoklosters slott, Suecia"
+    },
+    {
+     "clave": "fantastico-pulga",
+     "fichero": "fantastico/fantastico-pulga.jpg",
+     "titulo": "El fantasma de una pulga",
+     "autor": "William Blake",
+     "anio": "hacia 1819-1820",
+     "intro": "Una noche, en casa de su amigo Varley, que era astrólogo, a Blake se le apareció el espíritu de una pulga. Pidió papel y la dibujó como quien hace un carné. La pulga, además, le explicó que en las de su especie vivían las almas de los hombres sanguinarios. Lleva un cuenco en la mano, y no es sopa. El cuadro mide unos 21 centímetros: es enorme para ser una pulga.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:William_Blake_-_The_Ghost_of_a_Flea_-_Google_Art_Project.jpg",
+     "licencia": "Dominio público",
+     "museo": "Tate, Londres"
+    },
+    {
+     "clave": "fantastico-dragon",
+     "fichero": "fantastico/fantastico-dragon.jpg",
+     "titulo": "El gran dragón rojo y la mujer vestida de sol",
+     "autor": "William Blake",
+     "anio": "hacia 1805",
+     "intro": "Sale del Apocalipsis: un dragón de siete cabezas y diez cuernos contra una mujer vestida de sol. Blake lo pintó varias veces en acuarela. Una hermana de esta, la de Brooklyn, es la que obsesiona al asesino de *El dragón rojo*, la novela de Hannibal Lecter; tanto, que acaba comiéndosela. Esta de Washington sigue entera. Mírala a ella: no parece nada impresionada.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:William_Blake,_The_Great_Red_Dragon_and_the_Woman_Clothed_with_the_Sun,_c._1805,_NGA_11502.jpg",
+     "licencia": "CC0 (dominio público)",
+     "museo": "National Gallery of Art, Washington"
+    }
+   ]
   }
  ]
 }

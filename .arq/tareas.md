@@ -25,7 +25,7 @@
   guion en `.arq/borradores/borron.md`. Después lo prueba Javier; la fase 2 son los capítulos escritos por el agente.
 - **Arte por temas: encargado a Nosotros-Opus el 2026-12-13**, tarea a tarea, en `.arq/borradores/arte-temas.md`. El plan está en
   decisiones → "Arte por temas". Falta implementar:
-  - Contenido, empezando por los tours generales. Hechos los tours de Japón, Luz del Norte e Impresionismo (falta pasar las imágenes de `japon/`, `norte/` e `impresionismo/` al servidor e importarlas).
+  - Contenido, empezando por los tours generales. Hechos los tours de Japón, Luz del Norte, Impresionismo y Lo fantástico (falta pasar las imágenes de `japon/`, `norte/`, `impresionismo/` y `fantastico/` al servidor e importarlas).
   - Fuentes de imágenes: Javier mira mucho WikiArt; también valen Met Open Access y Commons (comprobar la licencia).
 - **Arte en producción:** copiar `App_Data/entrada/arte/` (12 jpg, ~52 MB) al servidor en
   `/opt/love/App_Data/entrada/arte/` y pulsar Importar en Admin → Disfruta la vista antes del domingo 15/11.
@@ -260,3 +260,4 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-13 | Arte: tour general Luz del Norte (3 paseos: hoguera de San Juan de Krøyer, Problema de Gallen-Kallela, Caballo al galope de Munch; 4 reseñas: Hammershøi, Keitele, Zorn, Hilma af Klint). Imágenes en `App_Data/entrada/arte/norte/` (Commons, dominio público) | — |
 | 2026-12-13 | Arte: temas (tour general o autor) y calendario nuevo, capítulos los domingos y obras sueltas los miércoles; lo publicado queda fijado en su fecha; álbum por temas con las sueltas aparte; tema y tipo en Admin. Migración `TemasArte` (y la de SQLite) | — |
 | 2026-12-13 | Arte: tour general Impresionismo (3 paseos: Impresión, sol naciente; El almuerzo de los remeros; La clase de danza; 4 reseñas: Morisot, Pissarro, Caillebotte y La urraca de Monet). Imágenes en `App_Data/entrada/arte/impresionismo/` (Commons, dominio público) | — |
+| 2026-12-13 | Arte: tour general Lo fantástico (3 paseos: Los proverbios flamencos, Vertumno, La pesadilla; 4 reseñas: La nave de los locos, El bibliotecario y dos de Blake). Imágenes en `App_Data/entrada/arte/fantastico/` (Commons, dominio público) | — |

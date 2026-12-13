@@ -6,7 +6,7 @@ el hash; luego, la siguiente sin esperar. Criterios: `decisiones.md` → «Disfr
 1. [x] Tour **Luz del Norte** (adelantado por las fechas: nieve, noches largas, velas)
 2. [x] En la app: **temas** y **miércoles**
 3. [x] Tour **Impresionismo**
-4. [ ] Tour **Lo fantástico**
+4. [x] Tour **Lo fantástico**
 5. [ ] Tour **Simbolismo y Art Nouveau**
 6. [ ] Tour **Postimpresionismo y nabis**
 
