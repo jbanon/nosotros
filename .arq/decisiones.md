@@ -981,3 +981,12 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Pantalla `/Juegos/Regalo` (caja que se abre, carta firmada por Javi, dado y huecos para las 3 Briskas). Al entrar en la
   app le sale un aviso hasta que la abre. Estado en Config `regalo:tiradas:{id}` = «usadas;ids». Javi la ve en vista previa
   (tira sin guardar).
+
+## El Borrón, juego de ortografía (Javier, 2026-12-13)
+- Que mejoren la ortografía **sin que parezca un juego de ortografía**: aventura en la que lo que escriben pasa, y si lo
+  escriben mal se les dice y lo tienen que escribir bien. Vistoso, divertido y con acertijos.
+- Nivel de salida por edad y luego adaptado a lo que falla cada uno. Sobre todo, las faltas típicas: haber / a ver, ha / a,
+  yendo, hecho / echo…
+- El agente se puede llamar en cualquier momento del juego.
+- Premio: piezas del puzzle de su propia caricatura. Cuenta en los récords y da dado.
+- Detalle en `.arq/borradores/borron.md`.
