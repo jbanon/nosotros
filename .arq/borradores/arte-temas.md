@@ -8,7 +8,7 @@ el hash; luego, la siguiente sin esperar. Criterios: `decisiones.md` → «Disfr
 3. [x] Tour **Impresionismo**
 4. [x] Tour **Lo fantástico**
 5. [x] Tour **Simbolismo y Art Nouveau**
-6. [ ] Tour **Postimpresionismo y nabis**
+6. [x] Tour **Postimpresionismo y nabis**
 
 ## Cada tour
 - Modelo: el de Japón (`Seed/capitulos/japon.md` y su entrada en `Seed/arte.json`; commit 5db4c10). Mismo formato,

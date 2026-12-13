@@ -2189,6 +2189,242 @@
      "museo": "Uměleckoprůmyslové museum, Praga"
     }
    ]
+  },
+  {
+   "clave": "nabis",
+   "tema": "nabis",
+   "tipo": "tour",
+   "artista": "Postimpresionismo y nabis",
+   "titulo": "Si lo ves amarillo, píntalo amarillo",
+   "fechas": "De Cézanne a Vuillard, 1886 – 1900",
+   "entradilla": "Un prado rojo, una cama que no mueve nadie, una partida de cartas sin una palabra y un paisaje del tamaño de un folio que fundó una secta de bromistas. Hoy, el tour general de los que llegaron después del impresionismo y decidieron que el color era cosa suya.",
+   "textoFichero": "capitulos/nabis.md",
+   "portada": "nabis-dormitorio",
+   "obras": [
+    {
+     "clave": "nabis-vision",
+     "fichero": "nabis/nabis-vision.jpg",
+     "titulo": "La visión tras el sermón",
+     "autor": "Paul Gauguin",
+     "anio": "1888",
+     "intro": "Unas mujeres bretonas salen de misa con el sermón todavía en la cabeza, y lo ven: Jacob peleándose con un ángel, ahí mismo, en un prado rojo. Gauguin junta en el mismo cuadro lo que hay y lo que ellas imaginan, sin avisar de dónde acaba una cosa y empieza la otra. A partir de aquí, la pintura ya no tiene por qué parecerse a nada.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Gauguin_-_Vision_after_the_Sermon_(1888).jpg",
+     "licencia": "Dominio público",
+     "museo": "National Galleries of Scotland, Edimburgo",
+     "paradas": [
+      {
+       "x": 0.79,
+       "y": 0.25,
+       "zoom": 2.9,
+       "titulo": "La pelea",
+       "texto": "Jacob y el ángel, a brazo partido. Según el Génesis estuvieron así toda la noche. La postura, dicen, viene de los luchadores de sumo que dibujaba Hokusai. El ángel va ganando y ni se ha despeinado."
+      },
+      {
+       "x": 0.62,
+       "y": 0.36,
+       "zoom": 2.6,
+       "titulo": "El rojo",
+       "texto": "Esto es un prado. Gauguin sabía perfectamente de qué color es la hierba: le dio igual. El rojo avisa de que lo que pasa aquí no pasa de verdad."
+      },
+      {
+       "x": 0.45,
+       "y": 0.2,
+       "zoom": 2.5,
+       "titulo": "El árbol",
+       "texto": "Un tronco en diagonal que parte el cuadro en dos: a un lado, las que miran; al otro, lo que ven. La idea de cruzar un árbol por en medio es muy de estampa japonesa, y él tenía unas cuantas."
+      },
+      {
+       "x": 0.22,
+       "y": 0.22,
+       "zoom": 4.4,
+       "titulo": "La vaca",
+       "texto": "Pequeña, suelta y en medio de todo. Es demasiado pequeña para estar donde está, y no le importa. Es la única que no ha oído el sermón."
+      },
+      {
+       "x": 0.7,
+       "y": 0.62,
+       "zoom": 2.3,
+       "titulo": "Las cofias",
+       "texto": "Las cofias bretonas, enormes y blancas, casi formas abstractas. Si te tocaba una delante en misa, adiós misa."
+      },
+      {
+       "x": 0.09,
+       "y": 0.57,
+       "zoom": 3.2,
+       "titulo": "La que reza",
+       "texto": "Ojos cerrados y manos juntas. Aquí está la clave: no está mirando la pelea, la está imaginando. Todo lo demás pasa dentro de su cabeza."
+      },
+      {
+       "x": 0.945,
+       "y": 0.64,
+       "zoom": 3.6,
+       "titulo": "El de la esquina",
+       "texto": "Medio cortado por el borde, el único hombre: se suele decir que es el cura. Ha dado el sermón y ahora ve el resultado. Nunca ningún otro sermón cundió tanto."
+      }
+     ]
+    },
+    {
+     "clave": "nabis-dormitorio",
+     "fichero": "nabis/nabis-dormitorio.jpg",
+     "titulo": "El dormitorio",
+     "autor": "Vincent van Gogh",
+     "anio": "1888",
+     "intro": "Su cuarto en la casa amarilla de Arlés, pintado en octubre de 1888, después de pasar unos días malo en la cama. Quería que, solo con mirarlo, la cabeza descansara. Él escribió que las paredes eran violeta pálido: el color ha cambiado con el tiempo y hoy las vemos azules. Le gustaba tanto que hizo otras dos versiones.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg",
+     "licencia": "Dominio público",
+     "museo": "Van Gogh Museum, Ámsterdam",
+     "paradas": [
+      {
+       "x": 0.71,
+       "y": 0.5,
+       "zoom": 1.9,
+       "titulo": "La cama",
+       "texto": "Maciza, amarilla y enorme. Se había comprado dos, una para él y otra para el invitado. Quería que los muebles dieran sensación de reposo absoluto. Esta cama no la mueve nadie."
+      },
+      {
+       "x": 0.74,
+       "y": 0.08,
+       "zoom": 3.4,
+       "titulo": "Los retratos",
+       "texto": "Dos amigos colgados sobre la almohada: un poeta, Eugène Boch, y un militar, Paul-Eugène Milliet. Los pintó él. Para alguien que se sentía tan solo, dormir con los amigos encima no es mal plan."
+      },
+      {
+       "x": 0.245,
+       "y": 0.35,
+       "zoom": 3.4,
+       "titulo": "La mesa",
+       "texto": "Jarra, palangana, jabón, cepillos. La vida entera de un señor ordenado en dos palmos de mesa. El desorden lo llevaba en otro sitio."
+      },
+      {
+       "x": 0.4,
+       "y": 0.42,
+       "zoom": 3.8,
+       "titulo": "Las sillas",
+       "texto": "Hay dos sillas para uno solo. Esperaba a Gauguin, que llegó a los pocos días. Duraron un par de meses juntos y acabaron fatal."
+      },
+      {
+       "x": 0.32,
+       "y": 0.14,
+       "zoom": 3,
+       "titulo": "La ventana",
+       "texto": "Los postigos, cerrados. Fuera hay una plaza con jardines, y aquí no entra ni el ruido. En todo el cuadro no hay una sola sombra: lo hizo a propósito, como en las estampas japonesas."
+      },
+      {
+       "x": 0.5,
+       "y": 0.26,
+       "zoom": 4,
+       "titulo": "El perchero",
+       "texto": "Su ropa azul de trabajo y un sombrero de paja, colgados. Es casi un autorretrato: solo falta él."
+      },
+      {
+       "x": 0.06,
+       "y": 0.3,
+       "zoom": 3.2,
+       "titulo": "La puerta",
+       "texto": "La puerta de la izquierda daba al cuarto de invitados, el que tenía preparado para Gauguin. Lo había decorado con girasoles. Menuda bienvenida."
+      }
+     ]
+    },
+    {
+     "clave": "nabis-cartas",
+     "fichero": "nabis/nabis-cartas.jpg",
+     "titulo": "Los jugadores de cartas",
+     "autor": "Paul Cézanne",
+     "anio": "1894-1895",
+     "intro": "Dos hombres, una mesa y un silencio que se puede cortar. Cézanne pintó cinco versiones, con campesinos de la finca de su familia como modelos. La familia real de Catar compró otra de ellas en 2011 por unos 250 millones de dólares, récord mundial entonces. Esta, la de París, la robaron en 1961 y volvió a los pocos meses. No es mala vida para una partida de cartas.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Les_Joueurs_de_cartes,_par_Paul_C%C3%A9zanne.jpg",
+     "licencia": "Dominio público",
+     "museo": "Musée d'Orsay, París",
+     "paradas": [
+      {
+       "x": 0.24,
+       "y": 0.25,
+       "zoom": 3,
+       "titulo": "El de la pipa",
+       "texto": "Tieso, sombrero alto, pipa blanca y ni un gesto. Tiene unas cartas buenísimas o malísimas, y se va a ir a la tumba sin decírtelo."
+      },
+      {
+       "x": 0.76,
+       "y": 0.22,
+       "zoom": 3,
+       "titulo": "El del sombrero blando",
+       "texto": "El contrario en todo: más claro, más encorvado, sin pipa. Hasta el ala del sombrero va al revés, una para abajo y otra para arriba. Son dos maneras de perder al mus."
+      },
+      {
+       "x": 0.53,
+       "y": 0.55,
+       "zoom": 3,
+       "titulo": "Las cartas",
+       "texto": "Cuatro manos y dos abanicos de cartas casi sin pintar, apenas unas manchas. No se ve ni un palo. Cézanne no quiere que adivines la jugada: quiere que esperes."
+      },
+      {
+       "x": 0.53,
+       "y": 0.36,
+       "zoom": 3.2,
+       "titulo": "La botella",
+       "texto": "Está justo en medio, como una frontera. Y cerrada: en los cuadros antiguos, los jugadores bebían, gritaban y sacaban la navaja. Aquí nadie ha tocado el vino. Más tensión, imposible."
+      },
+      {
+       "x": 0.58,
+       "y": 0.76,
+       "zoom": 2.3,
+       "titulo": "La mesa",
+       "texto": "Fíjate en el mantel: está torcido y la mesa parece inclinarse. Cézanne lo sabía. Prefería que el cuadro se tuviera en pie a que se tuviera la mesa."
+      },
+      {
+       "x": 0.87,
+       "y": 0.55,
+       "zoom": 2.5,
+       "titulo": "El borde",
+       "texto": "El de la derecha no cabe: el cuadro le corta la espalda. Son tan grandes y tan quietos que parecen dos montañas. A Cézanne las montañas también se le daban bien."
+      }
+     ]
+    },
+    {
+     "clave": "nabis-talisman",
+     "fichero": "nabis/nabis-talisman.jpg",
+     "titulo": "El talismán",
+     "autor": "Paul Sérusier",
+     "anio": "1888",
+     "intro": "«¿Cómo ve usted esos árboles? ¿Amarillos? Pues ponga amarillo.» Se lo dijo Gauguin en un bosque de Bretaña, y de esa conversación salió este paisaje, que mide más o menos como un folio. Hay árboles, un camino, una casa y su reflejo en el río, aunque hay que buscarlos. En París, unos compañeros se rieron y otros lo guardaron como una reliquia. De ahí el nombre.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Serusier_-_the_talisman.JPG",
+     "licencia": "Dominio público",
+     "museo": "Musée d'Orsay, París"
+    },
+    {
+     "clave": "nabis-cama",
+     "fichero": "nabis/nabis-cama.jpg",
+     "titulo": "En la cama",
+     "autor": "Édouard Vuillard",
+     "anio": "1891",
+     "intro": "El retrato definitivo de un domingo. Cuatro tonos de crema, tres rayas y una cabeza que asoma lo justo para respirar. Vuillard tenía poco más de veinte años y sabía ya lo más difícil: cuánto quitar. Si alguna mañana no te levantas, no es pereza, es un homenaje.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Edouard_Vuillard_-_In_Bed_-_Google_Art_Project.jpg",
+     "licencia": "Dominio público",
+     "museo": "Musée d'Orsay, París"
+    },
+    {
+     "clave": "nabis-homenaje",
+     "fichero": "nabis/nabis-homenaje.jpg",
+     "titulo": "Homenaje a Cézanne",
+     "autor": "Maurice Denis",
+     "anio": "1900",
+     "intro": "La foto de familia de los nabis, en la tienda del marchante Vollard, que se agarra al caballete. Todos rodean un bodegón de Cézanne que había sido de Gauguin. A la izquierda, el mayor, Redon, el del cíclope, limpiándose las gafas; a la derecha, con pipa, Bonnard, y detrás Marthe, la mujer del pintor, asomándose como puede. Y debajo del caballete, el único al que no le importa la pintura moderna: un gato.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Maurice_Denis_Homage_to_Cezanne_1900.jpg",
+     "licencia": "Dominio público",
+     "museo": "Musée d'Orsay, París"
+    },
+    {
+     "clave": "nabis-manzanas",
+     "fichero": "nabis/nabis-manzanas.jpg",
+     "titulo": "Manzanas y naranjas",
+     "autor": "Paul Cézanne",
+     "anio": "hacia 1899",
+     "intro": "Mira la mesa: es imposible. El plato resbala, el frutero está visto desde dos sitios a la vez y, según la física, todo tendría que estar ya en el suelo. Pero no se cae nada. Cuentan que Cézanne tardaba tanto en pintar un bodegón que la fruta se le estropeaba. Las manzanas de verdad se pudrieron hace más de un siglo. Estas siguen a punto de rodar.",
+     "fuente": "https://commons.wikimedia.org/wiki/File:Pommes_et_oranges_-_Paul_C%C3%A9zanne.jpg",
+     "licencia": "Dominio público",
+     "museo": "Musée d'Orsay, París"
+    }
+   ]
   }
  ]
 }
