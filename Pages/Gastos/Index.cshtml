@@ -33,16 +33,51 @@
 {
     string Dif(decimal d) => (d > 0 ? "+" : d < 0 ? "−" : "") + Math.Abs(d).ToString("N2");
     string Color(decimal d) => d > 0 ? "a-favor" : d < 0 ? "en-contra" : "";
+    string Redondo(decimal d) => d.ToString(d == Math.Truncate(d) ? "N0" : "N2");
+    string Dia(DateOnly d) => d.ToString(d.Year == Model.Anio ? "d MMM" : "d MMM yyyy");
     var acu = Model.Acumulado;
-    <div class="tarjeta cuentas">
+    <div class="tarjeta cuentas" id="cuentas">
         <div class="etiqueta">Acumulado @Model.Anio · objetivo @Model.Objetivo.ToString("N0") € al mes</div>
         <div class="acu-cab"><span class="crece">Mes</span><span>Compra</span><span>Diferencia</span></div>
         @foreach (var m in Model.Meses)
         {
             <div class="acu-fila @(m.EnCurso ? "curso" : "")"><span class="crece mes-cap">@m.Mes.ToString("MMMM")</span><span>@m.Compra.ToString("N2")</span><b class="@(m.EnCurso ? "suave" : Color(m.Diferencia))">@(m.EnCurso ? "en curso" : Dif(m.Diferencia))</b></div>
         }
-        <div class="acu-total @Color(acu)">Javi lleva <b>@Dif(acu) €</b> este año</div>
-        <p class="nota-1200">📌 Aparte de la compra, Javi da cada mes <b>@((Model.Asistenta + Model.Hipoteca).ToString("N0")) €</b>: asistenta @Model.Asistenta.ToString("N0") + hipoteca @Model.Hipoteca.ToString("N0"). No entran en este cálculo.</p>
+        <div class="acu-total @Color(acu)">@(acu == 0 && Model.Saldos.Count > 0 ? "En paz:" : "Javi lleva") <b>@Dif(acu) €</b> en @Model.Anio</div>
+        @if (TempData["Gastos"] is string aviso) { <p class="aviso peq">@aviso</p> }
+        @if (acu != 0)
+        {
+            var eur = Math.Abs(acu).ToString("N2");
+            <form method="post" asp-page-handler="Saldar" data-confirm="@(acu > 0 ? $"Raquel le da {eur} € a Javi" : $"Javi le da {eur} € a Raquel") y quedáis en paz con la compra de @Model.Anio. ¿Saldar?">
+                <input type="hidden" name="anio" value="@Model.Anio" /><input type="hidden" name="mes" value="@Model.Mes" />
+                <input type="hidden" name="visto" value="@acu.ToString(System.Globalization.CultureInfo.InvariantCulture)" />
+                <button class="btn ancho mt">Saldar @eur €</button>
+            </form>
+        }
+        @foreach (var s in Model.Saldos.AsEnumerable().Reverse())
+        {
+            <div class="apunte">
+                <span>Saldado el @Dia(s.Fecha): @Math.Abs(s.Importe).ToString("N2") € <span class="suave">(@(s.Importe > 0 ? "Raquel a Javi" : "Javi a Raquel"))</span></span>
+                @if (s == Model.Saldos[^1])
+                {
+                    <form method="post" asp-page-handler="DeshacerSaldo" data-confirm="¿Deshacer el saldo de @Math.Abs(s.Importe).ToString("N2") € del @Dia(s.Fecha)?">
+                        <input type="hidden" name="anio" value="@Model.Anio" /><input type="hidden" name="mes" value="@Model.Mes" /><input type="hidden" name="id" value="@s.Id" />
+                        <button>deshacer</button>
+                    </form>
+                }
+            </div>
+        }
+        @if (Model.Aporte != null || Model.PuedeAporte)
+        {
+            <div class="apunte">
+                @if (Model.Aporte is { } ap) { <span>✓ @Redondo(ap.Importe) € de @Model.Inicio.ToString("MMMM"), dados el @Dia(ap.Fecha)</span> }
+                else { <span>📌 @Redondo(Model.ImporteAporte) € de @Model.Inicio.ToString("MMMM")</span> }
+                <form method="post" asp-page-handler="Aporte">
+                    <input type="hidden" name="anio" value="@Model.Anio" /><input type="hidden" name="mes" value="@Model.Mes" /><input type="hidden" name="quitar" value="@(Model.Aporte != null ? "true" : "false")" />
+                    <button>@(Model.Aporte != null ? "deshacer" : "apuntar")</button>
+                </form>
+            </div>
+        }
         <p class="peq suave" style="margin:4px 0 0">Cada mes cuenta al cerrarse: lo que la compra pasa de @Model.Objetivo.ToString("N0") € suma; lo que no llega, resta. El 1 de enero empieza de cero.</p>
     </div>
 }

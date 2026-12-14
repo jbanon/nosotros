@@ -39,8 +39,13 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Objetivo de compra 350 €/mes (Config). Diferencia del mes = compra − 350 (+ Javi puso de más, − de menos). El
   cálculo se hace al CERRAR cada mes: el mes en curso se ve «en curso» y no suma. Acumulado del año = suma de los
   meses cerrados («Javi lleva +X €»); empieza en 0 cada 1 de enero (`GastoService.MesesDelAnio`/`Acumulado`).
-  Se ve en cada mes de Gastos y en el Histórico (diferencia y acumulado por mes). Debajo, una nota fija: aparte
-  de la compra, Javi da 1.200 al mes (asistenta 300 + hipoteca 900, editables en Admin › Config); no entra en el cálculo.
+  Se ve en cada mes de Gastos y en el Histórico (diferencia y acumulado por mes).
+- **Saldar el acumulado** (Javier, 2026-12-14): botón en la tarjeta del año, para Javi y Raquel. Acumulado = diferencias de
+  los meses cerrados − saldos de ese año (Config `gastos:saldos:{año}`); si luego se corrige un ticket, sale solo la
+  diferencia nueva. Positivo, Raquel le da a Javi; negativo, al revés. Se deshace solo el último. El año pasado se salda
+  viendo uno de sus meses. La tarjeta enseña siempre el año entero, se vea el mes que se vea.
+- **Los 1.200 al mes** (asistenta + hipoteca, Admin › Config) son solo una anotación por mes, «apuntar»/«deshacer», con la
+  fecha y el importe de ese momento (`gastos:aporte:{aaaa-mm}`). Fuera de la compra, del acumulado y de los movimientos.
 
 ## Comida
 - La lista de la compra es SIEMPRE para 12 raciones ("somos una gran familia"), configurable en

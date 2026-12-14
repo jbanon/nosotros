@@ -1983,7 +1983,10 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .cuentas .acu-total { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--crema); text-align: center; font-size: 1.05rem; }
 .cuentas .acu-total b { font-size: 1.3rem; }
 .cuentas .acu-total.a-favor b { color: var(--ok-texto); } .cuentas .acu-total.en-contra b { color: var(--mal-texto); }
-.cuentas .nota-1200 { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--linea); font-size: .88rem; } .cuentas .nota-1200 b { white-space: nowrap; }
+.cuentas .apunte { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin-top: 6px; font-size: .82rem; }
+.cuentas .apunte button { padding: 8px 4px; border: 0; background: none; font: inherit; font-weight: 700; color: inherit; text-decoration: underline; cursor: pointer; }
+.hist-saldo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin: 0 4px 8px; padding: 8px 10px; border: 1px dashed var(--linea); border-radius: 12px; font-size: .8rem; }
+.hist-saldo .a-favor { color: var(--ok-texto); } .hist-saldo .en-contra { color: var(--mal-texto); }
 
 /* ---------- Briska de bolsillo (mascota virtual en una caseta) ---------- */
 .bz .adv-cab { position: relative; }

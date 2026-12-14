@@ -11,19 +11,28 @@
     string Dif(decimal d) => (d > 0 ? "+" : d < 0 ? "−" : "") + Math.Abs(d).ToString("N2");
     string Color(decimal d) => d > 0 ? "a-favor" : d < 0 ? "en-contra" : "";
 }
-@foreach (var (anio, meses) in Model.Anios)
+@foreach (var (anio, meses, saldos) in Model.Anios)
 {
-    var acu = GastoService.Acumulado(meses);
+    var acu = GastoService.Acumulado(meses, saldos);
     <div class="hist-anio"><h2>@anio</h2><span>compra @meses.Sum(m => m.Compra).ToString("N0") € · Javi lleva <b class="@Color(acu)">@Dif(acu) €</b></span></div>
     var corrido = 0m;
-    var filas = meses.Select(m => { if (!m.EnCurso) corrido += m.Diferencia; return (m, corrido); }).Reverse().ToList();
-    @foreach (var (m, hasta) in filas)
+    // Por orden: un mes cuenta al cerrarse (el 1 del siguiente) y un saldo, el día que se hizo
+    var filas = meses.Select(m => (Dia: m.Mes.AddMonths(1), Mes: (GastoService.MesCompra?)m, Saldo: (GastoService.Saldo?)null))
+        .Concat(saldos.Select(s => (Dia: s.Fecha, Mes: (GastoService.MesCompra?)null, Saldo: (GastoService.Saldo?)s))).OrderBy(x => x.Dia)
+        .Select(x => { corrido += x.Saldo != null ? -x.Saldo.Importe : x.Mes!.EnCurso ? 0 : x.Mes.Diferencia; return (x.Mes, x.Saldo, corrido); }).Reverse().ToList();
+    @foreach (var (mes, saldo, hasta) in filas)
     {
+        if (saldo != null)
+        {
+            <div class="hist-saldo"><span>🤝 Saldado el @saldo.Fecha.ToString(saldo.Fecha.Year == anio ? "d MMM" : "d MMM yyyy"): <b>@Math.Abs(saldo.Importe).ToString("N2") €</b> (@(saldo.Importe > 0 ? "Raquel a Javi" : "Javi a Raquel"))</span><span>Acumulado <b class="@Color(hasta)">@Dif(hasta) €</b></span></div>
+            continue;
+        }
+        var m = mes!;
         var pct = Model.Objetivo > 0 ? (double)(m.Compra / Model.Objetivo) * 100 : 0;
         var clase = pct > 100 ? "mal" : pct >= 70 ? "aviso" : "";
         <a class="hist-mes" href="/Gastos?anio=@m.Mes.Year&mes=@m.Mes.Month">
             <div class="fila">
-                <span class="mes">@m.Mes.ToString("MMMM")</span>
+                <span class="mes">@m.Mes.ToString("MMMM")</span>@if (Model.Aportes.Contains(m.Mes)) { <span class="suave peq" title="Aportación del mes dada" aria-label="Aportación del mes dada">&nbsp;✓</span> }
                 <span class="total">@m.Compra.ToString("N2") €</span>
             </div>
             <div class="progreso @clase"><i style="width:@(Math.Min(100, pct).ToString(inv))%"></i></div>

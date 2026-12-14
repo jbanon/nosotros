@@ -71,6 +71,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-14 | Gastos: «Saldar» el acumulado del año (con deshacer y línea en el Histórico) y anotación mensual de los 1.200 € en lugar de la nota fija. Todo en Config, sin migración | — |
 | 2026-12-13 | **El Borrón**, fase 1 (`/Juegos/Borron`): capítulo 1 en niveles A/B/C, bromas por fallo, escritura libre leída por el agente, puzzle de su retrato y página de padres `/Juegos/Borron/Resiste`. Contenido en `Seed/borron/`, todo en Config (`borron:*`), sin migración. El motor del puzzle pasa a `puzzle-motor.js` (lo usan los dos) | — |
 | 2026-12-11 | Elsa's chaos pasa a llamarse **Caos familiar** (título, tarjeta de Juegos, récords) | — |
 | 2026-12-12 | Caos familiar: pantalla 4 «Torres en el aire» (lanzador en saliente de roca, tres torres unidas por tablones, pilar de roca, cuadros huecos de cristal, 7 globos y 5 rivales; Javi pide tiro alto), que se abre al superar la 3; estilo «roca» para el suelo; récord «pelotazo4» | — |
