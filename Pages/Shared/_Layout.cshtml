@@ -1,6 +1,7 @@
 @using System.Security.Claims
 @inject IWebHostEnvironment WebEnv
 @inject Love.Services.Regalos Regalos
+@inject Love.Services.Cuescos Cuescos
 @{
     var esAdmin = User.EsAdmin();
     var nina = Love.Services.Ninas.De(User);
@@ -18,9 +19,10 @@
         && !esNina && !esInvitado && (!esAdmin || Context.Request.Query.ContainsKey("teaser"));
     // Avisos de regalo, de uno en uno y nunca encima de un juego ni del calendario: el de toda la casa, Bripulgosa y las tiradas de Raquel
     var conAvisos = User.Identity?.IsAuthenticated == true && !sinNav && !esInvitado && Love.Services.Regalos.PaginaConAvisos(path);
-    var regaloCasa = conAvisos && int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var uidCasa) ? await Regalos.PorAbrir(uidCasa) : null;
+    var paquete = User.Identity?.IsAuthenticated == true && (conAvisos || path.StartsWith("/Juegos/Detras", StringComparison.OrdinalIgnoreCase)) ? await Cuescos.PaquetePara(User) : null;
+    var regaloCasa = paquete == null && conAvisos && int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var uidCasa) ? await Regalos.PorAbrir(uidCasa) : null;
     // Regalo de domingo (Bripulgosa): una vez a cada uno, fuera de las pantallas de juego a pantalla completa
-    var regalo = regaloCasa == null && User.Identity?.IsAuthenticated == true && !sinNav && Love.Services.Regalos.PaginaConAvisos(path)
+    var regalo = paquete == null && regaloCasa == null && User.Identity?.IsAuthenticated == true && !sinNav && Love.Services.Regalos.PaginaConAvisos(path)
         && int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var uidRegalo) && await Regalos.Pendiente(uidRegalo);
     // Tiradas de regalo para Raquel (2026-12-10): aviso hasta que abra el regalo
     var tiradasRegalo = regaloCasa == null && !regalo && conAvisos && User.IsInRole(nameof(Love.Models.Rol.Raquel))
@@ -120,6 +122,7 @@
     <script src="/js/dado.js" asp-append-version="true"></script>
     @* Briska rascándose, en pausa (Javier, 2026-12-14). Para que vuelva, quitar este comentario:
     <script src="/js/briska-rasca.js" asp-append-version="true" defer></script> *@
+    @if (paquete != null) { <partial name="_DetrasPaquete" model="paquete" /> }
     @if (regaloCasa != null)
     {
         <script>addEventListener('load', () => setTimeout(() => window.regaloBriska?.(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new { abrir = regaloCasa.Id, cinta = regaloCasa.Cinta, titulo = regaloCasa.Titulo, texto = regaloCasa.Texto }))), 900));</script>

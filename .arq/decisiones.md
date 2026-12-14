@@ -520,6 +520,21 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   sin ganar, el vale no se ve ni se puede canjear. Javi lo ve todo y su progreso solo va en sessionStorage.
   Se cambia la meta (o se quita el juego) editando el JSON de la casilla en Admin.
 
+## «¡Elsa, detrás!» y los cuescos (Javier, 2026-12-14) — SECRETO hasta que Javier lo abra
+- Regalo de Javier a Elsa (amigo invisible, viernes 18). Diseño en `.arq/borradores/elsa-detras.md`. Mientras esté cerrado, `Cuescos.Puede`
+  es falso para todos menos Javi y todo da 404. El JS, el CSS y los dibujos están en `Seed/detras/` y los audios en `Seed/cuescos/`, **nunca
+  en wwwroot**. Se abre y se cierra en `/Juegos/Detras`, en el panel de Javi (también la frase del paquete y oír todos los cuescos).
+- **Reglas** en `Services/DetrasMotor.cs` (sin red) y **sala** en `Services/Detras.cs` (SSE + POST, 20 pasos por segundo, una sola mesa).
+  El equilibrio se mide con `tools/detras` (`-- ajusta` busca el aguante de la pinza para que Elsa gane el 60 % contra la máquina). **Al tocar
+  cualquier tiempo o regla, volver a pasarlo.** Entre rondas se ayuda un poco a quien ha perdido, más a Elsa.
+- La escoba: tarda según la distancia y no pasa del círculo amarillo. Un cuesco recién soltado aún delata medio segundo. El amago con la
+  escoba ya en el aire también engaña.
+- Comentarista en `DetrasFrases.cs`. Una sorpresa por ronda (fabada, luz, ventilador), en orden al azar, del segundo 20 al 40.
+- Desbloqueos: de 2 a 3 por partida; a Elsa le quedan copias de lo que confisca. «Silencioso pero letal» (nombre literal de Javier), el último:
+  no suena, la nube casi no se ve y carga un 50 % más lento. De prueba (cerrado) no se guarda nada.
+- Cuescos: solo audios CC0 o de dominio público con la licencia anotada (`Seed/cuescos/LICENCIAS.md`). Se masterizan para altavoz de móvil.
+- **Antes de automatizar descargas de una web, leer su `robots.txt`**: Freesound y OpenGameArt no admiten agentes como Claude.
+
 ## Briska Noel y los regalos para toda la casa (Javier, 2026-12-14)
 - Una Briska especial de regalo (`noel`), la misma para todos pero **cada uno con su cara**: «Briska {nombre} Noel», con su frase. Cuenta
   como una en el salón. Para los siete de la familia; invitados, no. No gasta tirada ni límite del día. Hasta el 6 de enero.

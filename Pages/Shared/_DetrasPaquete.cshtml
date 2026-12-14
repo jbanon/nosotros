@@ -1,0 +1,31 @@
+@model string
+@* El regalo del amigo invisible de Elsa (2026-12-18): solo se pinta para ella, con el juego abierto y hasta que lo abra. *@
+<style>
+    .dtp { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 18px; background: #140c2ce8; color: #fff; text-align: center; font-family: Nunito, sans-serif; }
+    .dtp > div { max-width: 360px; } .dtp p { font-size: 1.1rem; line-height: 1.35; margin: 10px 0; } .dtp .de { font-weight: 900; letter-spacing: .06em; text-transform: uppercase; font-size: .85rem; color: #ffe14d; }
+    .dtp .caja { border: 0; background: none; font-size: 130px; line-height: 1; padding: 0; animation: dtp-late 1.1s ease-in-out infinite; } .dtp .frase { font: italic 600 2rem/1.1 "Cormorant Garamond", serif; }
+    .dtp h2 { margin: 6px 0; font-size: 3.1rem; line-height: .95; font-weight: 900; color: #ffe14d; transform: rotate(-3deg); text-shadow: 0 4px 0 #b23a7a; } .dtp .btn { display: block; width: 100%; margin-top: 14px; padding: 16px; border: 0; border-radius: 18px; background: linear-gradient(#ff8a3c, #e9532b); color: #fff; font-size: 1.2rem; font-weight: 900; box-sizing: border-box; text-decoration: none; }
+    .dtp img { width: 150px; border-radius: 50%; border: 6px solid #ffe14d; } @@keyframes dtp-late { 50% { transform: translateY(-8px) rotate(5deg) scale(1.05); } } .dtp.sale .caja { animation: dtp-abre .7s forwards; } @@keyframes dtp-abre { 60% { transform: scale(1.35) rotate(-12deg); } 100% { transform: scale(0); opacity: 0; } }
+</style>
+<div class="dtp" id="dtp" role="dialog" aria-label="Tu regalo"><div>
+    <p class="de">Para Elsa · de tu amigo invisible</p>
+    <button type="button" class="caja" aria-label="Abrir el regalo">🎁</button>
+    <p class="frase">@Model</p>
+    <button type="button" class="btn">Abrirlo</button>
+</div></div>
+<script>
+(() => {
+  const d = document.getElementById('dtp'); let ya = false;
+  const abre = async () => {
+    if (ya) return; ya = true; d.classList.add('sale');
+    const t = document.querySelector('input[name=__RequestVerificationToken]')?.value || '';
+    try { await fetch('/Juegos/Detras?handler=Regalo', { method: 'POST', headers: { RequestVerificationToken: t } }); } catch { }
+    setTimeout(() => {
+      d.firstElementChild.innerHTML = `<p class="de">Un juego para ti sola</p><h2>¡Elsa, detrás!</h2><img src="/Juegos/Detras?handler=Fichero&f=cara-elsa.jpg" alt="">
+        <p>Tú, en el centro y con una escoba.<br>Los demás, alrededor… <b>y con gases</b>.</p><p>Tienes tres rondas para que no se salgan con la suya. Llama a todos al salón, que cada uno coja su móvil.</p><a class="btn" href="/Juegos/Detras">🧹 ¡A por ellos!</a>`;
+      d.classList.remove('sale');
+    }, 750);
+  };
+  d.querySelectorAll('button').forEach(b => b.addEventListener('click', abre));
+})();
+</script>

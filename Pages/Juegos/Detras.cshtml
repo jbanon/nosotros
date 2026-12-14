@@ -1,0 +1,57 @@
+@page
+@model Love.Pages.Juegos.DetrasModel
+@{
+    ViewData["Title"] = "¡Elsa, detrás!";
+    ViewData["SinNav"] = true;
+}
+@section Head { <link rel="stylesheet" href="@Model.Url("detras.css")" /> }
+<div class="dt" id="dt" data-fase="sala">
+    <section class="dt-sala" id="dt-sala">
+        <header><a href="/Juegos" class="dt-volver" id="dt-irse" aria-label="Salir">‹</a><button type="button" class="dt-volver" id="dt-mudo" aria-label="Sonido">🔊</button></header>
+        @if (User.EsAdmin())
+        {
+            <details class="dt-panel" @(Model.Abierto ? "" : "open")>
+                <summary>@(Model.Abierto ? "🔓 Abierto a la familia" : "🔒 Secreto: solo lo ves tú")</summary>
+                <form method="post" asp-page-handler="Frase"><label>Frase del paquete de Elsa<input name="frase" value="@Model.Frase" maxlength="140" /></label><button>Guardar frase</button></form>
+                <form method="post" asp-page-handler="Abrir" onsubmit="return confirm(this.dataset.p)" data-p="@(Model.Abierto ? "¿Cerrar el juego? Dejarán de verlo todos menos tú." : "¿Abrir «¡Elsa, detrás!» a toda la familia? A Elsa le saldrá el regalo al entrar.")"><input type="hidden" name="si" value="@(Model.Abierto ? "false" : "true")" /><button class="@(Model.Abierto ? "" : "gordo")">@(Model.Abierto ? "Volver a cerrarlo" : "🎁 ABRIR EL JUEGO")</button></form>
+                <details><summary>🔊 Oírlos todos (apunta los que no hagan gracia)</summary><div class="dt-todos" id="dt-todos"></div></details>
+                <p>@(Model.Abierto ? "Las partidas cuentan: desbloquean cuescos y dan la tirada del día." : "De prueba: no se guarda nada y tienes todos los cuescos.")</p>
+            </details>
+        }
+        <h1><small>el juego de</small>¡Elsa, detrás!</h1>
+        <p class="dt-lema" id="dt-lema">Elsa en el centro con la escoba. Los demás, alrededor. Y con gases.</p>
+        <div class="dt-gente" id="dt-gente"></div>
+        <div class="dt-caja">
+            <p class="dt-aviso">🔊 <b>Volumen al máximo</b> y, si es un iPhone, quita el silencio de la pestañita.</p>
+            <div class="dt-elige"><button type="button" id="dt-ant" aria-label="Anterior">‹</button><button type="button" id="dt-prueba" class="dt-prueba"><b id="dt-nom"></b><small id="dt-fra"></small><span>💨 Tírate uno</span></button><button type="button" id="dt-sig" aria-label="Siguiente">›</button></div>
+            <p class="dt-cuantos" id="dt-cuantos"></p>
+        </div>
+        <div class="dt-caja dt-opciones" id="dt-opciones"></div>
+        <button type="button" class="dt-empezar" id="dt-empezar" disabled>Conectando…</button>
+        <details class="dt-como"><summary>Cómo se juega</summary>
+            <ul>
+                <li>💨 <b>Los de alrededor:</b> deja el dedo puesto para apretar. Cuanto más aguantes, más puntos… y más se te nota. Suelta y sale. Si te pasas, se te escapa a ti.</li>
+                <li>😇 <b>Amago:</b> saca el dedo del botón antes de soltar. Si Elsa pica, se le atasca la escoba.</li>
+                <li>👯 <b>Sincronizado:</b> dos a la vez desde lados opuestos valen el triple.</li>
+                <li>🧹 <b>Elsa:</b> arrastra para moverte y toca a quien esté apretando. En el centro llegas justa a todos. Arrimada a uno, le das antes, pero no llegas a los de enfrente.</li>
+                <li>🫘 Siete escobazos seguidos: <b>¡lentejada!</b></li>
+            </ul>
+        </details>
+    </section>
+    <section class="dt-juego" id="dt-juego" hidden>
+        <canvas id="dt-lienzo"></canvas>
+        <div class="dt-hud"><div class="dt-marcador" id="dt-marcador"></div><div class="dt-pinza"><span>🧷</span><i><b id="dt-pinza"></b></i></div><div class="dt-tiempo" id="dt-tiempo">60</div></div>
+        <div class="dt-sorpresa" id="dt-sorpresa" hidden></div>
+        <img class="dt-briska" id="dt-briska" src="@Model.Url("arbitra.webp")" alt="" />
+        <p class="dt-rotulo" id="dt-rotulo" hidden></p>
+        <p class="dt-toast" id="dt-toast" hidden></p>
+        <button type="button" class="dt-lenteja" id="dt-lenteja" hidden>🫘 ¡LENTEJADA!</button>
+        <button type="button" class="dt-ventila" id="dt-ventila" hidden>🌀<small>¡sopla!</small></button>
+        <div class="dt-boton" id="dt-boton" hidden><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" /><circle id="dt-aro" cx="60" cy="60" r="54" pathLength="100" stroke-dasharray="0 100" /></svg><span id="dt-bt">APRIETA</span></div>
+        <div class="dt-cartel" id="dt-cartel" hidden></div>
+    </section>
+    <section class="dt-final" id="dt-final" hidden></section>
+</div>
+@Html.AntiForgeryToken()
+<script type="application/json" id="dt-datos">@Html.Raw(Model.Datos)</script>
+@section Scripts { <script src="@Model.Url("detras.js")"></script> }

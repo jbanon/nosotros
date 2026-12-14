@@ -1,5 +1,6 @@
 @page
 @inject Love.Services.Besitos Besitos
+@inject Love.Services.Cuescos Cuescos
 @inject Love.Services.DueloCifras Duelo
 @inject Love.Services.JuegosDiarios Diarios
 @inject Love.Services.LineaArte Linea
@@ -106,6 +107,15 @@
         <span class="jg-regalo-ico" aria-hidden="true">🎁</span>
         <span><b>@(User.EsAdmin() ? "El regalo de Raquel" : "Tienes un regalo 💝")</b>
         <small>@(User.EsAdmin() ? "Vista previa: 5 tiradas extra (3 seises)" : rgT == null ? "5 tiradas extra del dado, solo para ti" : $"Te quedan {rgN - rgT.Usadas} tiradas extra")</small></span>
+    </a>
+}
+@if (await Cuescos.Puede(User))
+{
+    // Secreto (2026-12-18) hasta que Javi lo abra; hasta entonces, esta tarjeta solo le sale a él
+    <a class="jg-regalo" href="/Juegos/Detras">
+        <span class="jg-regalo-ico" aria-hidden="true">🧹</span>
+        <span><b>¡Elsa, detrás!</b>
+        <small>@(await Cuescos.Abierto() ? "Una escoba, seis sospechosos y las ventanas cerradas. De 2 a 7 móviles" : "🔒 Secreto: pruébalo y ábrelo desde aquí")</small></span>
     </a>
 }
 @if (await Besitos.Puede(User))

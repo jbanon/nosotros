@@ -1,5 +1,6 @@
 @page
 @model Love.Pages.Juegos.RecordsModel
+@inject Love.Services.Cuescos Cuescos
 @inject Love.Services.Borron Borron
 @using Love.Services
 @{
@@ -126,6 +127,26 @@
                 }
             </ol>
         </section>
+    }
+
+    @if (await Cuescos.Abierto() && await Cuescos.Puede(User))
+    {
+        var dtL = await Cuescos.Records();
+        if (dtL.Count > 0)
+        {
+            <h2 class="rc-titulo">🧹 ¡Elsa, detrás!</h2>
+            <section class="rc-juego rc-fiesta">
+                <h3><span class="rc-emo">💨</span><span class="crece">Cuescos y escobazos<small>lo mejor de cada uno en una partida</small></span><a href="/Juegos/Detras" aria-label="Jugar">›</a></h3>
+                <ol>
+                    @for (int i = 0; i < dtL.Count; i++)
+                    {
+                        var (dtU, dtH) = dtL[i];
+                        if (!Model.Gente.TryGetValue(dtU, out var dtP)) { continue; }
+                        <li class="@(dtU == Model.YoId ? "yo" : "")" style="--c:@dtP.Color"><span class="rc-pos">@Medalla(i)</span><span class="rc-punto"></span><span class="crece">@dtP.Nombre <small class="suave2">· @dtH.Partidas @(dtH.Partidas == 1 ? "partida" : "partidas") · @dtH.Colados colados en total</small></span><b>@(dtH.MejorColados > 0 ? $"💨 {dtH.MejorColados}" : "") @(dtH.MejorEscobazos > 0 ? $"🧹 {dtH.MejorEscobazos}" : "")</b></li>
+                    }
+                </ol>
+            </section>
+        }
     }
 
     <h2 class="rc-titulo">🏅 Juego a juego</h2>

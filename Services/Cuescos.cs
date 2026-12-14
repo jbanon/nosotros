@@ -100,6 +100,20 @@ public class Cuescos(AppDb db, IWebHostEnvironment env)
     public async Task<bool> Puede(ClaimsPrincipal u) =>
         u.Identity?.IsAuthenticated == true && (u.EsAdmin() || !u.EsInvitado() && await Abierto());
 
+    public const string FraseInicial = "Un regalo silencioso… pero letal.", ClaveFrase = "cuescos:frase", ClaveRegalo = "cuescos:regalo";
+    /// <summary>La frase del paquete si quien mira es Elsa, el juego está abierto y aún no lo ha abierto; si no, null.</summary>
+    public async Task<string?> PaquetePara(ClaimsPrincipal u)
+    {
+        if (!u.IsInRole(nameof(Rol.Elsa)) || !await Abierto()) return null;
+        var c = await db.Configs.AsNoTracking().Where(x => x.Clave == ClaveFrase || x.Clave == ClaveRegalo).ToDictionaryAsync(x => x.Clave, x => x.Valor);
+        return c.GetValueOrDefault(ClaveRegalo, "") != "" ? null : c.GetValueOrDefault(ClaveFrase, FraseInicial);
+    }
+
+    /// <summary>Historial de cada uno, de más a menos cuescos colados en una partida (para Récords).</summary>
+    public async Task<List<(int U, Detras.Historial H)>> Records() =>
+        (await db.Configs.AsNoTracking().Where(c => c.Clave.StartsWith("cuescos:historial:")).ToListAsync())
+            .Select(c => (int.TryParse(c.Clave.Split(':')[^1], out var u) ? u : 0, Detras.LeerHistorial(c.Valor))).OrderByDescending(x => x.Item2.MejorColados + x.Item2.MejorEscobazos).ToList();
+
     /// <summary>Fichero del audio de un cuesco (o de «_tripa», el retortijón), o null.</summary>
     public string? Fichero(string? id)
     {

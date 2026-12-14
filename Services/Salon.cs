@@ -80,7 +80,7 @@ public class Salon(AppDb db, Briskas briskas, Marcas marcas, Marrones marrones, 
     {
         var suyos = await cuescos.De(d.Id);
         var l = Cuescos.Todos.Select(c => new Pieza(c.Nombre, c.Frase, null, Dibujos.GetValueOrDefault(c.Id, "💨"), suyos.Contains(c.Id), c.Pista ?? "", Audio: c.Audio)).ToList();
-        return new("cuescos", "Los cuescos", "💨", "Tócalos. Aporréalos. Échale la culpa a Briska.", "", "", l);
+        return new("cuescos", "Los cuescos", "💨", "Tócalos. Aporréalos. Échale la culpa a Briska.", "/Juegos/Detras", "Jugar a «¡Elsa, detrás!»", l);
     }
 
     /// <summary>Solo qué cartas tiene: nada de respuestas, papeles ni charlas. El texto de una carta lo lee quien ya la tiene (como en el álbum).</summary>

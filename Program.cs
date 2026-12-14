@@ -57,6 +57,7 @@ builder.Services.AddSingleton<PingPong>();
 builder.Services.AddSingleton<Flota>();
 builder.Services.AddSingleton<Jaque>();
 builder.Services.AddSingleton<Ruta>();
+builder.Services.AddSingleton<Detras>();
 builder.Services.AddSingleton<Fiesta>();
 builder.Services.AddScoped<Regalos>();
 builder.Services.AddSingleton<CruciCompartido>();

@@ -24,6 +24,9 @@
   17:00 y con su nombre en `HORNADAS`: 3 (21-12), trucos que se le enseñan (pata, croqueta, hacerse la muerta); 4 (28-12), visitas
   entre las Briskas de la casa; 5 (4-1), regalos de Reyes y armario; 6 (11-1), paseos y escuela de perra guía; 7 (18-1), aparece
   Bripulgosa. Pendiente también que Javier vea la hornada 2 en el móvil.
+- **«¡Elsa, detrás!» (SECRETO hasta el viernes 18)**: jugable desde el 15-12 en `/Juegos/Detras`, solo para Javi. Pendiente: que Javier oiga los 28
+  cuescos y diga cuáles fuera, que pruebe el ritmo y el sonido en móviles, la versión buena el jueves 17 a las 20:00, y abrirlo el viernes.
+  Sin hacer: «Graba el tuyo» (micrófono), solo si sobra tiempo.
 - **Los mil besitos**: Javier lo prueba en el móvil antes del día 15 (Juegos, o Admin → Adviento → día 15): sonidos, dedo puesto y ritmo.
 - Inventar un juego nuevo para la casilla del día 13 del adviento (el Arkanoid ya está abierto en Juegos desde el 21-11).
 - **«¡Elsa, detrás!» (SECRETO, regalo del viernes 18-12)** a Nosotros-Opus y **Salón de la Fama completo** a Nosotros-Sonnet:
@@ -80,6 +83,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 |---|---|---|
 | 2026-12-14 | Salón de la Fama: sala de Cuescos (SECRETA hasta que Javier abra el juego): se tocan y suenan, se solapan, aviso si los juegos están en silencio y órgano con «Navidad, Navidad» guiada. CSS y JS dentro de `_SalonCuescos.cshtml`, nunca en wwwroot | — |
 | 2026-12-14 | **Salón de la Fama** (`/Juegos/Salon`, `Services/Salon.cs`): salas de Briskas, cartas de Marrones, puzzles, tiradores y Briskas de bolsillo, de cada uno y visitables entre la familia; huecos en silueta con su pista. Entradas desde Juegos, Récords y el enlace antiguo `/Juegos/Bloques#salon`. | — |
+| 2026-12-15 | «¡Elsa, detrás!», versión jugable cerrada: motor, sala en tiempo real con máquina, 28 cuescos, comentarista, sorpresas, repetición, títulos, desbloqueos, paquete de Elsa y panel de Javi. Sin migración | — |
 | 2026-12-14 | Briska Noel: regalo para toda la casa, cada uno con su cara; lista de regalos para los siguientes, avisos de uno en uno y fuera de los juegos, y recuento del salón igual en todas partes. Sin migración | — |
 | 2026-12-14 | «Los mil besitos» (casilla 15 del adviento y Juegos, solo Raquel y Javi): mil besos para ganar el vale de la cena, con mordisquitos, despertador, Briska y Marcos. Sin migración de esquema | — |
 | 2026-12-14 | Briska de bolsillo, hornada 2 «Briska en color»: habitación con la hora en la ventana, árbol y nieve, baile con villancico; tabla de hornadas con cartel y pista | — |
