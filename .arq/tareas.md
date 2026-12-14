@@ -26,6 +26,8 @@
   Bripulgosa. Pendiente también que Javier vea la hornada 2 en el móvil.
 - **Los mil besitos**: Javier lo prueba en el móvil antes del día 15 (Juegos, o Admin → Adviento → día 15): sonidos, dedo puesto y ritmo.
 - Inventar un juego nuevo para la casilla del día 13 del adviento (el Arkanoid ya está abierto en Juegos desde el 21-11).
+- **«¡Elsa, detrás!» (SECRETO, regalo del viernes 18-12)** a Nosotros-Opus y **Salón de la Fama completo** a Nosotros-Sonnet:
+  `.arq/borradores/elsa-detras.md`.
 - **El Borrón (juego de ortografía)**: fase 1 hecha (motor y capítulo 1 en tres niveles); solo lo ven Javi y Raquel. Pendiente:
   que Javier lo pruebe en el móvil (dibujos, voz del loro, dificultad) y lo abra a los niños en «Qué se les resiste». La fase 2
   (capítulos escritos por el agente) espera a eso. Diseño en `.arq/borradores/borron.md`.
