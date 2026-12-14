@@ -1,0 +1,158 @@
+@* Dibujo de «Los mil besitos» (js/besitos.js): Raquel dormida, Javi a su lado, Briska, Marcos y el despertador.
+   Todo SVG propio. Las clases y los id «be-…» los mueve el JS. Las zonas de beso están al final (be-zonas). *@
+<svg class="be-svg" id="be-svg" viewBox="0 0 390 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+  <g id="be-beso"><path d="M0-3C-3-8-9-8-14-1C-9 8-4 9 0 9S9 8 14-1C9-8 3-8 0-3Z" fill="#d81f45" /><path d="M-12-.5Q-5 2 0 .5T12-.5" fill="none" stroke="#ffb3c2" stroke-width="1.600" stroke-linecap="round" /></g>
+  <linearGradient id="beG-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="be-c1" /><stop offset="1" class="be-c2" /></linearGradient>
+  <linearGradient id="beG-pared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d9c4" /><stop offset="1" stop-color="#f2c6ae" /></linearGradient>
+  <linearGradient id="beG-edredon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f9bdc" /><stop offset="1" stop-color="#4c66b4" /></linearGradient>
+  <linearGradient id="beG-pelo" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#5a2a1b" /><stop offset=".55" stop-color="#7d3d25" /><stop offset="1" stop-color="#a3552f" /></linearGradient>
+  <radialGradient id="beG-piel" cx=".46" cy=".42" r=".68"><stop offset="0" stop-color="#ffe0c6" /><stop offset=".62" stop-color="#f9c9a6" /><stop offset="1" stop-color="#e8a37e" /></radialGradient>
+  <radialGradient id="beG-pielj" cx=".55" cy=".4" r=".7"><stop offset="0" stop-color="#fbd2b2" /><stop offset="1" stop-color="#e39d76" /></radialGradient>
+  <radialGradient id="beG-rubor"><stop offset="0" stop-color="#f4736d" stop-opacity=".62" /><stop offset="1" stop-color="#f4736d" stop-opacity="0" /></radialGradient>
+  <radialGradient id="beG-iris"><stop offset="0" stop-color="#8a4e2a" /><stop offset=".7" stop-color="#5a2e18" /><stop offset="1" stop-color="#341708" /></radialGradient>
+  <radialGradient id="beG-sol"><stop offset="0" stop-color="#fff6c9" /><stop offset=".35" stop-color="#ffe08a" stop-opacity=".75" /><stop offset="1" stop-color="#ffd36a" stop-opacity="0" /></radialGradient>
+  <linearGradient id="beG-almohada" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8" /><stop offset="1" stop-color="#ecdff0" /></linearGradient>
+  <linearGradient id="beG-pijama" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9e4" /><stop offset="1" stop-color="#f3a9c1" /></linearGradient>
+  <pattern id="beP-estrellas" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(12)">
+    <path d="M14 8l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z" fill="#fff" opacity=".5" /><circle cx="46" cy="42" r="2.600" fill="#fff" opacity=".45" /><circle cx="42" cy="12" r="1.600" fill="#fff" opacity=".4" /><circle cx="12" cy="48" r="1.600" fill="#fff" opacity=".4" />
+  </pattern>
+  <pattern id="beP-lunares" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.800" fill="#fff" opacity=".8" /><circle cx="14" cy="14" r="1.800" fill="#fff" opacity=".8" /></pattern>
+  <radialGradient id="beG-penumbra" gradientUnits="userSpaceOnUse" cx="200" cy="385" r="430"><stop offset="0" stop-color="#b08a9c" /><stop offset=".32" stop-color="#8a6f9c" /><stop offset=".75" stop-color="#3f3f85" /><stop offset="1" stop-color="#23275f" /></radialGradient>
+  <clipPath id="beK-ventana"><rect x="128" y="112" width="134" height="104" rx="6" /></clipPath>
+</defs>
+
+<!-- pared y ventana -->
+<rect width="390" height="420" fill="url(#beG-pared)" />
+<g fill="#fff" opacity=".2"><path d="M30 40l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1zM352 60l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1zM70 150l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1zM318 150l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" /></g>
+<circle id="be-halo" cx="195" cy="165" r="230" fill="url(#beG-sol)" />
+<g clip-path="url(#beK-ventana)">
+  <rect x="128" y="112" width="134" height="104" fill="url(#beG-cielo)" />
+  <g id="be-estrellas" fill="#fff8d8"><circle cx="146" cy="128" r="1.600" /><circle cx="170" cy="142" r="1.200" /><circle cx="186" cy="122" r="1.500" /><circle cx="212" cy="138" r="1.300" /><circle cx="150" cy="160" r="1.200" /><circle cx="240" cy="158" r="1.400" /><path d="M243 122a11 11 0 1 0 9 17a9 9 0 0 1-9-17z" /></g>
+  <g id="be-solito"><circle cx="195" cy="216" r="46" fill="url(#beG-sol)" /><circle cx="195" cy="216" r="19" fill="#ffe27a" /></g>
+  <path d="M128 200q24-18 48-6t44-4 42 2v30H128z" fill="#6b8f7a" /><path d="M128 208q30-12 62-2t72-4v20H128z" fill="#4f7563" />
+</g>
+<rect x="128" y="112" width="134" height="104" rx="6" fill="none" stroke="#fffaf2" stroke-width="8" /><path d="M195 112v104M128 162h134" stroke="#fffaf2" stroke-width="5" /><rect x="118" y="214" width="154" height="10" rx="4" fill="#fffaf2" stroke="#d9b9a2" stroke-width="1.500" />
+<path d="M104 96q24 10 34 2q-4 56-24 104q-8 12-18 14q14-60 8-120z" fill="#f5a9b4" stroke="#b5626f" stroke-width="2" /><path d="M286 96q-24 10-34 2q4 56 24 104q8 12 18 14q-14-60-8-120z" fill="#f5a9b4" stroke="#b5626f" stroke-width="2" /><path d="M96 96h198" stroke="#9a6a4a" stroke-width="6" stroke-linecap="round" />
+
+<!-- mesilla, lámpara y despertador -->
+<g id="be-despertador"><g id="be-desp-cuerpo" stroke="#3a2018" stroke-width="2.400" stroke-linejoin="round">
+  <path d="M319 268l-6 9M353 268l6 9" stroke-width="4.500" stroke-linecap="round" /><circle cx="318" cy="222" r="9" fill="#ffc94d" /><circle cx="354" cy="222" r="9" fill="#ffc94d" /><path d="M336 216v-8M329 207h14" stroke-linecap="round" />
+  <circle cx="336" cy="246" r="26" fill="#ef5a5a" /><circle cx="336" cy="246" r="19" fill="#fffdf3" />
+  <text x="336" y="244" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="11" fill="#3a2018" stroke="none" id="be-hora">7:00</text>
+  <g id="be-desp-ojos" fill="#3a2018" stroke="none"><circle cx="330" cy="250" r="1.800" /><circle cx="342" cy="250" r="1.800" /></g><path id="be-desp-boca" d="M331 256q5 4 10 0" fill="none" stroke-width="1.800" stroke-linecap="round" />
+</g></g>
+
+<!-- cabecero y almohadas -->
+<rect y="420" width="390" height="180" fill="#e6d6ea" />
+<path d="M-10 300q0-34 34-34h342q34 0 34 34v150H-10z" fill="#b98259" stroke="#6b4128" stroke-width="3" /><path d="M8 306q0-22 22-22h330q22 0 22 22v120H8z" fill="#cf9a6e" opacity=".75" />
+<path d="M-40 350q40-32 100-22t64 26q18 60-4 118q-70 34-160 12z" fill="url(#beG-almohada)" stroke="#8d7690" stroke-width="2.500" />
+<path d="M92 330q50-30 124-24t150 16q26 8 26 40t-8 110q-70 34-150 30t-142-22q-18-40-14-84t14-66z" fill="url(#beG-almohada)" stroke="#8d7690" stroke-width="2.500" />
+<path d="M104 350q8 14 4 28M372 350q-10 12-8 26M360 462q-12-8-22-6" fill="none" stroke="#c3aec6" stroke-width="2.500" stroke-linecap="round" />
+
+<path id="be-rayos" d="M140 216L-60 760H120L180 216zM190 216L170 760H330L225 216zM235 216L400 700V420L258 216z" fill="#fff0b0" />
+
+<!-- Raquel -->
+<g id="be-raquel">
+  <g id="be-pelo-atras">
+    <path d="M214 221C158 217 116 246 107 292C101 321 83 333 83 360C83 382 97 388 93 408C89 428 70 437 74 461C78 483 99 482 112 474C112 494 134 505 150 491C160 501 178 500 186 488L238 488C248 500 264 501 274 491C290 504 311 494 312 474C326 482 346 481 349 459C352 436 333 428 330 408C327 388 341 382 340 358C339 332 321 321 315 292C306 246 268 218 214 221Z" fill="url(#beG-pelo)" stroke="#3a1a10" stroke-width="3" stroke-linejoin="round" />
+    <path d="M104 344C92 368 110 384 104 408C99 428 84 438 86 456M120 398C126 424 102 440 112 466M140 428C148 450 132 464 144 484M318 344C330 366 314 384 320 408C325 428 340 438 336 456M302 398C298 424 320 440 310 466M282 430C276 450 290 464 280 484" fill="none" stroke="#c98250" stroke-width="3.200" stroke-linecap="round" opacity=".8" />
+    <path d="M113 360C104 384 120 396 112 420M130 420C136 442 118 452 124 474M310 360C318 384 302 396 310 420M292 420C286 442 304 452 298 474" fill="none" stroke="#45200f" stroke-width="2.400" stroke-linecap="round" opacity=".65" />
+    <path d="M196 224C186 208 172 204 162 209M216 222C214 206 222 198 234 198M246 226C258 214 270 214 278 220M112 284C100 280 92 284 88 292" fill="none" stroke="#3a1a10" stroke-width="2.800" stroke-linecap="round" />
+  </g>
+  <!-- cuello, hombro y pijama -->
+  <path d="M176 412q4 40-14 62q40 26 96-2q-18-22-14-60z" fill="#efb28c" stroke="#8a4a30" stroke-width="2.500" /><path d="M180 432q30 24 62-2q-2 18-6 26q-26 14-50 0z" fill="#d98e69" opacity=".5" />
+  <path d="M170 468q-50 8-78 34q-22 22-28 76h282q-2-58-28-80q-24-22-68-30q-8 22-40 22t-40-22z" fill="url(#beG-pijama)" stroke="#9c4b67" stroke-width="2.600" stroke-linejoin="round" /><path d="M170 468q-50 8-78 34q-22 22-28 76h282q-2-58-28-80q-24-22-68-30q-8 22-40 22t-40-22z" fill="url(#beP-lunares)" />
+  <path d="M170 468q-10 6-6 18q18 16 46 18q28-2 46-18q4-10-6-18q-10 20-40 22q-30-2-40-22z" fill="#fff3f7" stroke="#9c4b67" stroke-width="2.200" stroke-linejoin="round" />
+  <!-- cara -->
+  <g id="be-cabeza">
+    <path d="M136 326C134 276 164 250 210 250S286 276 284 326C284 368 270 399 246 421C232 434 222 439 210 439S188 434 174 421C150 399 136 368 136 326Z" fill="url(#beG-piel)" stroke="#8a4a30" stroke-width="2.600" />
+    <ellipse cx="160" cy="376" rx="23" ry="17" fill="url(#beG-rubor)" class="be-rubor" /><ellipse cx="260" cy="376" rx="23" ry="17" fill="url(#beG-rubor)" class="be-rubor" />
+    <g fill="#c77d55" opacity=".6"><circle cx="150" cy="366" r="1.300" /><circle cx="159" cy="371" r="1.200" /><circle cx="166" cy="364" r="1.200" /><circle cx="172" cy="372" r="1.100" /><circle cx="156" cy="380" r="1.100" /><circle cx="270" cy="366" r="1.300" /><circle cx="261" cy="371" r="1.200" /><circle cx="254" cy="364" r="1.200" /><circle cx="248" cy="372" r="1.100" /><circle cx="264" cy="380" r="1.100" /><circle cx="205" cy="366" r="1" /><circle cx="216" cy="368" r="1" /></g>
+    <!-- cejas -->
+    <g id="be-cejas" fill="#3a1c0e"><path d="M147 319C153 306 170 300 190 308Q194 311 190 314C174 308 161 311 151 321Q146 324 147 319Z" /><path d="M273 319C267 306 250 300 230 308Q226 311 230 314C246 308 259 311 269 321Q274 324 273 319Z" /></g>
+    <!-- ojos cerrados -->
+    <g class="be-ojos be-o-dormida" fill="none" stroke="#3a1a10" stroke-linecap="round">
+      <path d="M149 340q4 3 8 3" stroke="#c98a66" stroke-width="1.500" /><path d="M150 342q19 17 40 2" stroke-width="3.800" /><path d="M271 342q-19 17-40 2" stroke-width="3.800" />
+      <path d="M152 345l-7 6M158 350l-5 7M166 353l-3 8M175 354v8M268 345l7 6M262 350l5 7M254 353l3 8M245 354v8" stroke-width="2.400" />
+      <path d="M154 332q17-8 34 1M266 332q-17-8-34 1" stroke="#cf8f6c" stroke-width="1.800" />
+    </g>
+    <!-- ojos apretados de risa -->
+    <g class="be-ojos be-o-risa" fill="none" stroke="#3a1a10" stroke-linecap="round"><path d="M150 352q18-22 40-2M270 352q-18-22-40-2" stroke-width="4.200" /><path d="M151 350l-8-3M154 344l-7-6M269 350l8-3M266 344l7-6" stroke-width="2.400" /><path d="M160 360q12 4 24 0M260 360q-12 4-24 0" stroke="#cf8f6c" stroke-width="1.800" /></g>
+    <!-- ojos abiertos -->
+    <g class="be-ojos be-o-abierta">
+      <path d="M150 345q16-18 41 0q-19 16-41 0z" fill="#fff" /><path d="M270 345q-16-18-41 0q19 16 41 0z" fill="#fff" />
+      <circle cx="171" cy="343" r="11" fill="url(#beG-iris)" /><circle cx="249" cy="343" r="11" fill="url(#beG-iris)" /><circle cx="171" cy="343" r="5.500" fill="#1c0b05" /><circle cx="249" cy="343" r="5.500" fill="#1c0b05" /><circle cx="175" cy="338.500" r="3.600" fill="#fff" /><circle cx="253" cy="338.500" r="3.600" fill="#fff" /><circle cx="167" cy="347" r="1.700" fill="#fff" opacity=".8" /><circle cx="245" cy="347" r="1.700" fill="#fff" opacity=".8" />
+      <g fill="none" stroke="#3a1a10" stroke-linecap="round"><path d="M148 346q18-22 43-1M272 346q-18-22-43-1" stroke-width="4" /><path d="M150 341l-7-5M156 335l-5-7M164 331l-2-7M270 341l7-5M264 335l5-7M256 331l2-7" stroke-width="2.400" /><path d="M155 351q16 9 33-2M265 351q-16 9-33-2" stroke-width="1.500" stroke="#8a4a30" /></g>
+    </g>
+    <!-- nariz -->
+    <g id="be-nariz"><path d="M206 338q-3 20-8 28" fill="none" stroke="#e0a17c" stroke-width="2.200" stroke-linecap="round" /><path d="M196 370q-5 9 3 12q5-2 11 2q6-4 11-2q8-3 3-12" fill="none" stroke="#a65f3f" stroke-width="2.600" stroke-linecap="round" /><ellipse cx="211" cy="365" rx="4.500" ry="2.600" fill="#fff3e4" opacity=".6" /></g>
+    <g id="be-arruga" fill="none" stroke="#b8704d" stroke-width="2" stroke-linecap="round"><path d="M196 350l-6-4M195 357l-7-1M224 350l6-4M225 357l7-1" /></g>
+    <!-- bocas -->
+    <g class="be-boca be-b-dormida"><path d="M188 402q22 11 44 0" fill="none" stroke="#9c3b3a" stroke-width="3.200" stroke-linecap="round" /><path d="M197 406q13 13 26 0q-13 5-26 0z" fill="#e07a78" /><path d="M185 399q-3 2-3 5M235 399q3 2 3 5" fill="none" stroke="#b8704d" stroke-width="1.800" stroke-linecap="round" /></g>
+    <g class="be-boca be-b-sonrie"><path d="M180 397q30 23 60 0" fill="none" stroke="#9c3b3a" stroke-width="3.400" stroke-linecap="round" /><path d="M192 405q18 15 36 0q-18 7-36 0z" fill="#e07a78" /><path d="M177 393q-4 3-3 8M243 393q4 3 3 8" fill="none" stroke="#b8704d" stroke-width="2" stroke-linecap="round" /></g>
+    <g class="be-boca be-b-risa"><path d="M174 393q36 8 72 0q-4 34-36 36q-32-2-36-36z" fill="#8c2430" stroke="#7a2a2a" stroke-width="2.800" stroke-linejoin="round" /><path d="M178 395q32 7 64 0q-1 8-4 12q-28 5-56 0q-3-4-4-12z" fill="#fff" /><path d="M192 421q18-10 36 0q-8 8-18 8t-18-8z" fill="#f0807f" /><path d="M170 389q-5 3-4 9M250 389q5 3 4 9" fill="none" stroke="#b8704d" stroke-width="2.200" stroke-linecap="round" /></g>
+    <g class="be-boca be-b-dientes"><path d="M171 388Q210 402 249 388Q246 420 210 424Q174 420 171 388Z" fill="#fff" stroke="#8c3a36" stroke-width="3" stroke-linejoin="round" /><path d="M199 396v9M210 397v10M221 396v9" stroke="#eadfd8" stroke-width="1.200" stroke-linecap="round" /><path d="M176 408Q210 434 244 408Q236 428 210 430Q184 428 176 408Z" fill="#dd6f6d" stroke="#8c3a36" stroke-width="2" stroke-linejoin="round" /><path d="M166 384q-5 3-3 9M254 384q5 3 3 9" fill="none" stroke="#b8704d" stroke-width="2.200" stroke-linecap="round" /></g>
+    <!-- pelo de delante: raya un poco a un lado y dos cortinas onduladas -->
+    <path d="M226 236C176 230 128 256 116 302C110 328 98 340 100 362C102 380 112 388 108 408C122 400 130 384 130 366C130 348 140 338 146 318C156 288 186 268 226 258Z" fill="url(#beG-pelo)" stroke="#3a1a10" stroke-width="2.600" stroke-linejoin="round" />
+    <path d="M224 236C268 234 298 258 306 302C311 328 323 340 321 362C319 380 309 388 313 408C299 400 291 384 291 366C291 346 284 336 278 316C270 288 252 268 224 258Z" fill="url(#beG-pelo)" stroke="#3a1a10" stroke-width="2.600" stroke-linejoin="round" />
+    <path d="M214 242C174 244 138 266 126 306C120 328 110 342 112 360M206 252C174 258 148 278 138 312C132 330 122 342 122 362M238 242C268 248 290 268 297 304C302 328 311 342 310 360M242 254C262 266 276 286 283 314C288 330 298 342 300 360" fill="none" stroke="#c98250" stroke-width="2.600" stroke-linecap="round" opacity=".8" />
+    <path d="M228 248C212 262 196 270 196 290C196 302 204 306 203 316C214 306 216 296 212 286C210 274 222 264 232 254Z" fill="#83432a" stroke="#3a1a10" stroke-width="2.200" stroke-linejoin="round" /><path d="M222 260C210 270 203 280 205 296" fill="none" stroke="#c98250" stroke-width="2" stroke-linecap="round" />
+  </g>
+</g>
+
+<!-- Javi -->
+<g id="be-javi"><g id="be-javi-cabeza">
+  <path d="M-60 520q10-70 66-84q48-4 74 34q20 34 22 90h-170z" fill="#4f8f86" stroke="#24514b" stroke-width="2.600" /><path d="M28 440q-4 22 6 34q24 4 38-16" fill="none" stroke="#24514b" stroke-width="2.200" />
+  <path d="M10 430q2 22-6 30q26 16 52 0q-6-14-2-32z" fill="#dc9670" stroke="#8a4a30" stroke-width="2.400" />
+  <path d="M-32 356q-4-58 46-66q54-4 64 46q3 14 3 24l9 14q3 6-5 8l0 8q-2 46-46 52q-40 2-58-30q-12-24-13-56z" fill="url(#beG-pielj)" stroke="#8a4a30" stroke-width="2.600" stroke-linejoin="round" />
+  <!-- barba -->
+  <path d="M-24 372q12 8 22-4q4 22 22 26q18-2 34-10q12-4 25 0l8 0q2 6-2 10q4 4 0 10q-2 42-46 50q-34 4-52-26q-10-24-11-56z" fill="#33231c" stroke="#1d120d" stroke-width="2.400" stroke-linejoin="round" />
+  <path d="M6 420q4 14 14 20M24 426q2 10 10 16M44 424q0 10 4 14M-8 404q2 14 8 20M62 420q-2 8-6 12" fill="none" stroke="#9b8c82" stroke-width="2.400" stroke-linecap="round" opacity=".85" />
+  <!-- oreja -->
+  <path d="M-20 352q-16-8-18 10t18 22q6-2 8-8z" fill="#eeb08a" stroke="#8a4a30" stroke-width="2.400" /><path d="M-24 360q-7 0-6 9q2 6 8 7" fill="none" stroke="#a65f3f" stroke-width="2" />
+  <!-- ojo feliz, ceja y moflete -->
+  <path d="M34 358q11-12 24 0" fill="none" stroke="#2a1710" stroke-width="4" stroke-linecap="round" /><path d="M32 341q12-11 28-4" fill="none" stroke="#2a1710" stroke-width="6" stroke-linecap="round" /><path d="M70 356q6-8 11 0" fill="none" stroke="#2a1710" stroke-width="3.600" stroke-linecap="round" />
+  <ellipse cx="40" cy="376" rx="16" ry="9" fill="url(#beG-rubor)" />
+  <!-- labios de beso -->
+  <g id="be-labios"><path d="M76 397q10-9 16-3q4 4-1 7q6 4 1 9q-7 5-16-3q-5-5 0-10z" fill="#e5616a" stroke="#8c2a35" stroke-width="2.200" stroke-linejoin="round" /><path d="M80 402h10" stroke="#8c2a35" stroke-width="1.800" stroke-linecap="round" /></g>
+  <!-- gorra del revés -->
+  <path d="M-34 344q-6-62 48-68q56-2 66 52q-30-12-60-8t-54 24z" fill="#b9a583" stroke="#5d4d35" stroke-width="2.600" stroke-linejoin="round" /><path d="M-34 344q-26 2-34 18q18 8 40-6z" fill="#9d8a69" stroke="#5d4d35" stroke-width="2.400" stroke-linejoin="round" /><path d="M14 276q-14 18-14 44M14 276q24 10 34 40" fill="none" stroke="#8f7d5e" stroke-width="2" /><circle cx="15" cy="276" r="4" fill="#9d8a69" stroke="#5d4d35" stroke-width="2" />
+</g></g>
+
+<!-- edredón -->
+<g id="be-edredon">
+  <path id="be-manta" d="M-10 560q40-26 96-18t116 14t112-14t92 14V780H-10z" fill="url(#beG-edredon)" stroke="#2f4384" stroke-width="3" /><path d="M-10 560q40-26 96-18t116 14t112-14t92 14V780H-10z" fill="url(#beP-estrellas)" />
+  <path d="M-10 560q40-26 96-18t116 14t112-14t92 14v34q-46-22-92-12t-112 16t-116-14t-96 16z" fill="#fff6ee" stroke="#8d7690" stroke-width="2.500" />
+  <path d="M60 640q30 40 20 120M330 630q-24 50-10 130M200 700q10 30 0 60" fill="none" stroke="#3b5199" stroke-width="3" stroke-linecap="round" opacity=".55" />
+  <!-- mano -->
+  <g id="be-mano"><path d="M352 528C366 552 352 586 318 600L290 612C282 598 280 584 286 570C304 562 318 546 326 524Z" fill="url(#beG-pijama)" stroke="#9c4b67" stroke-width="2.500" stroke-linejoin="round" /><path d="M352 528C366 552 352 586 318 600L290 612C282 598 280 584 286 570C304 562 318 546 326 524Z" fill="url(#beP-lunares)" /><path d="M282 568q-8 20 4 44l10-3q-11-20-4-44z" fill="#fff3f7" stroke="#9c4b67" stroke-width="2.200" stroke-linejoin="round" /><path d="M278 566q-14-6-30 0q-14 4-20 14q-8 2-8 9q0 5 7 5q-4 8 4 10q2 8 11 6q5 6 12 1q14 2 30-2q-8-18-2-38q-4-2-6-1z" fill="url(#beG-piel)" stroke="#8a4a30" stroke-width="2.400" stroke-linejoin="round" /><path d="M227 594q10 0 18-6M231 604q10 0 18-6M242 610q8-1 14-6" fill="none" stroke="#b8704d" stroke-width="2" stroke-linecap="round" /></g>
+  <!-- barriguita -->
+  <g id="be-chichita">
+    <path d="M120 664q-10-32 24-44q46-14 96-2q36 10 28 46q-6 38-74 40t-74-40z" fill="url(#beG-pijama)" stroke="#9c4b67" stroke-width="2.600" /><path d="M120 664q-10-32 24-44q46-14 96-2q36 10 28 46q-6 38-74 40t-74-40z" fill="url(#beP-lunares)" />
+    <g id="be-barriga"><path d="M134 668q0-30 60-30t60 30q-2 34-60 34t-60-34z" fill="url(#beG-piel)" stroke="#8a4a30" stroke-width="2.600" /><path d="M190 672q4-6 8 0q0 9-4 10q-4-1-4-10z" fill="#c77d55" stroke="#a65f3f" stroke-width="1.800" /><path d="M146 656q-5 12 1 24M242 656q5 12-1 24" fill="none" stroke="#d98e69" stroke-width="2.400" stroke-linecap="round" /><ellipse cx="180" cy="652" rx="26" ry="7" fill="#fff3e4" opacity=".5" /></g>
+    <path d="M104 690q40 20 90 18t92-20q12 10 2 26q-44 24-96 22t-92-22q-8-14 4-24z" fill="#fff6ee" stroke="#8d7690" stroke-width="2.500" />
+  </g>
+  <g id="be-bocado" fill="none" stroke="#c43b4e" stroke-width="3.500" stroke-linecap="round"><path d="M172 652q22-13 46 0M172 682q22 13 46 0" stroke-dasharray="1 8" /></g>
+</g>
+
+<!-- Briska -->
+<g id="be-briska"><g stroke="#0d0d12" stroke-width="2.400" stroke-linejoin="round">
+  <path d="M300 780q-12-60 10-92q22-30 58-26q50 6 54 70v48z" fill="#25252d" />
+  <path d="M352 668q26-18 48 2q16 26 4 56q-18 4-26-14z" fill="#191920" />
+  <path d="M318 690q-30 2-46 22q-14 18 2 30q22 12 54-2z" fill="#33333d" /><path d="M276 742q18 12 46-2q-4 16-22 18t-24-16z" fill="#f48a98" />
+  <path d="M262 716q2-12 16-12q10 2 8 12q-4 10-14 10t-10-10z" fill="#0b0b10" /><ellipse cx="271" cy="711" rx="4" ry="2.400" fill="#fff" opacity=".55" stroke="none" />
+</g><circle cx="322" cy="696" r="8" fill="#ffd58a" stroke="#0d0d12" stroke-width="2" /><circle cx="320" cy="696" r="5" fill="#1a0e06" /><circle cx="318" cy="693.500" r="1.800" fill="#fff" /><path d="M308 682q10-8 20-3" stroke="#4a4a56" stroke-width="3" fill="none" stroke-linecap="round" /><path d="M336 750q30 14 66 2l0 14q-36 12-68 0z" fill="#e0263c" stroke="#7d1020" stroke-width="2" /></g>
+
+<!-- Marcos -->
+<g id="be-nino"><g stroke-linejoin="round">
+  <path d="M-6 780q0-40 40-50h30q40 8 42 50z" fill="#2a4a9a" stroke="#17294f" stroke-width="2.600" /><path d="M36 722v16q14 10 28 0v-16z" fill="#dc9670" stroke="#8a4a30" stroke-width="2.200" />
+  <path d="M14 676q-12-2-11 10t13 14zM86 676q12-2 11 10t-13 14z" fill="#f3b58f" stroke="#8a4a30" stroke-width="2.200" /><path d="M14 672q0-40 36-40t36 40q0 36-14 48q-10 10-22 10t-22-10q-14-12-14-48z" fill="url(#beG-piel)" stroke="#8a4a30" stroke-width="2.400" />
+  <path d="M8 676q-12-18 0-32q-4-18 16-22q8-14 26-8q18-8 28 6q18 4 14 22q12 14 0 34q-4-18-16-24q-8 6-18 0q-8 8-18 0q-6 6-16 4q-12 4-16 20z" fill="#3d2519" stroke="#1d100a" stroke-width="2.400" /><path d="M20 636q8-10 18-6M46 630q10-8 20-2M70 636q10-2 14 8" fill="none" stroke="#7a5138" stroke-width="2.600" stroke-linecap="round" />
+  <path d="M26 672q7-5 15-1M60 671q8-4 15 1" stroke="#1d100a" stroke-width="4" fill="none" stroke-linecap="round" /><circle cx="34" cy="684" r="4.600" fill="#2a1710" /><circle cx="67" cy="684" r="4.600" fill="#2a1710" /><circle cx="35.500" cy="682" r="1.600" fill="#fff" /><circle cx="68.500" cy="682" r="1.600" fill="#fff" /><path d="M48 690q-4 8 3 9" stroke="#a65f3f" stroke-width="2.200" fill="none" stroke-linecap="round" /><ellipse cx="51" cy="711" rx="8" ry="6" fill="#8c2430" stroke="#7a2a2a" stroke-width="2" />
+</g></g>
+
+<!-- penumbra y sol -->
+<rect id="be-penumbra" width="390" height="760" fill="url(#beG-penumbra)" />
+<g id="be-marcas"></g>
+</svg>

@@ -1,0 +1,82 @@
+/* Los mil besitos (prefijo be-) */
+.be-entrada { text-align: center; }
+.be-entrada h2 { margin: 2px 0 8px; font: italic 600 2rem/1.1 "Cormorant Garamond", serif; }
+.be-entrada p { margin: 0 0 8px; }
+.be-luna { font-size: 2.2rem; line-height: 1; }
+.be-entrada .btn { margin-top: 8px; }
+.be-entrada .be-total { margin: 14px 0 0; }
+.be-rescate { text-align: center; margin: 14px 0; opacity: 0; visibility: hidden; animation: be-aparece .4s 7s forwards; }
+.be-rescate button, .be-atasco { background: none; border: 0; color: inherit; font: 600 .85rem/1.4 Nunito, sans-serif; text-decoration: underline; opacity: .8; padding: 10px; }
+.be-rescate.no { display: none; }
+.be-rescate.ya { animation: none; opacity: 1; visibility: visible; }
+@keyframes be-aparece { to { opacity: 1; visibility: visible; } }
+
+.be { --c1: #0f1638; --c2: #2c3470; --luz: 0; position: fixed; inset: 0; z-index: 900; background: #171c40; overflow: hidden; touch-action: none; overscroll-behavior: none;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; font-family: Nunito, sans-serif; color: #fff; }
+.be[hidden], .be [hidden] { display: none !important; }
+.be-svg { position: absolute; inset: 0; width: min(100%, 520px); height: 100%; margin: 0 auto; display: block; touch-action: none; }
+.be-c1 { stop-color: var(--c1); } .be-c2 { stop-color: var(--c2); }
+#be-penumbra { mix-blend-mode: multiply; opacity: calc((1 - var(--luz)) * .92); pointer-events: none; }
+#be-halo { opacity: calc(var(--luz) * .9); } #be-estrellas { opacity: calc(1 - var(--luz) * 2.2); }
+#be-solito { transform: translateY(calc((1 - var(--luz)) * 60px - 42px)); }
+#be-rayos { opacity: 0; transition: opacity 1.6s; }
+.be.manana #be-rayos { opacity: .34; }
+
+/* caras */
+.be-ojos, .be-boca, #be-arruga, #be-bocado { display: none; }
+.be[data-cara="dormida"] :is(.be-o-dormida, .be-b-dormida), .be[data-cara="sonrie"] :is(.be-o-dormida, .be-b-sonrie), .be[data-cara="nariz"] :is(.be-o-risa, .be-b-dormida, #be-arruga),
+.be[data-cara="risa"] :is(.be-o-risa, .be-b-risa), .be[data-cara="abierta"] :is(.be-o-abierta, .be-b-dientes) { display: inline; }
+#be-cabeza, #be-pelo-atras { transform: rotate(4deg); transform-origin: 210px 440px; transition: transform .25s; }
+.be[data-cara="nariz"] :is(#be-cabeza, #be-pelo-atras) { transform: rotate(1deg); }
+.be[data-cara="abierta"] :is(#be-cabeza, #be-pelo-atras) { transform: rotate(-2deg); }
+.be-rubor { transition: opacity .3s; opacity: .75; } .be[data-cara="risa"] .be-rubor, .be[data-cara="sonrie"] .be-rubor { opacity: 1; }
+#be-cejas { transition: transform .2s; } .be[data-cara="risa"] #be-cejas, .be[data-cara="abierta"] #be-cejas { transform: translateY(-5px); } .be[data-cara="nariz"] #be-cejas { transform: translateY(5px); }
+#be-raquel { animation: be-respira 4.2s ease-in-out infinite; transform-origin: 210px 560px; }
+@keyframes be-respira { 50% { transform: translateY(-3px) scale(1.006); } }
+.be.risas #be-raquel { animation: be-risa .16s linear infinite; } .be.risas #be-manta { animation: be-risa .2s linear infinite; }
+@keyframes be-risa { 25% { transform: translate(-2px, 1px) rotate(-.5deg); } 75% { transform: translate(2px, -1px) rotate(.5deg); } }
+
+/* Javi y las visitas */
+#be-javi { transform: translate(var(--jx, 0), var(--jy, 0)); transition: transform .13s ease-out; }
+#be-javi.va #be-labios { transform: scale(1.18); transform-origin: 84px 401px; }
+#be-briska { transform: translate(150px, 60px); transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); } #be-briska.sale { transform: none; }
+#be-nino { transform: translate(-130px, 60px); transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); } #be-nino.sale { transform: none; }
+#be-chichita { transform: translateY(40px) scale(.7); transform-origin: 194px 690px; opacity: 0; transition: transform .45s cubic-bezier(.3, 1.5, .5, 1), opacity .25s; } #be-chichita.sale { transform: none; opacity: 1; }
+#be-chichita.sale #be-barriga { animation: be-barriguita 1.8s ease-in-out infinite; transform-origin: 194px 690px; } @keyframes be-barriguita { 50% { transform: scale(1.04); } }
+#be-chichita.gelatina #be-barriga { animation: be-gelatina .28s linear infinite; } @keyframes be-gelatina { 0%, 100% { transform: scale(1.1, .9); } 50% { transform: scale(.92, 1.1); } }
+.be.mordisco #be-bocado { display: inline; }
+#be-desp-cuerpo { transform-origin: 336px 262px; } #be-despertador.suena #be-desp-cuerpo { animation: be-suena .1s linear infinite; } @keyframes be-suena { 25% { transform: rotate(-9deg) scale(1.12); } 75% { transform: rotate(9deg) scale(1.12); } }
+
+/* besos */
+.be-marca { pointer-events: none; animation: be-marca 1.9s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes be-marca { 0% { transform: scale(.3); opacity: 0; } 10% { transform: scale(1.25); opacity: .95; } 20% { transform: scale(1); } 60% { opacity: .75; } 100% { transform: scale(1); opacity: 0; } }
+.be-marca.queda { animation: be-queda .7s cubic-bezier(.3, 1.5, .5, 1) both; } @keyframes be-queda { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.be-mas { pointer-events: none; font: 800 19px Nunito, sans-serif; fill: #fff; stroke: #b3173d; stroke-width: 4px; paint-order: stroke; text-anchor: middle; animation: be-mas 1s ease-out forwards; }
+.be-mas.gordo { font-size: 34px; }
+@keyframes be-mas { 0% { transform: translateY(6px); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-46px); opacity: 0; } }
+
+/* textos */
+.be-arriba { position: absolute; left: 0; right: 0; top: max(10px, env(safe-area-inset-top)); display: flex; justify-content: space-between; align-items: flex-start; padding: 0 12px; pointer-events: none; max-width: 520px; margin: 0 auto; }
+.be-redondo { pointer-events: auto; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(20, 22, 60, .45); color: #fff; font-size: 1.2rem; display: grid; place-items: center; padding: 0; }
+.be-cuenta { text-align: center; text-shadow: 0 2px 10px rgba(40, 10, 40, .55), 0 0 2px rgba(40, 10, 40, .5); }
+.be-cuenta b { display: block; font: 800 3.5rem/.95 Nunito, sans-serif; font-variant-numeric: tabular-nums; } .be-cuenta b.salta { animation: be-salta .22s; } @keyframes be-salta { 40% { transform: scale(1.12); } }
+.be-cuenta small { font-weight: 800; font-size: .95rem; letter-spacing: .04em; }
+.be-bocadillo { position: absolute; left: 50%; top: 23.5%; transform: translateX(-50%); max-width: min(78vw, 330px); width: max-content; margin: 0; padding: 9px 15px; border-radius: 18px; background: #fffaf2; color: #43231c; font-weight: 700; font-size: 1.02rem; line-height: 1.25; text-align: center; box-shadow: 0 4px 14px rgba(20, 10, 40, .3); pointer-events: none; animation: be-salir .2s; }
+.be-bocadillo::after { content: ""; position: absolute; left: 50%; bottom: -8px; margin-left: -9px; border: 9px solid transparent; border-top-color: #fffaf2; border-bottom: 0; }
+.be-bocadillo.der { left: auto; right: 14px; transform: none; } .be-bocadillo.der::after { left: auto; right: 34px; }
+.be-bocadillo.abajo { top: auto; bottom: 25%; } .be-bocadillo.izq { left: 14px; transform: none; } .be-bocadillo.izq::after { left: 44px; }
+@keyframes be-salir { from { opacity: 0; } }
+.be-frase { position: absolute; left: 0; right: 0; bottom: 3.5%; min-height: 19%; display: grid; place-items: center; margin: 0; padding: 0 22px; font: italic 600 clamp(2.5rem, 12.5vw, 3.7rem)/1.02 "Cormorant Garamond", serif; text-align: center; text-wrap: balance; color: #fff; text-shadow: 0 2px 14px rgba(20, 20, 80, .7), 0 0 34px rgba(255, 120, 160, .6); pointer-events: none; animation: be-frase 4.2s ease both; }
+@keyframes be-frase { 0% { opacity: 0; transform: scale(.8); } 10% { opacity: 1; transform: scale(1.04); } 16%, 84% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-14px); } }
+.be-final { position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(92%, 400px); box-sizing: border-box; padding: 14px 18px 18px; border-radius: 24px; background: #fffaf2; color: #43231c; text-align: center; box-shadow: 0 10px 40px rgba(60, 20, 30, .4); animation: be-sube .7s cubic-bezier(.2, 1.2, .4, 1); touch-action: manipulation; }
+@keyframes be-sube { from { transform: translate(-50%, 110%); } }
+.be-buenos { margin: 0; font: italic 600 2.1rem/1 "Cormorant Garamond", serif; color: #b3173d; } .be-mil { margin: 4px 0 10px; } 
+.be-vale { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 12px; padding: 10px; border: 2px dashed #c98a3a; border-radius: 14px; background: #fff1d2; font-size: 1.08rem; line-height: 1.2; } .be-vale span { font-size: 1.7rem; }
+.be-final .btn + .btn { margin-top: 8px; background: none; color: #43231c; border: 1px solid #d9c3ad; }
+.be-prueba { position: absolute; right: 12px; top: 70px; border: 0; border-radius: 12px; padding: 8px 10px; background: rgba(20, 22, 60, .55); color: #fff; font: 700 .75rem Nunito, sans-serif; }
+.be-atasco { position: absolute; left: 0; right: 0; bottom: max(6px, env(safe-area-inset-bottom)); margin: auto; color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  #be-raquel, .be.risas #be-raquel, .be.risas #be-manta, #be-chichita #be-barriga, #be-desp-cuerpo, .be-cuenta b { animation: none !important; }
+  #be-javi, #be-briska, #be-nino, #be-chichita { transition: none; }
+  .be-marca, .be-mas, .be-frase { animation-name: be-quieto; } @keyframes be-quieto { 0%, 75% { opacity: .9; } 100% { opacity: 0; } } .be-marca.queda { animation: none; }
+}

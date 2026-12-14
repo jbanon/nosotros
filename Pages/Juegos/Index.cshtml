@@ -1,4 +1,5 @@
 @page
+@inject Love.Services.Besitos Besitos
 @inject Love.Services.DueloCifras Duelo
 @inject Love.Services.JuegosDiarios Diarios
 @inject Love.Services.LineaArte Linea
@@ -98,6 +99,16 @@
         <span class="jg-regalo-ico" aria-hidden="true">🎁</span>
         <span><b>@(User.EsAdmin() ? "El regalo de Raquel" : "Tienes un regalo 💝")</b>
         <small>@(User.EsAdmin() ? "Vista previa: 5 tiradas extra (3 seises)" : rgT == null ? "5 tiradas extra del dado, solo para ti" : $"Te quedan {rgN - rgT.Usadas} tiradas extra")</small></span>
+    </a>
+}
+@if (await Besitos.Puede(User))
+{
+    // Los mil besitos (2026-12-14): solo Javi, y Raquel desde que gana el vale del día 15 del adviento
+    var beC = await Besitos.Leer();
+    <a class="jg-regalo" href="/Juegos/Besitos">
+        <span class="jg-regalo-ico" aria-hidden="true">💋</span>
+        <span><b>Los mil besitos</b>
+        <small>@(beC.Total > 0 ? $"{beC.Total.ToString("N0", new System.Globalization.CultureInfo("de-DE"))} besitos y subiendo" : User.EsAdmin() ? "Su vale del día 15: pruébalo sin gastarlo" : "Cinco minutitos más…")</small></span>
     </a>
 }
 @if (await Borron.Puede(User))

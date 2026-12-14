@@ -95,9 +95,16 @@
                 <partial name="_Secuencia" model="@(new Love.Pages.Shared.SecuenciaVista(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "", sqUrl, sqMeta, sqRecord, sqBatidos, Model.EsAdminVista, c.Dia))" />
                 if (Model.EsAdminVista) { <p class="sq-nota-admin" id="sq-vale">Vista de admin: ella verá este vale al batir su récord @sqMeta veces (tu progreso aquí no se guarda).</p> }
             }
-            if (sqMeta == 0 || sqGanado || Model.EsAdminVista)
+            var beMeta = AdvientoService.MetaBesos(c);
+            if (beMeta > 0 && (!sqGanado || Model.EsAdminVista))
             {
-            <section class="adv-tarjeta vale @(c.CanjeadoEl != null ? "ya-canjeado" : "")">
+                var beFecha = Model.Preview ? Model.Hoy.ToString("yyyy-MM-dd") : null;
+                <partial name="_Besitos" model="@(new BesitosVista($"/Adviento/Dia/{c.Dia}?handler=Besos" + (beFecha != null ? $"&fecha={beFecha}" : ""), Model.Besos, Model.EsAdminVista, c.Titulo, c.Dia, beFecha))" />
+                if (Model.EsAdminVista) { <p class="sq-nota-admin">Vista de admin: ella verá este vale al llegar a los mil besitos (lo tuyo no se guarda).</p> }
+            }
+            if (sqMeta == 0 && beMeta == 0 || sqGanado || Model.EsAdminVista)
+            {
+            <section id="vale" class="adv-tarjeta vale @(c.CanjeadoEl != null ? "ya-canjeado" : "")">
                 <div class="vale-borde">
                     <span class="vale-ico">🎟️</span>
                     <p class="vale-titulo">@c.Titulo</p>
@@ -118,6 +125,10 @@
                     @if (Model.CanjeSimulado) { <p class="canjeado-sub" style="opacity:.85"><i>Vista previa: así lo verá ella al canjearlo. No se ha guardado nada.</i></p> }
                 }
             </section>
+            }
+            if (beMeta > 0 && sqGanado && !Model.EsAdminVista)
+            {
+                <p class="centrado"><a class="btn adv-btn fantasma" href="/Juegos/Besitos">💋 Otra mañana de besitos</a></p>
             }
         }
         else if (c.Tipo == TipoCasilla.Final)
@@ -229,6 +240,7 @@
         @if (conVideo) { <script src="/js/cine.js" asp-append-version="true"></script> }
         @if (c.Tipo == TipoCasilla.Bolas) { <script src="/js/bolas.js" asp-append-version="true"></script> }
         @if (AdvientoService.MetaSecuencia(c) > 0 && (!AdvientoService.ValeGanado(c) || Model.EsAdminVista)) { <script src="/js/secuencia.js" asp-append-version="true"></script> }
+        @if (AdvientoService.MetaBesos(c) > 0 && (!AdvientoService.ValeGanado(c) || Model.EsAdminVista)) { <script src="/js/besitos.js" asp-append-version="true"></script> }
         @if (c.Tipo is TipoCasilla.Globos or TipoCasilla.Arkanoid or TipoCasilla.Comecocos) { <partial name="_JuegoScripts" model="@c.Tipo" /> }
     }
     <script src="/js/briska.js" asp-append-version="true"></script>

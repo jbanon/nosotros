@@ -24,6 +24,7 @@
   17:00 y con su nombre en `HORNADAS`: 3 (21-12), trucos que se le enseñan (pata, croqueta, hacerse la muerta); 4 (28-12), visitas
   entre las Briskas de la casa; 5 (4-1), regalos de Reyes y armario; 6 (11-1), paseos y escuela de perra guía; 7 (18-1), aparece
   Bripulgosa. Pendiente también que Javier vea la hornada 2 en el móvil.
+- **Los mil besitos**: Javier lo prueba en el móvil antes del día 15 (Juegos, o Admin → Adviento → día 15): sonidos, dedo puesto y ritmo.
 - Inventar un juego nuevo para la casilla del día 13 del adviento (el Arkanoid ya está abierto en Juegos desde el 21-11).
 - **El Borrón (juego de ortografía)**: fase 1 hecha (motor y capítulo 1 en tres niveles); solo lo ven Javi y Raquel. Pendiente:
   que Javier lo pruebe en el móvil (dibujos, voz del loro, dificultad) y lo abra a los niños en «Qué se les resiste». La fase 2
@@ -75,6 +76,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-14 | «Los mil besitos» (casilla 15 del adviento y Juegos, solo Raquel y Javi): mil besos para ganar el vale de la cena, con mordisquitos, despertador, Briska y Marcos. Sin migración de esquema | — |
 | 2026-12-14 | Briska de bolsillo, hornada 2 «Briska en color»: habitación con la hora en la ventana, árbol y nieve, baile con villancico; tabla de hornadas con cartel y pista | — |
 | 2026-12-14 | Briska de bolsillo, ciclo semanal: nace el lunes a las 17:00 y se despide el domingo a las 19:00 (calendario del servidor), huevo solo, edades y umbrales para 6 días; las de 11 días acaban con sus reglas. Sin migración | — |
 | 2026-12-14 | Gastos: «Saldar» el acumulado del año (con deshacer y línea en el Histórico) y anotación mensual de los 1.200 € en lugar de la nota fija. Todo en Config, sin migración | — |

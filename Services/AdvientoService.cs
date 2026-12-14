@@ -196,8 +196,17 @@ public class AdvientoService(AppDb db)
         }
         catch { return (0, 0); }
     }
+    // ---------- Vale con «Los mil besitos» (día 15): Datos {"besos": 1000}; Estado {"ganado": true} ----------
+    public static int MetaBesos(AdvientoCasilla c) => c.Tipo == TipoCasilla.Vale && Json(c)["besos"] is JsonValue v && v.TryGetValue<int>(out var n) ? n : 0;
+    static bool BesosGanados(AdvientoCasilla c)
+    {
+        try { return JsonNode.Parse(string.IsNullOrWhiteSpace(c.Estado) ? "{}" : c.Estado)?["ganado"]?.GetValue<bool>() ?? false; }
+        catch { return false; }
+    }
+    public static void GanarBesos(AdvientoCasilla c) => c.Estado = Serializar(new { ganado = true });
+
     /// <summary>Vale ya ganado (o sin juego).</summary>
-    public static bool ValeGanado(AdvientoCasilla c) { var m = MetaSecuencia(c); return m == 0 || ProgresoSecuencia(c).Batidos >= m; }
+    public static bool ValeGanado(AdvientoCasilla c) { if (MetaBesos(c) > 0) return c.CanjeadoEl != null || BesosGanados(c); var m = MetaSecuencia(c); return m == 0 || ProgresoSecuencia(c).Batidos >= m; }
     /// <summary>Apunta una partida: si supera el récord, cuenta como récord batido. Devuelve el progreso.</summary>
     public static (int Record, int Batidos) ApuntarSecuencia(AdvientoCasilla c, int nivel)
     {

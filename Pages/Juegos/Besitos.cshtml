@@ -1,0 +1,20 @@
+@page
+@model Love.Pages.Juegos.BesitosModel
+@{
+    ViewData["Title"] = "Los mil besitos";
+    ViewData["Tema"] = "navidad";
+}
+<div class="adviento dia">
+    <div class="cielo"></div>
+    <header class="adv-cab">
+        <a class="volver" href="/Juegos" aria-label="Volver">‹</a>
+        <div class="crece">
+            <p class="adv-sobre">Juegos · solo vosotros</p>
+            <h1>💋 Los mil besitos</h1>
+        </div>
+    </header>
+    <partial name="_Besitos" model="@(new BesitosVista("/Juegos/Besitos?handler=Besos", Model.Cuenta, User.EsAdmin()))" />
+    @if (User.EsAdmin()) { <p class="sq-nota-admin">Tus partidas no se guardan ni tocan el contador de Raquel.</p> }
+</div>
+@Html.AntiForgeryToken()
+@section Scripts { <script src="/js/besitos.js" asp-append-version="true"></script> }

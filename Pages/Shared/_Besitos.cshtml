@@ -1,0 +1,55 @@
+@model BesitosVista
+@* «Los mil besitos» (js/besitos.js, css/besitos.css): la tarjeta de entrada y la pantalla del juego. En la casilla 15 gana el vale. *@
+@{
+    var sigue = Model.Cuenta.N > 0;
+    var datos = System.Text.Json.JsonSerializer.Serialize(new
+    {
+        url = Model.Url, n = Model.Cuenta.N, vez = Model.Cuenta.Vez, total = Model.Cuenta.Total, meta = Besitos.Meta, admin = Model.Admin, casilla = Model.Vale != null,
+        frases = Besitos.Frases.Select(f => new { a = f.A, frase = f.Frase }), mordisco = Besitos.FraseMordisco, grito = Besitos.GritoMordisco,
+    });
+}
+<link rel="stylesheet" href="/css/besitos.css" asp-append-version="true" />
+<section class="adv-tarjeta be-entrada">
+    <p class="be-luna" aria-hidden="true">🌙</p>
+    <h2>Los mil besitos</h2>
+    <p>Son las siete de la mañana. Tú duermes. Javi, no.</p>
+    <p class="suave2">Toca donde quieras un besito. Si dejas el dedo puesto, no para.</p>
+    <button type="button" class="btn adv-btn primario ancho" id="be-empezar" disabled>@(sigue ? $"Seguir: llevas {Model.Cuenta.N} besitos" : "Cinco minutitos más…")</button>
+    @if (Model.Vale == null && Model.Cuenta.Total > 0) { <p class="be-total">💋 <b>@Model.Cuenta.Total.ToString("N0", new System.Globalization.CultureInfo("de-DE"))</b> besitos @(Model.Admin ? "le has dado ya" : "desde el primer día")</p> }
+</section>
+@if (Model.Vale != null)
+{
+    @* Si el juego no arranca (o se rompe), a los pocos segundos sale este enlace: no depende del JS. *@
+    <form method="post" id="be-rescate" class="be-rescate" action="/Adviento/Dia/@Model.Casilla?handler=VerVale@(Model.Fecha != null ? $"&fecha={Model.Fecha}" : "")">
+        @Html.AntiForgeryToken()
+        <button>¿No se abre el juego? Ver el vale</button>
+    </form>
+}
+<div class="be" id="be" hidden role="dialog" aria-label="Los mil besitos">
+    <partial name="_BesitosEscena" />
+    <div class="be-arriba">
+        <button type="button" class="be-redondo" id="be-salir" aria-label="Salir (se guarda por dónde vas)">‹</button>
+        <div class="be-cuenta" aria-live="off"><b id="be-n">0</b><small>besitos</small></div>
+        <button type="button" class="be-redondo" id="be-mudo" aria-label="Sonido">🔊</button>
+    </div>
+    <p class="be-bocadillo" id="be-dice" hidden></p>
+    <p class="be-frase" id="be-frase" aria-live="polite" hidden></p>
+    <div class="be-final" id="be-final" hidden>
+        <p class="be-buenos">Buenos días</p>
+        <p class="be-mil"><b>1.000</b> besitos, contados uno a uno</p>
+        @if (Model.Vale != null)
+        {
+            <div class="be-vale"><span>🎟️</span><b>@Model.Vale</b></div>
+            <button type="button" class="btn adv-btn primario ancho" id="be-ver">Coger mi vale</button>
+        }
+        else
+        {
+            <p class="be-total" id="be-total"></p>
+            <button type="button" class="btn adv-btn primario ancho" id="be-otra">Otros cinco minutitos</button>
+            <a class="btn adv-btn ancho" href="/Juegos">Levantarse</a>
+        }
+    </div>
+    @if (Model.Admin) { <button type="button" class="be-prueba" id="be-prueba">+100 (prueba)</button> }
+    @if (Model.Vale != null) { <button type="button" class="be-atasco" id="be-atasco" hidden>¿No va bien? Ver el vale</button> }
+</div>
+<script type="application/json" id="be-datos">@Html.Raw(datos)</script>

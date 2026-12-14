@@ -327,6 +327,19 @@ public class SeedService(AppDb db, IWebHostEnvironment env, IConfiguration cfg, 
             await db.SaveChangesAsync();
             log.LogInformation("Adviento: el vale del día 5 se gana con el juego de la secuencia");
         }
+        // 2026-12-14: el vale del día 15 se gana con «Los mil besitos». Solo se añade "besos" a sus datos: título, texto y lo demás
+        // quedan como los tenga Javier. Si ya estaba abierta, el vale no se le quita: cuenta como ganado.
+        var v15 = await Hecha("migr:dia15-besitos") ? null : await db.Adviento.FirstOrDefaultAsync(x => x.Anio == 2026 && x.Dia == 15 && x.Tipo == TipoCasilla.Vale && !x.Datos.Contains("\"besos\""));
+        await Marcar("migr:dia15-besitos");
+        if (v15 != null)
+        {
+            var datos = AdvientoService.Json(v15) as System.Text.Json.Nodes.JsonObject ?? new System.Text.Json.Nodes.JsonObject();
+            datos["besos"] = Besitos.Meta;
+            v15.Datos = datos.ToJsonString();
+            if (v15.AbiertaEl != null || v15.CanjeadoEl != null) AdvientoService.GanarBesos(v15);
+            await db.SaveChangesAsync();
+            log.LogInformation("Adviento: el vale del día 15 se gana con «Los mil besitos»");
+        }
     }
 
     /// <summary>Borra, una sola vez, un invitado (nunca de la familia) con todo lo suyo: marcas, dados, murdokus, partidas, duelos y rondas.

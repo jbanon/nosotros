@@ -520,6 +520,18 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   sin ganar, el vale no se ve ni se puede canjear. Javi lo ve todo y su progreso solo va en sessionStorage.
   Se cambia la meta (o se quita el juego) editando el JSON de la casilla en Admin.
 
+## Los mil besitos (Javier, 2026-12-14)
+- Las mañanas en que Javi le da mil besitos a Raquel antes de levantarse. **Los besos los da él**; ella toca y los recibe. Tierno
+  y divertido, nada picante. Unos 3 minutos, no se puede perder. `js/besitos.js` (ajustes en `AJ`, sucesos en `GUION`),
+  `css/besitos.css` (prefijo `be-`), dibujo SVG propio en `_BesitosEscena.cshtml`, servidor en `Services/Besitos.cs`.
+- **Frases de Javi, literales** (`Besitos.Frases`, `FraseMordisco`, `GritoMordisco`): no se corrigen ni se ponen otras en su boca.
+- Casilla 15: `Datos {"besos": 1000}` = el vale se gana con el juego; `Estado {"ganado": true}`. El arreglo de una vez
+  (`migr:dia15-besitos`) solo añade «besos»; si la casilla ya estaba abierta, el vale cuenta como ganado. Si el juego no arranca, a
+  los 7 s sale un enlace para ver el vale (sin JS); si pasan 45 s sin besos, también dentro del juego.
+- `Config["besitos"]` = mañana a medias, mañanas y total de Raquel, que suma para siempre. Lo de Javi no se guarda; él tiene un
+  botón «+100 (prueba)».
+- En Juegos, solo Javi (siempre) y Raquel (desde que lo gana). Los niños e invitados, ni por URL. Fuera de Récords, noticias y dado.
+
 ## Bolas de Navidad (Javier, 2026-12-01)
 - Juego de seguimiento de objetos (tipo "multiple object tracking"): unas bolas brillan doradas 2,3 s, luego todas
   iguales se mueven rebotando y al pararse se tocan las doradas. Nivel n: seguir 2+⌊(n-1)/2⌋ de 2·seguir+2 bolas,

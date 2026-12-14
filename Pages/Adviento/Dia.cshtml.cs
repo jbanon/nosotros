@@ -22,7 +22,7 @@ public class PeticionJuego
     public int Nivel { get; set; }
 }
 
-public class DiaModel(AdvientoService adv, AppDb db, ConfigService config, BriskaImagenes briska) : PageModel
+public class DiaModel(AdvientoService adv, AppDb db, ConfigService config, BriskaImagenes briska, Besitos besitos) : PageModel
 {
     public AdvientoCasilla Casilla { get; set; } = null!;
     public List<AdvientoCasilla> Todas { get; set; } = new();
@@ -38,6 +38,8 @@ public class DiaModel(AdvientoService adv, AppDb db, ConfigService config, Brisk
     public List<AdvientoCasilla> Fotos { get; set; } = new();
     public string Firma { get; set; } = "";
     public Vineta? VinetaRegalo { get; set; }
+    /// <summary>Casilla de «Los mil besitos»: por dónde va.</summary>
+    public Besitos.Cuenta Besos { get; set; } = new(0, 0, 0);
     /// <summary>El admin pulsó "Canjear": se le enseña el vale canjeado sin guardar nada.</summary>
     public bool CanjeSimulado { get; set; }
     public string BriskaJson => briska.Json();
@@ -87,6 +89,7 @@ public class DiaModel(AdvientoService adv, AppDb db, ConfigService config, Brisk
             if (VinetaRegalo != null && c.Resuelta && !EsAdmin && VinetaRegalo.MostradaEl == null) { VinetaRegalo.MostradaEl = Hoy; await db.SaveChangesAsync(); }
         }
         Firma = await config.Get(ConfigClaves.Firma, "Javier");
+        if (AdvientoService.MetaBesos(c) > 0 && !EsAdmin) Besos = await besitos.Leer();
         if (c.Tipo == TipoCasilla.Final)
         {
             var frase = await config.Get(ConfigClaves.AdvientoFrase, "");
@@ -203,6 +206,24 @@ public class DiaModel(AdvientoService adv, AppDb db, ConfigService config, Brisk
         var (record, batidos) = EsAdmin ? AdvientoService.ProgresoSecuencia(Casilla) : AdvientoService.ApuntarSecuencia(Casilla, p.Nivel);
         if (!EsAdmin) await db.SaveChangesAsync();
         return new JsonResult(new { record, batidos, meta, ganado = batidos >= meta });
+    }
+
+    /// <summary>Vale con «Los mil besitos»: guarda por dónde va; con mil, el vale es suyo (el admin no guarda nada).</summary>
+    public async Task<IActionResult> OnPostBesos(int dia, [FromBody] Besitos.Peticion p, DateOnly? fecha)
+    {
+        if (!await Cargar(dia, fecha) || Cerrada || AdvientoService.MetaBesos(Casilla) == 0) return NotFound();
+        if (EsAdmin) return new JsonResult(new { p.N, p.Vez, Total = 0 });
+        var c = await besitos.Apuntar(p);
+        if (p.N >= Besitos.Meta && c.Vez > p.Vez && !AdvientoService.ValeGanado(Casilla)) { AdvientoService.GanarBesos(Casilla); await db.SaveChangesAsync(); }
+        return new JsonResult(c);
+    }
+
+    /// <summary>Botón del final del juego, y también la salida si el juego falla: el vale nunca se queda sin poder verse.</summary>
+    public async Task<IActionResult> OnPostVerVale(int dia, DateOnly? fecha)
+    {
+        if (!await Cargar(dia, fecha) || Cerrada || AdvientoService.MetaBesos(Casilla) == 0) return NotFound();
+        if (!EsAdmin && !AdvientoService.ValeGanado(Casilla)) { AdvientoService.GanarBesos(Casilla); await db.SaveChangesAsync(); }
+        return Redirect($"/Adviento/Dia/{dia}" + (Preview ? $"?fecha={Hoy:yyyy-MM-dd}" : "") + "#vale");
     }
 
     public async Task<IActionResult> OnPostCanjear(int dia, DateOnly? fecha)
