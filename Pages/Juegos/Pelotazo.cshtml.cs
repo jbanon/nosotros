@@ -41,8 +41,7 @@ public class PelotazoModel(Marcas marcas, Love.Services.Marrones mr) : PageModel
                 Abierta = p.N == 1 || User.EsAdmin() || Lista[p.N - 2].Record != null });
         foreach (var g in Love.Services.Marrones.Gente) Caras[g.Slug] = mr.UrlCara(g.Slug);
         foreach (var t in Tiradores)
-            ListaTiradores.Add(new(t.Id, t.Nombre, t.Superar, t.Poder, UrlTirador(t.Id),
-                t.Superar is not int n || User.EsAdmin() || (n <= Lista.Count && Lista[n - 1].Record != null)));
+            ListaTiradores.Add(new(t.Id, t.Nombre, t.Superar, t.Poder, UrlTirador(mr, t.Id), TieneTirador(t, f, User.EsAdmin())));
         Gente = JsonSerializer.Serialize(Love.Services.Marrones.Gente.Where(g => Rivales.Contains(g.Slug))
             .Select(g => new { slug = g.Slug, nombre = g.Nombre, color = g.Color, cara = Caras[g.Slug] }));
     }
@@ -51,13 +50,16 @@ public class PelotazoModel(Marcas marcas, Love.Services.Marrones mr) : PageModel
     public IActionResult OnGetTirador(string id)
     {
         if (!Tiradores.Any(t => t.Id == id)) return NotFound();
-        var ruta = RutaTirador(id);
+        var ruta = RutaTirador(mr, id);
         if (!System.IO.File.Exists(ruta)) return NotFound();
         Response.Headers.CacheControl = "private, max-age=604800";
         return PhysicalFile(ruta, "image/webp");
     }
-    string RutaTirador(string id) => Path.Combine(mr.CarpetaCaras, $"tirador-{id}.webp");
-    string UrlTirador(string id) => $"/Juegos/Pelotazo?handler=Tirador&id={id}&v={System.IO.File.GetLastWriteTimeUtc(RutaTirador(id)).Ticks:x}";
+    static string RutaTirador(Love.Services.Marrones mr, string id) => Path.Combine(mr.CarpetaCaras, $"tirador-{id}.webp");
+    /// <summary>¿Lo tiene abierto alguien? (También para el Salón de la Fama.)</summary>
+    public static bool TieneTirador(Tirador t, Marcas.Ficha f, bool admin) =>
+        t.Superar is not int n || admin || (n <= Pantallas.Length && f.J.TryGetValue(Pantallas[n - 1].Id, out var m) && m.F != null);
+    public static string UrlTirador(Love.Services.Marrones mr, string id) => $"/Juegos/Pelotazo?handler=Tirador&id={id}&v={System.IO.File.GetLastWriteTimeUtc(RutaTirador(mr, id)).Ticks:x}";
     /// <summary>Versión de los niveles JSON (para que el móvil no tire de la caché vieja).</summary>
     public string VersionNiveles(IWebHostEnvironment env) =>
         Directory.GetFiles(Path.Combine(env.WebRootPath, "js", "tirachinas", "niveles"), "*.json").Max(f => System.IO.File.GetLastWriteTimeUtc(f)).Ticks.ToString("x");

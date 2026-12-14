@@ -115,7 +115,7 @@
           caja.innerHTML = `<p class="gl-titulo">${nivel === 0 ? '¡SEIS! 🎲' : nivel === 1 ? '¡Seis y dado a salvo! 🐶' : '¡Seis, dado a salvo y sin cartero! 🏆'} ¡Briska nueva!</p>
             ${escalera(d.hoy, -1, max)}${img}<p class="bq-nombre">${esc(b.nombre)}</p><p>${b.img ? esc(b.frase) : 'Javi la está dibujando… pronto la verás 🎨'}</p>
             ${llevo}<p class="dado-sig">${siguiente(d.hoy)}</p>`;
-          botones(`<div class="dado-botones"><a class="btn adv-btn ancho" href="/Juegos/Bloques#salon">🏛️ Ver el salón</a><button type="button" class="btn adv-btn primario ancho" data-cerrar>Seguir</button></div>`);
+          botones(`<div class="dado-botones"><a class="btn adv-btn ancho" href="/Juegos/Salon#briskas">🏛️ Ver el salón</a><button type="button" class="btn adv-btn primario ancho" data-cerrar>Seguir</button></div>`);
           confeti();
         };
       }
@@ -141,7 +141,7 @@
           const b = await x.json();
           caja.innerHTML = `<span class="regalo-cinta">${esc(r.cinta)}</span><p class="gl-titulo">¡Una Briska nueva, y es la tuya!</p>
             <img class="bq-revela rg-suya" src="${esc(b.img)}" alt="" /><p class="bq-nombre">${esc(b.nombre)}</p><p>${esc(b.frase)}</p>
-            <div class="dado-botones"><a class="btn adv-btn primario ancho" href="/Juegos/Bloques#salon">🏛️ Verla en el salón</a><button type="button" class="btn adv-btn ancho" data-cerrar>Gracias</button></div>`;
+            <div class="dado-botones"><a class="btn adv-btn primario ancho" href="/Juegos/Salon#briskas">🏛️ Verla en el salón</a><button type="button" class="btn adv-btn ancho" data-cerrar>Gracias</button></div>`;
           caja.querySelector('[data-cerrar]').addEventListener('click', cerrar); confeti();
         } catch { abriendo = false; caja.querySelector('.rg-fallo').hidden = false; }
       };
@@ -159,7 +159,7 @@
       capa.innerHTML = `<div class="dado-caja"><span class="regalo-cinta">🎁 Regalo de domingo</span>
         <p class="gl-titulo">¡Una Briska nueva para todos!</p>
         <img class="bq-revela" src="${esc(r.img)}" alt="" /><p class="bq-nombre">${esc(r.nombre)}</p>
-        <p>${esc(r.frase)}</p><p class="suave2">Ya está en tu Salón de la BriskaFama… y trae juego nuevo.</p>
+        <p>${esc(r.frase)}</p><p class="suave2">Ya está en tu Salón de la Fama… y trae juego nuevo.</p>
         <div class="dado-botones"><a class="btn adv-btn primario ancho" href="${esc(r.url)}">🫧 ¡A jugar!</a><button type="button" class="btn adv-btn ancho" data-cerrar>Gracias</button></div></div>`;
       capa.querySelector('[data-cerrar]').addEventListener('click', () => { capa.remove(); listo(); });
       document.body.appendChild(capa); confeti();

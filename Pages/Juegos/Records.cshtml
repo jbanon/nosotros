@@ -21,6 +21,7 @@
         </div>
     </header>
 
+    <a class="btn adv-btn ancho" href="/Juegos/Salon">🏛️ Salón de la Fama</a>
     @if (Model.Tabla.Count == 0)
     {
         <section class="adv-tarjeta cerrada-msg"><span class="grande">🏆</span><p class="msg">Aún no hay récords.</p><p class="suave2">Juega a cualquier cosa y aquí empezará la liga.</p></section>
@@ -70,6 +71,8 @@
                             <img src="@(img ?? "/img/briska/briskabird.png")" alt="@nombre" title="@nombre" loading="lazy" />
                         }
                     </div>
+                    @if (t.P.Id == Model.YoId) { <a class="rc-salon" href="/Juegos/Salon">🏛️ Tu Salón de la Fama ›</a> }
+                    else if (t.Slug != null && !User.EsInvitado()) { <a class="rc-salon" href="/Juegos/Salon?de=@t.Slug">🏛️ Visitar su salón ›</a> }
                 </div>
                 <dl class="rc-datos">
                     <div><dt>🎮 Partidas</dt><dd>@t.Partidas</dd></div>
@@ -175,10 +178,10 @@
         </ul>
     }
 
-    <section class="adv-tarjeta rc-dado-info">
+    <section class="adv-tarjeta rc-dado-info" id="dado">
         <p class="gl-titulo">🎲 El dado de la BriskaFama</p>
         <p>Cada juego da <b>una tirada al día</b> al cumplir su reto (y ganar un duelo, también). Con un <b>6</b>, entra una Briska nueva en tu salón. Puedes conseguir <b>hasta tres al día</b>, pero cada una cuesta más: para la 2ª, además del 6, Briska <b>no se tiene que comer el dado</b> 🐶; y para la 3ª, encima, <b>no puede llamar el cartero</b> 📬 (si llama, Briska sale a ladrar y la nueva se escapa).</p>
-        <a class="btn adv-btn ancho" href="/Juegos/Bloques#salon">🏛️ Ver mi Salón de la BriskaFama</a>
+        <a class="btn adv-btn ancho" href="/Juegos/Salon">🏛️ Ir a mi Salón de la Fama</a>
     </section>
     @if (Model.SinEstrenar.Count > 0) { <p class="rc-vacio">Aún sin estrenarse: @string.Join(", ", Model.SinEstrenar) 👀</p> }
 </div>

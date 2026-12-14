@@ -1790,12 +1790,6 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .bq-pantallas { display: grid; gap: 8px; }
 .bq-pantalla { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.12); color: #fff; font-size: 1rem; text-align: left; cursor: pointer; }
 .bq-pantalla span { font-size: 1.6rem; }
-.bq-galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
-.bq-briska { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border-radius: 16px; background: rgba(0,0,0,.25); color: #fff; text-align: center; border: 1px dashed rgba(255,255,255,.25); }
-.bq-briska.mia { background: rgba(253,224,71,.14); border: 1px solid rgba(253,224,71,.6); }
-.bq-briska img { width: 72px; height: 72px; object-fit: contain; }
-.bq-briska b { font-size: .85rem; }
-.bq-briska small { font-size: .7rem; opacity: .8; line-height: 1.25; }
 .bq-silueta img { filter: brightness(0) opacity(.45); }
 .bq-revela { display: block; width: 150px; height: 150px; object-fit: contain; margin: 6px auto; animation: sq-bote 1.4s ease-in-out infinite; }
 .bq-revela.bq-silueta img { width: 150px; height: 150px; object-fit: contain; }
@@ -1867,8 +1861,6 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 @keyframes fl-frase { 0% { opacity: 0; transform: translate(-50%, 10px) scale(.8); } 12% { opacity: 1; transform: translate(-50%, 0) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -14px); } }
 .fl-vuela { position: fixed; z-index: 70; }
 .fl-vuela.mio { bottom: 120px; } .fl-vuela.suyo { top: 80px; }
-.bq-briska.fundadora { border-color: rgba(251,191,36,.9); box-shadow: 0 0 14px rgba(251,191,36,.25); }
-.bq-briska.fundadora b::after { content: ' ⭐'; }
 
 /* ---------- Récords de la casa (Juegos/Records) ---------- */
 .rc-titulo { font-size: 1.15rem; margin: 26px 4px 10px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
@@ -1963,6 +1955,8 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 @keyframes dado-aparece { from { opacity: 0; } }
 .jg-records .jg-vista { background: radial-gradient(circle at 50% 30%, #fde68a, #f59e0b 55%, #b45309); font-size: 2.6rem; }
 .jg-records { border: 2px solid color-mix(in srgb, #f59e0b 55%, transparent); }
+.jg-salon .jg-vista { background: radial-gradient(circle at 50% 30%, #f7d894, #2c7a64 60%, #12382f); } .jg-salon { border-color: color-mix(in srgb, #2c7a64 55%, transparent); }
+.rc-salon { display: inline-block; padding: 10px 0 2px; font-weight: 700; color: inherit; }
 .rc-noticias li.rc-nueva { background: linear-gradient(90deg, rgba(253,224,71,.22), rgba(253,224,71,.06)); border: 1px solid rgba(253,224,71,.5); }
 .dado-caja .btn.adv-btn { display: block; width: 100%; padding: 12px 14px; border-radius: 16px; font-weight: 800; font-size: 1rem; text-decoration: none; text-align: center; cursor: pointer;
   background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.4); }

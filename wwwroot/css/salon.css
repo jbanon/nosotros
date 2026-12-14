@@ -1,0 +1,91 @@
+/* Salón de la Fama (prefijo sf-): galería de noche. Pared verde botella, focos cálidos, latón y alfombra granate. Colores fijos: igual de día y de noche. */
+.sf { --pared: #12382f; --pared2: #0a231d; --laton: #d9a441; --laton2: #8a5f1c; --marfil: #f8edd6; --granate: #7a1f33; --hueco: #0c2a23;
+  position: relative; margin: 0 auto; max-width: 720px; min-height: 100dvh; padding: 8px 14px calc(var(--nav-alto) + env(safe-area-inset-bottom) + 28px); color: var(--marfil); background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .022) 0 22px, transparent 22px 44px), linear-gradient(180deg, var(--pared2), var(--pared) 380px); }
+body:has(.sf) { background: #0a231d; }
+.sf a { color: inherit; }
+.sf :focus-visible, .sf-ficha :focus-visible { outline: 3px solid #ffe08a; outline-offset: 2px; }
+.sf-cab { display: flex; align-items: center; gap: 4px; }
+.sf-cab h1 { flex: 1; margin: 0; text-align: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.75rem; font-weight: 600; color: #ffe3a3; }
+.sf-volver { width: 44px; height: 44px; display: grid; place-items: center; font-size: 1.5rem; text-decoration: none; }
+
+.sf-entrada { position: relative; text-align: center; padding: 22px 0 46px; margin: 0 -14px; overflow: hidden; background: radial-gradient(58% 78% at 50% 24%, rgba(255, 214, 130, .38), transparent 70%); }
+.sf-entrada::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 240px; height: 40px; transform: translateX(-50%); background: linear-gradient(180deg, #8f2740, var(--granate)); clip-path: polygon(26% 0, 74% 0, 100% 100%, 0 100%); }
+.sf-retrato { display: grid; place-items: center; width: 124px; height: 124px; margin: 0 auto; overflow: hidden; border-radius: 50%; border: 7px solid var(--laton); box-shadow: 0 0 0 3px var(--laton2), inset 0 0 0 3px var(--laton2), 0 14px 28px rgba(0, 0, 0, .5); background: var(--c); font-size: 3rem; }
+.sf-retrato img { width: 100%; height: 100%; object-fit: cover; }
+.sf-de { margin: 14px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.7rem; font-weight: 600; line-height: 1.1; }
+.sf-cuenta { margin: 4px 0 0; color: #e7d5ab; } .sf-cuenta b { font-size: 1.4rem; color: #ffe08a; }
+.sf-cordon { position: absolute; inset: auto 0 0; height: 66px; z-index: 1; }
+.sf-cordon i { position: absolute; bottom: 4px; width: 8px; height: 56px; border-radius: 4px; background: linear-gradient(90deg, #f5d283, var(--laton2)); }
+.sf-cordon i:first-child { left: 13%; } .sf-cordon i:last-child { right: 13%; }
+.sf-cordon i::before { content: ""; position: absolute; left: -4px; top: -10px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff1c9, var(--laton) 60%); }
+.sf-cordon i::after { content: ""; position: absolute; top: -10px; width: 22vw; max-width: 130px; height: 32px; border-bottom: 7px solid #a52c48; border-radius: 0 0 50% 50%; }
+.sf-cordon i:first-child::after { right: 4px; } .sf-cordon i:last-child::after { left: 4px; }
+
+.sf-gente { display: flex; gap: 12px; overflow-x: auto; padding: 14px 2px 8px; scrollbar-width: none; }
+.sf-gente a { flex: 0 0 58px; display: grid; justify-items: center; gap: 3px; text-decoration: none; font-size: .8rem; font-weight: 700; }
+.sf-gente span { display: grid; place-items: center; width: 52px; height: 52px; overflow: hidden; border-radius: 50%; border: 3px solid rgba(248, 237, 214, .35); background: var(--c); }
+.sf-gente img { width: 100%; height: 100%; object-fit: cover; }
+.sf-gente .aqui span { border-color: #ffe08a; box-shadow: 0 0 14px rgba(255, 208, 110, .65); }
+.sf-gente small { color: #e7d5ab; font-weight: 600; }
+.sf-plano { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; overflow-x: auto; margin: 0 -14px; padding: 8px 14px; background: rgba(10, 35, 29, .95); scrollbar-width: none; }
+.sf-plano a { flex: 1 0 auto; padding: 9px 10px; border-radius: 10px; background: #1b4b3f; text-align: center; text-decoration: none; font-size: .85rem; white-space: nowrap; }
+
+.sf-sala { padding-top: 30px; scroll-margin-top: 44px; }
+.sf-sala h2 { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.7rem; font-weight: 600; line-height: 1.1; color: #ffe3a3; text-wrap: balance; }
+.sf-lema { margin: 4px 0 10px; color: #dfd0ac; }
+.sf-barra { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: .85rem; font-weight: 700; }
+.sf-barra::before { content: ""; order: 1; flex: 1; height: 0; }
+.sf-barra i { order: 0; height: 8px; min-width: 8px; max-width: calc(100% - 92px); border-radius: 4px; background: linear-gradient(90deg, var(--laton), #ffe08a); }
+.sf-barra span { order: 2; white-space: nowrap; }
+.sf-vitrina { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; }
+.sf-pieza { min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* El nicho: foco arriba, cristal y peana */
+.sf-nicho { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 48% 48% 8px 8px / 26% 26% 8px 8px; background: radial-gradient(74% 60% at 50% 46%, #f7d894, #a96f33 62%, #5c3217); box-shadow: inset 0 0 0 3px var(--laton2), 0 8px 14px rgba(0, 0, 0, .35); }
+.sf-nicho::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 246, 214, .6), transparent 72%); clip-path: polygon(42% 0, 58% 0, 98% 88%, 2% 88%); }
+.sf-nicho::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 0; height: 17%; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #fff9ea 0 22%, #d9c8a4 22% 30%, #efe2c6 30%); }
+.sf-figura { position: absolute; left: 7%; right: 7%; top: 12%; bottom: 14%; z-index: 1; display: grid; grid-template: 100% / 100%; place-items: end center; }
+.sf-figura img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 4px 4px rgba(50, 20, 0, .45)); }
+.sf-emo { font-size: 2.1rem; line-height: 1; }
+.sf-figura > .sf-emo { align-self: center; }
+.sf-interroga, .interroga { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 3rem; color: #39705f; }
+.sf-placa { display: block; margin: 6px auto 0; font-size: .82rem; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.estrella .sf-nicho { box-shadow: inset 0 0 0 3px #ffe08a, 0 0 16px rgba(255, 208, 110, .45); }
+.falta .sf-nicho { background: radial-gradient(74% 60% at 50% 46%, #1d5145, var(--hueco)); box-shadow: inset 0 0 0 2px #2c6656; }
+.falta .sf-nicho::before { opacity: .1; } .falta .sf-nicho::after { background: #245a4c; }
+.falta .sf-placa { color: #a9c4b6; font-weight: 600; }
+.sf-silueta { width: 100%; height: 100%; background: #061813; -webkit-mask: 50% 100% / contain no-repeat; mask: 50% 100% / contain no-repeat; }
+/* Puzzles: cuadros con su lamparita */
+.sf-puzzles .sf-vitrina, .sf-bolsillo .sf-vitrina { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sf-marco { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; overflow: hidden; background: #f3e3c3; }
+.sf-marco img { width: 100%; height: 100%; object-fit: cover; }
+.sf-puzzles .sf-nicho, .sf-ficha .sf-nicho:has(.sf-marco) { border-radius: 6px; border: 9px solid var(--laton); box-shadow: 0 0 0 2px var(--laton2), inset 0 0 0 2px var(--laton2), 0 12px 20px rgba(0, 0, 0, .45); }
+.sf-puzzles .sf-nicho::before, .sf-puzzles .sf-nicho::after, .sf-ficha .sf-nicho:has(.sf-marco)::before, .sf-ficha .sf-nicho:has(.sf-marco)::after { content: none; }
+.falta .sf-marco { background: var(--hueco); } .sf-puzzles .falta .sf-nicho, .sf-ficha.falta .sf-nicho:has(.sf-marco) { border-color: #3d5a3f; box-shadow: none; }
+.sf-bolsillo .sf-nicho { aspect-ratio: 5 / 4; border-radius: 10px; } .sf-bolsillo img { image-rendering: pixelated; filter: none; }
+/* Cartas, en cajones */
+.sf-marrones .sf-vitrina { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 2px 0 12px; }
+.sf-marrones .sf-nicho, .sf-ficha .sf-nicho { aspect-ratio: 1; }
+.sf-marrones .sf-nicho { aspect-ratio: 5 / 6; border-radius: 10px; background: linear-gradient(160deg, #fff6dd, #f4d48c); box-shadow: inset 0 0 0 3px #fff6dd, inset 0 0 0 5px #c5842a, 0 4px 8px rgba(0, 0, 0, .3); }
+.sf-marrones .sf-nicho::before, .sf-marrones .sf-nicho::after { content: none; }
+.sf-marrones .sf-figura { inset: 0; }
+.sf-marrones .falta .sf-nicho { background: var(--hueco); box-shadow: inset 0 0 0 2px #2c6656; }
+.falta .sf-emo:not(.interroga) { filter: brightness(0); opacity: .55; }
+.sf-cajon { border-top: 1px solid #2c6656; }
+.sf-cajon summary { display: flex; justify-content: space-between; gap: 10px; padding: 12px 2px; font-weight: 700; cursor: pointer; list-style: none; }
+.sf-cajon summary::-webkit-details-marker { display: none; } .sf-cajon summary::before { content: "▸"; color: var(--laton); transition: transform .2s; } .sf-cajon[open] summary::before { transform: rotate(90deg); }
+.sf-cajon summary span { flex: 1; } .sf-cajon small { font-size: .85rem; color: #e7d5ab; }
+.sf-ir { display: inline-block; margin-top: 14px; padding: 11px 16px; border-radius: 10px; background: #1b4b3f; font-weight: 700; text-decoration: none; }
+.sf-fin { margin: 34px 0 0; text-align: center; color: #dfd0ac; }
+
+.sf-ficha { width: min(340px, calc(100vw - 32px)); padding: 20px; border: 0; border-radius: 18px; color: #2d2213; background: #fbf2dd; text-align: center; box-shadow: 0 20px 60px rgba(0, 0, 0, .6); }
+.sf-ficha::backdrop { background: rgba(4, 16, 13, .82); }
+.sf-ficha[open] { animation: sf-sube .28s cubic-bezier(.2, 1.1, .4, 1); } @keyframes sf-sube { from { transform: translateY(24px); opacity: 0; } }
+.sf-ficha .sf-nicho { width: 210px; max-width: 100%; margin: 0 auto 14px; --laton: #d9a441; --laton2: #8a5f1c; --hueco: #0c2a23; }
+.sf-ficha .sf-emo { font-size: 5.4rem; }
+.sf-ficha h3 { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.7rem; line-height: 1.1; }
+.sf-ficha p { margin: 8px 0 0; line-height: 1.4; } #sf-f-dato { font-size: .92rem; color: #6b4a12; }
+.sf-ficha button { margin-top: 16px; padding: 12px 28px; border: 0; border-radius: 10px; background: #12382f; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+
+@media (min-width: 560px) { .sf-vitrina { grid-template-columns: repeat(5, minmax(0, 1fr)); } .sf-puzzles .sf-vitrina, .sf-bolsillo .sf-vitrina { grid-template-columns: repeat(4, minmax(0, 1fr)); } .sf-marrones .sf-vitrina { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: no-preference) { .tiene .sf-pieza:active .sf-figura, .sf-pieza:active .sf-nicho { transform: scale(.96); } .sf-nicho { transition: transform .15s; } }
+@media (prefers-reduced-motion: reduce) { .sf-ficha[open] { animation: none; } }

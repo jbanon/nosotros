@@ -41,6 +41,17 @@ public class BolsilloModel(AppDb db, Marcas marcas) : PageModel
         try { return CicloBriska.Aviso(Leer(valor).E, Ahora); } catch { return null; }   // un estado raro no rompe la página de Juegos
     }
 
+    /// <summary>Cuántas ha criado hasta el final de cada forma (perra guía, modelo…), para el Salón de la Fama. Las que se fueron con la abuela no cuentan.</summary>
+    public static Dictionary<string, int> Criadas(string? valor)
+    {
+        try
+        {
+            return (Leer(valor).E?["hist"] as JsonArray ?? []).Where(h => (string?)h?["forma"] != null && (string?)h["m"] is "gradua" or "campo")
+                .GroupBy(h => (string)h!["forma"]!).ToDictionary(g => g.Key, g => g.Count());
+        }
+        catch { return []; }   // un estado raro no rompe el salón
+    }
+
     public async Task OnGet()
     {
         ViewData["Tema"] = "navidad";

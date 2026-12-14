@@ -1,0 +1,104 @@
+@page
+@model Love.Pages.Juegos.SalonModel
+@using Love.Services
+@{
+    ViewData["Title"] = "Salón de la Fama";
+    var d = Model.Dueno;
+    var mia = Model.Puertas.First(p => p.D.Id == d.Id);
+    string Ini(string n) => string.IsNullOrEmpty(n) ? "?" : n[..1].ToUpperInvariant();
+
+    void Objeto(Salon.Sala s, Salon.Pieza p)
+    {
+        var marco = s.Id == "puzzles";
+        var frase = p.Mia ? p.Frase : p.Pista;
+        <button type="button" class="sf-pieza @(p.Mia ? "tiene" : "falta") @(p.Estrella ? "estrella" : "")" data-nombre="@(p.Mia ? p.Nombre : s.Id is "tiradores" or "puzzles" or "bolsillo" ? p.Nombre : "Aún por descubrir")" data-frase="@frase" data-dato="@p.Dato"
+                aria-label="@(p.Mia ? p.Nombre : $"Hueco: {p.Pista}")">
+            <span class="sf-nicho">
+                <span class="@(marco ? "sf-marco" : "sf-figura")">
+                    @if (p.Img != null && p.Mia) { <img src="@p.Img" alt="" loading="lazy" /> }
+                    else if (p.Img != null && !marco) { <i class="sf-silueta" style="-webkit-mask-image:url('@p.Img');mask-image:url('@p.Img')"></i> }
+                    else if (p.Mia || s.Id == "marrones") { <span class="sf-emo">@p.Emoji</span> }
+                    else { <span class="sf-emo interroga">?</span> }
+                </span>
+            </span>
+            @if (s.Id != "marrones") { <span class="sf-placa">@(p.Mia || s.Id is "tiradores" or "puzzles" or "bolsillo" ? p.Nombre : "¿?")</span> }
+        </button>
+    }
+}
+@section Head { <link rel="stylesheet" href="/css/salon.css" asp-append-version="true" /> }
+<div class="sf" style="--c:@d.Color">
+    <header class="sf-cab">
+        <a class="sf-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <h1>Salón de la Fama</h1>
+        <a class="sf-volver" href="/Juegos/Records" aria-label="Récords">🏆</a>
+    </header>
+
+    <section class="sf-entrada">
+        <span class="sf-retrato">@if (d.Cara != "") { <img src="@d.Cara" alt="" /> } else { <b>@Ini(d.Nombre)</b> }</span>
+        <p class="sf-de">@(Model.Mio ? "Tu salón" : $"El salón de {d.Nombre}")</p>
+        <p class="sf-cuenta"><b>@mia.Tiene</b> de @mia.Total piezas</p>
+        <div class="sf-cordon" aria-hidden="true"><i></i><i></i></div>
+    </section>
+
+    @if (Model.Puertas.Count > 1)
+    {
+        <nav class="sf-gente" aria-label="Visitar a">
+            @foreach (var p in Model.Puertas)
+            {
+                <a href="?de=@p.D.Slug" style="--c:@p.D.Color" class="@(p.D.Id == d.Id ? "aqui" : "")" aria-current="@(p.D.Id == d.Id ? "page" : null)">
+                    <span>@if (p.D.Cara != "") { <img src="@p.D.Cara" alt="" /> } else { <b>@Ini(p.D.Nombre)</b> }</span>@p.D.Nombre<small>@p.Tiene</small>
+                </a>
+            }
+        </nav>
+    }
+    <nav class="sf-plano" aria-label="Salas">
+        @foreach (var s in Model.Salas) { <a href="#@s.Id">@s.Emoji <b>@s.Tiene</b>/@s.Piezas.Count</a> }
+    </nav>
+
+    @foreach (var s in Model.Salas)
+    {
+        <section class="sf-sala sf-@s.Id" id="@s.Id">
+            <h2>@s.Nombre</h2>
+            <p class="sf-lema">@s.Lema</p>
+            <p class="sf-barra"><i style="width:@(s.Piezas.Count == 0 ? 0 : 100 * s.Tiene / s.Piezas.Count)%"></i><span>@(s.Tiene == s.Piezas.Count ? "¡Completa!" : $"{s.Tiene} de {s.Piezas.Count}")</span></p>
+            @if (s.Cajones != null)
+            {
+                var abierto = s.Piezas.Where(p => p.Mia).Select(p => p.Grupo).DefaultIfEmpty(s.Cajones.Keys.First()).Max();
+                foreach (var (n, titulo) in s.Cajones)
+                {
+                    var l = s.Piezas.Where(p => p.Grupo == n).ToList();
+                    <details class="sf-cajon" open="@(n == abierto)">
+                        <summary><span>@titulo</span><small>@l.Count(p => p.Mia)/@l.Count</small></summary>
+                        <div class="sf-vitrina">@foreach (var p in l) { Objeto(s, p); }</div>
+                    </details>
+                }
+            }
+            else { <div class="sf-vitrina">@foreach (var p in s.Piezas) { Objeto(s, p); }</div> }
+            @if (Model.Mio) { <a class="sf-ir" href="@s.Url">@s.Boton ›</a> }
+        </section>
+    }
+    <p class="sf-fin">Toca un hueco y te dice cómo llenarlo.</p>
+</div>
+<dialog class="sf-ficha" id="sf-ficha" aria-labelledby="sf-f-nombre">
+    <div id="sf-f-fig"></div>
+    <h3 id="sf-f-nombre"></h3>
+    <p id="sf-f-frase"></p>
+    <p id="sf-f-dato"></p>
+    <form method="dialog"><button>Cerrar</button></form>
+</dialog>
+@section Scripts {
+    <script>
+    (() => {
+      const f = document.getElementById('sf-ficha'), $ = id => document.getElementById(id);
+      document.querySelector('.sf').addEventListener('click', e => {
+        const b = e.target.closest('.sf-pieza'); if (!b) return;
+        f.className = 'sf-ficha ' + (b.classList.contains('tiene') ? 'tiene' : 'falta');
+        $('sf-f-fig').replaceChildren(b.querySelector('.sf-nicho').cloneNode(true));
+        $('sf-f-nombre').textContent = b.dataset.nombre; $('sf-f-frase').textContent = b.dataset.frase || '';
+        $('sf-f-dato').textContent = b.dataset.dato || ''; $('sf-f-dato').hidden = !b.dataset.dato;
+        f.showModal();
+      });
+      f.addEventListener('click', e => { if (e.target === f) f.close(); });
+    })();
+    </script>
+}

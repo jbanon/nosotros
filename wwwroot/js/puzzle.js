@@ -61,7 +61,7 @@
   }
   function celebrar() {
     sFin();
-    aviso(`<img src="/img/briska/premios/socorrista.webp" alt="" /><h2>¡Puzzle de la casa terminado!</h2><p>Todos los que habéis puesto alguna pieza ganáis la <b>Briska Socorrista</b>. Ya está en vuestro Salón de la BriskaFama 🏛️</p>`);
+    aviso(`<img src="/img/briska/premios/socorrista.webp" alt="" /><h2>¡Puzzle de la casa terminado!</h2><p>Todos los que habéis puesto alguna pieza ganáis la <b>Briska Socorrista</b>. Ya está en vuestro Salón de la Fama 🏛️</p>`);
   }
   casa = crear({
     cont: $('pz-casa-juego'), src: C.img, cols: C.cols, filas: C.filas, semilla: C.semilla, puestas: puestasDe(), bandeja: C.mias,
@@ -124,7 +124,7 @@
     if (j?.mejor) D.mejores[n] = j.mejor;
     aviso(`<p class="pz-grande">🧩</p><h2>¡Hecho en ${mmss(seg)}!</h2>
       <p>${j?.record ? `🏆 <b>¡Récord tuyo!</b>${antes ? ` (antes: ${mmss(antes)})` : ''}` : antes ? `Tu récord sigue en ${mmss(antes)}.` : ''}</p>
-      ${j?.socorrista ? `<img src="/img/briska/premios/socorrista.webp" alt="" /><p>¡Has ganado la <b>Briska Socorrista</b>! Ya está en tu Salón de la BriskaFama 🏛️</p>` : ''}`);
+      ${j?.socorrista ? `<img src="/img/briska/premios/socorrista.webp" alt="" /><p>¡Has ganado la <b>Briska Socorrista</b>! Ya está en tu Salón de la Fama 🏛️</p>` : ''}`);
     if (j?.dado) setTimeout(() => window.dadoBriska?.(j.dado), 1800);
   }
   $('pz-empezar').addEventListener('click', empezar);

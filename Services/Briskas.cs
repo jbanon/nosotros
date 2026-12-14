@@ -4,7 +4,7 @@ using Love.Models;
 namespace Love.Services;
 
 /// <summary>
-/// Salón de la BriskaFama: colección fija de Briskas con el cuerpo de otra cosa, premios de la Aventura de Bloques.
+/// Las Briskas del Salón de la Fama (<see cref="Salon"/>): colección fija de Briskas con el cuerpo de otra cosa, premios de la Aventura de Bloques.
 /// Al completar la aventura se tira un dado (en el servidor): solo con un 6 se desbloquea la siguiente de la colección
 /// (por persona, en Config["briskas:{id}"]). La imagen es wwwroot/img/briska/premios/{Id}.webp o .png (las primeras las dibujó Claude, ver tools/briskas);
 /// mientras no exista se enseña una silueta. Se pueden añadir más al final de la lista.

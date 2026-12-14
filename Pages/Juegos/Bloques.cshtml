@@ -3,7 +3,6 @@
 @{
     ViewData["Title"] = "Bloques: Aventura";
     var datos = AdvientoService.Serializar(new { tipo = "Arkanoid", modo = "aventura", vista = new { frase = "" }, resuelta = false, estado = (string?)null });
-    var nMias = Model.Galeria.Count(g => g.Mia);
 }
 <div class="adviento dia" data-particulas="nieve">
     <div class="cielo"></div>
@@ -18,24 +17,13 @@
     <section class="adv-tarjeta bq-aventura">
         <div class="bq-mapa" aria-hidden="true"><span>🧱</span><i></i><span>🎄</span><i></i><span>🎁</span><i></i><span class="bq-premio">❓</span></div>
         <p>Pásate <b>todas las pantallas seguidas</b> sin perder todas las vidas. Si las pierdes, vuelta a la primera.</p>
-        <p class="suave2">BriskaBird suelta premios: 🦴 pala larga · 🍪 bola lenta · ❤️ vida extra. Al acabar, la tirada del día del <b>dado de la BriskaFama</b> 🎲: con un 6, entra una Briska nueva en el salón. Y tu tiempo va a los <a href="/Juegos/Records">récords</a> ⏱️.</p>
+        <p class="suave2">BriskaBird suelta premios: 🦴 pala larga · 🍪 bola lenta · ❤️ vida extra. Al acabar, la tirada del día del <b>dado de la BriskaFama</b> 🎲: con un 6, entra una Briska nueva en tu <a href="/Juegos/Salon#briskas">Salón de la Fama</a>. Y tu tiempo va a los <a href="/Juegos/Records">récords</a> ⏱️.</p>
         <button type="button" class="btn adv-btn primario ancho" id="bq-aventura">¡Empezar la aventura!</button>
     </section>
     <h2 class="bq-titulo">Pantallas sueltas</h2>
     <div class="bq-pantallas" id="bq-pantallas"></div>
-    <h2 class="bq-titulo" id="salon">🏛️ Salón de la BriskaFama <span class="suave2">@nMias de @Model.Galeria.Count</span></h2>
-    <div class="bq-galeria">
-        @foreach (var (b, img, mia) in Model.Galeria)
-        {
-            <div class="bq-briska @(mia ? "mia" : "") @(b.Fundadora ? "fundadora" : "")">
-                @if (mia && img != null) { <img src="@img" alt="@b.Nombre" loading="lazy" /> }
-                else if (mia) { <span class="bq-silueta"><img src="/img/briska/briskabird.png" alt="" /></span> }
-                else { <span class="bq-incognita">?</span> }
-                <b>@(mia ? b.Nombre : "???")</b>
-                <small>@(mia ? (img == null ? "Javi la está dibujando… 🎨" : b.Frase) : b.Como ?? "Aún por descubrir")</small>
-            </div>
-        }
-    </div>
+    <a class="btn adv-btn ancho" id="salon" href="/Juegos/Salon#briskas">🏛️ Salón de la Fama</a>
+    <script>if (location.hash === '#salon') location.replace('/Juegos/Salon#briskas');   // enlace de antes</script>
 </div>
 <partial name="_JuegoPantalla" model="TipoCasilla.Arkanoid" />
 @Html.AntiForgeryToken()

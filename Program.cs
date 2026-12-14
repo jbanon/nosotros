@@ -94,6 +94,7 @@ builder.Services.AddScoped<Misterio>();
 builder.Services.AddScoped<Briskas>();
 builder.Services.AddScoped<Marcas>();
 builder.Services.AddScoped<PuzzleCasa>();
+builder.Services.AddScoped<Salon>();
 builder.Services.AddHostedService<FrancesProgramador>();
 builder.Services.AddHostedService<EfemeridesProgramador>();
 builder.Services.AddHostedService<NinasProgramador>();

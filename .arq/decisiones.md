@@ -600,6 +600,14 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   sale a ladrar y la nueva se escapa (1/24). Lo decide el servidor (`Briskas.TirarDado(usuario, nivel)`, contador
   `Dados.N` del día) y `dado.js` lo cuenta con suspense, prueba a prueba. Bloques usa la misma ventana del dado.
 
+## Salón de la Fama (Javier, 2026-12-14)
+- Sustituye al Salón de la BriskaFama (el dado conserva su nombre): `/Juegos/Salon`, `?de=slug` para visitar a otro. Una sala
+  por colección; nada se guarda aquí, cada una se lee de donde ya está (`Services/Salon.cs`).
+- Las salas dependen de **quién mira**: lo que uno no puede abrir no sale ni suma en el recuento. Invitados: solo el suyo, con
+  Briskas, puzzles y bolsillo.
+- Marrones: solo qué cartas tiene cada uno; el texto y el nombre los lee quien ya la tiene (o Javi y Raquel).
+- Los dibujos de `img/briska/bolsillo/` salen de los sprites de `js/bolsillo.js`.
+
 ## Hundir la flota (Javier, 2026-12-01)
 - Para dos móviles (`/Juegos/Flota`), mismo canal SSE + POST que el ping pong, pero aquí **el servidor es el árbitro**
   (`Services/Flota.cs`): guarda los dos tableros, valida colocación y disparos y manda a cada uno solo su vista

@@ -19,7 +19,7 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
 
     public record Persona(int Id, string Nombre, string Color);
     public record Tarjeta(Persona P, int Puntos, int Oros, int Platas, int Bronces, int Coronas, int NBriskas,
-        List<(string Nombre, string? Img)> Galeria, int Partidas, int Racha, int RachaMax, string? Favorito, int Tiradas, int Murdokus = 0);
+        List<(string Nombre, string? Img)> Galeria, int Partidas, int Racha, int RachaMax, string? Favorito, int Tiradas, int Murdokus = 0, string? Slug = null);
     public record Curiosidad(string Emoji, string Titulo, string Dato, string? Detalle = null);
     public record Ultima(Persona P, string Emoji, string Texto, string Hace);
 
@@ -115,7 +115,7 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
             var fav = jugadas[u].Where(x => x.Value > 0).OrderByDescending(x => x.Value).Select(x => NombreJuego(x.Key)).FirstOrDefault();
             var m = pts[u];
             Tabla.Add(new Tarjeta(p, m[0] * 3 + m[1] * 2 + m[2] + m[3] * 2, m[0], m[1], m[2], m[3], gal.Count, gal, n,
-                fi.Ult == Reloj.Hoy.ToString("yyyy-MM-dd") || fi.Ult == Reloj.Hoy.AddDays(-1).ToString("yyyy-MM-dd") ? fi.Racha : 0, fi.RachaMax, fav, da.T, mm));
+                fi.Ult == Reloj.Hoy.ToString("yyyy-MM-dd") || fi.Ult == Reloj.Hoy.AddDays(-1).ToString("yyyy-MM-dd") ? fi.Racha : 0, fi.RachaMax, fav, da.T, mm, Love.Services.Marrones.SlugDe(roles[u])));
         }
         Tabla = Tabla.OrderByDescending(t => t.Puntos).ThenByDescending(t => t.Oros).ThenByDescending(t => t.NBriskas).ThenByDescending(t => t.Partidas).ToList();
         foreach (var (u, p) in todos) Gente.TryAdd(u, p);   // los duelos y noticias pueden nombrar a cualquiera

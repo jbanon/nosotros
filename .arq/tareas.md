@@ -78,6 +78,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-14 | **Salón de la Fama** (`/Juegos/Salon`, `Services/Salon.cs`): salas de Briskas, cartas de Marrones, puzzles, tiradores y Briskas de bolsillo, de cada uno y visitables entre la familia; huecos en silueta con su pista. Entradas desde Juegos, Récords y el enlace antiguo `/Juegos/Bloques#salon`. Falta la sala que espera al otro encargo | — |
 | 2026-12-14 | Briska Noel: regalo para toda la casa, cada uno con su cara; lista de regalos para los siguientes, avisos de uno en uno y fuera de los juegos, y recuento del salón igual en todas partes. Sin migración | — |
 | 2026-12-14 | «Los mil besitos» (casilla 15 del adviento y Juegos, solo Raquel y Javi): mil besos para ganar el vale de la cena, con mordisquitos, despertador, Briska y Marcos. Sin migración de esquema | — |
 | 2026-12-14 | Briska de bolsillo, hornada 2 «Briska en color»: habitación con la hora en la ventana, árbol y nieve, baile con villancico; tabla de hornadas con cartel y pista | — |
