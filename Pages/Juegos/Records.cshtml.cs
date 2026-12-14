@@ -34,7 +34,7 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
     /// <summary>La Gran Fiesta de Briska: galas jugadas y ganadas por cada uno.</summary>
     public List<FilaFiesta> Fiestas { get; set; } = new();
     public int TotalGalas { get; set; }
-    public int TotalBriskas => Briskas.Fundadoras.Length + Briskas.Todas.Length;
+    public int TotalBriskas => Briskas.Total;
 
     public static string Valor(string formato, int v) => formato switch
     {
@@ -63,6 +63,7 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
         var usuarios = await db.Usuarios.OrderBy(u => u.Id).Select(u => new { u.Id, u.Nombre, u.Rol }).ToListAsync();
         var invitados = usuarios.Where(u => u.Rol == Rol.Invitado).Select(u => u.Id).ToHashSet();
         var todos = usuarios.ToDictionary(u => u.Id, u => new Persona(u.Id, u.Nombre, Marcas.ColorDe(u.Rol)));
+        var roles = usuarios.ToDictionary(u => u.Id, u => u.Rol);
         Clasif = await marcas.Clasificaciones(todos.Keys);
         Duelos = await marcas.Marcadores();
         var galas = Fiesta.LeerGalas((await db.Configs.FindAsync(Fiesta.ClaveGalas))?.Valor);
@@ -104,11 +105,12 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
             var fi = await marcas.FichaDe(u);
             var da = await marcas.DadosDe(u);
             var mias = await briskas.Desbloqueadas(u);
-            var gal = Briskas.Fundadoras.Concat(Briskas.Todas.Where(b => mias.Contains(b.Id))).Select(b => (b.Nombre, briskas.Imagen(b))).ToList();
+            var gal = Briskas.Fundadoras.Concat(Briskas.Todas.Concat(Briskas.Especiales).Where(b => mias.Contains(b.Id)))
+                .Select(b => briskas.De(b, Love.Services.Marrones.SlugDe(roles[u]))).Select(b => (b.Nombre, briskas.Imagen(b))).ToList();
             var n = jugadas[u].Values.Sum();
             tiradasCasa += da.T; seisesCasa += da.S;
             var mm = murdokus.GetValueOrDefault(u);
-            if (n == 0 && mias.Count == 0 && mm == 0) { if (!invitados.Contains(u)) SinEstrenar.Add(p.Nombre); continue; }
+            if (n == 0 && mm == 0 && mias.All(Regalos.EsDeRegalo)) { if (!invitados.Contains(u)) SinEstrenar.Add(p.Nombre); continue; }
             Gente[u] = p;
             var fav = jugadas[u].Where(x => x.Value > 0).OrderByDescending(x => x.Value).Select(x => NombreJuego(x.Key)).FirstOrDefault();
             var m = pts[u];
@@ -151,6 +153,11 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
             if (!todos.TryGetValue(no.U, out var p)) continue;
             if (no.J.StartsWith("briska:"))
             {
+                if (Regalos.Lista.FirstOrDefault(r => r.Briska == no.J[7..]) is { } rg)   // una sola noticia para toda la casa
+                {
+                    Ultimas.Add(new(p, "🎁", rg.Noticia, Hace(no.F)));
+                    continue;
+                }
                 var b = Briskas.Todas.FirstOrDefault(x => x.Id == no.J[7..]);
                 if (b != null) Ultimas.Add(new(p, "🐾", $"¡Briska nueva! {b.Nombre}", Hace(no.F)));
                 continue;

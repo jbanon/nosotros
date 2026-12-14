@@ -520,6 +520,17 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   sin ganar, el vale no se ve ni se puede canjear. Javi lo ve todo y su progreso solo va en sessionStorage.
   Se cambia la meta (o se quita el juego) editando el JSON de la casilla en Admin.
 
+## Briska Noel y los regalos para toda la casa (Javier, 2026-12-14)
+- Una Briska especial de regalo (`noel`), la misma para todos pero **cada uno con su cara**: «Briska {nombre} Noel», con su frase. Cuenta
+  como una en el salón. Para los siete de la familia; invitados, no. No gasta tirada ni límite del día. Hasta el 6 de enero.
+- Al entrar sale el paquete cerrado; se desbloquea al abrirlo (`Regalos.Abrir`). Con «Luego» vuelve a salir al día siguiente.
+- **Los avisos de regalo salen de uno en uno** (casa → Bripulgosa → tiradas de Raquel) y nunca encima de un juego ni del calendario:
+  `Regalos.PaginaConAvisos` (en Juegos, solo la portada y Récords). Vale para los tres.
+- Una sola noticia en Récords, la pone el primero que lo abre.
+- **Otro regalo**: la Briska en `Briskas.Especiales`, su imagen y una línea en `Regalos.Lista` (id, fechas, Briska, textos).
+- Las caras (`Seed/pensar/img/noel-*.webp`) se sirven solo con sesión de la familia (`/Juegos/RegaloCasa?handler=Imagen`).
+- El salón cuenta todas (`Briskas.Total`, 18), también las especiales, igual en Bloques, en Récords y en la ventana del dado.
+
 ## Los mil besitos (Javier, 2026-12-14)
 - Las mañanas en que Javi le da mil besitos a Raquel antes de levantarse. **Los besos los da él**; ella toca y los recibe. Tierno
   y divertido, nada picante. Unos 3 minutos, no se puede perder. `js/besitos.js` (ajustes en `AJ`, sucesos en `GUION`),

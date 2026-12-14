@@ -7,8 +7,85 @@ namespace Love.Services;
 /// y a cada uno le sale una vez el aviso del regalo al entrar en la app (durante dos semanas). Se apunta en
 /// Config["regalo:bripulgosa:{id}"]; los ya vistos se recuerdan en memoria para no ir a la base en cada página.
 /// </summary>
-public class Regalos(ConfigService cfg)
+public class Regalos(ConfigService cfg, Briskas briskas, Marcas marcas)
 {
+    // ---------- Briskas de regalo para toda la casa ----------
+    /// <summary>
+    /// Un regalo: una Briska especial (de <see cref="Briskas.Especiales"/>) para cada uno de la familia. Sale un aviso al entrar,
+    /// se abre y se desbloquea en el servidor, sin gastar tirada ni límite del día. Para añadir otro: la Briska en Especiales y
+    /// una línea aquí (con su imagen). Config["regalo:{Id}:{usuario}"] = fecha al abrirlo, o «luego:{día}» si lo cierra sin abrir.
+    /// </summary>
+    public record Regalo(string Id, DateOnly Desde, DateOnly Hasta, string Briska, string Cinta, string Titulo, string Texto, string Noticia);
+    public static readonly Regalo[] Lista =
+    [
+        new("noel", new(2026, 12, 14), new(2027, 1, 6), "noel", "🎁 Para toda la casa", "Han dejado un paquete con tu nombre",
+            "Huele a croqueta. Alguien lo ha abierto un poquito por una esquina, y Briska mira para otro lado.",
+            "¡Regalo para toda la casa! Cada uno tiene su Briska Noel"),
+    ];
+    public static bool EsDeRegalo(string briska) => Lista.Any(r => r.Briska == briska);
+
+    static readonly ConcurrentDictionary<(string, int), bool> hechos = new();
+    static readonly SemaphoreSlim turno = new(1, 1);
+    static string Clave(Regalo r, int u) => $"regalo:{r.Id}:{u}";
+    static bool Vigente(Regalo r) => Reloj.Hoy >= r.Desde && Reloj.Hoy <= r.Hasta;
+
+    /// <summary>El primer regalo que le falta por abrir (si hoy no ha dicho ya «Luego»), o null.</summary>
+    public async Task<Regalo?> PorAbrir(int u)
+    {
+        foreach (var r in Lista.Where(Vigente))
+        {
+            if (hechos.ContainsKey((r.Id, u))) continue;
+            var v = await cfg.Get(Clave(r, u));
+            if (v == "") return r;
+            if (!v.StartsWith("luego:")) { hechos[(r.Id, u)] = true; continue; }
+            if (v != $"luego:{Reloj.Hoy:yyyy-MM-dd}") return r;
+        }
+        return null;
+    }
+
+    /// <summary>Lo ha cerrado sin abrir: vuelve a salir otro día.</summary>
+    public async Task Luego(string id, int u)
+    {
+        await turno.WaitAsync();
+        try
+        {
+            if (Lista.FirstOrDefault(x => x.Id == id) is not { } r) return;
+            var v = await cfg.Get(Clave(r, u));
+            if (v == "" || v.StartsWith("luego:")) await cfg.Set(Clave(r, u), $"luego:{Reloj.Hoy:yyyy-MM-dd}");
+        }
+        finally { turno.Release(); }
+    }
+
+    /// <summary>Lo abre: la Briska es suya (abrirlo dos veces da lo mismo). La noticia sale una vez para toda la casa.</summary>
+    public async Task<Briskas.Briska?> Abrir(string id, int u)
+    {
+        await turno.WaitAsync();
+        try
+        {
+            if (Lista.FirstOrDefault(x => x.Id == id) is not { } r) return null;
+            var ya = await briskas.Desbloqueadas(u);
+            if (!Vigente(r) && !ya.Contains(r.Briska)) return null;
+            await briskas.Desbloquear(u, r.Briska);
+            var v = await cfg.Get(Clave(r, u));
+            if (v == "" || v.StartsWith("luego:")) await cfg.Set(Clave(r, u), Reloj.Ahora.ToString("yyyy-MM-dd HH:mm"));
+            hechos[(r.Id, u)] = true;
+            if (await cfg.Get($"regalo:{r.Id}:noticia") == "")
+            {
+                await cfg.Set($"regalo:{r.Id}:noticia", Reloj.Ahora.ToString("yyyy-MM-dd HH:mm"));
+                await marcas.Anunciar(u, "briska:" + r.Briska, 0);
+            }
+            return Briskas.Especiales.First(b => b.Id == r.Briska);
+        }
+        finally { turno.Release(); }
+    }
+
+    /// <summary>Los avisos de regalo no salen encima de un juego, del calendario ni de una lectura: solo en las páginas de entrar.</summary>
+    public static bool PaginaConAvisos(string ruta) =>
+        !ruta.StartsWith("/Adviento", StringComparison.OrdinalIgnoreCase)
+        && (!ruta.StartsWith("/Juegos/", StringComparison.OrdinalIgnoreCase) || ruta.TrimEnd('/').Equals("/Juegos", StringComparison.OrdinalIgnoreCase)
+            || ruta.StartsWith("/Juegos/Records", StringComparison.OrdinalIgnoreCase));
+
+    // ---------- Bripulgosa (regalo de domingo, 2026-12-06) ----------
     public static readonly DateOnly Desde = new(2026, 12, 6), Hasta = new(2026, 12, 20);
     static readonly ConcurrentDictionary<int, bool> vistos = new();
     static string Clave(int u) => $"regalo:bripulgosa:{u}";

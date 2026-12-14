@@ -110,6 +110,15 @@ const sentada = (color, o = {}) => {
     (o.manos || (patita(150, 404, 22, 0, o.colorManos || color) + patita(270, 404, 22, 0, o.colorManos || color)));
 };
 
+// Ribete de borreguito (gorro, puños, bajos): bolitas blancas a lo largo de una curva, con sombra debajo y brillo arriba
+const borrego = (pts, r, n, color = '#fffdf7') => {
+  const c = curva(pts, 60), B = Array.from({ length: n }, (_, i) => { const p = c[Math.round(i / Math.max(1, n - 1) * 60)]; return [p[0], p[1] + (i % 2 ? r * .12 : -r * .1), r * (i % 2 ? 1 : .9)]; });
+  const bolas = (dx, dy, k) => B.map(([x, y, q]) => `<circle cx="${f1(x + dx)}" cy="${f1(y + dy)}" r="${f1(q * k)}"/>`).join('');
+  const id = uid('b');
+  return `<g ${L8} fill="#151515">${bolas(0, 0, 1)}</g><g fill="#cfc6dc">${bolas(0, 0, 1)}</g><clipPath id="${id}">${bolas(0, 0, 1)}</clipPath><g clip-path="url(#${id})"><g fill="${color}">${bolas(r * .14, -r * .24, .95)}</g>` +
+    B.map(([x, y, q], i) => i % 2 ? '' : `<path d="M${f1(x - q * .1)},${f1(y + q * .35)} q${f1(q * .35)},${f1(q * .2)} ${f1(q * .6)},${f1(-q * .15)}" fill="none" stroke="#b9aecb" stroke-width="2.5" stroke-linecap="round"/>`).join('') + `</g>`;
+};
+
 const defs = `<defs>
   <linearGradient id="rojo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fb7185"/><stop offset="1" stop-color="#be123c"/></linearGradient>
   <linearGradient id="azul" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
@@ -129,6 +138,14 @@ const defs = `<defs>
 </defs>`
 
 const croqueta = (x, y, rot = 0, r = 22) => `<g transform="translate(${x},${y}) rotate(${rot})">${forma(`M${-r},0 C${-r},${-r * .55} ${-r * .5},${-r * .7} 0,${-r * .7} C${r * .5},${-r * .7} ${r},${-r * .55} ${r},0 C${r},${r * .55} ${r * .5},${r * .7} 0,${r * .7} C${-r * .5},${r * .7} ${-r},${r * .55} ${-r},0 Z`, '#e59a2a', { sombra: `M${-r},${r * .15} L${r},${r * .15} L${r},${r} L${-r},${r} Z`, luz: `M${-r * .6},${-r * .3} C${-r * .2},${-r * .45} ${r * .2},${-r * .45} ${r * .6},${-r * .3}`, anchoLuz: 5, borde: L4 })}<circle cx="${-r * .3}" cy="${r * .2}" r="2" fill="#a16207"/><circle cx="${r * .35}" cy="${-r * .05}" r="2" fill="#a16207"/></g>`;
+
+// Gorro de Papá Noel: cucurucho caído, ribete y borla (la cabeza cabe entre x=122 y x=330, ribete en y=24)
+const GORRO_NOEL = `
+      <!-- gorro: cucurucho caído, ribete y borla -->
+      ${forma('M128,30 C130,-30 172,-78 236,-82 C292,-82 330,-40 326,18 C280,2 180,4 128,30 Z', '#d92636', { sombra: 'M110,-90 L176,-90 C150,-40 160,0 180,40 L110,50 Z', opSombra: .24, luz: 'M268,-66 C296,-52 308,-28 310,-4', anchoLuz: 9, opLuz: .42, dentro: '<path d="M196,-70 C180,-44 178,-22 184,2" fill="none" stroke="#8f1120" stroke-width="4" stroke-linecap="round" opacity=".7"/>' })}
+      ${forma('M240,-82 C190,-96 122,-86 84,-44 C64,-20 52,8 48,34 C60,44 74,42 82,32 C92,0 118,-26 160,-34 C196,-40 216,-58 240,-82 Z', '#d92636', { sombra: 'M60,50 C70,0 110,-40 170,-46 L230,-60 L230,-20 L100,20 L80,60 Z', opSombra: .24, luz: 'M188,-80 C146,-80 110,-62 90,-34', anchoLuz: 8, opLuz: .42 })}
+      ${borrego([[60, 50], [66, 54]], 21, 2)}
+      ${borrego([[122, 40], [170, 20], [226, 12], [282, 14], [330, 30]], 19, 10)}`;
 
 const BRISKAS = {
   cachas: {
@@ -441,6 +458,49 @@ const BRISKAS = {
       <path d="M196,72 L120,46 M240,84 L330,52" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
       <ellipse cx="219" cy="96" rx="22" ry="18" fill="#111827" stroke="#4b5563" stroke-width="3"/><ellipse cx="212" cy="88" rx="6" ry="3" fill="#6b7280" opacity=".7"/>`,
   },
+  // Regalo para toda la casa (Javier, 2026-12-14)
+  noel: {
+    color: `#d3202f`,
+    arriba: 96,
+    detras: `
+      <!-- saco detrás: el bulto, remendado -->
+      ${forma('M300,292 C282,318 268,352 270,392 C270,432 284,454 316,456 L372,456 C400,454 408,430 404,396 C400,352 388,316 366,292 Z', '#a9743f', {
+        sombra: 'M250,290 L292,290 C284,350 290,410 330,436 L410,440 L410,470 L250,470 Z', opSombra: .26, luz: 'M378,324 C390,350 394,384 392,412', anchoLuz: 9, opLuz: .4,
+        dentro: '<path d="M318,300 C306,330 300,366 304,404 M350,300 C360,326 364,352 362,376" fill="none" stroke="#7c4f26" stroke-width="4" stroke-linecap="round" opacity=".75"/><path d="M286,424 C312,440 350,444 384,434" fill="none" stroke="#7c4f26" stroke-width="3" stroke-linecap="round" opacity=".55"/>' })}
+      <g transform="rotate(9 350 404)">${forma('M332,388 h36 v32 h-36 Z', '#3f8f5b', { sombra: 'M328,404 L372,404 L372,426 L328,426 Z', luz: 'M338,394 h22', anchoLuz: 4, borde: L4 })}<path d="M328,394 h8 M328,406 h8 M328,416 h8 M364,394 h8 M364,406 h8 M364,416 h8 M340,384 v8 M352,384 v8 M340,416 v8 M352,416 v8" stroke="#f8e7c3" stroke-width="3" stroke-linecap="round"/></g>
+      <!-- croquetas que se desbordan -->
+      ${[[312, 270, -24, 20], [352, 264, 16, 21], [332, 246, -6, 20], [378, 280, 48, 19]].map(a => croqueta(...a)).join('')}
+      <!-- boca del saco, doblada hacia fuera -->
+      ${forma('M290,286 C302,276 320,290 334,284 C350,278 364,292 380,282 C394,288 390,308 378,310 C362,316 350,304 334,310 C318,316 304,306 292,310 C278,306 278,292 290,286 Z', '#c48d52', { sombra: 'M270,300 L400,298 L400,330 L270,330 Z', luz: 'M298,290 C310,286 320,294 334,290', anchoLuz: 4, borde: L })}
+      ${croqueta(392, 316, 72, 18)}
+      <!-- pantalón y botas -->
+      ${piernas('#c81e2d')}
+      ${[[166, 1], [254, -1]].map(([x, s]) => `<g transform="translate(${x},440) scale(${s},1)">${forma('M-24,-22 L22,-22 L22,-4 C36,0 42,8 40,18 C40,22 36,24 30,24 L-22,24 C-28,24 -30,18 -28,8 Z', '#26262c', { sombra: 'M-40,8 L50,8 L50,34 L-40,34 Z', opSombra: .4, luz: 'M2,-14 C2,-4 12,2 24,6', anchoLuz: 5, colorLuz: '#8b8b99', opLuz: .8 })}<path d="M-27,14 C-8,18 18,18 40,14" fill="none" stroke="#5b5b66" stroke-width="3"/></g>`).join('')}
+      ${[166, 254].map(x => borrego([[x - 22, 416], [x, 420], [x + 22, 416]], 10, 4)).join('')}
+      <!-- chaquetón -->
+      ${forma('M116,262 C150,238 270,238 304,262 C326,326 324,374 306,406 L114,406 C96,374 94,326 116,262 Z', '#d92636', { sombra: 'M80,250 L156,250 C136,320 142,376 196,412 L330,412 L330,450 L80,450 Z', opSombra: .26, luz: 'M300,284 C312,318 314,350 306,378', anchoLuz: 10, opLuz: .4,
+        dentro: '<path d="M150,342 C156,352 158,362 156,372 M272,338 C264,350 262,360 264,372 M172,288 C164,300 160,312 160,322" fill="none" stroke="#8f1120" stroke-width="4" stroke-linecap="round" opacity=".7"/>' })}
+      ${borrego([[214, 292], [216, 330], [214, 372], [214, 398]], 13, 7)}
+      <!-- cinturón con hebilla -->
+      ${forma('M100,350 C150,372 270,372 320,350 L321,376 C270,398 150,398 102,376 Z', '#2b2b31', { sombra: 'M90,370 L330,370 L330,410 L90,410 Z', opSombra: .5, luz: 'M120,364 C170,382 250,382 300,364', anchoLuz: 4, colorLuz: '#9a9aa8', opLuz: .7 })}
+      ${forma('M188,352 h52 a6,6 0 0 1 6,6 v32 a6,6 0 0 1 -6,6 h-52 a6,6 0 0 1 -6,-6 v-32 a6,6 0 0 1 6,-6 Z', '#f5a623', { sombra: 'M176,378 L252,378 L252,402 L176,402 Z', luz: 'M190,358 h44', anchoLuz: 5, opLuz: .7, borde: L4 })}<path d="M196,366 h36 v16 h-36 Z" fill="#2b2b31" ${L4}/><path d="M214,374 h22" stroke="#fde68a" stroke-width="5" stroke-linecap="round"/>
+      ${borrego([[110, 408], [150, 418], [210, 422], [270, 418], [310, 408]], 13, 10)}
+      <!-- brazo que se esconde una croqueta detrás / el otro tapa el saco -->
+<!--BRAZO-->      ${miembro([[128, 292], [88, 326], [104, 366]], 42, 32, '#d92636', { opSombra: .28 })}
+      ${patita(112, 388, 21, -12)}${borrego([[90, 366], [106, 370], [122, 364]], 10, 4)}<!--FIN-->
+      ${miembro([[290, 296], [318, 330], [316, 350]], 42, 32, '#d92636', { lado: 1, opSombra: .28 })}
+      ${patita(322, 366, 21, -18)}${borrego([[300, 344], [316, 348], [332, 342]], 10, 4)}
+      <!-- pruebas del delito -->
+      ${croqueta(62, 446, -16, 18)}
+      <g fill="#e59a2a" stroke="#151515" stroke-width="2">${[[98, 452, 4], [90, 440, 3], [42, 430, 3]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`,
+    delante: `
+      <!-- media croqueta en la boca -->
+      <g transform="translate(296,206) rotate(14)">
+        ${forma('M-20,-13 C-6,-19 14,-20 25,-13 C35,-6 35,10 25,15 C12,21 -6,20 -20,13 C-15,8 -22,4 -16,0 C-22,-4 -15,-8 -20,-13 Z', '#e59a2a', { sombra: 'M-30,4 L40,4 L40,30 L-30,30 Z', luz: 'M-6,-12 C4,-15 14,-14 22,-9', anchoLuz: 5, borde: L4 })}
+        <circle cx="4" cy="4" r="2.4" fill="#a16207"/><circle cx="17" cy="-3" r="2.4" fill="#a16207"/><circle cx="19" cy="8" r="2" fill="#a16207"/></g>
+      <g fill="#e59a2a" stroke="#151515" stroke-width="2"><circle cx="262" cy="226" r="3.5"/><circle cx="338" cy="232" r="4"/><circle cx="318" cy="244" r="3"/></g>
+      ${GORRO_NOEL}`,
+  },
   presentadora: {
     color: `${PIEL}`,
     arriba: 10,
@@ -568,5 +628,77 @@ window.salida = async () => {
   const extra = `<ellipse cx="226" cy="156" rx="17" ry="10" fill="#fb7185" opacity=".38"/>` + (window.B === 'sirena' ? `<g transform="${CUERPO}">` + Array.from({ length: 9 }, (_, i) => { const t = i / 8, x = 182 + t * 116, y = 262 + Math.sin(t * Math.PI) * 18; return `<circle cx="${x}" cy="${y}" r="7" fill="#fdf4ff" ${L4}/><circle cx="${x - 2}" cy="${y - 2}" r="2.2" fill="#fff"/>`; }).join('') + '</g>' : '');
   await pon(g, extra);
   document.body.appendChild(c);
+  return c.toDataURL('image/png');
+};
+
+// ---------- Briska Noel con la cara de cada uno (Javier, 2026-12-14) ----------
+// cabezas/{slug}.jpg es la caricatura original (864×1152, NO está en el repo). «cara»: contorno de la cara, en píxeles del original;
+// «pelo»: melena suelta (con «eje», se repite en espejo al otro lado, para las que tienen algo delante); «banda»: altura del ribete del
+// gorro; «menton»; «cx»: centro de la cara; «k»: escala; «gorro»: escala del gorro; «orejas»: x de las sienes, donde nacen.
+const CARAS = {
+  raquel: { cx: 388, menton: 436, banda: 240, k: 1.13, gorro: 1.13, orejas: [282, 490],
+    pelo: [[264, 235], [256, 285], [246, 312], [232, 340], [230, 372], [226, 402], [230, 432], [224, 458], [232, 482], [252, 494], [276, 496], [300, 488], [314, 468], [322, 432], [350, 424], [430, 424], [446, 430], [470, 444], [482, 462], [496, 466], [502, 446], [508, 424], [516, 400], [510, 374], [512, 350], [500, 318], [490, 280], [488, 235]],
+    cara: [[285, 235], [284, 300], [290, 360], [306, 392], [336, 418], [372, 436], [404, 437], [436, 422], [462, 392], [474, 350], [478, 300], [480, 235]] },
+  javi: { cx: 386, menton: 462, banda: 234, k: 1.0, gorro: 1.06, orejas: [292, 480],
+    cara: [[286, 225], [286, 262], [285, 300], [290, 350], [294, 378], [304, 402], [322, 427], [354, 450], [396, 461], [440, 449], [460, 423], [474, 398], [480, 374], [482, 345], [481, 300], [480, 262], [478, 225]] },
+  naia: { cx: 440, menton: 543, banda: 262, k: .8, gorro: 1.14, orejas: [322, 560], espejo: true, eje: 440,
+    pelo: [[560, 255], [602, 262], [607, 330], [616, 390], [616, 450], [612, 505], [616, 560], [606, 600], [588, 612], [572, 590], [556, 560], [536, 536], [520, 500], [520, 400]],
+    cara: [[302, 255], [300, 330], [304, 360], [312, 400], [326, 440], [342, 478], [366, 510], [398, 534], [436, 545], [478, 539], [516, 512], [546, 474], [562, 440], [580, 400], [594, 350], [596, 255]] },
+  marcos: { cx: 436, menton: 535, banda: 214, k: .69, gorro: 1.12, ojy: 16, orejas: [322, 572],
+    cara: [[290, 205], [282, 240], [292, 278], [308, 305], [314, 350], [326, 385], [336, 425], [341, 448], [349, 474], [375, 499], [405, 524], [436, 535], [484, 521], [517, 500], [539, 474], [550, 448], [562, 415], [578, 375], [606, 320], [628, 270], [626, 205]] },
+  elsa: { cx: 462, menton: 547, banda: 238, k: .74, gorro: 1.16, orejas: [326, 592], espejo: true, eje: 462, parches: [[363, 375, 17, 4, 28], [579, 365, 14, -8, 26]],
+    pelo: [[320, 225], [296, 250], [276, 300], [266, 350], [248, 395], [226, 432], [204, 462], [190, 500], [194, 540], [216, 562], [246, 552], [290, 545], [330, 543], [372, 534], [398, 520], [400, 400]],
+    cara: [[318, 225], [312, 300], [312, 360], [322, 410], [344, 440], [358, 474], [384, 506], [420, 535], [462, 548], [504, 536], [544, 502], [572, 460], [588, 425], [600, 370], [600, 300], [596, 225]] },
+  miranda: { cx: 384, menton: 430, banda: 218, k: 1.04, gorro: 1.18, orejas: [300, 474], espejo: true, eje: 388,
+    pelo: [[268, 205], [254, 245], [236, 280], [232, 310], [212, 336], [202, 366], [212, 396], [204, 430], [210, 464], [206, 494], [226, 512], [246, 500], [262, 488], [286, 468], [310, 452], [350, 440], [370, 400], [350, 250]],
+    cara: [[290, 205], [282, 250], [286, 300], [290, 350], [308, 378], [330, 404], [356, 424], [386, 431], [416, 424], [440, 402], [458, 376], [468, 345], [472, 300], [478, 250], [474, 205]] },
+  aroa: { hueco: '#2c1b10', cx: 444, menton: 660, banda: 330, k: .655, gorro: 1.16, orejas: [282, 606], espejo: true, eje: 462,
+    pelo: [[600, 320], [640, 322], [650, 400], [660, 470], [678, 530], [696, 590], [694, 640], [670, 676], [640, 692], [606, 684], [576, 672], [556, 656], [566, 628], [594, 590], [614, 535], [622, 490], [630, 440], [626, 380]],
+    cara: [[256, 320], [248, 380], [258, 430], [270, 480], [292, 520], [314, 543], [332, 566], [352, 597], [381, 622], [425, 647], [460, 658], [524, 633], [578, 584], [602, 535], [610, 500], [628, 440], [634, 380], [634, 320]] },
+};
+window.salidaCara = async slug => {
+  window.CARA = slug;
+  const q = CARAS[slug], n = BRISKAS.noel; ARRIBA = 124;
+  const W = ANCHO + 2 * MARGEN, H = ALTO + ARRIBA, lienzo = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+  const c = lienzo(), g = c.getContext('2d'), pon = async (ctx, cuerpo) => ctx.drawImage(await cargar(svg(cuerpo)), 0, 0);
+  g.imageSmoothingQuality = 'high';
+  // 1. cuerpo (el de Briska Noel), con la misma luz general y la sombra de la cabeza
+  const cc = lienzo(), gc = cc.getContext('2d');
+  await pon(gc, `<g transform="${CUERPO}">${n.detras.replace(/<!--BRAZO-->[^]*?<!--FIN-->/, '')}</g>`);
+  gc.globalCompositeOperation = 'source-atop';
+  const sombra = gc.createRadialGradient(300 + MARGEN, 160 + ARRIBA, 60, 250 + MARGEN, 260 + ARRIBA, 330);
+  sombra.addColorStop(0, 'rgba(0,0,0,0)'); sombra.addColorStop(.55, 'rgba(0,0,0,.03)'); sombra.addColorStop(1, 'rgba(10,10,40,.22)');
+  gc.fillStyle = sombra; gc.fillRect(0, 0, W, H); gc.globalCompositeOperation = 'source-over'; g.drawImage(cc, 0, 0);
+  // 2. cuello de borreguito con cascabel: la unión
+  await pon(g, borrego([[112, 234], [150, 256], [214, 266], [278, 256], [316, 234]], 21, 10));
+  // 3. la cabeza, de la caricatura a su sitio
+  const X = x => (x - q.cx) * q.k + 214, Y = y => (y - q.menton) * q.k + 240, img = await cargar(`cabezas/${slug}.jpg`);
+  const traza = (pts, ctx, cerrar = true) => { const C = curva(cerrar ? [...pts, pts[0]] : pts, 160); ctx.beginPath(); C.forEach(([x, y], i) => i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))); ctx.closePath(); };
+  const pega = (pts, borde) => {
+    const t = lienzo(), k = t.getContext('2d'); k.imageSmoothingQuality = 'high'; k.translate(MARGEN, ARRIBA);
+    if (borde) { traza(pts, k); k.lineWidth = 11; k.lineJoin = 'round'; k.strokeStyle = '#151515'; k.stroke(); }
+    k.save(); traza(pts, k); k.clip(); k.drawImage(img, X(0), Y(0), img.width * q.k, img.height * q.k);
+    for (const [x, y, r, dx, dy] of q.parches || []) {   // gotas de sudor: se tapan con piel de al lado, con el borde difuminado
+      const m = document.createElement('canvas'); m.width = m.height = Math.ceil(r * 2); const e = m.getContext('2d'), d = e.createRadialGradient(r, r, r * .45, r, r, r);
+      d.addColorStop(0, '#000'); d.addColorStop(1, 'transparent'); e.fillStyle = d; e.fillRect(0, 0, r * 2, r * 2); e.globalCompositeOperation = 'source-in'; e.drawImage(img, x - r + dx, y - r + dy, r * 2, r * 2, 0, 0, r * 2, r * 2);
+      k.drawImage(m, X(x - r), Y(y - r), r * 2 * q.k, r * 2 * q.k);
+    }
+    // sombra del gorro sobre la frente y luz de la derecha, como en el cuerpo
+    const s = k.createLinearGradient(0, Y(q.banda), 0, Y(q.banda) + 62); s.addColorStop(0, 'rgba(50,15,40,.5)'); s.addColorStop(1, 'rgba(50,15,40,0)'); k.fillStyle = s; k.fillRect(-MARGEN, -ARRIBA, W, H);
+    k.restore(); return t;
+  };
+  if (q.pelo) { const p = pega(q.pelo, true); g.drawImage(p, 0, 0); if (q.espejo) { g.save(); g.translate(2 * (X(q.eje) + MARGEN), 0); g.scale(-1, 1); g.drawImage(p, 0, 0); g.restore(); } }
+  if (q.hueco) { g.save(); g.translate(MARGEN, ARRIBA); g.beginPath(); g.rect(-MARGEN, Y(q.banda) + 70, W, H); g.clip(); traza(q.cara, g); g.lineWidth = 12; g.lineJoin = 'round'; g.strokeStyle = q.hueco; g.stroke(); g.restore(); }   // pelo en sombra entre la cara y la melena
+  g.drawImage(pega(q.cara, !q.pelo), 0, 0);
+  // 4. orejas de labrador, recortadas de BriskaBird, en las sienes
+  const bird = await cargar('briskabird.png'), OREJA = [[112, 12], [100, 12], [84, 22], [64, 40], [46, 54], [38, 68], [42, 84], [58, 102], [76, 114], [81, 129], [89, 140], [97, 137], [106, 122], [109, 90], [108, 50]];
+  q.orejas.forEach((x, i) => { g.save(); g.translate(X(x) + MARGEN, Y(q.banda) + ARRIBA + (q.ojy ?? 7)); g.scale(i ? -1 : 1, 1); g.rotate(q.giro ?? .06); const z = q.oreja || 1.22; g.scale(z, z); g.translate(-100, -26); const O = curva([...OREJA, OREJA[0]], 120); g.beginPath(); O.forEach(([a, b], j) => j ? g.lineTo(a, b) : g.moveTo(a, b)); g.closePath(); g.lineWidth = 6; g.lineJoin = 'round'; g.strokeStyle = '#151515'; g.stroke(); g.clip(); g.drawImage(bird, 0, 0); g.restore(); });
+  // 5. gorro, brazo con la media croqueta y migas
+  await pon(g, `<g transform="translate(214,${Y(q.banda)}) scale(${q.gorro}) translate(-226,-24)">${GORRO_NOEL}</g>`);
+  await pon(g, `${miembro([[120, 290], [86, 314], [58, 300], [72, 264]], 42, 34, '#d92636', { opSombra: .28, lado: 1 })}
+    <g transform="translate(70,206) rotate(-74) scale(1.15)">${forma('M-22,-14 C-8,-20 14,-21 25,-13 C30,-9 24,-5 28,0 C22,4 30,9 25,14 C12,21 -8,20 -22,14 C-31,8 -31,-8 -22,-14 Z', '#e59a2a', { sombra: 'M-34,4 L40,4 L40,30 L-34,30 Z', luz: 'M-16,-12 C-6,-15 6,-15 14,-12', anchoLuz: 5, borde: L4 })}<path d="M25,-13 C30,-9 24,-5 28,0 C22,4 30,9 25,14 C19,12 20,6 17,0 C20,-6 18,-10 25,-13 Z" fill="#fdf0c8" ${L4}/><circle cx="-10" cy="4" r="2.4" fill="#a16207"/><circle cx="4" cy="-4" r="2.4" fill="#a16207"/><circle cx="6" cy="9" r="2" fill="#a16207"/></g>
+    ${patita(73, 240, 22, 186)}${borrego([[54, 266], [74, 270], [96, 264]], 12, 4)}
+    <g fill="#e59a2a" stroke="#151515" stroke-width="2"><circle cx="98" cy="186" r="3.5"/><circle cx="50" cy="178" r="3"/>${(q.migas || []).map(([x, y]) => `<circle cx="${X(x)}" cy="${Y(y)}" r="3"/>`).join('')}</g>
+    <circle cx="214" cy="276" r="15" fill="url(#oro)" ${L4}/><path d="M203,279 h22 M214,279 v9" stroke="#151515" stroke-width="3" stroke-linecap="round"/><circle cx="209" cy="270" r="3.6" fill="#fff6d0"/>`);
   return c.toDataURL('image/png');
 };

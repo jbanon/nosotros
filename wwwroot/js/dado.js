@@ -123,8 +123,37 @@
     });
   }
 
+  function regaloCerrado(r) {
+    const manda = h => fetch(`/Juegos/RegaloCasa?handler=${h}&id=${encodeURIComponent(r.abrir)}`, { method: 'POST', keepalive: true, headers: { 'RequestVerificationToken': token() } });
+    return new Promise(listo => {
+      const capa = document.createElement('div'); capa.className = 'dado-capa';
+      capa.innerHTML = `<div class="dado-caja rg-aviso"><span class="regalo-cinta">${esc(r.cinta)}</span>
+        <button type="button" class="rg-aviso-caja rg-abrir" aria-label="Abrir el regalo">🎁</button>
+        <p class="gl-titulo">${esc(r.titulo)}</p><p>${esc(r.texto)}</p><p class="suave2 rg-fallo" hidden>No se ha podido abrir. Prueba otra vez.</p>
+        <div class="dado-botones"><button type="button" class="btn adv-btn primario ancho rg-abrir">🎀 Abrirlo</button><button type="button" class="btn adv-btn ancho" data-cerrar>Luego</button></div></div>`;
+      const caja = capa.firstElementChild, cerrar = () => { capa.remove(); listo(); };
+      let abriendo = false;
+      capa.querySelector('[data-cerrar]').addEventListener('click', () => { if (abriendo) return; manda('Luego').catch(() => { }); cerrar(); });
+      const abrir = async () => {
+        if (abriendo) return; abriendo = true; caja.querySelector('.rg-fallo').hidden = true;
+        try {
+          const x = await manda('Abrir'); if (!x.ok) throw new Error(x.status);
+          const b = await x.json();
+          caja.innerHTML = `<span class="regalo-cinta">${esc(r.cinta)}</span><p class="gl-titulo">¡Una Briska nueva, y es la tuya!</p>
+            <img class="bq-revela rg-suya" src="${esc(b.img)}" alt="" /><p class="bq-nombre">${esc(b.nombre)}</p><p>${esc(b.frase)}</p>
+            <div class="dado-botones"><a class="btn adv-btn primario ancho" href="/Juegos/Bloques#salon">🏛️ Verla en el salón</a><button type="button" class="btn adv-btn ancho" data-cerrar>Gracias</button></div>`;
+          caja.querySelector('[data-cerrar]').addEventListener('click', cerrar); confeti();
+        } catch { abriendo = false; caja.querySelector('.rg-fallo').hidden = false; }
+      };
+      caja.querySelectorAll('.rg-abrir').forEach(b => b.addEventListener('click', abrir));
+      document.body.appendChild(capa);
+    });
+  }
+
   // Regalo para todos (p. ej. Bripulgosa el domingo 6-12-2026): se enseña una vez y se apunta como visto
+  // Con r.abrir (Regalos.Lista), sale primero el paquete cerrado: se desbloquea al abrirlo, y con «Luego» vuelve otro día.
   window.regaloBriska = r => {
+    if (r.abrir) { cola = cola.then(() => regaloCerrado(r)); return; }
     cola = cola.then(() => new Promise(listo => {
       const capa = document.createElement('div'); capa.className = 'dado-capa';
       capa.innerHTML = `<div class="dado-caja"><span class="regalo-cinta">🎁 Regalo de domingo</span>

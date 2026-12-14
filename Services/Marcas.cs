@@ -219,7 +219,7 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
     public async Task<object?> Tirar(int u, string juego, string motivo)
     {
         var ya = await briskas.Desbloqueadas(u);
-        var total = Briskas.Fundadoras.Length + Briskas.Todas.Length;
+        var total = Briskas.Total;
         var d = await DadosDe(u);
         var hoy = Reloj.Hoy.ToString("yyyy-MM-dd");
         if (d.D != hoy) { d.D = hoy; d.J = new(); d.Nueva = false; d.N = 0; }

@@ -16,11 +16,14 @@
         && hoyT < new DateOnly(hoyT.Year, 12, 1) && hoyT.Month >= 11
         && System.IO.File.Exists(System.IO.Path.Combine(WebEnv.WebRootPath, "img", "teaser.mp4"))
         && !esNina && !esInvitado && (!esAdmin || Context.Request.Query.ContainsKey("teaser"));
+    // Avisos de regalo, de uno en uno y nunca encima de un juego ni del calendario: el de toda la casa, Bripulgosa y las tiradas de Raquel
+    var conAvisos = User.Identity?.IsAuthenticated == true && !sinNav && !esInvitado && Love.Services.Regalos.PaginaConAvisos(path);
+    var regaloCasa = conAvisos && int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var uidCasa) ? await Regalos.PorAbrir(uidCasa) : null;
     // Regalo de domingo (Bripulgosa): una vez a cada uno, fuera de las pantallas de juego a pantalla completa
-    var regalo = User.Identity?.IsAuthenticated == true && !sinNav
+    var regalo = regaloCasa == null && User.Identity?.IsAuthenticated == true && !sinNav && Love.Services.Regalos.PaginaConAvisos(path)
         && int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var uidRegalo) && await Regalos.Pendiente(uidRegalo);
     // Tiradas de regalo para Raquel (2026-12-10): aviso hasta que abra el regalo
-    var tiradasRegalo = User.Identity?.IsAuthenticated == true && !sinNav && User.IsInRole(nameof(Love.Models.Rol.Raquel))
+    var tiradasRegalo = regaloCasa == null && !regalo && conAvisos && User.IsInRole(nameof(Love.Models.Rol.Raquel))
         && !path.StartsWith("/Juegos/Regalo", StringComparison.OrdinalIgnoreCase)
         && int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var uidTiradas) && await Regalos.TiradasPendientes(uidTiradas);
 }
@@ -117,6 +120,10 @@
     <script src="/js/dado.js" asp-append-version="true"></script>
     @* Briska rascándose, en pausa (Javier, 2026-12-14). Para que vuelva, quitar este comentario:
     <script src="/js/briska-rasca.js" asp-append-version="true" defer></script> *@
+    @if (regaloCasa != null)
+    {
+        <script>addEventListener('load', () => setTimeout(() => window.regaloBriska?.(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new { abrir = regaloCasa.Id, cinta = regaloCasa.Cinta, titulo = regaloCasa.Titulo, texto = regaloCasa.Texto }))), 900));</script>
+    }
     @if (regalo)
     {
         <script>addEventListener('load', () => setTimeout(() => window.regaloBriska?.({ nombre: 'Bripulgosa', img: '/img/briska/premios/bripulgosa.webp', frase: 'Se escapó del baño saltando por el lomo de Briska. ¿Champú antipulgas? Ni en pintura.', url: '/Juegos/Bripulgosa', visto: '/Juegos/Bripulgosa?handler=Visto' }), 900));</script>

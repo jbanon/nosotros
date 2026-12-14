@@ -2864,6 +2864,8 @@ body.ccb-jugando { overflow: hidden; }
 .rg-revela[hidden] { display: none; }
 .rg-revela-caja { width: min(360px, 100%); text-align: center; background: radial-gradient(120% 90% at 50% 0%, #fff 0%, #ffe3ee 60%, #ffc2d8 100%); color: #4a1530; border-radius: 26px; padding: 20px 18px 18px; box-shadow: 0 20px 60px rgba(0,0,0,.4); animation: rg-entra .5s ease; }
 .rg-revela-tit { font-weight: 900; font-size: 1.15rem; color: #d6336c; margin: 0 0 6px; }
+button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0 12px; border: 0; background: none; }
+.bq-revela.rg-suya { width: min(230px, 62vw); height: auto; max-height: 46vh; }
 .rg-aviso-caja { font-size: 72px; line-height: 1; margin: 8px 0; animation: pt-menea 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .rg-flotan, .rg-caja, .rg-toca, .rg-aviso-caja { animation: none; } }
 .jg-regalo { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; padding: 14px 16px; border-radius: var(--radio); color: #4a1530; text-decoration: none;

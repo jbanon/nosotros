@@ -76,6 +76,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-14 | Briska Noel: regalo para toda la casa, cada uno con su cara; lista de regalos para los siguientes, avisos de uno en uno y fuera de los juegos, y recuento del salón igual en todas partes. Sin migración | — |
 | 2026-12-14 | «Los mil besitos» (casilla 15 del adviento y Juegos, solo Raquel y Javi): mil besos para ganar el vale de la cena, con mordisquitos, despertador, Briska y Marcos. Sin migración de esquema | — |
 | 2026-12-14 | Briska de bolsillo, hornada 2 «Briska en color»: habitación con la hora en la ventana, árbol y nieve, baile con villancico; tabla de hornadas con cartel y pista | — |
 | 2026-12-14 | Briska de bolsillo, ciclo semanal: nace el lunes a las 17:00 y se despide el domingo a las 19:00 (calendario del servidor), huevo solo, edades y umbrales para 6 días; las de 11 días acaban con sus reglas. Sin migración | — |

@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Love.Models;
 using Love.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -15,9 +16,10 @@ public class BloquesModel(Briskas briskas, Marcas marcas) : PageModel
     {
         ViewData["Tema"] = "navidad";
         var mias = await briskas.Desbloqueadas(Yo);
+        var slug = Love.Services.Marrones.SlugDe(Enum.Parse<Rol>(User.FindFirstValue(ClaimTypes.Role)!));
         Galeria = Briskas.Fundadoras.Select(b => (b, briskas.Imagen(b), true))
             .Concat(Briskas.Todas.Select(b => (b, briskas.Imagen(b), mias.Contains(b.Id))))
-            .Concat(Briskas.Especiales.Select(b => (b, briskas.Imagen(b), mias.Contains(b.Id)))).ToList();
+            .Concat(Briskas.Especiales.Select(b => briskas.De(b, slug)).Select(b => (b, briskas.Imagen(b), mias.Contains(b.Id)))).ToList();
     }
 
     public record Fin(int Seg);

@@ -11,8 +11,9 @@ namespace Love.Services;
 /// </summary>
 public class Briskas(AppDb db, IWebHostEnvironment env)
 {
+    /// <param name="Como">lo que se lee en el salón si aún no se tiene</param>
     /// <param name="Fundadora">Ya está en el salón para todos desde el principio (sus imágenes son las de los juegos).</param>
-    public record Briska(string Id, string Nombre, string Frase, bool Fundadora = false, string? Img = null);
+    public record Briska(string Id, string Nombre, string Frase, bool Fundadora = false, string? Img = null, string? Como = null);
 
     /// <summary>Las de los juegos (BriskaBird del Arkanoid, Briskanguro del comecocos, Bripulgosa): en el salón de todos desde el principio.</summary>
     public static readonly Briska[] Fundadoras =
@@ -44,8 +45,34 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
     /// <summary>Las que no salen con el dado: se ganan con algo concreto (la socorrista, terminando un puzzle).</summary>
     public static readonly Briska[] Especiales =
     [
-        new("socorrista", "Briska Socorrista", "Vigila la piscina con el flotador al hombro… y el bocadillo de quien se baña. Se gana terminando un puzzle 🧩", false, "/img/briska/premios/socorrista.webp"),
+        new("socorrista", "Briska Socorrista", "Vigila la piscina con el flotador al hombro… y el bocadillo de quien se baña. Se gana terminando un puzzle 🧩", false, "/img/briska/premios/socorrista.webp", "Se gana terminando un puzzle 🧩"),
+        // Regalo para toda la casa (2026-12-14, ver Regalos.Lista): la misma para todos, pero cada uno con su cara (ver De)
+        new("noel", "Briska Noel", FraseNoel, Como: "Es un regalo: te espera al entrar en la app 🎁"),
     ];
+
+    /// <summary>Cuántas hay en el salón, contándolas todas.</summary>
+    public static int Total => Fundadoras.Length + Todas.Length + Especiales.Length;
+
+    const string FraseNoel = "Reparte regalos en una noche. Las croquetas, en cambio, no han llegado a ninguna casa.";
+    static readonly Dictionary<string, (string Nombre, string Frase)> Noel = new()
+    {
+        ["javi"] = ("Briska Javi Noel", FraseNoel),
+        ["raquel"] = ("Briska Raquel Noel", "La más bonita del trineo. Reparte los regalos entre todos… y las croquetas, entre ella y ella."),
+        ["naia"] = ("Briska Naia Noel", "Toca villancicos con la guitarra de puerta en puerta. Le pagan en croquetas y le parece justo."),
+        ["marcos"] = ("Briska Marcos Noel", "Encesta los regalos por la chimenea desde la acera. Las croquetas, también: en la boca."),
+        ["elsa"] = ("Briska Elsa Noel", "Reparte todos los regalos en una carrera. Nadie la pilla, y menos con el saco de croquetas."),
+        ["miranda"] = ("Briska Miranda Noel", "Baja por la chimenea bailando. Las croquetas se perdieron en la coreografía, dice."),
+        ["aroa"] = ("Briska Aroa Noel", "Le da un abrazo a cada regalo antes de dejarlo. Y a cada croqueta, antes de comérsela."),
+    };
+    string RutaNoel(string slug) => Path.Combine(env.ContentRootPath, "Seed", "pensar", "img", $"noel-{slug}.webp");
+    /// <summary>Fichero de la Briska Noel de alguien de la casa, o null. Lleva su cara: se sirve solo con sesión (RegaloCasa), nunca desde wwwroot.</summary>
+    public string? FicheroNoel(string slug) => Noel.ContainsKey(slug) && File.Exists(RutaNoel(slug)) ? RutaNoel(slug) : null;
+
+    /// <summary>La Briska tal como la tiene su dueño: casi todas son iguales para todos; la Noel lleva su nombre, su frase y su cara.</summary>
+    public Briska De(Briska b, string? slug) =>
+        b.Id == "noel" && slug != null && Noel.TryGetValue(slug, out var n)
+            ? b with { Nombre = n.Nombre, Frase = n.Frase, Img = FicheroNoel(slug) is { } f ? $"/Juegos/RegaloCasa?handler=Imagen&slug={slug}&v={File.GetLastWriteTimeUtc(f).Ticks:x}" : null }
+            : b;
 
     static string Clave(int usuario) => $"briskas:{usuario}";
 

@@ -23,3 +23,9 @@ Para regenerar una: un HTML con `<script>window.B="geko"</script><script src="ta
 recodificando por canvas con `toDataURL('image/webp', 0.95)`, como hace `rasca.html`). Comprobar siempre una hoja de
 contacto con briskabird y briskanguro al lado, sobre fondo claro y oscuro.
 Para añadir una nueva: una entrada en `BRISKAS` (aquí) y otra en `Services/Briskas.cs` con el mismo id.
+
+## Briska Noel con la cara de cada uno (2026-12-14)
+`salidaCara('raquel')` (en vez de `salida()`) monta el cuerpo de `noel` con la cabeza de la caricatura, orejas de labrador sacadas de
+`briskabird.png`, gorro y media croqueta en la mano. Los contornos de cada cara están en `CARAS`, en píxeles del original. Necesita
+`cabezas/{slug}.jpg` junto al HTML: las caricaturas de 864×1152 de `App_Data/pensar/originales/` (fuera del repo). La salida va en WebP a
+`Seed/pensar/img/noel-{slug}.webp`, nunca a wwwroot. Chromium, con `--allow-file-access-from-files`.
