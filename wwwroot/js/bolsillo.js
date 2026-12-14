@@ -45,6 +45,16 @@
     abandono: 16 * 60,
   };
   const aj = () => nueva(S) ? AJ2 : AJ1;
+  // ---------- Hornadas: cada semana, una gracia nueva. Se acumulan: quien críe una Briska esa semana las tiene todas ----------
+  // n: número de semana común a toda la casa (la 2 es la del 14 de diciembre de 2026). pista: lo que se cuenta al despedir a la anterior.
+  // Para añadir una: ponerle nombre aquí y preguntar por ella en el código con tiene(n).
+  const HORNADAS = [
+    { n: 1, nombre: 'Briska de las de antes' },
+    { n: 2, nombre: 'Briska en color', pista: 'dicen que la próxima Briska no cabe en blanco y negro 🎨' },
+    { n: 3, pista: 'dicen que la próxima Briska viene con muchas ganas de aprender 🎓' },
+  ];
+  const hornadaDe = e => !nueva(e) ? 1 : e.fase === 'huevo' ? semanaDe(e.nace).n : e.cal?.n || 2;
+  const tiene = (n, e = S) => hornadaDe(e) >= n;
   const FASES = { bebe: 'Bebé', cachorro: 'Cachorro', joven: 'Joven' };
   const FORMAS = { guia: 'Perra guía', modelo: 'Briska modelo', glotona: 'Briska glotona', trasto: 'Briska trasto' };
   const FINES = { gradua: '🎓 Graduada', campo: '🏡 En la casita del campo', abuela: '🧳 Con la abuela' };
@@ -230,6 +240,56 @@
   SP.modelo = unir(SP.adulta, SP.lazo, 14, -3); SP.modelo2 = unir(SP.adulta2, SP.lazo, 14, -3);
   SP.trasto = unir(SP.adulta, SP.zapatilla, 19, 4); SP.trasto2 = unir(SP.adulta2, SP.zapatilla, 19, 4);
 
+  SP.huevoA = SP.huevo.slice(0, 7); SP.huevoB = SP.huevo.slice(7);
+
+  // ---------- En color (desde la hornada 2): los mismos dibujos, del mismo tamaño; cada letra es un color de PAL ----------
+  const PAL = {
+    k: '#17181f', h: '#66749a', s: '#3b435a', o: '#ffc861', n: '#8d98b5', r: '#e0263c', R: '#a81528', l: '#ff8fa3', y: '#ffd23f',
+    a: '#e08a00', m: '#7a4a28', t: '#b5713c', q: '#f7e3bd', w: '#ffffff', b: '#3d8fe0', g: '#2f9e5b', G: '#1f7a45', P: '#c9e23c',
+    v: '#ff5d9e', d: '#4d7fd6', D: '#3560ad', c: '#6b4120', e: '#8a9a5b', x: '#b9a58c', z: '#a9b8e6', u: '#fffaf0', Y: '#fff0b0',
+  };
+  const ADULTA = ['...............khhk...', '..............kkkkkk..', '.............kkkkkkkk.', '.............kkskokkkk', 'kk...........kkskkkkkn', '.kk..........kkskkll..',
+    '..kkhhhhhkkkksrryrr...', '...kkkkkkkkkkkkkkkk...', '...kkkkkkkkkkkkkkkk...', '...kkkkkkkkkkkkkkk....', '....kkkkkkkkkkkkk.....'];
+  const PATAS = ['....kk.ss....kk.ss....', '....kk.ss....kk.ss....', '....kk.ss....kk.ss....'], PASO = ['...kk..ss...kk..ss....', '..kk....ss.kk....ss...', '..kk....ss.kk....ss...'];
+  const ANDA = [...ADULTA.slice(0, 4), '.............kkskkkkkn', 'kkk..........kkskkll..', ...ADULTA.slice(6)];
+  const BARRIGA = ['...kkkkkkkkkkkkkkkk...', '...kkkkkkkkkkkkkkkk...', '....kkkkkkkkkkkkkk....'];
+  const SC = {
+    huevo: ['....mmmm....', '..mmuuuumm..', '.muuuuuuuum.', '.muurruuuum.', 'muuurruuuuum', 'muuuuuuuguum', 'muuuuuugggum', 'muuuuuuuguum', 'muuruuuuuuum', 'murrruuuuuum', '.muruuuuuum.', '.muuuuuuuum.', '..mmuuuumm..', '....mmmm....'],
+    cama: ['d....................d', 'dd..................dd', 'dddddddddddddddddddddd', '.DDDDDDDDDDDDDDDDDDDD.'],
+    bebe: ['....kkhhkk....', '..kkkhhkkkkk..', '.kkkkkkkkkkkk.', 'kkkskkkkkkskkk', 'kkkskwkkwkskkk', 'kkkskokkokskkk', 'kkkskkkkkkskkk', '.kkskknnkkskk.', '....kkllkk....', '....rrryrr....', '...kk....kk...'],
+    bebe2: ['..............', '....kkhhkk....', '..kkkhhkkkkk..', '.kkkkkkkkkkkk.', 'kkkskkkkkkskkk', 'kkkskkkkkkskkk', 'kkkskokkokskkk', 'kkkskkkkkkskkk', '.kkskknnkkskk.', '....rrryrr....', '..kk......kk..'],
+    bebeZz: ['....kkhhkk....', '..kkkhhkkkkk..', '.kkkkkkkkkkkk.', 'kkkskkkkkkskkk', 'kkkskkkkkkskkk', 'kkksknkknkskkk', 'kkkskkkkkkskkk', '.kkskknnkkskk.', '...rrrryrrr...', '..kkkkkkkkkk..', '..kkkkkkkkkk..'],
+    cach: ['..........khhk..', '.........kkkkkk.', '.........kskokkk', '.........kskkkkn', 'kk.......kskkll.', '.kk...kkkrryrkk.', '..kkhhhhkkkkkk..', '..kkkkkkkkkkk...', '..kkkkkkkkkkk...', '...kk.....kk....', '...kk.....kk....'],
+    cach2: ['..........khhk..', '.........kkkkkk.', '.........kskokkk', '.........kskkkkn', '.........kskkll.', 'kkk...kkkrryrkk.', '..kkhhhhkkkkkk..', '..kkkkkkkkkkk...', '..kkkkkkkkkkk...', '..k..s...k..s...', '.k....s.k....s..'],
+    cachZz: ['........khhk..', '.......kkkkkk.', '.......ksknnk.', 'k......kskkkkn', '.kkhhhkrryrks.', '..kkkkkkkkkkkk', '..kkkkkkkkkkkk'],
+    adulta: [...ADULTA, ...PATAS], adulta2: [...ANDA, ...PASO],
+    joven: [...ADULTA.filter((_, i) => i !== 9), ...PATAS], joven2: [...ANDA.filter((_, i) => i !== 9), ...PASO],
+    glotona: [...ADULTA.slice(0, 10), ...BARRIGA, ...PATAS.slice(1)], glotona2: [...ANDA.slice(0, 10), ...BARRIGA, ...PASO.slice(0, 2)],
+    adultaZz: ['..............khhk....', '.............kkkkkk...', '.............kksknnk..', 'kk...........kkskkkkkn', '.kkkhhhhhkkkskkskkkk..', '..kkkkkkkkkkkrrryrkk..', '..kkkkkkkkkkkkkkkkkkk.', '..kkkkkkkkkkkkkkkkkkkk'],
+    arnes: ['yyyyyyy', 'y.....y', 'y.....y'], lazo: ['vv.vv', '.vRv.', 'vv.vv'], zapatilla: ['.bbbb.', 'bwwwwb', '.bbbb.'],
+    caca: ['..c...', '.cc...', '.cctc.', 'cccccc'],
+    pienso: ['.c.c.c.c.', 'bbbbbbbbb', '.bbbbbbb.', '..bbbbb..'],
+    pastilla: ['.rrrwww.', 'rrrrwwww', 'rrrrwwww', '.rrrwww.'],
+    termo: ['.m.', 'mwm', 'mwm', 'mrm', 'rrr', 'rrr', '.r.'],
+    pelota: ['.PP.', 'PuPP', 'PPuP', '.PP.'],
+    casita: ['.......rr.......', '......rrrr......', '.....rrrrrr.....', '....rrrrrrrr....', '...rrrrrrrrrr...', '..rrrrrrrrrrrr..', '.rrrrrrrrrrrrrr.', 'RRRRRRRRRRRRRRRR', '.mqqqqqqqqqqqqm.',
+      '.mqbbqqqqqqbbqm.', '.mqbbqqmmqqbbqm.', '.mqqqqqmmqqqqqm.', '.mqqqqqmmqqqqqm.', '.mmmmmmmmmmmmmm.'],
+    maleta: ['...mmm...', '...m.m...', 'ttttttttt', 'tqqqqqqqt', 'mmmmmmmmm', 'tqqqqqqqt', 'ttttttttt'],
+    medalla: ['r.....r', '.r...r.', '..aaa..', '.ayyya.', 'ayyayya', 'ayaaaya', 'ayyayya', '.ayyya.', '..aaa..'],
+  };
+  SC.guia = unir(SC.adulta, SC.arnes, 6, 3); SC.guia2 = unir(SC.adulta2, SC.arnes, 6, 3);
+  SC.modelo = unir(SC.adulta, SC.lazo, 14, -3); SC.modelo2 = unir(SC.adulta2, SC.lazo, 14, -3);
+  SC.trasto = unir(SC.adulta, SC.zapatilla, 19, 4); SC.trasto2 = unir(SC.adulta2, SC.zapatilla, 19, 4);
+  SC.huevoA = SC.huevo.slice(0, 7); SC.huevoB = SC.huevo.slice(7);
+  const enColor = new Map(Object.keys(SC).map(n => [SP[n], SC[n]]));
+  // los de un solo color
+  const UNICO = new Map(Object.entries({ grieta1: 'm', grieta2: 'm', humo: 'e', corazon: 'r', corazonV: 'x', corazonP: 'r', hueso: 'u', brillo: 'a', exclama: 'r' }).map(([n, c]) => [SP[n], c]));
+  // con un borde alrededor para que se distingan: Briska (claro, que es negra), las cacas y lo que es blanco
+  const PERRAS = new Set(['bebe', 'cach', 'joven', 'adulta', 'guia', 'modelo', 'glotona', 'trasto'].flatMap(n => [SP[n], SP[n + '2'], SP[n + 'Zz']]).filter(Boolean));
+  const BORDE = new Map([[SP.caca, 'u'], [SP.hueso, 'm'], [SP.pastilla, 'm']]);
+  const GORRO = ['wwrrrr...', 'wwrrrrrr.', '..rrrrrrr', '.wwwwwwww'];
+  const CABEZA = { bebe: [2, 0], cachorro: [7, 0], joven: [12, 0], adulta: [12, 0], modelo: [12, 3] };   // dónde va el gorro
+
   // Letra de 3×5
   const FUENTE = {
     A: '010101111101101', B: '110101110101110', C: '011100100100011', D: '110101101101110', E: '111100110100111',
@@ -248,10 +308,21 @@
   const buf = new Uint8Array(W * H);
   let antes = '';
   const limpiar = () => buf.fill(0);
-  const punto = (x, y, v = 1) => { x |= 0; y |= 0; if (x >= 0 && y >= 0 && x < W && y < H) buf[y * W + x] = v; };
+  // buf guarda 0 (nada: se ve el fondo), 1 (tinta) o el código de una letra de PAL; en la pantalla verde todo lo que no es 0 es tinta
+  const punto = (x, y, v = 1) => { x |= 0; y |= 0; if (x >= 0 && y >= 0 && x < W && y < H) buf[y * W + x] = typeof v === 'string' ? v.charCodeAt(0) : v; };
+  let color = false, oscura = false;   // pantalla en color, y habitación con la luz apagada
   const llenar = (x, y, w, h, v = 1) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) punto(x + i, y + j, v); };
   function dib(s, x, y, flip = false, inv = false) {
     const w = s[0].length;
+    if (color) {
+      const t = enColor.get(s) || s, uno = UNICO.get(s) || 1, borde = PERRAS.has(s) ? (oscura ? 'z' : 'u') : BORDE.get(s), hay = (i, j) => t[j]?.[flip ? w - 1 - i : i] || '.';
+      for (let j = -1; j <= t.length; j++) for (let i = -1; i <= w; i++) {
+        const c = hay(i, j);
+        if (c !== '.') punto(x + i, y + j, c === '#' ? uno : c === '-' ? 0 : c);
+        else if (borde && (hay(i - 1, j) !== '.' || hay(i + 1, j) !== '.' || hay(i, j - 1) !== '.' || hay(i, j + 1) !== '.')) punto(x + i, y + j, borde);
+      }
+      return;
+    }
     s.forEach((f, j) => { for (let i = 0; i < w; i++) { const c = f[flip ? w - 1 - i : i]; if (c === '#') punto(x + i, y + j, inv ? 0 : 1); else if (c === '-') punto(x + i, y + j, inv ? 1 : 0); } });
   }
   const plano = s => s.normalize('NFD').replace(/Ñ/g, 'Ñ').replace(/[̀-ͯ]/g, '');
@@ -272,7 +343,55 @@
     cv.width = Math.round(w * dpr); cv.height = Math.round(P * H * dpr); cv.style.height = P * H + 'px';
     antes = '';
   }
+  // ---------- La habitación (en color): ventana con la hora que es, nieve y, en Navidad, el árbol ----------
+  const CIELOS = { noche: ['#141c42', '#26315f'], alba: ['#f7a08a', '#ffd9a0'], dia: ['#6fbdf0', '#c4e6fa'], tarde: ['#e8654f', '#ffb562'] };
+  const enMadrid = t => { let off = C.husos[0][1]; for (const [d, o] of C.husos) if (t >= d) off = o; return new Date(t + off); };
+  function momento(t) {   // amanece entre las 6:45 (verano) y las 8:30 (invierno); anochece entre las 21:45 y las 17:50
+    const d = enMadrid(t), m = d.getUTCHours() * 60 + d.getUTCMinutes();
+    const v = (1 - Math.cos(2 * Math.PI * (d.getUTCMonth() * 30.4 + d.getUTCDate() + 10) / 365)) / 2, sale = 510 - 105 * v, cae = 1070 + 235 * v;
+    return m < sale - 40 || m >= cae + 40 ? 'noche' : m < sale + 40 ? 'alba' : m < cae - 50 ? 'dia' : 'tarde';
+  }
+  const esNavidad = () => { const d = enMadrid(ahora()), m = d.getUTCMonth(), n = d.getUTCDate(); return m === 11 || (m === 0 && n <= 7); };
+  const esInvierno = () => [11, 0, 1].includes(enMadrid(ahora()).getUTCMonth());
+  const fondo = Array(W * H).fill('');
+  const PANEL = '#fff1d6', DE_CERCA = new Set(['menuComer', 'estado']);
+  function decorado() {
+    if (DE_CERCA.has(escena.tipo) || (S.fase === 'fin' && escena.tipo === 'casa')) { fondo.fill(PANEL); return; }
+    const pon = (x, y, w, h, c) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) if (i >= 0 && j >= 0 && i < W && j < H) fondo[j * W + i] = c; };
+    const o = oscura, hora = momento(ahora()), [arriba, abajo] = CIELOS[hora];
+    pon(0, 0, W, 24, o ? '#232a4a' : hora === 'noche' ? '#f0d3a2' : '#f9e6c4');
+    for (let x = 3; x < W; x += 6) pon(x, 0, 1, 23, o ? '#27305a' : hora === 'noche' ? '#ebca95' : '#f4dcb3');
+    pon(0, 23, W, 1, o ? '#394272' : '#fff8e8'); pon(0, 24, W, 8, o ? '#30284a' : '#cf9560');
+    pon(0, 27, W, 1, o ? '#282140' : '#bd8350'); pon(0, 31, W, 1, o ? '#282140' : '#bd8350');
+    // ventana
+    pon(7, 1, 20, 13, o ? '#4a4470' : '#8a5a34'); pon(8, 2, 18, 11, arriba); pon(8, 7, 18, 6, abajo);
+    if (hora === 'noche') { [[10, 3], [14, 5], [19, 3], [12, 8], [23, 6]].forEach(([x, y], i) => { if (((k >> 3) + i) % 5) pon(x, y, 1, 1, '#fff6c8'); }); pon(21, 3, 3, 3, '#fff3c4'); pon(21, 3, 1, 1, arriba); }
+    else { const y = hora === 'dia' ? 3 : 8; pon(21, y, 3, 3, hora === 'dia' ? '#ffe45c' : '#fff0a0'); }
+    const nieva = esInvierno();
+    pon(8, 12, 18, 1, nieva ? '#f4f8ff' : '#5fae5a'); pon(9, 11, 6, 1, nieva ? '#f4f8ff' : '#5fae5a'); pon(18, 11, 5, 1, nieva ? '#e3ebfa' : '#4f9c4c');
+    if (nieva) for (let i = 0; i < 9; i++) pon(8 + (i * 7 + ((k >> 3) + i) % 2) % 18, 2 + ((k >> 2) + i * 5) % 10, 1, 1, '#ffffff');
+    pon(16, 2, 1, 11, o ? '#4a4470' : '#8a5a34'); pon(6, 14, 22, 1, o ? '#5a5384' : '#a56f43');
+    if (esNavidad()) {   // el árbol
+      const v1 = o ? '#1d5a44' : '#2f9e5b', v2 = o ? '#174a3a' : '#258349';
+      pon(39, 24, 3, 3, o ? '#4a3550' : '#7a4a28');
+      for (let y = 0; y < 17; y++) { const a = y < 5 ? y : y < 11 ? y - 3 : y - 8; pon(40 - a, 7 + y, a * 2 + 1, 1, y === 4 || y === 10 || y === 16 ? v2 : v1); }
+      pon(40, 5, 1, 3, '#ffd23f'); pon(39, 6, 3, 1, '#ffd23f');
+      [[40, 10], [38, 14], [42, 13], [41, 17], [36, 22], [39, 20], [44, 22], [42, 21]].forEach(([x, y], i) => pon(x, y, 1, 1, ((k >> 3) + i) % 3 ? ['#ff4d5e', '#ffd23f', '#6fc3ff', '#ff8fd0'][i % 4] : '#fff6d8'));
+    }
+  }
+  const PALC = []; for (const c in PAL) PALC[c.charCodeAt(0)] = PAL[c];
+  function pintarColor() {
+    decorado(); PALC[1] = oscura ? '#eef2ff' : '#33261b';
+    const px = fondo.map((f, i) => PALC[buf[i]] || f), clave = px.join(''); if (clave === antes) return; antes = clave;
+    const p = P * dpr, b = i => Math.round(i * p);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { cx.fillStyle = px[y * W + x]; cx.fillRect(b(x), b(y), b(x + 1) - b(x), b(y + 1) - b(y)); }
+    cx.fillStyle = 'rgba(20,16,40,.06)';   // la rejilla de los píxeles, muy suave
+    const g = Math.max(1, Math.round(p * .08));
+    for (let x = 1; x < W; x++) cx.fillRect(b(x), 0, g, cv.height);
+    for (let y = 1; y < H; y++) cx.fillRect(0, b(y), cv.width, g);
+  }
   function pintar() {
+    if (color) { pintarColor(); return; }
     const clave = buf.join(''); if (clave === antes) return; antes = clave;
     const p = P * dpr, g = Math.max(1, p * .13), s = Math.max(1, p * .16), t = p - g;
     cx.fillStyle = COL.fondo; cx.fillRect(0, 0, cv.width, cv.height);
@@ -344,7 +463,6 @@
     if (S.ll.k === 'capricho') S.ll = null;
     else { S.ll.c = 1; S.err++; }
   }
-  const hornadaDe = e => nueva(e) ? e.cal?.n || 2 : 1;
   function irse(m, t) {
     S.hist = (S.hist || []).concat({ gen: S.gen, fase: S.fase, forma: S.forma || null, m, dias: Math.floor((t - S.nace) / DIA), edad: edadDe(S, t), hor: hornadaDe(S), err: S.err, f: t }).slice(-30);
     S.fin = { m, t, fase: S.fase, forma: S.forma || null };
@@ -494,6 +612,12 @@
     mal: () => [330, 247].forEach((f, i) => tono(f, .14, i * .15)),
     llamada: () => [0, .16, .32].forEach(t => tono(2093, .09, t)),
     nacer: () => [784, 988, 1175, 1568, 1319, 1568].forEach((f, i) => tono(f, .12, i * .13)),
+    // «We Wish You a Merry Christmas», melodía tradicional inglesa (nota, tiempos)
+    villancico: () => {
+      let t = 0;
+      [[392, 1], [523, 1], [523, .5], [587, .5], [523, .5], [494, .5], [440, 1], [440, 1], [440, 1], [587, 1], [587, .5], [659, .5], [587, .5], [523, .5], [494, 1], [392, 1], [392, 1],
+        [659, 1], [659, .5], [698, .5], [659, .5], [587, .5], [523, 1], [440, 1], [392, .5], [392, .5], [440, 1], [587, 1], [494, 1], [523, 2]].forEach(([f, d]) => { tono(f * 2, d * .23, t); t += d * .25; });
+    },
     adios: () => [1568, 1319, 1175, 988, 784, 1047].forEach((f, i) => tono(f, .16, i * .2)),
   };
 
@@ -537,6 +661,16 @@
   const dice = $('bz-dice');
   let fijoHasta = 0, fraseIdx = 0, fraseCambio = 0;
   function decir(txt, ms = 4500) { dice.textContent = txt; fijoHasta = ahora() + ms; }
+  /** Cartel de la hornada, sobre la pantalla, al nacer. */
+  function cartel() {
+    const n = hornadaDe(S), h = HORNADAS.find(x => x.n === n), c = $('bz-cartel');
+    c.textContent = `Hornada ${n}${h?.nombre ? ' · ' + h.nombre : ''}`; c.hidden = false;
+    setTimeout(() => { c.hidden = true; }, 6000);
+  }
+  function pista() {   // de la hornada del huevo que deja al despedirse
+    const minimo = !nueva(S) && S.fin.t >= C.estreno.nace ? C.estreno.fin : 0, h = HORNADAS.find(x => x.n === semanaDe(cuandoNace(ahora(), minimo)).n);
+    return h?.pista ? ` Pssst… ${h.pista}` : '';
+  }
   const FRASES = {
     bebe: ['Briska bebé descubre el mundo 🍼', 'Briska mira la luz con los ojos como platos', 'Hace pis donde le parece 💦', 'Briska bebé estornuda. Muy fuerte. Muy pequeña.'],
     cachorro: ['Briska muerde un calcetín 🧦', 'Persigue su propia cola… y no la alcanza', 'Ha visto una salamandra 🦎 y no sabe qué hacer', 'Briska ha descubierto que tiene orejas', 'Briska corre sin motivo aparente 💨'],
@@ -566,8 +700,8 @@
         : p < .6 ? `¡Se ha movido! Nace ${cuando(S.nace)} 👀` : p < .85 ? `Le ha salido una grieta… Nace ${cuando(S.nace)} 🥚` : '¡Está a punto! Nace a las 17:00. No te vayas muy lejos';
     } else if (S.fase === 'fin') {
       const f = S.fin;
-      m = f.m === 'gradua' ? '¡Briska se ha graduado como perra guía! 🎓 Una familia la está esperando. Y te ha dejado un huevo…'
-        : f.m === 'campo' ? 'Briska se ha ido a vivir a la casita del campo 🏡, con despachito y barracón. Y te ha dejado un huevo…'
+      m = f.m === 'gradua' ? '¡Briska se ha graduado como perra guía! 🎓 Una familia la está esperando. Y te ha dejado un huevo…' + pista()
+        : f.m === 'campo' ? 'Briska se ha ido a vivir a la casita del campo 🏡, con despachito y barracón. Y te ha dejado un huevo…' + pista()
           : 'Briska se ha ido con la abuela, que la mima mucho 🧳. La próxima vez, más cuidados. Te ha dejado un huevo…';
     } else if (S.duerme) m = S.luz ? 'Briska duerme… ¡apágale la luz! 💡' : `Briska duerme 😴 · se despierta a las ${AJ1.sueno[S.fase][2]}:${String(AJ1.sueno[S.fase][3]).padStart(2, '0')}`;
     else if (S.enf) m = 'Briska está malita 🤒 Dale la cura';
@@ -629,19 +763,20 @@
     }
     if (S.fase === 'fin') { final(); return; }
     const oscuro = !S.luz;
-    if (oscuro) llenar(0, 0, W, H);
+    if (oscuro && !color) llenar(0, 0, W, H);
+    const inv = oscuro && !color;   // en color no hace falta invertir: se apaga la habitación
     if (S.duerme) {
       const p = petDe(S.fase, S.forma);
-      dib(p.zz, 8, SUELO - p.zz.length, false, oscuro);
+      dib(p.zz, 8, SUELO - p.zz.length, false, inv);
       const z = (k >> 3) % 3;
-      for (let i = 0; i <= z; i++) texto('Z', 30 + i * 5, 12 - i * 5, oscuro ? 0 : 1);
+      for (let i = 0; i <= z; i++) texto('Z', 30 + i * 5, 12 - i * 5, inv ? 0 : 1);
     } else {
       moverPet();
-      const s = dibPet(mov.x, SUELO - (petDe(S.fase).frente && mov.fr ? 1 : 0), mov.fr, mov.dir < 0, oscuro);
-      if (escena.mimo && ahora() < escena.mimo) dib(SP.corazon, mov.x + Math.floor(s[0].length / 2) - 3, Math.max(0, SUELO - s.length - 9), false, oscuro);
+      const s = dibPet(mov.x, SUELO - (petDe(S.fase).frente && mov.fr ? 1 : 0), mov.fr, mov.dir < 0, inv);
+      if (escena.mimo && ahora() < escena.mimo) dib(SP.corazon, mov.x + Math.floor(s[0].length / 2) - 3, Math.max(0, SUELO - s.length - 9), false, inv);
     }
     if (!oscuro) dibCacas();
-    if (S.enf) dib(SP.termo, 1, 1, false, oscuro);
+    if (S.enf) dib(SP.termo, 1, 1, false, inv);
   }
   function final() {
     const f = S.fin;
@@ -684,7 +819,7 @@
         const comida = e.op === 0 ? SP.pienso : SP.hueso, fw = comida[0].length;
         dib(comida, xp - fw - 2, SUELO - comida.length);
         const quita = Math.min(fw, Math.floor(n / 6) * 3);
-        llenar(xp - fw - 2, SUELO - comida.length, quita, comida.length, 0);
+        if (quita) llenar(xp - fw - 3, SUELO - comida.length - 1, quita + 1, comida.length + 2, 0);
         dibPet(xp - (n % 6 < 3 ? 1 : 0), SUELO, 0, true);
         return n > 20;
       }
@@ -698,7 +833,7 @@
         const xw = W - Math.floor(n * 2.4);
         dibPet(Math.min(mov.x, Math.max(1, xw - w - 1)), SUELO, 0, false);
         for (let i = 0; i < e.cacas; i++) { const x = W - 7 - i * 7; if (x + 6 < xw) dib(SP.caca, x, SUELO - 4); }
-        for (let y = 0; y < H; y++) { punto(xw + Math.round(Math.sin((y + n) / 2) * 1.5), y); punto(xw + 3 + Math.round(Math.sin((y + n) / 2 + 1) * 1.5), y); }
+        for (let y = 0; y < H; y++) { punto(xw + Math.round(Math.sin((y + n) / 2) * 1.5), y, 'b'); punto(xw + 3 + Math.round(Math.sin((y + n) / 2 + 1) * 1.5), y, 'b'); }
         if (xw > 0) llenar(xw + 5, 0, W, H, 0);
         return xw < -6;
       }
@@ -719,7 +854,7 @@
           dib(SP.huevo, 18 + tb, 12); dib(SP.cama, 13, 24);
           if (n > 14) dib(SP.grieta1, 21 + tb, 18);
           if (n > 20) dib(SP.grieta2, 19 + tb, 18);
-          if (n >= 24) { llenar(0, 0, W, 19, 0); dib(SP.huevo.slice(0, 7), 18 + (n - 24), 12 - (n - 24) * 2); dib(SP.bebe, 17, 9 + Math.max(0, 30 - n)); dib(SP.huevo.slice(7), 18, 19); dib(SP.cama, 13, 24); }
+          if (n >= 24) { llenar(0, 0, W, 19, 0); dib(SP.huevoA, 18 + (n - 24), 12 - (n - 24) * 2); dib(SP.bebe, 17, 9 + Math.max(0, 30 - n)); dib(SP.huevoB, 18, 19); dib(SP.cama, 13, 24); }
         } else {
           dib(SP.bebe, 17, SUELO - 10 - ((n >> 1) % 2 ? 2 : 0));
           if ((n >> 1) % 2) { dib(SP.brillo, 8, 6); dib(SP.brillo, 37, 9); dib(SP.corazonP, 30, 3); } else { dib(SP.brillo, 12, 12); dib(SP.brillo, 33, 4); dib(SP.corazonP, 11, 3); }
@@ -728,9 +863,17 @@
       }
       case 'crece': {
         const de = e.de || { fase: 'bebe' }, sv = petDe(de.fase, de.forma).a, sn = p.a;
-        if (n < 24) { if ((n >> 1) % 2) llenar(0, 0, W, H); else dib(n < 12 ? sv : sn, Math.floor((W - (n < 12 ? sv : sn)[0].length) / 2), SUELO - (n < 12 ? sv : sn).length); }
+        if (n < 24) { if ((n >> (color ? 2 : 1)) % 2) llenar(0, 0, W, H, 'Y'); else dib(n < 12 ? sv : sn, Math.floor((W - (n < 12 ? sv : sn)[0].length) / 2), SUELO - (n < 12 ? sv : sn).length); }
         else { dib(sn, Math.floor((W - sn[0].length) / 2), SUELO - sn.length - ((n >> 1) % 2 ? 2 : 0)); if ((n >> 1) % 2) { dib(SP.brillo, 3, 4); dib(SP.brillo, 42, 6); } }
         return n > 44;
+      }
+      case 'baile': {   // ha ganado a la pelota: gorro de Papá Noel y villancico
+        const paso = n >> 2, flip = (paso >> 1) % 2 === 1, x = Math.floor((W - w) / 2) + [0, 3, 0, -3][paso % 4], sube = n % 4 < 2 ? 2 : 0;
+        const s = dibPet(x, SUELO - sube, paso % 2, flip);
+        const [hx, hy] = CABEZA[S.forma] || CABEZA[S.fase] || CABEZA.adulta, arr = SUELO - sube - s.length + hy - 3 + (p.frente && paso % 2 ? 1 : 0);
+        if (e.gorro) dib(GORRO, flip && !p.frente ? x + w - hx - 9 : x + hx, arr, flip && !p.frente);
+        [[3, 18], [44, 14], [30, 3]].forEach(([nx, ny], i) => { const y = ny - (n + i * 5) % 12; llenar(nx, y, 2, 2, 'RbG'[i]); llenar(nx + 1, y - 4, 1, 4, 'RbG'[i]); });
+        return n > 54;
       }
       case 'despedida': {
         const f = S.fin, pv = petDe(f.fase, f.forma).a, x = 6 + Math.floor(n / 2);
@@ -775,7 +918,8 @@
     S.extra = Math.max(0, Math.round((S.extra - .5) * 10) / 10); S.juegos = (S.juegos || 0) + 1;
     if (gana) S.animo = Math.min(4, S.animo + 1);
     llamar(ahora()); guardar();
-    anim(gana ? 'feliz' : 'no');
+    if (gana && tiene(2)) { const gorro = esNavidad(); anim('baile', { gorro }); if (gorro) SON.villancico(); else SON.nacer(); }
+    else anim(gana ? 'feliz' : 'no');
     decir(gana ? '¡Qué bien lo pasa! Ánimo +1 ❤️' : 'Casi… a la próxima seguro que sí 💪');
   }
 
@@ -924,8 +1068,12 @@
   }
 
   // ---------- Bucle ----------
+  function modo() {
+    const c = tiene(2); oscura = c && !['huevo', 'fin'].includes(S.fase) && !S.luz;
+    if (c !== color) { color = c; antes = ''; document.querySelector('.bz-caseta')?.classList.toggle('color', c); }
+  }
   function dibujar() {
-    limpiar();
+    modo(); limpiar();
     const e = escena;
     if (e.tipo === 'casa') casa();
     else if (e.tipo === 'menuComer') menuComer();
@@ -933,10 +1081,10 @@
     else if (e.tipo === 'juego') juego();
     else if (animacion()) {
       const era = e.tipo;
-      if (era === 'nacer') { nacer(ahora()); guardar(); decir('¡Hola, mundo! Briska ha nacido 🐶 Tiene hambre y ganas de jugar.', 9000); pintarHistoria(); }
+      if (era === 'nacer') { nacer(ahora()); guardar(); decir('¡Hola, mundo! Briska ha nacido 🐶 Tiene hambre y ganas de jugar.', 9000); cartel(); pintarHistoria(); }
       escena = { tipo: 'casa' };
       if (era === 'despedida') { dadoFinal(); pintarHistoria(); }
-      limpiar(); casa();
+      modo(); limpiar(); casa();
     }
     pintar(); pintarIconos(); mensaje();
   }
@@ -963,16 +1111,16 @@
   pintarSon();
 
   // ---------- Generaciones y familia ----------
-  function mini(fase, forma, fin) {
+  function mini(fase, forma, fin, conColor) {
     const c = document.createElement('canvas'); c.width = 96; c.height = 64; c.className = 'bz-mini';
-    const g = c.getContext('2d'); g.fillStyle = COL.fondo; g.fillRect(0, 0, 96, 64);
+    const g = c.getContext('2d'); g.fillStyle = conColor ? '#f9e6c4' : COL.fondo; g.fillRect(0, 0, 96, 64);
     let s;
     if (fin) s = fin.m === 'gradua' ? SP.medalla : fin.m === 'campo' ? SP.casita : SP.maleta;
     else if (fase === 'huevo') s = SP.huevo;
     else { const p = petDe(fase, forma); s = p.a; }
     const pw = Math.min(3, Math.floor(80 / s[0].length), Math.floor(52 / s.length)), ox = Math.floor((96 - s[0].length * pw) / 2), oy = Math.floor((64 - s.length * pw) / 2);
-    g.fillStyle = COL.tinta;
-    s.forEach((f, y) => [...f].forEach((ch, x) => { if (ch === '#') g.fillRect(ox + x * pw, oy + y * pw, pw - .4, pw - .4); }));
+    const t = conColor && enColor.get(s) || s;
+    t.forEach((f, y) => [...f].forEach((ch, x) => { if (ch !== '.' && ch !== '-') { g.fillStyle = PAL[ch] || COL.tinta; g.fillRect(ox + x * pw, oy + y * pw, pw - (conColor ? 0 : .4), pw - (conColor ? 0 : .4)); } }));
     return c;
   }
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -988,7 +1136,7 @@
     const ul = caja.querySelector('ul'); ul.innerHTML = '';
     l.forEach(h => {
       const li = document.createElement('li');
-      li.appendChild(mini(h.fase, h.forma, null));
+      li.appendChild(mini(h.fase, h.forma, null, h.hor >= 2));
       // las generaciones guardadas con versiones antiguas pueden no traer todos los datos: se omite lo que falte
       const datos = [FINES[h.m], h.edad || (h.dias != null ? `${h.dias} ${h.dias === 1 ? 'año' : 'años'}` : null), h.err != null ? `${h.err} ${h.err === 1 ? 'descuido' : 'descuidos'}` : null].filter(Boolean);
       const nom = h.fase ? esc(nombreDe(h.fase, h.forma)) : '';
@@ -1002,7 +1150,7 @@
     const ul = caja.querySelector('ul');
     l.forEach(f => {
       const li = document.createElement('li'); li.style.setProperty('--c', f.color);
-      li.appendChild(mini(f.fase, f.forma, f.fase === 'fin' ? f.fin : null));
+      li.appendChild(mini(f.fase, f.forma, f.fase === 'fin' ? f.fin : null, tiene(2, f)));
       const viva = f.fase !== 'huevo' && f.fase !== 'fin' && (!nueva(f) || f.cal);
       const que = f.fase === 'fin' ? FINES[f.fin?.m] || 'Se despidió' : nombreDe(f.fase, f.forma) + (viva ? ` · ${edadDe(f, Math.min(ahora(), finDe(f)))}` : '');
       li.insertAdjacentHTML('beforeend', `<span class="crece"><b>Briska de ${esc(f.nombre)}</b><small>${esc(que)} · gen. ${f.gen}${f.hist ? ` · ${f.hist} criada${f.hist === 1 ? '' : 's'}` : ''}</small><small class="suave2">Última visita ${hace(f.t)}</small></span>`);

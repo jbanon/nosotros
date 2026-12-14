@@ -613,6 +613,13 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
     descuidos y educación 3 (2 si nació el martes o el miércoles). Glotona: premios ≥ 9.
   - **Las Briskas de 11 días** vivas el 14-12 acaban con sus reglas (`AJ1`, estado `v:1`), como tarde el domingo 20 a las 19:00, y
     su huevo es para el lunes 21. El servidor no deja que un móvil con el JS viejo pise un estado nuevo ni abra huevos.
+- **Hornadas** (Javier, 2026-12-14): cada semana, una gracia nueva. El número es común a toda la casa (la 2 es la del 14 de
+  diciembre de 2026, la 3 la del 21…) y se acumulan: las tiene todas quien críe una Briska esa semana, aunque sea la primera.
+  Tabla `HORNADAS` en `js/bolsillo.js` (número, nombre, pista) y `tiene(n)` en el código. Cartel al nacer y pista de la
+  siguiente al despedirse.
+  - **2, «Briska en color»**: mismos dibujos de 48×32 con letras de color (`SC`, `PAL`), Briska negra con borde claro para que
+    se vea siempre, habitación con ventana (amanece, día, tarde y noche), nieve en invierno y árbol del 1-12 al 7-1. Al ganar la
+    pelota, baile con villancico tradicional y gorro de Papá Noel (en Navidad). La de la hornada 1 sigue en la pantalla verde.
 - Duerme de noche (luz que apagar). Hambre, ánimo, cacas, enfermar, caprichos (educar), descuidos (llamada sin atender 15 min).
   Adulta según cuidados: perra guía, modelo, glotona o trasto. Final: perra guía → se gradúa; si no → casita del campo; las dos
   dan la tirada del día del dado. Muchas horas con hambre/ánimo a cero (16 despierta) o un día malita → con la abuela (sin muertes).
