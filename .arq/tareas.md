@@ -71,6 +71,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-14 | Briska de bolsillo, ciclo semanal: nace el lunes a las 17:00 y se despide el domingo a las 19:00 (calendario del servidor), huevo solo, edades y umbrales para 6 días; las de 11 días acaban con sus reglas. Sin migración | — |
 | 2026-12-14 | Gastos: «Saldar» el acumulado del año (con deshacer y línea en el Histórico) y anotación mensual de los 1.200 € en lugar de la nota fija. Todo en Config, sin migración | — |
 | 2026-12-13 | **El Borrón**, fase 1 (`/Juegos/Borron`): capítulo 1 en niveles A/B/C, bromas por fallo, escritura libre leída por el agente, puzzle de su retrato y página de padres `/Juegos/Borron/Resiste`. Contenido en `Seed/borron/`, todo en Config (`borron:*`), sin migración. El motor del puzzle pasa a `puzzle-motor.js` (lo usan los dos) | — |
 | 2026-12-11 | Elsa's chaos pasa a llamarse **Caos familiar** (título, tarjeta de Juegos, récords) | — |

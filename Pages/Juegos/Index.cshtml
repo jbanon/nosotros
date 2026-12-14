@@ -260,8 +260,8 @@
 <a class="jg-tarjeta jg-diario jg-bolsillo" href="/Juegos/Bolsillo">
     <div class="jg-vista" aria-hidden="true">@(bzAviso == "nacer" ? "🐣" : "🏠")</div>
     <div class="jg-texto">
-        <h2>Briska de bolsillo @if (bzAviso == "nacer") { <span class="jg-badge urge">¡está naciendo!</span> } else if (bzAviso == "llama") { <span class="jg-badge urge">¡te llama!</span> } else { <span class="jg-badge">nuevo</span> }</h2>
-        <p>Tu propia Briska en una caseta de bolsillo: nace de un huevo, come, juega, hace caca, duerme… y crece. ¿Llegará a perra guía?</p>
+        <h2>Briska de bolsillo @if (bzAviso == "nacer") { <span class="jg-badge urge">¡está naciendo!</span> } else if (bzAviso == "despide") { <span class="jg-badge urge">¡se despide!</span> } else if (bzAviso == "llama") { <span class="jg-badge urge">¡te llama!</span> } else { <span class="jg-badge">nuevo</span> }</h2>
+        <p>Tu propia Briska en una caseta de bolsillo: nace el lunes a las 17:00, crece en una semana y se despide el domingo. ¿Llegará a perra guía?</p>
     </div>
 </a>
 <a class="jg-tarjeta jg-diario @(sqBloq ? "bloqueado" : "")" href="@(sqBloq ? "#" : "/Juegos/Secuencia")">

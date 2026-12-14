@@ -7,10 +7,21 @@
   const W = 48, H = 32, MIN = 60000, HORA = 60 * MIN, DIA = 24 * HORA;
   const TICK = 125;   // ms por fotograma
 
+  // ---------- Hora y calendario: los pone el servidor (Services/CicloBriska.cs), no el reloj ni la zona del móvil ----------
+  let C = D.ciclo, desfase = C.ahora - Date.now();
+  const ahora = () => Date.now() + desfase;
+  const ponerCiclo = c => { C = c; desfase = c.ahora - Date.now(); };
+  /** La semana (de lunes a domingo) en la que cae t: {n, nace, dias, tope, fin}. */
+  const semanaDe = t => { let w = C.semanas[0]; for (const x of C.semanas) if (t >= x.nace - 17 * HORA) w = x; return w; };
+  function minutoDelDia(t) {
+    let off = C.husos[0][1]; for (const [d, o] of C.husos) if (t >= d) off = o;
+    return Math.floor((t + off) / MIN) % 1440;
+  }
+  const VERSION = 2;                      // estado con ciclo semanal; la 1 es la de las Briskas de 11 días
+  const nueva = e => (e?.v || 1) >= VERSION;
+
   // ---------- Ajustes ----------
-  const AJ = {
-    huevo: [18 * HORA, 40 * HORA],        // lo que tarda en abrirse el huevo (al azar)
-    calorCada: 2 * HORA, calorResta: 45 * MIN,
+  const AJ1 = {                           // las de antes (hornada 1): acaban su vida con estas reglas
     fin: { bebe: 4 * HORA, cachorro: 2 * DIA, joven: 5 * DIA },   // edad a la que acaba cada fase
     vida: 11 * DIA,                       // a esta edad se despide (se gradúa o se va al campo)
     hambre: { bebe: 30, cachorro: 60, joven: 90, adulta: 120 },  // minutos despierta por cada corazón que pierde
@@ -23,6 +34,17 @@
     capricho: [200, 420],                 // minutos despierta entre caprichos
     peso: { bebe: 3, cachorro: 9, joven: 18, adulta: 28 },
   };
+  const AJ2 = {                           // ciclo semanal: pensado para 3 o 4 ratos al día, con colegio por la mañana
+    ...AJ1,
+    bebeMin: 4 * HORA,                    // aunque nazca tarde, es bebé al menos este rato
+    hambre: { bebe: 40, cachorro: 100, joven: 120, adulta: 130 },
+    animo: { bebe: 45, cachorro: 110, joven: 130, adulta: 150 },
+    avisoLuz: 2 * HORA,                   // para apagarle la luz hay más margen
+    avisoCapricho: 4 * HORA,              // los caprichos esperan a que llegues
+    capricho: [180, 320],
+    abandono: 16 * 60,
+  };
+  const aj = () => nueva(S) ? AJ2 : AJ1;
   const FASES = { bebe: 'Bebé', cachorro: 'Cachorro', joven: 'Joven' };
   const FORMAS = { guia: 'Perra guía', modelo: 'Briska modelo', glotona: 'Briska glotona', trasto: 'Briska trasto' };
   const FINES = { gradua: '🎓 Graduada', campo: '🏡 En la casita del campo', abuela: '🧳 Con la abuela' };
@@ -274,12 +296,34 @@
   }
   const rango = ([a, b]) => Math.round(a + rnd() * (b - a));
   function aDormir(fase, ms) {
-    const [h1, m1, h2, m2] = AJ.sueno[fase] || AJ.sueno.adulta, d = new Date(ms), x = d.getHours() * 60 + d.getMinutes();
+    const [h1, m1, h2, m2] = AJ1.sueno[fase] || AJ1.sueno.adulta, x = minutoDelDia(ms);
     const a = h1 * 60 + m1, b = h2 * 60 + m2;
     return a > b ? (x >= a || x < b) : (x >= a && x < b);
   }
-  const faseDeEdad = e => e < AJ.fin.bebe ? 'bebe' : e < AJ.fin.cachorro ? 'cachorro' : e < AJ.fin.joven ? 'joven' : 'adulta';
+  function faseEn(t) {
+    if (nueva(S)) {
+      const d = S.cal.dias;
+      return t < Math.max(d[0], S.nace + AJ2.bebeMin) ? 'bebe' : t < d[2] ? 'cachorro' : t < d[4] ? 'joven' : 'adulta';
+    }
+    const e = t - S.nace;
+    return e < AJ1.fin.bebe ? 'bebe' : e < AJ1.fin.cachorro ? 'cachorro' : e < AJ1.fin.joven ? 'joven' : 'adulta';
+  }
+  /** Cuándo se despide: el domingo a las 19:00; las de antes, a los 11 días o el domingo del estreno, lo que llegue primero. */
+  const finDe = e => nueva(e) ? e.cal.fin : Math.min(e.nace + AJ1.vida, C.estreno.fin);
+  /** Su edad en letra. En una semana pasa de un mes a tres años, lo que tarda una perra guía de verdad en estar lista. */
+  const EDADES = ['1 mes', '4 meses', '8 meses', '1 año', '18 meses', '2 años', '3 años'];
+  function edadDe(e, t) {
+    if (!nueva(e)) { const n = Math.max(0, Math.floor((t - e.nace) / DIA)); return `${n} ${n === 1 ? 'año' : 'años'}`; }
+    return EDADES[e.fase === 'bebe' ? 0 : e.cal.dias.filter(d => t >= d).length];
+  }
   function elegirForma() {
+    if (nueva(S)) {   // quien la recibe el martes o el miércoles tiene menos días para educarla
+      const pide = S.nace < S.cal.dias[0] ? 3 : 2;
+      if (S.extra >= 9) return 'glotona';
+      if (S.err <= 7 && S.disc >= pide) return 'guia';
+      if (S.err <= 12 && S.disc >= 1) return 'modelo';
+      return 'trasto';
+    }
     if (S.extra >= 8) return 'glotona';
     if (S.err <= 6 && S.disc >= 3) return 'guia';
     if (S.err <= 12 && S.disc >= 1) return 'modelo';
@@ -295,12 +339,14 @@
     else if (S.ll?.k !== k) S.ll = { k, d: t };
   }
   function revisarAviso(t) {
-    if (!S.ll || S.ll.c || t - S.ll.d < AJ.aviso) return;
+    const a = aj(), k = S.ll?.k;
+    if (!S.ll || S.ll.c || t - S.ll.d < (k === 'luz' && a.avisoLuz || k === 'capricho' && a.avisoCapricho || a.aviso)) return;
     if (S.ll.k === 'capricho') S.ll = null;
     else { S.ll.c = 1; S.err++; }
   }
+  const hornadaDe = e => nueva(e) ? e.cal?.n || 2 : 1;
   function irse(m, t) {
-    S.hist = (S.hist || []).concat({ gen: S.gen, fase: S.fase, forma: S.forma || null, m, dias: Math.floor((t - S.nace) / DIA), err: S.err, f: t }).slice(-30);
+    S.hist = (S.hist || []).concat({ gen: S.gen, fase: S.fase, forma: S.forma || null, m, dias: Math.floor((t - S.nace) / DIA), edad: edadDe(S, t), hor: hornadaDe(S), err: S.err, f: t }).slice(-30);
     S.fin = { m, t, fase: S.fase, forma: S.forma || null };
     S.fase = 'fin'; S.ll = null; S.lista = null;
     return true;
@@ -309,26 +355,25 @@
   function paso(t) {
     if (S.lista || S.fase === 'fin') return true;
     if (S.fase === 'huevo') { if (t >= S.nace) { S.lista = 'nacer'; return true; } return false; }
-    const edad = t - S.nace;
-    if (edad >= AJ.vida) { S.lista = 'fin'; return true; }
-    const nf = faseDeEdad(edad);
+    if (t >= finDe(S)) { S.lista = 'fin'; return true; }
+    const A = aj(), nf = faseEn(t);
     if (nf !== S.fase) { S.creceDe = S.creceDe || { fase: S.fase, forma: S.forma }; S.fase = nf; if (nf === 'adulta') S.forma = elegirForma(); S.crece = 1; }
     const f = S.fase, dormir = aDormir(f, t);
     if (dormir && !S.duerme) S.duerme = true;
     else if (!dormir && S.duerme) { S.duerme = false; S.luz = true; }
     if (S.duerme) { llamar(t); revisarAviso(t); return false; }
-    if (++S.mh >= AJ.hambre[f]) { S.mh = 0; if (S.hambre > 0) S.hambre--; }
-    if (++S.ma >= AJ.animo[f] * (S.enf ? .6 : 1)) { S.ma = 0; if (S.animo > 0) S.animo--; }
-    if (--S.pc <= 0) { if (S.cacas < 3) { if (!S.cacas) S.cacaD = t; S.cacas++; } S.pc = Math.round(AJ.caca[f] * (.75 + rnd() * .5)); }
+    if (++S.mh >= A.hambre[f]) { S.mh = 0; if (S.hambre > 0) S.hambre--; }
+    if (++S.ma >= A.animo[f] * (S.enf ? .6 : 1)) { S.ma = 0; if (S.animo > 0) S.animo--; }
+    if (--S.pc <= 0) { if (S.cacas < 3) { if (!S.cacas) S.cacaD = t; S.cacas++; } S.pc = Math.round(A.caca[f] * (.75 + rnd() * .5)); }
     if (++S.mp >= 360) { S.mp = 0; S.extra = Math.max(0, Math.round((S.extra - .5) * 10) / 10); }
     if (!S.enf) {
       let p = 1 / 9000;
       if (S.cacas && t - S.cacaD > HORA) p += 1 / 300;
       if (S.extra >= 10) p += 1 / 1500;
       if (rnd() < p) { S.enf = f === 'bebe' ? 1 : 2 + (rnd() < .4 ? 1 : 0); S.enfD = t; }
-    } else if (t - S.enfD > AJ.enfermaMax) return irse('abuela', t);
-    if (f !== 'bebe' && --S.pcap <= 0) { S.pcap = rango(AJ.capricho); if (!S.ll && S.hambre && S.animo && !S.enf) S.ll = { k: 'capricho', d: t }; }
-    if (S.hambre === 0 || S.animo === 0) { if (++S.desc >= AJ.abandono) return irse('abuela', t); } else S.desc = 0;
+    } else if (t - S.enfD > A.enfermaMax) return irse('abuela', t);
+    if (f !== 'bebe' && --S.pcap <= 0) { S.pcap = rango(A.capricho); if (!S.ll && S.hambre && S.animo && !S.enf) S.ll = { k: 'capricho', d: t }; }
+    if (S.hambre === 0 || S.animo === 0) { if (++S.desc >= A.abandono) return irse('abuela', t); } else S.desc = 0;
     llamar(t); revisarAviso(t);
     return false;
   }
@@ -336,7 +381,8 @@
     if (!S || S.fase === 'fin' || S.lista) { if (S) S.t = Math.max(S.t, hasta); return; }
     let t = Math.max(S.t, hasta - 30 * DIA);
     while (t + MIN <= hasta) { t += MIN; if (paso(t)) { t = hasta; break; } }
-    if (S.fase === 'huevo' && hasta >= S.nace) S.lista = 'nacer';   // sin esperar al minuto siguiente
+    if (S.fase === 'huevo' && hasta >= S.nace) S.lista = 'nacer';
+    if (S.fase !== 'huevo' && S.fase !== 'fin' && hasta >= finDe(S)) S.lista = 'fin';   // sin esperar al minuto siguiente
     S.t = t;
   }
   /** Cuándo pedirá algo (para el aviso en la tarjeta de Juegos): simula hacia delante en una copia. */
@@ -349,19 +395,61 @@
     S = real; return res;
   }
 
+  /** Cuándo nace el huevo que se pone en t: el lunes a las 17:00; si ya es lunes por la tarde, martes o miércoles, al abrir. */
+  function cuandoNace(t, minimo = 0) {
+    t = Math.max(t, minimo);
+    const w = semanaDe(t);
+    return t < w.nace ? w.nace : t < w.tope ? t : semanaDe(w.nace + 7 * DIA).nace;
+  }
+  const CALMA = 22 * HORA;   // del domingo a las 19:00 al lunes a las 17:00
+  function huevo(prev, gen, nace, t) {
+    return { v: VERSION, gen, hist: prev?.hist || [], fase: 'huevo', creado: nace - CALMA, nace, t, seed: (Math.random() * 2 ** 31) | 0, calor: 0, lista: null, dado: prev?.dado || null };
+  }
   function nuevoHuevo() {
-    const ahora = Date.now(), prev = S;
-    S = { v: 1, gen: (prev?.gen || 0) + 1, hist: prev?.hist || [], fase: 'huevo', creado: ahora, t: ahora, seed: (Math.random() * 2 ** 31) | 0, calor: 0, lista: null };
-    S.nace = ahora + rango(AJ.huevo);
+    const t = ahora(), f = S?.fase === 'fin' ? S.fin : null;
+    // una de las de antes que se despide ya en la semana del estreno deja su huevo para el lunes siguiente
+    const minimo = f && !nueva(S) && f.m !== 'abuela' && f.t >= C.estreno.nace ? C.estreno.fin : 0;
+    if (f && !S.dadoHecho && f.m !== 'abuela') S.dado = f.m;
+    S = huevo(S, (S?.gen || 0) + 1, cuandoNace(t, minimo), t);
     guardar();
   }
+  /** Pone al día un estado guardado con otra versión, o al que le falten datos, antes de usarlo. */
+  function arreglar() {
+    const t = ahora();
+    if (S && (typeof S !== 'object' || !S.fase)) S = S.hist ? { ...S, fase: 'fin', fin: { m: 'abuela', t: 0 }, dadoHecho: true } : null;
+    if (!S) { nuevoHuevo(); return; }
+    if (!Array.isArray(S.hist)) S.hist = [];
+    S.gen = S.gen || S.hist.length + 1;
+    S.t = S.t || t;
+    if (S.fase === 'huevo') {
+      if (!nueva(S)) { const c = S.calor; S = huevo(S, S.gen, cuandoNace(t), t); S.calor = c ? 1 : 0; sucio = true; }
+      else if (!S.nace || t >= semanaDe(S.nace).tope) {   // se pasó su semana sin que nadie abriera: para el próximo lunes
+        const n = cuandoNace(t); if (n !== S.nace) { S.nace = n; S.creado = n - CALMA; S.lista = null; sucio = true; }
+      }
+      return;
+    }
+    if (S.fase === 'fin') { S.fin = S.fin || { m: 'campo', t: S.t }; return; }
+    const base = { nace: S.t, hambre: 2, animo: 2, disc: 0, extra: 0, cacas: 0, cacaD: S.t, enf: 0, enfD: S.t, duerme: false, luz: true, err: 0, desc: 0, mh: 0, ma: 0, mp: 0, pc: 120, pcap: 200, seed: 1 };
+    for (const q in base) if (S[q] == null || (typeof base[q] === 'number' && !Number.isFinite(S[q]))) S[q] = base[q];
+    if (nueva(S) && !S.cal) S.cal = semanaDe(S.nace);
+    if (S.fase === 'adulta' && !S.forma) S.forma = elegirForma();
+  }
   function nacer(t) {
+    const ventaja = S.calor ? 1 : 0;
     Object.assign(S, {
-      fase: 'bebe', forma: null, nace: t, t, lista: null, hambre: 2, animo: 2, disc: 0, extra: 0, cacas: 0, cacaD: 0,
-      enf: 0, enfD: 0, duerme: false, luz: true, ll: null, err: 0, desc: 0, mh: 0, ma: 0, mp: 0, pc: AJ.caca.bebe,
-      pcap: rango(AJ.capricho), juegos: 0, crece: 0, creceDe: null,
+      fase: 'bebe', forma: null, nace: t, t, cal: semanaDe(t), lista: null, hambre: 2, animo: 2 + ventaja, disc: 0, extra: 0, cacas: 0, cacaD: 0,
+      enf: 0, enfD: 0, duerme: false, luz: true, ll: null, err: 0, desc: 0, mh: 0, ma: 0, mp: 0, pc: AJ2.caca.bebe,
+      pcap: rango(AJ2.capricho), juegos: 0, crece: 0, creceDe: null,
     });
     llamar(t);
+  }
+
+  /** Al volver a la página: otra vez la hora y el calendario del servidor (por si el móvil ha cambiado de hora o lleva días abierta). */
+  async function pedirHora() {
+    try {
+      const r = await fetch('/Juegos/Bolsillo?handler=Ciclo', { cache: 'no-store' });
+      if (r.ok) { ponerCiclo(await r.json()); ponerAlDia(); dibujar(); }
+    } catch { }
   }
 
   // ---------- Guardar ----------
@@ -375,11 +463,11 @@
     try {
       const r = await fetch('/Juegos/Bolsillo?handler=Guardar', {
         method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', RequestVerificationToken: token() },
-        body: JSON.stringify({ rev, estado: S }),
+        body: JSON.stringify({ rev, estado: S, v: VERSION }),
       });
       if (r.status === 409) {
         const j = await r.json(); rev = j.rev;
-        if (j.estado) { S = j.estado; escena = { tipo: 'casa' }; ponerAlDia(); decir('Se ha puesto al día con lo que hiciste en otro móvil 📱', 6000); }
+        if (j.estado) { S = j.estado; finVisto = 0; escena = { tipo: 'casa' }; ponerAlDia(); decir('Se ha puesto al día con lo que hiciste en otro móvil 📱', 6000); }
       } else if (r.ok) rev = (await r.json()).rev;
       else sucio = true;
     } catch { sucio = true; }
@@ -448,7 +536,7 @@
   // ---------- Mensajes ----------
   const dice = $('bz-dice');
   let fijoHasta = 0, fraseIdx = 0, fraseCambio = 0;
-  function decir(txt, ms = 4500) { dice.textContent = txt; fijoHasta = Date.now() + ms; }
+  function decir(txt, ms = 4500) { dice.textContent = txt; fijoHasta = ahora() + ms; }
   const FRASES = {
     bebe: ['Briska bebé descubre el mundo 🍼', 'Briska mira la luz con los ojos como platos', 'Hace pis donde le parece 💦', 'Briska bebé estornuda. Muy fuerte. Muy pequeña.'],
     cachorro: ['Briska muerde un calcetín 🧦', 'Persigue su propia cola… y no la alcanza', 'Ha visto una salamandra 🦎 y no sabe qué hacer', 'Briska ha descubierto que tiene orejas', 'Briska corre sin motivo aparente 💨'],
@@ -462,23 +550,26 @@
   function fraseLibre() {
     const k = S.fase === 'adulta' ? S.forma : S.fase;
     const l = (FRASES[k] || []).concat(FRASES.todas);
-    if (Date.now() > fraseCambio) { fraseIdx = Math.floor(Math.random() * l.length); fraseCambio = Date.now() + 20000; }
+    if (ahora() > fraseCambio) { fraseIdx = Math.floor(Math.random() * l.length); fraseCambio = ahora() + 20000; }
     return l[fraseIdx % l.length];
   }
+  /** Cuánto le falta al huevo: de 0 (domingo a las 19:00 o antes) a 1 (lunes a las 17:00). */
+  const progreso = () => Math.max(0, Math.min(1, (ahora() - S.creado) / (S.nace - S.creado)));
+  const diasHasta = t => Math.floor((t - 17 * HORA - (ahora() - minutoDelDia(ahora()) * MIN)) / DIA + .6);
+  const cuando = t => { const d = diasHasta(t); return d <= 0 ? 'hoy a las 17:00' : d === 1 ? 'mañana a las 17:00' : 'el lunes a las 17:00'; };
   function mensaje() {
-    if (Date.now() < fijoHasta) return;
+    if (ahora() < fijoHasta) return;
     let m;
-    if (!S) m = 'Pulsa B (la huella del centro) para recibir el huevo de Briska 🥚';
-    else if (S.fase === 'huevo') {
-      const p = (S.t - S.creado) / (S.nace - S.creado);
-      m = S.lista ? '¡Se está abriendo!' : p < .3 ? 'El huevo está calentito. Aún queda… pulsa B para darle calor 🔥'
-        : p < .6 ? '¡Se ha movido! Algo pasa ahí dentro 👀' : p < .85 ? 'Le ha salido una grieta… 🥚' : '¡Está a punto! No te vayas muy lejos';
+    if (S.fase === 'huevo') {
+      const p = progreso();
+      m = S.lista ? '¡Se está abriendo!' : p < .3 ? `El huevo está calentito. Nace ${cuando(S.nace)} 🥚`
+        : p < .6 ? `¡Se ha movido! Nace ${cuando(S.nace)} 👀` : p < .85 ? `Le ha salido una grieta… Nace ${cuando(S.nace)} 🥚` : '¡Está a punto! Nace a las 17:00. No te vayas muy lejos';
     } else if (S.fase === 'fin') {
       const f = S.fin;
-      m = f.m === 'gradua' ? '¡Briska se ha graduado como perra guía! 🎓 Una familia la está esperando. Pulsa B para otro huevo.'
-        : f.m === 'campo' ? 'Briska se ha ido a vivir a la casita del campo 🏡, con despachito y barracón. Pulsa B para otro huevo.'
-          : 'Briska se ha ido con la abuela, que la mima mucho 🧳. La próxima vez, más cuidados. Pulsa B para otro huevo.';
-    } else if (S.duerme) m = S.luz ? 'Briska duerme… ¡apágale la luz! 💡' : `Briska duerme 😴 · se despierta a las ${AJ.sueno[S.fase][2]}:${String(AJ.sueno[S.fase][3]).padStart(2, '0')}`;
+      m = f.m === 'gradua' ? '¡Briska se ha graduado como perra guía! 🎓 Una familia la está esperando. Y te ha dejado un huevo…'
+        : f.m === 'campo' ? 'Briska se ha ido a vivir a la casita del campo 🏡, con despachito y barracón. Y te ha dejado un huevo…'
+          : 'Briska se ha ido con la abuela, que la mima mucho 🧳. La próxima vez, más cuidados. Te ha dejado un huevo…';
+    } else if (S.duerme) m = S.luz ? 'Briska duerme… ¡apágale la luz! 💡' : `Briska duerme 😴 · se despierta a las ${AJ1.sueno[S.fase][2]}:${String(AJ1.sueno[S.fase][3]).padStart(2, '0')}`;
     else if (S.enf) m = 'Briska está malita 🤒 Dale la cura';
     else if (S.ll?.k === 'hambre') m = '¡Tiene hambre! Dale de comer 🍖';
     else if (S.ll?.k === 'animo') m = 'Está aburrida. Juega con ella ⚽ o dale un premio 🦴';
@@ -526,19 +617,14 @@
     return s;
   }
   function casa() {
-    if (!S) {   // aún sin huevo: la cama vacía y una interrogación
-      dib(SP.cama, 13, 25);
-      if ((k >> 2) % 2) texto('?', 22, 14);
-      return;
-    }
     if (S.fase === 'huevo') {
-      const p = (S.t - S.creado) / (S.nace - S.creado);
+      const p = progreso();
       const temblor = S.lista ? (k % 2 ? 1 : -1) : (p > .3 && (k % 40) < (p > .6 ? 8 : 4) ? ((k >> 1) % 2 ? 1 : -1) : 0);
       dib(SP.huevo, 18 + temblor, 12);
       if (p > .6) dib(SP.grieta1, 21 + temblor, 18);
       if (p > .85) dib(SP.grieta2, 19 + temblor, 18);
       dib(SP.cama, 13, 24);
-      if (escena.calor && Date.now() < escena.calor) { dib(SP.corazonP, 10, 6 - (k % 4 < 2 ? 1 : 0)); dib(SP.corazonP, 33, 4 - (k % 4 < 2 ? 0 : 1)); }
+      if (escena.calor && ahora() < escena.calor) { dib(SP.corazonP, 10, 6 - (k % 4 < 2 ? 1 : 0)); dib(SP.corazonP, 33, 4 - (k % 4 < 2 ? 0 : 1)); }
       return;
     }
     if (S.fase === 'fin') { final(); return; }
@@ -552,7 +638,7 @@
     } else {
       moverPet();
       const s = dibPet(mov.x, SUELO - (petDe(S.fase).frente && mov.fr ? 1 : 0), mov.fr, mov.dir < 0, oscuro);
-      if (escena.mimo && Date.now() < escena.mimo) dib(SP.corazon, mov.x + Math.floor(s[0].length / 2) - 3, Math.max(0, SUELO - s.length - 9), false, oscuro);
+      if (escena.mimo && ahora() < escena.mimo) dib(SP.corazon, mov.x + Math.floor(s[0].length / 2) - 3, Math.max(0, SUELO - s.length - 9), false, oscuro);
     }
     if (!oscuro) dibCacas();
     if (S.enf) dib(SP.termo, 1, 1, false, oscuro);
@@ -566,15 +652,14 @@
   function estado() {
     const pg = escena.pg;
     if (S.fase === 'huevo') {
-      const h = Math.floor((S.t - S.creado) / HORA);
-      centrado('HUEVO', 4); centrado('INCUBANDO', 13); centrado(h >= 24 ? `${Math.floor(h / 24)} D ${h % 24} H` : `${h} H`, 22);
+      const h = Math.max(0, Math.ceil((S.nace - ahora()) / HORA));
+      centrado('HUEVO', 4); centrado('NACE EN', 13); centrado(h >= 48 ? `${Math.floor(h / 24)} DIAS` : `${h} H`, 22);
       return;
     }
     if (pg === 0) {
-      const edad = Math.floor((S.t - S.nace) / DIA);
       const nom = S.fase === 'adulta' ? { guia: 'PERRA GUIA', modelo: 'MODELO', glotona: 'GLOTONA', trasto: 'TRASTO' }[S.forma] : plano(FASES[S.fase]);
-      texto(`BRISKA G${S.gen}`, 1, 1); texto(nom, 1, 9); texto(`${edad} ${edad === 1 ? 'AÑO' : 'AÑOS'}`, 1, 17);
-      texto(`${Math.round(AJ.peso[S.fase] + S.extra)} KG`, 1, 25);
+      texto(`BRISKA G${S.gen}`, 1, 1); texto(nom, 1, 9); texto(edadDe(S, S.t), 1, 17);
+      texto(`${Math.round(AJ1.peso[S.fase] + S.extra)} KG`, 1, 25);
     } else if (pg === 1 || pg === 2) {
       centrado(pg === 1 ? 'HAMBRE' : 'ANIMO', 4);
       const v = pg === 1 ? S.hambre : S.animo;
@@ -689,7 +774,7 @@
     const gana = escena.ok >= 3;
     S.extra = Math.max(0, Math.round((S.extra - .5) * 10) / 10); S.juegos = (S.juegos || 0) + 1;
     if (gana) S.animo = Math.min(4, S.animo + 1);
-    llamar(Date.now()); guardar();
+    llamar(ahora()); guardar();
     anim(gana ? 'feliz' : 'no');
     decir(gana ? '¡Qué bien lo pasa! Ánimo +1 ❤️' : 'Casi… a la próxima seguro que sí 💪');
   }
@@ -697,10 +782,10 @@
   // ---------- Acciones ----------
   const anim = (tipo, extra = {}) => { escena = { tipo, t0: k, ...extra }; };
   function ponerAlDia() {
-    if (!S) return;
+    arreglar();
     const llAntes = S.ll?.k;
-    simular(Date.now());
-    if (escena.tipo === 'casa' && !document.hidden) {
+    simular(ahora());
+    if (escena.tipo === 'casa' && !document.hidden && !cobrando && !hayCapa()) {
       if (S.lista === 'nacer') { anim('nacer'); SON.nacer(); decir('¡Está naciendo! 🐣', 8000); }
       else if (S.lista === 'fin') despedir();
       else if (S.crece) { const de = S.creceDe; S.crece = 0; S.creceDe = null; anim('crece', { de }); SON.nacer(); guardar(); decirCrece(); }
@@ -714,18 +799,24 @@
     decir(t, 9000);
   }
   function despedir() {
-    irse(S.forma === 'guia' ? 'gradua' : 'campo', Date.now());
+    irse(S.forma === 'guia' ? 'gradua' : 'campo', ahora());
     anim('despedida'); SON.adios(); guardar();
     decir(S.fin.m === 'gradua' ? '¡Briska se gradúa como perra guía! 🎓' : 'Briska ya es mayor… se va a vivir a la casita del campo 🏡', 12000);
   }
+  let cobrando = false;
   async function dadoFinal() {
-    if (!S || S.fase !== 'fin' || S.dadoHecho || S.fin.m === 'abuela') return;
-    S.dadoHecho = true; guardar();
+    // «dado» es la tirada que falta por cobrar: si falla la conexión, pasa al huevo siguiente y se cobra otro día
+    if (S?.fase === 'fin' && !S.dadoHecho) { S.dadoHecho = true; if (S.fin.m !== 'abuela') S.dado = S.fin.m; sucio = true; }
+    if (!S?.dado || cobrando) return;
+    cobrando = true;
     try {
-      const r = await fetch('/Juegos/Bolsillo?handler=Fin', { method: 'POST', headers: { 'Content-Type': 'application/json', RequestVerificationToken: token() }, body: JSON.stringify({ motivo: S.fin.m }) });
+      const r = await fetch('/Juegos/Bolsillo?handler=Fin', { method: 'POST', headers: { 'Content-Type': 'application/json', RequestVerificationToken: token() }, body: JSON.stringify({ motivo: S.dado }) });
+      if (!r.ok) throw 0;
+      S.dado = null; guardar();
       const j = await r.json();
       if (j.dado && window.dadoBriska) window.dadoBriska(j.dado);
-    } catch { }
+    } catch { sucio = true; }
+    cobrando = false;
     pintarHistoria();
   }
   function ejecutar(id) {
@@ -736,7 +827,7 @@
     if (dormida) { decir('Shhh… está durmiendo 😴'); SON.mal(); return; }
     switch (id) {
       case 'comer': escena = { tipo: 'menuComer', op: 0 }; break;
-      case 'luz': S.luz = !S.luz; llamar(Date.now()); guardar(); decir(S.luz ? 'Luz encendida 💡' : S.duerme ? 'Luz apagada. Que descanse 🌙' : 'Luz apagada'); break;
+      case 'luz': S.luz = !S.luz; llamar(ahora()); guardar(); decir(S.luz ? 'Luz encendida 💡' : S.duerme ? 'Luz apagada. Que descanse 🌙' : 'Luz apagada'); break;
       case 'jugar':
         if (S.enf) { anim('no'); SON.mal(); decir('Está malita, no tiene ganas de jugar 🤒'); break; }
         escena = { tipo: 'juego', pos: 1, n: 0, ok: 0, bola: null, espera: k, fin: 0 };
@@ -756,7 +847,7 @@
       case 'estado': escena = { tipo: 'estado', pg: 0 }; break;
       case 'educar':
         if (S.ll?.k === 'capricho') { S.disc = Math.min(4, S.disc + 1); S.ll = null; anim('educar'); SON.bien(); decir('«¡Briska, sentada!» Y se sienta. ¡Buena chica! Educación +1'); }
-        else { S.animo = Math.max(0, S.animo - 1); anim('no'); SON.mal(); decir(S.ll ? 'No era un capricho: necesitaba algo 🥺' : 'Briska no estaba haciendo nada malo… 🥺'); llamar(Date.now()); }
+        else { S.animo = Math.max(0, S.animo - 1); anim('no'); SON.mal(); decir(S.ll ? 'No era un capricho: necesitaba algo 🥺' : 'Briska no estaba haciendo nada malo… 🥺'); llamar(ahora()); }
         guardar();
         break;
     }
@@ -783,8 +874,7 @@
       return;
     }
     if (e.tipo !== 'casa') return;
-    if (!S) { if (b === 'B') { nuevoHuevo(); decir('¡Aquí está el huevo! 🥚 Tardará en abrirse entre un día y casi dos.', 9000); } return; }
-    if (S.fase === 'fin') { if (b === 'B') { nuevoHuevo(); decir('Un huevo nuevo 🥚 ¡Generación ' + S.gen + '!', 7000); pintarHistoria(); } return; }
+    if (S.fase === 'fin') { if (b === 'B') otroHuevo(); return; }
     if (S.fase === 'huevo') {
       if (b === 'A') { escena = { tipo: 'estado', pg: 0 }; return; }
       if (b === 'B') darCalor();
@@ -803,19 +893,22 @@
       S.animo = Math.min(4, S.animo + 1); S.extra = Math.round((S.extra + 1) * 10) / 10;
       decir(S.extra >= 6 ? 'Le encanta… pero ojo, que engorda 🦴' : '¡Un premio! Ánimo +1 🦴');
     }
-    llamar(Date.now()); anim('comer', { op }); guardar();
+    llamar(ahora()); anim('comer', { op }); guardar();
+  }
+  let finVisto = 0;   // fotogramas que lleva en pantalla la despedida; luego sale el huevo solo
+  const hayCapa = () => !!document.querySelector('.dado-capa');
+  function otroHuevo() {
+    if (cobrando || hayCapa()) return;
+    finVisto = 0; nuevoHuevo(); pintarHistoria();
+    decir(`Un huevo nuevo 🥚 ¡Generación ${S.gen}!` + (S.nace > ahora() ? ` Nace ${cuando(S.nace)}.` : ''), 7000);
+    ponerAlDia();
   }
   function darCalor() {
-    const ahora = Date.now();
     if (S.lista) return;
-    if (ahora - (S.calor || 0) < AJ.calorCada) {
-      const m = Math.ceil((AJ.calorCada - (ahora - S.calor)) / MIN);
-      decir(`Ya está calentito. Vuelve a darle calor dentro de ${m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : m + ' min'} 🔥`);
-      return;
-    }
-    S.calor = ahora; S.nace = Math.max(ahora + 5 * MIN, S.nace - AJ.calorResta);
-    escena.calor = ahora + 3000; tono(1319, .08); tono(1568, .1, .1);
-    decir('Le das calor al huevo 🔥 ¡Se mueve un poquito!');
+    escena.calor = ahora() + 3000; tono(1319, .08); tono(1568, .1, .1);
+    if (S.calor) { decir('Ya está calentito 🔥 Nacerá con un corazón de más.'); return; }
+    S.calor = 1;
+    decir('Le das calor al huevo 🔥 ¡Se mueve! Nacerá con un corazón de más ❤️');
     guardar();
   }
   function tocarPantalla(ev) {
@@ -825,9 +918,9 @@
     if (e.tipo === 'menuComer') { SON.clic(); comer(y < .5 ? 0 : 1); return; }
     if (e.tipo === 'estado') { boton('B'); return; }
     if (e.tipo !== 'casa') return;
-    if (!S || S.fase === 'fin') { boton('B'); return; }
+    if (S.fase === 'fin') { boton('B'); return; }
     if (S.fase === 'huevo') { SON.clic(); darCalor(); return; }
-    if (!S.duerme && S.luz) { escena.mimo = Date.now() + 1500; tono(1760, .05); tono(2093, .06, .07); }
+    if (!S.duerme && S.luz) { escena.mimo = ahora() + 1500; tono(1760, .05); tono(2093, .06, .07); }
   }
 
   // ---------- Bucle ----------
@@ -840,7 +933,7 @@
     else if (e.tipo === 'juego') juego();
     else if (animacion()) {
       const era = e.tipo;
-      if (era === 'nacer') { nacer(Date.now()); guardar(); decir('¡Hola, mundo! Briska ha nacido 🐶 Tiene hambre y ganas de jugar.', 9000); pintarHistoria(); }
+      if (era === 'nacer') { nacer(ahora()); guardar(); decir('¡Hola, mundo! Briska ha nacido 🐶 Tiene hambre y ganas de jugar.', 9000); pintarHistoria(); }
       escena = { tipo: 'casa' };
       if (era === 'despedida') { dadoFinal(); pintarHistoria(); }
       limpiar(); casa();
@@ -850,6 +943,7 @@
   setInterval(() => {
     k++;
     if (escena.tipo === 'juego') pasoJuego();
+    if (S.fase === 'fin' && escena.tipo === 'casa' && !document.hidden && !hayCapa() && ++finVisto > 100) otroHuevo();
     if (k % 80 === 0) { ponerAlDia(); if (sucio) guardar(); }
     dibujar();
   }, TICK);
@@ -860,7 +954,8 @@
     const m = { ArrowLeft: 'A', a: 'A', Enter: 'B', ' ': 'B', b: 'B', ArrowRight: 'C', c: 'C', Escape: 'C' }[ev.key];
     if (m && !ev.target.closest('input,textarea')) { ev.preventDefault(); boton(m); dibujar(); }
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) guardar(); else { ponerAlDia(); dibujar(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) guardar(); else { ponerAlDia(); dibujar(); pedirHora(); } });
+  window.addEventListener('pageshow', ev => { if (ev.persisted) pedirHora(); });
   window.addEventListener('resize', () => { medir(); dibujar(); });
   const sonBtn = $('bz-sonido');
   const pintarSon = () => { sonBtn.textContent = sonido ? '🔊' : '🔇'; sonBtn.setAttribute('aria-label', sonido ? 'Quitar sonido' : 'Poner sonido'); };
@@ -883,7 +978,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const nombreDe = (fase, forma) => fase === 'adulta' ? FORMAS[forma] || 'Adulta' : fase === 'huevo' ? 'En el huevo' : FASES[fase] || '';
   function hace(t) {
-    const m = Math.floor((Date.now() - t) / MIN);
+    const m = Math.floor((ahora() - t) / MIN);
     const d = Math.floor(m / 1440);
     return m < 2 ? 'ahora mismo' : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.floor(m / 60)} h` : d === 1 ? 'ayer' : `hace ${d} días`;
   }
@@ -895,7 +990,7 @@
       const li = document.createElement('li');
       li.appendChild(mini(h.fase, h.forma, null));
       // las generaciones guardadas con versiones antiguas pueden no traer todos los datos: se omite lo que falte
-      const datos = [FINES[h.m], h.dias != null ? `${h.dias} ${h.dias === 1 ? 'año' : 'años'}` : null, h.err != null ? `${h.err} ${h.err === 1 ? 'descuido' : 'descuidos'}` : null].filter(Boolean);
+      const datos = [FINES[h.m], h.edad || (h.dias != null ? `${h.dias} ${h.dias === 1 ? 'año' : 'años'}` : null), h.err != null ? `${h.err} ${h.err === 1 ? 'descuido' : 'descuidos'}` : null].filter(Boolean);
       const nom = h.fase ? esc(nombreDe(h.fase, h.forma)) : '';
       li.insertAdjacentHTML('beforeend', `<span class="crece"><b>Generación ${h.gen}${nom ? ' · ' + nom : ''}</b>${datos.length ? `<small>${datos.join(' · ')}</small>` : ''}</span>`);
       ul.appendChild(li);
@@ -908,21 +1003,21 @@
     l.forEach(f => {
       const li = document.createElement('li'); li.style.setProperty('--c', f.color);
       li.appendChild(mini(f.fase, f.forma, f.fase === 'fin' ? f.fin : null));
-      const edad = f.fase !== 'huevo' && f.fase !== 'fin' ? Math.floor((Date.now() - f.nace) / DIA) : null;
-      const que = f.fase === 'fin' ? FINES[f.fin?.m] || 'Se despidió' : nombreDe(f.fase, f.forma) + (edad != null ? ` · ${edad} ${edad === 1 ? 'año' : 'años'}` : '');
+      const viva = f.fase !== 'huevo' && f.fase !== 'fin' && (!nueva(f) || f.cal);
+      const que = f.fase === 'fin' ? FINES[f.fin?.m] || 'Se despidió' : nombreDe(f.fase, f.forma) + (viva ? ` · ${edadDe(f, Math.min(ahora(), finDe(f)))}` : '');
       li.insertAdjacentHTML('beforeend', `<span class="crece"><b>Briska de ${esc(f.nombre)}</b><small>${esc(que)} · gen. ${f.gen}${f.hist ? ` · ${f.hist} criada${f.hist === 1 ? '' : 's'}` : ''}</small><small class="suave2">Última visita ${hace(f.t)}</small></span>`);
       ul.appendChild(li);
     });
   }
 
   medir();
-  if (S) { const ultima = S.t; ponerAlDia(); if (Date.now() - ultima > 10 * MIN) decir(resumenAusencia(ultima), 7000); guardar(); }
+  { const ultima = S?.t || ahora(); finVisto = S?.fase === 'fin' && S.dadoHecho ? 101 : 0; ponerAlDia(); if (ahora() - ultima > 10 * MIN) decir(resumenAusencia(ultima), 7000); guardar(); }
   function resumenAusencia(ultima) {
-    const h = Math.floor((Date.now() - ultima) / HORA);
-    if (S.fase === 'fin' || S.fase === 'huevo') return h >= 1 ? `Has vuelto después de ${h} h 👋` : '¡Hola otra vez! 👋';
+    const h = Math.floor((ahora() - ultima) / HORA);
+    if (S.lista || S.fase === 'fin' || S.fase === 'huevo') return h >= 1 ? `Has vuelto después de ${h} h 👋` : '¡Hola otra vez! 👋';
     return `¡Has vuelto! ${h >= 1 ? `Hace ${h} h que no venías.` : ''} ${S.ll ? 'Briska te estaba llamando 🔔' : 'Briska te esperaba 🐾'}`;
   }
-  if (S?.fase === 'fin' && !S.dadoHecho) dadoFinal();
+  dadoFinal();
   pintarHistoria(); pintarFamilia();
   new ResizeObserver(() => { medir(); dibujar(); }).observe(cv.parentElement);
   dibujar();

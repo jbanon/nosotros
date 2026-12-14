@@ -602,12 +602,21 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   botones-huella A/B/C. Dibujos de píxeles hechos a mano en `js/bolsillo.js` (bebé de frente, cachorro, joven y adulta de lado).
 - Cada uno tiene su Briska (`Config["bolsillo:{id}"]` = {rev, e}). La simulación va en el móvil, minuto a minuto y con
   semilla; el servidor solo guarda. «rev» evita que dos móviles se pisen (409 → se queda lo último).
-- Huevo de 18 a 40 h (dar calor cada 2 h lo adelanta 45 min); **nace y se despide delante de ti** (al abrir el juego).
-  Bebé 4 h, cachorro hasta 2 días, joven hasta 5, adulta hasta 11 días. Duerme de noche (luz que apagar). Hambre, ánimo,
-  cacas, enfermar, caprichos (educar), descuidos (llamada sin atender 15 min). Adulta según cuidados: perra guía, modelo,
-  glotona o trasto. Final: perra guía → se gradúa; si no → casita del campo; las dos dan la tirada del día del dado.
-  12 h con hambre/ánimo a cero o un día malita → se va con la abuela (sin muertes). Ajustes en la constante `AJ`.
-- Minijuego propio: atrapar la pelota en 3 carriles. La tarjeta de Juegos avisa «¡te llama!» / «¡está naciendo!» (el móvil
+- **Ciclo semanal** (Javier, 2026-12-14): nace el **lunes a las 17:00** y se despide el **domingo a las 19:00**, hora de Madrid.
+  Bebé el lunes, cachorro martes y miércoles, joven jueves y viernes, adulta el fin de semana (cambia a las 8:00). Las fechas y
+  la hora las pone el servidor (`Services/CicloBriska.cs`), nunca el reloj ni la zona del móvil.
+  - Del domingo al lunes hay huevo, sin pulsar nada. Dar calor = nace con un corazón de ánimo de más (máx. 1).
+  - Nace y se despide **delante de ti**; si abres más tarde, la vida cuenta desde que abres. Sin Briska (o si se fue con la
+    abuela): de lunes a miércoles nace al abrir; de jueves a domingo, huevo hasta el lunes.
+  - Edad: 1 mes, 4 y 8 meses, 1 año, 18 meses, 2 y 3 años (una por día).
+  - Ajustes en `AJ2`, pensados para 3-4 ratos al día con colegio: los caprichos esperan 4 h y la luz 2 h. Perra guía: hasta 7
+    descuidos y educación 3 (2 si nació el martes o el miércoles). Glotona: premios ≥ 9.
+  - **Las Briskas de 11 días** vivas el 14-12 acaban con sus reglas (`AJ1`, estado `v:1`), como tarde el domingo 20 a las 19:00, y
+    su huevo es para el lunes 21. El servidor no deja que un móvil con el JS viejo pise un estado nuevo ni abra huevos.
+- Duerme de noche (luz que apagar). Hambre, ánimo, cacas, enfermar, caprichos (educar), descuidos (llamada sin atender 15 min).
+  Adulta según cuidados: perra guía, modelo, glotona o trasto. Final: perra guía → se gradúa; si no → casita del campo; las dos
+  dan la tirada del día del dado. Muchas horas con hambre/ánimo a cero (16 despierta) o un día malita → con la abuela (sin muertes).
+- Minijuego propio: atrapar la pelota en 3 carriles. La tarjeta de Juegos avisa «¡te llama!» / «¡está naciendo!» / «¡se despide!» (el móvil
   guarda en `prox` cuándo pedirá algo). Abajo: tus generaciones y las Briskas del resto de la casa.
 
 ## La Gran Fiesta de Briska (Javier, 2026-12-05)

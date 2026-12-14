@@ -13,7 +13,7 @@ namespace Love.Pages.Juegos;
 /// <summary>
 /// Briska de bolsillo: mascota virtual. La simulación (hambre, ánimo, cacas, sueño, crecer…) va entera en el móvil
 /// (`js/bolsillo.js`, con semilla, así dos móviles calculan lo mismo); aquí solo se guarda el estado de cada uno en
-/// Config["bolsillo:{id}"] como {rev, e}. «rev» evita que un móvil pise lo que acaba de guardar otro.
+/// Config["bolsillo:{id}"] como {rev, e}. El calendario semanal lo pone el servidor (<see cref="CicloBriska"/>). «rev» evita que un móvil pise lo que acaba de guardar otro.
 /// </summary>
 public class BolsilloModel(AppDb db, Marcas marcas) : PageModel
 {
@@ -33,18 +33,12 @@ public class BolsilloModel(AppDb db, Marcas marcas) : PageModel
         try { var n = JsonNode.Parse(v); return ((int?)n?["rev"] ?? 0, n?["e"]); } catch { return (0, null); }
     }
 
-    /// <summary>Para la tarjeta de Juegos: «nacer» si el huevo está a punto, «llama» si Briska ya pedía algo, o null.</summary>
+    static long Ahora => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+
+    /// <summary>Para la tarjeta de Juegos: «nacer» si toca que nazca, «despide» si ya es la hora, «llama» si Briska ya pedía algo, o null.</summary>
     public static string? Aviso(string? valor)
     {
-        try { return AvisoDe(valor); } catch { return null; }   // un estado raro no rompe la página de Juegos
-    }
-    static string? AvisoDe(string? valor)
-    {
-        var (_, e) = Leer(valor);
-        if (e == null || (string?)e["fase"] == "fin") return null;
-        var prox = (long?)e["prox"] ?? 0;
-        if (prox <= 0 || prox > DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()) return null;
-        return (string?)e["fase"] == "huevo" ? "nacer" : "llama";
+        try { return CicloBriska.Aviso(Leer(valor).E, Ahora); } catch { return null; }   // un estado raro no rompe la página de Juegos
     }
 
     public async Task OnGet()
@@ -68,14 +62,22 @@ public class BolsilloModel(AppDb db, Marcas marcas) : PageModel
                 fase = (string?)e["fase"], forma = (string?)e["forma"], gen = (int?)e["gen"] ?? 1,
                 nace = (long?)e["nace"] ?? 0, t = (long?)e["t"] ?? 0, fin = e["fin"]?.DeepClone(),
                 hist = (e["hist"] as JsonArray)?.Count ?? 0,
+                v = (int?)e["v"] ?? 1, cal = e["cal"]?.DeepClone(),
             });
             }
             catch { }   // estado con forma inesperada: esa Briska no sale en la lista
         }
-        Datos = JsonSerializer.Serialize(new { rev, estado = mio, familia });
+        Datos = JsonSerializer.Serialize(new { rev, estado = mio, familia, ciclo = CicloBriska.ParaMovil(Ahora) });
     }
 
-    public record Guardar(int Rev, JsonElement Estado);
+    /// <summary>La hora y el calendario, para un móvil que vuelve a la página sin recargarla.</summary>
+    public IActionResult OnGetCiclo()
+    {
+        Response.Headers.CacheControl = "no-store";
+        return new JsonResult(CicloBriska.ParaMovil(Ahora));
+    }
+
+    public record Guardar(int Rev, JsonElement Estado, int V = 1);
 
     /// <summary>Guarda el estado. Si otro móvil guardó entre medias, devuelve 409 con lo último para seguir desde ahí.</summary>
     public async Task<IActionResult> OnPostGuardar([FromBody] Guardar g)
@@ -84,6 +86,12 @@ public class BolsilloModel(AppDb db, Marcas marcas) : PageModel
         if (g.Estado.ValueKind != JsonValueKind.Object || json.Length > 40_000) return BadRequest();
         var c = await db.Configs.FindAsync(Clave(Yo));
         var (rev, e) = Leer(c?.Valor);
+        if (g.V < CicloBriska.Version)
+        {
+            bool puede;
+            try { puede = CicloBriska.ViejoPuedeGuardar(e, JsonNode.Parse(json)); } catch { puede = false; }
+            if (!puede) return new JsonResult(new { rev, estado = CicloBriska.HuevoDeEspera(e, Ahora) }) { StatusCode = 409 };
+        }
         if (rev != g.Rev) return new JsonResult(new { rev, estado = e }) { StatusCode = 409 };
         var valor = $"{{\"rev\":{rev + 1},\"e\":{json}}}";
         if (c == null) db.Configs.Add(new Config { Clave = Clave(Yo), Valor = valor }); else c.Valor = valor;
