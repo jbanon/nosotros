@@ -61,7 +61,8 @@
             <h2>@s.Nombre</h2>
             <p class="sf-lema">@s.Lema</p>
             <p class="sf-barra"><i style="width:@(s.Piezas.Count == 0 ? 0 : 100 * s.Tiene / s.Piezas.Count)%"></i><span>@(s.Tiene == s.Piezas.Count ? "¡Completa!" : $"{s.Tiene} de {s.Piezas.Count}")</span></p>
-            @if (s.Cajones != null)
+            @if (s.Id == "cuescos") { <partial name="_SalonCuescos" model="(s, Model.Mio)" /> }
+            else if (s.Cajones != null)
             {
                 var abierto = s.Piezas.Where(p => p.Mia).Select(p => p.Grupo).DefaultIfEmpty(s.Cajones.Keys.First()).Max();
                 foreach (var (n, titulo) in s.Cajones)
@@ -74,7 +75,7 @@
                 }
             }
             else { <div class="sf-vitrina">@foreach (var p in s.Piezas) { Objeto(s, p); }</div> }
-            @if (Model.Mio) { <a class="sf-ir" href="@s.Url">@s.Boton ›</a> }
+            @if (Model.Mio && s.Url != "") { <a class="sf-ir" href="@s.Url">@s.Boton ›</a> }
         </section>
     }
     <p class="sf-fin">Toca un hueco y te dice cómo llenarlo.</p>
@@ -91,7 +92,7 @@
     (() => {
       const f = document.getElementById('sf-ficha'), $ = id => document.getElementById(id);
       document.querySelector('.sf').addEventListener('click', e => {
-        const b = e.target.closest('.sf-pieza'); if (!b) return;
+        const b = e.target.closest('.sf-pieza[data-nombre]'); if (!b) return;
         f.className = 'sf-ficha ' + (b.classList.contains('tiene') ? 'tiene' : 'falta');
         $('sf-f-fig').replaceChildren(b.querySelector('.sf-nicho').cloneNode(true));
         $('sf-f-nombre').textContent = b.dataset.nombre; $('sf-f-frase').textContent = b.dataset.frase || '';

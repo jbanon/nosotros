@@ -14,12 +14,12 @@ namespace Love.Services;
 /// Qué salas salen depende de QUIÉN MIRA (no de quién es el salón): lo que uno no puede abrir no sale ni suma en los recuentos.
 /// Los invitados solo ven el suyo, sin nada de la familia.
 /// </summary>
-public class Salon(AppDb db, Briskas briskas, Marcas marcas, Marrones marrones, PuzzleCasa casa, Borron borron)
+public class Salon(AppDb db, Briskas briskas, Marcas marcas, Marrones marrones, PuzzleCasa casa, Borron borron, Cuescos cuescos)
 {
     /// <param name="Img">dibujo (si no se tiene, sale su silueta); sin él, Emoji</param>
     /// <param name="Pista">cómo se consigue, para los huecos</param>
     /// <param name="Grupo">cajón dentro de la sala (las temporadas de los marrones)</param>
-    public record Pieza(string Nombre, string? Frase, string? Img, string Emoji, bool Mia, string Pista, string? Dato = null, int Grupo = 0, bool Estrella = false);
+    public record Pieza(string Nombre, string? Frase, string? Img, string Emoji, bool Mia, string Pista, string? Dato = null, int Grupo = 0, bool Estrella = false, string? Audio = null);
     public record Sala(string Id, string Nombre, string Emoji, string Lema, string Url, string Boton, List<Pieza> Piezas, Dictionary<int, string>? Cajones = null)
     {
         public int Tiene => Piezas.Count(p => p.Mia);
@@ -44,6 +44,7 @@ public class Salon(AppDb db, Briskas briskas, Marcas marcas, Marrones marrones, 
     public async Task<List<Sala>> De(ClaimsPrincipal mira, Dueno d)
     {
         var salas = new List<Sala> { await SalaBriskas(d) };
+        if (d.Slug != null && await cuescos.Puede(mira)) salas.Add(await SalaCuescos(d));   // secreto hasta que Javi lo abra
         if (await marrones.Puede(mira) && d.Slug != null) salas.Add(await SalaMarrones(mira, d));
         salas.Add(await SalaPuzzles(mira, d));
         if (d.Slug != null) salas.Add(await SalaTiradores(d));
@@ -64,6 +65,22 @@ public class Salon(AppDb db, Briskas briskas, Marcas marcas, Marrones marrones, 
         var l = Briskas.Fundadoras.Concat(Briskas.Todas).Select(b => P(b, "Sale con un 6 en el dado. Cada juego te da una tirada al día si cumples su reto 🎲"))
             .Concat(Briskas.Especiales.Select(b => P(b, "Es especial: no sale con el dado"))).ToList();
         return new("briskas", "Las Briskas", "🐾", "Todas son Briska. Ella lo niega.", "/Juegos/Records#dado", "Cómo se tira el dado", l);
+    }
+
+    static readonly Dictionary<string, string> Dibujos = new()
+    {
+        ["clasico"] = "💨", ["timido"] = "🫣", ["trompetilla"] = "🎺", ["croqueta"] = "🥖", ["pato"] = "🦆", ["globo"] = "🎈", ["hipo"] = "🐸", ["pregunta"] = "❓",
+        ["moto"] = "🛵", ["puerta"] = "🚪", ["zapatilla"] = "👟", ["telegrama"] = "📨", ["tuba"] = "📯", ["abuela"] = "👵", ["portazo"] = "💥", ["jacuzzi"] = "🛁",
+        ["metralleta"] = "🥁", ["motosierra"] = "🪚", ["elefante"] = "🐘", ["mosquito"] = "🦟", ["flauta"] = "🪈", ["tunel"] = "🚇", ["terremoto"] = "🌍", ["cohete"] = "🚀",
+        ["villancico"] = "🎄", ["eterno"] = "♾️", ["volcan"] = "🌋", ["letal"] = "🤫",
+    };
+
+    /// <summary>Se pinta aparte (_SalonCuescos.cshtml, con su CSS y su JS dentro): nada de ella va en ficheros que pueda abrir cualquiera.</summary>
+    async Task<Sala> SalaCuescos(Dueno d)
+    {
+        var suyos = await cuescos.De(d.Id);
+        var l = Cuescos.Todos.Select(c => new Pieza(c.Nombre, c.Frase, null, Dibujos.GetValueOrDefault(c.Id, "💨"), suyos.Contains(c.Id), c.Pista ?? "", Audio: c.Audio)).ToList();
+        return new("cuescos", "Los cuescos", "💨", "Tócalos. Aporréalos. Échale la culpa a Briska.", "", "", l);
     }
 
     /// <summary>Solo qué cartas tiene: nada de respuestas, papeles ni charlas. El texto de una carta lo lee quien ya la tiene (como en el álbum).</summary>

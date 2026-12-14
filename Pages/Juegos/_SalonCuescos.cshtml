@@ -1,0 +1,200 @@
+@model (Love.Services.Salon.Sala S, bool Mio)
+@{
+    // Sala de los cuescos. Solo se escribe para quien Puede (Salon.De): por eso el CSS y el JS van aquí y no en wwwroot.
+    var tiene = Model.S.Piezas.Where(p => p.Mia).ToList();
+}
+<style>
+    .cu-cartel { position: sticky; top: 56px; z-index: 4; display: flex; flex-direction: column; justify-content: center; min-height: 66px; margin: 0 0 14px; padding: 8px 14px; border-radius: 10px; background: #ffe08a; color: #33230a; text-align: center; box-shadow: 0 6px 14px rgba(0, 0, 0, .35); }
+    .cu-cartel b { font-size: 1.05rem; line-height: 1.2; } .cu-cartel span { font-size: .88rem; line-height: 1.3; }
+    .cu-cartel.mudo { background: #f7b7a3; }
+    .cu-cartel button { align-self: center; margin-top: 6px; padding: 10px 16px; border: 0; border-radius: 10px; background: #33230a; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    .cu-pieza { position: relative; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+    .cu-pieza .sf-nicho, .sf-cuescos .falta .sf-nicho { aspect-ratio: 1; }
+    .cu-pieza .sf-emo { position: relative; font-size: 3rem; filter: drop-shadow(0 4px 3px rgba(50, 20, 0, .45)); }
+    .sf-cuescos .falta .sf-emo { font-size: 2.6rem; }
+    .cu-nube { position: absolute; left: 50%; top: 34%; z-index: 3; width: 56px; height: 38px; margin: -19px 0 0 -28px; pointer-events: none; opacity: 0; border-radius: 50%;
+        background: radial-gradient(circle at 28% 62%, #c9d86a 0 27%, transparent 29%), radial-gradient(circle at 54% 38%, #dbe88a 0 33%, transparent 35%), radial-gradient(circle at 76% 64%, #b7c857 0 25%, transparent 27%), radial-gradient(circle at 50% 72%, #c9d86a 0 27%, transparent 29%); }
+    .cu-organo { margin-top: 26px; padding: 16px 12px; border-radius: 14px; background: linear-gradient(180deg, #7b4a22, #4a2810); box-shadow: inset 0 0 0 3px #8a5f1c, 0 10px 20px rgba(0, 0, 0, .4); }
+    .cu-organo h3 { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; line-height: 1.1; color: #ffe3a3; }
+    .cu-organo p { margin: 6px 0 10px; font-size: .92rem; line-height: 1.35; } .cu-organo label { display: block; margin-bottom: 12px; font-size: .88rem; font-weight: 700; }
+    .cu-organo select { display: block; width: 100%; margin-top: 4px; padding: 10px; border: 0; border-radius: 8px; background: #fbf2dd; color: #2d2213; font: inherit; font-size: 1rem; }
+    .cu-teclas { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; }
+    .cu-tecla { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 148px; min-width: 0; padding: 12px 0 10px; border: 0; border-radius: 4px 4px 9px 9px; background: linear-gradient(180deg, #e9dcbd, #fffaf0 22%); box-shadow: 0 5px 0 #b59b68; color: #33230a; font: inherit; font-size: .84rem; font-weight: 800; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+    .cu-tecla i { font-style: normal; font-size: 1.35rem; }
+    .cu-tecla.baja { transform: translateY(4px); box-shadow: 0 1px 0 #b59b68; background: #ffe08a; }
+    .cu-tecla.toca { background: linear-gradient(180deg, #ffb84a, #ffe08a); box-shadow: 0 5px 0 #b87416, 0 0 18px rgba(255, 208, 110, .9); }
+    .cu-mandos { display: flex; gap: 8px; margin-top: 16px; } .cu-mandos button { flex: 1; padding: 12px 8px; border: 0; border-radius: 10px; background: #fbf2dd; color: #2d2213; font: inherit; font-weight: 700; cursor: pointer; }
+    @@media (prefers-reduced-motion: no-preference) {
+        .cu-pieza.suena .sf-nicho { animation: cu-tiembla .09s linear infinite; }
+        @@keyframes cu-tiembla { 25% { transform: translate(-3px, 1px) rotate(-1.2deg); } 75% { transform: translate(3px, -1px) rotate(1.2deg); } }
+        .cu-nube { animation: cu-sube 1.1s ease-out forwards; }
+        @@keyframes cu-sube { 0% { opacity: .95; transform: translate(0, 12px) scale(.3); } 100% { opacity: 0; transform: translate(var(--dx), -74px) scale(1.9); } }
+    }
+    @@media (prefers-reduced-motion: reduce) { .cu-nube { animation: cu-ve .8s forwards; } @@keyframes cu-ve { from { opacity: .9; } } }
+</style>
+<div class="cu-cartel" id="cu-cartel" aria-live="polite"><b>Dale a uno</b><span>Con el volumen alto. Y con alguien cerca.</span></div>
+<div class="sf-vitrina" id="cu-vitrina">
+    @foreach (var p in Model.S.Piezas)
+    {
+        if (p.Mia)
+        {
+            <button type="button" class="cu-pieza tiene" data-audio="@p.Audio" data-n="@p.Nombre" data-f="@p.Frase" data-e="@p.Emoji" aria-label="Tirarse «@p.Nombre»">
+                <span class="sf-nicho"><span class="sf-figura"><span class="sf-emo">@p.Emoji</span></span></span><span class="sf-placa">@p.Nombre</span>
+            </button>
+        }
+        else
+        {
+            <button type="button" class="sf-pieza falta" data-nombre="Aún por descubrir" data-frase="@p.Pista" aria-label="Hueco: @p.Pista">
+                <span class="sf-nicho"><span class="sf-figura"><span class="sf-emo">@p.Emoji</span></span></span><span class="sf-placa">¿?</span>
+            </button>
+        }
+    }
+</div>
+@if (Model.Mio)
+{
+    <div class="cu-organo" id="cu-organo">
+        <h3>El órgano de cuescos</h3>
+        <p id="cu-guia">Toca la tecla que brilla y saldrá «Navidad, Navidad». O toca lo que te dé la gana.</p>
+        <label>Suena con<select id="cu-timbre"><option value="">Todos los que tengo</option>@for (var i = 0; i < tiene.Count; i++) { <option value="@i">@tiene[i].Emoji @tiene[i].Nombre</option> }</select></label>
+        <div class="cu-teclas" id="cu-teclas"></div>
+        <div class="cu-mandos"><button type="button" id="cu-oir">Escucharla</button><button type="button" id="cu-otra">Empezar otra vez</button></div>
+    </div>
+}
+<script>
+(() => {
+  const $ = id => document.getElementById(id), cartel = $('cu-cartel'), piezas = [...document.querySelectorAll('.cu-pieza')];
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { }   // iPhone: que suene aunque la palanquita esté en silencio
+  const ctx = new AC(), salida = ctx.createGain(), tope = ctx.createDynamicsCompressor();
+  salida.gain.value = 1.8; tope.threshold.value = -6; tope.knee.value = 4; tope.ratio.value = 16; tope.attack.value = .002; tope.release.value = .12;   // alto, pero sin romper al solaparse
+  salida.connect(tope).connect(ctx.destination);
+  const despierta = () => { if (ctx.state !== 'running') ctx.resume().catch(() => { }); };
+  for (const ev of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) document.addEventListener(ev, despierta, true);   // el iPhone solo deja arrancar al levantar el dedo
+
+  const mudo = () => { try { return localStorage.getItem('gl-mudo') === '1'; } catch { return false; } };
+  let ultimo = ['Dale a uno', 'Con el volumen alto. Y con alguien cerca.'];
+  function rotulo(n, f) {
+    if (n) ultimo = [n, f];
+    const m = mudo(); cartel.classList.toggle('mudo', m); cartel.replaceChildren();
+    const b = document.createElement('b'), s = document.createElement('span');
+    b.textContent = m ? 'Tienes los juegos en silencio' : ultimo[0]; s.textContent = m ? 'Así no hay quien se entere.' : ultimo[1]; cartel.append(b, s);
+    if (m) { const q = document.createElement('button'); q.type = 'button'; q.textContent = 'Quitar el silencio'; q.onclick = () => { try { localStorage.setItem('gl-mudo', '0'); } catch { } rotulo(); }; cartel.append(q); }
+  }
+  rotulo(); addEventListener('storage', () => rotulo()); addEventListener('pageshow', () => rotulo());
+
+  // Carga previa, al entrar
+  const sonidos = piezas.map(b => ({ b, buf: null, tono: null, listo: null }));
+  const carga = s => s.listo ||= fetch(s.b.dataset.audio).then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); })
+    .then(d => new Promise((si, no) => ctx.decodeAudioData(d, si, no))).then(x => s.buf = x).catch(() => { s.listo = null; return null; });
+  sonidos.forEach(carga);
+
+  function suelta(s, { rate = 1, desde = 0, dura = 0, cuando = 0 } = {}) {
+    const f = ctx.createBufferSource(), g = ctx.createGain(), t = Math.max(ctx.currentTime, cuando);
+    f.buffer = s.buf; f.playbackRate.value = rate; f.connect(g).connect(salida); f.start(t, desde);
+    if (dura) { g.gain.setValueAtTime(1, t + dura * .7); g.gain.linearRampToValueAtTime(0, t + dura); f.stop(t + dura + .02); }
+    f.calla = () => { const a = ctx.currentTime; g.gain.cancelScheduledValues(a); g.gain.setValueAtTime(g.gain.value, a); g.gain.linearRampToValueAtTime(0, a + .05); try { f.stop(a + .06); } catch { } };
+    return f;
+  }
+  function nube(en) {
+    if (en.querySelectorAll('.cu-nube').length > 5) return;
+    const n = document.createElement('span'); n.className = 'cu-nube'; n.style.setProperty('--dx', (Math.random() * 70 - 35).toFixed() + 'px'); n.addEventListener('animationend', () => n.remove()); en.append(n);
+  }
+  // ---------- Las peanas ----------
+  const dedos = new Map();
+  async function tira(s, dedo) {
+    rotulo(s.b.dataset.n, s.b.dataset.f);
+    if (mudo()) return;
+    const marca = {}; if (dedo != null) dedos.set(dedo, marca);
+    if (!s.buf) await carga(s);
+    if (!s.buf || marca.no) return;
+    const f = marca.f = suelta(s);
+    s.n = (s.n || 0) + 1; s.b.classList.add('suena'); nube(s.b); navigator.vibrate?.(30);
+    f.onended = () => { if (!--s.n) s.b.classList.remove('suena'); };
+  }
+  sonidos.forEach(s => {
+    s.b.addEventListener('pointerdown', e => { if (e.button === 0) tira(s, e.pointerId); });
+    s.b.addEventListener('pointercancel', e => { const m = dedos.get(e.pointerId); if (m) { m.no = true; m.f?.calla(); dedos.delete(e.pointerId); } });   // solo estaba bajando por la página
+    s.b.addEventListener('pointerup', e => dedos.delete(e.pointerId));
+    s.b.addEventListener('click', e => { if (e.detail === 0) tira(s); });   // teclado y lector de pantalla
+    s.b.addEventListener('contextmenu', e => e.preventDefault());
+  });
+
+  // ---------- El órgano ----------
+  const teclas = $('cu-teclas'); if (!teclas) return;
+  const NOTAS = [['Do', 0], ['Re', 2], ['Mi', 4], ['Fa', 5], ['Sol', 7], ['La', 9], ['Si', 11], ['Do', 12]], DO = 130.81;
+  // «Navidad, Navidad» (Jingle Bells, J. L. Pierpont, 1857: dominio público). Tecla y duración en negras
+  const MELODIA = '2 1,2 1,2 2,2 1,2 1,2 2,2 1,4 1,0 1.5,1 .5,2 4,3 1,3 1,3 1.5,3 .5,3 1,2 1,2 1,2 .5,2 .5,2 1,1 1,1 1,2 1,1 2,4 2,2 1,2 1,2 2,2 1,2 1,2 2,2 1,4 1,0 1.5,1 .5,2 4,3 1,3 1,3 1.5,3 .5,3 1,2 1,2 1,2 .5,2 .5,4 1,4 1,3 1,1 1,0 4';
+  const CANCION = MELODIA.split(',').map(x => x.split(' ').map(Number));
+  let paso = 0, sonando = null;
+  const timbre = $('cu-timbre');
+  // Reparto de las teclas: todas en la misma octava. Con «todos», cada una lleva uno de los que mejor entonan y llegan a su nota sin forzar
+  let reparto = NOTAS.map((_, i) => sonidos[i % sonidos.length]), base = DO, afinados = false;
+  const octava = f => DO * 2 ** Math.max(0, Math.round(Math.log2(f / (DO * 1.41))));   // nunca más grave: el altavoz del móvil no llega
+  const frec = i => base * 2 ** (NOTAS[i][1] / 12);
+  function reparte() {
+    const uno = timbre.value !== '' && sonidos[+timbre.value];
+    if (uno) { reparto = NOTAS.map(() => uno); if (uno.buf) base = octava(afina(uno).f); return; }
+    if (!afinados) return;
+    const hay = sonidos.filter(s => s.buf), cabe = s => s.buf.duration - s.tono.t > .25;
+    let l = hay.filter(s => s.tono.p >= .55 && cabe(s)); if (!l.length) l = hay; if (!l.length) return;
+    l.sort((a, b) => a.tono.f - b.tono.f); base = octava(l[l.length >> 1].tono.f);
+    const usos = new Map(), fuerza = (s, i) => Math.abs(Math.log2(frec(i) / s.tono.f));
+    reparto = NOTAS.map((_, i) => { const s = [...l].sort((a, b) => (fuerza(a, i) > 1) - (fuerza(b, i) > 1) || (usos.get(a) || 0) - (usos.get(b) || 0) || fuerza(a, i) - fuerza(b, i))[0]; usos.set(s, (usos.get(s) || 0) + 1); return s; });
+  }
+  const deTecla = i => reparto[i];
+
+  // Cada cuesco tiene su tono: se busca el trozo donde más claro se oye y se cambia la velocidad hasta la nota
+  function afina(s) {
+    if (s.tono) return s.tono;
+    const x = s.buf.getChannelData(0), paso = Math.max(1, Math.round(s.buf.sampleRate / 8000)), fs = s.buf.sampleRate / paso, y = new Float32Array(Math.floor(x.length / paso));
+    for (let i = 0; i < y.length; i++) { let a = 0; for (let k = 0; k < paso; k++) a += x[i * paso + k]; y[i] = a / paso; }
+    const W = Math.min(1024, y.length >> 1), lo = Math.floor(fs / 600), hi = Math.min(W - 1, Math.ceil(fs / 50));
+    let mejor = { p: -1, f: 130, t: 0 }, pico = 1e-9; const v = [];
+    for (let o = 0; o + 2 * W <= y.length; o += W >> 1) { let e = 0; for (let i = 0; i < W; i++) e += y[o + i] ** 2; v.push([o, e]); pico = Math.max(pico, e); }
+    for (const [o, e0] of v) {
+      if (e0 < pico * .12) continue;
+      const r = new Float32Array(hi + 2); let max = 0;
+      for (let d = lo - 1; d <= hi; d++) { let c = 0, e1 = 0; for (let i = 0; i < W; i++) { c += y[o + i] * y[o + i + d]; e1 += y[o + i + d] ** 2; } r[d] = c / Math.sqrt(e0 * e1 + 1e-12); if (d >= lo && r[d] > max) max = r[d]; }
+      for (let d = lo; d < hi; d++) if (r[d] > max * .9 && r[d] >= r[d - 1] && r[d] >= r[d + 1]) { const p = max * Math.pow(e0 / pico, .15); if (p > mejor.p) mejor = { p, f: fs / d, t: o / fs }; break; }
+    }
+    return s.tono = mejor;
+  }
+  async function nota(i, dura = .5) {
+    const s = deTecla(i), k = teclas.children[i];
+    k.classList.add('baja'); setTimeout(() => k.classList.remove('baja'), 150); nube(k);
+    if (mudo()) { rotulo(); return; }
+    if (!s.buf) await carga(s); if (!s.buf) return;
+    const a = afina(s), rate = frec(i) / a.f;
+    suelta(s, { rate, desde: a.t, dura: Math.min(dura, Math.max(.12, (s.buf.duration - a.t) / rate)) });
+  }
+  const guia = t => { $('cu-guia').textContent = t; };
+  function brilla() { [...teclas.children].forEach((k, i) => k.classList.toggle('toca', !sonando && paso < CANCION.length && CANCION[paso][0] === i)); }
+  function pinta() {
+    reparte();
+    teclas.replaceChildren(...NOTAS.map(([n], i) => { const b = document.createElement('button'), e = document.createElement('i'), t = document.createElement('span'); b.type = 'button'; b.className = 'cu-tecla'; b.setAttribute('aria-label', i === 7 ? 'Do agudo' : n); e.textContent = deTecla(i).b.dataset.e; t.textContent = n; b.append(e, t); return b; }));
+    brilla();
+  }
+  function toca(i) {
+    if (sonando) para();
+    nota(i);
+    if (paso < CANCION.length && CANCION[paso][0] === i) {
+      paso++;
+      guia(paso === CANCION.length ? '¡Bravo! El público, en pie. Y junto a la ventana.' : `Vas por la nota ${paso} de ${CANCION.length}.`);
+    }
+    brilla();
+  }
+  teclas.addEventListener('pointerdown', e => { const k = e.target.closest('.cu-tecla'); if (k && e.button === 0) { e.preventDefault(); toca([...teclas.children].indexOf(k)); } });
+  teclas.addEventListener('click', e => { const k = e.target.closest('.cu-tecla'); if (k && e.detail === 0) toca([...teclas.children].indexOf(k)); });
+  function para() { clearTimeout(sonando); sonando = null; $('cu-oir').textContent = 'Escucharla'; brilla(); }
+  $('cu-oir').onclick = () => {
+    if (sonando) return para();
+    let i = 0; const NEGRA = 300; $('cu-oir').textContent = 'Parar';
+    const sigue = () => { if (i >= CANCION.length) return para(); const [k, d] = CANCION[i++]; nota(k, Math.min(.9, d * NEGRA / 1000 * .95)); sonando = setTimeout(sigue, d * NEGRA); };
+    sonando = 1; brilla(); sigue();
+  };
+  $('cu-otra').onclick = () => { if (sonando) para(); paso = 0; guia('Desde el principio. Toca la tecla que brilla.'); brilla(); };
+  timbre.onchange = pinta; addEventListener('pagehide', () => sonando && para());
+  pinta();
+  (async () => { for (const s of sonidos) { await carga(s); if (s.buf) afina(s); await new Promise(x => setTimeout(x)); } afinados = true; if (timbre.value === '') pinta(); })();   // de uno en uno, sin atascar el móvil
+})();
+</script>

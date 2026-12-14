@@ -606,6 +606,7 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Las salas dependen de **quién mira**: lo que uno no puede abrir no sale ni suma en el recuento. Invitados: solo el suyo, con
   Briskas, puzzles y bolsillo.
 - Marrones: solo qué cartas tiene cada uno; el texto y el nombre los lee quien ya la tiene (o Javi y Raquel).
+- La sala de Cuescos solo la escribe el servidor para quien `Cuescos.Puede`: su CSS y su JS van dentro del parcial, no en wwwroot.
 - Los dibujos de `img/briska/bolsillo/` salen de los sprites de `js/bolsillo.js`.
 
 ## Hundir la flota (Javier, 2026-12-01)
