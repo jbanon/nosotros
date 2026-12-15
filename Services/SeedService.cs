@@ -340,6 +340,20 @@ public class SeedService(AppDb db, IWebHostEnvironment env, IConfiguration cfg, 
             await db.SaveChangesAsync();
             log.LogInformation("Adviento: el vale del día 15 se gana con «Los mil besitos»");
         }
+        // 2026-12-15 (lo pide Javier): el vale del 15 pasa a ser los fideos con gambas, aunque él hubiera editado título y texto, y no se
+        // olvida (aviso diario mientras esté ganado y sin canjear). El juego, el avance, si se ganó o se canjeó: como estén.
+        var a15 = await Hecha("migr:dia15-asian") ? null : await db.Adviento.FirstOrDefaultAsync(x => x.Anio == 2026 && x.Dia == 15 && x.Tipo == TipoCasilla.Vale);
+        await Marcar("migr:dia15-asian");
+        if (a15 != null)
+        {
+            var datos = AdvientoService.Json(a15) as System.Text.Json.Nodes.JsonObject ?? new System.Text.Json.Nodes.JsonObject();
+            datos["recordar"] = true;
+            a15.Datos = datos.ToJsonString();
+            a15.Titulo = "Vale por unos fideos y unas gambas en Asian Food Health";
+            a15.Intro = "Fideos, gambas y tú enfrente. Yo invito; tú eliges si picante o muy picante.";
+            await db.SaveChangesAsync();
+            log.LogInformation("Adviento: el vale del día 15 pasa a ser los fideos con gambas");
+        }
     }
 
     /// <summary>Borra, una sola vez, un invitado (nunca de la familia) con todo lo suyo: marcas, dados, murdokus, partidas, duelos y rondas.

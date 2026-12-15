@@ -47,6 +47,12 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - **Los 1.200 al mes** (asistenta + hipoteca, Admin › Config) son solo una anotación por mes, «apuntar»/«deshacer», con la
   fecha y el importe de ese momento (`gastos:aporte:{aaaa-mm}`). Fuera de la compra, del acumulado y de los movimientos.
 
+## Vales que no se olvidan (Javier, 2026-12-15)
+- Un vale con `"recordar": true` en sus datos, ganado y sin canjear, le sale a Raquel a pantalla completa la primera vez que entra
+  cada día (no en juegos ni en el calendario; antes que cualquier otro aviso y nunca a la vez). Se quita con «¡Ya nos los hemos
+  comido!» (canjea, con confirmación) o «Todavía no, recuérdamelo» (hasta mañana: `Config["vale:recordar:{id}"]`). Ni tocando
+  fuera ni con Escape. Javi también lo marca canjeado en Admin › Adviento. De momento, solo el del día 15 (fideos con gambas).
+
 ## Comida
 - La lista de la compra es SIEMPRE para 12 raciones ("somos una gran familia"), configurable en
   Admin → Configuración (`RacionesLista`). Todas las recetas se escalaron una vez a 12 al

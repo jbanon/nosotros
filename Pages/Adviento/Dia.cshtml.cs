@@ -226,6 +226,14 @@ public class DiaModel(AdvientoService adv, AppDb db, ConfigService config, Brisk
         return Redirect($"/Adviento/Dia/{dia}" + (Preview ? $"?fecha={Hoy:yyyy-MM-dd}" : "") + "#vale");
     }
 
+    /// <summary>«Todavía no, recuérdamelo» en el aviso del vale: hasta mañana. (El admin no guarda nada.)</summary>
+    public async Task<IActionResult> OnPostRecordar(int dia)
+    {
+        if (!await Cargar(dia, null) || Cerrada || !AdvientoService.Recordar(Casilla)) return NotFound();
+        if (!EsAdmin) await adv.Posponer(Casilla, Reloj.Hoy);
+        return new NoContentResult();
+    }
+
     public async Task<IActionResult> OnPostCanjear(int dia, DateOnly? fecha)
     {
         if (!await Cargar(dia, fecha) || Cerrada) return NotFound();

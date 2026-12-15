@@ -1,0 +1,48 @@
+/* El vale de «Los mil besitos» (Pages/Shared/_ValeBesos.cshtml) y el aviso que no deja olvidarlo (_ValeRecordar.cshtml). Colores fijos. */
+.vb { position: relative; margin: 6px auto 14px; max-width: 360px; padding: 12px 10px; color: #43231c; text-align: center; font-family: Nunito, sans-serif; }
+.vb-papel { position: relative; padding: 14px 22px 16px; border-radius: 16px; background: linear-gradient(180deg, #ffe7c2 0%, #ffd2bf 46%, #ffc3c9 100%);
+  box-shadow: 0 14px 30px rgba(80, 20, 30, .28), inset 0 0 0 2px rgba(255, 255, 255, .55);
+  -webkit-mask: radial-gradient(circle 11px at 0 58%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% 58%, #0000 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 11px at 0 58%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% 58%, #0000 98%, #000) right / 51% 100% no-repeat; }
+.vb-admite { margin: 0; font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #b3173d; }
+.vb-dibujo { display: block; width: 100%; max-width: 250px; height: auto; margin: 2px auto 0; overflow: visible; }
+.vb-titulo { position: relative; z-index: 1; margin: 2px 0 0; font: italic 700 1.5rem/1.12 "Cormorant Garamond", Georgia, serif; color: #6d1026; text-wrap: balance; }
+.vb-texto { position: relative; z-index: 1; margin: 18px 0 0; font-size: .98rem; line-height: 1.4; text-wrap: pretty; }
+.vb-firma { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px 0 0; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #8a3a2c; }
+.vb-labios { width: 40px; height: auto; transform: rotate(-8deg); }
+.vb-besito { position: absolute; z-index: 1; font-size: 1.5rem; filter: drop-shadow(0 2px 2px rgba(120, 20, 40, .25)); }
+.vb-besito.b1 { left: -2px; top: 0; transform: rotate(-18deg); } .vb-besito.b2 { right: 0; top: 28%; transform: rotate(16deg); font-size: 1.2rem; }
+.vb-besito.b3 { left: 4px; bottom: 16%; transform: rotate(10deg); font-size: 1.1rem; } .vb-besito.b4 { right: 10px; bottom: -4px; transform: rotate(-12deg); }
+.vb-sello { position: absolute; z-index: 2; top: 40%; left: 50%; padding: 4px 16px; border: 3px solid #b3173d; border-radius: 10px; color: #b3173d; background: rgba(255, 240, 230, .8);
+  font: 900 1.4rem/1.1 Nunito, sans-serif; letter-spacing: .06em; text-transform: uppercase; transform: translate(-50%, -50%) rotate(-12deg); }
+.vb-canjeado .vb-dibujo, .vb-canjeado .vb-titulo, .vb-canjeado .vb-texto { opacity: .6; }
+@media (prefers-reduced-motion: no-preference) {
+  .vb-gamba { animation: vb-mece 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 70% 50%; }
+  .vb-beso { animation: vb-vuela 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  .vb-vapor { animation: vb-humo 2.8s ease-in-out infinite; }
+  .vb-besito { animation: vb-late 2.2s ease-in-out infinite; } .vb-besito.b2 { animation-delay: -.6s; } .vb-besito.b3 { animation-delay: -1.2s; } .vb-besito.b4 { animation-delay: -1.7s; }
+  @keyframes vb-mece { 50% { transform: translate(132px, 60px) rotate(-18deg); } }
+  @keyframes vb-vuela { 0%, 30% { transform: translate(-14px, 8px) scale(.2); opacity: 0; } 45% { opacity: 1; } 100% { transform: translate(12px, -26px) scale(1.15); opacity: 0; } }
+  @keyframes vb-humo { 50% { transform: translateY(-5px); opacity: .35; } }
+  @keyframes vb-late { 50% { scale: 1.18; } }
+}
+/* En la casilla y al final del juego, sin el borde del vale de siempre */
+.adv-tarjeta.vale.vale-besos { background: none; border: 0; box-shadow: none; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.be-final .vb { margin: 0 auto 10px; padding: 6px 0; } .be-final .vb-papel { padding: 10px 16px 12px; } .be-final .vb-texto { display: none; } .be-final .vb-dibujo { max-width: 190px; }
+
+/* Aviso a pantalla completa (de uno en uno, por encima de todo) */
+.vr { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; overflow-y: auto; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background: radial-gradient(120% 80% at 50% 110%, #ffb38a 0%, #f2789a 38%, #6a2a6e 78%, #2b1640 100%); color: #fff; font-family: Nunito, sans-serif; animation: vr-entra .4s ease-out; }
+.vr-dentro { width: min(400px, 100%); text-align: center; }
+.vr-hola { margin: 0; font: italic 600 2rem/1.05 "Cormorant Garamond", Georgia, serif; text-shadow: 0 2px 10px rgba(60, 0, 30, .4); }
+.vr-sub { margin: 6px 0 4px; font-size: 1rem; line-height: 1.35; opacity: .95; }
+.vr .vb { margin-bottom: 8px; }
+.vr-botones { display: grid; gap: 10px; }
+.vr-botones button { width: 100%; padding: 15px 16px; border: 0; border-radius: 16px; font: 800 1.05rem/1.2 Nunito, sans-serif; cursor: pointer; }
+.vr-si { background: #fff; color: #b3173d; box-shadow: 0 6px 0 #c5a0a8; }
+.vr-luego { background: rgba(255, 255, 255, .16); color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55); }
+.vr-botones button:focus-visible { outline: 3px solid #ffe08a; outline-offset: 3px; }
+.vr-botones button:disabled { opacity: .6; }
+@keyframes vr-entra { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .vr { animation: none; } }
+html:has(.vr) { overflow: hidden; }

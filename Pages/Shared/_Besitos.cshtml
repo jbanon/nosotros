@@ -1,4 +1,5 @@
 @model BesitosVista
+@inject Love.Services.ConfigService Cfg
 @* «Los mil besitos» (js/besitos.js, css/besitos.css): la tarjeta de entrada y la pantalla del juego. En la casilla 15 gana el vale. *@
 @{
     var sigue = Model.Cuenta.N > 0;
@@ -39,7 +40,8 @@
         <p class="be-mil"><b>1.000</b> besitos, contados uno a uno</p>
         @if (Model.Vale != null)
         {
-            <div class="be-vale"><span>🎟️</span><b>@Model.Vale</b></div>
+            <link rel="stylesheet" href="/css/vale-besos.css" asp-append-version="true" />
+            <partial name="_ValeBesos" model="@((Model.Vale, (string?)null, await Cfg.Get(ConfigClaves.Firma, "Javier"), false))" />
             <button type="button" class="btn adv-btn primario ancho" id="be-ver">Coger mi vale</button>
         }
         else

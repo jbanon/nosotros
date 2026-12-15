@@ -41,6 +41,14 @@ public class IndexModel(AdvientoService adv, AppDb db, ConfigService config) : P
         return RedirectToPage();
     }
 
+    /// <summary>Javi marca un vale como canjeado (el mismo CanjeadoEl de siempre). Solo si ya lo ha ganado.</summary>
+    public async Task<IActionResult> OnPostCanjear(int id)
+    {
+        var c = await db.Adviento.FindAsync(id);
+        if (c is { Tipo: TipoCasilla.Vale, CanjeadoEl: null } && AdvientoService.ValeGanado(c) && (c.AbiertaEl != null || AdvientoService.MetaBesos(c) > 0)) { c.CanjeadoEl = DateTime.UtcNow; await db.SaveChangesAsync(); }
+        return RedirectToPage();
+    }
+
     public static string Estado(AdvientoCasilla c, DateOnly hoy)
     {
         if (c.Tipo == TipoCasilla.Vale) return c.CanjeadoEl != null ? "🎟️ canjeado" : c.AbiertaEl != null ? "👀 abierto" : AdvientoService.Abierta(c, hoy) ? "— sin abrir" : "🔒";

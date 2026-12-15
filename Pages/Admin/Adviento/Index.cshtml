@@ -23,6 +23,12 @@
             </div>
             <span class="suave">›</span>
         </a>
+        @if (c.Tipo == TipoCasilla.Vale && c.CanjeadoEl == null && AdvientoService.ValeGanado(c) && (c.AbiertaEl != null || AdvientoService.MetaBesos(c) > 0))
+        {
+            <form method="post" asp-page-handler="Canjear" asp-route-id="@c.Id" class="adm-canje" data-confirm="¿Marcar como canjeado «@c.Titulo»? Ya no le saldrá el aviso.">
+                <button class="btn pequeno">✓ Ya está canjeado</button>
+            </form>
+        }
     }
 </div>
 

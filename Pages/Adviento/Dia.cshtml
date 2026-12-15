@@ -104,13 +104,21 @@
             }
             if (sqMeta == 0 && beMeta == 0 || sqGanado || Model.EsAdminVista)
             {
-            <section id="vale" class="adv-tarjeta vale @(c.CanjeadoEl != null ? "ya-canjeado" : "")">
+            <section id="vale" class="adv-tarjeta vale @(c.CanjeadoEl != null ? "ya-canjeado" : "") @(beMeta > 0 ? "vale-besos" : "")">
+                @if (beMeta > 0)
+                {
+                    <link rel="stylesheet" href="/css/vale-besos.css" asp-append-version="true" />
+                    <partial name="_ValeBesos" model="@((c.Titulo, (string?)null, Model.Firma, c.CanjeadoEl != null))" />
+                }
+                else
+                {
                 <div class="vale-borde">
                     <span class="vale-ico">🎟️</span>
                     <p class="vale-titulo">@c.Titulo</p>
                     <p class="vale-firma">Firmado: @Model.Firma</p>
                     @if (c.CanjeadoEl != null) { <span class="vale-sello">Canjeado</span> }
                 </div>
+                }
                 @if (c.CanjeadoEl == null)
                 {
                     <form method="post" asp-page-handler="Canjear" asp-route-dia="@c.Dia" asp-route-fecha="@(Model.Preview ? Model.Hoy.ToString("yyyy-MM-dd") : null)" data-confirm="¿Canjear el vale ahora? Le llegará el aviso a @Model.Firma.">

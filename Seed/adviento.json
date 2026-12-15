@@ -114,9 +114,9 @@
     { "dia": 14, "tipo": "Criptofrase", "letra": "E", "titulo": "Criptofrase",
       "datos": { "frase": "Siete en casa, una perra y la luz del baño siempre encendida", "pista": "Nuestra familia, retrato fiel" } },
 
-    { "dia": 15, "tipo": "Vale", "titulo": "Vale por una cena donde tú elijas",
-      "intro": "Restaurante, terraza o la cocina de casa con las velas puestas. Tú eliges sitio y plato; yo elijo tu compañía. Canjéalo cuando quieras.",
-      "datos": { "besos": 1000 } },
+    { "dia": 15, "tipo": "Vale", "titulo": "Vale por unos fideos y unas gambas en Asian Food Health",
+      "intro": "Fideos, gambas y tú enfrente. Yo invito; tú eliges si picante o muy picante.",
+      "datos": { "besos": 1000, "recordar": true } },
 
     { "dia": 16, "tipo": "Foto", "letra": "R", "titulo": "Los siete",
       "intro": "Esta foto me gusta mucho. Míralos. Míranos." },

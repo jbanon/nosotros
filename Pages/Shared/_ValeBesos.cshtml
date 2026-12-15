@@ -1,0 +1,46 @@
+@model (string Titulo, string? Texto, string Firma, bool Canjeado)
+@* El vale de «Los mil besitos» (css/vale-besos.css): entrada de papel de amanecer, labios y besitos alrededor, y unos palillos
+   con una gamba que lanza un beso. Sale al final del juego, en la casilla y en el aviso que no deja olvidarlo. *@
+<div class="vb @(Model.Canjeado ? "vb-canjeado" : "")">
+    <span class="vb-besito b1" aria-hidden="true">💋</span><span class="vb-besito b2" aria-hidden="true">💋</span><span class="vb-besito b3" aria-hidden="true">💋</span><span class="vb-besito b4" aria-hidden="true">💋</span>
+    <div class="vb-papel">
+        <p class="vb-admite">Admite una · Para Raquel</p>
+        <svg class="vb-dibujo" viewBox="0 0 220 132" aria-hidden="true">
+            <defs>
+                <radialGradient id="vb-sol" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#ffc98f" stop-opacity=".55"/><stop offset="1" stop-color="#ffc98f" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse cx="110" cy="132" rx="118" ry="70" fill="url(#vb-sol)"/>
+            <!-- cuenco con fideos -->
+            <path d="M50 92h120c-4 22-26 36-60 36S54 114 50 92z" fill="#c0392b" stroke="#5a1a14" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M62 104c16 6 80 6 96 0" fill="none" stroke="#f6d7a7" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>
+            <path d="M56 92c6-10 14-6 20-1s14 7 20-2 14-6 20 1 14 6 20-2 14-5 18 4" fill="#f7d08a" stroke="#9a6a20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M74 88c4-12 10-14 12-6M112 86c2-14 10-18 14-8M140 88c1-8 6-10 9-4" fill="none" stroke="#e8b960" stroke-width="3" stroke-linecap="round"/>
+            <!-- palillos -->
+            <g class="vb-palillos">
+                <path d="M118 96 182 14" stroke="#7a4a1c" stroke-width="5" stroke-linecap="round"/>
+                <path d="M128 100 196 22" stroke="#8d5a26" stroke-width="5" stroke-linecap="round"/>
+                <path d="M178 19l14 11" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/>
+                <!-- la gamba, sujeta entre los palillos -->
+                <g class="vb-gamba" transform="translate(132 60) rotate(-12)">
+                    <path d="M-26 8c-10-2-14-12-8-16l10 6z" fill="#ff8a5c" stroke="#8a2f14" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M-26 8c-12 4-16 14-10 18l12-10z" fill="#ff8a5c" stroke="#8a2f14" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M-22 6c2-18 20-28 38-22 10 3 14 12 12 20-4 12-18 16-30 14-8-1-14-4-20-12z" fill="#ff9e6e" stroke="#8a2f14" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M-8-10c2 6 2 14 0 22M2-14c3 8 3 18 0 26M13-13c3 7 3 15 1 23" fill="none" stroke="#e0603a" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M26 0c10-4 18-12 20-22M24 4c12-2 22-8 26-16" fill="none" stroke="#8a2f14" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="21" cy="-3" r="4.5" fill="#fff" stroke="#3a1206" stroke-width="2"/><circle cx="22" cy="-3" r="2" fill="#3a1206"/>
+                    <path d="M18-9q4-3 8 0" fill="none" stroke="#3a1206" stroke-width="1.8" stroke-linecap="round"/>
+                    <!-- morritos -->
+                    <path d="M28 8c4-3 8-1 7 2 2 2-1 6-6 3-2 1-4-2-1-5z" fill="#e8174a" stroke="#7a0a24" stroke-width="1.6"/>
+                </g>
+            </g>
+            <!-- el beso que lanza -->
+            <g class="vb-beso"><path d="M188 52c-6-8 4-14 8-6 4-8 14-2 8 6l-8 9z" fill="#e8174a" stroke="#7a0a24" stroke-width="1.8" stroke-linejoin="round"/></g>
+            <!-- vapor -->
+            <path class="vb-vapor" d="M86 76c-6-8 6-12 0-20M100 74c-6-8 6-12 0-20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        </svg>
+        <p class="vb-titulo">@Model.Titulo</p>
+        @if (!string.IsNullOrWhiteSpace(Model.Texto)) { <p class="vb-texto">@Model.Texto</p> }
+        <p class="vb-firma"><svg class="vb-labios" viewBox="0 0 64 34" aria-hidden="true"><path d="M2 16C10 4 22 2 32 9 42 2 54 4 62 16 52 30 40 33 32 31 24 33 12 30 2 16z" fill="#d81b4a"/><path d="M6 16c10 3 18 4 26 0 8 4 16 3 26 0" fill="none" stroke="#8c0d2c" stroke-width="2.4" stroke-linecap="round"/><path d="M14 9c4-2 8-2 11 0" fill="none" stroke="#ff8fae" stroke-width="2.2" stroke-linecap="round"/></svg>Firmado: @Model.Firma</p>
+        @if (Model.Canjeado) { <span class="vb-sello">¡Comidos!</span> }
+    </div>
+</div>

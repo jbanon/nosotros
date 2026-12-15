@@ -215,6 +215,31 @@ public class AdvientoService(AppDb db)
         return (r, b);
     }
 
+    // ---------- Vales que no se olvidan: Datos {"recordar": true} (Javier, 2026-12-15; de momento, el 15) ----------
+    // Ganado y sin canjear: a Raquel le sale a pantalla completa la primera vez que entra cada día, hasta que lo canjea o pide
+    // que se lo recuerden mañana (Config["vale:recordar:{id}"] = el día en que lo pospuso).
+    public static bool Recordar(AdvientoCasilla c) => c.Tipo == TipoCasilla.Vale && Json(c)["recordar"] is JsonValue v && v.TryGetValue<bool>(out var b) && b;
+    static string ClaveRecordar(AdvientoCasilla c) => $"vale:recordar:{c.Id}";
+
+    /// <summary>El primer vale ganado, sin canjear y con «recordar» que hoy aún no ha pospuesto, o null.</summary>
+    public async Task<AdvientoCasilla?> ValePorRecordar(DateOnly hoy)
+    {
+        var anio = AnioDe(hoy);
+        var l = await db.Adviento.AsNoTracking().Where(x => x.Anio == anio && x.Tipo == TipoCasilla.Vale && x.CanjeadoEl == null && x.Datos.Contains("recordar")).OrderBy(x => x.Dia).ToListAsync();
+        foreach (var c in l.Where(c => Recordar(c) && ValeGanado(c)))
+            if ((await db.Configs.AsNoTracking().FirstOrDefaultAsync(x => x.Clave == ClaveRecordar(c)))?.Valor != hoy.ToString("yyyy-MM-dd")) return c;
+        return null;
+    }
+
+    /// <summary>«Todavía no, recuérdamelo»: hasta mañana.</summary>
+    public async Task Posponer(AdvientoCasilla c, DateOnly hoy)
+    {
+        var k = ClaveRecordar(c);
+        var x = await db.Configs.FindAsync(k);
+        if (x == null) db.Configs.Add(new Config { Clave = k, Valor = hoy.ToString("yyyy-MM-dd") }); else x.Valor = hoy.ToString("yyyy-MM-dd");
+        await db.SaveChangesAsync();
+    }
+
     public static JsonNode Json(AdvientoCasilla c)
     {
         try { return JsonNode.Parse(string.IsNullOrWhiteSpace(c.Datos) ? "{}" : c.Datos) ?? new JsonObject(); }

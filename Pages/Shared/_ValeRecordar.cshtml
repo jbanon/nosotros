@@ -1,0 +1,42 @@
+@model AdvientoCasilla
+@inject Love.Services.ConfigService Cfg
+@{
+    // Vale ganado y sin canjear (Datos "recordar"): a pantalla completa, la primera vez que entra cada día. Solo se quita con uno de los dos botones.
+    var firma = await Cfg.Get(ConfigClaves.Firma, "Javier");
+    var besos = AdvientoService.MetaBesos(Model) > 0;
+}
+<link rel="stylesheet" href="/css/vale-besos.css" asp-append-version="true" />
+<div class="vr" id="vr" role="dialog" aria-modal="true" aria-labelledby="vr-hola">
+    <div class="vr-dentro">
+        <p class="vr-hola" id="vr-hola">@(besos ? "Buenos días" : "No te olvides")</p>
+        <p class="vr-sub">Este vale es tuyo y todavía está sin estrenar.</p>
+        <partial name="_ValeBesos" model="@((Model.Titulo, Model.Intro, firma, false))" />
+        <div class="vr-botones">
+            <form method="post" action="/Adviento/Dia/@Model.Dia?handler=Canjear" id="vr-canje" data-pregunta="¿Seguro que ya os los habéis comido? El vale queda canjeado y deja de salir.">
+                @Html.AntiForgeryToken()
+                <button class="vr-si">¡Ya nos los hemos comido!</button>
+            </form>
+            <button type="button" class="vr-luego" id="vr-luego">Todavía no, recuérdamelo</button>
+        </div>
+    </div>
+</div>
+<script>
+(() => {
+  const vr = document.getElementById('vr'), luego = document.getElementById('vr-luego');
+  // Por encima de todo: lo de detrás no se puede tocar ni recorrer con el teclado; Escape no lo cierra
+  for (const e of document.body.children) if (e !== vr && e.tagName !== 'SCRIPT') e.inert = true;
+  document.body.appendChild(vr);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.contains(vr)) e.preventDefault(); }, true);
+  const canje = document.getElementById('vr-canje');   // su propia confirmación: este aviso se pinta después de app.js
+  canje.addEventListener('submit', e => { if (!confirm(canje.dataset.pregunta)) e.preventDefault(); });
+  setTimeout(() => vr.querySelector('.vr-si').focus({ preventScroll: true }), 50);
+  luego.addEventListener('click', async () => {
+    luego.disabled = true;
+    try {
+      const r = await fetch('/Adviento/Dia/@Model.Dia?handler=Recordar', { method: 'POST', headers: { 'RequestVerificationToken': vr.querySelector('input[name=__RequestVerificationToken]').value } });
+      if (!r.ok) throw r.status;
+    } catch { luego.disabled = false; luego.textContent = 'No se ha podido guardar. Otra vez'; return; }
+    vr.remove(); for (const e of document.body.children) e.inert = false;
+  });
+})();
+</script>
