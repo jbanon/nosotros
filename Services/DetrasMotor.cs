@@ -2,26 +2,27 @@ namespace Love.Services;
 
 /// <summary>
 /// Las reglas de «¡Elsa, detrás!», sin red ni base de datos (así se pueden simular miles de partidas: tools/detras).
-/// Elsa está dentro de un círculo de radio 1 y los demás, en el borde. Su escoba llega a <see cref="Alcance"/>: desde el centro, justa a
-/// todos; arrimada a uno, de sobra a ese (y antes: el golpe tarda según la distancia) y nada a los de enfrente.
+/// Los demás están en el borde de un campo ovalado (1 de ancho y <see cref="Alto"/> de largo) y Elsa, dentro. Su escoba llega a <see cref="Alcance"/>:
+/// desde el centro, justa a los más cercanos (los de los lados); a los demás tiene que ir corriendo, y desde allí no llega a los de enfrente.
+/// El golpe tarda según la distancia.
 /// Todos los tiempos, en milisegundos de partida. Las decisiones son del servidor; los móviles solo avisan y pintan.
 /// </summary>
 public class DetrasMotor
 {
     // ---------- Ajustes ----------
-    public const double Alcance = 1.07, Margen = .6, Velocidad = 2.3;
-    public const int Ronda = 60_000, Rondas = 3, Carga = 2700, Vuelo = 1150, Fuera = 2300, Verde = 3200, Culpa = 480, Amago = 1000, Atasco = 1000, Corto = 420,
+    public const double Alcance = 1.12, Alto = 1.5, Margen = .72, Velocidad = 1.3;
+    public const int Ronda = 60_000, Rondas = 3, Carga = 3000, Vuelo = 1500, Fuera = 2300, Verde = 3200, Culpa = 480, Amago = 1000, Atasco = 1000, Corto = 420,
         Recobra = 380, VentanaSincro = 400, SorpresaEn = 20_000, SorpresaDura = 20_000, Aviso = 2200, RachaLentejada = 7, Compensa = 300;
     /// <summary>Lo que aguanta la pinza por cada rival; se ajusta un poco entre rondas para que todas tengan emoción.</summary>
     public static double Aguante(int rivales) => rivales switch { 1 => A[0], 2 => A[1], 3 => A[2], 4 => A[3], 5 => A[4], _ => A[5] };
-    public static double[] A = [1.3, 2.9, 6.4, 10.9, 17.3, 24.2];
+    public static double[] A = [0.5, 3.2, 6.2, 11.8, 18.5, 26.2];
 
     public enum E { Quieto, Aprieta, Amago, Volando, Verde, Lentejas }
     public enum Sorpresa { Ninguna, Fabada, Luz, Ventilador }
 
     public class Rival
     {
-        public int N; public double Ang; public double X => Math.Sin(Ang); public double Y => Math.Cos(Ang);
+        public int N; public double Ang; public double X => Math.Sin(Ang); public double Y => Math.Cos(Ang) * Alto;
         public E Estado; public long Desde; public double C; public bool Letal, Bot;
         public long FueAprieta = -9999;                    // última vez que estaba apretando (para compensar el retardo)
         public long PensarEn; public double Meta; public bool Artista;   // bots
@@ -55,7 +56,7 @@ public class DetrasMotor
     public long Queda => Math.Max(0, Ronda - (T - RondaT));
     public static double Distancia(double x, double y, Rival r) => Math.Sqrt((x - r.X) * (x - r.X) + (y - r.Y) * (y - r.Y));
     public bool Llega(Rival r) => Distancia(X, Y, r) <= Alcance;
-    static int TiempoGolpe(double d) => (int)(110 + 270 * Math.Min(1.1, d));
+    static int TiempoGolpe(double d) => (int)(120 + 250 * Math.Min(1.2, d));
     double DuraCarga(Rival r) => Carga * (r.Letal ? 1.5 : 1) * (Activa == Sorpresa.Fabada ? .5 : 1);
     void Ev(string t, int a = -1, int b = -1, double v = 0) => Eventos.Add(new(t, a, b, v));
 
@@ -107,7 +108,8 @@ public class DetrasMotor
 
     public void Mover(double x, double y)
     {
-        var m = Math.Sqrt(x * x + y * y); if (double.IsNaN(m)) return;
+        if (double.IsNaN(x) || double.IsNaN(y)) return;
+        var m = Math.Sqrt(x * x + y * y / (Alto * Alto));
         if (m > Margen) { x *= Margen / m; y *= Margen / m; }
         MX = x; MY = y;
     }
@@ -236,6 +238,9 @@ public class DetrasMotor
         }
     }
 
+    /// <summary>Corre hasta tenerlo a tiro (con un poco de margen), por la línea que va del rival al centro.</summary>
+    void Hacia(Rival b) { var d = Math.Sqrt(b.X * b.X + b.Y * b.Y); var k = Math.Max(0, 1 - Alcance * .8 / d); Mover(b.X * k, b.Y * k); }
+
     void PiensaElsa()
     {
         if (LentejadaLista && (R.Count(r => r.Estado == E.Aprieta) >= Math.Max(2, R.Length / 2) || Queda < 4000 || rnd.NextDouble() < .004)) Lentejada();
@@ -246,13 +251,13 @@ public class DetrasMotor
         if (malos.Count == 0)
         {
             // mientras, se coloca cerca de donde más se mueven
-            var a = R[rnd.Next(R.Length)]; var k = rnd.NextDouble() * .3; Mover(a.X * k, a.Y * k);
+            var a = R[rnd.Next(R.Length)]; var k = rnd.NextDouble() * .35; Mover(a.X * k, a.Y * k);
             if (rnd.NextDouble() < .06) { var f = R.Where(r => r.Estado == E.Amago || r.Estado == E.Aprieta).ToList(); if (f.Count > 0) Golpe(f[rnd.Next(f.Count)].N); }
             pensarElsa = T + 180 + rnd.Next(260); return;
         }
         var b = malos.OrderByDescending(r => r.C - Distancia(X, Y, r) * .35).First();
-        if (vistoElsa != b.N) { vistoElsa = b.N; Mover(b.X * .42, b.Y * .42); pensarElsa = T + 230 + rnd.Next(380); return; }   // reacción de persona
-        if (!Llega(b)) { Mover(b.X * .5, b.Y * .5); pensarElsa = T + 60; return; }
+        if (vistoElsa != b.N) { vistoElsa = b.N; Hacia(b); pensarElsa = T + 230 + rnd.Next(380); return; }   // reacción de persona
+        if (!Llega(b)) { Hacia(b); pensarElsa = T + 60; return; }
         Golpe(b.N); vistoElsa = -1; pensarElsa = T + 300 + rnd.Next(420);
     }
 }

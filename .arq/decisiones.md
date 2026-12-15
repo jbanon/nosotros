@@ -533,6 +533,9 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - **Reglas** en `Services/DetrasMotor.cs` (sin red) y **sala** en `Services/Detras.cs` (SSE + POST, 20 pasos por segundo, una sola mesa).
   El equilibrio se mide con `tools/detras` (`-- ajusta` busca el aguante de la pinza para que Elsa gane el 60 % contra la máquina). **Al tocar
   cualquier tiempo o regla, volver a pasarlo.** Entre rondas se ayuda un poco a quien ha perdido, más a Elsa.
+- **Campo grande** (Javier, 2026-12-15): ovalado, 1 de ancho por 1,5 de largo, y Elsa corre a 1,3 por segundo (con polvo y la escoba
+  arrastrando). Desde el centro llega justa a los de los lados; a los demás tiene que ir. La cámara usa la misma escala en los dos ejes y
+  encuadra siempre a todos. Para compensar: carga de 3 s y nube de 1,5 s.
 - La escoba: tarda según la distancia y no pasa del círculo amarillo. Un cuesco recién soltado aún delata medio segundo. El amago con la
   escoba ya en el aire también engaña.
 - Comentarista en `DetrasFrases.cs`. Una sorpresa por ronda (fabada, luz, ventilador), en orden al azar, del segundo 20 al 40.
