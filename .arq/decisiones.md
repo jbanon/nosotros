@@ -550,6 +550,9 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Sonido en iPhone: `navigator.audioSession.type = 'playback'` y un `<audio>` de silencio en bucle al primer toque, para que no lo calle el
   silenciador. Compresor y limitador al final, como mucho tres cuescos a la vez y rampas sin chasquido.
 - **Antes de automatizar descargas de una web, leer su `robots.txt`**: Freesound y OpenGameArt no admiten agentes como Claude.
+- **Pedos reales** (Javier, 2026-12-17: los sintetizados «no son muy buenos»): 14 cuescos tienen versión «Real» (`r-{id}.mp3`, de
+  Mixkit y SoundBible, licencia libre sin atribución obligatoria; detalle en `Seed/cuescos/LICENCIAS.md`), y es la que suena por defecto.
+  Javi puede cambiarla en su panel. Pixabay veta a ClaudeBot; los de SoundBible con CC BY no se usaron.
 
 ## Briska Noel y los regalos para toda la casa (Javier, 2026-12-14)
 - Una Briska especial de regalo (`noel`), la misma para todos pero **cada uno con su cara**: «Briska {nombre} Noel», con su frase. Cuenta

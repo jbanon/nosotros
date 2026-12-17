@@ -20,7 +20,7 @@ public class Cuescos(AppDb db, IWebHostEnvironment env)
         public string Audio => $"/Juegos/Cuescos?id={Id}&v={Version}";
     }
     /// <summary>Cambiar al tocar los audios, para que el móvil no use los que tenga guardados.</summary>
-    const int Version = 1;
+    const int Version = 2;
 
     /// <summary>De más fácil a más difícil de conseguir; los que no tienen pista son los de salida.</summary>
     public static readonly Cuesco[] Todos =
@@ -115,32 +115,38 @@ public class Cuescos(AppDb db, IWebHostEnvironment env)
             .Select(c => (int.TryParse(c.Clave.Split(':')[^1], out var u) ? u : 0, Detras.LeerHistorial(c.Valor))).OrderByDescending(x => x.Item2.MejorColados + x.Item2.MejorEscobazos).ToList();
 
     // ---------- Grabación o sintetizador (Javier, 2026-12-17) ----------
-    /// <summary>Cómo suena cada uno: «v» la grabación, «n» el sintetizador (Seed/detras/pedos.js), «m» los dos a la vez. Por defecto, «n».</summary>
+    /// <summary>Cómo suena cada uno: «v» la grabación, «n» el sintetizador (Seed/detras/pedos.js), «m» los dos a la vez, «r» el pedo real
+    /// (Seed/cuescos/r-{id}.mp3, solo los que lo tienen; Javier, 2026-12-17). Por defecto, «r» si lo hay y si no «n».</summary>
     public const string ClaveSonido = "cuescos:sonido";
     public async Task<Dictionary<string, string>> Sonidos()
     {
         var v = (await db.Configs.AsNoTracking().FirstOrDefaultAsync(c => c.Clave == ClaveSonido))?.Valor;
         Dictionary<string, string> d;
         try { d = string.IsNullOrEmpty(v) ? [] : System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(v) ?? []; } catch (System.Text.Json.JsonException) { d = []; }
-        return Todos.ToDictionary(c => c.Id, c => d.GetValueOrDefault(c.Id) is "v" or "m" or "n" ? d[c.Id] : "n");
+        var r = Reales();
+        return Todos.ToDictionary(c => c.Id, c => d.GetValueOrDefault(c.Id) is "v" or "m" or "n" || d.GetValueOrDefault(c.Id) == "r" && r.Contains(c.Id) ? d[c.Id] : r.Contains(c.Id) ? "r" : "n");
     }
     public async Task Sonido(string id, string modo)
     {
-        if (Todos.All(c => c.Id != id) || modo is not ("v" or "n" or "m")) return;
+        if (Todos.All(c => c.Id != id) || modo is not ("v" or "n" or "m" or "r") || modo == "r" && !Reales().Contains(id)) return;
         var d = await Sonidos(); d[id] = modo;
         var c = await db.Configs.FirstOrDefaultAsync(x => x.Clave == ClaveSonido); var j = System.Text.Json.JsonSerializer.Serialize(d);
         if (c == null) db.Configs.Add(new Config { Clave = ClaveSonido, Valor = j }); else c.Valor = j;
         await db.SaveChangesAsync();
     }
 
-    /// <summary>Fichero del audio de un cuesco (o de «_tripa», el retortijón), o null. Con «vieja» se da siempre la grabación; si no, la
-    /// versión elegida (las del sintetizador están ya pasadas a MP3 en Seed/cuescos/n-{id}.mp3, para el Salón).</summary>
-    public async Task<string?> Fichero(string? id, bool vieja = false)
+    /// <summary>Los cuescos que tienen pedo real (Seed/cuescos/r-{id}.mp3).</summary>
+    public HashSet<string> Reales() => Todos.Where(c => File.Exists(Path.Combine(env.ContentRootPath, "Seed", "cuescos", $"r-{c.Id}.mp3"))).Select(c => c.Id).ToHashSet();
+
+    /// <summary>Fichero del audio de un cuesco (o de «_tripa», el retortijón), o null. Con «vieja» se da siempre la grabación y con «real», el
+    /// pedo real; si no, la versión elegida (las del sintetizador están ya pasadas a MP3 en Seed/cuescos/n-{id}.mp3, para el Salón).</summary>
+    public async Task<string?> Fichero(string? id, bool vieja = false, bool real = false)
     {
         if (id != "_tripa" && Todos.All(c => c.Id != id)) return null;
         var dir = Path.Combine(env.ContentRootPath, "Seed", "cuescos");
-        if (!vieja && id != "_tripa" && (await Sonidos())[id!] == "n" && File.Exists(Path.Combine(dir, $"n-{id}.mp3"))) return Path.Combine(dir, $"n-{id}.mp3");
-        var f = Path.Combine(dir, id + ".mp3");
-        return File.Exists(f) ? f : null;
+        string? Si(string n) => File.Exists(Path.Combine(dir, n)) ? Path.Combine(dir, n) : null;
+        if (id == "_tripa" || vieja) return Si(id + ".mp3");
+        if (real) return Si($"r-{id}.mp3");
+        return (await Sonidos())[id!] switch { "n" => Si($"n-{id}.mp3"), "r" => Si($"r-{id}.mp3"), _ => null } ?? Si(id + ".mp3");
     }
 }
