@@ -542,6 +542,13 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Desbloqueos: de 2 a 3 por partida; a Elsa le quedan copias de lo que confisca. «Silencioso pero letal» (nombre literal de Javier), el último:
   no suena, la nube casi no se ve y carga un 50 % más lento. De prueba (cerrado) no se guarda nada.
 - Cuescos: solo audios CC0 o de dominio público con la licencia anotada (`Seed/cuescos/LICENCIAS.md`). Se masterizan para altavoz de móvil.
+- **Sintetizador de cuescos** (Javier, 2026-12-17: «que suenen a pedo de verdad»): `Seed/detras/pedos.js`, una receta por cuesco (pulsos
+  irregulares de 20 a 500 Hz con temblor, resonancias, saturación, ruido húmedo y chasquidos). Sin graves por debajo de 150 Hz, que el móvil
+  no da. Se preparan antes en un Worker. Javi elige en su panel, para cada uno, grabación, sintetizador o los dos (`cuescos:sonido`; por
+  defecto, sintetizador). El Salón oye lo elegido (`Seed/cuescos/n-{id}.mp3`, que sale de `tools/cuescos/sinte.js`). Al cambiar una receta,
+  volver a generar esos MP3.
+- Sonido en iPhone: `navigator.audioSession.type = 'playback'` y un `<audio>` de silencio en bucle al primer toque, para que no lo calle el
+  silenciador. Compresor y limitador al final, como mucho tres cuescos a la vez y rampas sin chasquido.
 - **Antes de automatizar descargas de una web, leer su `robots.txt`**: Freesound y OpenGameArt no admiten agentes como Claude.
 
 ## Briska Noel y los regalos para toda la casa (Javier, 2026-12-14)

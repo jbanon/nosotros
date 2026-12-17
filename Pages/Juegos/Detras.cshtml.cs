@@ -33,6 +33,7 @@ public class DetrasModel(Detras detras, Cuescos cuescos, ConfigService cfg, IWeb
         Datos = JsonSerializer.Serialize(new
         {
             yo = Yo, admin = User.EsAdmin(), slug = Slug,
+            sonido = await cuescos.Sonidos(), pedos = Url("pedos.js"),
             caras = Services.Marrones.Gente.ToDictionary(g => g.Slug, g => new { n = g.Nombre, c = g.Color, u = Url($"cara-{g.Slug}.jpg") }),
             cuescos = Cuescos.Todos.Select(c => new { id = c.Id, n = c.Nombre, f = c.Frase, u = c.Audio }), tripa = Cuescos.Todos[0].Audio.Replace("id=clasico", "id=_tripa"), desmayo = Url("desmayo.webp"), arbitra = Url("arbitra.webp"),
         });
@@ -99,6 +100,14 @@ public class DetrasModel(Detras detras, Cuescos cuescos, ConfigService cfg, IWeb
         await cuescos.Abrir(si); if (!si) detras.Cerrar();
         return Redirect("/Juegos/Detras");
     }
+    /// <summary>Javi elige con qué se queda cada cuesco: grabación, sintetizador o los dos.</summary>
+    public async Task<IActionResult> OnPostSonido(string id, string modo)
+    {
+        if (!User.EsAdmin()) return NotFound();
+        await cuescos.Sonido(id, modo);
+        return new NoContentResult();
+    }
+
     public async Task<IActionResult> OnPostFrase(string? frase)
     {
         if (!User.EsAdmin()) return NotFound();

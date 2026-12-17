@@ -24,14 +24,46 @@
   // ---------- Sonido (respeta el silencio general) ----------
   let ac, sal, mudo = false; try { mudo = localStorage.getItem('gl-mudo') === '1'; } catch { }
   const bufs = {};
-  const audio = () => { if (mudo) return null; try { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); sal = ac.createDynamicsCompressor(); sal.threshold.value = -5; sal.ratio.value = 14; sal.attack.value = .002; sal.release.value = .09; const g = ac.createGain(); g.gain.value = 1.25; sal.connect(g).connect(ac.destination); } if (ac.state !== 'running') ac.resume(); return ac; } catch { return null; } };
-  const carga = (id, u) => bufs[id] ??= fetch(u || CU[id].u).then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => audio() ? ac.decodeAudioData(b, ok, no) : no())).then(b => (bufs[id] = b)).catch(() => { delete bufs[id]; return null; });
+  // En iPhone, el Web Audio va por la sesión «ambiente», que el silenciador deja muda: se pide «reproducción» y, para los iOS que no lo
+  // admiten, suena en bucle un <audio> de silencio, que cambia la sesión. Todo al primer toque.
+  let sesion = false;
+  function sesionReproduccion() {
+    if (sesion) return; sesion = true;
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { }
+    try { const n = 4410, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0))); w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 44100, true); v.setUint32(28, 88200, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+      const el = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' }))); el.loop = true; el.setAttribute('playsinline', ''); el.volume = .01; el.play().catch(() => { sesion = false; }); window.__dtSilencio = el; } catch { }
+  }
+  const audio = () => { if (mudo) return null; try { sesionReproduccion(); if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)();
+      // compresor y, detrás, limitador: alto, sin saturar aunque suenen varios a la vez
+      const comp = ac.createDynamicsCompressor(); comp.threshold.value = -16; comp.knee.value = 8; comp.ratio.value = 5; comp.attack.value = .003; comp.release.value = .12;
+      const lim = ac.createDynamicsCompressor(); lim.threshold.value = -2; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .001; lim.release.value = .06;
+      sal = ac.createGain(); sal.gain.value = 1.3; const fin = ac.createGain(); fin.gain.value = .96; sal.connect(comp).connect(lim).connect(fin).connect(ac.destination); }
+    if (ac.state !== 'running') ac.resume(); return ac; } catch { return null; } };
+  const voces = [];
+  /** Que no se pisen: como mucho tres cuescos a la vez; el más viejo se apaga en 60 ms. */
+  function voz(fuente, ganancia, fin) { voces.push({ fuente, ganancia, fin }); while (voces.length > 3) { const v = voces.shift(); try { v.ganancia.gain.setTargetAtTime(0, ac.currentTime, .02); v.fuente.stop(ac.currentTime + .08); } catch { } } fuente.onended = () => { const i = voces.findIndex(v => v.fuente === fuente); if (i >= 0) voces.splice(i, 1); }; }
+  // Sintetizar cuesta (100-300 ms cada uno): se preparan antes, en otro hilo, a tres intensidades y en dos versiones, y al soltar se coge
+  // el más cercano. Si aún no está, se hace en el momento.
+  const banco = {}, NIVELES = [.25, .6, .95]; let obrero = null, cola = [], ocupado = false;
+  try { obrero = new Worker(URL.createObjectURL(new Blob([`importScripts(${JSON.stringify(new URL(D.pedos, location.href).href)}); onmessage = e => { const y = Pedos.cuesco(e.data.id, e.data.n); postMessage({ ...e.data, y }, [y.buffer]); };`], { type: 'text/javascript' })));
+    obrero.onmessage = e => { const { id, n, y } = e.data; (banco[id] ??= []).push({ n, y }); ocupado = false; siguiente(); }; obrero.onerror = () => { obrero = null; }; } catch { obrero = null; }
+  function siguiente() { if (ocupado || !obrero || !cola.length) return; ocupado = true; obrero.postMessage(cola.shift()); }
+  function prepara(id, veces = 2) { if (!window.Pedos || id === 'letal' || (D.sonido[id] || 'n') === 'v' || banco[id]?.preparando) return; (banco[id] ??= []).preparando = true; for (let v = 0; v < veces; v++) for (const n of NIVELES) cola.push({ id, n }); siguiente(); }
+  function sacaDelBanco(id, nivel) { const l = banco[id]; if (!l?.length) return null; const cerca = Math.min(...l.map(x => Math.abs(x.n - nivel))), ops = l.filter(x => Math.abs(x.n - nivel) <= cerca + .01); return ops[Math.floor(Math.random() * ops.length)].y; }
+  function sintetizado(id, nivel, vol, cuando = 0) {
+    const c = ac, y = sacaDelBanco(id, nivel) || window.Pedos?.cuesco(id, nivel); if (!y) return false;
+    const b = c.createBuffer(1, y.length, Pedos.SR); b.copyToChannel(y, 0); const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.value = vol; s.connect(g).connect(sal); s.start(c.currentTime + .005 + cuando); voz(s, g); return true;
+  }
+  const carga = (id, u) => bufs[id] ??= fetch(u || CU[id].u + '&vieja=true').then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => audio() ? ac.decodeAudioData(b, ok, no) : no())).then(b => (bufs[id] = b)).catch(() => { delete bufs[id]; return null; });
   /** Un cuesco. nivel 0-1: cuanto más se ha aguantado, más grave, más fuerte y más largo. Cada vez sale un poco distinto. */
-  async function tirar(id, nivel = .5, vol = 1) {
-    const c = audio(); if (!c) return; let b = bufs[id]; if (!(b instanceof AudioBuffer)) b = await carga(id); if (!b) return;
+  async function tirar(id, nivel = .5, vol = 1, modo = D.sonido[id] || 'n') {
+    const c = audio(); if (!c) return;
+    if (modo !== 'v' && sintetizado(id, nivel, vol * (modo === 'm' ? .8 : 1)) && modo === 'n') return;
+    let b = bufs[id]; if (!(b instanceof AudioBuffer)) b = await carga(id); if (!b) return; if (modo === 'm') vol *= .6;
     const t = c.currentTime + .005, r = (1.13 - .24 * nivel) * (.93 + Math.random() * .14), g = c.createGain(); g.gain.value = vol * (.75 + .5 * nivel); g.connect(sal);
     const dur = b.duration / r, corto = nivel < .14 && b.duration > .5 ? Math.max(.3, dur * .4) : dur;
-    const s = c.createBufferSource(); s.buffer = b; s.playbackRate.setValueAtTime(r, t); if (nivel > .5) s.playbackRate.linearRampToValueAtTime(r * (.86 + Math.random() * .1), t + dur); s.connect(g); s.start(t);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * (.75 + .5 * nivel), t + .006);   // sin chasquido al empezar
+    const s = c.createBufferSource(); s.buffer = b; s.playbackRate.setValueAtTime(r, t); if (nivel > .5) s.playbackRate.linearRampToValueAtTime(r * (.86 + Math.random() * .1), t + dur); s.connect(g); s.start(t); voz(s, g);
     if (corto < dur) { g.gain.setValueAtTime(g.gain.value, t + corto - .06); g.gain.linearRampToValueAtTime(0, t + corto); s.stop(t + corto + .02); }
     if (nivel > .55 && id !== 'letal') {   // y la propina
       const n = nivel > .85 ? 2 + Math.floor(Math.random() * 2) : 1; let en = t + dur * .93;
@@ -79,7 +111,7 @@
     const b = $('dt-empezar'); if (!sala || !conectado) { b.disabled = true; b.textContent = conectado ? 'Entrando…' : 'Conectando…'; return; }
     const e = sala.escoba, hay = sala.gente.some(g => g.id === e), yo = sala.gente.find(g => g.id === YO), soy = e === YO;
     $('dt-gente').innerHTML = sala.gente.map(g => `<div class="${g.id === e ? 'esc' : ''} ${g.on ? '' : 'no'}"><img src="${cara(g.s)}" alt="">${g.id === e ? '🧹 ' : ''}${esc(g.n)}</div>`).join('') + (hay ? '' : `<div class="esc"><img src="${cara('elsa')}" alt="">🧹 Elsa<br><small>la máquina</small></div>`);
-    miCuesco = yo?.c || miCuesco; const c = CU[miCuesco]; $('dt-nom').textContent = c.n; $('dt-fra').textContent = c.f; $('dt-cuantos').textContent = `Tienes ${sala.tiene.length} de ${D.cuescos.length}. Jugando caen más.`;
+    miCuesco = yo?.c || miCuesco; prepara(miCuesco); const c = CU[miCuesco]; $('dt-nom').textContent = c.n; $('dt-fra').textContent = c.f; $('dt-cuantos').textContent = `Tienes ${sala.tiene.length} de ${D.cuescos.length}. Jugando caen más.`;
     const otros = sala.gente.filter(g => g.on && g.id !== e).length, o = [];
     if (sala.mando) o.push(`<div class="dt-fila"><button data-r="-1" aria-label="Menos">−</button><b>${sala.rivales} contra ${hay ? esc(sala.gente.find(g => g.id === e).n) : 'Elsa'}</b><button data-r="1" aria-label="Más">+</button></div>${sala.rivales > otros ? `<small>${sala.rivales - otros} ${sala.rivales - otros === 1 ? 'lo pone' : 'los pone'} la máquina</small>` : ''}`);
     if (sala.prueba && !sala.gente.some(g => g.s === 'elsa')) o.push(`<button data-e="${sala.quiero ? 0 : 1}" class="${sala.quiero ? 'si' : ''}">${sala.quiero ? '🧹 Llevas tú la escoba (cambiar)' : '🧹 Probar a llevar la escoba'}</button>`);
@@ -94,7 +126,14 @@
   $('dt-prueba').onclick = () => { tirar(miCuesco, .3 + Math.random() * .7); const b = $('dt-prueba'); b.classList.remove('suena'); void b.offsetWidth; b.classList.add('suena'); };
   $('dt-empezar').onclick = () => { audio(); despierta(); manda({ k: 'empezar' }); };
   $('dt-irse').onclick = () => { fetch('/Juegos/Detras?handler=Irse', { method: 'POST', keepalive: true, headers: { RequestVerificationToken: token } }); };
-  const todos = $('dt-todos'); if (todos) { todos.innerHTML = D.cuescos.map((c, i) => `<button type="button" data-id="${c.id}">${i + 1}. ${esc(c.n)}</button>`).join(''); todos.onclick = ev => { const b = ev.target.closest('button'); if (b) tirar(b.dataset.id, Math.random() < .5 ? .4 : .9); }; }
+  const todos = $('dt-todos');
+  if (todos) {
+    const pinta = () => { todos.innerHTML = D.cuescos.map((c, i) => `<div><b>${i + 1}. ${esc(c.n)}</b>${[['v', 'Grabación'], ['n', 'Nueva'], ['m', 'Las dos']].map(([k, t]) => `<button type="button" data-id="${c.id}" data-m="${k}" class="${D.sonido[c.id] === k ? 'si' : ''}">${D.sonido[c.id] === k ? '✓ ' : '▶ '}${t}</button>`).join('')}</div>`).join(''); };
+    pinta();
+    todos.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const { id, m } = b.dataset; tirar(id, Math.random() < .5 ? .35 : .9, 1, m);
+      if (D.sonido[id] !== m) { D.sonido[id] = m; pinta(); fetch(`/Juegos/Detras?handler=Sonido&id=${id}&modo=${m}`, { method: 'POST', headers: { RequestVerificationToken: token } }); } };
+  }
+  $('dt-nooigo').onclick = () => { $('dt-ayuda').hidden = false; sesion = false; audio(); tirar(miCuesco, .6); };
 
   // ---------- Lo que llega ----------
   let buf = [], llegada = 0, tServ = 0, desf = null, efectos = [], aprietoDesde = 0, apretando = false, fuera = false, sigo = null, demo = 0, activa = 0, ultimo = null, finalMsg = null, dado = null, repe = null;
@@ -104,9 +143,9 @@
     if (m.k === 'v') { for (const v of m.v) suceso(v); return; }
     if (m.k === 'c') { rotulo(m.t); return; }
     if (m.k === 'sala') { sala = m; partidas = m.partidas; if (m.fase === 'sala' && fase !== 'sala' && fase !== 'final') aSala(); pintaSala(); return; }
-    if (m.k === 'partida') { P = m; despierta(); finalMsg = null; repe = null; $('dt-final').hidden = true; $('dt-sala').hidden = true; $('dt-juego').hidden = false; buf = []; ultimo = null; desf = null; efectos = []; activa = 0; marcador(m.marcador); preparaMandos(); for (const c of P.corro) if (c.id === YO || !c.id && P.altavoz === YO) carga(c.c); carga('_tripa', D.tripa); if (m.fase === 'ronda') { fase = 'ronda'; $('dt-cartel').hidden = true; } medir(); return; }
+    if (m.k === 'partida') { P = m; despierta(); for (const c of m.corro) if (c.id === YO || !c.id && m.altavoz === YO) prepara(c.c, c.id === YO ? 2 : 1); finalMsg = null; repe = null; $('dt-final').hidden = true; $('dt-sala').hidden = true; $('dt-juego').hidden = false; buf = []; ultimo = null; desf = null; efectos = []; activa = 0; marcador(m.marcador); preparaMandos(); for (const c of P.corro) if (c.id === YO || !c.id && P.altavoz === YO) carga(c.c); carga('_tripa', D.tripa); if (m.fase === 'ronda') { fase = 'ronda'; $('dt-cartel').hidden = true; } medir(); return; }
     if (m.k === 'fase') { pasaFase(m); return; }
-    if (m.k === 'confisca') { const c = P?.corro[m.i]; if (!c) return; c.c = m.c; if (c.id === YO || !c.id && P.altavoz === YO) carga(m.c); if (c.id === YO) toast(`Te han confiscado «${CU[m.antes].n}». Ahora llevas «${CU[m.c].n}».`); return; }
+    if (m.k === 'confisca') { const c = P?.corro[m.i]; if (!c) return; c.c = m.c; if (c.id === YO || !c.id && P.altavoz === YO) { carga(m.c); prepara(m.c, 1); } if (c.id === YO) toast(`Te han confiscado «${CU[m.antes].n}». Ahora llevas «${CU[m.c].n}».`); return; }
     if (m.k === 'dado') { dado = m.dado; if (!$('dt-final').hidden && !repe) sacaDado(); return; }
     if (m.k === 'final') { finalMsg = m; suelta(true); fase = 'final'; if (m.repe?.e?.length > 8) verRepe(m); else pintaFinal(m); }
   }

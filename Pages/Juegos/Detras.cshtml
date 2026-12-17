@@ -14,7 +14,7 @@
                 <summary>@(Model.Abierto ? "🔓 Abierto a la familia" : "🔒 Secreto: solo lo ves tú")</summary>
                 <form method="post" asp-page-handler="Frase"><label>Frase del paquete de Elsa<input name="frase" value="@Model.Frase" maxlength="140" /></label><button>Guardar frase</button></form>
                 <form method="post" asp-page-handler="Abrir" onsubmit="return confirm(this.dataset.p)" data-p="@(Model.Abierto ? "¿Cerrar el juego? Dejarán de verlo todos menos tú." : "¿Abrir «¡Elsa, detrás!» a toda la familia? A Elsa le saldrá el regalo al entrar.")"><input type="hidden" name="si" value="@(Model.Abierto ? "false" : "true")" /><button class="@(Model.Abierto ? "" : "gordo")">@(Model.Abierto ? "Volver a cerrarlo" : "🎁 ABRIR EL JUEGO")</button></form>
-                <details><summary>🔊 Oírlos todos (apunta los que no hagan gracia)</summary><div class="dt-todos" id="dt-todos"></div></details>
+                <details><summary>🔊 Oírlos todos: grabación o sintetizador</summary><p>Cada botón suena distinto cada vez. Marca con qué se queda cada uno; se guarda al momento (también para el Salón).</p><div class="dt-todos" id="dt-todos"></div></details>
                 <p>@(Model.Abierto ? "Las partidas cuentan: desbloquean cuescos y dan la tirada del día." : "De prueba: no se guarda nada y tienes todos los cuescos.")</p>
             </details>
         }
@@ -25,6 +25,8 @@
             <p class="dt-aviso">🔊 <b>Volumen al máximo</b> y, si es un iPhone, quita el silencio de la pestañita.</p>
             <div class="dt-elige"><button type="button" id="dt-ant" aria-label="Anterior">‹</button><button type="button" id="dt-prueba" class="dt-prueba"><b id="dt-nom"></b><small id="dt-fra"></small><span>💨 Tírate uno</span></button><button type="button" id="dt-sig" aria-label="Siguiente">›</button></div>
             <p class="dt-cuantos" id="dt-cuantos"></p>
+            <button type="button" class="dt-mudo-ayuda" id="dt-nooigo">¿No has oído nada?</button>
+            <p class="dt-ayuda" id="dt-ayuda" hidden>Sube el volumen con los botones del lado. En iPhone, si sigue sin sonar, quita el modo silencio (la pestañita naranja o el botón de acción) y vuelve a tocar «Tírate uno». Si tienes auriculares Bluetooth conectados, suena ahí.</p>
         </div>
         <div class="dt-caja dt-opciones" id="dt-opciones"></div>
         <button type="button" class="dt-empezar" id="dt-empezar" disabled>Conectando…</button>
@@ -54,4 +56,4 @@
 </div>
 @Html.AntiForgeryToken()
 <script type="application/json" id="dt-datos">@Html.Raw(Model.Datos)</script>
-@section Scripts { <script src="@Model.Url("detras.js")"></script> }
+@section Scripts { <script src="@Model.Url("pedos.js")"></script><script src="@Model.Url("detras.js")"></script> }
