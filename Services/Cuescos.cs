@@ -59,6 +59,8 @@ public class Cuescos(AppDb db, IWebHostEnvironment env)
     const string ClaveAbierto = "cuescos:abierto";
     static string Clave(int u) => $"cuescos:{u}";
     static bool? abierto;   // en memoria: se pregunta en muchas páginas
+    /// <summary>Lo que se sabe ya en memoria (sin ir a la base): para lo que no puede esperar, como contar Briskas.</summary>
+    public static bool AbiertoYa => abierto == true;
     static readonly ConcurrentDictionary<int, SemaphoreSlim> turnos = new();
 
     /// <summary>Los que tiene alguien (los de salida, siempre).</summary>

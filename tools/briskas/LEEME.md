@@ -29,3 +29,7 @@ Para añadir una nueva: una entrada en `BRISKAS` (aquí) y otra en `Services/Bri
 `briskabird.png`, gorro y media croqueta en la mano. Los contornos de cada cara están en `CARAS`, en píxeles del original. Necesita
 `cabezas/{slug}.jpg` junto al HTML: las caricaturas de 864×1152 de `App_Data/pensar/originales/` (fuera del repo). La salida va en WebP a
 `Seed/pensar/img/noel-{slug}.webp`, nunca a wwwroot. Chromium, con `--allow-file-access-from-files`.
+
+## BriskaPedorra (2026-12-18)
+`B="pedorra"` con `salida()`, como las demás; usa `nube()` y el hueco `regazo` de `sentada()`. Va en WebP a `Seed/detras/pedorra.webp`
+(nunca a wwwroot: es secreta como «¡Elsa, detrás!»).

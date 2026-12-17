@@ -40,3 +40,31 @@ body { background: #1d1438; } main.contenido { padding: 0 !important; max-width:
 .dt-lista { list-style: none; padding: 0; display: grid; gap: 6px; text-align: left; } .dt-lista li { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 14px; background: #ffffff17; } .dt-lista img { width: 44px; height: 44px; border-radius: 50%; } .dt-lista b { display: block; } .dt-lista small { opacity: .85; } .dt-lista i { margin-left: auto; font-style: normal; font-weight: 900; } .dt-lista .reina { background: #ffe14d; color: #3a2200; }
 .dt-nuevos { margin-top: 14px; padding: 12px; border-radius: 18px; background: #7bd14b; color: #143000; font-weight: 800; } .dt-nuevos button { margin: 5px; padding: 9px 14px; border: 0; border-radius: 99px; background: #fff; color: #143000; font-weight: 900; }
 @media (prefers-reduced-motion: reduce) { .dt *, .dt { animation: none !important; } }
+
+/* BriskaPedorra: el momento grande del podio */
+.dt-pedorra { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: radial-gradient(circle at 50% 45%, rgba(120,200,80,.45), rgba(20,12,40,.92) 70%); animation: dt-pd-in .4s ease-out; padding: 20px; }
+.dt-pedorra-c { position: relative; max-width: 380px; text-align: center; color: #fff; }
+.dt-pedorra-c img { width: min(78vw, 330px); filter: drop-shadow(0 10px 24px rgba(0,0,0,.5)); animation: dt-pd-salto 1s cubic-bezier(.2,1.6,.4,1) both, dt-pd-meneo 2.4s 1s ease-in-out infinite; }
+.dt-pedorra-c h3 { margin: 6px 0 4px; font-size: 2rem; line-height: 1.05; color: #ffe14d; text-shadow: 0 3px 0 #5b2a00, 0 0 18px rgba(255,225,77,.6); animation: dt-pd-salto .8s .35s cubic-bezier(.2,1.6,.4,1) both; }
+.dt-pedorra-c p { margin: 0 0 14px; font-size: 1.05rem; } .dt-pedorra-c small { opacity: .7; }
+.dt-pedorra-c button { font: inherit; font-weight: 800; font-size: 1.2rem; padding: 12px 28px; border: 0; border-radius: 999px; background: #7bd14a; color: #10300a; box-shadow: 0 5px 0 #3d7a1d; }
+.dt-pedorra-c i { position: absolute; left: 50%; top: 40%; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e2fbc4, #8bd456 55%, #4f9a2c); opacity: 0; animation: dt-pd-nube 2.6s ease-out infinite; }
+.dt-pedorra-c i:nth-child(1) { --x: -150px; --y: -120px; animation-delay: 0.1s; }
+.dt-pedorra-c i:nth-child(2) { --x: 150px; --y: -110px; animation-delay: 0.3s; }
+.dt-pedorra-c i:nth-child(3) { --x: -170px; --y: 40px; animation-delay: 0.5s; }
+.dt-pedorra-c i:nth-child(4) { --x: 170px; --y: 60px; animation-delay: 0.2s; }
+.dt-pedorra-c i:nth-child(5) { --x: -90px; --y: -190px; animation-delay: 0.8s; }
+.dt-pedorra-c i:nth-child(6) { --x: 100px; --y: -200px; animation-delay: 1s; }
+.dt-pedorra-c i:nth-child(7) { --x: -200px; --y: -40px; animation-delay: 1.2s; }
+.dt-pedorra-c i:nth-child(8) { --x: 200px; --y: -30px; animation-delay: 0.7s; }
+.dt-pedorra-c i:nth-child(9) { --x: -60px; --y: 160px; animation-delay: 0.9s; }
+.dt-pedorra-c i:nth-child(10) { --x: 70px; --y: 170px; animation-delay: 1.4s; }
+.dt-pedorra-c i:nth-child(11) { --x: -130px; --y: 130px; animation-delay: 1.6s; }
+.dt-pedorra-c i:nth-child(12) { --x: 140px; --y: 120px; animation-delay: 1.8s; }
+.dt-pedorra-c i:nth-child(13) { --x: 0px; --y: -230px; animation-delay: 2s; }
+.dt-pedorra-c i:nth-child(14) { --x: 10px; --y: 200px; animation-delay: 2.2s; }
+
+@keyframes dt-pd-in { from { opacity: 0; } }
+@keyframes dt-pd-salto { from { transform: scale(.2) rotate(-20deg); opacity: 0; } }
+@keyframes dt-pd-meneo { 50% { transform: rotate(4deg) translateY(-6px); } }
+@keyframes dt-pd-nube { 0% { opacity: .9; transform: translate(-50%,-50%) scale(.3); } 100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.6); } }

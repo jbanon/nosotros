@@ -28,6 +28,7 @@ public class Detras(IServiceScopeFactory scopes, ILogger<Detras> log)
     readonly Dictionary<int, Gente> sala = [];
     string fase = "sala"; long hasta;          // sala · cuenta · ronda · entre · final
     DetrasMotor? m; Sitio[] corro = []; Sitio? escoba; int partidas; int? cedida; int rivales = 3;
+    int pedorraPara;   // quien se acaba de llevar la BriskaPedorra en esta partida (0: nadie)
     bool abierto; Task? bucle; long reloj;
     readonly List<(long T, string E)> cinta = []; List<string>? repe; double repeC = -1; long repeEn; int repeDe; double repeC2;
     readonly Dictionary<string, List<string>> bolsa = []; long narraEn; string ultimaFrase = "";
@@ -301,6 +302,7 @@ public class Detras(IServiceScopeFactory scopes, ILogger<Detras> log)
         {
             k = "final", gana = m!.RondasElsa > m.RondasRivales ? 1 : 0, marcador = new[] { m.RondasElsa, m.RondasRivales }, escoba = new { id = escoba!.Id, n = escoba.Nombre, s = escoba.Slug, escobazos = m.TotalEscobazos, racha = m.MejorRacha, titulo = tit["escoba"] },
             tabla = tabla.Select(x => new { id = x.s.Id, n = x.s.Nombre, s = x.s.Slug, p = x.r.Puntos, colados = x.r.Colados, escobazos = x.r.Escobazos, titulo = tit[x.s.Slug] }),
+            pedorra = pedorraPara == 0 ? null : new { id = pedorraPara, n = escoba.Nombre, s = escoba.Slug },
             regalos = regalos.ToDictionary(x => x.Key.ToString(), x => x.Value), repe = repe == null ? null : new { de = repeDe, e = repe.Select(x => JsonNode.Parse(x)) },
         };
     }
@@ -330,11 +332,22 @@ public class Detras(IServiceScopeFactory scopes, ILogger<Detras> log)
     /// <summary>Cuescos nuevos de cada persona (de 2 a 3 por partida), historial y tirada del día. De prueba no se guarda nada.</summary>
     async Task<Dictionary<int, List<string>>> Premiar(DetrasMotor m, List<Sitio> corro)
     {
-        var res = new Dictionary<int, List<string>>(); if (!abierto) return res;
+        var res = new Dictionary<int, List<string>>(); pedorraPara = 0;
+        var ganaEscoba = m.RondasElsa > m.RondasRivales;
+        if (!abierto) { if (escoba is { Sale: false } ep && ganaEscoba) pedorraPara = ep.Id; return res; }   // de prueba: se enseña, no se guarda
         try
         {
             using var sc = scopes.CreateScope(); var cu = sc.ServiceProvider.GetRequiredService<Cuescos>(); var cfg = sc.ServiceProvider.GetRequiredService<ConfigService>(); var marcas = sc.ServiceProvider.GetRequiredService<Marcas>();
             if (!await cu.Abierto()) return res;
+            // BriskaPedorra (Javier, 2026-12-18): para quien lleve la escoba y gane, una vez por persona. Y la primera partida de Elsa fija el día del regalo.
+            if (escoba is { Sale: false } e1)
+            {
+                if (e1.Slug == "elsa" && await cfg.Get(Regalos.ClavePrimeraElsa) == "") { await cfg.Set(Regalos.ClavePrimeraElsa, Reloj.Hoy.ToString("yyyy-MM-dd")); Regalos.PrimeraElsa(Reloj.Hoy); }
+                if (ganaEscoba && await sc.ServiceProvider.GetRequiredService<Briskas>().Desbloquear(e1.Id, Briskas.Pedorra))
+                {
+                    await cfg.Set(Briskas.ClavePedorra(e1.Id), $"escoba;{Reloj.Hoy:yyyy-MM-dd}"); pedorraPara = e1.Id;
+                }
+            }
             var mejor = m.R.Max(r => r.Puntos);
             async Task Da(int id, Historial h, IEnumerable<(bool Si, string Id)> logros, IEnumerable<string> extra)
             {

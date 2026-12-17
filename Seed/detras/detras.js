@@ -344,6 +344,13 @@
       ${t.map(x => `<li><img src="${cara(x.s)}" alt=""><div><b>${esc(x.n)}</b><small>${esc(x.titulo)} · ${x.colados} colados · ${x.escobazos} ${x.escobazos === 1 ? 'escobazo' : 'escobazos'}</small></div><i>${x.p}</i></li>`).join('')}</ul>
       ${mios.length ? `<div class="dt-nuevos">🎁 ${mios.length === 1 ? '¡Un cuesco nuevo!' : `¡${mios.length} cuescos nuevos!`}<br>${mios.map(c => `<button type="button" data-id="${c}">💨 ${esc(CU[c].n)}</button>`).join('')}<br><a href="/Juegos/Salon#cuescos" style="color:inherit">Ver la colección</a></div>` : ''}
       <button type="button" class="dt-empezar" id="dt-otra" style="width:min(62%,290px);left:62%">Otra partida</button><button type="button" class="dt-empezar" id="dt-sala2" style="width:min(26%,130px);left:17%;background:#6a5aa8;box-shadow:0 6px 0 #3b2f6b">Sala</button>`;
+    if (m.pedorra) {   // BriskaPedorra: momento grande para quien ganó con la escoba (Javier, 2026-12-18)
+      const mia = m.pedorra.id === YO, ov = document.createElement('div'); ov.className = 'dt-pedorra';
+      ov.innerHTML = `<div class="dt-pedorra-c">${'<i></i>'.repeat(14)}<img src="${D.pedorra}" alt="BriskaPedorra"><h3>${mia ? '¡BriskaPedorra es tuya!' : `¡${esc(m.pedorra.n)} se lleva la BriskaPedorra!`}</h3>
+        <p>${mia ? 'Ganada a escobazos 🧹 Ya está en tu colección de Briskas.' : 'Ganada a escobazos 🧹 Coge tú la escoba y gana, que también hay una para ti.'}${m.prueba || sala?.prueba ? '<br><small>(De prueba: no se guarda)</small>' : ''}</p><button type="button">¡Toma ya!</button></div>`;
+      f.appendChild(ov); ov.onclick = ev => { if (ev.target.closest('button') || ev.target === ov) ov.remove(); ev.stopPropagation(); };
+      setTimeout(() => tirar(D.reales?.includes('trompetilla') ? 'trompetilla' : 'clasico', .95), 500);
+    }
     f.hidden = false; $('dt-juego').hidden = true; f.scrollTop = 0; f.onclick = ev => { const b = ev.target.closest('[data-id]'); if (b) tirar(b.dataset.id, .7); }; $('dt-otra').onclick = () => { audio(); manda({ k: 'empezar' }); }; $('dt-sala2').onclick = () => { aSala(); sacaDado(); }; pintaSala(); sacaDado();
   }
   function sacaDado() { if (dado && window.dadoBriska) { const d = dado; dado = null; setTimeout(() => P && fase !== 'final' ? (dado = d) : window.dadoBriska(d), 8000); } }

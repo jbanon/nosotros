@@ -12,7 +12,7 @@ namespace Love.Pages.Juegos;
 
 /// <summary>Récords de la casa: clasificación de cada juego, marcadores de los duelos, medallero (🥇3 🥈2 🥉1, 👑2 por
 /// ir ganando un duelo), Briskas de cada uno y curiosidades. Aquí también apuntan sus partidas los juegos del móvil.</summary>
-public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
+public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas, Cuescos cuescos) : PageModel
 {
     int Yo => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
     public int YoId => Yo;
@@ -34,7 +34,8 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
     /// <summary>La Gran Fiesta de Briska: galas jugadas y ganadas por cada uno.</summary>
     public List<FilaFiesta> Fiestas { get; set; } = new();
     public int TotalGalas { get; set; }
-    public int TotalBriskas => Briskas.Total;
+    public int TotalBriskas => Briskas.Fundadoras.Length + Briskas.Todas.Length + Briskas.Especiales.Count(b => Briskas.Visible(b, verPedorra));
+    bool verPedorra;
 
     public static string Valor(string formato, int v) => formato switch
     {
@@ -100,12 +101,13 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas) : PageModel
 
         string NombreJuego(string k) => Marcas.Buscar(k)?.Nombre ?? Marcas.Duelos.FirstOrDefault(d => d.Id == k)?.Nombre ?? k;
         int tiradasCasa = 0, seisesCasa = 0;
+        verPedorra = await cuescos.Puede(User);   // la BriskaPedorra es secreta como «¡Elsa, detrás!»
         foreach (var (u, p) in todos)
         {
             var fi = await marcas.FichaDe(u);
             var da = await marcas.DadosDe(u);
             var mias = await briskas.Desbloqueadas(u);
-            var gal = Briskas.Fundadoras.Concat(Briskas.Todas.Concat(Briskas.Especiales).Where(b => mias.Contains(b.Id)))
+            var gal = Briskas.Fundadoras.Concat(Briskas.Todas.Concat(Briskas.Especiales).Where(b => mias.Contains(b.Id) && Briskas.Visible(b, verPedorra)))
                 .Select(b => briskas.De(b, Love.Services.Marrones.SlugDe(roles[u]))).Select(b => (b.Nombre, briskas.Imagen(b))).ToList();
             var n = jugadas[u].Values.Sum();
             tiradasCasa += da.T; seisesCasa += da.S;

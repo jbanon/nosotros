@@ -7,7 +7,7 @@ namespace Love.Services;
 /// y a cada uno le sale una vez el aviso del regalo al entrar en la app (durante dos semanas). Se apunta en
 /// Config["regalo:bripulgosa:{id}"]; los ya vistos se recuerdan en memoria para no ir a la base en cada página.
 /// </summary>
-public class Regalos(ConfigService cfg, Briskas briskas, Marcas marcas)
+public class Regalos(ConfigService cfg, Briskas briskas, Marcas marcas, Cuescos cuescos)
 {
     // ---------- Briskas de regalo para toda la casa ----------
     /// <summary>
@@ -21,20 +21,37 @@ public class Regalos(ConfigService cfg, Briskas briskas, Marcas marcas)
         new("noel", new(2026, 12, 14), new(2027, 1, 6), "noel", "🎁 Para toda la casa", "Han dejado un paquete con tu nombre",
             "Huele a croqueta. Alguien lo ha abierto un poquito por una esquina, y Briska mira para otro lado.",
             "¡Regalo para toda la casa! Cada uno tiene su Briska Noel"),
+        // BriskaPedorra (Javier, 2026-12-18): el día después de la primera partida de Elsa en «¡Elsa, detrás!», para quien aún no la tenga.
+        // «Desde» de verdad sale de Config[ClavePrimeraElsa] (ver DesdeDe); el de aquí no se usa.
+        new(Briskas.Pedorra, DateOnly.MaxValue, new(2027, 1, 6), Briskas.Pedorra, "🎁 Para toda la casa", "Ha llegado un paquete… sospechoso",
+            "Huele raro. Muy raro. Dentro hay una Briska con aureola que jura que ella no ha sido.",
+            "¡Regalo para toda la casa! La BriskaPedorra"),
     ];
+    /// <summary>Día (Madrid) de la primera partida de Elsa con la escoba: «yyyy-MM-dd». Lo apunta <see cref="Detras"/>.</summary>
+    public const string ClavePrimeraElsa = "cuescos:primera-elsa";
+    static string? primeraElsa;   // en memoria; "" = aún no ha jugado
+    public static void PrimeraElsa(DateOnly d) => primeraElsa = d.ToString("yyyy-MM-dd");
+    async Task<DateOnly> DesdeDe(Regalo r)
+    {
+        if (r.Id != Briskas.Pedorra) return r.Desde;
+        if (!await cuescos.Abierto()) return DateOnly.MaxValue;
+        primeraElsa ??= await cfg.Get(ClavePrimeraElsa);
+        return DateOnly.TryParse(primeraElsa, out var d) ? d.AddDays(1) : DateOnly.MaxValue;
+    }
     public static bool EsDeRegalo(string briska) => Lista.Any(r => r.Briska == briska);
 
     static readonly ConcurrentDictionary<(string, int), bool> hechos = new();
     static readonly SemaphoreSlim turno = new(1, 1);
     static string Clave(Regalo r, int u) => $"regalo:{r.Id}:{u}";
-    static bool Vigente(Regalo r) => Reloj.Hoy >= r.Desde && Reloj.Hoy <= r.Hasta;
+    async Task<bool> Vigente(Regalo r) => Reloj.Hoy >= await DesdeDe(r) && Reloj.Hoy <= r.Hasta;
 
     /// <summary>El primer regalo que le falta por abrir (si hoy no ha dicho ya «Luego»), o null.</summary>
     public async Task<Regalo?> PorAbrir(int u)
     {
-        foreach (var r in Lista.Where(Vigente))
+        foreach (var r in Lista)
         {
-            if (hechos.ContainsKey((r.Id, u))) continue;
+            if (hechos.ContainsKey((r.Id, u)) || !await Vigente(r)) continue;
+            if (r.Id == Briskas.Pedorra && (await briskas.Desbloqueadas(u)).Contains(r.Briska)) { hechos[(r.Id, u)] = true; continue; }   // ya la ganó con la escoba
             var v = await cfg.Get(Clave(r, u));
             if (v == "") return r;
             if (!v.StartsWith("luego:")) { hechos[(r.Id, u)] = true; continue; }
@@ -64,12 +81,12 @@ public class Regalos(ConfigService cfg, Briskas briskas, Marcas marcas)
         {
             if (Lista.FirstOrDefault(x => x.Id == id) is not { } r) return null;
             var ya = await briskas.Desbloqueadas(u);
-            if (!Vigente(r) && !ya.Contains(r.Briska)) return null;
-            await briskas.Desbloquear(u, r.Briska);
+            if (!await Vigente(r) && !ya.Contains(r.Briska)) return null;
+            if (await briskas.Desbloquear(u, r.Briska) && r.Id == Briskas.Pedorra) await cfg.Set(Briskas.ClavePedorra(u), $"regalo;{Reloj.Hoy:yyyy-MM-dd}");
             var v = await cfg.Get(Clave(r, u));
             if (v == "" || v.StartsWith("luego:")) await cfg.Set(Clave(r, u), Reloj.Ahora.ToString("yyyy-MM-dd HH:mm"));
             hechos[(r.Id, u)] = true;
-            if (await cfg.Get($"regalo:{r.Id}:noticia") == "")
+            if (r.Id != Briskas.Pedorra && await cfg.Get($"regalo:{r.Id}:noticia") == "")   // la de la Pedorra no: los invitados ven las noticias
             {
                 await cfg.Set($"regalo:{r.Id}:noticia", Reloj.Ahora.ToString("yyyy-MM-dd HH:mm"));
                 await marcas.Anunciar(u, "briska:" + r.Briska, 0);

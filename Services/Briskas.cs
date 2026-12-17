@@ -48,10 +48,18 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("socorrista", "Briska Socorrista", "Vigila la piscina con el flotador al hombro… y el bocadillo de quien se baña. Se gana terminando un puzzle 🧩", false, "/img/briska/premios/socorrista.webp", "Se gana terminando un puzzle 🧩"),
         // Regalo para toda la casa (2026-12-14, ver Regalos.Lista): la misma para todos, pero cada uno con su cara (ver De)
         new("noel", "Briska Noel", FraseNoel, Como: "Es un regalo: te espera al entrar en la app 🎁"),
+        // Premio de «¡Elsa, detrás!» (Javier, 2026-12-18): secreta como el juego (ver Visible). Imagen en Seed/detras, servida solo a quien puede verlo.
+        new(Pedorra, "BriskaPedorra", "Ella no ha sido. Lo jura con aureola y todo. La nube verde que la sigue a todas partes opina otra cosa.",
+            Img: "/Juegos/Detras?handler=Fichero&f=pedorra.webp&v=1", Como: "Se gana llevando la escoba en «¡Elsa, detrás!» y ganando la partida 🧹"),
     ];
+    public const string Pedorra = "pedorra";
+    /// <summary>La BriskaPedorra no existe para nadie hasta que Javi abra «¡Elsa, detrás!» (ni para los invitados, nunca).</summary>
+    public static bool Visible(Briska b, bool puedeCuescos) => b.Id != Pedorra || puedeCuescos;
+    /// <summary>Cómo la consiguió: «escoba» (ganando con la escoba) o «regalo», y cuándo. Config["briskas:pedorra:{id}"] = «escoba;2026-12-18».</summary>
+    public static string ClavePedorra(int u) => $"briskas:pedorra:{u}";
 
     /// <summary>Cuántas hay en el salón, contándolas todas.</summary>
-    public static int Total => Fundadoras.Length + Todas.Length + Especiales.Length;
+    public static int Total => Fundadoras.Length + Todas.Length + Especiales.Length - (Cuescos.AbiertoYa ? 0 : 1);
 
     const string FraseNoel = "Reparte regalos en una noche. Las croquetas, en cambio, no han llegado a ninguna casa.";
     static readonly Dictionary<string, (string Nombre, string Frase)> Noel = new()

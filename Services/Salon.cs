@@ -43,7 +43,7 @@ public class Salon(AppDb db, Briskas briskas, Marcas marcas, Marrones marrones, 
     /// <summary>Las salas de alguien tal como las ve quien mira.</summary>
     public async Task<List<Sala>> De(ClaimsPrincipal mira, Dueno d)
     {
-        var salas = new List<Sala> { await SalaBriskas(d) };
+        var salas = new List<Sala> { await SalaBriskas(d, await cuescos.Puede(mira)) };
         if (d.Slug != null && await cuescos.Puede(mira)) salas.Add(await SalaCuescos(d));   // secreto hasta que Javi lo abra
         if (await marrones.Puede(mira) && d.Slug != null) salas.Add(await SalaMarrones(mira, d));
         salas.Add(await SalaPuzzles(mira, d));
@@ -52,18 +52,20 @@ public class Salon(AppDb db, Briskas briskas, Marcas marcas, Marrones marrones, 
         return salas;
     }
 
-    async Task<Sala> SalaBriskas(Dueno d)
+    async Task<Sala> SalaBriskas(Dueno d, bool pedorra)
     {
         var mias = await briskas.Desbloqueadas(d.Id);
+        var como = mias.Contains(Briskas.Pedorra) ? (await db.Configs.FindAsync(Briskas.ClavePedorra(d.Id)))?.Valor ?? "" : "";
         Pieza P(Briskas.Briska b0, string pista)
         {
             var b = briskas.De(b0, d.Slug);
             var img = briskas.Imagen(b);
             var mia = b.Fundadora || mias.Contains(b.Id);
-            return new(b.Nombre, mia && img == null ? "Javi la está dibujando… 🎨" : b.Frase, img, "🐾", mia, b.Como ?? pista, Estrella: b.Fundadora);
+            return new(b.Nombre, mia && img == null ? "Javi la está dibujando… 🎨" : b.Frase, img, "🐾", mia, b.Como ?? pista, Estrella: b.Fundadora,
+                Dato: b.Id == Briskas.Pedorra && mia ? como.StartsWith("escoba") ? "🧹 Ganada a escobazos" : "🎁 Regalada" : null);
         }
         var l = Briskas.Fundadoras.Concat(Briskas.Todas).Select(b => P(b, "Sale con un 6 en el dado. Cada juego te da una tirada al día si cumples su reto 🎲"))
-            .Concat(Briskas.Especiales.Select(b => P(b, "Es especial: no sale con el dado"))).ToList();
+            .Concat(Briskas.Especiales.Where(b => Briskas.Visible(b, pedorra)).Select(b => P(b, "Es especial: no sale con el dado"))).ToList();
         return new("briskas", "Las Briskas", "🐾", "Todas son Briska. Ella lo niega.", "/Juegos/Records#dado", "Cómo se tira el dado", l);
     }
 

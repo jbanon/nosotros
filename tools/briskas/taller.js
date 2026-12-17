@@ -106,6 +106,7 @@ const sentada = (color, o = {}) => {
     (o.vientre || '') +
     muslo(138, -1) + muslo(282, 1) +
     (o.pies || (patita(114, 442, 26, 0, o.colorPies || color) + patita(306, 442, 26, 0, o.colorPies || color))) +
+    (o.regazo || '') +
     miembro([[150, 300], [142, 346], [150, 392]], 38, 30, color, { lado: 1 }) + miembro([[270, 300], [278, 346], [270, 392]], 38, 30, color, { lado: 1 }) +
     (o.manos || (patita(150, 404, 22, 0, o.colorManos || color) + patita(270, 404, 22, 0, o.colorManos || color)));
 };
@@ -146,6 +147,13 @@ const GORRO_NOEL = `
       ${forma('M240,-82 C190,-96 122,-86 84,-44 C64,-20 52,8 48,34 C60,44 74,42 82,32 C92,0 118,-26 160,-34 C196,-40 216,-58 240,-82 Z', '#d92636', { sombra: 'M60,50 C70,0 110,-40 170,-46 L230,-60 L230,-20 L100,20 L80,60 Z', opSombra: .24, luz: 'M188,-80 C146,-80 110,-62 90,-34', anchoLuz: 8, opLuz: .42 })}
       ${borrego([[60, 50], [66, 54]], 21, 2)}
       ${borrego([[122, 40], [170, 20], [226, 12], [282, 14], [330, 30]], 19, 10)}`;
+
+// Nube de pedo: bolas verdes con contorno, sombra abajo y brillo arriba (como borrego())
+const nube = (B, color = '#9be15d') => {
+  const bolas = (dx, dy, k) => B.map(([x, y, r]) => `<circle cx="${f1(x + dx * r)}" cy="${f1(y + dy * r)}" r="${f1(r * k)}"/>`).join('');
+  const id = uid('n');
+  return `<g ${L8} fill="#151515">${bolas(0, 0, 1)}</g><g fill="#5fae3a">${bolas(0, 0, 1)}</g><clipPath id="${id}">${bolas(0, 0, 1)}</clipPath><g clip-path="url(#${id})"><g fill="${color}">${bolas(.12, -.16, .9)}</g><g fill="#e2fbc4" opacity=".7">${bolas(.3, -.42, .38)}</g></g>`;
+};
 
 const BRISKAS = {
   cachas: {
@@ -576,6 +584,39 @@ const BRISKAS = {
       ${miembro([[196, 24], [180, -10], [150, -30]], 9, 6, '#c2410c', { borde: L4 })} ${miembro([[236, 22], [254, -12], [288, -28]], 9, 6, '#c2410c', { borde: L4 })}
       <circle cx="148" cy="-32" r="10" fill="#c2410c" ${L4}/><circle cx="290" cy="-30" r="10" fill="#c2410c" ${L4}/>
       <circle cx="145" cy="-35" r="3.5" fill="#fff" opacity=".7"/><circle cx="287" cy="-33" r="3.5" fill="#fff" opacity=".7"/>`,
+  },
+  // Premio de «¡Elsa, detrás!» (Javier, 2026-12-18): se gana siendo la escoba y ganando. Cara de no haber sido ella: aureola, silbidito,
+  // la escoba en el regazo… y detrás, la nube verde, que la cola, hecha hélice, reparte por el salón.
+  pedorra: {
+    color: PIEL,
+    arriba: 40,
+    detras: `
+      ${nube([[62, 424, 36], [104, 446, 28], [40, 446, 24], [46, 384, 30], [84, 370, 30], [120, 400, 28], [56, 336, 26], [92, 318, 20], [36, 306, 18]])}
+      ${nube([[56, 270, 16], [74, 258, 12], [42, 254, 10]])}${nube([[80, 216, 10], [92, 206, 8]])}
+      <g fill="none" stroke-linecap="round">${[[24, 352], [118, 300], [24, 260]].map(([x, y]) => `<path d="M${x},${y} c-8,-10 8,-16 0,-26 c-8,-10 8,-16 0,-26" stroke="#151515" stroke-width="8"/><path d="M${x},${y} c-8,-10 8,-16 0,-26 c-8,-10 8,-16 0,-26" stroke="#9be15d" stroke-width="4"/>`).join('')}</g>
+      <!-- mosca que no se acerca más -->
+      <g transform="translate(30,196) rotate(-12)"><ellipse cx="-6" cy="-9" rx="8" ry="5" fill="#e0f2fe" opacity=".85" stroke="#151515" stroke-width="2" transform="rotate(-30 -6 -9)"/><ellipse cx="6" cy="-9" rx="8" ry="5" fill="#e0f2fe" opacity=".85" stroke="#151515" stroke-width="2" transform="rotate(30 6 -9)"/><ellipse cx="0" cy="0" rx="7" ry="6" fill="#1f2937" stroke="#151515" stroke-width="2"/><circle cx="3" cy="-1" r="2" fill="#ef4444"/><path d="M-14,8 l-10,4 M-12,14 l-8,8" stroke="#151515" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/></g>
+      ${sentada(PIEL, {
+        barriga: '#55555e', cola: `${miembro([[290, 400], [336, 380], [352, 330], [356, 296]], 32, 18, PIEL)}
+          <!-- la hélice -->
+          <g transform="translate(352,288) scale(1.3)">
+            <path d="M-34,-6 A36,36 0 0 1 10,-36 M34,8 A36,36 0 0 1 -8,36" fill="none" stroke="#151515" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 6" opacity=".55"/>
+            ${[0, 120, 240].map(a => `<g transform="rotate(${a - 20})">${forma('M0,-4 C10,-10 26,-9 30,-2 C32,3 22,6 0,4 Z', '#3d3d42', { luz: 'M8,-6 C16,-8 22,-7 26,-4', anchoLuz: 3, colorLuz: '#9a9aa8', opLuz: .8, borde: L4 })}</g>`).join('')}
+            <circle r="7" fill="#f59e0b" ${L4}/><circle cx="-2" cy="-2" r="2.4" fill="#fde68a"/></g>`,
+        regazo: `
+          ${nube([[84, 446, 22], [112, 452, 16]])}
+          <!-- la escoba, en el regazo, como quien no quiere la cosa -->
+          <g transform="rotate(-5 214 402)">
+            ${forma('M44,396 L318,396 L318,408 L44,408 C38,408 36,396 44,396 Z', '#b7793f', { sombra: 'M30,403 L330,403 L330,420 L30,420 Z', opSombra: .25, luz: 'M60,399 L300,399', anchoLuz: 3, opLuz: .55, borde: L4 })}
+            ${forma('M316,386 L334,384 C348,380 366,366 384,360 L386,446 C366,438 350,426 334,420 L316,418 Z', '#f2c66d', { sombra: 'M300,410 L400,404 L400,460 L300,460 Z', opSombra: .22, luz: 'M340,388 C356,380 370,372 384,366', anchoLuz: 4,
+              dentro: '<path d="M338,392 L382,374 M338,400 L384,392 M338,408 L384,410 M338,414 L384,428 M336,404 L360,404" stroke="#b8862f" stroke-width="2.5" stroke-linecap="round"/>' })}
+            ${forma('M312,382 h22 v40 h-22 Z', '#dc2626', { sombra: 'M300,404 L340,404 L340,430 L300,430 Z', luz: 'M316,388 v26', anchoLuz: 3, borde: L4 })}</g>`,
+      })}`,
+    delante: `
+      <!-- aureola: ella no ha sido -->
+      <g transform="rotate(-6 214 -4)"><ellipse cx="214" cy="-4" rx="78" ry="17" fill="none" stroke="#151515" stroke-width="16"/><ellipse cx="214" cy="-4" rx="78" ry="17" fill="none" stroke="url(#oro)" stroke-width="10"/><path d="M168,-17 C196,-22 236,-22 262,-16" fill="none" stroke="#fff7d6" stroke-width="3" stroke-linecap="round" opacity=".9"/></g>
+      <!-- silbando, como si nada -->
+      ${[[384, 170, .9, 12], [404, 128, 1.05, -8]].map(([x, y, k, r]) => `<g transform="translate(${x},${y}) rotate(${r}) scale(${k})"><path d="M6,-22 L6,4 M6,-22 C14,-20 20,-14 20,-8" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round"/><path d="M6,-22 L6,4 M6,-22 C14,-20 20,-14 20,-8" fill="none" stroke="#7dd3fc" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="0" cy="5" rx="8" ry="6" fill="#7dd3fc" ${L4} transform="rotate(-20 0 5)"/></g>`).join('')}`,
   },
   bailarina: {
     color: `${PIEL}`,

@@ -553,6 +553,11 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - **Pedos reales** (Javier, 2026-12-17: los sintetizados «no son muy buenos»): 14 cuescos tienen versión «Real» (`r-{id}.mp3`, de
   Mixkit y SoundBible, licencia libre sin atribución obligatoria; detalle en `Seed/cuescos/LICENCIAS.md`), y es la que suena por defecto.
   Javi puede cambiarla en su panel. Pixabay veta a ClaudeBot; los de SoundBible con CC BY no se usaron.
+- **BriskaPedorra** (Javier, 2026-12-18): Briska con aureola, escoba en el regazo, nube verde y la cola como hélice (`tools/briskas/taller.js`,
+  `pedorra`; imagen en `Seed/detras/pedorra.webp`, servida solo a quien puede ver el juego). Se gana **llevando la escoba y ganando** la
+  partida (como rival, no), una vez por persona; podio con «¡BriskaPedorra es tuya!». El día siguiente (Madrid) a la **primera partida de
+  Elsa** (`cuescos:primera-elsa`) sale de regalo para quien aún no la tenga, hasta el 6-1-2027. En el Salón: «Ganada a escobazos» o
+  «Regalada» (`briskas:pedorra:{id}`). Secreta como el juego: ni Salón, ni récords, ni total, ni noticias hasta que Javi lo abra.
 
 ## Briska Noel y los regalos para toda la casa (Javier, 2026-12-14)
 - Una Briska especial de regalo (`noel`), la misma para todos pero **cada uno con su cara**: «Briska {nombre} Noel», con su frase. Cuenta
