@@ -11,8 +11,8 @@
   const AJ = {
     vidas: 3,                // veces que te pueden pillar; sin vidas, vuelta a empezar
     velJug: 1.1,             // el carrito va siempre un 10% más rápido que los perseguidores
-    velPers: 3.7,            // velocidad de los perseguidores al empezar
-    velPersSube: 0.19,       // fracción que suben los perseguidores al acabar la compra (lineal con lo comido)
+    velPers: 2.9,            // velocidad de los perseguidores al empezar (antes 3.7; Javier, 2026-12-18: iban muy rápido)
+    velPersSube: 0.12,       // fracción que suben los perseguidores al acabar la compra (lineal con lo comido)
     velTunel: 0.6,           // los perseguidores van más lentos por el túnel (fuera del laberinto)
     salidas: [600, 3500],   // ms tras el primer deslizamiento en que sale cada perseguidor del almacén
     salidasTrasVida: [600, 2400],   // ms tras perder una vida
