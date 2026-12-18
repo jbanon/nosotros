@@ -2,7 +2,7 @@ namespace Love.Services;
 
 /// <summary>
 /// Las reglas de «¡Elsa, detrás!», sin red ni base de datos (así se pueden simular miles de partidas: tools/detras).
-/// Los demás están en el borde de un campo ovalado (1 de ancho y <see cref="Alto"/> de largo) y Elsa, dentro. Su escoba llega a <see cref="Alcance"/>:
+/// Los demás están en el borde de un campo ovalado (<see cref="Ancho"/> de ancho y <see cref="Alto"/> de largo, de radio) y Elsa, dentro. Su escoba llega a <see cref="Alcance"/>:
 /// desde el centro, justa a los más cercanos (los de los lados); a los demás tiene que ir corriendo, y desde allí no llega a los de enfrente.
 /// El golpe tarda según la distancia.
 /// Todos los tiempos, en milisegundos de partida. Las decisiones son del servidor; los móviles solo avisan y pintan.
@@ -10,19 +10,19 @@ namespace Love.Services;
 public class DetrasMotor
 {
     // ---------- Ajustes ----------
-    public const double Alcance = 1.12, Alto = 1.5, Margen = .72, Velocidad = 1.3;
+    public const double Ancho = 1.2, Alto = 2.2, Alcance = 1.34, Margen = .72, Velocidad = .5;
     public const int Ronda = 60_000, Rondas = 3, Carga = 3000, Vuelo = 1500, Fuera = 2300, Verde = 3200, Culpa = 480, Amago = 1000, Atasco = 1000, Corto = 420,
         Recobra = 380, VentanaSincro = 400, SorpresaEn = 20_000, SorpresaDura = 20_000, Aviso = 2200, RachaLentejada = 7, Compensa = 300;
     /// <summary>Lo que aguanta la pinza por cada rival; se ajusta un poco entre rondas para que todas tengan emoción.</summary>
     public static double Aguante(int rivales) => rivales switch { 1 => A[0], 2 => A[1], 3 => A[2], 4 => A[3], 5 => A[4], _ => A[5] };
-    public static double[] A = [0.5, 3.2, 6.2, 11.8, 18.5, 26.2];
+    public static double[] A = [3.2, 3.3, 17.9, 28.2, 37.8, 46.4];
 
     public enum E { Quieto, Aprieta, Amago, Volando, Verde, Lentejas }
     public enum Sorpresa { Ninguna, Fabada, Luz, Ventilador }
 
     public class Rival
     {
-        public int N; public double Ang; public double X => Math.Sin(Ang); public double Y => Math.Cos(Ang) * Alto;
+        public int N; public double Ang; public double X => Math.Sin(Ang) * Ancho; public double Y => Math.Cos(Ang) * Alto;
         public E Estado; public long Desde; public double C; public bool Letal, Bot;
         public long FueAprieta = -9999;                    // última vez que estaba apretando (para compensar el retardo)
         public long PensarEn; public double Meta; public bool Artista;   // bots
@@ -109,7 +109,7 @@ public class DetrasMotor
     public void Mover(double x, double y)
     {
         if (double.IsNaN(x) || double.IsNaN(y)) return;
-        var m = Math.Sqrt(x * x + y * y / (Alto * Alto));
+        var m = Math.Sqrt(x * x / (Ancho * Ancho) + y * y / (Alto * Alto));
         if (m > Margen) { x *= Margen / m; y *= Margen / m; }
         MX = x; MY = y;
     }

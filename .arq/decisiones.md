@@ -553,6 +553,10 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - **Pedos reales** (Javier, 2026-12-17: los sintetizados «no son muy buenos»): 14 cuescos tienen versión «Real» (`r-{id}.mp3`, de
   Mixkit y SoundBible, licencia libre sin atribución obligatoria; detalle en `Seed/cuescos/LICENCIAS.md`), y es la que suena por defecto.
   Javi puede cambiarla en su panel. Pixabay veta a ClaudeBot; los de SoundBible con CC BY no se usaron.
+- **Campo grande en «¡Elsa, detrás!»** (Javier, 2026-12-18): el campo mide 1,2 × 2,2 de radio y Elsa corre a 0,5/s: a los de las puntas tarda
+  ~2–2,5 s (carrera + escobazo) y a los de los lados ~1 s. El alcance (1,34) sigue llegando justo a los de los lados desde el centro. La
+  cámara de los rivales se inclina hasta 45° menos si así el campo se ve mayor (siempre te ves en la mitad de abajo). Pinza reequilibrada
+  con `tools/detras` (`ajusta 58`): Elsa gana 55–59 % de 2 a 6 rivales.
 - **BriskaPedorra** (Javier, 2026-12-18): Briska con aureola, escoba en el regazo, nube verde y la cola como hélice (`tools/briskas/taller.js`,
   `pedorra`; imagen en `Seed/detras/pedorra.webp`, servida solo a quien puede ver el juego). Se gana **llevando la escoba y ganando** la
   partida (como rival, no), una vez por persona; podio con «¡BriskaPedorra es tuya!». El día siguiente (Madrid) a la **primera partida de

@@ -172,7 +172,7 @@ public class Detras(IServiceScopeFactory scopes, ILogger<Detras> log)
     object Partida() => new
     {
         k = "partida", prueba = !abierto, escoba = new { id = escoba!.Id, n = escoba.Nombre, s = escoba.Slug }, fase, ronda = m!.NumRonda, marcador = new[] { m.RondasElsa, m.RondasRivales },
-        alcance = DetrasMotor.Alcance, margen = DetrasMotor.Margen, vuelo = DetrasMotor.Vuelo, alto = DetrasMotor.Alto, vel = DetrasMotor.Velocidad, carga = DetrasMotor.Carga,
+        alcance = DetrasMotor.Alcance, margen = DetrasMotor.Margen, vuelo = DetrasMotor.Vuelo, ancho = DetrasMotor.Ancho, alto = DetrasMotor.Alto, vel = DetrasMotor.Velocidad, carga = DetrasMotor.Carga,
         corro = corro.Select((s, i) => new { id = s.Id, n = s.Nombre, s = s.Slug, c = s.Cuesco, a = Math.Round(m.R[i].Ang, 4) }),
         // los de la máquina suenan en un solo móvil
         altavoz = corro.Concat([escoba]).FirstOrDefault(s => !s.Sale)?.Id ?? 0,

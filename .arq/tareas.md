@@ -81,7 +81,8 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
-| 2026-12-18 | ¡Elsa, detrás!: BriskaPedorra (dibujo propio; se gana con la escoba ganando la partida, una vez; regalo al día siguiente de la primera partida de Elsa, hasta el 6-1; secreta hasta abrir) | (este) |
+| 2026-12-18 | ¡Elsa, detrás!: BriskaPedorra (dibujo propio; se gana con la escoba ganando la partida, una vez; regalo al día siguiente de la primera partida de Elsa, hasta el 6-1; secreta hasta abrir) | 8731c6d |
+| 2026-12-18 | ¡Elsa, detrás!: campo grande (1,2 × 2,2), Elsa más lenta (0,5), cámara que inclina menos a los de los lados; pinza reequilibrada (55–59 %) | (este) |
 | 2026-12-17 | ¡Elsa, detrás!: 14 pedos reales (Mixkit y SoundBible, normalizados a ~-11 LUFS), opción «Real» por defecto en el panel de Javi | 59ee9bc |
 | 2026-12-15 | Vale del día 15: «fideos y gambas en Asian Food Health» (arreglo único `migr:dia15-asian`, sin tocar juego, avance ni canje), dibujo propio en el juego, la casilla y un aviso a pantalla completa para Raquel mientras esté ganado y sin canjear («recuérdamelo» hasta el día siguiente). Javi puede marcarlo canjeado en Admin › Adviento | — |
 | 2026-12-14 | Salón de la Fama: sala de Cuescos (SECRETA hasta que Javier abra el juego): se tocan y suenan, se solapan, aviso si los juegos están en silencio y órgano con «Navidad, Navidad» guiada. CSS y JS dentro de `_SalonCuescos.cshtml`, nunca en wwwroot | — |

@@ -1,8 +1,9 @@
 using Love.Services;
 // Simulador de «¡Elsa, detrás!»: cuántas partidas gana Elsa según los rivales. dotnet run -c Release
-// con «ajusta», busca el aguante de la pinza que da un 60 %
+// con «ajusta [meta]», busca el aguante de la pinza que da ese % (58 si no se dice)
 double Gana(int n, int N) { var g = 0; for (var s = 0; s < N; s++) { var m = new DetrasMotor(n, s * 37 + n) { ElsaBot = true }; foreach (var r in m.R) r.Bot = true; for (var k = 0; k < 3; k++) { m.EmpezarRonda(); while (m.EnJuego) m.Paso(50); m.Eventos.Clear(); } if (m.RondasElsa > m.RondasRivales) g++; } return 100.0 * g / N; }
-if (args.Contains("ajusta")) for (var n = 1; n <= 6; n++) { double a = .3, b = 40; for (var i = 0; i < 12; i++) { DetrasMotor.A[n - 1] = (a + b) / 2; if (Gana(n, 500) < 60) a = DetrasMotor.A[n - 1]; else b = DetrasMotor.A[n - 1]; } }
+var meta = args.Length > 1 && args[0] == "ajusta" ? double.Parse(args[1], System.Globalization.CultureInfo.InvariantCulture) : 58;
+if (args.Contains("ajusta")) for (var n = 1; n <= 6; n++) { double a = .3, b = 120; for (var i = 0; i < 12; i++) { DetrasMotor.A[n - 1] = (a + b) / 2; if (Gana(n, 500) < meta) a = DetrasMotor.A[n - 1]; else b = DetrasMotor.A[n - 1]; } }
 for (var n = 1; n <= 6; n++)
 {
     int gana = 0, rondas = 0, N = 1500; double esc = 0, col = 0, ata = 0, sin = 0, pic = 0, lent = 0, escapes = 0, dur = 0, dev = 0;
