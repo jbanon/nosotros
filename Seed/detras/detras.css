@@ -68,3 +68,6 @@ body { background: #1d1438; } main.contenido { padding: 0 !important; max-width:
 @keyframes dt-pd-salto { from { transform: scale(.2) rotate(-20deg); opacity: 0; } }
 @keyframes dt-pd-meneo { 50% { transform: rotate(4deg) translateY(-6px); } }
 @keyframes dt-pd-nube { 0% { opacity: .9; transform: translate(-50%,-50%) scale(.3); } 100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.6); } }
+.dt-mio { position: absolute; left: 6px; bottom: max(14px, env(safe-area-inset-bottom)); width: calc(50% - min(22vw, 12vh, 95px) - 14px); max-width: 130px; display: grid; gap: 3px; justify-items: center; text-align: center; padding: 6px 4px; border-radius: 14px; background: #1b103099; font-weight: 800; line-height: 1.1; z-index: 3; }
+.dt-mio > small { font-size: .7rem; opacity: .8; } .dt-mio > b { font-size: .85rem; } .dt-mio > b.no { text-decoration: line-through; opacity: .6; }
+.dt-mio > div { display: flex; gap: 6px; } .dt-mio button { width: 40px; height: 36px; border: 0; border-radius: 12px; background: #ffffff2e; color: #fff; font-size: 1.05rem; touch-action: manipulation; } .dt-mio button:active { background: #ffe14d; color: #2a1240; }

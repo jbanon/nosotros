@@ -553,6 +553,10 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - **Pedos reales** (Javier, 2026-12-17: los sintetizados «no son muy buenos»): 14 cuescos tienen versión «Real» (`r-{id}.mp3`, de
   Mixkit y SoundBible, licencia libre sin atribución obligatoria; detalle en `Seed/cuescos/LICENCIAS.md`), y es la que suena por defecto.
   Javi puede cambiarla en su panel. Pixabay veta a ClaudeBot; los de SoundBible con CC BY no se usaron.
+- **Cuesco libre en «¡Elsa, detrás!»** (Javier, 2026-12-18): los 28 se pueden llevar desde el principio, «Silencioso pero letal» incluido;
+  desbloquear y los logros solo cuentan para la colección del Salón («coleccionado», no «permitido»). En partida, ◀ ▶ a la izquierda de
+  APRIETA: suena un adelanto flojito solo en tu móvil y se manda (`k: 'cuesco'`, válido en cuenta, ronda y entre rondas; apretando, no).
+  Lo confiscado sigue confiscado hasta el final (sale tachado); al confiscar, Elsa te pone uno al azar que no sea el letal.
 - **Campo grande en «¡Elsa, detrás!»** (Javier, 2026-12-18): el campo mide 1,2 × 2,2 de radio y Elsa corre a 0,5/s: a los de las puntas tarda
   ~2–2,5 s (carrera + escobazo) y a los de los lados ~1 s. El alcance (1,34) sigue llegando justo a los de los lados desde el centro. La
   cámara de los rivales se inclina hasta 45° menos si así el campo se ve mayor (siempre te ves en la mitad de abajo). Pinza reequilibrada

@@ -55,7 +55,7 @@ public class Detras(IServiceScopeFactory scopes, ILogger<Detras> log)
             }
             else { g.Canal.Writer.TryComplete(); g.Canal = NuevoCanal(); }
             g.Token = Guid.NewGuid(); g.Conectado = true; g.Visto = DateTime.UtcNow; g.Tiene = tiene;
-            if (!tiene.Contains(g.Cuesco)) g.Cuesco = "clasico";
+            if (!Cuescos.Existe(g.Cuesco)) g.Cuesco = "clasico";
             // vuelve a su sitio si la máquina se lo estaba guardando
             if (m != null && corro.FirstOrDefault(s => s.Slug == slug) is { } s) { s.Id = id; m.R[Array.IndexOf(corro, s)].Bot = false; }
             if (m != null && escoba?.Slug == slug) { escoba.Id = id; m.ElsaBot = false; }
@@ -128,6 +128,7 @@ public class Detras(IServiceScopeFactory scopes, ILogger<Detras> log)
                 {
                     if (k == "p") m.Pulsar(i);
                     else if (k == "s") { var r = m.R[i]; m.Soltar(i, B("a"), (int)Math.Max(0, m.T - r.Desde - N("d", 99999))); }
+                    else if (k == "cuesco") Cambia(i, g, T("id"));
                 }
                 else if (escoba?.Id == id)
                 {
@@ -138,10 +139,11 @@ public class Detras(IServiceScopeFactory scopes, ILogger<Detras> log)
                 }
                 Sucesos(); return;
             }
+            if (m != null && fase is "cuenta" or "entre" && k == "cuesco") { var i = Array.FindIndex(corro, s => s.Id == id); if (i >= 0) Cambia(i, g, T("id")); return; }
             if (fase is not ("sala" or "final")) return;
             switch (k)
             {
-                case "cuesco": if (g.Tiene.Contains(T("id"))) g.Cuesco = T("id"); break;
+                case "cuesco": if (Cuescos.Existe(T("id"))) g.Cuesco = T("id"); break;
                 case "rivales": rivales = Math.Clamp(N("n", 3), 1, MaxRivales); break;
                 case "escoba": g.QuiereEscoba = B("si"); if (g.QuiereEscoba) foreach (var x in sala.Values) if (x != g) x.QuiereEscoba = false; break;
                 case "cede": if (g == Elsa && partidas > 0) cedida = N("a") is var a && sala.ContainsKey(a) && a != id ? a : null; break;
@@ -173,7 +175,7 @@ public class Detras(IServiceScopeFactory scopes, ILogger<Detras> log)
     {
         k = "partida", prueba = !abierto, escoba = new { id = escoba!.Id, n = escoba.Nombre, s = escoba.Slug }, fase, ronda = m!.NumRonda, marcador = new[] { m.RondasElsa, m.RondasRivales },
         alcance = DetrasMotor.Alcance, margen = DetrasMotor.Margen, vuelo = DetrasMotor.Vuelo, ancho = DetrasMotor.Ancho, alto = DetrasMotor.Alto, vel = DetrasMotor.Velocidad, carga = DetrasMotor.Carga,
-        corro = corro.Select((s, i) => new { id = s.Id, n = s.Nombre, s = s.Slug, c = s.Cuesco, a = Math.Round(m.R[i].Ang, 4) }),
+        corro = corro.Select((s, i) => new { id = s.Id, n = s.Nombre, s = s.Slug, c = s.Cuesco, x = s.Confiscados, a = Math.Round(m.R[i].Ang, 4) }),
         // los de la máquina suenan en un solo móvil
         altavoz = corro.Concat([escoba]).FirstOrDefault(s => !s.Sale)?.Id ?? 0,
     };
@@ -283,11 +285,19 @@ public class Detras(IServiceScopeFactory scopes, ILogger<Detras> log)
         Todos(new { k = "c", t = DetrasFrases.Poner(f, a >= 0 ? corro[a].Nombre : "", a >= 0 && DetrasFrases.Chico(corro[a].Slug), b >= 0 ? corro[b].Nombre : "", escoba!.Nombre, n) });
     }
 
-    /// <summary>Elsa se queda con su cuesco hasta el final de la partida; coge otro de los suyos.</summary>
+    /// <summary>Cambio de cuesco en plena ronda (cualquiera de los 28 menos los confiscados; apretando, no).</summary>
+    void Cambia(int i, Gente g, string id)
+    {
+        var s = corro[i]; if (!Cuescos.Existe(id) || s.Confiscados.Contains(id) || id == s.Cuesco || m!.R[i].Estado == DetrasMotor.E.Aprieta) return;
+        s.Cuesco = g.Cuesco = id; m.R[i].Letal = id == "letal";
+        Todos(new { k = "cambia", i, c = id });
+    }
+
+    /// <summary>Elsa se queda con su cuesco hasta el final de la partida; coge otro cualquiera.</summary>
     void Confisca(int i)
     {
         var s = corro[i]; s.Confiscados.Add(s.Cuesco);
-        var tiene = s.Sale ? Cuescos.Todos.Select(c => c.Id).ToList() : sala.TryGetValue(s.Id, out var g) ? [.. g.Tiene] : ["clasico"];
+        var tiene = Cuescos.Todos.Select(c => c.Id).Where(c => c != "letal").ToList();   // todos se pueden llevar; «tener» es para la colección
         var quedan = tiene.Where(c => !s.Confiscados.Contains(c)).ToList();
         if (quedan.Count == 0) { s.Confiscados.Clear(); quedan = tiene; }
         var antes = s.Cuesco; s.Cuesco = quedan[rnd.Next(quedan.Count)]; m!.R[i].Letal = s.Cuesco == "letal";

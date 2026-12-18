@@ -111,7 +111,7 @@
     const b = $('dt-empezar'); if (!sala || !conectado) { b.disabled = true; b.textContent = conectado ? 'Entrando…' : 'Conectando…'; return; }
     const e = sala.escoba, hay = sala.gente.some(g => g.id === e), yo = sala.gente.find(g => g.id === YO), soy = e === YO;
     $('dt-gente').innerHTML = sala.gente.map(g => `<div class="${g.id === e ? 'esc' : ''} ${g.on ? '' : 'no'}"><img src="${cara(g.s)}" alt="">${g.id === e ? '🧹 ' : ''}${esc(g.n)}</div>`).join('') + (hay ? '' : `<div class="esc"><img src="${cara('elsa')}" alt="">🧹 Elsa<br><small>la máquina</small></div>`);
-    miCuesco = yo?.c || miCuesco; prepara(miCuesco); const c = CU[miCuesco]; $('dt-nom').textContent = c.n; $('dt-fra').textContent = c.f; $('dt-cuantos').textContent = `Tienes ${sala.tiene.length} de ${D.cuescos.length}. Jugando caen más.`;
+    miCuesco = yo?.c || miCuesco; prepara(miCuesco); const c = CU[miCuesco]; $('dt-nom').textContent = c.n; $('dt-fra').textContent = c.f; $('dt-cuantos').textContent = `Puedes tirarte cualquiera. Coleccionados: ${sala.tiene.length} de ${D.cuescos.length} (jugando caen más).`;
     const otros = sala.gente.filter(g => g.on && g.id !== e).length, o = [];
     if (sala.mando) o.push(`<div class="dt-fila"><button data-r="-1" aria-label="Menos">−</button><b>${sala.rivales} contra ${hay ? esc(sala.gente.find(g => g.id === e).n) : 'Elsa'}</b><button data-r="1" aria-label="Más">+</button></div>${sala.rivales > otros ? `<small>${sala.rivales - otros} ${sala.rivales - otros === 1 ? 'lo pone' : 'los pone'} la máquina</small>` : ''}`);
     if (sala.prueba && !sala.gente.some(g => g.s === 'elsa')) o.push(`<button data-e="${sala.quiero ? 0 : 1}" class="${sala.quiero ? 'si' : ''}">${sala.quiero ? '🧹 Llevas tú la escoba (cambiar)' : '🧹 Probar a llevar la escoba'}</button>`);
@@ -121,7 +121,7 @@
     const f = $('dt-otra'); if (f) { f.disabled = !sala.mando; f.textContent = sala.mando ? 'Otra partida' : 'Elsa dice cuándo…'; }
   }
   $('dt-opciones').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; if (b.dataset.r) manda({ k: 'rivales', n: sala.rivales + +b.dataset.r }); if (b.dataset.e) manda({ k: 'escoba', si: b.dataset.e === '1' }); if (b.dataset.c) manda({ k: 'cede', a: +b.dataset.c }); };
-  const gira = d => { if (!sala) return; const l = D.cuescos.filter(c => sala.tiene.includes(c.id)), i = l.findIndex(c => c.id === miCuesco); miCuesco = l[(i + d + l.length) % l.length].id; const y = sala.gente.find(g => g.id === YO); if (y) y.c = miCuesco; pintaSala(); manda({ k: 'cuesco', id: miCuesco }); tirar(miCuesco, .5); };
+  const gira = d => { if (!sala) return; const l = D.cuescos, i = l.findIndex(c => c.id === miCuesco); miCuesco = l[(i + d + l.length) % l.length].id; const y = sala.gente.find(g => g.id === YO); if (y) y.c = miCuesco; pintaSala(); manda({ k: 'cuesco', id: miCuesco }); tirar(miCuesco, .5); };
   $('dt-ant').onclick = () => gira(-1); $('dt-sig').onclick = () => gira(1);
   $('dt-prueba').onclick = () => { tirar(miCuesco, .3 + Math.random() * .7); const b = $('dt-prueba'); b.classList.remove('suena'); void b.offsetWidth; b.classList.add('suena'); };
   $('dt-empezar').onclick = () => { audio(); despierta(); manda({ k: 'empezar' }); };
@@ -145,7 +145,8 @@
     if (m.k === 'sala') { sala = m; partidas = m.partidas; if (m.fase === 'sala' && fase !== 'sala' && fase !== 'final') aSala(); pintaSala(); return; }
     if (m.k === 'partida') { P = m; despierta(); for (const c of m.corro) if (c.id === YO || !c.id && m.altavoz === YO) prepara(c.c, c.id === YO ? 2 : 1); finalMsg = null; repe = null; $('dt-final').hidden = true; $('dt-sala').hidden = true; $('dt-juego').hidden = false; buf = []; ultimo = null; desf = null; efectos = []; activa = 0; marcador(m.marcador); preparaMandos(); for (const c of P.corro) if (c.id === YO || !c.id && P.altavoz === YO) carga(c.c); carga('_tripa', D.tripa); if (m.fase === 'ronda') { fase = 'ronda'; $('dt-cartel').hidden = true; } medir(); return; }
     if (m.k === 'fase') { pasaFase(m); return; }
-    if (m.k === 'confisca') { const c = P?.corro[m.i]; if (!c) return; c.c = m.c; if (c.id === YO || !c.id && P.altavoz === YO) { if (D.sonido[m.c] !== 'r') carga(m.c); prepara(m.c, 1); } if (c.id === YO) toast(`Te han confiscado «${CU[m.antes].n}». Ahora llevas «${CU[m.c].n}».`); return; }
+    if (m.k === 'cambia') { const c = P?.corro[m.i]; if (!c) return; c.c = m.c; if (c.id === YO || !c.id && P.altavoz === YO) prepara(m.c, c.id === YO ? 2 : 1); if (c.id === YO) { ojeo = null; pintaMio(); } return; }
+    if (m.k === 'confisca') { const c = P?.corro[m.i]; if (!c) return; (c.x ??= []).push(m.antes); c.c = m.c; if (c.id === YO) { ojeo = null; pintaMio(); } if (c.id === YO || !c.id && P.altavoz === YO) { if (D.sonido[m.c] !== 'r') carga(m.c); prepara(m.c, 1); } if (c.id === YO) toast(`Te han confiscado «${CU[m.antes].n}». Ahora llevas «${CU[m.c].n}».`); return; }
     if (m.k === 'dado') { dado = m.dado; if (!$('dt-final').hidden && !repe) sacaDado(); return; }
     if (m.k === 'final') { finalMsg = m; suelta(true); fase = 'final'; if (m.repe?.e?.length > 8) verRepe(m); else pintaFinal(m); }
   }
@@ -214,7 +215,20 @@
     }
   }
   addEventListener('resize', medir);
-  function preparaMandos() { W = 0; $('dt-boton').hidden = soyElsa() || mio() < 0; $('dt-briska').style.cssText = soyElsa() ? '' : 'width:78px'; }
+  // el cuesco que llevas, a mano durante la partida: ◀ ▶ (los confiscados salen tachados y no se pueden poner)
+  let ojeo = null;
+  function pintaMio() {
+    const i = mio(), b = $('dt-mio'); if (!P || i < 0 || soyElsa()) { b.hidden = true; return; } b.hidden = false;
+    const c = P.corro[i], id = ojeo ?? c.c, no = (c.x || []).includes(id), n = $('dt-mnom');
+    n.textContent = CU[id]?.n || id; n.classList.toggle('no', no); $('dt-mnota').textContent = no ? 'confiscado' : id === c.c ? 'puesto' : '…';
+  }
+  function giraMio(d) {
+    const i = mio(); if (!P || i < 0 || soyElsa() || apretando) return; const c = P.corro[i], l = D.cuescos, k = l.findIndex(x => x.id === (ojeo ?? c.c));
+    const id = l[(k + d + l.length) % l.length].id; ojeo = id; pintaMio(); if ((c.x || []).includes(id)) return;
+    audio(); manda({ k: 'cuesco', id }); if (id !== 'letal') tirar(id, .25, .3); else nota(220, .25, { vol: .05 });
+  }
+  $('dt-mant').addEventListener('pointerdown', e => { e.preventDefault(); giraMio(-1); }); $('dt-msig').addEventListener('pointerdown', e => { e.preventDefault(); giraMio(1); });
+  function preparaMandos() { W = 0; $('dt-boton').hidden = soyElsa() || mio() < 0; ojeo = null; pintaMio(); $('dt-briska').style.cssText = soyElsa() ? '' : 'width:78px'; }
   const boton = $('dt-boton');
   function aprieta(id) { if (fase !== 'ronda' || apretando || !ultimo) return; const i = mio(); if (i < 0 || ultimo.a[i][0] >= 3) return; apretando = true; fuera = false; sigo = id; aprietoDesde = performance.now(); boton.classList.add('on'); manda({ k: 'p' }); tripaOn(); vibra(15); }
   function suelta(nada, callado) {

@@ -55,6 +55,7 @@ public class Cuescos(AppDb db, IWebHostEnvironment env)
         new("letal", "Silencioso pero letal", "No lo has oído. Ya es tarde.", "Consigue otros 23"),
     ];
     public static readonly string[] DeSalida = [.. Todos.Where(c => c.Pista == null).Select(c => c.Id)];
+    public static bool Existe(string? id) => id != null && Todos.Any(c => c.Id == id);
 
     const string ClaveAbierto = "cuescos:abierto";
     static string Clave(int u) => $"cuescos:{u}";
