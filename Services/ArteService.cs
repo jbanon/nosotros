@@ -18,6 +18,14 @@ public class ArteService(AppDb db, FileStorage files, IWebHostEnvironment env, I
 
     public string CarpetaEntrada => Path.GetFullPath(Path.Combine(env.ContentRootPath, "App_Data", "entrada", "arte"));
 
+    /// <summary>Imagen de entrada: la de App_Data/entrada/arte o, si no está, la que viene en el repo (Seed/arte-img, ya reducida a 4096).</summary>
+    string? Entrada(string fichero)
+    {
+        foreach (var dir in new[] { CarpetaEntrada, Path.Combine(env.ContentRootPath, "Seed", "arte-img") })
+        { var r = Path.Combine(dir, fichero); if (File.Exists(r)) return r; }
+        return null;
+    }
+
     public static DateOnly DomingoDe(DateOnly d) => d.AddDays(-(int)d.DayOfWeek);
 
     static DateOnly MiercolesDesde(DateOnly d) => d.AddDays((3 - (int)d.DayOfWeek + 7) % 7);
@@ -210,7 +218,7 @@ public class ArteService(AppDb db, FileStorage files, IWebHostEnvironment env, I
         return ObrasSeed(doc).Select(x =>
         {
             var clave = x.obra.GetProperty("clave").GetString()!; var fichero = x.obra.GetProperty("fichero").GetString()!;
-            return new ObraSeed(clave, fichero, File.Exists(Path.Combine(CarpetaEntrada, fichero)), importadas.Contains(clave));
+            return new ObraSeed(clave, fichero, Entrada(fichero) != null, importadas.Contains(clave));
         }).ToList();
     }
 
@@ -279,8 +287,8 @@ public class ArteService(AppDb db, FileStorage files, IWebHostEnvironment env, I
         foreach (var (e, capClave) in ObrasSeed(doc))
         {
             var clave = e.GetProperty("clave").GetString()!;
-            var ruta = Path.Combine(CarpetaEntrada, e.GetProperty("fichero").GetString()!);
-            if (importadas.Contains(clave) || !File.Exists(ruta)) continue;
+            var ruta = Entrada(e.GetProperty("fichero").GetString()!);
+            if (importadas.Contains(clave) || ruta == null) continue;
             await using var fs = File.OpenRead(ruta);
             var (g, r, w, h) = await GuardarImagen(fs);
             var o = new Obra
