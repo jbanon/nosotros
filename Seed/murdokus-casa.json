@@ -1385,6 +1385,226 @@
         0
       ],
       "explicacion": "El reloj estaba en el huerto. En la cocina no estaban ni la Madrastra ni Cenicienta: estaba el Príncipe o el Hada. Si estuviera el Príncipe, no estaría en la escalinata y tampoco llevaría el reloj (que estaba en el huerto), y la pista dice que tiene que cumplirse una de las dos. Así que en la cocina estaba el Hada. Como el Hada no estaba en el salón, llevaba la escoba (barrer con magia también es magia). La Madrastra no estaba ni en el salón ni en la cocina, y no llevaba el reloj, así que tampoco estaba en el huerto: estaba en la escalinata. El Príncipe, entonces, no estaba en la escalinata, así que llevaba el reloj y estaba en el huerto. Cenicienta, en el salón de baile. En el salón no había varita, así que la varita era de la Madrastra (¡se la quitó al Hada!) y Cenicienta llevaba la invitación. Culpable: la Madrastra, en la escalinata, con la varita mágica. Quería que el zapato le valiera a una de sus hijas. Spoiler: no le valió."
+    },
+    {
+      "id": "lentilla-perdida",
+      "titulo": "El caso de la lentilla perdida",
+      "dificultad": "fácil",
+      "coleccion": "raquel",
+      "protagonistas": [
+        "Raquel",
+        "San Antonio"
+      ],
+      "antes_titulo": "Prólogo",
+      "antes": "Raquel no es detective. No tiene gabardina, ni pipa, ni un despacho con persiana. Tiene algo mejor: no se rinde nunca.\nY tiene un socio. Un socio discreto, que no cobra, no opina y no sale en las fotos: San Antonio bendito, el santo de las cosas perdidas.\nEstos son sus casos. Ella pone la lógica. Él pone… bueno. Eso lo decides tú.",
+      "caso": "Hace muchos años, cuando los teléfonos todavía no llevaban linterna, Raquel perdió una lentilla. Una sola: la derecha. Desde entonces el mundo tenía un lado nítido y otro de acuarela. Raquel buscó en tres sitios, en tres momentos del día y cada vez con una ayuda distinta. En uno de esos sitios, la lentilla la esperaba tan tranquila.",
+      "categorias": [
+        {
+          "nombre": "¿Dónde buscó?",
+          "items": [
+            "En el lavabo",
+            "En la alfombra del pasillo",
+            "En el bolso"
+          ],
+          "cortos": [
+            "Lavabo",
+            "Alfombra",
+            "Bolso"
+          ]
+        },
+        {
+          "nombre": "¿Cuándo?",
+          "items": [
+            "Por la mañana",
+            "A la hora de comer",
+            "Por la noche"
+          ],
+          "cortos": [
+            "Mañana",
+            "Comida",
+            "Noche"
+          ]
+        },
+        {
+          "nombre": "¿Con qué ayuda?",
+          "items": [
+            "Una linterna",
+            "Una lupa",
+            "La oración a San Antonio"
+          ],
+          "cortos": [
+            "Linterna",
+            "Lupa",
+            "Oración"
+          ]
+        }
+      ],
+      "pistas": [
+        "A la hora de comer, Raquel vació el bolso encima de la mesa: monedas, un caramelo de menta y tres bolis sin tinta. De lentilla, nada.",
+        "Por la noche ya no le quedaban ni pilas ni paciencia. Solo le quedaba rezar.",
+        "En la alfombra, la lupa no sirve de nada: con ella, cada pelusa parece una lentilla, y cada lentilla, una pelusa.",
+        "Dentro de un bolso no cabe una lupa. Bueno, caber cabe. Lo que no cabe es la mano que la sujeta."
+      ],
+      "remate": "La lentilla apareció donde Raquel buscó rezando a San Antonio.",
+      "solucion": [
+        1,
+        2,
+        2
+      ],
+      "explicacion": "El bolso tocó a la hora de comer, y la oración, por la noche: así que el bolso no fue con oración. Tampoco con lupa, porque no cabe; luego fue con linterna. La lupa no fue ni al bolso ni a la alfombra: fue al lavabo. A la alfombra le queda la oración, y con ella la noche; al lavabo, la mañana. La lentilla estaba en la alfombra del pasillo. Raquel la encontró de rodillas, a oscuras, a mitad del «San Antonio bendito». Dice que la vio porque brillaba. Una lentilla. Brillando. Sin linterna. Ella no insiste. Tú tampoco deberías."
+    },
+    {
+      "id": "llaves-descampado",
+      "titulo": "El caso de las llaves en el descampado",
+      "dificultad": "media",
+      "coleccion": "raquel",
+      "protagonistas": [
+        "Raquel",
+        "la becaria",
+        "San Antonio"
+      ],
+      "antes_titulo": "Entre caso y caso",
+      "antes": "Pasaron los años. Raquel tuvo hijos, trabajo y, con el tiempo, una becaria.\nLas cosas siguieron perdiéndose, porque es su costumbre. Y Raquel siguió encontrándolas, porque es la suya.",
+      "caso": "Seis de la tarde. La becaria vuelve al coche por un atajo: un descampado. Ella llega al coche; sus llaves, no. Se han quedado en algún punto entre la valla, los cardos y el barro. La becaria llama a Raquel. Raquel llega en diez minutos, mira el descampado como quien mira un tablero de ajedrez y dice: «Vamos por partes». Buscaron en cuatro sitios, a cuatro horas distintas y cada vez con una ayuda diferente.",
+      "categorias": [
+        {
+          "nombre": "¿Dónde buscaron?",
+          "items": [
+            "Junto a la valla",
+            "Entre los cardos",
+            "Bajo el coche abandonado",
+            "En el charco"
+          ],
+          "cortos": [
+            "Valla",
+            "Cardos",
+            "Coche",
+            "Charco"
+          ]
+        },
+        {
+          "nombre": "¿A qué hora?",
+          "items": [
+            "A las seis",
+            "A las seis y cuarto",
+            "A las seis y media",
+            "A las siete menos cuarto"
+          ],
+          "cortos": [
+            "18:00",
+            "18:15",
+            "18:30",
+            "18:45"
+          ]
+        },
+        {
+          "nombre": "¿Con qué ayuda?",
+          "items": [
+            "La linterna del móvil",
+            "Un imán atado a un cordón",
+            "Un rastrillo prestado",
+            "La oración a San Antonio"
+          ],
+          "cortos": [
+            "Linterna",
+            "Imán",
+            "Rastrillo",
+            "Oración"
+          ]
+        }
+      ],
+      "pistas": [
+        "Empezaron por lo fácil: la valla, a las seis en punto, que todavía había luz.",
+        "El coche abandonado tocó a las seis y cuarto. Nadie sabe de quién es. El coche, tampoco.",
+        "Debajo de un coche no cabe un rastrillo. Lo intentaron. No cabe.",
+        "A las seis y media ya no se veía nada sin encender la linterna del móvil.",
+        "El charco no fue a las seis y media: a esa hora, la becaria todavía tenía esperanzas de no mancharse.",
+        "A las siete menos cuarto, de noche cerrada, Raquel juntó las manos y empezó: «San Antonio bendito…»."
+      ],
+      "remate": "Las llaves aparecieron donde Raquel buscó rezando a San Antonio.",
+      "solucion": [
+        3,
+        3,
+        3
+      ],
+      "explicacion": "La valla, a las seis; el coche, a las seis y cuarto. A las seis y media no fue el charco, así que fueron los cardos, y con la linterna del móvil. El charco se queda las siete menos cuarto, y a esa hora tocaba rezar. Debajo del coche no cabía el rastrillo: allí fue el imán, y el rastrillo, a la valla. Las llaves estaban en el charco. Raquel metió la mano hasta el codo justo al llegar a «…lo que se ha perdido». La becaria le preguntó cómo lo había sabido. «Por eliminación», contestó Raquel, muy seria. Y se santiguó."
+    },
+    {
+      "id": "anillo-pedida",
+      "titulo": "El anillo de pedida",
+      "dificultad": "difícil",
+      "coleccion": "raquel",
+      "protagonistas": [
+        "Raquel",
+        "su madre",
+        "San Antonio"
+      ],
+      "antes_titulo": "Entre caso y caso",
+      "antes": "Hay cosas que se pierden una tarde y aparecen esa misma noche. Y hay cosas que se pierden durante años.\nPara esas, dicen, San Antonio pide paciencia. Raquel tiene. Bastante.",
+      "caso": "El anillo de pedida de su madre se perdió hace años, sin ruido y sin culpables: un día estaba y al siguiente ya no. Desde entonces, Raquel lo ha buscado muchas veces. Cuatro de esas búsquedas importan: cuatro sitios, cuatro momentos y, cada vez, una ayuda diferente. La última fue la buena. Ordena los recuerdos y descubre dónde estaba.",
+      "categorias": [
+        {
+          "nombre": "¿Dónde buscó?",
+          "items": [
+            "En el joyero",
+            "En la caja de los botones",
+            "En el forro del abrigo",
+            "En la máquina de coser"
+          ],
+          "cortos": [
+            "Joyero",
+            "Botones",
+            "Abrigo",
+            "Máquina"
+          ]
+        },
+        {
+          "nombre": "¿Cuándo?",
+          "items": [
+            "Una Navidad",
+            "Un verano",
+            "Una Semana Santa",
+            "Este invierno"
+          ],
+          "cortos": [
+            "Navidad",
+            "Verano",
+            "S. Santa",
+            "Invierno"
+          ]
+        },
+        {
+          "nombre": "¿Con qué ayuda?",
+          "items": [
+            "Las gafas de cerca",
+            "Un destornillador",
+            "Una linterna",
+            "La oración a San Antonio"
+          ],
+          "cortos": [
+            "Gafas",
+            "Destornillador",
+            "Linterna",
+            "Oración"
+          ]
+        }
+      ],
+      "pistas": [
+        "En verano nadie se pone las gafas de cerca: se pone las de sol.",
+        "En Semana Santa nadie abrió el joyero: estaba en lo alto del armario, detrás de las mantas.",
+        "Este invierno el destornillador se quedó en su caja. Ya se había desmontado bastante.",
+        "Y este invierno tampoco hicieron falta las gafas de cerca. Hacía falta otra cosa.",
+        "El forro del abrigo, o lo revisó un verano, o lo revisó rezando. Una de las dos; las dos, no.",
+        "La máquina de coser la abrió un verano, con calor y sin prisa.",
+        "La caja de los botones, o la volcó este invierno, o la miró con linterna. Solo una de las dos."
+      ],
+      "remate": "El anillo apareció donde Raquel buscó rezando a San Antonio.",
+      "solucion": [
+        2,
+        3,
+        3
+      ],
+      "explicacion": "La máquina de coser fue en verano, así que el abrigo no fue en verano y, por la pista del forro, se revisó rezando. Este invierno no hubo ni destornillador ni gafas: hubo linterna u oración. Si la caja de los botones hubiera sido este invierno, no habría ido con linterna, y tendría que haber ido con la oración, que ya es del abrigo. Imposible. Así que la caja fue con linterna y no este invierno; a este invierno le queda la oración, y con ella el abrigo. La máquina, en verano, sin gafas: con destornillador. El joyero se queda las gafas y, como en Semana Santa no se abrió, fue en Navidad; la caja, en Semana Santa. El anillo se había colado por un descosido del bolsillo y llevaba años dando vueltas dentro del forro, como un planeta pequeño. Raquel lo notó al palpar el bajo del abrigo, justo a mitad de la oración. ¿La lógica o el santo? Raquel dice que las dos cosas, y que el orden da igual. San Antonio no dice nada. Él nunca presume."
     }
   ]
 }

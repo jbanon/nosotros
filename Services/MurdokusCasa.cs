@@ -12,7 +12,7 @@ namespace Love.Services;
 /// </summary>
 public class MurdokusCasa(IWebHostEnvironment env)
 {
-    /// <summary>Coleccion: "casa" (casos de la familia) o "cine" (casos de películas y cuentos); cada una tiene su propia escalera.</summary>
+    /// <summary>Coleccion: "casa" (casos de la familia), "raquel" (la saga de Raquel y San Antonio) o "cine" (casos de películas y cuentos); cada una tiene su propia escalera.</summary>
     public record Caso(string Id, string Titulo, string Dificultad, string[] Protagonistas, string Datos, string Coleccion = "casa")
     {
         public AdvientoCasilla Casilla => new() { Tipo = TipoCasilla.Murdoku, Titulo = Titulo, Datos = Datos };

@@ -95,7 +95,7 @@ public class MurdokuModel(AppDb db, AdvientoService adv, ConfigService cfg, Marc
         {
             if (PuedeCasa(User))
             {
-                foreach (var col in new[] { "casa", "cine" })
+                foreach (var col in new[] { "casa", "raquel", "cine" })
                 {
                     var abierto = true;
                     foreach (var k in Escalera(casa, col))

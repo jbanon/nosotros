@@ -756,6 +756,12 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   `restricciones.py`): solución única, la del JSON, ninguna pista sola lo resuelve (deja ≥ 1/8 de las asignaciones) y todas hacen
   falta. Al añadir un caso hay que traducir sus pistas allí.
 
+## Murdokus «Raquel y el santo de las cosas perdidas» (Javier, 2026-12-20)
+- Saga de 3 casos con Raquel de detective (`"coleccion": "raquel"`, escalera propia). La becaria y su madre, sin nombre. Los tres
+  se resuelven con la oración a San Antonio: la tercera categoría es la ayuda y el remate dice «apareció donde buscó rezando».
+- Campo opcional `antes` (y `antes_titulo`) en cualquier caso: prólogo o interludio que se lee encima del caso. Estilo de
+  lectura graduada: frases claras, ritmo, ironía suave.
+
 ## Murdokus «Casos de película y de cuento» (Javier, 2026-12-09)
 - 10 casos más en el mismo `Seed/murdokus-casa.json` con `"coleccion": "cine"`: Vengadores, Harry Potter, Crepúsculo, El Señor
   de los Anillos, Piratas del Caribe, Sherlock Holmes, Alicia, Caperucita, Ricitos de Oro y Cenicienta. Todos de 4×4×4: 4 «media»

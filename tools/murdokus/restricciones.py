@@ -193,4 +193,31 @@ CASOS = {
         lambda ab, ac, bc: ab[3] != 1,                                 # Madrastra no en el salón
         lambda ab, ac, bc: ab[0] != 3,                                 # Cenicienta no pisó la cocina
     ],
+    # --- Raquel y el santo de las cosas perdidas (2026-12-20) ---
+    # lavabo0 alfombra1 bolso2 · mañana0 comida1 noche2 · linterna0 lupa1 oración2
+    "lentilla-perdida": [
+        lambda ab, ac, bc: ab[2] == 1,               # el bolso, a la hora de comer
+        lambda ab, ac, bc: bc[2] == 2,               # por la noche, rezar
+        lambda ab, ac, bc: ac[1] != 1,               # en la alfombra, lupa no
+        lambda ab, ac, bc: ac[2] != 1,               # en el bolso, lupa no
+    ],
+    # valla0 cardos1 coche2 charco3 · 18:00 0, 18:15 1, 18:30 2, 18:45 3 · linterna0 imán1 rastrillo2 oración3
+    "llaves-descampado": [
+        lambda ab, ac, bc: ab[0] == 0,               # la valla, a las seis
+        lambda ab, ac, bc: ab[2] == 1,               # el coche, a las seis y cuarto
+        lambda ab, ac, bc: ac[2] != 2,               # bajo el coche, rastrillo no
+        lambda ab, ac, bc: bc[2] == 0,               # a las seis y media, la linterna
+        lambda ab, ac, bc: ab[3] != 2,               # el charco no fue a las seis y media
+        lambda ab, ac, bc: bc[3] == 3,               # a las siete menos cuarto, la oración
+    ],
+    # joyero0 botones1 abrigo2 máquina3 · Navidad0 verano1 SemanaSanta2 invierno3 · gafas0 destornillador1 linterna2 oración3
+    "anillo-pedida": [
+        lambda ab, ac, bc: bc[1] != 0,               # en verano, gafas de cerca no
+        lambda ab, ac, bc: ab[0] != 2,               # el joyero no se abrió en Semana Santa
+        lambda ab, ac, bc: bc[3] != 1,               # este invierno, destornillador no
+        lambda ab, ac, bc: bc[3] != 0,               # este invierno, gafas no
+        lambda ab, ac, bc: (ab[2] == 1) != (ac[2] == 3),   # el forro: o en verano o rezando, no las dos
+        lambda ab, ac, bc: ab[3] == 1,               # la máquina de coser, en verano
+        lambda ab, ac, bc: (ab[1] == 3) != (ac[1] == 2),   # la caja de botones: o este invierno o con linterna, no las dos
+    ],
 }

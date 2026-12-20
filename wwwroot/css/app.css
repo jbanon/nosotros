@@ -494,6 +494,7 @@ html[data-tema] body .contenido { padding: 0; max-width: none; }
 .cruci-defs .def.activa { background: rgba(255,255,255,.14); }
 
 /* Murdoku */
+.mk-antes { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; line-height: 1.4; font-style: italic; } .mk-antes p { margin: 0 0 8px; } .mk-antes .mk-antes-tit { font-style: normal; font-family: Nunito, sans-serif; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
 .murdoku-caso { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; line-height: 1.35; margin: 0 0 10px; }
 .murdoku-pistas { margin: 0 0 10px; padding-left: 22px; line-height: 1.4; }
 .murdoku-pistas li { margin-bottom: 6px; }
