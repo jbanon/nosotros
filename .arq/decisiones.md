@@ -765,6 +765,8 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 ## Murdoku «Raquel en Bournemouth» (Javier, 2026-12-22)
 - Ficción inspirada en una escena vista en la playa: nunca sobre la persona real. Misterio inglés sin morbo (el «muerto» está vivo).
 - Campo opcional `solo` (nombres de rol) en un caso: este lo ven solo Raquel y Javi, en lista, ruta y contador.
+- Campo opcional `fotos` (`archivo` en `Seed/murdokus-img`, `pie`): se sirven por `?handler=Foto&n=` solo a quien puede jugar ese caso. Sin EXIF,
+  matrículas ni gente. La iglesia de «la escalera» va sin nombre y su historia es inventada (el propio texto lo dice con guasa).
 
 ## Murdokus «Casos de película y de cuento» (Javier, 2026-12-09)
 - 10 casos más en el mismo `Seed/murdokus-casa.json` con `"coleccion": "cine"`: Vengadores, Harry Potter, Crepúsculo, El Señor

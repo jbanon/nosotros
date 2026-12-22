@@ -130,6 +130,16 @@ public class MurdokuModel(AppDb db, AdvientoService adv, ConfigService cfg, Marc
         return Page();
     }
 
+    /// <summary>Foto de un caso de la casa («fotos» en el JSON, en Seed/murdokus-img): solo a quien puede jugar ese caso.</summary>
+    public async Task<IActionResult> OnGetFoto(string? id, int n)
+    {
+        var (c, _) = id == null ? (null, "") : await Resolver(null, id);
+        var fotos = c == null ? null : casa.Buscar(id)?.Fotos;
+        if (fotos == null || n < 0 || n >= fotos.Length || casa.RutaFoto(fotos[n]) is not { } ruta) return NotFound();
+        Response.Headers.CacheControl = "private, max-age=86400";
+        return PhysicalFile(ruta, "image/jpeg");
+    }
+
     public async Task<IActionResult> OnPostEstado(int? dia, string? id, [FromBody] PeticionJuego p)
     {
         var (c, clave) = await Resolver(dia, id);

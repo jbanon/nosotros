@@ -1687,7 +1687,100 @@
         1,
         3
       ],
-      "explicacion": "Old Tom paseó por los Gardens o por las huts, así que en el pier no estaba: llevaba los chips. La gaviota solo atraca en el pier o en los Gardens, luego Tom iba por los Lower Gardens. A Mr. Bunce le queda el cliff lift. El pier y las huts son para Mrs. Pemberton y Miss Finch, y como Miss Finch no pisó las huts, suyos son el pier, los prismáticos y la boya (se llama Gerald). Mrs. Pemberton estaba en las beach huts. Mr. Bunce no tocó la camisa: llevaba el termo. La camisa la tenía Mrs. Pemberton. «Pues claro que la tengo yo, love», dice. «Le faltaba un botón. ¿Cómo iba a dejar que lo encontraran así?». «¿Muerto?», pregunta Raquel. «No, love. Sin botón». Porque Mr. Lumley está vivísimo: entrena en secreto para el baño de Navidad de Boscombe. El año pasado se metió en el mar con camisa, chaleco y bufanda, y en el pub todavía lo llaman «el Perchero». Este año, a pecho descubierto. Salió del agua, alineó los zapatos y se tumbó a practicar la respiración de la calma del libro de la biblioteca (capítulo 3: «Sea usted una piedra»). Le salió tan bien que una gaviota se le posó encima y se echó la siesta. Mr. Bunce destapa el termo y la piedra abre un ojo: «¿Alguien ha dicho té?». Nadie lo había dicho. Miss Finch empieza a explicar el origen de la taza y Mr. Lumley, con mucha educación, vuelve a hacerse el muerto. El inspector Hobbs tacha «cadáver», piensa un buen rato y escribe «inglés»."
+      "explicacion": "Old Tom paseó por los Gardens o por las huts, así que en el pier no estaba: llevaba los chips. La gaviota solo atraca en el pier o en los Gardens, luego Tom iba por los Lower Gardens. A Mr. Bunce le queda el cliff lift. El pier y las huts son para Mrs. Pemberton y Miss Finch, y como Miss Finch no pisó las huts, suyos son el pier, los prismáticos y la boya (se llama Gerald). Mrs. Pemberton estaba en las beach huts. Mr. Bunce no tocó la camisa: llevaba el termo. La camisa la tenía Mrs. Pemberton.\n«Pues claro que la tengo yo, love», dice. «Le faltaba un botón. ¿Cómo iba a dejar que lo encontraran así?». «¿Muerto?», pregunta Raquel. «No, love. Sin botón».\nPorque Mr. Lumley está vivísimo: entrena en secreto para el baño de Navidad de Boscombe. El año pasado se metió en el mar con camisa, chaleco y bufanda, y en el pub todavía lo llaman «el Perchero». Este año, a pecho descubierto. Salió del agua, alineó los zapatos y se tumbó a practicar la respiración de la calma del libro de la biblioteca (capítulo 3: «Sea usted una piedra»). Le salió tan bien que una gaviota se le posó encima y se echó la siesta. Mr. Bunce destapa el termo y la piedra abre un ojo: «¿Alguien ha dicho té?». Nadie lo había dicho. Miss Finch empieza a explicar el origen de la taza y Mr. Lumley, con mucha educación, vuelve a hacerse el muerto. El inspector Hobbs tacha «cadáver», piensa un buen rato y escribe «inglés»."
+    },
+    {
+      "id": "escalera-bournemouth",
+      "titulo": "El caso de la escalera que no llevaba a ninguna parte",
+      "dificultad": "difícil",
+      "coleccion": "bournemouth",
+      "solo": [
+        "Raquel",
+        "Admin"
+      ],
+      "protagonistas": [
+        "Raquel",
+        "Mrs. Appleby",
+        "el reverendo Whittle",
+        "Mr. Grimble",
+        "el inspector Hobbs"
+      ],
+      "antes_titulo": "Bournemouth, a la hora del té",
+      "antes": "Desde el escaparate del bar se ve una iglesia de piedra clara con una aguja tan alta que las nubes piden permiso para pasar. Todo en ella tiene su motivo: los pináculos señalan al cielo, los contrafuertes sujetan los muros y las gárgolas, si las hubiera, tendrían cara de lunes.\nTodo, menos una cosa. Entre el tejado de pizarra y la torre hay una escalera de hierro negra clavada a la pared. Empieza donde no llega nadie, sube con mucha decisión, gira hacia el tejado y se acaba en el aire, como quien entra en una habitación y ya no se acuerda de a qué venía.\nRaquel había entrado a tomar un té. Uno. Pero miró por el cristal, vio la escalera y dejó la cucharilla en el plato. En la mesa de al lado ya discutían. En la otra, también. En ese bar, por lo visto, no se hablaba de otra cosa desde hacía muchísimos años.",
+      "fotos": [
+        {
+          "archivo": "escalera-iglesia.jpg",
+          "pie": "La iglesia, desde la mesa de Raquel."
+        },
+        {
+          "archivo": "escalera-cerca.jpg",
+          "pie": "La escalera. No consta que haya ido nunca a ningún sitio."
+        }
+      ],
+      "caso": "Hay cuatro teorías, una por cabeza. El reverendo Whittle sostiene que es la escalera de Jacob, «en versión presupuesto parroquial»; merienda aquí todas las tardes y nadie recuerda haberle visto pagar. Mr. Grimble, deshollinador, dice que lleva a una chimenea que alguien ha robado: una iglesia tan grande y sin chimenea se la toma como algo personal. El inspector Hobbs la miró nueve segundos, dictaminó «es una escalera» y dio el caso por cerrado. Y Mrs. Appleby, la dueña del bar, no tiene teoría: cuando le preguntan, sonríe, dice «¿y usted qué cree?» y trae otra tetera. Entonces Raquel oye que en el bar hay una factura antiquísima, la del herrero que hizo la escalera. Alguien la tiene. Averigua quién y dónde.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Mrs. Appleby",
+            "El reverendo Whittle",
+            "Mr. Grimble",
+            "El inspector Hobbs"
+          ],
+          "cortos": [
+            "Appleby",
+            "Whittle",
+            "Grimble",
+            "Hobbs"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En la barra",
+            "Junto a la chimenea",
+            "Bajo la diana",
+            "En la mesa coja"
+          ],
+          "cortos": [
+            "Barra",
+            "Chimenea",
+            "Diana",
+            "Mesa"
+          ]
+        },
+        {
+          "nombre": "¿Qué tenía?",
+          "items": [
+            "Un himnario",
+            "Un catalejo",
+            "Un paraguas abierto",
+            "La factura del herrero"
+          ],
+          "cortos": [
+            "Himnario",
+            "Catalejo",
+            "Paraguas",
+            "Factura"
+          ]
+        }
+      ],
+      "pistas": [
+        "Junto a la chimenea había un catalejo o un himnario. Raquel lo vio de reojo, que es como miran los detectives y los camareros a los que has pedido la cuenta.",
+        "El inspector Hobbs, o tenía el himnario, o estaba en la barra. Una de las dos cosas; las dos, no. Si era el himnario, conviene avisarle de que no es la carta: alguien acaba de pedir el número 43 con patatas.",
+        "El reverendo Whittle estaba en la barra o junto a la chimenea. Predica el desapego de las cosas terrenales, pero nunca a más de dos metros de un scone.",
+        "Quien se sentaba bajo la diana no tenía la factura. Tenía, eso sí, tres dardos clavados en el respaldo y una serenidad admirable.",
+        "Mr. Grimble, o estaba en la barra, o tenía la factura. Una de las dos cosas y ni media más: es hombre de una sola chimenea a la vez.",
+        "Mrs. Appleby no tenía el catalejo. «¿Para qué, si la escalera no se mueve?», dijo, y fue la frase más sospechosa de la tarde.",
+        "Mrs. Appleby se sienta poco, y solo en dos sitios: en la mesa coja o junto a la chimenea. Lleva media vida prometiendo arreglar la primera y echándole la culpa de todo a la segunda."
+      ],
+      "remate": "Quien tiene la factura sabe adónde lleva la escalera. Porque a alguna parte lleva. La gaviota del caso anterior, en libertad con cargos, también lo sabe, pero solo hablará en presencia de unas patatas.",
+      "solucion": [
+        0,
+        3,
+        3
+      ],
+      "explicacion": "Supongamos que Mr. Grimble no estaba en la barra: entonces tenía la factura, y como la factura no estaba bajo la diana ni junto a la chimenea, él estaría en la mesa coja. Mrs. Appleby se iría a la chimenea, el reverendo a la barra y Hobbs a la diana, con el himnario. Para la chimenea solo quedaría el catalejo, y Mrs. Appleby no lo tenía. Imposible. Así que Mr. Grimble estaba en la barra, y sin factura. Al reverendo le queda la chimenea; a Mrs. Appleby, la mesa coja; y a Hobbs, la diana, los dardos y el himnario. En la chimenea estaba el catalejo. La factura no podía estar bajo la diana y Mr. Grimble no la tenía: el paraguas abierto era suyo, porque no se fía de los techos. La factura la tenía Mrs. Appleby.\nLlevaba años doblada en ocho, calzando la mesa coja. Raquel la desdobla y lee: «Una escalera de hierro, negra. Que empiece donde no llegue nadie. Que termine donde no haya nada. Que se vea bien desde el bar».\n«La encargó mi abuela», confiesa Mrs. Appleby. «Teníamos enfrente una iglesia preciosa, y era una ruina. La gente la miraba, decía “qué bonita” y se marchaba. Lo bonito se mira en un minuto, querida. Lo que no se entiende da para dos teteras». El herrero, que era un profesional, preguntó adónde tenía que llevar la escalera. Y la abuela, dando una palmadita en el mostrador, contestó: «Aquí».\nY aquí lleva. Lleva tantos años trayendo a la gente a esta ventana que ya nadie recuerda haber entrado por otra cosa. Unos vienen por el té, se quedan por la escalera y acaban hablando con el de la mesa de al lado, que es, bien mirado, lo más alto que ha subido nunca nadie por ella. El reverendo carraspea: la parroquia lo sabe desde el principio, y de ahí las meriendas. Mr. Grimble cierra el paraguas, conmovido. El inspector Hobbs tacha «es una escalera» y escribe «es una puerta».\nTodo esto lo cuenta Mrs. Appleby y lo jura el reverendo, que merienda gratis. Raquel no se creyó ni la mitad. Pidió otra tetera para discutir la otra mitad."
     }
   ]
 }

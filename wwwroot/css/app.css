@@ -512,7 +512,8 @@ html[data-tema] body .contenido { padding: 0; max-width: none; }
 .murdoku-acusacion .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .adviento .chip { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); color: inherit; font-size: .85rem; padding: 7px 12px; }
 .adviento .chip.on { background: var(--acento-amor); border-color: var(--acento-amor); color: #2a1b10; }
-.murdoku-explica { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.12); font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; line-height: 1.4; }
+.murdoku-explica { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.12); font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; line-height: 1.4; white-space: pre-line; }
+.mk-fotos { display: grid; gap: 12px; margin: 0 0 14px; } .mk-fotos figure { margin: 0; } .mk-fotos img { display: block; width: 100%; height: auto; border-radius: 14px; } .mk-fotos figcaption { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05rem; text-align: center; margin-top: 4px; }
 
 /* Foto */
 .foto-caja { padding: 10px; }

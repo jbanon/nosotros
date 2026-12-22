@@ -77,6 +77,10 @@
             @* Prólogo o interludio de una saga («antes» en el JSON): se lee antes del caso *@
             <section class="adv-intro mk-antes"><p class="mk-antes-tit">@(AdvientoService.Json(k.Casilla)["antes_titulo"]?.GetValue<string>() ?? "Antes del caso")</p>@foreach (var parr in antes.Split('\n', StringSplitOptions.RemoveEmptyEntries)) { <p>@parr</p> }</section>
         }
+        @if (k is { Fotos.Length: > 0 })
+        {
+            <div class="mk-fotos">@for (var i = 0; i < k.Fotos.Length; i++) { <figure><img src="/Juegos/Murdoku/casa/@k.Id?handler=Foto&n=@i" alt="@k.Fotos[i].Pie" loading="lazy" /><figcaption>@k.Fotos[i].Pie</figcaption></figure> }</div>
+        }
         <section class="adv-tarjeta juego" id="juego" data-tipo="Murdoku"></section>
         <div class="adv-acciones" id="acciones">
             <button class="btn adv-btn primario" id="comprobar" type="button">Comprobar</button>

@@ -231,4 +231,14 @@ CASOS = {
         lambda ab, ac, bc: ab[3] in (1, 2),          # Tom: Gardens o huts
         lambda ab, ac, bc: ab[1] in (2, 3),          # Bunce: Gardens o cliff lift
     ],
+    # Appleby0 Whittle1 Grimble2 Hobbs3 · barra0 chimenea1 diana2 mesa coja3 · himnario0 catalejo1 paraguas2 factura3
+    "escalera-bournemouth": [
+        lambda ab, ac, bc: bc[1] in (0, 1),          # en la chimenea, catalejo o himnario
+        lambda ab, ac, bc: (ac[3] == 0) != (ab[3] == 0),   # Hobbs: o himnario o barra, no las dos
+        lambda ab, ac, bc: ab[1] in (0, 1),          # Whittle: barra o chimenea
+        lambda ab, ac, bc: bc[2] != 3,               # bajo la diana, factura no
+        lambda ab, ac, bc: (ab[2] == 0) != (ac[2] == 3),   # Grimble: o barra o factura, no las dos
+        lambda ab, ac, bc: ac[0] != 1,               # Appleby, catalejo no
+        lambda ab, ac, bc: ab[0] in (1, 3),          # Appleby: mesa coja o chimenea
+    ],
 }

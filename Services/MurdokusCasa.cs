@@ -13,12 +13,16 @@ namespace Love.Services;
 public class MurdokusCasa(IWebHostEnvironment env)
 {
     /// <summary>Coleccion: "casa" (casos de la familia), "raquel" (la saga de Raquel y San Antonio), "bournemouth" o "cine" (casos de películas y cuentos); cada una tiene su propia escalera.</summary>
-    public record Caso(string Id, string Titulo, string Dificultad, string[] Protagonistas, string Datos, string Coleccion = "casa", string[]? Solo = null)
+    public record Caso(string Id, string Titulo, string Dificultad, string[] Protagonistas, string Datos, string Coleccion = "casa", string[]? Solo = null, Foto[]? Fotos = null)
     {
         public AdvientoCasilla Casilla => new() { Tipo = TipoCasilla.Murdoku, Titulo = Titulo, Datos = Datos };
         /// <summary>«solo» en el JSON (nombres de rol): el caso no existe para los demás.</summary>
         public bool Ve(ClaimsPrincipal u) => Puede(u) && (Solo == null || Solo.Any(u.IsInRole));
     }
+
+    /// <summary>«fotos» en el JSON: archivo de Seed/murdokus-img y pie.</summary>
+    public record Foto(string Archivo, string Pie);
+    public string? RutaFoto(Foto f) => Path.Combine(env.ContentRootPath, "Seed", "murdokus-img", Path.GetFileName(f.Archivo)) is var r && File.Exists(r) ? r : null;
 
     public static bool Puede(ClaimsPrincipal u) => u.Identity?.IsAuthenticated == true && !u.EsInvitado();
 
@@ -37,7 +41,8 @@ public class MurdokusCasa(IWebHostEnvironment env)
                 (c["protagonistas"] as JsonArray)?.Select(p => p!.GetValue<string>()).ToArray() ?? [],
                 c.ToJsonString(new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }),
                 c["coleccion"]?.GetValue<string>() ?? "casa",
-                (c["solo"] as JsonArray)?.Select(r => r!.GetValue<string>()).ToArray())).ToList();
+                (c["solo"] as JsonArray)?.Select(r => r!.GetValue<string>()).ToArray(),
+                (c["fotos"] as JsonArray)?.OfType<JsonObject>().Select(f => new Foto(f["archivo"]!.GetValue<string>(), f["pie"]?.GetValue<string>() ?? "")).ToArray())).ToList();
         }
         catch { return new(); }
     }
