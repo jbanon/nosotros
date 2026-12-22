@@ -85,6 +85,14 @@
             </div>
         </a>
     }
+    @if (Model.MurdokuSuyo is { } mk)
+    {
+        <a class="lectura-aviso" href="/Juegos/Murdoku/casa/@mk.Id">
+            <span class="ico">🔎</span>
+            <span class="crece"><b>Un caso solo para ti: @mk.Titulo</b><br /><span>Murdoku nuevo · el inspector Hobbs necesita ayuda, love</span></span>
+            <span class="flecha">›</span>
+        </a>
+    }
     @if (Model.ObraSemana != null)
     {
         <a class="lectura-aviso" href="/Arte/Ver/@Model.ObraSemana.Id">

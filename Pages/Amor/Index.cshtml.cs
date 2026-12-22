@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Love.Pages.Amor;
 
-public class IndexModel(MensajeService mensajes, ConfigService config, AppDb db, AdvientoService adv, VinetaService vinetas, ArteService arte, EfemeridesService efemerides, Love.Services.Misterio misterio) : PageModel
+public class IndexModel(MensajeService mensajes, ConfigService config, AppDb db, AdvientoService adv, VinetaService vinetas, ArteService arte, EfemeridesService efemerides, Love.Services.Misterio misterio, Love.Services.MurdokusCasa murdokus) : PageModel
 {
     public DateOnly Fecha { get; set; }
     public MensajeDelDia Msg { get; set; } = null!;
@@ -32,6 +32,8 @@ public class IndexModel(MensajeService mensajes, ConfigService config, AppDb db,
     public int VinetasDescubiertas { get; set; }
     public int JuegosPendientes { get; set; }
     public Obra? ObraSemana { get; set; }
+    /// <summary>Murdoku hecho solo para ella (campo «solo») y aún sin resolver: va en portada hasta que lo resuelva.</summary>
+    public Love.Services.MurdokusCasa.Caso? MurdokuSuyo { get; set; }
     /// <summary>Capítulo de arte de esta semana, mientras Raquel no lo haya abierto.</summary>
     public Capitulo? CapituloSemana { get; set; }
     public int ObrasPublicadas { get; set; }
@@ -49,6 +51,12 @@ public class IndexModel(MensajeService mensajes, ConfigService config, AppDb db,
         Fecha = fecha is DateOnly f && User.EsAdmin() ? f : Reloj.Hoy;
         Preview = fecha != null && User.EsAdmin();
         Msg = await mensajes.Para(Fecha);
+        if (int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var yoM))
+            foreach (var k in murdokus.Casos.Where(k => k.Solo != null && k.Ve(User)))
+            {
+                var v = await config.Get($"murdoku:{yoM}:casa-{k.Id}", "");
+                if (!v.Contains("\"Resuelta\":true")) { MurdokuSuyo = k; break; }
+            }
         Proximo = await mensajes.Proxima(Fecha);
         Firma = await config.Get(ConfigClaves.Firma, "Javier");
         Nombre = await config.Get(ConfigClaves.NombreElla, "Raquel");
