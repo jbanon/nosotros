@@ -37,7 +37,16 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#fbf6f0" />
+    @if (tema == null)
+    {
+        @* Barra de estado del móvil del color del fondo, también en modo oscuro (Javier, 2026-12-22: salía una franja blanca) *@
+        <meta name="theme-color" content="#fbf6f0" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#1d1816" media="(prefers-color-scheme: dark)" />
+    }
+    else
+    {
+        <meta name="theme-color" content="#fbf6f0" />
+    }
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>@(ViewData["Title"] != null ? ViewData["Title"] + " · " : "")Nosotros</title>
