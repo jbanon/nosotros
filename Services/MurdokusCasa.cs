@@ -6,16 +6,18 @@ using Love.Models;
 namespace Love.Services;
 
 /// <summary>
-/// «Casos de la casa»: murdokus propios de la familia (Seed/murdokus-casa.json), para todos menos los invitados
+/// «Casos de la casa»: murdokus propios de la familia (Seed/murdokus-casa.json), para todos menos los invitados (salvo que el caso diga «solo»)
 /// (son detalles privados). Cada caso se envuelve en una AdvientoCasilla transitoria para reutilizar el motor del adviento
 /// (AdvientoService.VistaMurdoku/ComprobarMurdoku/PistaMurdoku y js/adviento.js). Se comprueban con tools/murdokus.
 /// </summary>
 public class MurdokusCasa(IWebHostEnvironment env)
 {
-    /// <summary>Coleccion: "casa" (casos de la familia), "raquel" (la saga de Raquel y San Antonio) o "cine" (casos de películas y cuentos); cada una tiene su propia escalera.</summary>
-    public record Caso(string Id, string Titulo, string Dificultad, string[] Protagonistas, string Datos, string Coleccion = "casa")
+    /// <summary>Coleccion: "casa" (casos de la familia), "raquel" (la saga de Raquel y San Antonio), "bournemouth" o "cine" (casos de películas y cuentos); cada una tiene su propia escalera.</summary>
+    public record Caso(string Id, string Titulo, string Dificultad, string[] Protagonistas, string Datos, string Coleccion = "casa", string[]? Solo = null)
     {
         public AdvientoCasilla Casilla => new() { Tipo = TipoCasilla.Murdoku, Titulo = Titulo, Datos = Datos };
+        /// <summary>«solo» en el JSON (nombres de rol): el caso no existe para los demás.</summary>
+        public bool Ve(ClaimsPrincipal u) => Puede(u) && (Solo == null || Solo.Any(u.IsInRole));
     }
 
     public static bool Puede(ClaimsPrincipal u) => u.Identity?.IsAuthenticated == true && !u.EsInvitado();
@@ -34,7 +36,8 @@ public class MurdokusCasa(IWebHostEnvironment env)
                 c["id"]!.GetValue<string>(), c["titulo"]!.GetValue<string>(), c["dificultad"]?.GetValue<string>() ?? "media",
                 (c["protagonistas"] as JsonArray)?.Select(p => p!.GetValue<string>()).ToArray() ?? [],
                 c.ToJsonString(new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }),
-                c["coleccion"]?.GetValue<string>() ?? "casa")).ToList();
+                c["coleccion"]?.GetValue<string>() ?? "casa",
+                (c["solo"] as JsonArray)?.Select(r => r!.GetValue<string>()).ToArray())).ToList();
         }
         catch { return new(); }
     }

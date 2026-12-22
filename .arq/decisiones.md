@@ -762,6 +762,10 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Campo opcional `antes` (y `antes_titulo`) en cualquier caso: prólogo o interludio que se lee encima del caso. Estilo de
   lectura graduada: frases claras, ritmo, ironía suave.
 
+## Murdoku «Raquel en Bournemouth» (Javier, 2026-12-22)
+- Ficción inspirada en una escena vista en la playa: nunca sobre la persona real. Misterio inglés sin morbo (el «muerto» está vivo).
+- Campo opcional `solo` (nombres de rol) en un caso: este lo ven solo Raquel y Javi, en lista, ruta y contador.
+
 ## Murdokus «Casos de película y de cuento» (Javier, 2026-12-09)
 - 10 casos más en el mismo `Seed/murdokus-casa.json` con `"coleccion": "cine"`: Vengadores, Harry Potter, Crepúsculo, El Señor
   de los Anillos, Piratas del Caribe, Sherlock Holmes, Alicia, Caperucita, Ricitos de Oro y Cenicienta. Todos de 4×4×4: 4 «media»

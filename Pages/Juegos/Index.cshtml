@@ -233,7 +233,7 @@
 </a>
 @{
     var mkAdv = Love.Pages.Juegos.MurdokuModel.Puede(User) ? (await Love.Pages.Juegos.MurdokuModel.Disponibles(Db)).Count : 0;
-    var mkCasa = Love.Pages.Juegos.MurdokuModel.PuedeCasa(User) ? MkCasa.Casos.Count : 0;
+    var mkCasa = Love.Pages.Juegos.MurdokuModel.PuedeCasa(User) ? MkCasa.Casos.Count(k => k.Ve(User)) : 0;
 }
 @if (mkAdv + mkCasa > 0)
 {

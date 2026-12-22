@@ -1605,6 +1605,89 @@
         3
       ],
       "explicacion": "La máquina de coser fue en verano, así que el abrigo no fue en verano y, por la pista del forro, se revisó rezando. Este invierno no hubo ni destornillador ni gafas: hubo linterna u oración. Si la caja de los botones hubiera sido este invierno, no habría ido con linterna, y tendría que haber ido con la oración, que ya es del abrigo. Imposible. Así que la caja fue con linterna y no este invierno; a este invierno le queda la oración, y con ella el abrigo. La máquina, en verano, sin gafas: con destornillador. El joyero se queda las gafas y, como en Semana Santa no se abrió, fue en Navidad; la caja, en Semana Santa. El anillo se había colado por un descosido del bolsillo y llevaba años dando vueltas dentro del forro, como un planeta pequeño. Raquel lo notó al palpar el bajo del abrigo, justo a mitad de la oración. ¿La lógica o el santo? Raquel dice que las dos cosas, y que el orden da igual. San Antonio no dice nada. Él nunca presume."
+    },
+    {
+      "id": "banista-bournemouth",
+      "titulo": "El caso del bañista sin camisa",
+      "dificultad": "difícil",
+      "coleccion": "bournemouth",
+      "solo": [
+        "Raquel",
+        "Admin"
+      ],
+      "protagonistas": [
+        "Raquel",
+        "Mrs. Pemberton",
+        "Mr. Bunce",
+        "Miss Finch",
+        "Old Tom"
+      ],
+      "antes_titulo": "Bournemouth, diciembre",
+      "antes": "En diciembre, la playa de Bournemouth pertenece a las gaviotas. El mar es gris, las beach huts siguen empeñadas en ser de colores y los ingleses pasean en manga corta para demostrar algo que nadie les ha preguntado.\nRaquel paseaba por la orilla cuando vio a la policía levantar de la arena a un caballero: inmóvil, azulado y sin camisa. El inspector Hobbs resolvió el caso en nueve segundos, su mejor marca personal. «Muerto de frío», dictaminó, y se fue a por un fish and chips, porque las emociones fuertes le dan hambre. Las flojas también.\nRaquel tardó algo más. Junto al caballero había dos zapatos perfectamente alineados, con los calcetines doblados dentro. Nadie se muere de frío con tanto orden.",
+      "caso": "El caballero es Mr. Lumley, huésped de una pensión de Boscombe, hombre puntual, educado y, según su patrona, «incapaz de morirse sin avisar antes del desayuno». Su camisa no aparece. Cuatro vecinos pasaron esta mañana cerca de él, cada uno por un sitio y cada uno con algo en las manos: Mrs. Pemberton, la patrona, que llama «love» hasta al cartero y al recibo de la luz; Mr. Bunce, el del fish and chips, que fríe desde 1987 y huele en consecuencia; Miss Finch, guía de la Russell-Cotes, capaz de hablar cuarenta minutos sobre un jarrón; y Old Tom, que en verano maneja el ascensor del acantilado y en invierno echa de menos tener botones. Averigua quién tenía la camisa.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Mrs. Pemberton",
+            "Mr. Bunce",
+            "Miss Finch",
+            "Old Tom"
+          ],
+          "cortos": [
+            "Pemberton",
+            "Bunce",
+            "Finch",
+            "Tom"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En el pier",
+            "En las beach huts",
+            "En los Lower Gardens",
+            "Junto al cliff lift"
+          ],
+          "cortos": [
+            "Pier",
+            "Huts",
+            "Gardens",
+            "Lift"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba?",
+          "items": [
+            "Un termo de té",
+            "Un cucurucho de chips",
+            "Unos prismáticos",
+            "La camisa de Mr. Lumley"
+          ],
+          "cortos": [
+            "Termo",
+            "Chips",
+            "Prismáticos",
+            "Camisa"
+          ]
+        }
+      ],
+      "pistas": [
+        "Miss Finch no se acercó a las beach huts: tanto color antes de las nueve le provoca una jaqueca victoriana.",
+        "Quien estaba en el pier miraba el mar con prismáticos. Buscaba delfines. En Bournemouth. En diciembre. Sigue buscando.",
+        "Una gaviota atracó a quien llevaba los chips, en el pier o en los Lower Gardens. La policía tiene su descripción: blanca, gris y sin remordimientos.",
+        "Old Tom, o iba comiendo chips, o estaba en el pier. Una de las dos cosas; las dos, no, que a su edad es mucho programa.",
+        "Mr. Bunce no tocó la camisa: la camisa, según el inspector, huele a lavanda, y Mr. Bunce no ha olido a lavanda en su vida.",
+        "Old Tom hizo su paseo de siempre: o los Lower Gardens o las beach huts. Lleva cuarenta años sin improvisar y no piensa empezar un martes.",
+        "Mr. Bunce no soporta la arena en los zapatos: estuvo en los Lower Gardens o junto al cliff lift, que está parado hasta la primavera, como medio pueblo."
+      ],
+      "remate": "Quien tenía la camisa en las manos sabe por qué Mr. Lumley estaba sin ella. El inspector Hobbs, mientras tanto, interroga a la gaviota.",
+      "solucion": [
+        0,
+        1,
+        3
+      ],
+      "explicacion": "Old Tom estuvo en los Gardens o en las huts, así que no en el pier: entonces iba comiendo chips. La gaviota solo actúa en el pier o en los Gardens, luego Tom paseaba por los Lower Gardens. A Mr. Bunce le queda el cliff lift. El pier y las beach huts quedan para Mrs. Pemberton y Miss Finch, y como Miss Finch no pisó las huts, el pier y los prismáticos son suyos. Mrs. Pemberton estaba en las beach huts. Mr. Bunce no tocó la camisa: llevaba el termo. La camisa la tenía Mrs. Pemberton. «Pues claro que la tengo yo, love», dice. «Se la iba a planchar». Resulta que Mr. Lumley se entrena en secreto para el baño de Navidad de Boscombe: el año pasado se metió en el mar con camisa, chaleco y bufanda, y en el pub todavía le llaman «el Perchero». Este año, a pecho descubierto. Salió del agua, puso los zapatos en línea y se tumbó a practicar la respiración de la calma de un libro de la biblioteca (capítulo 3: «Sea usted una piedra»). Le salió demasiado bien. En ese momento la piedra abre un ojo: «¿Alguien ha dicho cuppa?». Mr. Bunce destapa el termo. Miss Finch empieza a explicar el origen del té y Mr. Lumley vuelve a cerrar el ojo. El inspector Hobbs tacha «cadáver», piensa un buen rato y escribe «inglés»."
     }
   ]
 }

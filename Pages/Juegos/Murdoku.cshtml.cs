@@ -71,7 +71,7 @@ public class MurdokuModel(AppDb db, AdvientoService adv, ConfigService cfg, Marc
     {
         if (id != null)
         {
-            var k = PuedeCasa(User) ? casa.Buscar(id) : null;
+            var k = casa.Buscar(id) is { } b && b.Ve(User) ? b : null;
             if (k != null && !SinCandado)
                 foreach (var x in Escalera(casa, k.Coleccion)) { if (x.Id == k.Id) break; if (!(await Leer(ClaveCasa(x))).Resuelta) { k = null; break; } }
             return k == null ? (null, "") : (k.Casilla, ClaveCasa(k));
@@ -95,10 +95,10 @@ public class MurdokuModel(AppDb db, AdvientoService adv, ConfigService cfg, Marc
         {
             if (PuedeCasa(User))
             {
-                foreach (var col in new[] { "casa", "raquel", "cine" })
+                foreach (var col in new[] { "bournemouth", "casa", "raquel", "cine" })
                 {
                     var abierto = true;
-                    foreach (var k in Escalera(casa, col))
+                    foreach (var k in Escalera(casa, col).Where(k => k.Ve(User)))
                     {
                         var hecho = (await Leer(ClaveCasa(k))).Resuelta;
                         CasosCasa.Add(new(k.Id, k.Titulo, k.Dificultad, k.Protagonistas, hecho, abierto || SinCandado, col));

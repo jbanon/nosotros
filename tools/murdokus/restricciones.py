@@ -220,4 +220,15 @@ CASOS = {
         lambda ab, ac, bc: ab[3] == 1,               # la máquina de coser, en verano
         lambda ab, ac, bc: (ab[1] == 3) != (ac[1] == 2),   # la caja de botones: o este invierno o con linterna, no las dos
     ],
+    # --- Raquel en Bournemouth (2026-12-22) ---
+    # Pemberton0 Bunce1 Finch2 Tom3 · pier0 huts1 gardens2 lift3 · termo0 chips1 prismáticos2 camisa3
+    "banista-bournemouth": [
+        lambda ab, ac, bc: ab[2] != 1,               # Miss Finch no fue a las huts
+        lambda ab, ac, bc: bc[0] == 2,               # en el pier, prismáticos
+        lambda ab, ac, bc: bc[0] == 1 or bc[2] == 1, # los chips, en el pier o en los Gardens
+        lambda ab, ac, bc: (ac[3] == 1) != (ab[3] == 0),   # Tom: o chips o pier
+        lambda ab, ac, bc: ac[1] != 3,               # Bunce no tocó la camisa
+        lambda ab, ac, bc: ab[3] in (1, 2),          # Tom: Gardens o huts
+        lambda ab, ac, bc: ab[1] in (2, 3),          # Bunce: Gardens o cliff lift
+    ],
 }

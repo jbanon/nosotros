@@ -81,6 +81,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-22 | Murdoku «El caso del bañista sin camisa» (Raquel en Bournemouth, difícil; solo Raquel y Javi, campo `solo`) | — |
 | 2026-12-20 | Murdokus: saga «Raquel y el santo de las cosas perdidas» (lentilla, llaves en el descampado, anillo de pedida; fácil, media y difícil), colección propia con prólogo e interludios (`antes`/`antes_titulo` en el JSON). Comprobados con `tools/murdokus` | — |
 | 2026-12-18 | ¡Elsa, detrás!: BriskaPedorra (dibujo propio; se gana con la escoba ganando la partida, una vez; regalo al día siguiente de la primera partida de Elsa, hasta el 6-1; secreta hasta abrir) | 8731c6d |
 | 2026-12-18 | ¡Elsa, detrás!: campo grande (1,2 × 2,2), Elsa más lenta (0,5), cámara que inclina menos a los de los lados; pinza reequilibrada (55–59 %) | bf157fa |
