@@ -129,6 +129,15 @@
         <small>@(beC.Total > 0 ? $"{beC.Total.ToString("N0", new System.Globalization.CultureInfo("de-DE"))} besitos y subiendo" : User.EsAdmin() ? "Su vale del día 15: pruébalo sin gastarlo" : "Cinco minutitos más…")</small></span>
     </a>
 }
+@if (Love.Services.Squishy.Puede(User))
+{
+    // Squishy Mullidito®, edición Raquel (2026-12-23): solo Raquel y Javi
+    <a class="jg-regalo" href="/Juegos/Squishy">
+        <span class="jg-regalo-ico" aria-hidden="true">🧸</span>
+        <span><b>Squishy Mullidito®</b>
+        <small>Edición Raquel. No apta para microondas</small></span>
+    </a>
+}
 @if (await Borron.Puede(User))
 {
     // El Borrón (2026-12-13): solo Javi y Raquel hasta que Javi lo abra a los niños

@@ -68,6 +68,7 @@ builder.Services.AddScoped<PinAuth>();
 builder.Services.AddScoped<SeedService>();
 builder.Services.AddScoped<AdvientoService>();
 builder.Services.AddScoped<Besitos>();
+builder.Services.AddScoped<Squishy>();
 builder.Services.AddScoped<Cuescos>();
 builder.Services.AddScoped<JuegosDiarios>();
 builder.Services.AddSingleton<BriskaImagenes>();

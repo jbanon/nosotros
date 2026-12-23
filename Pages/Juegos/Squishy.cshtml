@@ -1,0 +1,96 @@
+@page
+@using Love.Services
+@model Love.Pages.Juegos.SquishyModel
+@{
+    ViewData["Title"] = "Squishy Mullidito®";
+    ViewData["Tema"] = "navidad";
+    var c = Model.Cuenta;
+    var datos = System.Text.Json.JsonSerializer.Serialize(new
+    {
+        url = "/Juegos/Squishy", admin = User.EsAdmin(), abierta = c.Abierta, n = c.N, combos = c.Combos, venganzas = c.Venganzas, logros = c.Logros ?? [],
+        lista = Squishy.Logros.Select(l => new { id = l.Id, emoji = l.Emoji, nombre = l.Nombre, texto = l.Texto, pista = l.Pista }),
+        dice = Squishy.Dice, etiqueta = Squishy.Etiqueta, ruidos = Squishy.Ruidos.Select(r => new { son = r.Son, ruido = r.Ruido }),
+        javi = Squishy.FrasesJavi, combo = Squishy.FraseCombo, mordisco = Besitos.FraseMordisco,
+    });
+}
+<link rel="stylesheet" href="/css/squishy.css" asp-append-version="true" />
+<div class="adviento dia">
+    <div class="cielo"></div>
+    <header class="adv-cab">
+        <a class="volver" href="/Juegos" aria-label="Volver">‹</a>
+        <div class="crece">
+            <p class="adv-sobre">Juegos · solo vosotros</p>
+            <h1>🧸 Squishy</h1>
+        </div>
+    </header>
+
+    <section class="sqm-caja" id="sqm-caja" aria-label="La caja">
+        <span class="sqm-colgador" aria-hidden="true"></span>
+        <p class="sqm-marca">Squishy<b>Mullidito<sup>®</sup></b></p>
+        <p class="sqm-edicion">Edición Raquel · única en el mundo</p>
+        <div class="sqm-ventana" id="sqm-ventana">
+            <partial name="_SquishyEscena" />
+            <span class="sqm-brillo" aria-hidden="true"></span>
+        </div>
+        <span class="sqm-pegatina uno" aria-hidden="true">Hace<b>«ñiii»</b></span>
+        <span class="sqm-pegatina dos" aria-hidden="true">Edad<br />recomendada:<b>Javi</b></span>
+        <button type="button" class="sqm-abrir" id="sqm-abrir" disabled>@(c.Abierta ? "Sacarla de la caja" : "✂️ Abrir por aquí")</button>
+        <p class="sqm-pilas">@(c.N > 0 ? $"Apretada {c.N.ToString("N0", new System.Globalization.CultureInfo("de-DE"))} veces. Sigue como nueva" : "Pilas no incluidas: funciona con besos")</p>
+    </section>
+    @if (User.EsAdmin()) { <p class="sq-nota-admin">Lo tuyo no se guarda ni toca lo de Raquel. A ella le sale el aviso en su portada hasta que abra la caja.</p> }
+
+    <section class="sqm-dorso">
+        <h2>Instrucciones</h2>
+        <ol>@foreach (var t in Squishy.Instrucciones) { <li>@t</li> }</ol>
+    </section>
+    <section class="sqm-dorso aviso">
+        <h2>⚠️ Advertencias</h2>
+        <ul>@foreach (var t in Squishy.Advertencias) { <li>@t</li> }</ul>
+    </section>
+    <section class="sqm-dorso">
+        <h2>Ficha técnica</h2>
+        <dl>@foreach (var (que, cuanto) in Squishy.Ficha) { <div><dt>@que</dt><dd>@cuanto</dd></div> }</dl>
+    </section>
+    <section class="sqm-dorso">
+        <h2>Opiniones de clientes</h2>
+        <p class="sqm-nota"><b>5,0</b> <span aria-label="cinco estrellas">★★★★★</span> @Squishy.Opiniones.Length opiniones · 1 cliente</p>
+        @foreach (var (quien, texto) in Squishy.Opiniones)
+        {
+            <blockquote><p><span aria-hidden="true">★★★★★</span> @texto</p><cite>@quien</cite></blockquote>
+        }
+    </section>
+</div>
+
+<div class="sqm" id="sqm" hidden role="dialog" aria-label="Squishy Mullidito" data-quien="raquel">
+    <div class="sqm-arriba">
+        <button type="button" class="sqm-redondo" id="sqm-salir" aria-label="Guardar en la caja">‹</button>
+        <div class="sqm-cuenta"><b id="sqm-n">0</b><small id="sqm-que">apretujones</small></div>
+        <div class="sqm-dcha">
+            <button type="button" class="sqm-redondo" id="sqm-mudo" aria-label="Quitar sonido">🔊</button>
+            <button type="button" class="sqm-redondo" id="sqm-medallas" aria-label="Logros">🏅</button>
+        </div>
+    </div>
+    <div class="sqm-hueco"><p class="sqm-dice" id="sqm-dice" aria-live="polite" hidden></p></div>
+    <div class="sqm-escena" id="sqm-escena"></div>
+    <p class="sqm-frase" id="sqm-frase" hidden></p>
+    <div class="sqm-abajo">
+        <div class="sqm-manos" role="group" aria-label="Qué le haces">
+            <button type="button" data-mano="abrazo"><span aria-hidden="true">🤗</span>Abrazo</button>
+            <button type="button" data-mano="beso"><span aria-hidden="true">💋</span>Besito</button>
+            <button type="button" data-mano="mordisco"><span aria-hidden="true">😬</span>Mordisquito</button>
+            <button type="button" data-mano="apretar" aria-pressed="true"><span aria-hidden="true">🤏</span>Apretar</button>
+        </div>
+        <button type="button" class="sqm-cambio" id="sqm-cambio">😈 Vengarse de Javi</button>
+    </div>
+    <p class="sqm-aviso" id="sqm-aviso" role="status" hidden></p>
+    <div class="sqm-panel" id="sqm-panel" hidden>
+        <div class="sqm-panel-caja">
+            <h2>Logros <small id="sqm-cuantos"></small></h2>
+            <ul id="sqm-lista"></ul>
+            <button type="button" class="sqm-abrir" id="sqm-cerrar">Seguir apretando</button>
+        </div>
+    </div>
+</div>
+<script type="application/json" id="sqm-datos">@Html.Raw(datos)</script>
+@Html.AntiForgeryToken()
+@section Scripts { <script src="/js/squishy.js" asp-append-version="true"></script> }

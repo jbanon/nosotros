@@ -85,6 +85,14 @@
             </div>
         </a>
     }
+    @if (Model.SquishySinAbrir)
+    {
+        <a class="lectura-aviso" href="/Juegos/Squishy">
+            <span class="ico">📦</span>
+            <span class="crece"><b>Ha llegado un paquete para ti</b><br /><span>Pone «muy mullidito» y «apretar aquí». Está sin abrir</span></span>
+            <span class="flecha">›</span>
+        </a>
+    }
     @if (Model.MurdokuSuyo is { } mk)
     {
         <a class="lectura-aviso" href="/Juegos/Murdoku/casa/@mk.Id">

@@ -590,6 +590,18 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   botón «+100 (prueba)».
 - En Juegos, solo Javi (siempre) y Raquel (desde que lo gana). Los niños e invitados, ni por URL. Fuera de Récords, noticias y dado.
 
+## Squishy Mullidito®, edición Raquel (Javier, 2026-12-23)
+- Raquel es mullidita y Javi la usa de squishy. Tierno, gracioso y un poco pícaro, **nunca explícito**: los muñecos van siempre en
+  pijama y las chichitas son los michelines y la barriguita, mote cariñoso. Ni una broma sobre peso o talla.
+- **Solo Raquel y Javi** (`Squishy.Puede`), ni niños ni invitados, ni por URL. Fuera de Récords y noticias. Todos los textos están en
+  `Services/Squishy.cs` y llegan por JSON; `js/squishy.js` y `css/squishy.css` (prefijo `sqm-`) son públicos y no llevan ninguno privado.
+- Las frases grandes de Javi son **las de «Los mil besitos»**, ninguna nueva. Las opiniones de la caja las firma él en broma.
+  El Javi de juguete no habla: solo hace ruidos, y lo demás lo cuenta «la etiqueta».
+- Combo legendario: abrazo → besito → mordisquito → chichitas (el orden de las instrucciones). El primero de Raquel da **una tirada del
+  dado, una sola vez**; si ese día ya no caben más Briskas, queda para otro combo.
+- `Config["squishy"]` = lo de Raquel; lo de Javi no se guarda. El aviso de su portada se quita al abrir la caja, no al entrar.
+- Dibujo en `_SquishyEscena.cshtml` (cabezas de los besitos, cuerpos propios). El JS lee los trazos y mueve cada punto con muelles (`AJ`).
+
 ## Bolas de Navidad (Javier, 2026-12-01)
 - Juego de seguimiento de objetos (tipo "multiple object tracking"): unas bolas brillan doradas 2,3 s, luego todas
   iguales se mueven rebotando y al pararse se tocan las doradas. Nivel n: seguir 2+⌊(n-1)/2⌋ de 2·seguir+2 bolas,

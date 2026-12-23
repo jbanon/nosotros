@@ -28,6 +28,7 @@
   cuescos y diga cuáles fuera, que pruebe el ritmo y el sonido en móviles, la versión buena el jueves 17 a las 20:00, y abrirlo el viernes.
   Sin hacer: «Graba el tuyo» (micrófono), solo si sobra tiempo.
 - **Los mil besitos**: Javier lo prueba en el móvil antes del día 15 (Juegos, o Admin → Adviento → día 15): sonidos, dedo puesto y ritmo.
+- **Squishy Mullidito®**: falta que Javier lo vea en el móvil (el dibujo de los cuerpos es nuevo y no lo ha visto nadie), oiga los ruidos y dé el visto bueno a las opiniones que firma él (`Services/Squishy.cs`).
 - Inventar un juego nuevo para la casilla del día 13 del adviento (el Arkanoid ya está abierto en Juegos desde el 21-11).
 - **«¡Elsa, detrás!» (SECRETO, regalo del viernes 18-12)** a Nosotros-Opus y **Salón de la Fama completo** a Nosotros-Sonnet:
   `.arq/borradores/elsa-detras.md`.
@@ -84,7 +85,8 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | 2026-12-23 | Criptofrases de la casa: 6 de Javi para Raquel (Bournemouth), solo ellos dos, aviso en su portada | — |
 | 2026-12-22 | Murdoku «El caso del bañista sin camisa» (Raquel en Bournemouth, difícil; solo Raquel y Javi, campo `solo`) | — |
 | 2026-12-22 | Murdoku del bañista: textos repasados con más humor británico (mismas pistas lógicas, solución única); fuera el detalle de cómo lo levantaron | 4261298 |
-| 2026-12-22 | Murdoku «El caso de la escalera que no llevaba a ninguna parte» (Raquel en Bournemouth, 2.º; con dos fotos de Javi, campo `fotos`) | (este) |
+| 2026-12-22 | Murdoku «El caso de la escalera que no llevaba a ninguna parte» (Raquel en Bournemouth, 2.º; con dos fotos de Javi, campo `fotos`) | f25f4f4 |
+| 2026-12-23 | «Squishy Mullidito®, edición Raquel» (`/Juegos/Squishy`, solo Raquel y Javi): caja de juguete con instrucciones y opiniones, muñeca que se deforma con el dedo, combo legendario, 12 logros y venganza contra Javi. Aviso en la portada de Raquel hasta que abra la caja. Sin migración | — |
 | 2026-12-20 | Murdokus: saga «Raquel y el santo de las cosas perdidas» (lentilla, llaves en el descampado, anillo de pedida; fácil, media y difícil), colección propia con prólogo e interludios (`antes`/`antes_titulo` en el JSON). Comprobados con `tools/murdokus` | — |
 | 2026-12-18 | ¡Elsa, detrás!: BriskaPedorra (dibujo propio; se gana con la escoba ganando la partida, una vez; regalo al día siguiente de la primera partida de Elsa, hasta el 6-1; secreta hasta abrir) | 8731c6d |
 | 2026-12-18 | ¡Elsa, detrás!: campo grande (1,2 × 2,2), Elsa más lenta (0,5), cámara que inclina menos a los de los lados; pinza reequilibrada (55–59 %) | bf157fa |

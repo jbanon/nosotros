@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Love.Pages.Amor;
 
-public class IndexModel(MensajeService mensajes, ConfigService config, AppDb db, AdvientoService adv, VinetaService vinetas, ArteService arte, EfemeridesService efemerides, Love.Services.Misterio misterio, Love.Services.MurdokusCasa murdokus, Love.Services.CriptofrasesCasa criptos) : PageModel
+public class IndexModel(MensajeService mensajes, ConfigService config, AppDb db, AdvientoService adv, VinetaService vinetas, ArteService arte, EfemeridesService efemerides, Love.Services.Misterio misterio, Love.Services.MurdokusCasa murdokus, Love.Services.CriptofrasesCasa criptos, Love.Services.Squishy squishy) : PageModel
 {
     public DateOnly Fecha { get; set; }
     public MensajeDelDia Msg { get; set; } = null!;
@@ -36,6 +36,8 @@ public class IndexModel(MensajeService mensajes, ConfigService config, AppDb db,
     public Love.Services.MurdokusCasa.Caso? MurdokuSuyo { get; set; }
     /// <summary>Criptofrases de la casa que le quedan por descifrar.</summary>
     public int CriptosPendientes { get; set; }
+    /// <summary>La caja del «Squishy Mullidito®» (2026-12-23): en su portada hasta que la abra. Javi la ve en la vista previa.</summary>
+    public bool SquishySinAbrir { get; set; }
     /// <summary>Capítulo de arte de esta semana, mientras Raquel no lo haya abierto.</summary>
     public Capitulo? CapituloSemana { get; set; }
     public int ObrasPublicadas { get; set; }
@@ -60,6 +62,7 @@ public class IndexModel(MensajeService mensajes, ConfigService config, AppDb db,
                 if (!v.Contains("\"Resuelta\":true")) { MurdokuSuyo = k; break; }
             }
         if (yoM > 0 && Love.Services.CriptofrasesCasa.Puede(User)) CriptosPendientes = criptos.Todas.Count - (await criptos.Resueltas(config, yoM)).Count;
+        SquishySinAbrir = (User.IsInRole(nameof(Rol.Raquel)) || Preview) && !(await squishy.Leer()).Abierta;
         Proximo = await mensajes.Proxima(Fecha);
         Firma = await config.Get(ConfigClaves.Firma, "Javier");
         Nombre = await config.Get(ConfigClaves.NombreElla, "Raquel");
