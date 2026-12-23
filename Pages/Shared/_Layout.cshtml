@@ -149,5 +149,19 @@
         <script>addEventListener('load', () => setTimeout(() => window.avisoTiradas?.(), 900));</script>
     }
     @await RenderSectionAsync("Scripts", required: false)
+    <script>
+        // Barra de estado del móvil del color real del fondo de cada página (temas, Navidad, modo oscuro).
+        (function () {
+            function fondo() {
+                for (const el of [document.body, document.documentElement]) {
+                    const c = getComputedStyle(el).backgroundColor;
+                    if (c && c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c)) return c;
+                }
+            }
+            function pinta() { const c = fondo(); if (c) document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.removeAttribute('media'); m.content = c; }); }
+            pinta(); addEventListener('load', pinta);
+            matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => setTimeout(pinta, 50));
+        })();
+    </script>
 </body>
 </html>
