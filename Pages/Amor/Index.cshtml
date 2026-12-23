@@ -93,6 +93,14 @@
             <span class="flecha">›</span>
         </a>
     }
+    @if (Model.CriptosPendientes > 0)
+    {
+        <a class="lectura-aviso" href="/Juegos/Criptofrases">
+            <span class="ico">🔡</span>
+            <span class="crece"><b>Tengo cosas que decirte, en clave</b><br /><span>@(Model.CriptosPendientes == 1 ? "Te queda 1 criptofrase" : $"{Model.CriptosPendientes} criptofrases") · para el sofá, con manta</span></span>
+            <span class="flecha">›</span>
+        </a>
+    }
     @if (Model.ObraSemana != null)
     {
         <a class="lectura-aviso" href="/Arte/Ver/@Model.ObraSemana.Id">

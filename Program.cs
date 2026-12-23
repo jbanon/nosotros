@@ -72,6 +72,7 @@ builder.Services.AddScoped<Cuescos>();
 builder.Services.AddScoped<JuegosDiarios>();
 builder.Services.AddSingleton<BriskaImagenes>();
 builder.Services.AddSingleton<MurdokusCasa>();
+builder.Services.AddSingleton<CriptofrasesCasa>();
 builder.Services.AddSingleton<MarronesContenido>();
 builder.Services.AddScoped<Marrones>();
 builder.Services.AddScoped<MarronesLiante>();

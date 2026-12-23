@@ -13,6 +13,7 @@
 @inject Love.Services.ConfigService Cfg
 @inject Love.Data.AppDb Db
 @inject Love.Services.MurdokusCasa MkCasa
+@inject Love.Services.CriptofrasesCasa Criptos
 @inject Love.Services.PuzzleCasa PuzzleCasa
 @inject Love.Services.Regalos Regalos
 @inject Love.Services.Marrones Marrones
@@ -234,6 +235,16 @@
 @{
     var mkAdv = Love.Pages.Juegos.MurdokuModel.Puede(User) ? (await Love.Pages.Juegos.MurdokuModel.Disponibles(Db)).Count : 0;
     var mkCasa = Love.Pages.Juegos.MurdokuModel.PuedeCasa(User) ? MkCasa.Casos.Count(k => k.Ve(User)) : 0;
+}
+@if (Love.Services.CriptofrasesCasa.Puede(User) && Criptos.Todas.Count > 0)
+{
+    <a class="jg-tarjeta jg-murdoku" href="/Juegos/Criptofrases">
+        <div class="jg-vista" aria-hidden="true">🔡</div>
+        <div class="jg-texto">
+            <h2>Criptofrases <span class="jg-badge">nuevo</span></h2>
+            <p>@Criptos.Todas.Count mensajes en clave: cada número es una letra.</p>
+        </div>
+    </a>
 }
 @if (mkAdv + mkCasa > 0)
 {

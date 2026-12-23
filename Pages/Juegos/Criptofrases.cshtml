@@ -1,0 +1,50 @@
+@page "{id?}"
+@model Love.Pages.Juegos.CriptofrasesModel
+@{
+    var c = Model.Una;
+    ViewData["Title"] = c == null ? "Criptofrases" : c.Titulo;
+    var siguiente = Model.Todas.SkipWhile(x => x.Id != c?.Id).Skip(1).FirstOrDefault();
+}
+<div class="adviento dia" data-particulas="nieve">
+    <div class="cielo"></div>
+    <div class="particulas" id="particulas"></div>
+    <header class="adv-cab">
+        <a class="volver" href="@(c == null ? "/Juegos" : "/Juegos/Criptofrases")" aria-label="Volver">‹</a>
+        <div class="crece">
+            <p class="adv-sobre">@(c == null ? "Juegos · para leer despacio" : $"Criptofrase · {c.Dificultad}")</p>
+            <h1>@(c == null ? "🔡 Criptofrases de la casa" : c.Titulo)</h1>
+        </div>
+    </header>
+    @if (c == null)
+    {
+        <section class="adv-intro"><p>Cada número es una letra. Toca una casilla, escribe, y a ver qué te estoy diciendo.</p></section>
+        <h2 class="mk-sec">✉️ Desde Bournemouth <small>@Model.Hechas.Count de @Model.Todas.Count resueltas</small></h2>
+        <div class="mk-lista">
+            @foreach (var x in Model.Todas)
+            {
+                var hecha = Model.Hechas.Contains(x.Id);
+                <a class="mk-caso @(hecha ? "hecho" : "")" href="/Juegos/Criptofrases/@x.Id">
+                    <span class="mk-dia">🔡</span>
+                    <span class="crece"><b>@x.Titulo</b><small>@(hecha ? "✓ Descifrada" : x.Dificultad)</small></span>
+                    <span class="mk-ir">›</span>
+                </a>
+            }
+        </div>
+        <p class="suave2 centrado">Descifrar una da la tirada del día del dado de la BriskaFama 🎲</p>
+    }
+    else
+    {
+        <section class="adv-tarjeta juego" id="juego" data-tipo="Criptofrase"></section>
+        <div class="adv-acciones" id="acciones">
+            <button class="btn adv-btn primario" id="comprobar" type="button">Comprobar</button>
+            <button class="btn adv-btn fantasma" id="pista" type="button">Una pista</button>
+        </div>
+        <p class="adv-msg" id="msg"></p>
+        <p class="centrado"><a class="btn adv-btn fantasma" href="/Juegos/Criptofrases@(siguiente == null ? "" : "/" + siguiente.Id)">@(siguiente == null ? "Volver a la lista" : "La siguiente ›")</a></p>
+        <script id="datos" type="application/json">@Html.Raw(Model.DatosJson)</script>
+    }
+</div>
+@Html.AntiForgeryToken()
+@section Scripts {
+    @if (c != null) { <script src="/js/adviento.js" asp-append-version="true"></script> }
+}

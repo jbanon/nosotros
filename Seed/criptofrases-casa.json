@@ -1,0 +1,52 @@
+{
+  "criptofrases": [
+    {
+      "id": "bonita",
+      "titulo": "Parte médico",
+      "dificultad": "fácil",
+      "frase": "Eres muy bonita, incluso tapada hasta las cejas.",
+      "pista": "Lo primero que hay que decirte",
+      "semilla": 20261223
+    },
+    {
+      "id": "hobbs",
+      "titulo": "El informe de Hobbs",
+      "dificultad": "fácil",
+      "frase": "El inspector Hobbs ha resuelto tu caso: falta de mimos. Y de té.",
+      "pista": "Investigación cerrada",
+      "semilla": 20261224
+    },
+    {
+      "id": "cuestas",
+      "titulo": "La culpable",
+      "dificultad": "media",
+      "frase": "La culpa es de las cuestas, no tuya. Las he denunciado y no contestan.",
+      "pista": "Sobre la caminata de ayer",
+      "semilla": 20261225
+    },
+    {
+      "id": "sofa",
+      "titulo": "Orden de reposo",
+      "dificultad": "media",
+      "frase": "Prohibido levantarse del sofá, pequeña mimosia. El té lo traigo yo y las gaviotas vigilan la puerta.",
+      "pista": "Se cumple sin rechistar",
+      "semilla": 20261226
+    },
+    {
+      "id": "muelle",
+      "titulo": "El muelle puede esperar",
+      "dificultad": "difícil",
+      "frase": "Hoy el muelle tendrá que esperar. Yo ya tengo delante el paraíso hecho chichitas.",
+      "pista": "Con vistas mejores que las del mar",
+      "semilla": 20261227
+    },
+    {
+      "id": "gaviota",
+      "titulo": "Plan para mañana",
+      "dificultad": "difícil",
+      "frase": "Nenita nitchtipitchti, si mañana tampoco puedes andar, alquilo una gaviota grande y que nos lleve a por mordisquitos del amor.",
+      "pista": "Transporte muy británico",
+      "semilla": 20261228
+    }
+  ]
+}

@@ -768,6 +768,10 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Campo opcional `fotos` (`archivo` en `Seed/murdokus-img`, `pie`): se sirven por `?handler=Foto&n=` solo a quien puede jugar ese caso. Sin EXIF,
   matrículas ni gente. La iglesia de «la escalera» va sin nombre y su historia es inventada (el propio texto lo dice con guasa).
 
+## Criptofrases de la casa (Javier, 2026-12-23)
+- `Seed/criptofrases-casa.json`, `/Juegos/Criptofrases/{id}`, motor y JS del adviento. Solo Raquel y Javi; aviso en la portada
+  de Raquel mientras le queden. Progreso `cripto:{u}:{id}`, tirada de dado «cripto». Habla Javi, con sus frases de siempre.
+
 ## Murdokus «Casos de película y de cuento» (Javier, 2026-12-09)
 - 10 casos más en el mismo `Seed/murdokus-casa.json` con `"coleccion": "cine"`: Vengadores, Harry Potter, Crepúsculo, El Señor
   de los Anillos, Piratas del Caribe, Sherlock Holmes, Alicia, Caperucita, Ricitos de Oro y Cenicienta. Todos de 4×4×4: 4 «media»
