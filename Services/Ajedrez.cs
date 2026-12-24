@@ -4,7 +4,7 @@ using System.Text.Json.Nodes;
 namespace Love.Services;
 
 /// <summary>
-/// Problemas de ajedrez en cuatro niveles (mate en 1, en 2 y en 3, y tácticas para ganar material), de la base de datos pública de Lichess (CC0), en Seed/ajedrez.json.
+/// Problemas de ajedrez en cinco niveles (mate en 1, en 2 y en 3, ganar material y combinaciones largas), y los conceptos de «Aprende» (Seed/ajedrez-aprende.json), de la base de datos pública de Lichess (CC0), en Seed/ajedrez.json.
 /// «Jugadas»: la primera es del rival (la que deja la posición del problema) y después van, alternadas, las del que resuelve y las respuestas.
 /// El tablero y las reglas viven en el navegador (js/ajedrez.js); aquí solo se sirven los datos y se apunta lo resuelto por cada uno.
 /// </summary>
@@ -17,6 +17,21 @@ public class Ajedrez(IWebHostEnvironment env)
         public bool JuegaBlancas => Fen.Split(' ')[1] == "b";
         public bool EsMate => Tipo == "mate";
         public string Titulo => EsMate ? $"Mate en {Mates}" : "Gana material";
+    }
+
+    /// <summary>Un concepto de táctica o estrategia, con su posición de ejemplo. «Tema»: el de los problemas donde probarlo.</summary>
+    public record Concepto(string Id, string Grupo, string Nombre, string Emoji, string Texto, string Fen, string[][] Flechas, string[] Casillas, string? Tema);
+    record Conceptos_(List<Concepto> Conceptos);
+    List<Concepto>? conceptos;
+    public IReadOnlyList<Concepto> Conceptos => conceptos ??= CargarConceptos();
+    List<Concepto> CargarConceptos()
+    {
+        try
+        {
+            var json = File.ReadAllText(Path.Combine(env.ContentRootPath, "Seed", "ajedrez-aprende.json"));
+            return JsonSerializer.Deserialize<Conceptos_>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })?.Conceptos ?? [];
+        }
+        catch { return []; }
     }
 
     public const string Fuente = "Problemas de la base de datos pública de Lichess (dominio público, CC0).";

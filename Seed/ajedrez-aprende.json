@@ -1,0 +1,403 @@
+{
+ "conceptos": [
+  {
+   "id": "horquilla",
+   "grupo": "tactica",
+   "nombre": "Horquilla",
+   "emoji": "🍴",
+   "texto": "Una pieza ataca dos a la vez y el rival solo puede salvar una. El caballo es el rey de este truco: salta donde nadie lo espera. Aquí da jaque y, de paso, se merienda la torre.",
+   "fen": "r3k3/2N5/8/8/8/8/8/4K3 b q - 0 1",
+   "flechas": [
+    [
+     "c7",
+     "e8"
+    ],
+    [
+     "c7",
+     "a8"
+    ]
+   ],
+   "casillas": [],
+   "tema": "Horquilla"
+  },
+  {
+   "id": "clavada",
+   "grupo": "tactica",
+   "nombre": "Clavada",
+   "emoji": "📌",
+   "texto": "Una pieza no puede moverse porque detrás hay otra más valiosa. El caballo de c6 quiere irse, pero dejaría a su rey vendido: está clavado. Y a una pieza clavada se la ataca sin piedad.",
+   "fen": "4k3/8/2n5/1B6/8/8/8/4K3 b - - 0 1",
+   "flechas": [
+    [
+     "b5",
+     "e8"
+    ]
+   ],
+   "casillas": [
+    "c6"
+   ],
+   "tema": "Clavada"
+  },
+  {
+   "id": "ensartada",
+   "grupo": "tactica",
+   "nombre": "Ensartada",
+   "emoji": "🍢",
+   "texto": "Es la clavada al revés: delante está la pieza gorda. El rey tiene que apartarse del jaque y lo que hay detrás se queda solo, como un pincho sin defensa.",
+   "fen": "4q3/8/8/4k3/8/8/8/4R2K b - - 0 1",
+   "flechas": [
+    [
+     "e1",
+     "e8"
+    ]
+   ],
+   "casillas": [
+    "e5",
+    "e8"
+   ],
+   "tema": "Ensartada"
+  },
+  {
+   "id": "descubierto",
+   "grupo": "tactica",
+   "nombre": "Ataque descubierto",
+   "emoji": "🎭",
+   "texto": "Una pieza se quita de en medio y la de atrás ataca por sorpresa. El caballo se va a c3: la torre da jaque al rey y el caballo, mientras tanto, apunta a la dama. Dos sustos por el precio de uno.",
+   "fen": "4k3/8/8/3q4/4N3/8/8/4R1K1 w - - 0 1",
+   "flechas": [
+    [
+     "e4",
+     "c3"
+    ],
+    [
+     "e1",
+     "e8"
+    ],
+    [
+     "c3",
+     "d5"
+    ]
+   ],
+   "casillas": [],
+   "tema": "Ataque descubierto"
+  },
+  {
+   "id": "doble",
+   "grupo": "tactica",
+   "nombre": "Jaque doble",
+   "emoji": "⚡",
+   "texto": "Dos piezas dan jaque a la vez. No se puede tapar ni comer a las dos: al rey solo le queda correr. Es el susto más gordo del tablero.",
+   "fen": "4k3/8/8/8/4N3/8/8/4R1K1 w - - 0 1",
+   "flechas": [
+    [
+     "e4",
+     "f6"
+    ],
+    [
+     "e1",
+     "e8"
+    ],
+    [
+     "f6",
+     "e8"
+    ]
+   ],
+   "casillas": [],
+   "tema": "Jaque doble"
+  },
+  {
+   "id": "desviacion",
+   "grupo": "tactica",
+   "nombre": "Desviación",
+   "emoji": "🪤",
+   "texto": "Se obliga a un defensor a dejar su puesto. La torre de d8 cuida de su dama, pero tiene que acudir al jaque de e8. Y en cuanto se va, la dama se queda sola.",
+   "fen": "3r2k1/5ppp/8/3q4/8/7P/3Q1PP1/4R1K1 w - - 0 1",
+   "flechas": [
+    [
+     "e1",
+     "e8"
+    ],
+    [
+     "d8",
+     "e8"
+    ],
+    [
+     "d2",
+     "d5"
+    ]
+   ],
+   "casillas": [],
+   "tema": "Desviación"
+  },
+  {
+   "id": "atraccion",
+   "grupo": "tactica",
+   "nombre": "Atracción",
+   "emoji": "🧲",
+   "texto": "Se regala algo para que una pieza rival vaya justo a la casilla mala. La torre se sacrifica en h8, el rey se la come… y el caballo salta a f7 atacando al rey y a la dama.",
+   "fen": "3q2k1/5pp1/8/4N3/8/8/5PP1/6KR w - - 0 1",
+   "flechas": [
+    [
+     "h1",
+     "h8"
+    ],
+    [
+     "e5",
+     "f7"
+    ],
+    [
+     "f7",
+     "d8"
+    ]
+   ],
+   "casillas": [
+    "h8"
+   ],
+   "tema": "Atracción"
+  },
+  {
+   "id": "sobrecarga",
+   "grupo": "tactica",
+   "nombre": "Sobrecarga",
+   "emoji": "🥵",
+   "texto": "Una pieza con demasiados encargos acaba fallando en alguno. La dama negra defiende a la vez el alfil y el caballo: si tiene que recuperar en un lado, abandona el otro.",
+   "fen": "6k1/4q3/8/6n1/1b6/8/7K/1R4R1 w - - 0 1",
+   "flechas": [
+    [
+     "b1",
+     "b4"
+    ],
+    [
+     "g1",
+     "g5"
+    ],
+    [
+     "e7",
+     "b4"
+    ],
+    [
+     "e7",
+     "g5"
+    ]
+   ],
+   "casillas": [],
+   "tema": null
+  },
+  {
+   "id": "defensor",
+   "grupo": "tactica",
+   "nombre": "Eliminar al defensor",
+   "emoji": "🧹",
+   "texto": "Si una pieza está protegida, primero se quita al guardaespaldas. El alfil captura el caballo que defendía e5 y después el otro caballo cobra el premio.",
+   "fen": "4k3/8/2n5/1B2b3/8/5N2/8/4K3 w - - 0 1",
+   "flechas": [
+    [
+     "b5",
+     "c6"
+    ],
+    [
+     "f3",
+     "e5"
+    ]
+   ],
+   "casillas": [
+    "c6"
+   ],
+   "tema": "Eliminar al defensor"
+  },
+  {
+   "id": "pasillo",
+   "grupo": "tactica",
+   "nombre": "Mate de pasillo",
+   "emoji": "🚪",
+   "texto": "El rey está encerrado detrás de sus propios peones, y una torre o una dama llega a la última fila. No hay escapatoria. Consejo de veterano: deja una ventanita moviendo un peón.",
+   "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+   "flechas": [
+    [
+     "e1",
+     "e8"
+    ]
+   ],
+   "casillas": [
+    "f7",
+    "g7",
+    "h7"
+   ],
+   "tema": "Mate de pasillo"
+  },
+  {
+   "id": "centro",
+   "grupo": "estrategia",
+   "nombre": "El centro",
+   "emoji": "🎯",
+   "texto": "Las cuatro casillas del medio son la plaza del pueblo: desde allí se llega a todas partes. Quien manda en el centro mueve sus piezas con más libertad.",
+   "fen": "rnbqkbnr/pppppppp/8/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 1",
+   "flechas": [],
+   "casillas": [
+    "d4",
+    "e4",
+    "d5",
+    "e5"
+   ],
+   "tema": null
+  },
+  {
+   "id": "desarrollo",
+   "grupo": "estrategia",
+   "nombre": "Desarrollo",
+   "emoji": "🏃",
+   "texto": "Al empezar, saca caballos y alfiles antes de pasear la dama. Una pieza que se queda en su casa es como un jugador en el banquillo: no ayuda.",
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 1",
+   "flechas": [
+    [
+     "b1",
+     "c3"
+    ],
+    [
+     "d2",
+     "d3"
+    ]
+   ],
+   "casillas": [
+    "c1"
+   ],
+   "tema": null
+  },
+  {
+   "id": "enroque",
+   "grupo": "estrategia",
+   "nombre": "Enroque y rey seguro",
+   "emoji": "🏰",
+   "texto": "Con el enroque el rey se esconde en una esquina y la torre sale a jugar: dos favores en una jugada. Hazlo pronto y no muevas sin necesidad los peones que lo tapan.",
+   "fen": "r3k2r/pppq1ppp/2npbn2/2b1p3/2B1P3/2NPBN2/PPPQ1PPP/R3K2R w KQkq - 0 1",
+   "flechas": [
+    [
+     "e1",
+     "g1"
+    ],
+    [
+     "h1",
+     "f1"
+    ]
+   ],
+   "casillas": [
+    "f2",
+    "g2",
+    "h2"
+   ],
+   "tema": null
+  },
+  {
+   "id": "columnas",
+   "grupo": "estrategia",
+   "nombre": "Columnas abiertas",
+   "emoji": "🛣️",
+   "texto": "Una columna sin peones es una autopista para las torres. Ocúpala antes que el rival y entra hasta su cocina, que suele estar en la séptima fila.",
+   "fen": "6k1/pp3ppp/8/8/8/8/PP3PPP/3R2K1 w - - 0 1",
+   "flechas": [
+    [
+     "d1",
+     "d7"
+    ]
+   ],
+   "casillas": [
+    "d2",
+    "d3",
+    "d4",
+    "d5",
+    "d6"
+   ],
+   "tema": null
+  },
+  {
+   "id": "pasado",
+   "grupo": "estrategia",
+   "nombre": "Peón pasado",
+   "emoji": "🚀",
+   "texto": "Es un peón que ya no tiene peones enemigos que lo puedan frenar, ni de frente ni por los lados. Si llega al final se convierte en dama, así que alguien tiene que correr a pararlo.",
+   "fen": "6k1/5ppp/8/3P4/8/8/5PPP/6K1 w - - 0 1",
+   "flechas": [
+    [
+     "d5",
+     "d8"
+    ]
+   ],
+   "casillas": [
+    "d5"
+   ],
+   "tema": null
+  },
+  {
+   "id": "debiles",
+   "grupo": "estrategia",
+   "nombre": "Casillas débiles",
+   "emoji": "🕳️",
+   "texto": "Una casilla débil es la que ningún peón puede defender ya. Aquí d5 es un sofá libre para el caballo blanco: se sienta y de ahí no hay quien lo eche.",
+   "fen": "r1bq1rk1/pp2bppp/2np1n2/4p3/4P3/2N2N2/PPP1BPPP/R1BQ1RK1 w - - 0 1",
+   "flechas": [
+    [
+     "c3",
+     "d5"
+    ]
+   ],
+   "casillas": [
+    "d5"
+   ],
+   "tema": null
+  },
+  {
+   "id": "alfiles",
+   "grupo": "estrategia",
+   "nombre": "Alfil bueno y alfil malo",
+   "emoji": "😇",
+   "texto": "El alfil malo tropieza con sus propios peones, puestos en su mismo color. El negro de d7 está hecho un mueble; el blanco de d3 corre a sus anchas.",
+   "fen": "6k1/3b2pp/4p3/3pPp2/3P1P2/3B4/6PP/6K1 w - - 0 1",
+   "flechas": [
+    [
+     "d3",
+     "f5"
+    ]
+   ],
+   "casillas": [
+    "d7",
+    "d5",
+    "e6"
+   ],
+   "tema": null
+  },
+  {
+   "id": "actividad",
+   "grupo": "estrategia",
+   "nombre": "Piezas activas",
+   "emoji": "🤸",
+   "texto": "Una pieza vale lo que puede hacer. El caballo blanco, en el centro, mira a todos lados; el negro, arrinconado, casi ni respira. Antes de atacar, mejora tu peor pieza.",
+   "fen": "n5k1/pp3ppp/8/4N3/8/8/PP3PPP/6K1 w - - 0 1",
+   "flechas": [
+    [
+     "e5",
+     "c6"
+    ],
+    [
+     "e5",
+     "d7"
+    ],
+    [
+     "e5",
+     "f7"
+    ],
+    [
+     "e5",
+     "g4"
+    ],
+    [
+     "e5",
+     "c4"
+    ]
+   ],
+   "casillas": [
+    "a8"
+   ],
+   "tema": null
+  }
+ ]
+}

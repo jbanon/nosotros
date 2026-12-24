@@ -10,7 +10,12 @@
 @if (p == null)
 {
     var hechos = Model.Resueltos.Count(x => Model.Datos.Buscar(x) != null);
-    <p class="suave peq" style="margin-top:0">Encuentra el jaque mate… y después, gana material. Cuatro niveles, de menos a más. Llevas <b>@hechos</b> de @Model.Datos.Problemas.Count.</p>
+    <p class="suave peq" style="margin-top:0">Encuentra el jaque mate, gana material… y atrévete con el dragón. Cinco niveles, de menos a más. Llevas <b>@hechos</b> de @Model.Datos.Problemas.Count.</p>
+    <a class="aj-card aj-aprende" href="/Juegos/Ajedrez/Aprende">
+        <span class="aj-num">📚</span>
+        <span class="crece"><b>Aprende</b><small>Los trucos y los planes, con dibujos en el tablero</small></span>
+        <span class="aj-ir">›</span>
+    </a>
     @foreach (var n in Model.Datos.Niveles)
     {
         var lista = Model.Datos.Problemas.Where(x => x.Nivel == n.Id).ToList();

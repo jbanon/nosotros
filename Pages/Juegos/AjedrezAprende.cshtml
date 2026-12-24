@@ -1,0 +1,50 @@
+@page "/Juegos/Ajedrez/Aprende"
+@model Love.Pages.Juegos.AjedrezAprendeModel
+@{
+    ViewData["Title"] = "Aprende ajedrez";
+    int Col(string s) => s[0] - 'a';
+    int Fila(string s) => 8 - (s[1] - '0');
+    string N(double x) => x.ToString(System.Globalization.CultureInfo.InvariantCulture);
+}
+<div class="cab"><a class="volver" href="/Juegos/Ajedrez">‹</a><h1>Aprende ajedrez</h1></div>
+<p class="suave peq" style="margin-top:0">Toca una idea para abrirla. Las flechas enseñan el truco.</p>
+@foreach (var (grupo, titulo) in new[] { ("tactica", "⚔️ Táctica: los trucos"), ("estrategia", "🧭 Estrategia: el plan") })
+{
+    <h2 class="aj-nivel">@titulo</h2>
+    <div class="aj-lista">
+        @foreach (var c in Model.Conceptos.Where(x => x.Grupo == grupo))
+        {
+            var casillas = c.Fen.Split(' ')[0].Split('/').SelectMany(f => f.SelectMany(ch => char.IsDigit(ch) ? new string(' ', ch - '0') : ch.ToString())).ToArray();
+            var problema = Model.Problema(c.Tema);
+            <details class="aj-idea" id="@c.Id">
+                <summary><span class="aj-idea-ico">@c.Emoji</span><b class="crece">@c.Nombre</b><span class="aj-ir">›</span></summary>
+                <p>@c.Texto</p>
+                <div class="aj aj-ejemplo">
+                    <div class="aj-tablero-caja">
+                        <div class="aj-marcos">
+                            <div class="aj-tablero" role="img" aria-label="Ejemplo de @c.Nombre.ToLowerInvariant()">
+                                @for (var i = 0; i < 64; i++)
+                                {
+                                    var p = casillas[i];
+                                    var sq = $"{(char)('a' + i % 8)}{8 - i / 8}";
+                                    <span class="aj-c @((i / 8 + i % 8) % 2 == 1 ? "osc" : "cla") @(c.Casillas.Contains(sq) ? "marca" : "")">@if (p != ' ') {<span class="aj-p @(char.IsUpper(p) ? "bl" : "ne")">@("♚♛♜♝♞♟"["kqrbnp".IndexOf(char.ToLower(p))])&#xFE0E;</span>}</span>
+                                }
+                            </div>
+                            <svg class="aj-flechas" viewBox="0 0 8 8" aria-hidden="true">
+                                <defs><marker id="punta-@c.Id" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10z" /></marker></defs>
+                                @foreach (var f in c.Flechas)
+                                {
+                                    <line x1="@N(Col(f[0]) + .5)" y1="@N(Fila(f[0]) + .5)" x2="@N(Col(f[1]) + .5)" y2="@N(Fila(f[1]) + .5)" marker-end="url(#punta-@c.Id)" />
+                                }
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                @if (problema != null)
+                {
+                    <p class="centrado"><a class="btn primario" href="/Juegos/Ajedrez/@problema.Id">Pruébalo ›</a></p>
+                }
+            </details>
+        }
+    </div>
+}

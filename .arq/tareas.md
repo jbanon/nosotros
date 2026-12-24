@@ -82,6 +82,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-24 | Ajedrez: 16 problemas más, nivel 5 «Gran maestro» y sección «Aprende» (18 conceptos) | — |
 | 2026-12-23 | Criptofrases de la casa: 6 de Javi para Raquel (Bournemouth), solo ellos dos, aviso en su portada | — |
 | 2026-12-22 | Murdoku «El caso del bañista sin camisa» (Raquel en Bournemouth, difícil; solo Raquel y Javi, campo `solo`) | — |
 | 2026-12-22 | Murdoku del bañista: textos repasados con más humor británico (mismas pistas lógicas, solución única); fuera el detalle de cómo lo levantaron | 4261298 |
