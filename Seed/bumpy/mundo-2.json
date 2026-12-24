@@ -1,0 +1,360 @@
+{
+  "mundo": 2,
+  "nombre": "Sábado de limpieza",
+  "tema": "casa",
+  "pantallas": [
+    {
+      "id": "2-1", "nombre": "La gatera", "botes": 26,
+      "pista": "Quien pisa una gatera sale por la otra. Para pasar al otro lado de una boca, entra por su pareja.",
+      "suelo": [
+        "......",
+        ".==ab.",
+        "......",
+        "=bc===",
+        "......",
+        "==ac2="
+      ],
+      "barras": [
+        "..X...",
+        "..X...",
+        "..X...",
+        "..X...",
+        "..XX..",
+        "..X1.."
+      ],
+      "cosas": [
+        "......",
+        ".kz...",
+        "......",
+        "...g..",
+        "......",
+        "Bh..sp"
+      ],
+      "salida": [0,5]
+    },
+    {
+      "id": "2-2", "nombre": "Debajo del sofá", "botes": 12,
+      "pista": "Todo lo que se pierde acaba debajo del sofá. Una galleta rota deja un agujero: por él se baja… y por él se vuelve a subir.",
+      "suelo": [
+        "......",
+        ".=..=.",
+        "......",
+        "=11211",
+        "......",
+        ".==.=="
+      ],
+      "barras": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "X.XX..",
+        "X.XX.."
+      ],
+      "cosas": [
+        "......",
+        ".z..g.",
+        "......",
+        "B.....",
+        "......",
+        ".hc.ps"
+      ],
+      "salida": [3,3]
+    },
+    {
+      "id": "2-3", "nombre": "Saltar en la cama", "botes": 16,
+      "pista": "En la cama no hay quien pare de saltar. Las rejas solo dejan pasar por los huecos: gira a la altura justa.",
+      "suelo": [
+        "......",
+        "......",
+        "....=.",
+        "..1...",
+        ".....1",
+        "...=..",
+        ".=....",
+        "......",
+        "TTTTTT"
+      ],
+      "barras": [
+        "XXX.X.",
+        "X.XXX.",
+        "XXXX..",
+        "XX.XX.",
+        "XXX.X.",
+        ".XXXX.",
+        "XX.XX.",
+        "X.XX..",
+        "......"
+      ],
+      "cosas": [
+        "......",
+        "......",
+        "....g.",
+        "..g...",
+        ".....h",
+        "...z..",
+        ".c..s.",
+        ".h.p.z",
+        "B....."
+      ],
+      "salida": [0,0]
+    },
+    {
+      "id": "2-4", "nombre": "La chimenea", "botes": 19,
+      "pista": "Sin gota, al fuego ni acercarse. Las rampas no preguntan: mira dónde te dejan antes de pisarlas. Y cuenta las gotas, que no sobra ninguna.",
+      "suelo": [
+        "......",
+        ".F==D1",
+        "......",
+        "=IF==.",
+        "......",
+        "=F=F=="
+      ],
+      "barras": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......"
+      ],
+      "cosas": [
+        "......",
+        "..hz.w",
+        "......",
+        "c..wg.",
+        "......",
+        "s.B.wp"
+      ],
+      "salida": [0,5], "lleva": {"gotas":1}
+    },
+    {
+      "id": "2-5", "nombre": "La cinta de correr", "botes": 23,
+      "pista": "En la cinta no hay marcha atrás: pulsando en contra, te quedas. Lo que hay debajo solo se alcanza por donde la cinta se rompe.",
+      "suelo": [
+        "......",
+        ".<<<<.",
+        "=>>>>.",
+        ".<1<<.",
+        "1>>1>.",
+        "1====T"
+      ],
+      "barras": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "..XX.."
+      ],
+      "cosas": [
+        "......",
+        ".h....",
+        "...c..",
+        ".z..g.",
+        "......",
+        ".s.pB."
+      ],
+      "salida": [2,5]
+    },
+    {
+      "id": "2-6", "nombre": "El pasillo recién fregado", "botes": 33,
+      "pista": "Si pisas el pasillo, resbalas hasta que algo te pare. Piensa hacia qué lado te dejas caer: las baldas aguantan poco y la llave está en la otra punta.",
+      "suelo": [
+        "..................",
+        "...=1..===....==..",
+        "..................",
+        ".2=...1..==1...=2.",
+        "..................",
+        "*****=******=*****"
+      ],
+      "barras": [
+        "..XX..............",
+        "..X1..............",
+        "..................",
+        "..................",
+        "..................",
+        ".................."
+      ],
+      "cosas": [
+        "..................",
+        "........p.....zk..",
+        ".....c............",
+        "..s.......h.......",
+        "............g.....",
+        "B................."
+      ],
+      "salida": [3,1]
+    },
+    {
+      "id": "2-7", "nombre": "El ascensor", "botes": 26,
+      "pista": "El cojín hace de ascensor: gira a la altura del piso al que vas. El felpudo te mete en casa y de casa se sale por abajo. Primero, el rincón.",
+      "suelo": [
+        "......",
+        "......",
+        "1I.D1=",
+        "......",
+        "......",
+        "...D1=",
+        "......",
+        "......",
+        "1I.D1=",
+        "......",
+        "......",
+        ".I.D.1",
+        "......",
+        "......",
+        "1I.D=1",
+        "......",
+        "......",
+        "==T==="
+      ],
+      "barras": [
+        ".XX...",
+        ".11...",
+        ".11...",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......"
+      ],
+      "cosas": [
+        "......",
+        "......",
+        "z...s.",
+        "......",
+        "......",
+        ".....h",
+        "......",
+        "......",
+        "c....k",
+        "......",
+        "......",
+        "k....p",
+        "......",
+        "......",
+        ".....g",
+        "......",
+        "......",
+        "B....c"
+      ],
+      "salida": [5,2]
+    },
+    {
+      "id": "2-8", "nombre": "Obras en el baño", "botes": 23,
+      "pista": "Un martillo en la boca y otro por encontrar: dos agujeros y ni uno más. Un ladrillo roto deja de ser suelo.",
+      "suelo": [
+        "......",
+        "##....",
+        "......",
+        "######",
+        "......",
+        "======"
+      ],
+      "barras": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......"
+      ],
+      "cosas": [
+        "s...z.",
+        "......",
+        "hg.cmp",
+        "......",
+        "......",
+        "B....."
+      ],
+      "salida": [5,0], "lleva": {"martillos":1}
+    },
+    {
+      "id": "2-9", "nombre": "La llave del trastero", "botes": 38,
+      "pista": "Cada cabezazo gasta una llave, y no todas las puertas guardan llaves detrás. Decide el orden antes de abrir la primera.",
+      "suelo": [
+        "......",
+        "==.===",
+        "......",
+        "===.==",
+        "......",
+        "======"
+      ],
+      "barras": [
+        "....X.",
+        "....1.",
+        ".X....",
+        ".1....",
+        ".X.X..",
+        ".1.2.."
+      ],
+      "cosas": [
+        "......",
+        "ks...z",
+        "......",
+        "hk...g",
+        "......",
+        "kkB.kp"
+      ],
+      "salida": [5,5]
+    },
+    {
+      "id": "2-10", "nombre": "El paseo de Briska", "botes": 41,
+      "pista": "Un paseo por todo lo aprendido: sofá, pasillo, cama, cinta, gatera y obras. La casa es grande: mírala entera en la pausa antes de echar a botar.",
+      "suelo": [
+        "............",
+        "............",
+        "............",
+        "#####...a<<.",
+        "............",
+        "======<<<<<.",
+        "............",
+        "..........1.",
+        "............",
+        "=1=1===****T",
+        "............",
+        ".=.=....a=.."
+      ],
+      "barras": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "..X.........",
+        "..1.........",
+        ".....X......",
+        ".....X......",
+        ".....X......",
+        ".....1......",
+        "XXXX...X.X..",
+        "XXXX...X.X.."
+      ],
+      "cosas": [
+        "............",
+        ".......p....",
+        "m.s.........",
+        ".........c..",
+        "............",
+        "............",
+        "............",
+        "..........z.",
+        "............",
+        "B.......g...",
+        "............",
+        ".h.k.....k.."
+      ],
+      "salida": [1,0]
+    }
+  ]
+}

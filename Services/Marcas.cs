@@ -41,6 +41,7 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         new("pelotazo4", "Caos familiar: pantalla 4", "🪨", "pts", "tres estrellas en la pantalla 4", "/Juegos/Pelotazo"),
         new("bumpy", "Briskabola: pantallas", "🏀", "nivel", "superar la última pantalla de un mundo completo", "/Juegos/Briskabola"),
         new("bumpy1", "Briskabola: mundo 1", "⏱️", "seg", null, "/Juegos/Briskabola"),
+        new("bumpy2", "Briskabola: mundo 2", "⏱️", "seg", null, "/Juegos/Briskabola"),
         new("cacas", "Cacas al cubo", "💩", "pts", $"hacer {Pages.Juegos.CacasModel.Reto} puntos", "/Juegos/Cacas"),
         new("ruta", "La Ruta de Briska", "🐾", "victorias", "ganar una partida", "/Juegos/Ruta"),
         new("puzzle16", "Puzzle de 16", "🧩", "seg", null, "/Juegos/Puzzle"),
