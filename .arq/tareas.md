@@ -28,9 +28,9 @@
   cuescos y diga cuáles fuera, que pruebe el ritmo y el sonido en móviles, la versión buena el jueves 17 a las 20:00, y abrirlo el viernes.
   Sin hacer: «Graba el tuyo» (micrófono), solo si sobra tiempo.
 - **Los mil besitos**: Javier lo prueba en el móvil antes del día 15 (Juegos, o Admin → Adviento → día 15): sonidos, dedo puesto y ritmo.
-- **Briskabola (el Bumpy de casa)**: mundos 1 y 2 hechos (el 2, «Sábado de limpieza», inventado: falta que Javier lo juegue y diga si la dificultad está bien). Falta que Javier lo vea y lo oiga en el móvil (dibujo, sonido y mandos no los ha
+- **Briskabola (el Bumpy de casa)**: mundos 1, 2 y 3 hechos (el 2, «Sábado de limpieza», y el 3, «Briska se queda sola», inventados: falta que Javier los juegue y diga si la dificultad está bien). Falta que Javier lo vea y lo oiga en el móvil (dibujo, sonido y mandos no los ha
   visto nadie) y diga si las **puertas** de las pantallas 1-9 están donde recuerda: ninguna fuente las enseña y están deducidas. Después:
-  mundos 3-5 (diseño de Fable, con `tools/bumpy/LEEME.md`), enemigos, jefes, bonus y contrarreloj (campos ya reservados en el formato).
+  mundos 4-5 (diseño de Fable, con `tools/bumpy/LEEME.md`), enemigos, jefes, bonus y contrarreloj (campos ya reservados en el formato).
 - **Squishy Mullidito®**: falta que Javier lo vea en el móvil (el dibujo de los cuerpos es nuevo y no lo ha visto nadie), oiga los ruidos y dé el visto bueno a las opiniones que firma él (`Services/Squishy.cs`).
 - Inventar un juego nuevo para la casilla del día 13 del adviento (el Arkanoid ya está abierto en Juegos desde el 21-11).
 - **«¡Elsa, detrás!» (SECRETO, regalo del viernes 18-12)** a Nosotros-Opus y **Salón de la Fama completo** a Nosotros-Sonnet:
@@ -86,6 +86,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 - 2026-12-24 · Briskabola destacada arriba en Juegos para todos (Arq).
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-24 | Briskabola, mundo 3 «Briska se queda sola»: 10 pantallas más difíciles (`Seed/bumpy/mundo-3.json`), nueve de 12×6 que juntan dos habitaciones del mundo 2 y un final de 12×12; récord «bumpy3»; tarjeta de Juegos con 30 pantallas y tres mundos; todas pasan `tools/bumpy/comprobar.js` (el mundo 3 tarda unos 2 min) | — |
 | 2026-12-24 | Briskabola, mundo 2 «Sábado de limpieza»: 10 pantallas inventadas (`Seed/bumpy/mundo-2.json`), con un pasillo de 18×6, un ascensor de 6×18 y un final de 12×12; récord «bumpy2»; todas pasan `tools/bumpy/comprobar.js` | — |
 | 2026-12-24 | Ajedrez: 16 problemas más, nivel 5 «Gran maestro» y sección «Aprende» (18 conceptos) | — |
 | 2026-12-24 | **Briskabola**, el Bumpy de casa, fase 1 (`/Juegos/Briskabola`, para todos): motor propio, 10 pantallas (1-9 con la disposición de las del Bumpy de 1989; la 10 nuestra, grande y con cámara), récords «bumpy» y «bumpy1», dado al acabar el mundo, editor para Javi, comprobador y pruebas en `tools/bumpy` | — |
