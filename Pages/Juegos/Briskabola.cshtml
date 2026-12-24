@@ -1,0 +1,92 @@
+@page
+@model Love.Pages.Juegos.BriskabolaModel
+@{
+    ViewData["Title"] = "Briskabola";
+    var hechas = Model.Mundos.SelectMany(m => m.Pantallas).Count(p => Model.Progreso.ContainsKey(p.Id));
+    var siguiente = Model.Mundos.SelectMany(m => m.Pantallas).FirstOrDefault(p => !Model.Progreso.ContainsKey(p.Id) && Model.Abierta(p.Id));
+}
+@section Head {
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/bumpy.css" asp-append-version="true" />
+}
+<div class="bb">
+    <header class="bb-cab"><a class="bb-volver" href="/Juegos" aria-label="Volver">‹</a>
+        <div><h1>Briskabola</h1><p>Briska se ha hecho una bola y no para de botar</p></div>
+    </header>
+    <canvas class="bb-cartel" id="bb-cartel" width="240" height="96" aria-hidden="true"></canvas>
+
+    @if (siguiente != null)
+    {
+        <button type="button" class="bb-btn ancho" data-pantalla="@siguiente.Id">@(hechas == 0 ? "¡A botar!" : $"Seguir: {siguiente.Id} · {siguiente.Nombre}")</button>
+    }
+
+    @foreach (var m in Model.Mundos)
+    {
+        var t = Love.Services.Briskabola.Tiempo(m, Model.Progreso);
+        <section class="bb-mundo">
+            <h2><small>Mundo @m.N</small> @m.Nombre <span>@m.Pantallas.Count(p => Model.Progreso.ContainsKey(p.Id))/@m.Pantallas.Count</span></h2>
+            @if (t is int s) { <p class="bb-total">🏆 Mundo completo en @(s / 60):@((s % 60).ToString("00")), sumando tus mejores tiempos</p> }
+            <div class="bb-pantallas">
+                @foreach (var p in m.Pantallas)
+                {
+                    var ab = Model.Abierta(p.Id); var mia = Model.Progreso.GetValueOrDefault(p.Id);
+                    <button type="button" class="bb-pant @(mia != null ? "hecha" : "") @(p.Id == siguiente?.Id ? "toca" : "")" data-pantalla="@p.Id" disabled="@(!ab)" aria-label="Pantalla @p.Id, @p.Nombre@(ab ? "" : ", cerrada")">
+                        <b>@p.Id.Split('-')[1]</b><i>@(ab ? p.Nombre : "🔒")</i><small>@(mia != null ? BriskabolaModel.Tiempo(mia.Ms) : ab ? "por superar" : "")</small>
+                    </button>
+                }
+            </div>
+        </section>
+    }
+    @if (Model.Mundos.Count < Love.Services.Briskabola.Previstos)
+    {
+        <p class="bb-pronto">🚧 Quedan por construir @(Love.Services.Briskabola.Previstos - Model.Mundos.Count) mundos. Los albañiles están en ello.</p>
+    }
+
+    <details class="bb-ayuda" open="@(hechas == 0)">
+        <summary>Cómo se juega</summary>
+        <ul>
+            <li>Briska <b>bota sola</b>. Con ◀ y ▶ eliges el lado: una casilla por bote.</li>
+            <li>Con <b>SALTO</b> pulsado sale disparada <b>hasta el techo</b>. Mientras sube, pulsa ◀ o ▶ <b>a la altura del hueco</b> por el que quieras colarte. Si te das con el techo, ya no puedes girar y bajas por donde subiste.</li>
+            <li>Recógelo todo y se abre la <b>puerta</b>. Si no hay suelo debajo, adiós corazón.</li>
+            <li>Nada de lo que recojas se pierde al perder un corazón, pero la pantalla vuelve a estar como al principio.</li>
+        </ul>
+        <div class="bb-leyenda" id="bb-leyenda"></div>
+        <p class="bb-peq">En el ordenador: ← → y espacio (o ↑). R para rendirse, P para la pausa, M para el sonido.</p>
+        <p class="bb-peq">🎲 Dado del día: superar la última pantalla con todo el mundo completo.</p>
+    </details>
+    @if (User.EsAdmin() && !Model.Editor) { <p class="bb-peq"><a href="?editor=1">✏️ Editor de pantallas</a> (solo lo ves tú)</p> }
+    @if (Model.Editor)
+    {
+        <section class="bb-editor" id="bb-editor">
+            <h2>Editor</h2>
+            <div class="bb-fila"><label>Partir de <select id="bbe-abrir"><option value="">pantalla vacía</option>@foreach (var p in Model.Mundos.SelectMany(m => m.Pantallas)) { <option value="@p.Id">@p.Id · @p.Nombre</option> }</select></label></div>
+            <div class="bb-fila"><label>Columnas <input type="number" id="bbe-cols" min="6" max="24" value="6" /></label><label>Filas <input type="number" id="bbe-filas" min="6" max="24" value="6" /></label></div>
+            <div class="bb-paleta" id="bbe-paleta"></div>
+            <p class="bb-peq" id="bbe-que"></p>
+            <div class="bb-lienzo"><canvas id="bbe-canvas"></canvas></div>
+            <div class="bb-fila">Trae de casa: <label>🔑 <input type="number" data-lleva="llaves" min="0" max="9" value="0" /></label><label>🔨 <input type="number" data-lleva="martillos" min="0" max="9" value="0" /></label><label>💧 <input type="number" data-lleva="gotas" min="0" max="9" value="0" /></label></div>
+            <div class="bb-fila"><button type="button" class="bb-btn" id="bbe-probar">Probar</button><button type="button" class="bb-btn dos" id="bbe-comprobar">¿Se puede pasar?</button><button type="button" class="bb-btn dos" id="bbe-copiar">Copiar JSON</button></div>
+            <p id="bbe-dice" role="status"></p>
+        </section>
+    }
+</div>
+
+<div class="bb-juego" id="bb-juego" data-v="@Model.Version" hidden>
+    <div class="bb-hud">
+        <span id="bb-vidas" aria-label="Corazones"></span><span class="bb-meta" id="bb-meta"></span><span id="bb-utiles"></span>
+        <span class="bb-tiempo" id="bb-tiempo">0:00</span>
+        <button type="button" id="bb-pausa" aria-label="Pausa y mapa">❚❚</button><button type="button" id="bb-otra" aria-label="Rendirse y empezar de nuevo">↻</button><button type="button" id="bb-mudo" aria-label="Sonido">🔊</button><button type="button" id="bb-salir" aria-label="Salir">✕</button>
+    </div>
+    <div class="bb-marco" id="bb-marco"><canvas id="bb-canvas"></canvas><div class="bb-rotulo" id="bb-rotulo" hidden></div>
+        <div class="bb-panel" id="bb-panel" hidden><b id="bb-panel-t"></b><p id="bb-panel-p"></p><button type="button" class="bb-btn" id="bb-panel-si"></button><button type="button" class="bb-btn dos" id="bb-panel-no"></button></div>
+    </div>
+    <div class="bb-mando bb-lados" id="bb-lados"><span data-l="-1">◀</span><span data-l="1">▶</span></div>
+    <button type="button" class="bb-mando bb-salto" id="bb-salto">SALTO</button>
+</div>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script src="/js/bumpy/motor.js" asp-append-version="true"></script>
+    <script src="/js/bumpy/dibujo.js" asp-append-version="true"></script>
+    <script src="/js/bumpy/juego.js" asp-append-version="true"></script>
+    @if (Model.Editor) { <script src="/js/bumpy/editor.js" asp-append-version="true"></script> }
+}

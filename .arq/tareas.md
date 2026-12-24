@@ -28,6 +28,9 @@
   cuescos y diga cuáles fuera, que pruebe el ritmo y el sonido en móviles, la versión buena el jueves 17 a las 20:00, y abrirlo el viernes.
   Sin hacer: «Graba el tuyo» (micrófono), solo si sobra tiempo.
 - **Los mil besitos**: Javier lo prueba en el móvil antes del día 15 (Juegos, o Admin → Adviento → día 15): sonidos, dedo puesto y ritmo.
+- **Briskabola (el Bumpy de casa)**: mundo 1 hecho. Falta que Javier lo vea y lo oiga en el móvil (dibujo, sonido y mandos no los ha
+  visto nadie) y diga si las **puertas** de las pantallas 1-9 están donde recuerda: ninguna fuente las enseña y están deducidas. Después:
+  mundos 2-5 (diseño de Fable, con `tools/bumpy/LEEME.md`), enemigos, jefes, bonus y contrarreloj (campos ya reservados en el formato).
 - **Squishy Mullidito®**: falta que Javier lo vea en el móvil (el dibujo de los cuerpos es nuevo y no lo ha visto nadie), oiga los ruidos y dé el visto bueno a las opiniones que firma él (`Services/Squishy.cs`).
 - Inventar un juego nuevo para la casilla del día 13 del adviento (el Arkanoid ya está abierto en Juegos desde el 21-11).
 - **«¡Elsa, detrás!» (SECRETO, regalo del viernes 18-12)** a Nosotros-Opus y **Salón de la Fama completo** a Nosotros-Sonnet:
@@ -83,6 +86,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 | Fecha | Tarea | Commit |
 |---|---|---|
 | 2026-12-24 | Ajedrez: 16 problemas más, nivel 5 «Gran maestro» y sección «Aprende» (18 conceptos) | — |
+| 2026-12-24 | **Briskabola**, el Bumpy de casa, fase 1 (`/Juegos/Briskabola`, para todos): motor propio, 10 pantallas (1-9 con la disposición de las del Bumpy de 1989; la 10 nuestra, grande y con cámara), récords «bumpy» y «bumpy1», dado al acabar el mundo, editor para Javi, comprobador y pruebas en `tools/bumpy` | — |
 | 2026-12-23 | Criptofrases de la casa: 6 de Javi para Raquel (Bournemouth), solo ellos dos, aviso en su portada | — |
 | 2026-12-22 | Murdoku «El caso del bañista sin camisa» (Raquel en Bournemouth, difícil; solo Raquel y Javi, campo `solo`) | — |
 | 2026-12-22 | Murdoku del bañista: textos repasados con más humor británico (mismas pistas lógicas, solución única); fuera el detalle de cómo lo levantaron | 4261298 |

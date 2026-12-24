@@ -39,6 +39,8 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         new("pelotazo2", "Caos familiar: pantalla 2", "🧨", "pts", "tres estrellas en la pantalla 2", "/Juegos/Pelotazo"),
         new("pelotazo3", "Caos familiar: pantalla 3", "🎈", "pts", "tres estrellas en la pantalla 3", "/Juegos/Pelotazo"),
         new("pelotazo4", "Caos familiar: pantalla 4", "🪨", "pts", "tres estrellas en la pantalla 4", "/Juegos/Pelotazo"),
+        new("bumpy", "Briskabola: pantallas", "🏀", "nivel", "superar la última pantalla de un mundo completo", "/Juegos/Briskabola"),
+        new("bumpy1", "Briskabola: mundo 1", "⏱️", "seg", null, "/Juegos/Briskabola"),
         new("cacas", "Cacas al cubo", "💩", "pts", $"hacer {Pages.Juegos.CacasModel.Reto} puntos", "/Juegos/Cacas"),
         new("ruta", "La Ruta de Briska", "🐾", "victorias", "ganar una partida", "/Juegos/Ruta"),
         new("puzzle16", "Puzzle de 16", "🧩", "seg", null, "/Juegos/Puzzle"),
@@ -180,7 +182,7 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         var j = Buscar(juego);
         if (j != null) await puzzle.Ganar(u);   // cada partida terminada, una pieza del puzzle de la casa
         if (j == null || j.Formato is "puntos" || juego is "globos" or "arkanoid" or "comecocos") return (false, 0, null);
-        var max = juego switch { "secuencia" => 99, "bolas" => 60, "pingpongbot" => 10, "tablas" => 300, "ruta" => 9999, "cacas" => 9999, "borron" => 99, _ => 24 * 3600 };
+        var max = juego switch { "secuencia" => 99, "bolas" => 60, "pingpongbot" => 10, "tablas" => 300, "ruta" => 9999, "cacas" => 9999, "borron" => 99, "bumpy" => 999, _ => 24 * 3600 };
         valor = Math.Clamp(valor, 0, max);
         var cuenta = j.Formato != "seg" || exito;   // en los de tiempo solo cuentan las ganadas
         exito = Exito(juego, valor, exito);

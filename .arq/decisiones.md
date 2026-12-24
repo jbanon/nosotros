@@ -1125,3 +1125,18 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - El agente se puede llamar en cualquier momento del juego.
 - Premio: piezas del puzzle de su propia caricatura. Cuenta en los récords y da dado.
 - Detalle en `.arq/borradores/borron.md`.
+
+## Briskabola, el Bumpy de casa (Javier, 2026-12-24, por medio de Arq)
+- Briska hecha pelota en un juego de botar como el **Bumpy** de Loriciels (1989): gráficos, sonido y código nuestros, ningún fichero del
+  original. Las cosas que se recogen son de casa. Para todos, invitados también. Ids «bumpy»; nombre a la vista, Briskabola.
+- **Excepción a «no copiamos pantallas»**: Javier pidió que las 9 primeras lleven la disposición de las originales. La 10 es nuestra.
+- Reglas, según los manuales francés y español (CPC-Power): 6×6, bote de una casilla, supersalto hasta el techo girando a la altura que
+  se quiera. No está el «freno» del original. Nuestras: cojín, cintas, hielo, gateras.
+- **De dónde sale cada cosa**: disposición, del mapa de Pavel Plíva (versión de Spectrum, maps.speccy.cz). Qué tablas encogen, de las
+  capturas de FRGCB (4 y 9) y la reseña de CPC-Power (2 y 4-8); de la 1 y la 3 no hay captura en color: se han dado por normales.
+  **Las puertas no salen en ninguna fuente**: están deducidas de adónde se puede llegar. La imagen que mandó Javier enseña solo la 4 y la 9.
+- Cada pantalla se juega suelta: la 5, la 6 y la 9 dan de entrada (`lleva`) las herramientas que en el original se traen de las anteriores.
+- 3 corazones por pantalla. Al perder uno, todo vuelve a su sitio salvo lo recogido. El reloj cuenta desde el primer toque.
+- Una pantalla se abre al superar la anterior (Javi, todas). Progreso en Config `bumpy:{u}`. Récords «bumpy» (pantallas) y «bumpyN»
+  (suma de los mejores tiempos del mundo N); los apunta el servidor. Dado del día: superar la última pantalla con el mundo completo.
+- Las pantallas están en `Seed/bumpy/` (se sirven solo con sesión). **Ninguna se sube sin pasar `tools/bumpy/comprobar.js`.**

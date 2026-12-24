@@ -2536,6 +2536,7 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .jg-bripulgosa .jg-vista { background: radial-gradient(120% 90% at 50% 100%, #e0f2fe 0 18%, #3f3f46 40%, #18181b 100%); overflow: hidden; }
 .jg-bripulgosa .jg-vista img { width: 104%; margin-top: -6%; filter: drop-shadow(0 4px 6px rgba(0,0,0,.45)); }
 .jg-pelotazo .jg-vista { background: radial-gradient(circle at 78% 22%, #fff2c4 0 7%, #fff2c433 8%, transparent 20%), linear-gradient(#070a22, #1b1850 60%, #4a2a5c 85%, #22402c 85.5%); overflow: hidden; display: flex; justify-content: center; align-items: flex-end; }
+.jg-briskabola .jg-vista { background: repeating-linear-gradient(90deg, #2c2350 0 10px, #33295c 10px 20px); }
 .jg-pelotazo .jg-vista img { height: 94%; filter: drop-shadow(2px 3px 0 rgba(0,0,0,.5)); }
 /* Regalo de domingo */
 .regalo-cinta { display: inline-block; margin-bottom: 6px; padding: 3px 12px; border-radius: 999px; background: linear-gradient(90deg, #f472b6, #f59e0b); color: #fff; font-weight: 900; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }

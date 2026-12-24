@@ -181,7 +181,7 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas, Cuescos cues
             exito = m["exito"]?.GetValue<bool>() ?? false;
         }
         catch (Exception e) when (e is InvalidOperationException or FormatException) { return BadRequest(); }
-        if (juego == "borron") return BadRequest();   // lo apunta el servidor al acabar el capítulo
+        if (juego == "borron" || juego.StartsWith("bumpy")) return BadRequest();   // los apunta el servidor (al acabar el capítulo o la pantalla)
         var (record, mejor, dado) = await marcas.Apuntar(Yo, juego, valor, exito);
         return new JsonResult(new { record, mejor, dado });
     }

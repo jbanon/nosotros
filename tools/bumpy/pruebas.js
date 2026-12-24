@@ -1,0 +1,41 @@
+// Pruebas de las reglas de Briskabola, una a una:  node tools/bumpy/pruebas.js
+const B = require('../../wwwroot/js/bumpy/motor.js');
+let mal = 0; const ok = (que, si) => { if (!si) mal++; console.log((si ? '✓ ' : '✗ ') + que); };
+/** Nivel 6×6 (o más) a partir de unas pocas filas: lo que falte se rellena de vacío. */
+const nivel = (suelo, cosas, o = {}) => { const f = Math.max(6, suelo.length), c = Math.max(6, ...suelo.map(l => l.length)), re = l => Array.from({ length: f }, (_, i) => (l?.[i] || '').padEnd(c, '.')); return { id: '0-1', nombre: 'x', suelo: re(suelo), barras: re(o.barras), cosas: re(cosas), salida: o.salida || [c - 1, 0], lleva: o.lleva }; };
+const J = { q: { dx: 0, up: false }, d: { dx: 1, up: false }, i: { dx: -1, up: false }, a: { dx: 0, up: true }, ad: k => ({ dx: 1, up: true, k }), ai: k => ({ dx: -1, up: true, k }) };
+const juega = (n, ...js) => { const m = B.crear(n), ev = []; for (const j of js) { do { B.paso(m, inp(m, j)); ev.push(...m.ev.map(e => e.t)); } while (m.estado === 'juego' && !m.enSuelo); if (m.estado !== 'juego') break; } m.vistos = ev; return m; };
+let usada = null; const inp = (m, j) => { if (m.enSuelo) usada = false; if (m.usoDx) usada = true; const alto = m.fila0 - m.fila; return { up: j.up, dx: usada || (m.enSuelo && j.up) ? 0 : !j.up || alto >= (j.k > 1 ? j.k : 0) ? j.dx : 0 }; };
+const en = (m, c, f) => m.estado === 'juego' && m.col === c && m.fila === f;
+
+ok('bote normal: una casilla de lado', en(juega(nivel(['', '', '', '', '', '===']  , ['', '', '', '', 'B'.replace('B', ''), 'B']), J.d), 1, 5));
+ok('contra la pared: se queda', en(juega(nivel(['===='], ['B']), J.i), 0, 0));
+ok('sin suelo al lado: cae hasta el primero', en(juega(nivel(['=', '', '', '.='], ['B']), J.d), 1, 3));
+ok('sin suelo hasta abajo: muere', juega(nivel(['='], ['B']), J.d).porque === 'caida');
+ok('supersalto: hasta el techo y vuelve', en(juega(nivel(['', '', '', '', '', '='], ['', '', '', '', '', 'B']), J.a), 0, 5));
+for (const k of [1, 2, 3, 4, 5]) ok(`supersalto y giro ${k} filas más arriba`, en(juega(nivel(['.=', '.=', '.=', '.=', '.=', '=='], ['', '', '', '', '', 'B']), J.ad(k)), 1, 5 - k));
+ok('supersalto con suelo encima: coscorrón y no sube', (m => en(m, 0, 5) && m.vistos.includes('coco'))(juega(nivel(['', '', '', '', '=', '='], ['', '', '', '', '', 'B']), J.a)));
+ok('después del coscorrón no se gira', (() => { const m = B.crear(nivel(['', '', '', '', '', '=='], ['', '', '', '', '', 'B'])); let techo = false; do { B.paso(m, { up: m.enSuelo, dx: techo ? 1 : 0 }); if (m.ev.some(e => e.t === 'coco')) techo = true; } while (!m.enSuelo); return techo && en(m, 0, 5); })());
+ok('dirección mantenida desde antes + salto: gira en la primera fila', (() => { const m = B.crear(nivel(['', '', '.=', '.=', '.=', '=='], ['', '', '', '', '', 'B'])); do B.paso(m, { up: true, dx: 1 }); while (!m.enSuelo); return en(m, 1, 4); })());
+ok('galleta de 2: aguanta dos botes', juega(nivel(['2'], ['B']), J.q).estado === 'juego' && juega(nivel(['2'], ['B']), J.q, J.q).porque === 'caida');
+ok('rampa: echa aunque pidas lo contrario, y sin supersalto', en(juega(nivel(['', '', '', '', '', 'D=='], ['', '', '', '', '', 'B']), J.ai(1)), 1, 5));
+ok('fuego sin gota: mata', juega(nivel(['=F'], ['B']), J.d).porque === 'fuego');
+ok('fuego con gota: se apaga y gasta la gota', (m => en(m, 1, 0) && m.gotas === 0 && m.suelo[0][1] === '=')(juega(nivel(['=F'], ['B'], { lleva: { gotas: 1 } }), J.d)));
+ok('barra de 2 sin llaves: no se abre', (m => en(m, 0, 0) && m.barras[0][0] === '2')(juega(nivel(['=='], ['B'], { barras: ['2'] }), J.d)));
+ok('barra de 2: dos cabezazos con llave y al tercero se pasa', en(juega(nivel(['=='], ['B'], { barras: ['2'], lleva: { llaves: 2 } }), J.d, J.d, J.d), 1, 0));
+ok('barra X: ni con llaves', (m => en(m, 0, 0) && m.llaves === 3)(juega(nivel(['=='], ['B'], { barras: ['X'], lleva: { llaves: 3 } }), J.d)));
+const muro = ['', '', '', '#', '', '=']; const bm = ['', '', '', '', '', 'B'];
+ok('ladrillos sin martillo: no se rompen', juega(nivel(muro, bm), J.a, J.a, J.a).suelo[3][0] === '#');
+ok('ladrillos con martillo: dos supersaltos y gasta uno', (m => m.suelo[3][0] === '.' && m.martillos === 0)(juega(nivel(muro, bm, { lleva: { martillos: 1 } }), J.a, J.a)));
+ok('encima de los ladrillos: se bota, sin supersalto', (m => en(m, 0, 2) && !m.vistos.includes('coco'))(juega(nivel(['', '', '', '#', '', ''], ['', '', 'B']), J.a)));
+ok('pinchos desde abajo: matan', juega(nivel(['', '', '', '^', '', '='], bm), J.a).porque === 'pinchos');
+ok('pegajosa: se queda quieta hasta que decides', (() => { const m = B.crear(nivel(['P='], ['B'])); for (let i = 0; i < 500; i++) B.paso(m, { dx: 0, up: false }); return m.enSuelo && m.botes === 0; })());
+ok('cojín: supersalto sin pedirlo', juega(nivel(['', '', '', '', '', 'T'], bm), J.q).vistos.includes('coco'));
+ok('cinta: empuja; contra ella, te quedas', en(juega(nivel(['>=='], ['B']), J.q), 1, 0) && en(juega(nivel(['.>='], ['.B']), J.i), 1, 0));
+ok('hielo: sigue como venía', en(juega(nivel(['=**='], ['B']), J.d, J.i, J.i), 3, 0));
+ok('gatera: sale por la otra', en(juega(nivel(['=a', '', '...a'], ['B']), J.d), 3, 2));
+ok('la puerta solo cuenta con todo recogido', juega(nivel(['==='], ['Bh'], { salida: [0, 0] }), J.q).estado === 'juego' && juega(nivel(['==='], ['Bh'], { salida: [0, 0] }), J.d, J.i).estado === 'gana');
+ok('al morir vuelve lo gastado y no lo recogido', (() => { const m = juega(nivel(['=1', '', '.='], ['Bh']), J.d, J.q); B.morir; m.estado = 'muere'; B.colocar(m); return m.suelo[0][1] === '1' && m.faltan === 0 && en(m, 0, 0); })());
+ok('nivel alto (6×12): se resuelve igual', B.resolver(nivel(['.....=', '', '', '', '', '', '', '', '', '', '', '====='], [...Array(11).fill(''), 'B..h'], { salida: [5, 0] })).ok);
+ok('un nivel imposible se detecta', !B.resolver(nivel(['=.='], ['B.h'])).ok);
+console.log(mal ? `\n${mal} mal` : '\nTodo bien'); process.exit(mal ? 1 : 0);
