@@ -83,6 +83,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-24 · Briskabola destacada arriba en Juegos para todos (Arq).
 | Fecha | Tarea | Commit |
 |---|---|---|
 | 2026-12-24 | Briskabola, mundo 2 «Sábado de limpieza»: 10 pantallas inventadas (`Seed/bumpy/mundo-2.json`), con un pasillo de 18×6, un ascensor de 6×18 y un final de 12×12; récord «bumpy2»; todas pasan `tools/bumpy/comprobar.js` | — |
