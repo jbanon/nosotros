@@ -139,7 +139,8 @@
   function trasEspera() {
     if (fase === 'muerta') {
       if (m.vidas <= 0) return panel('Sin corazones', 'Briska se tumba un momento a recuperar el aire. Le dura poco.', 'Otra vez', () => empezar(nivel, prueba));
-      B.colocar(m); cara = ''; listo();
+      // Javier (2026-12-25): al fallar, la pantalla vuelve entera (todo lo recogido y roto, como al principio); solo se conservan los corazones que quedan
+      const v = m.vidas; m = B.crear(nivel); m.vidas = v; dib = B.crearDibujo(m); ultimoHud = ''; cara = ''; listo(nivel.pista || 'Otra vez, enterita');
     } else if (fase === 'gana') ganar();
   }
   /** Quieta en su sitio hasta que se toca algo. */
