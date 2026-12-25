@@ -41,7 +41,7 @@
       caja(g, P.k, X, Y, 1, 7); caja(g, claro, X, Y + 1, 1, 1); caja(g, medio, X, Y + 2, 1, 2); caja(g, oscuro, X, Y + 4, 1, 2);
     }
   }
-  const MADERA = ['#f0b878', '#c98345', '#8d5227'], HIELO = ['#ffffff', '#a9e6fa', '#5fb0dc'], HORNO = ['#ffd98a', '#e0a04a', '#a96a24'], ROSA = ['#ffd0dc', '#ff86a5', '#c94a72'], CINTA = ['#8b93a8', '#4b5268', '#2c3144'], METAL = ['#dfe5f2', '#9aa3b8', '#5d667c'];
+  const GALLETA = ['#ffe38a', '#e9a93a', '#a86418'], MADERA = ['#f0b878', '#c98345', '#8d5227'], HIELO = ['#ffffff', '#a9e6fa', '#5fb0dc'], HORNO = ['#ffd98a', '#e0a04a', '#a96a24'], ROSA = ['#ffd0dc', '#ff86a5', '#c94a72'], CINTA = ['#8b93a8', '#4b5268', '#2c3144'], METAL = ['#dfe5f2', '#9aa3b8', '#5d667c'];
   const ANCHO = 34;
   const dobla = f => (i, w) => f * 4 * (i / w) * (1 - i / w) * 4;
 
@@ -50,8 +50,17 @@
     switch (SUELOS[s].id) {
       case 'tabla': tabla(g, x, y, ANCHO, MADERA, d); caja(g, MADERA[2], x - 9, y + 3 + d(8, 34), 4, 1); caja(g, MADERA[2], x + 4, y + 2 + d(24, 34), 5, 1); break;
       case 'galleta': {
-        const v = SUELOS[s].vidas, w = [0, 14, 24, ANCHO][v]; tabla(g, x, y, w, HORNO, d);
-        for (let i = 0; i < v * 2; i++) caja(g, P.S, x - w / 2 + 4 + i * (w - 8) / Math.max(1, v * 2 - 1), y + (i % 2 ? 2 : 4) + d(w / 2, w) * .7, 2, 1);
+        // Javier (2026-12-25): que no se confunda con la tabla. Galleta gorda, dorada y con bordes redondos, pepitas de chocolate,
+        // grietas según los botes que ya ha aguantado y, encima, tantos puntitos blancos como botes le quedan.
+        const v = SUELOS[s].vidas, w = [0, 16, 26, ANCHO][v], x0 = Math.round(x - w / 2), Y0 = Math.round(y);
+        for (let i = 0; i < w; i++) {
+          const o = Math.round(d(i, w)), r = i < 2 || i > w - 3 ? 2 : i < 4 || i > w - 5 ? 1 : 0, X = x0 + i, Y = Y0 + o + r;
+          caja(g, P.k, X, Y - 1, 1, 10 - r * 2); if (i === 0 || i === w - 1) continue;
+          caja(g, GALLETA[0], X, Y, 1, 2); caja(g, GALLETA[1], X, Y + 2, 1, 4 - r * 2); caja(g, GALLETA[2], X, Y + 6 - r * 2, 1, 2);
+        }
+        for (let i = 0; i < Math.round(w / 6); i++) { const X = x0 + 3 + i * (w - 7) / Math.max(1, Math.round(w / 6) - 1); caja(g, '#4a2412', X, Y0 + (i % 2 ? 2 : 4) + d(X - x0, w), 2, 2); }
+        for (let k = 0; k < 3 - v; k++) { const X = x0 + Math.round(w * (k ? .7 : .35)); caja(g, P.k, X, Y0 + d(X - x0, w), 1, 3); caja(g, P.k, X + 1, Y0 + 3 + d(X - x0, w), 1, 3); }
+        for (let i = 0; i < v; i++) caja(g, P.b, x - (v - 1) * 2.5 + i * 5 - 1, Y0 - 5 + d(w / 2, w), 2, 2);
         break;
       }
       case 'rampa': { const e = SUELOS[s].echa; tabla(g, x, y, ANCHO, MADERA, i => e * (i - ANCHO / 2) * .3); for (let i = -1; i <= 1; i++) caja(g, MADERA[0], x + i * 9, y + 3 + e * i * 9 * .3, 3, 1); break; }
