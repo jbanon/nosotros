@@ -102,6 +102,7 @@ builder.Services.AddScoped<PuzzleCasa>();
 builder.Services.AddScoped<Salon>();
 builder.Services.AddHostedService<FrancesProgramador>();
 builder.Services.AddHostedService<EfemeridesProgramador>();
+builder.Services.AddHostedService<ArteProgramador>();
 builder.Services.AddHostedService<NinasProgramador>();
 builder.Services.AddAntiforgery(o => o.HeaderName = "RequestVerificationToken");
 

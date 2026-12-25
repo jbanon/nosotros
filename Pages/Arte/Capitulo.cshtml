@@ -14,7 +14,7 @@
 <div class="cap" id="cap">
     <header class="cap-barra" id="cap-barra">
         <div class="cap-barra-fila">
-            <a class="volver" href="/Arte" aria-label="Volver a Disfruta la vista">‹</a>
+            <a class="volver" href="/Arte#colecciones" aria-label="Volver a las colecciones">‹</a>
             <span class="cap-barra-titulo">@c.Artista</span>
             <div class="cap-tam" aria-label="Tamaño de letra">
                 <button type="button" class="menor" id="tam-menos" aria-label="Letra más pequeña">A</button>
@@ -94,7 +94,7 @@
                             <span class="cap-sobre">Paseo @n de @Model.ConPaseo.Count · @o.Paradas.Count @Plural(o.Paradas.Count, "detalle", "detalles")@(o.VistaEl == null ? " · nuevo ✨" : "")</span>
                             <b>@o.Titulo</b>
                             <span class="cap-paseo-meta">@(o.Anio ?? "")@(o.Anio != null && o.Museo != null ? " · " : "")@(o.Museo ?? "")</span>
-                            @if (!string.IsNullOrWhiteSpace(o.Intro)) { <span class="cap-paseo-intro">@o.Intro</span> }
+                            @if (!string.IsNullOrWhiteSpace(o.Intro)) { <span class="cap-paseo-intro">@Html.Raw(Love.Services.ArteService.Cursivas(o.Intro))</span> }
                             <span class="btn primario cap-paseo-btn">@(o.VistaEl == null ? "Entrar al paseo" : "Volver a pasear")</span>
                         </span>
                     </a>
@@ -120,7 +120,7 @@
                             <figcaption>
                                 <b>@o.Titulo</b>
                                 <span class="cap-obra-meta">@(o.Anio ?? "")@(o.Anio != null && o.Museo != null ? " · " : "")@(o.Museo ?? "")</span>
-                                @if (!string.IsNullOrWhiteSpace(o.Intro)) { <p>@o.Intro</p> }
+                                @if (!string.IsNullOrWhiteSpace(o.Intro)) { <p>@Html.Raw(Love.Services.ArteService.Cursivas(o.Intro))</p> }
                             </figcaption>
                         </figure>
                     }
@@ -128,11 +128,26 @@
             }
         </section>
 
-        <footer class="cap-fin">
+        <footer class="cap-fin" id="fin">
             <span class="orn">❦</span>
             <p class="cap-fin-titulo">Fin del capítulo</p>
             <p class="suave">@(total > 0 ? "Las obras siguen aquí cuando quieras volver a ellas." : "El resto llega enseguida.")</p>
-            <a class="btn" href="/Arte">‹ Volver a Disfruta la vista</a>
+            @if (Model.Anterior != null || Model.Siguiente != null)
+            {
+                <nav class="cap-vecinos" aria-label="Otros capítulos">
+                    @foreach (var (v, rotulo, clase) in new[] { (Model.Anterior, "‹ Anterior", "ant"), (Model.Siguiente, "Siguiente ›", "sig") })
+                    {
+                        if (v == null) { continue; }
+                        var pv = Love.Services.ArteService.PortadaDe(v);
+                        <a class="@clase" href="/Arte/Capitulo/@v.Id">
+                            @if (pv != null) { <img src="/Arte/Imagen/@pv.Id?t=r" alt="" loading="lazy" /> }
+                            <span class="cap-sobre">@rotulo</span><b>@v.Artista</b>
+                        </a>
+                    }
+                </nav>
+            }
+            @if (Model.Proximo is var (pc, pf) && pc != null) { <p class="suave">🔒 Lo próximo: <b>@pc.Artista</b>, el @pf.ToString("d 'de' MMMM")</p> }
+            <a class="btn" href="/Arte#colecciones">🖼️ Todas las colecciones</a>
             @if (User.EsAdmin()) { <p class="peq"><a href="/Admin/Arte/Capitulo/@c.Id">Editar este capítulo</a></p> }
         </footer>
     </div>

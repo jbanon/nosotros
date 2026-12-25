@@ -24,10 +24,14 @@ public class IndexModel(AppDb db, ArteService arte) : PageModel
             .OrderBy(o => Calendario.TryGetValue(o.Id, out var f) ? f : DateOnly.MaxValue).ThenBy(o => o.Orden).ToList();
         Seed = await arte.EstadoSeed();
         CalCapitulos = await arte.CalendarioCapitulos();
-        Capitulos = await db.Capitulos.Include(c => c.Tema).Include(c => c.Obras).OrderBy(c => c.Publicacion == null).ThenBy(c => c.Publicacion).ThenByDescending(c => c.Id).ToListAsync();
+        Capitulos = await db.Capitulos.Include(c => c.Tema).Include(c => c.Obras).ToListAsync();
+        Capitulos = Capitulos.OrderBy(c => CalCapitulos.TryGetValue(c.Id, out var f) ? f : DateOnly.MaxValue).ThenByDescending(c => c.Id).ToList();
     }
 
-    public async Task<IActionResult> OnPostImportar() => RedirectToPage(new { importadas = await arte.ImportarSeed() });
+    public async Task<IActionResult> OnPostImportar() => ArteService.Importando ? RedirectToPage() : RedirectToPage(new { importadas = await arte.ImportarSeed() });
+
+    /// <summary>Adelantar o retrasar un capítulo por salir: cambia su domingo con el del vecino.</summary>
+    public async Task<IActionResult> OnPostMoverCapitulo(int id, int dir) { await arte.MoverCapitulo(id, dir); return RedirectToPage(); }
 
     /// <summary>Mover una obra en la cola (solo afecta a las que no tienen día fijado).</summary>
     public async Task<IActionResult> OnPostMover(int id, int dir)

@@ -8,7 +8,11 @@
         @if (c.Publicacion is DateOnly f)
         {
             <p style="margin:0 0 8px"><b>@(publicado ? "Publicado" : "Sale") el domingo @f.ToString("d 'de' MMMM")</b>@(c.VistoEl != null ? " · Raquel ya lo ha visto ✓" : "")</p>
-            @if (!publicado) { <form method="post" asp-page-handler="QuitarFecha" asp-route-id="@c.Id"><button class="btn pequeno">Quitar la fecha (vuelve a preparación)</button></form> }
+            @if (!publicado) { <form method="post" asp-page-handler="QuitarFecha" asp-route-id="@c.Id"><button class="btn pequeno">Quitar la fecha (@(c.Origen != null ? "vuelve a la cola automática" : "vuelve a preparación"))</button></form> }
+        }
+        else if (Model.Auto is DateOnly fa)
+        {
+            <p style="margin:0"><b>Sale solo el domingo @fa.ToString("d 'de' MMMM")</b>. Para cambiarlo, fija un domingo aquí abajo o usa las flechas de la lista. Para que no salga, quita «Activo».</p>
         }
         else
         {

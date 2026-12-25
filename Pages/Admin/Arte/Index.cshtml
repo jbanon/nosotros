@@ -7,21 +7,32 @@
 {
     <div class="tarjeta">
         <h2 class="mb">Contenido inicial (Seed/arte.json)</h2>
-        @if (pendientesSeed > 0) { <form method="post" asp-page-handler="Importar"><button class="btn primario ancho">Importar @pendientesSeed obra@(pendientesSeed == 1 ? "" : "s")</button></form> }
+        @if (Love.Services.ArteService.Importando) { <p class="suave peq" style="margin:0">Importándose sola ahora mismo: vuelve en un par de minutos.</p> }
+        else if (pendientesSeed > 0) { <p class="suave peq">Lo nuevo se importa solo al arrancar. Si sale aquí, es que lo borraste o que falló.</p><form method="post" asp-page-handler="Importar"><button class="btn primario ancho">Importar @pendientesSeed obra@(pendientesSeed == 1 ? "" : "s")</button></form> }
         @if (faltan.Any()) { <p class="suave peq" style="margin:8px 0 0">Faltan imágenes en App_Data/entrada/arte: @string.Join(", ", faltan.Select(f => f.Fichero))</p> }
     </div>
 }
 @if (nuevas > 0) { <form method="post" asp-page-handler="Vistas" class="mb"><button class="btn pequeno">💬 @nuevas respuesta@(nuevas == 1 ? "" : "s") nueva@(nuevas == 1 ? "" : "s") · marcar vistas</button></form> }
 <div class="fila mb" style="align-items:center"><h2 class="crece" style="margin:0">Capítulos</h2><a class="btn pequeno" href="/Admin/Arte/Capitulo">+ Capítulo</a></div>
-@if (!Model.Capitulos.Any()) { <p class="suave peq">Un capítulo es un artista, o el tour general de un tema, con varias obras. Salen los domingos, cuando están listos.</p> }
+@if (!Model.Capitulos.Any()) { <p class="suave peq">Un capítulo es un artista, o el tour general de un tema, con varias obras.</p> }
+<p class="suave peq">Uno cada domingo. Los del contenido inicial toman solos el siguiente domingo libre; con las flechas cambian de turno (📌 = fecha fijada). Los que hagas tú, cuando los marques como listos.</p>
 <div class="lista mb">
     @foreach (var c in Model.Capitulos)
     {
         var fc = Model.CalCapitulos.TryGetValue(c.Id, out var x) ? x : (DateOnly?)null;
-        <a class="tarjeta" href="/Admin/Arte/Capitulo/@c.Id" style="color:inherit;padding:10px 14px;display:block">
+        <div class="tarjeta fila" style="align-items:center;padding:10px 14px">
+        <a class="crece" href="/Admin/Arte/Capitulo/@c.Id" style="color:inherit;min-width:0">
             <b>🎨 @c.Artista</b> <span class="suave peq">· @c.Titulo</span>
-            <div class="sub suave">@(c.Tema != null ? c.Tema.Nombre + " · " : "")@(c.Tipo == Love.Models.TipoCapitulo.Tour ? "tour general · " : "")@(fc == null ? (c.Activo ? "en preparación" : "inactivo") : (fc <= hoy ? "publicado el " : "sale el domingo ") + fc.Value.ToString("d MMM")) · @c.Obras.Count obras@(c.VistoEl != null ? " · visto ✓" : "")</div>
+            <div class="sub suave">@(c.Tema != null ? c.Tema.Nombre + " · " : "")@(c.Tipo == Love.Models.TipoCapitulo.Tour ? "tour general · " : "")@(fc == null ? (c.Activo ? "en preparación" : "inactivo") : (fc <= hoy ? "publicado el " : "sale el domingo ") + fc.Value.ToString("d MMM") + (fc > hoy && c.Publicacion != null ? " 📌" : "")) · @c.Obras.Count obras@(c.VistoEl != null ? " · visto ✓" : "")</div>
         </a>
+        @if (fc > hoy)
+        {
+            <div style="display:flex;flex-direction:column;gap:2px">
+                <form method="post" asp-page-handler="MoverCapitulo" asp-route-id="@c.Id" asp-route-dir="-1"><button class="btn pequeno fantasma" title="Antes" aria-label="Adelantar @c.Artista">▲</button></form>
+                <form method="post" asp-page-handler="MoverCapitulo" asp-route-id="@c.Id" asp-route-dir="1"><button class="btn pequeno fantasma" title="Después" aria-label="Retrasar @c.Artista">▼</button></form>
+            </div>
+        }
+        </div>
     }
 </div>
 <h2 class="mb">Obras sueltas</h2>

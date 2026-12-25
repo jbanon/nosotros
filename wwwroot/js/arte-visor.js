@@ -7,7 +7,7 @@
   const token = document.querySelector('input[name=__RequestVerificationToken]')?.value;
   const post = (h, body) => fetch(`${location.pathname}?handler=${h}`, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token }, body: JSON.stringify(body || {}) }).then(r => r.ok ? r.json() : null).catch(() => null);
   const esc = s => (s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const parrafos = s => (s || '').split(/\n+/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
+  const parrafos = s => (s || '').split(/\n+/).filter(Boolean).map(p => `<p>${esc(p).replace(/\*([^\s*](?:[^*]*[^\s*])?)\*/g, "<em>$1</em>")}</p>`).join('');
 
   const visor = VisorArte(escena, img, { ancho: d.ancho, alto: d.alto, marcador: document.getElementById('marca'), margenInferior: () => tarjeta.offsetHeight });
   const total = d.paradas.length + 2; // intro + paradas + final
@@ -30,7 +30,7 @@
     guardaResp(); guardaResp = () => { };
     [...puntos.children].forEach((b, i) => b.className = i === paso ? 'on' : i < paso ? 'hecho' : '');
     btnAtras.disabled = paso === 0;
-    // Si la obra es de un capítulo, al final del paseo se ofrece volver a él.
+    // Al final del paseo se ofrece la obra siguiente y, si es de un capítulo, volver a él.
     if (volverCap) volverCap.hidden = paso <= d.paradas.length;
     if (paso === 0) {
       contenido.innerHTML = `<p class="visor-sobre">${esc([d.autor, d.anio].filter(Boolean).join(' · '))}${d.museo ? ' · ' + esc(d.museo) : ''}</p><h2>${esc(d.titulo)}</h2>${parrafos(d.intro)}`;

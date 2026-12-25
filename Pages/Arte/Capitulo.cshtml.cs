@@ -23,6 +23,10 @@ public class CapituloModel(AppDb db, ArteService arte) : PageModel
     public int MinutosLectura { get; set; }
     /// <summary>Número de orden del capítulo según su domingo (el primero publicado es el 1).</summary>
     public int Numero { get; set; } = 1;
+    /// <summary>Los de antes y después en el índice, entre los que puede abrir quien mira, y el próximo por salir.</summary>
+    public Capitulo? Anterior { get; set; }
+    public Capitulo? Siguiente { get; set; }
+    public (Capitulo cap, DateOnly fecha)? Proximo { get; set; }
 
     public async Task<IActionResult> OnGet(int id)
     {
@@ -36,10 +40,16 @@ public class CapituloModel(AppDb db, ArteService arte) : PageModel
         Numero = Fecha is DateOnly fd ? cal.Values.Count(x => x < fd) + 1 : cal.Count + 1;
         TextoHtml = ArteService.TextoHtml(c.Texto, out var secs);
         Secciones = secs;
-        var obras = c.Obras.OrderBy(o => o.Orden).ThenBy(o => o.Id).ToList();
+        var todos = await arte.Coleccion();
+        var abiertos = todos.Where(x => admin || x.fecha <= Reloj.Hoy).Select(x => x.cap).ToList();
+        var i = abiertos.FindIndex(x => x.Id == id);
+        if (i > 0) Anterior = abiertos[i - 1];
+        if (i >= 0 && i < abiertos.Count - 1) Siguiente = abiertos[i + 1];
+        Proximo = todos.Where(x => x.fecha > Reloj.Hoy && x.cap.Id != id).OrderBy(x => x.fecha).Select(x => ((Capitulo, DateOnly)?)(x.cap, x.fecha!.Value)).FirstOrDefault();
+        var obras = ArteService.EnOrden(c.Obras);
         ConPaseo = obras.Where(o => o.Paradas.Count > 0).ToList();
         ParaMirar = obras.Where(o => o.Paradas.Count == 0).ToList();
-        Portada = obras.FirstOrDefault(o => o.Id == c.PortadaObraId) ?? ConPaseo.FirstOrDefault() ?? obras.FirstOrDefault();
+        Portada = ArteService.PortadaDe(c);
         var palabras = (c.Entradilla + " " + c.Texto).Split((char[])[' ', '\n'], StringSplitOptions.RemoveEmptyEntries).Length;
         MinutosLectura = Math.Max(1, (int)Math.Round(palabras / 200.0));
         if (!admin && c.VistoEl == null) { c.VistoEl = DateTime.UtcNow; await db.SaveChangesAsync(); }

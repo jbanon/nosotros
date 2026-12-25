@@ -1,28 +1,32 @@
 @page
 @model Love.Pages.Arte.IndexModel
 @using Love.Models
+@using Love.Services
 @{
     ViewData["Title"] = "Disfruta la vista";
     var capSemana = Model.CapituloSemana;
-    // Lo de esta semana va arriba (el capítulo del domingo y la obra del miércoles); el resto, al álbum: un grupo por
-    // tema (primero su tour general), los capítulos sin tema y, aparte, las obras sueltas.
-    var grupos = Model.Capitulos.Where(c => capSemana == null || c.cap.Id != capSemana.Value.cap.Id)
-        .GroupBy(c => c.cap.TemaId).OrderBy(g => g.Key == null).ThenBy(g => g.First().cap.Tema?.Orden ?? 0).ThenBy(g => g.Key)
-        .Select(g => (nombre: g.First().cap.Tema?.Nombre ?? "Otros capítulos",
-                      items: g.OrderByDescending(c => c.cap.Tipo).ThenByDescending(c => c.fecha).Select(c => (c.fecha, obra: (Obra?)null, cap: (Capitulo?)c.cap)).ToList())).ToList();
-    var sueltas = Model.Publicadas.Where(p => Model.Semana == null || p.obra.Id != Model.Semana.Value.obra.Id)
-        .Select(p => (p.fecha, obra: (Obra?)p.obra, cap: (Capitulo?)null)).ToList();
-    if (sueltas.Any()) { grupos.Add(("Obras sueltas", sueltas)); }
-    var hayAlgo = Model.Publicadas.Any() || Model.Capitulos.Any();
-    static string Inicial(Capitulo c) => string.IsNullOrWhiteSpace(c.Artista) ? "·" : c.Artista.Trim().Split(' ')[^1][..1].ToUpperInvariant();
+    // Lo de esta semana va arriba; debajo, el índice completo: los capítulos por temas (los que no han salido, cerrados y
+    // con su fecha) y las obras sueltas.
+    var hoy = Reloj.Hoy;
+    var temas = Model.Coleccion.Where(x => x.cap.Tema != null).Select(x => x.cap.Tema!).DistinctBy(x => x.Id).ToList();
+    var hayAlgo = Model.Publicadas.Any() || Model.Capitulos.Any() || Model.Coleccion.Any();
+    static string Inicial(Capitulo c) => string.IsNullOrWhiteSpace(c.Artista) ? "·" : (c.Tipo == TipoCapitulo.Tour ? c.Artista.Trim() : c.Artista.Trim().Split(' ')[^1])[..1].ToUpperInvariant();
     static int Minutos(Capitulo c) => Math.Max(1, (int)Math.Round((c.Entradilla + " " + c.Texto).Split((char[])[' ', '\n'], StringSplitOptions.RemoveEmptyEntries).Length / 200.0));
 }
 <div class="cab"><a class="volver" href="/Amor">‹</a><h1>Disfruta la vista 🎨</h1></div>
 <div class="ideas-intro arte">Los domingos, un capítulo entero; los miércoles, una obra suelta. Entra despacio: te iré llevando a los detalles que casi nadie mira.</div>
+@if (hayAlgo)
+{
+    <nav class="arte-saltos" aria-label="Ir a">
+        @if (Model.Coleccion.Any()) { <a href="#colecciones">🖼️ Colecciones</a> }
+        @if (Model.Publicadas.Any()) { <a href="#sueltas">🎨 Sueltas</a> }
+        <a href="#linea">⏳ Línea</a>
+    </nav>
+}
 
 @if (capSemana is var (cs, cf) && cs != null)
 {
-    var portada = IndexModel.PortadaDe(cs);
+    var portada = ArteService.PortadaDe(cs);
     var paseos = cs.Obras.Count(o => o.Paradas.Count > 0);
     <a class="arte-portada cap-semana" href="/Arte/Capitulo/@cs.Id">
         <span class="cap-etiqueta">@(cs.Tipo == TipoCapitulo.Tour ? "Tour" : "Capítulo")</span>
@@ -52,50 +56,76 @@
     <div class="vacio"><span class="ico">🎨</span>Lo primero llega el @(Model.Proxima?.ToString("dddd d 'de' MMMM") ?? "").</div>
 }
 
-<a class="lectura-aviso mt" href="/Juegos/Linea">
+@if (Model.Coleccion.Any())
+{
+    <h2 class="mb mt" id="colecciones">Colecciones <span class="suave peq" style="font-weight:600">· @Model.Coleccion.Count(x => x.fecha <= hoy) de @Model.Coleccion.Count abiertas</span></h2>
+    @if (temas.Count > 1)
+    {
+        <div class="cap-chips arte-temas" id="arte-temas" role="group" aria-label="Temas">
+            <button type="button" class="on" data-tema="" aria-pressed="true">Todas</button>
+            @foreach (var tm in temas) { <button type="button" data-tema="@tm.Id" aria-pressed="false">@tm.Nombre</button> }
+        </div>
+    }
+    <div class="arte-col" id="arte-col">
+        @foreach (var (c, f) in Model.Coleccion)
+        {
+            var abierta = f <= hoy; var entra = abierta || User.EsAdmin();
+            var portada = entra ? ArteService.PortadaDe(c) : null;
+            var cuando = f == null ? "En preparación" : abierta ? null : "Sale el " + f.Value.ToString("d 'de' MMMM");
+            <a class="arte-ficha @(abierta ? "" : "cerrada")" href="@(entra ? $"/Arte/Capitulo/{c.Id}" : null)" data-tema="@c.TemaId" aria-disabled="@(entra ? null : "true")">
+                <span class="arte-ficha-img">
+                    @if (portada != null) { <img src="/Arte/Imagen/@portada.Id?t=r" alt="" loading="lazy" /> }
+                    else { <span class="cap-planos" aria-hidden="true"><span>@Inicial(c)</span></span> }
+                    @if (cuando != null) { <span class="arte-ficha-fecha">🔒 @cuando</span> }
+                    else if (c.VistoEl == null) { <span class="arte-ficha-fecha nueva">✨ nuevo</span> }
+                </span>
+                <span class="arte-ficha-pie">
+                    <span class="cap-sobre">@(c.Tipo == TipoCapitulo.Tour ? "Tour general" : c.Tema?.Nombre ?? "Capítulo")</span>
+                    <b>@c.Artista</b>
+                    <small>@c.Obras.Count @(c.Obras.Count == 1 ? "obra" : "obras")@(entra ? $" · {Minutos(c)} min" : "")</small>
+                </span>
+            </a>
+        }
+    </div>
+}
+
+@if (Model.Publicadas.Any())
+{
+    <h2 class="mb mt" id="sueltas">Obras sueltas <span class="suave peq" style="font-weight:600">· @Model.Publicadas.Count@(Model.Favoritas > 0 ? $" · {Model.Favoritas} favorita{(Model.Favoritas == 1 ? "" : "s")}" : "")</span></h2>
+    <div class="album">
+        @foreach (var (o, f) in Model.Publicadas)
+        {
+            <a class="album-item" href="/Arte/Ver/@o.Id">
+                <img src="/Arte/Imagen/@o.Id?t=r" alt="" loading="lazy" />
+                @if (o.Favorita) { <span class="fav">♥</span> }
+                @if (o.VistaEl == null) { <span class="juego">✨</span> }
+                <div class="pie"><span class="fecha">@f.ToString("d MMM")</span><span class="frase">@o.Titulo</span></div>
+            </a>
+        }
+    </div>
+}
+
+<a class="lectura-aviso mt" id="linea" href="/Juegos/Linea">
     <img src="/img/briska-pintora.png" alt="" style="width:44px;flex:none" />
     <span class="crece"><b>Línea del tiempo</b><br /><span>BriskaBird te enseña cinco cuadros: ordénalos en el tiempo y adivina el autor · uno por semana</span></span>
     <span class="flecha">›</span>
 </a>
 <a class="suave peq" href="/Juegos/LineaAlbum" style="display:block;text-align:right;margin-top:4px">🖼️ Álbum del museo ›</a>
-
-@if (grupos.Any())
-{
-    <h2 class="mb mt">Las anteriores <span class="suave peq" style="font-weight:600">· siguen aquí@(Model.Favoritas > 0 ? $" · {Model.Favoritas} favorita{(Model.Favoritas == 1 ? "" : "s")}" : "")</span></h2>
-    @foreach (var (nombre, items) in grupos)
-    {
-        <h3 class="album-tema">@nombre</h3>
-        <div class="album">
-            @foreach (var (f, o, c) in items)
-            {
-                if (c != null)
-                {
-                    var portada = IndexModel.PortadaDe(c);
-                    var paseos = c.Obras.Count(x => x.Paradas.Count > 0);
-                    <a class="album-item cap-album" href="/Arte/Capitulo/@c.Id">
-                        <span class="cap-etiqueta">@(c.Tipo == TipoCapitulo.Tour ? "Tour" : "Capítulo")</span>
-                        @if (portada != null) { <img src="/Arte/Imagen/@portada.Id?t=r" alt="" loading="lazy" /> }
-                        else { <div class="cap-planos" aria-hidden="true"><span>@Inicial(c)</span></div> }
-                        @if (c.VistoEl == null) { <span class="juego" style="left:auto;right:10px">✨</span> }
-                        <div class="pie">
-                            <span class="fecha">@f.ToString("d MMM")</span>
-                            <span class="frase">@c.Artista</span>
-                            @if (!string.IsNullOrWhiteSpace(c.Titulo)) { <span class="sub">@c.Titulo</span> }
-                            <span class="datos">@Minutos(c) min@(c.Obras.Count > 0 ? $" · {c.Obras.Count} obras" : "")@(paseos > 0 ? $" · {paseos} paseo{(paseos == 1 ? "" : "s")}" : "")</span>
-                        </div>
-                    </a>
-                }
-                else if (o != null)
-                {
-                    <a class="album-item" href="/Arte/Ver/@o.Id">
-                        <img src="/Arte/Imagen/@o.Id?t=r" alt="" loading="lazy" />
-                        @if (o.Favorita) { <span class="fav">♥</span> }
-                        @if (o.VistaEl == null) { <span class="juego">✨</span> }
-                        <div class="pie"><span class="fecha">@f.ToString("d MMM")</span><span class="frase">@o.Titulo</span></div>
-                    </a>
-                }
-            }
-        </div>
-    }
-}
 @if (Model.Proxima != null && hayAlgo) { <p class="suave peq centrado mt">Lo próximo llega el @Model.Proxima.Value.ToString("dddd d 'de' MMMM").</p> }
+@section Scripts {
+<script>
+(() => {   // Filtro por tema (se recuerda al volver atrás)
+  const botones = [...document.querySelectorAll('#arte-temas button')], fichas = [...document.querySelectorAll('#arte-col .arte-ficha')];
+  if (!botones.length) return;
+  const poner = t => {
+    if (!botones.some(b => b.dataset.tema === t)) t = '';
+    botones.forEach(b => { const si = b.dataset.tema === t; b.classList.toggle('on', si); b.setAttribute('aria-pressed', si); });
+    fichas.forEach(f => f.hidden = !!t && f.dataset.tema !== t);
+    try { sessionStorage.setItem('arte-tema', t); } catch { }
+  };
+  botones.forEach(b => b.addEventListener('click', () => { poner(b.dataset.tema); b.scrollIntoView({ block: 'nearest', inline: 'center' }); }));
+  let t = ''; try { t = sessionStorage.getItem('arte-tema') || ''; } catch { }
+  if (t) poner(t);
+})();
+</script>
+}

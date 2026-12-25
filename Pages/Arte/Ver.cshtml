@@ -3,10 +3,20 @@
 @{ ViewData["Title"] = Model.O.Titulo; }
 <div class="visor-arte" id="visor">
     <header class="visor-cab">
-        <a class="volver" href="@(Model.O.CapituloId is int cap ? $"/Arte/Capitulo/{cap}" : "/Arte")" aria-label="Volver">‹</a>
+        <a class="volver" href="@(Model.O.CapituloId is int cap ? $"/Arte/Capitulo/{cap}#obras" : "/Arte#sueltas")" aria-label="Volver">‹</a>
         <div class="crece"><b>@Model.O.Titulo</b><span>@Model.O.Autor@(Model.O.Anio != null ? $" · {Model.O.Anio}" : "")</span></div>
         <button type="button" class="fav-btn @(Model.O.Favorita ? "on" : "")" id="fav" aria-label="Favorita">♥</button>
     </header>
+    @if (Model.De > 1 || Model.O.CapituloId != null)
+    {
+        <nav class="visor-vecinas" aria-label="Otras obras">
+            @if (Model.Anterior is { } an) { <a href="/Arte/Ver/@an.Id" aria-label="Obra anterior: @an.Titulo"><i>‹</i><span>@an.Titulo</span></a> } else { <span></span> }
+            <b>@Model.Puesto de @Model.De</b>
+            @if (Model.Siguiente is { } si) { <a class="sig" href="/Arte/Ver/@si.Id" aria-label="Obra siguiente: @si.Titulo"><span>@si.Titulo</span><i>›</i></a> }
+            else if (Model.O.CapituloId is int fc) { <a class="sig" href="/Arte/Capitulo/@fc#fin"><span>Fin del capítulo</span><i>›</i></a> }
+            else { <span></span> }
+        </nav>
+    }
     <div class="visor-escena" id="escena">
         <img id="obra" alt="@Model.O.Titulo" draggable="false" />
         <span class="visor-marca" id="marca"></span>
@@ -20,7 +30,10 @@
             <button type="button" class="btn primario crece" id="sig">Empezar</button>
         </div>
         <button type="button" class="visor-explorar" id="explorar">🔍 Explorar a mi aire</button>
-        @if (Model.O.CapituloId is int capId) { <a class="visor-volver-cap" id="volver-cap" href="/Arte/Capitulo/@capId#obras" hidden>‹ Seguir con el capítulo</a> }
+        <div class="visor-fin" id="volver-cap" hidden>
+            @if (Model.Siguiente is { } sg) { <a class="visor-volver-cap" href="/Arte/Ver/@sg.Id">Siguiente obra: @sg.Titulo ›</a> }
+            @if (Model.O.CapituloId is int capId) { <a class="visor-volver-cap" href="/Arte/Capitulo/@capId@(Model.Siguiente == null ? "#fin" : "#obras")">‹ Seguir con el capítulo</a> }
+        </div>
     </section>
 </div>
 @Html.AntiForgeryToken()

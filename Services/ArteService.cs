@@ -79,10 +79,106 @@ public class ArteService(AppDb db, FileStorage files, IWebHostEnvironment env, I
         await db.SaveChangesAsync();
     }
 
-    /// <summary>Domingo de cada capítulo activo con fecha (sin fecha = en preparación).</summary>
-    public async Task<Dictionary<int, DateOnly>> CalendarioCapitulos() =>
-        (await db.Capitulos.Where(c => c.Activo && c.Publicacion != null).Select(c => new { c.Id, c.Publicacion }).ToListAsync())
+    // ---------- Calendario de capítulos ----------
+    /// <summary>Existe desde que se estrenó el calendario automático (valor: el día del estreno).</summary>
+    const string ClaveAuto = "arte:calendario-auto";
+    /// <summary>Claves del seed ya importadas alguna vez (los capítulos, con «cap:»). Lo que falte y esté aquí es que se borró a mano.</summary>
+    const string ClaveSeed = "arte:seed";
+
+    /// <summary>
+    /// Domingo de cada capítulo activo: el fijado o, si no tiene y ya están todas sus obras, el siguiente domingo libre en el
+    /// orden de Seed/arte.json (uno por domingo, sin pisar fechas a mano). Al llegar su día la fecha se guarda en el capítulo.
+    /// Los capítulos hechos a mano en Admin no entran en la cola: sin fecha siguen en preparación.
+    /// </summary>
+    public async Task<Dictionary<int, DateOnly>> CalendarioCapitulos()
+    {
+        var res = (await db.Capitulos.Where(c => c.Activo && c.Publicacion != null).Select(c => new { c.Id, c.Publicacion }).ToListAsync())
             .ToDictionary(c => c.Id, c => DomingoDe(c.Publicacion!.Value));
+        if (!await db.Configs.AnyAsync(c => c.Clave == ClaveAuto)) return res;
+        var cola = await ColaCapitulos();
+        if (cola.Count == 0) return res;
+        var hoy = Reloj.Hoy;
+        var ocupados = res.Values.Concat(await FechasSueltas()).ToHashSet();
+        var primero = DomingoDe(hoy.AddDays(6));   // hoy mismo si es domingo
+        if (primero < Estreno) primero = Estreno;
+        foreach (var (id, creado) in cola)
+        {
+            // Un capítulo añadido hoy no sale hoy mismo: da tiempo a repasarlo.
+            var d = primero;
+            while (ocupados.Contains(d) || d <= creado) d = d.AddDays(7);
+            res[id] = d; ocupados.Add(d);
+            if (d <= hoy) await db.Capitulos.Where(x => x.Id == id && x.Publicacion == null).ExecuteUpdateAsync(s => s.SetProperty(x => x.Publicacion, d));
+        }
+        return res;
+    }
+
+    /// <summary>Días fijados de las obras sueltas (las de la cola salen en miércoles: no estorban a los capítulos).</summary>
+    Task<List<DateOnly>> FechasSueltas() =>
+        db.Obras.Where(o => o.Activa && o.CapituloId == null && o.Publicacion != null).Select(o => o.Publicacion!.Value).ToListAsync();
+
+    /// <summary>Capítulos del seed activos, sin fecha y con todas sus obras ya importadas, en el orden del seed.</summary>
+    async Task<List<(int id, DateOnly creado)>> ColaCapitulos()
+    {
+        var sin = await db.Capitulos.AsNoTracking().Where(c => c.Activo && c.Publicacion == null && c.Origen != null && c.Obras.Any(o => o.Activa))
+                                    .Select(c => new { c.Id, c.Origen, c.Creado }).ToListAsync();
+        if (sin.Count == 0) return new();
+        var seed = CapitulosSeed(); var conocidas = await ConocidasSeed();
+        return sin.Where(c => seed.TryGetValue(c.Origen!, out var s) && s.obras.All(conocidas.Contains))
+                  .OrderBy(c => seed[c.Origen!].orden).Select(c => (c.Id, DateOnly.FromDateTime(Reloj.Local(c.Creado)))).ToList();
+    }
+
+    /// <summary>
+    /// Una sola vez, al estrenar el calendario automático (Javier, 25/12/2026): el primer capítulo pendiente sale ya, en el
+    /// último domingo libre, y los demás esperan su turno. Mientras falten obras por importar, lo reintenta el programador.
+    /// </summary>
+    public async Task EstrenarCalendario()
+    {
+        if (await db.Configs.AnyAsync(c => c.Clave == ClaveAuto)) return;
+        var cola = await ColaCapitulos();
+        if (cola.Count == 0 && await db.Capitulos.AnyAsync(c => c.Activo && c.Publicacion == null && c.Origen != null)) return;
+        var hoy = Reloj.Hoy;
+        if (cola.Count > 0 && hoy >= Estreno)
+        {
+            var caps = (await CalendarioCapitulos()).Values.ToHashSet(); var sueltas = await FechasSueltas();
+            var domingos = new List<DateOnly>();
+            for (var x = DomingoDe(hoy); x >= Estreno; x = x.AddDays(-7)) domingos.Add(x);
+            var libres = domingos.Where(x => !caps.Contains(x)).ToList();
+            var d = libres.Where(x => !sueltas.Contains(x)).Concat(libres).Concat(domingos).First();
+            await db.Capitulos.Where(c => c.Id == cola[0].id && c.Publicacion == null).ExecuteUpdateAsync(s => s.SetProperty(c => c.Publicacion, d));
+            log.LogInformation("Calendario de capítulos estrenado: el {Id} sale con fecha {Fecha}", cola[0].id, d);
+        }
+        db.Configs.Add(new Config { Clave = ClaveAuto, Valor = hoy.ToString("yyyy-MM-dd") });
+        await db.SaveChangesAsync();
+    }
+
+    /// <summary>Adelanta (-1) o retrasa (1) un capítulo aún por salir: cambia su domingo por el del vecino y deja fijados los dos.</summary>
+    public async Task MoverCapitulo(int id, int dir)
+    {
+        var hoy = Reloj.Hoy;
+        var futuros = (await CalendarioCapitulos()).Where(kv => kv.Value > hoy).OrderBy(kv => kv.Value).ThenBy(kv => kv.Key).ToList();
+        var i = futuros.FindIndex(kv => kv.Key == id); var j = i + Math.Sign(dir);
+        if (i < 0 || j < 0 || j >= futuros.Count || i == j) return;
+        var a = await db.Capitulos.FindAsync(futuros[i].Key); var b = await db.Capitulos.FindAsync(futuros[j].Key);
+        if (a == null || b == null) return;
+        (a.Publicacion, b.Publicacion) = (futuros[j].Value, futuros[i].Value);
+        await db.SaveChangesAsync();
+    }
+
+    /// <summary>Todos los capítulos activos en el orden del índice: por tema y, en cada uno, primero su tour. Sin fecha = en preparación.</summary>
+    public async Task<List<(Capitulo cap, DateOnly? fecha)>> Coleccion()
+    {
+        var cal = await CalendarioCapitulos();
+        var caps = await db.Capitulos.AsNoTracking().Include(c => c.Tema).Include(c => c.Obras.Where(o => o.Activa)).ThenInclude(o => o.Paradas).Where(c => c.Activo).ToListAsync();
+        return caps.Select(c => (cap: c, fecha: cal.TryGetValue(c.Id, out var f) ? f : (DateOnly?)null))
+            .OrderBy(x => x.cap.TemaId == null).ThenBy(x => x.cap.Tema?.Orden).ThenBy(x => x.cap.TemaId).ThenByDescending(x => x.cap.Tipo)
+            .ThenBy(x => x.fecha ?? DateOnly.MaxValue).ThenBy(x => x.cap.Id).ToList();
+    }
+
+    /// <summary>Imagen de portada de un capítulo: la elegida, la primera obra con paseo o la primera.</summary>
+    public static Obra? PortadaDe(Capitulo c) => c.Obras.FirstOrDefault(o => o.Id == c.PortadaObraId) ?? EnOrden(c.Obras).FirstOrDefault();
+
+    /// <summary>Las obras de un capítulo como se enseñan: primero las que tienen paseo.</summary>
+    public static List<Obra> EnOrden(IEnumerable<Obra> obras) => obras.OrderBy(o => o.Paradas.Count == 0).ThenBy(o => o.Orden).ThenBy(o => o.Id).ToList();
 
     /// <summary>Obras sueltas ya publicadas a fecha <paramref name="hoy"/>, de la más reciente a la más antigua.</summary>
     public async Task<List<(Obra obra, DateOnly fecha)>> Publicadas(DateOnly hoy)
@@ -112,17 +208,25 @@ public class ArteService(AppDb db, FileStorage files, IWebHostEnvironment env, I
     }
 
     public async Task<bool> PuedeVerCapitulo(int capId, DateOnly hoy, bool admin) =>
-        admin || (await CalendarioCapitulos()).TryGetValue(capId, out var f) && f <= hoy;
+        admin || await db.Capitulos.AnyAsync(c => c.Id == capId && c.Activo && c.Publicacion <= hoy)
+              || (await CalendarioCapitulos()).TryGetValue(capId, out var f) && f <= hoy;
 
     /// <summary>Primer domingo futuro sin capítulo ni obra suelta con ese día fijado a mano.</summary>
     public async Task<DateOnly> ProximoDomingoLibre(DateOnly hoy, int? excepto = null)
     {
-        var fijos = (await db.Obras.Where(o => o.Activa && o.CapituloId == null && o.Publicacion != null).Select(o => o.Publicacion!.Value).ToListAsync())
-            .Concat((await CalendarioCapitulos()).Where(kv => kv.Key != excepto).Select(kv => kv.Value)).ToHashSet();
+        var fijos = (await FechasSueltas()).Concat((await CalendarioCapitulos()).Where(kv => kv.Key != excepto).Select(kv => kv.Value)).ToHashSet();
         var d = DomingoDe(hoy).AddDays(7);
         if (d < Estreno) d = Estreno;
         while (fijos.Contains(d)) d = d.AddDays(7);
         return d;
+    }
+
+    /// <summary>Una línea a HTML seguro, con sus **negritas** y *cursivas*.</summary>
+    public static string Cursivas(string t)
+    {
+        var h = System.Net.WebUtility.HtmlEncode(t.Trim());
+        h = System.Text.RegularExpressions.Regex.Replace(h, @"\*\*(.+?)\*\*", "<strong>$1</strong>");
+        return System.Text.RegularExpressions.Regex.Replace(h, @"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?![*\w])", "<em>$1</em>");
     }
 
     /// <summary>Texto de un capítulo a HTML: "## " sección (con ancla), "### " subtítulo, "- " lista, **negrita**, *cursiva*.</summary>
@@ -130,12 +234,7 @@ public class ArteService(AppDb db, FileStorage files, IWebHostEnvironment env, I
     {
         secciones = new();
         var sb = new System.Text.StringBuilder();
-        static string Inline(string t)
-        {
-            var h = System.Net.WebUtility.HtmlEncode(t.Trim());
-            h = System.Text.RegularExpressions.Regex.Replace(h, @"\*\*(.+?)\*\*", "<strong>$1</strong>");
-            return System.Text.RegularExpressions.Regex.Replace(h, @"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?![*\w])", "<em>$1</em>");
-        }
+        static string Inline(string t) => Cursivas(t);
         var bloques = new Queue<string>(texto.Replace("\r", "").Split("\n\n", StringSplitOptions.RemoveEmptyEntries));
         while (bloques.Count > 0)
         {
@@ -192,6 +291,34 @@ public class ArteService(AppDb db, FileStorage files, IWebHostEnvironment env, I
     }
 
     // ---------- Seed ----------
+    static (DateTime t, Dictionary<string, (int orden, List<string> obras)> caps)? cacheSeed;
+    /// <summary>Capítulos de Seed/arte.json: su orden y las claves de sus obras.</summary>
+    Dictionary<string, (int orden, List<string> obras)> CapitulosSeed()
+    {
+        var t = File.GetLastWriteTimeUtc(Path.Combine(env.ContentRootPath, "Seed", "arte.json"));
+        if (cacheSeed is { } c && c.t == t) return c.caps;
+        var caps = new Dictionary<string, (int, List<string>)>();
+        using var doc = LeerSeed();
+        if (doc != null && doc.RootElement.TryGetProperty("capitulos", out var jc))
+            foreach (var x in jc.EnumerateArray())
+                caps[x.GetProperty("clave").GetString()!] = (caps.Count, x.GetProperty("obras").EnumerateArray().Select(o => o.GetProperty("clave").GetString()!).ToList());
+        cacheSeed = (t, caps);
+        return caps;
+    }
+
+    async Task<HashSet<string>> ConocidasSeed() =>
+        ((await db.Configs.AsNoTracking().FirstOrDefaultAsync(c => c.Clave == ClaveSeed))?.Valor ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries).ToHashSet();
+
+    async Task ApuntarConocidas(HashSet<string> antes)
+    {
+        var todas = antes.Concat(await db.Obras.Where(o => o.Origen != null).Select(o => o.Origen!).ToListAsync())
+                         .Concat(await db.Capitulos.Where(c => c.Origen != null).Select(c => "cap:" + c.Origen).ToListAsync()).ToHashSet();
+        if (todas.Count == antes.Count) return;
+        var valor = string.Join('\n', todas.Order(StringComparer.Ordinal));
+        if (await db.Configs.FindAsync(ClaveSeed) is { } c) c.Valor = valor; else db.Configs.Add(new Config { Clave = ClaveSeed, Valor = valor });
+        await db.SaveChangesAsync();
+    }
+
     public record ObraSeed(string Clave, string Fichero, bool Existe, bool Importada);
 
     JsonDocument? LeerSeed()
@@ -257,20 +384,37 @@ public class ArteService(AppDb db, FileStorage files, IWebHostEnvironment env, I
 
     /// <summary>
     /// Importa de Seed/arte.json los capítulos que no existan aún y las obras (sueltas o de capítulo) cuya imagen esté
-    /// en App_Data/entrada/arte. Se puede repetir: lo ya importado se salta (por su clave).
+    /// en App_Data/entrada/arte o en Seed/arte-img. Se puede repetir: lo ya importado se salta (por su clave).
+    /// Con <paramref name="auto"/> (al arrancar y cada hora) tampoco vuelve a traer lo que Javi haya borrado; el botón de Admin, sí.
     /// </summary>
-    public async Task<int> ImportarSeed()
+    public async Task<int> ImportarSeed(bool auto = false)
+    {
+        await importando.WaitAsync();   // de una en una: dos a la vez duplicarían obras
+        try
+        {
+            var conocidas = await ConocidasSeed();
+            var n = await Importar(auto ? conocidas : new());
+            await ApuntarConocidas(conocidas);
+            return n;
+        }
+        finally { importando.Release(); }
+    }
+
+    static readonly SemaphoreSlim importando = new(1, 1);
+    public static bool Importando => importando.CurrentCount == 0;
+
+    async Task<int> Importar(HashSet<string> saltar)
     {
         using var doc = LeerSeed();
         if (doc == null) return 0;
         var temas = await AsegurarTemas(doc);
-        // Capítulos (sin fecha: se publican desde Admin cuando estén listos)
+        // Capítulos (sin fecha: toman su domingo solos, ver CalendarioCapitulos)
         var caps = await db.Capitulos.Where(c => c.Origen != null).ToDictionaryAsync(c => c.Origen!);
         if (doc.RootElement.TryGetProperty("capitulos", out var jc))
             foreach (var c in jc.EnumerateArray())
             {
                 var clave = c.GetProperty("clave").GetString()!;
-                if (caps.ContainsKey(clave)) continue;
+                if (caps.ContainsKey(clave) || saltar.Contains("cap:" + clave)) continue;
                 var texto = S(c, "texto");
                 if (S(c, "textoFichero") is string tf && File.Exists(Path.Combine(env.ContentRootPath, "Seed", tf)))
                     texto = await File.ReadAllTextAsync(Path.Combine(env.ContentRootPath, "Seed", tf));
@@ -283,14 +427,16 @@ public class ArteService(AppDb db, FileStorage files, IWebHostEnvironment env, I
             }
 
         var importadas = (await db.Obras.Where(o => o.Origen != null).Select(o => o.Origen!).ToListAsync()).ToHashSet();
+        var nuevas = new HashSet<string>();
         int orden = (await db.Obras.MaxAsync(o => (int?)o.Orden) ?? 0), n = 0;
         foreach (var (e, capClave) in ObrasSeed(doc))
         {
             var clave = e.GetProperty("clave").GetString()!;
             var ruta = Entrada(e.GetProperty("fichero").GetString()!);
-            if (importadas.Contains(clave) || ruta == null) continue;
-            await using var fs = File.OpenRead(ruta);
-            var (g, r, w, h) = await GuardarImagen(fs);
+            if (importadas.Contains(clave) || saltar.Contains(clave) || ruta == null || capClave != null && !caps.ContainsKey(capClave)) continue;
+            string g, r; int w, h;
+            try { await using var fs = File.OpenRead(ruta); (g, r, w, h) = await GuardarImagen(fs); }
+            catch (Exception ex) { log.LogError(ex, "No se pudo importar la imagen {Ruta}", ruta); continue; }
             var o = new Obra
             {
                 Origen = clave, Titulo = S(e, "titulo") ?? clave, Autor = S(e, "autor"), Anio = S(e, "anio"), Museo = S(e, "museo"),
@@ -310,15 +456,40 @@ public class ArteService(AppDb db, FileStorage files, IWebHostEnvironment env, I
                     });
             db.Obras.Add(o);
             await db.SaveChangesAsync();
-            n++;
+            n++; nuevas.Add(clave);
             log.LogInformation("Obra importada: {Titulo} ({W}x{H}, {N} paradas)", o.Titulo, w, h, o.Paradas.Count);
         }
-        // Portadas: la obra indicada en el seed, una vez importada
+        // Portadas: la obra indicada en el seed, recién importada (después manda lo que elija Javi)
         if (doc.RootElement.TryGetProperty("capitulos", out var jc2))
             foreach (var c in jc2.EnumerateArray())
-                if (S(c, "portada") is string pc && caps.TryGetValue(c.GetProperty("clave").GetString()!, out var cap) && cap.PortadaObraId == null)
+                if (S(c, "portada") is string pc && nuevas.Contains(pc) && caps.TryGetValue(c.GetProperty("clave").GetString()!, out var cap) && cap.PortadaObraId == null)
                     cap.PortadaObraId = await db.Obras.Where(o => o.Origen == pc).Select(o => (int?)o.Id).FirstOrDefaultAsync();
         await db.SaveChangesAsync();
         return n;
+    }
+}
+
+/// <summary>Al arrancar y cada hora: importa lo que falte de Seed/arte.json y fija la fecha de lo que sale hoy, aunque no entre nadie.</summary>
+public class ArteProgramador(IServiceScopeFactory scopes, ILogger<ArteProgramador> log) : BackgroundService
+{
+    protected override async Task ExecuteAsync(CancellationToken ct)
+    {
+        try { await Task.Delay(TimeSpan.FromSeconds(5), ct); } catch (OperationCanceledException) { return; }
+        using var timer = new PeriodicTimer(TimeSpan.FromHours(1));
+        do
+        {
+            try
+            {
+                using var scope = scopes.CreateScope();
+                var arte = scope.ServiceProvider.GetRequiredService<ArteService>();
+                var n = await arte.ImportarSeed(auto: true);
+                if (n > 0) log.LogInformation("Arte: {N} obras importadas solas", n);
+                await arte.EstrenarCalendario();
+                await arte.Calendario();
+                await arte.CalendarioCapitulos();
+            }
+            catch (Exception e) { log.LogError(e, "No se pudo poner al día el arte"); }
+        }
+        while (await timer.WaitForNextTickAsync(ct).ConfigureAwait(false));
     }
 }

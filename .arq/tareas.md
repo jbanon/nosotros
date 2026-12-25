@@ -4,10 +4,6 @@
 - **Postgres en producción:** en `/srv/nosotros`, `git pull`, `sudo ./deploy/instalar-postgres.sh` y
   `./deploy/publicar.sh`. Al arrancar importa `/opt/love/App_Data/love.db` (queda `love.db.migrado-…` como copia);
   comprobar en el log "Importado de SQLite: N filas". SQL Server se puede quitar: la app nunca lo usó.
-- **Vallotton en producción:** copiar `App_Data/entrada/arte/vallotton/` (8 jpg) al servidor en
-  `/opt/love/App_Data/entrada/arte/vallotton/`, desplegar, Admin → Arte → Importar, revisar el capítulo y pulsar
-  "Está listo" (sale el próximo domingo libre). Javier revisa en el móvil textos, paradas y diseño; puede escribir
-  su frase en cada obra.
 - **Botón 🎤 en la lista de la compra** (Web Speech en el navegador): dictar "fideos, manzanas y leche" y que
   se añadan separados y clasificados con `ZonaAuto`. Alexa y Google ya no dejan leer sus listas (ver
   decisiones → Comida); una skill propia de Alexa queda como opción si la piden.
@@ -40,11 +36,10 @@
   (capítulos escritos por el agente) espera a eso. Diseño en `.arq/borradores/borron.md`.
 - **Arte por temas: encargado a Nosotros-Opus el 2026-12-13**, tarea a tarea, en `.arq/borradores/arte-temas.md`. El plan está en
   decisiones → "Arte por temas". Falta implementar:
-  - Contenido, empezando por los tours generales. Hechos los tours de Japón, Luz del Norte, Impresionismo, Lo fantástico, Simbolismo y Postimpresionismo y nabis (falta pasar las imágenes de `japon/`, `norte/`, `impresionismo/`, `fantastico/`, `simbolismo/` y `nabis/` al servidor e importarlas).
+  - Contenido, empezando por los tours generales. Hechos los tours de Japón, Luz del Norte, Impresionismo, Lo fantástico, Simbolismo y Postimpresionismo y nabis; imágenes ya en `Seed/arte-img`, se importan solas.
   - Fuentes de imágenes: Javier mira mucho WikiArt; también valen Met Open Access y Commons (comprobar la licencia).
-- **Arte en producción:** copiar `App_Data/entrada/arte/` (12 jpg, ~52 MB) al servidor en
-  `/opt/love/App_Data/entrada/arte/` y pulsar Importar en Admin → Disfruta la vista antes del domingo 15/11.
-  Javier revisa los textos y escribe/ajusta su frase final en cada obra. Visor sin probar en navegador real.
+- **Arte, tras desplegar** (2026-12-25): que Javier mire en `/Arte` que ha salido un capítulo nuevo y ojee el índice en el móvil. Quedan 6
+  capítulos o menos en la cola: cuando se acaben, solo salen las sueltas de los miércoles hasta que haya más. Javier puede escribir su frase en cada obra.
 - **Viñetas: Javier debe escribir su frase en cada viñeta (Admin → Viñetas → filtro "Sin mi frase") y subir
   las carpetas `App_Data/entrada/libro-amor` y `las-vidas-que-dibujamos` al servidor (`/opt/love/App_Data/entrada/`)
   para importarlas allí.** Pendiente ver los juegos en el móvil (capturas): rompecabezas, parejas, rascar,
@@ -88,6 +83,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 - 2026-12-24 · Briskabola destacada arriba en Juegos para todos (Arq).
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-25 | Arte: los capítulos salen solos, uno cada domingo, y las obras se importan solas al arrancar; índice de colecciones por temas (lo que falta, cerrado y con su fecha) y anterior/siguiente en obras y capítulos | — |
 | 2026-12-24 | Briskabola, mundo 3 «Briska se queda sola»: 10 pantallas más difíciles (`Seed/bumpy/mundo-3.json`), nueve de 12×6 que juntan dos habitaciones del mundo 2 y un final de 12×12; récord «bumpy3»; tarjeta de Juegos con 30 pantallas y tres mundos; todas pasan `tools/bumpy/comprobar.js` (el mundo 3 tarda unos 2 min) | — |
 | 2026-12-24 | Briskabola, mundo 2 «Sábado de limpieza»: 10 pantallas inventadas (`Seed/bumpy/mundo-2.json`), con un pasillo de 18×6, un ascensor de 6×18 y un final de 12×12; récord «bumpy2»; todas pasan `tools/bumpy/comprobar.js` | — |
 | 2026-12-24 | Ajedrez: 16 problemas más, nivel 5 «Gran maestro» y sección «Aprende» (18 conceptos) | — |

@@ -14,7 +14,24 @@ public class VerModel(AppDb db, ArteService arte, ConfigService config) : PageMo
 {
     public Obra O { get; set; } = null!;
     public string DatosJson { get; set; } = "{}";
+    /// <summary>La obra de antes y la de después: dentro de su capítulo o, si es suelta, entre las ya publicadas.</summary>
+    public Obra? Anterior { get; set; }
+    public Obra? Siguiente { get; set; }
+    public int Puesto { get; set; }
+    public int De { get; set; }
     bool EsAdmin => User.EsAdmin();
+
+    async Task Vecinas()
+    {
+        var lista = O.CapituloId is int c
+            ? ArteService.EnOrden(await db.Obras.AsNoTracking().Include(o => o.Paradas).Where(o => o.CapituloId == c && o.Activa).ToListAsync())
+            : (await arte.Publicadas(Reloj.Hoy)).Select(p => p.obra).ToList();
+        var i = lista.FindIndex(o => o.Id == O.Id);
+        if (i < 0) return;
+        (Puesto, De) = (i + 1, lista.Count);
+        if (i > 0) Anterior = lista[i - 1];
+        if (i < lista.Count - 1) Siguiente = lista[i + 1];
+    }
 
     async Task<bool> Cargar(int id)
     {
@@ -27,6 +44,7 @@ public class VerModel(AppDb db, ArteService arte, ConfigService config) : PageMo
     public async Task<IActionResult> OnGet(int id)
     {
         if (!await Cargar(id)) return Redirect("/Arte");
+        await Vecinas();
         DatosJson = AdvientoService.Serializar(new
         {
             id = O.Id, titulo = O.Titulo, autor = O.Autor, anio = O.Anio, museo = O.Museo, intro = O.Intro, frase = O.FraseMia,

@@ -15,6 +15,8 @@ public class CapituloModel(AppDb db, ArteService arte) : PageModel
     public List<TemaArte> Temas { get; set; } = new();
     [BindProperty] public string? TemaNuevo { get; set; }
     public DateOnly ProximoLibre { get; set; }
+    /// <summary>Domingo que le toca en la cola automática (si no tiene fecha fijada).</summary>
+    public DateOnly? Auto { get; set; }
     public bool Nuevo => C.Id == 0;
     public string? Error { get; set; }
 
@@ -26,6 +28,7 @@ public class CapituloModel(AppDb db, ArteService arte) : PageModel
             Obras = await db.Obras.Include(o => o.Paradas).Where(o => o.CapituloId == i).OrderBy(o => o.Orden).ThenBy(o => o.Id).ToListAsync();
         }
         Temas = await db.Temas.OrderBy(t => t.Orden).ThenBy(t => t.Id).ToListAsync();
+        if (C.Id != 0 && C.Publicacion == null && (await arte.CalendarioCapitulos()).TryGetValue(C.Id, out var fa)) Auto = fa;
         ProximoLibre = await arte.ProximoDomingoLibre(Reloj.Hoy, C.Id == 0 ? null : C.Id);
     }
 
