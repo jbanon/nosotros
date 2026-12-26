@@ -22,6 +22,7 @@ public class PuzzleModel(PuzzleCasa casa, Marcas marcas, Briskas briskas, AppDb 
     [
         ("tumbada", "Socorrista al sol", "/img/briska/puzzle/tumbada.webp", 795, 524),
         ("de-pie", "Socorrista de guardia", "/img/briska/puzzle/de-pie.webp", 346, 554),
+        ("secuoyas", "Las secuoyas", "/img/briska/puzzle/secuoyas.webp", 900, 1378), // foto de Javier, 2026-12-26
     ];
 
     async Task<object> VistaCasa(PuzzleCasa.Estado e)
