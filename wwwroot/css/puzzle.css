@@ -34,12 +34,13 @@
 @keyframes pz-fuera { to { opacity: 0; } }
 .pz-quien { font-size: .84rem; color: var(--suave); text-align: center; margin-top: 10px; }
 .pz-sub { font-size: 1rem; margin: 14px 0 8px; }
-.pz-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pz-imgs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .pz-imgs button, .pz-tams button { border: 3px solid transparent; border-radius: 16px; background: var(--tarjeta); color: var(--tinta); font: inherit; cursor: pointer; box-shadow: var(--sombra); }
-.pz-imgs button { padding: 6px; }
+.pz-imgs button { padding: 4px; display: flex; flex-direction: column; }
 .pz-imgs button.activa, .pz-tams button.activa { border-color: var(--acento); }
-.pz-imgs img { display: block; width: 100%; height: 130px; object-fit: cover; object-position: top; border-radius: 10px; }
-.pz-imgs small { display: block; margin-top: 4px; font-weight: 700; font-size: .82rem; }
+.pz-imgs img { display: block; width: 100%; height: 104px; object-fit: cover; object-position: top; border-radius: 10px; }
+.pz-imgs [data-img=paseo] img { object-position: 50% 32%; }
+.pz-imgs small { display: grid; place-items: center; flex: 1; margin-top: 3px; min-height: 2.4em; font-weight: 700; font-size: .76rem; line-height: 1.2; text-wrap: balance; }
 .pz-tams { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
 .pz-tams button { display: grid; gap: 2px; justify-items: center; align-content: start; padding: 10px 6px; }
 .pz-tams b { font-size: 1.5rem; }

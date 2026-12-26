@@ -972,6 +972,9 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   - **El de la casa** (`PuzzleCasa`, Config `puzzle:casa`): la socorrista tumbada en 14×9 = 126 piezas, compartido. Cada partida terminada de cualquier juego (`Marcas.Apuntar` y `Marcas.Actividad`, salvo cuidar la Briska de bolsillo) da una pieza al azar de las que quedan, **máx. 5 al día por persona**. Cada uno pone las suyas; al poner la última, la socorrista para todos los que pusieron alguna. Aviso «🧩 N por poner» en la ficha de Juegos; el tablero se refresca cada 20 s.
   - **Rápidos**: 16/36/64 piezas (4×4, 6×6, 8×8) con cualquiera de los dos dibujos, contra el reloj; récords `puzzle16/36/64` (menos es mejor); el 36 y el 64 dan la tirada del día; **terminar uno de 64 da la socorrista**.
   - Piezas con pestañas de verdad dibujadas en canvas (`js/puzzle.js`, sin librerías): se arrastran a su sitio o se toca la pieza y luego su sitio; solo encajan en su sitio. «Guía» enseña la imagen en tenue; «Solo bordes» en los rápidos; «Acercar» (×2) en el de la casa para el móvil.
+  - **Montajes graciosos** (Javier, 2026-12-26: «puzzles graciosos a partir del material que tenemos… o con las caricaturas»): solo material del
+    repo, con `tools/puzzles`. Llevan las caras de la familia: en `Seed/puzzle`, servidos con sesión, nunca en wwwroot. Sin BriskaPedorra
+    (secreta) ni las Briskas del dado (sorpresa del Salón).
 
 ## Caos familiar (Javier, 2026-12-11; antes «Elsa's chaos» y «¡Pelotazo!»)
 - **Nombre visible: «Caos familiar»** (Javier, 2026-12-11). Ruta `/Juegos/Pelotazo` e ids «pelotazo»/«elsa-N» se quedan.

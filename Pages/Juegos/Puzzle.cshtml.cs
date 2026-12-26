@@ -13,7 +13,7 @@ namespace Love.Pages.Juegos;
 /// · El puzzle de la casa: compartido, con piezas que se ganan jugando (ver <see cref="PuzzleCasa"/>).
 /// · Rápidos: 16, 36 o 64 piezas con la Briska Socorrista, contra el reloj (récords «puzzle16/36/64»). Terminar uno de 64 da la Briska Socorrista.
 /// </summary>
-public class PuzzleModel(PuzzleCasa casa, Marcas marcas, Briskas briskas, AppDb db) : PageModel
+public class PuzzleModel(PuzzleCasa casa, Marcas marcas, Briskas briskas, AppDb db, IWebHostEnvironment env) : PageModel
 {
     int Yo => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
     public string Datos { get; set; } = "{}";
@@ -23,7 +23,21 @@ public class PuzzleModel(PuzzleCasa casa, Marcas marcas, Briskas briskas, AppDb 
         ("tumbada", "Socorrista al sol", "/img/briska/puzzle/tumbada.webp", 795, 524),
         ("de-pie", "Socorrista de guardia", "/img/briska/puzzle/de-pie.webp", 346, 554),
         ("secuoyas", "Las secuoyas", "/img/briska/puzzle/secuoyas.webp", 900, 1378), // foto de Javier, 2026-12-26
+        // Montajes graciosos con las caricaturas de casa (Javier, 2026-12-26; se hacen con tools/puzzles). En Seed/puzzle: solo con sesión.
+        ("paseo", "¿Quién pasea a quién?", Montaje("secuoyas"), 900, 1378),
+        ("museo", "Se ha colado en el museo", Montaje("museo"), 1200, 900),
+        ("fotos", "Nueve fotos y una intrusa", Montaje("fotos"), 960, 1278),
+        ("torre", "Siete Noeles y una croqueta", Montaje("torre"), 900, 1200),
     ];
+    static string Montaje(string f) => $"/Juegos/Puzzle?handler=Montaje&f={f}&v=1";   // al rehacer uno, subir la v
+
+    /// <summary>Un montaje de Seed/puzzle (llevan las caricaturas: nunca en wwwroot).</summary>
+    public IActionResult OnGetMontaje(string? f)
+    {
+        if (f is not ("secuoyas" or "museo" or "fotos" or "torre")) return NotFound();
+        Response.Headers.CacheControl = "private, max-age=2592000";
+        return PhysicalFile(Path.Combine(env.ContentRootPath, "Seed", "puzzle", f + ".webp"), "image/webp");
+    }
 
     async Task<object> VistaCasa(PuzzleCasa.Estado e)
     {

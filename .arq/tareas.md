@@ -78,6 +78,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-26 · Puzzle: cuatro montajes graciosos con las caricaturas de casa («¿Quién pasea a quién?», «Se ha colado en el museo», «Nueve fotos y una intrusa», «Siete Noeles y una croqueta»), hechos con `tools/puzzles`; selector a tres columnas (Opus).
 - 2026-12-26 · Puzzle: foto nueva «Las secuoyas» (Arq).
 - 2026-12-25 · Briskabola: galletas que se rompen redibujadas (doradas, redondas, pepitas, grietas y puntitos de botes) para no confundirlas con las tablas (Arq).
 - 2026-12-25 · Briskabola: al fallar, la pantalla vuelve entera; hay que pasarla de un tirón (Arq).
