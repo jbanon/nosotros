@@ -100,6 +100,10 @@ public class ArteService(AppDb db, FileStorage files, IWebHostEnvironment env, I
         var hoy = Reloj.Hoy;
         var ocupados = res.Values.Concat(await FechasSueltas()).ToHashSet();
         var primero = DomingoDe(hoy.AddDays(6));   // hoy mismo si es domingo
+        // Domingo que pasó sin que nadie lo guardara (servidor parado, nadie entró): es de la cola, desde el último publicado.
+        // Si no, el capítulo anunciado saltaba una semana y ese domingo se quedaba vacío.
+        var ultimo = (await db.Capitulos.Where(c => c.Publicacion != null && c.Publicacion <= hoy).Select(c => c.Publicacion).ToListAsync()).Max();
+        if (ultimo is DateOnly u && DomingoDe(u).AddDays(7) < primero) primero = DomingoDe(u).AddDays(7);
         if (primero < Estreno) primero = Estreno;
         foreach (var (id, creado) in cola)
         {

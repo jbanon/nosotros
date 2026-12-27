@@ -330,6 +330,7 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Los capítulos de `Seed/arte.json` toman solos el siguiente domingo libre, en el orden del fichero, en cuanto tienen todas sus obras. Sin ningún
   paso manual; fijar fecha, las flechas de Admin (cambian el turno con el vecino) o quitar «Activo» son opcionales. Un domingo con una fecha
   puesta a mano, de capítulo o de suelta, no se pisa. Lo publicado no cambia de fecha. Si se acaban, siguen las sueltas de los miércoles.
+- Si un domingo pasó sin guardarse (servidor parado), al volver se le da al capítulo que tocaba: no salta una semana (2026-12-27).
 - Los capítulos creados a mano en Admin no entran en la cola (podrían salir a medio escribir): esos, con «Está listo».
 - `ArteProgramador`, al arrancar y cada hora: importa lo que falte (`Seed/arte-img` o `App_Data/entrada/arte`) y fija la fecha de lo que sale hoy,
   entre alguien o no. No vuelve a traer lo que Javi borre (Config `arte:seed`); el botón de Admin, sí. Para añadir un capítulo basta con subirlo.

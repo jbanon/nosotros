@@ -80,6 +80,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-27 · Calendario de capítulos: un domingo que pasa sin que nadie lo guarde ya no se salta; lo toma la cola desde el último publicado.
 - 2026-12-27 · Briska por el mundo, entrega 2: las siete Briskas de China dibujadas con el taller (Kung Fu, Dragón, Terracota, Ópera, Panda, Rey Mono, Emperatriz), sala «Por el mundo · China» en el Salón y galería en la portada de China, en silueta hasta ganarlas; tarjeta pequeña al pie de Gastos para Javi (Fable).
 - 2026-12-27 · Modo oscuro del móvil, repaso de todas las páginas (menos /Mundo y Cacas): arreglados «Un regalo» (franja crema), Caos familiar (hoja y tarjetas), el gran final de Marrones y los campos sin `type`.
 - 2026-12-27 · Briska por el mundo, entrega 1: `/Mundo` (carta de la Hermandad, mapa, pasaporte), `/Mundo/China` (portada con el maestro Shi, las cinco pruebas cerradas) y el diario de llegada de Bripulgosa; estética china propia en claro y oscuro; tarjeta permanente en Para ti, la portada de los niños y Juegos; abierto a niños e invitados. Sin migración (Fable).
