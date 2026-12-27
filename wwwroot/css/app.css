@@ -2780,11 +2780,13 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .ccb-reglas { text-align: left; margin: 10px 0 12px; padding-left: 20px; font-size: .9rem; line-height: 1.45; }
 .ccb-reglas li { margin-bottom: 5px; }
 .ccb-record { font-weight: 800; margin: 6px 0 10px; }
-.ccb-pantalla { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: #3b2a4a; touch-action: none; user-select: none; -webkit-user-select: none; overscroll-behavior: none;
+.ccb-pantalla { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: linear-gradient(160deg, #b7323c, #8d2130); touch-action: none; user-select: none; -webkit-user-select: none; overscroll-behavior: none;
   padding: calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom)); }
 .ccb-pantalla[hidden] { display: none; }
 body.ccb-jugando { overflow: hidden; }
-.ccb-marco { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; border-radius: 18px; background: #26192f; padding: 8px; box-shadow: inset 0 2px 6px rgba(0,0,0,.5); }
+.ccb-marco { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #23262b; padding: 6px; box-shadow: inset 0 2px 8px rgba(0,0,0,.7), 0 0 0 3px #d9c08a; }
+.ccb-marca { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 6px 6px; color: #f3dfae; font-size: .72rem; } .ccb-marca b { font-size: .95rem; letter-spacing: .12em; }
+.ccb-juegos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; } .ccb-juegos .btn { flex-direction: column; gap: 0; margin: 0; line-height: 1.2; } .ccb-juegos small { display: block; font-size: .72rem; font-weight: 600; opacity: .85; }
 .ccb-marco canvas { display: block; border-radius: 12px; }
 .ccb-texto { position: absolute; left: 50%; top: 18%; transform: translateX(-50%); padding: 6px 14px; border-radius: 999px; background: #1c1b2a; color: #fde047; font-weight: 900; font-size: 1rem; white-space: nowrap; pointer-events: none; animation: dado-aparece .2s; }
 .ccb-texto[hidden] { display: none; }
@@ -2797,14 +2799,14 @@ body.ccb-jugando { overflow: hidden; }
 .ccb-nuevo { margin: 0 0 6px; color: #fde047; font-weight: 900; }
 .ccb-mandos { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 2px 0; }
 .ccb-par { display: flex; gap: 10px; }
-.ccb-btn { width: min(74px, 18vw); height: min(74px, 18vw); border: 0; border-radius: 50%; background: #e8b84a; color: #26192f; font-size: 1.7rem; font-weight: 900; box-shadow: 0 5px 0 #a8802a, 0 8px 14px rgba(0,0,0,.35); cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.ccb-btn { width: min(88px, 21.5vw); height: min(88px, 21.5vw); border: 0; border-radius: 50%; background: #e8b84a; color: #26192f; font-size: 1.7rem; font-weight: 900; box-shadow: 0 5px 0 #a8802a, 0 8px 14px rgba(0,0,0,.35); cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
 .ccb-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #a8802a, 0 3px 6px rgba(0,0,0,.35); }
 .ccb-centro { display: flex; flex-direction: column; gap: 6px; }
-.ccb-btn.ccb-vaciar { width: min(132px, 32vw); border-radius: 999px; background: #e24a6b; color: #fff; font-size: 1.05rem; letter-spacing: .04em; box-shadow: 0 5px 0 #9b2440, 0 8px 14px rgba(0,0,0,.35); }
-.ccb-btn.ccb-vaciar:active { box-shadow: 0 1px 0 #9b2440, 0 3px 6px rgba(0,0,0,.35); }
+.ccb-btn.ccb-vaciar { width: min(124px, 30vw); border-radius: 999px; background: #2f6f86; color: #fff; font-size: 1.05rem; letter-spacing: .04em; box-shadow: 0 5px 0 #1b4759, 0 8px 14px rgba(0,0,0,.35); }
+.ccb-btn.ccb-vaciar:active { box-shadow: 0 1px 0 #1b4759, 0 3px 6px rgba(0,0,0,.35); }
 .ccb-mini { width: 36px; height: 30px; border: 0; border-radius: 10px; background: rgba(255,255,255,.14); color: #fff; font-size: .85rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 @media (min-width: 700px) { .ccb-pantalla { padding-left: max(8px, calc(50vw - 260px)); padding-right: max(8px, calc(50vw - 260px)); } }
-@media (prefers-color-scheme: dark) { :root:not([data-tema]) .ccb-pantalla { background: #1d1526; } }
+@media (prefers-color-scheme: dark) { :root:not([data-tema]) .ccb-pantalla { background: linear-gradient(160deg, #6d1d26, #45121b); } }
 
 /* ===== Ajedrez con reloj (jq-), sobre la paleta de los problemas (aj-) ===== */
 .jq-mini { width: 38px; height: 38px; border: 1px solid var(--aj-borde); border-radius: 50%; background: var(--aj-card1); font-size: 1rem; flex: none; }

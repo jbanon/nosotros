@@ -1,112 +1,65 @@
-// Bot de «Cacas al cubo» que juega con el motor real (window.cacasMotor) y mide cuánto aguanta y cuántos puntos hace.
-// Modelo del jugador: «msMov» ms por pulsación (en cada tic puede hacer msTic/msMov acciones, acumulando lo que sobra);
-// conoce el ritmo de los ascensores (planifica la ruta con ellos) y no se tira nunca al hueco.
-// Política: si un depósito de arriba va a desbordarse (lleno + caca en camino o perro agachado/llegando), libera la columna
-// desde abajo; si no, vacía el depósito que más rinde (más cacas, más abajo) teniendo en cuenta lo que tarda en llegar.
-(() => {
-  const M = window.cacasMotor, AJ = M.AJ;
-  const clon = o => JSON.parse(JSON.stringify(o));
-
-  // Avanza solo los ascensores y a Raquel (para planificar). Devuelve false si Raquel acaba fuera del recorrido.
-  function ticAsc(st) {
-    for (const lado of ['s', 'b']) st.asc[lado] = st.asc[lado].map(c => (c + 1) % AJ.ciclo);
-    if (st.r.lado) { const h = M.altura(st.r.lado, st.asc[st.r.lado][st.r.cab]); if (h === null) return false; st.r.f = h; }
-    return true;
-  }
-  function paso(st, dir) {   // como M.mover, sin efectos; null si sería caerse o bloqueado
-    const r = st.r, d = dir === 'izq' ? -1 : 1;
-    if (r.lado) {
-      if ((r.lado === 's' && d < 0) || (r.lado === 'b' && d > 0) || !Number.isInteger(r.f)) return null;
-      r.x = r.lado === 's' ? 1 : AJ.ancho - 2; r.lado = null; r.cab = -1; return st;
-    }
-    const nx = r.x + d;
-    if (nx === 0 || nx === AJ.ancho - 1) {
-      const lado = nx === 0 ? 's' : 'b', cab = st.asc[lado].findIndex(c => M.altura(lado, c) === r.f);
-      if (cab < 0) return null;
-      r.x = nx; r.lado = lado; r.cab = cab; return st;
-    }
-    if (nx < 0 || nx >= AJ.ancho) return null;
-    r.x = nx; return st;
-  }
-  const clave = st => [st.r.f, st.r.x, st.r.lado, st.r.cab, st.asc.s.join(), st.asc.b.join()].join('|');
-
-  // BFS por tics: en cada tic hasta B pasos. Devuelve { tics, primeros (pasos de este tic) } para llegar a (f, x) de pie.
-  function ruta(e, f, x, B) {
-    const ini = { r: { ...e.r }, asc: clon(e.asc) };
-    if (!ini.r.lado && ini.r.f === f && ini.r.x === x) return { tics: 0, primeros: [] };
-    let frontera = [{ st: ini, primeros: null }], vistos = new Set([clave(ini)]);
-    for (let t = 0; t < 40; t++) {
-      const sig = [];
-      for (const { st, primeros } of frontera) {
-        // secuencias de 0..B pasos en este tic
-        const pila = [{ s: st, seq: [] }];
-        while (pila.length) {
-          const { s, seq } = pila.pop();
-          if (!s.r.lado && s.r.f === f && s.r.x === x) return { tics: t, primeros: primeros ?? seq };
-          // pasa el tic
-          const n = { r: { ...s.r }, asc: clon(s.asc) };
-          if (ticAsc(n)) { const k = clave(n); if (!vistos.has(k)) { vistos.add(k); sig.push({ st: n, primeros: primeros ?? seq }); } }
-          if (seq.length < B) for (const d of ['izq', 'der']) { const c = paso({ r: { ...s.r }, asc: s.asc }, d); if (c) pila.push({ s: c, seq: [...seq, d] }); }
-        }
+// Bot de «Cacas al cubo» con el motor real: node tools/cacas/sim.js [A|B] [semillas]. Mide cuánto se aguanta y cuántos puntos se hacen.
+// El jugador: «ms» por toque, un «despiste» (parte de los tics en que no hace nada) y la ruta planificada con los ascensores (no se tira al hueco).
+const M = require('../../wwwroot/js/cacas.js'), AJ = M.AJ;
+const clon = s => ({ t: s.t, r: { ...s.r }, asc: [s.asc[0].slice(), s.asc[1].slice()] });
+function ticAsc(s) { s.t++; const l = s.t % 2; s.asc[l] = s.asc[l].map(c => (c + 1) % AJ.ciclo); return !(M.enAscensor(s.r) === l && M.altura(l, s.asc[l][s.r.cab]) === null); }
+function paso(s, d) {
+  const n = { t: s.t, r: { ...s.r }, asc: s.asc }, l = M.enAscensor(s.r), dir = d === 'izq' ? -1 : 1, nx = s.r.x + dir;
+  if (l < 0 && (nx < 0 || nx > 4 || M.cabinaEn(s, nx === 1 ? 0 : 1, s.r.f) < 0)) return null;
+  const e = { ...n, vidas: 9, ev: [] }; return M.mover(e, d) === 'bloq' ? null : n;
+}
+const clave = s => [s.t % 2, s.r.x, s.r.f, s.r.cab, s.asc[0][0], s.asc[1][0]].join();
+/** Ruta más corta hasta (x, f), con hasta B toques por tic: { tics, primeros } */
+function ruta(e, x, f, B) {
+  let fr = [{ s: clon(e), p: null }]; const vistos = new Set();
+  for (let t = 0; t < 40 && fr.length; t++) {
+    const sig = [];
+    for (const { s, p } of fr) {
+      const pila = [[s, []]];
+      while (pila.length) {
+        const [u, q] = pila.pop(); if (u.r.x === x && u.r.f === f) return { tics: t, primeros: p ?? q };
+        const n = clon(u); if (ticAsc(n)) { const k = clave(n); if (!vistos.has(k)) { vistos.add(k); sig.push({ s: n, p: p ?? q }); } }
+        if (q.length < B) for (const d of ['izq', 'der']) { const c = paso(u, d); if (c) pila.push([c, [...q, d]]); }
       }
-      frontera = sig;
     }
-    return null;
+    fr = sig;
   }
-
-  function enCamino(e, f, k) { return e.caen.filter(c => c.f + 1 === f && c.k === k).reduce((a, c) => a + c.n, 0); }
-  function amenazaArriba(e, k) { return e.perros.some(p => p.k === k && p.estado !== 'vete') ? 1 : 0; }
-  function objetivo(e, B) {
-    const seguro = (f, k) => f === 2 || e.dep[f + 1][k] + enCamino(e, f + 1, k) + e.dep[f][k] <= AJ.cap;
-    const cands = [];
-    for (let f = 0; f < 3; f++) for (const k of [0, 1]) {
-      if (!e.dep[f][k] || !seguro(f, k)) continue;
-      const rt = ruta(e, f, AJ.dep[k], B); if (!rt) continue;
-      // urgencia: liberar la columna que se va a desbordar por arriba
-      const arriba = e.dep[0][k] + enCamino(e, 0, k) + amenazaArriba(e, k);
-      let urg = 0;
-      if (arriba >= AJ.cap) { let g = 0; while (g < 2 && !seguro(g, k)) g++; if (g === f) urg = 100; }
-      if (e.dep[f][k] + enCamino(e, f, k) >= AJ.cap && f > 0) urg = Math.max(urg, 60);
-      cands.push({ f, k, rt, v: urg + e.dep[f][k] * (1 + f * 0.6) - rt.tics * 0.8 });
-    }
-    cands.sort((a, b) => b.v - a.v);
-    return cands[0];
+  return null;
+}
+const cayendo = (e, k) => e.caen.filter(c => c.f === 0 && c.k === k).length;
+function objetivo(e, B) {
+  const c = [];
+  for (const k of [0, 1]) for (const f of [0, 1]) {
+    const n = e.tolva[f][k]; if (!n) continue;
+    const hueco = f ? 9 : AJ.cap - e.tolva[1][k] - cayendo(e, k); if (hueco <= 0) continue;
+    const r = ruta(e, k ? 4 : 0, f, B); if (!r) continue;
+    const arriba = e.tolva[0][k] + e.cinta[k].length; let urg = 0;
+    if (arriba >= AJ.cap) urg = f === 0 || e.tolva[1][k] >= AJ.cap ? 30 : 0;
+    c.push({ k, f, r, v: urg + Math.min(n, hueco) * 3 + f - r.tics });
   }
-
-  function partida(semilla, msMov, maxMin, aTope) {
-    const e = M.nuevo(semilla); if (aTope) e.puntos = 600;
-    let ms = 0, credito = 0, fallos = [];
-    const p0 = e.puntos;
-    while (!e.fin && ms < maxMin * 60000) {
-      const mt = M.msTic(e);
-      credito = Math.min(3, credito + mt / msMov);
-      const B = Math.max(1, Math.floor(credito));
-      const ob = objetivo(e, B);
-      let usados = 0;
-      const puede = () => usados < Math.floor(credito);
-      if (ob) for (const d of ob.rt.primeros) { if (!puede()) break; M.mover(e, d); usados++; }
-      // en su sitio: palanca
-      if (ob && !e.r.lado && e.r.f === ob.f && e.r.x === AJ.dep[ob.k] && e.dep[ob.f][ob.k] && puede()) { M.vaciar(e); usados++; }
-      // sin nada que hacer y dentro de una cabina: se baja en cuanto puede (para no acabar en el techo o el sótano)
-      if (!ob && e.r.lado && Number.isInteger(e.r.f) && puede()) { M.mover(e, e.r.lado === 's' ? 'der' : 'izq'); usados++; }
-      credito -= usados;
-      M.tic(e); ms += mt;
-      for (const ev of e.ev) if (ev.startsWith('fallo:')) fallos.push({ t: e.t, min: +(ms / 60000).toFixed(1), tipo: ev.split(':')[1], pts: e.puntos });
-    }
-    return { min: +(ms / 60000).toFixed(1), puntos: e.puntos - p0, fallos };
+  return c.sort((a, b) => b.v - a.v)[0];
+}
+function partida(semilla, ms, despiste, modo, maxMin = 20) {
+  const e = M.nuevo(semilla, modo); let t = 0, cred = 0, s = semilla * 7 + 1; const fallos = [], rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; let ido = 0; const hitos = {};
+  while (!e.fin && t < maxMin * 60000) {
+    const mt = M.msTic(e); cred = Math.min(2, cred + mt / ms); if (ido > 0) ido -= mt; else if (rnd() < despiste * mt / 1000) ido = 900;
+    let B = ido > 0 ? 0 : Math.floor(cred); const o = B > 0 ? objetivo(e, B) : null;
+    if (o) for (const d of o.r.primeros) { if (B < 1) break; M.mover(e, d); B--; cred--; }
+    while (o && B > 0 && e.r.x === (o.k ? 4 : 0) && e.r.f === o.f && e.tolva[o.f][o.k] && (o.f || e.tolva[1][o.k] + cayendo(e, o.k) < AJ.cap)) { M.soltar(e); B--; cred--; }
+    // sin plan y dentro de una cabina: se baja antes del final
+    if (B > 0 && M.enAscensor(e.r) >= 0) { const h = M.alturaR(e); if ((M.enAscensor(e.r) === 0 && h <= 1) || (M.enAscensor(e.r) === 1 && h >= 3)) { M.mover(e, e.r.x === 1 ? 'der' : 'izq'); cred--; } }
+    M.tic(e); t += mt; for (const v of e.ev) if (v.startsWith('fallo')) fallos.push([v.slice(6), t / 60000, e.puntos]);
+    for (const p of [100, 300]) if (e.puntos >= p) hitos[p] ??= t / 60000;
   }
-
-  window.cacasBot = { ruta, objetivo, partida };
-  if (location.search.includes('depura')) return;
-  const res = [];
-  // configuración en el hash: #ms,aTope(0/1),minutos  (por defecto, todas)
-  const confs = location.hash ? [location.hash.slice(1).split(',').map((v, i) => i === 1 ? v === '1' : +v)] : [[170, false, 15], [250, false, 15], [350, false, 15], [500, false, 15], [170, true, 8], [250, true, 8]];
-  for (const [msMov, aTope, maxMin] of confs) {
-    const pr = [];
-    for (let s = 1; s <= 8; s++) pr.push(partida(s * 7919, msMov, maxMin, aTope));
-    const media = k => (pr.reduce((a, p) => a + p[k], 0) / pr.length).toFixed(1);
-    const primer = pr.map(p => p.fallos[0]?.min ?? '-').join(' ');
-    const tipos = {}; pr.forEach(p => p.fallos.forEach(f => tipos[f.tipo] = (tipos[f.tipo] || 0) + 1));
-    console.log(`${msMov} ms/mov${aTope ? ' A TOPE' : ''}: dura ${media('min')} min (máx ${maxMin}), ${media('puntos')} pts · 1.er fallo (min): ${primer} · fallos: ${JSON.stringify(tipos)}`);
+  return { min: t / 60000, pts: e.puntos, fallos, hitos };
+}
+module.exports = { ruta, objetivo, partida };
+if (require.main === module) {
+  const modo = process.argv[2] || 'A', N = +process.argv[3] || 24, med = a => a.sort((x, y) => x - y)[a.length >> 1];
+  console.log(`JUEGO ${modo}, ${N} partidas (medianas)`);
+  for (const [n, ms, des] of [['muy patoso', 650, .16], ['principiante', 480, .10], ['normal', 340, .06], ['bueno', 240, .03], ['fiera', 160, .01], ['perfecto', 100, 0]]) {
+    const R = [...Array(N).keys()].map(i => partida(i * 7919 + 11, ms, des, modo)), tipos = {}; R.forEach(r => r.fallos.forEach(f => tipos[f[0]] = (tipos[f[0]] || 0) + 1));
+    const s = R.map(r => r.pts).sort((a, b) => a - b);
+    console.log(`${n.padEnd(13)} ${ms} ms · ${med(R.map(r => r.pts))} pts (de ${s[0]} a ${s[N - 1]}) · ${med(R.map(r => r.min)).toFixed(1)} min · 1.er fallo ${med(R.map(r => r.fallos[0]?.[1] ?? 99)).toFixed(1)} min · llegan a 100: ${Math.round(100 * R.filter(r => r.pts >= 100).length / N)} % (min ${med(R.map(r => r.hitos[100] ?? 99)).toFixed(1)}) ·`, JSON.stringify(tipos));
   }
-})();
+}

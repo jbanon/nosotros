@@ -1037,24 +1037,18 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   vez el lanzador y el objetivo. El tirón sigue en píxeles.
 - Estética lo primero: cada cambio visual se mira en capturas antes de subirlo.
 
-## Cacas al cubo (Javier, 2026-12-08; rehecho el 2026-12-09)
-- Javier pidió un clon tal cual de *Mario's Cement Factory*. **No se hacen clones** (ni su pantalla, ni su disposición, ni sus
-  reglas una a una); sí un arcade propio del mismo género con mecánica parecida. La 1.ª versión (escalera libre + montacargas
-  + niños que pisan) no le gustó: «para qué el montacargas si tienes la escalera». Rehecho el 2026-12-09 con su visto bueno:
-- **Azotea** con perros (Briska siempre la primera; los del barrio, de colores) que entran por un lado, se paran sobre uno de
-  los **dos canalones**, **se agachan 2 tics** (aviso) y la caca cae al depósito de la planta de arriba. **3 plantas × 2
-  depósitos**; cada uno aguanta **3** y con la 4.ª **se desborda** (fallo; «le ha caído a…»). Raquel, al lado de un depósito,
-  pulsa **VACIAR** y todo lo que tiene baja al depósito de abajo (desde la planta baja, a los **cubos del sótano**). Vaciar
-  encima de un depósito casi lleno también lo desborda.
-- **Sin escalera**: dos **ascensores que no paran** (paternóster: dos cabinas cada uno, medio recorrido de separación); el de la
-  izquierda siempre sube y el de la derecha siempre baja. Se entra y se sale solo con la cabina a la altura de una planta
-  (está alineada 1 tic de cada 3). Entrar al hueco sin cabina = caída (fallo); quedarse en la cabina al final = coscorrón
-  (arriba) o sótano (abajo). 3 fallos y se acaba.
-- Puntos: 1 por cada caca que baja una planta, 2 por cada una que llega al cubo, +5 por vaciar 3 de golpe en el cubo. Nivel =
-  1 + puntos/40 (tope 8): más perros a la vez, más seguidos, más rápidos y menos tics entre caca y caca. Curva del tic: 540 ms
-  → 250 ms con mesetas, y respiros tras un fallo y cada 100 puntos. Reto del dado: 100 puntos. Mandos: ◀ ▶ y VACIAR
-  (teclado: flechas, espacio/▲/▼, P pausa).
-- Calibrado con el bot de `tools/cacas` (ver LEEME para las cifras).
+## Cacas al cubo (Javier, 2026-12-08; rehecho de nuevo el 2026-12-27)
+- Las dos primeras versiones no le gustaron («es una mierda total»). Quiere **la mecánica del *Mario's Cement Factory*, con Briska arriba
+  cagando**. Criterio nuevo: **la mecánica, lo más fiel posible; la réplica, no**: ni nombre, ni sprites, ni pantalla copiada, ni aspecto de
+  Nintendo. Casa, dibujos de píxel, sonidos y textos propios; LCD genérico.
+- **Reglas**: cinta → tolva de arriba → tolva de abajo → cubo, a cada lado. Palanca en cada balcón, **una caca por toque** (1 punto arriba,
+  2 al cubo). Cada tolva aguanta 3; la 4.ª desborda y le cae al de la calle. Ascensor izquierdo sube, derecho baja, tres cabinas cada uno,
+  rellano en medio. Fallos: desbordar, hueco sin cabina, aplastarse. 3 y fin. Cada 300 puntos se borran los fallos o, sin fallos, puntos dobles.
+- **Ritmo**: tic-tac (en los pares se mueve el lado izquierdo; en los impares, el derecho). Raquel, al instante, una casilla por toque. Manga
+  ancha de 95 ms con la cabina que acaba de irse o está al llegar, y un paso de más para saltar «por los pelos» antes de aplastarse.
+- Briska avisa (se agacha 3 tics); desde 60 puntos, dos. Juego B = empezar con 140 puntos de dificultad. Un solo récord («cacas») para los dos;
+  se conservan los de antes. Reto del dado: 100 puntos.
+- Reglas y equilibrio, con `tools/cacas` (`pruebas.js` y `sim.js`). **Al tocar la curva, volver a pasarlos.**
 
 ## Ajedrez con reloj (Javier, 2026-12-08, ideas §1)
 - `/Juegos/Jaque`, patrón de la Flota (hasta 3 tableros en memoria, SSE + POST, cambiar de mesa). **El servidor es el árbitro**:

@@ -12,19 +12,24 @@
         </div>
     </header>
     <section class="adv-tarjeta ccb-inicio">
-        <p>Los perros del barrio (y Briska, la primera) han descubierto la <b>azotea</b>… y la usan de baño. Las cacas caen por los <b>canalones</b> a los depósitos de la casa, y Raquel tiene que bajarlas planta a planta hasta los <b>cubos del sótano</b> antes de que algo se desborde.</p>
+        <p>Briska ha puesto su <b>váter en la azotea</b>. Las cacas salen por dos cintas, una a cada lado, y Raquel tiene que bajarlas de tolva en tolva hasta el <b>cubo</b> de la calle.</p>
         <ul class="ccb-reglas">
-            <li>Hay dos tubos, y cada uno tiene un <b>depósito en cada planta</b>. Ponte al lado de uno y pulsa <b>VACIAR</b>: lo que tenga cae al depósito de abajo (o, desde la planta baja, al cubo).</li>
-            <li>Cada depósito aguanta <b>3 cacas</b>. Con la cuarta se desborda y le cae a alguien de la casa. Ojo: si vacías encima de un depósito casi lleno, también se desborda.</li>
-            <li>No hay escalera: solo dos <b>ascensores que no paran</b>. El de la izquierda siempre <b>sube</b> y el de la derecha siempre <b>baja</b>. Entra y sal cuando la cabina esté a tu altura; si entras al hueco sin cabina, te caes. Y no te quedes dentro hasta el final: arriba hay techo y abajo, sótano.</li>
-            <li>Cuando un perro <b>se agacha</b>, ya sabes lo que viene. 3 fallos y se acaba. Cuantos más puntos, más perros y más deprisa. Con @Love.Pages.Juegos.CacasModel.Reto puntos, tirada del dado de Briska.</li>
+            <li>◀ ▶ mueven <b>una casilla</b> por toque. En un balcón, <b>SOLTAR</b> tira de la palanca: una caca por toque.</li>
+            <li>De la tolva de arriba cae a la de abajo (<b>1 punto</b>) y de esa, al cubo (<b>2 puntos</b>).</li>
+            <li>En cada tolva caben <b>3</b>. Con la cuarta se desborda… y abajo hay gente.</li>
+            <li>El ascensor izquierdo <b>sube</b> y el derecho <b>baja</b>, sin parar. Sin cabina, te caes; si no te bajas a tiempo, te aplastas.</li>
+            <li>A los <b>3 fallos</b> se acaba. Cada 300 puntos se borran los fallos y, si no tienes, puntos dobles un rato.</li>
         </ul>
         <p class="ccb-record" id="ccb-record">@(Model.Record is int r ? $"🏆 Tu récord: {r} puntos" : "Todavía sin récord")</p>
-        <button type="button" class="btn adv-btn primario ancho" id="ccb-empezar">¡A la azotea!</button>
-        <p class="suave2 peq">En el ordenador: flechas ◀ ▶ para andar, espacio (o ▲/▼) para vaciar y P para pausa.</p>
+        <div class="ccb-juegos">
+            <button type="button" class="btn adv-btn primario" data-juego="A">JUEGO A<small>empieza tranquilo</small></button>
+            <button type="button" class="btn adv-btn" data-juego="B">JUEGO B<small>a toda pastilla</small></button>
+        </div>
+        <p class="suave2 peq">Con @Love.Pages.Juegos.CacasModel.Reto puntos, tirada del dado de Briska. En el ordenador: flechas ◀ ▶, espacio para soltar y P para pausa.</p>
     </section>
 </div>
 <div class="ccb-pantalla" id="ccb-pantalla" data-reto="@Love.Pages.Juegos.CacasModel.Reto" hidden>
+    <div class="ccb-marca" aria-hidden="true"><b>CACAS AL CUBO</b><span>maquinita de la casa</span></div>
     <div class="ccb-marco">
         <canvas id="ccb-canvas"></canvas>
         <div class="ccb-texto" id="ccb-texto" hidden></div>
@@ -33,7 +38,7 @@
     <div class="ccb-mandos">
         <div class="ccb-par"><button type="button" class="ccb-btn" data-dir="izq" aria-label="Izquierda">◀</button><button type="button" class="ccb-btn" data-dir="der" aria-label="Derecha">▶</button></div>
         <div class="ccb-centro"><button type="button" class="ccb-mini" id="ccb-pausa" aria-label="Pausa">❚❚</button><button type="button" class="ccb-mini" id="ccb-mudo" aria-label="Sonido">🔊</button><button type="button" class="ccb-mini" id="ccb-salir" aria-label="Salir">✕</button></div>
-        <button type="button" class="ccb-btn ccb-vaciar" data-dir="vaciar" aria-label="Vaciar">VACIAR</button>
+        <button type="button" class="ccb-btn ccb-vaciar" data-dir="soltar" aria-label="Soltar">SOLTAR</button>
     </div>
 </div>
 @Html.AntiForgeryToken()
