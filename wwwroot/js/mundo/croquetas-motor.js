@@ -74,8 +74,9 @@
     st.puntos += AJ.PUNTOS[b.s]; st.reventadas++;
     st.ev.push({ k: 'pum', x: b.x, y: b.y, s: b.s });
     if (b.s > 0) for (const d of [-1, 1]) st.bolas.push({ id: ++st.sig, s: b.s - 1, x: b.x + d * AJ.R[b.s - 1] * .6, y: b.y, vx: d * AJ.VX[b.s - 1], vy: -AJ.SALTO });
-    const regalo = st.regalos[st.reventadas];
-    if (regalo && porPalillo) { st.premios.push({ tipo: regalo, x: Math.max(16, Math.min(AJ.W - 16, b.x)), y: b.y, suelo: false, vida: AJ.PREMIO.vida }); delete st.regalos[st.reventadas]; }
+    // la ayuda que tocaba a estas alturas (la más antigua pendiente: si un petardo se saltó su número, sale ahora)
+    const k = Object.keys(st.regalos).map(Number).filter(k => k <= st.reventadas).sort((x, y) => x - y)[0];
+    if (k !== undefined && porPalillo) { st.premios.push({ tipo: st.regalos[k], x: Math.max(16, Math.min(AJ.W - 16, b.x)), y: b.y, suelo: false, vida: AJ.PREMIO.vida }); delete st.regalos[k]; }
   }
 
   // El petardo: todo lo grande revienta de golpe en croquetas pequeñas, repartidas
@@ -83,6 +84,7 @@
     const grandes = st.bolas.filter(b => b.s > 0);
     for (const b of grandes) {
       st.bolas.splice(st.bolas.indexOf(b), 1);
+      st.puntos += AJ.PUNTOS[b.s]; st.reventadas++;   // cuenta como reventada: el petardo no baja la marca
       const n = 1 << b.s;
       for (let i = 0; i < n; i++) {
         const u = n === 1 ? 0 : i / (n - 1) - .5;

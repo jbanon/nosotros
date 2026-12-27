@@ -34,7 +34,7 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas, Cuescos cues
     /// <summary>La Gran Fiesta de Briska: galas jugadas y ganadas por cada uno.</summary>
     public List<FilaFiesta> Fiestas { get; set; } = new();
     public int TotalGalas { get; set; }
-    public int TotalBriskas => Briskas.Fundadoras.Length + Briskas.Todas.Length + Briskas.Especiales.Count(b => Briskas.Visible(b, verPedorra));
+    public int TotalBriskas => Briskas.Fundadoras.Length + Briskas.Todas.Length + Briskas.China.Length + Briskas.Especiales.Count(b => Briskas.Visible(b, verPedorra));
     bool verPedorra;
 
     public static string Valor(string formato, int v) => formato switch
@@ -95,7 +95,7 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas, Cuescos cues
             var fi = await marcas.FichaDe(u);
             var da = await marcas.DadosDe(u);
             var mias = await briskas.Desbloqueadas(u);
-            var gal = Briskas.Fundadoras.Concat(Briskas.Todas.Concat(Briskas.Especiales).Where(b => mias.Contains(b.Id) && Briskas.Visible(b, verPedorra)))
+            var gal = Briskas.Fundadoras.Concat(Briskas.Todas.Concat(Briskas.Especiales).Concat(Briskas.China).Where(b => mias.Contains(b.Id) && Briskas.Visible(b, verPedorra)))
                 .Select(b => briskas.De(b, Love.Services.Marrones.SlugDe(roles[u]))).Select(b => (b.Nombre, briskas.Imagen(b))).ToList();
             var n = jugadas[u].Values.Sum();
             tiradasCasa += da.T; seisesCasa += da.S;

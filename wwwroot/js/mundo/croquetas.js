@@ -205,10 +205,12 @@
     for (let i = 0; i < 40; i++) miga(Math.random() * P.W, 40 + Math.random() * 120, 1, ['#f6c343', '#c62f25', '#7fd3b5', '#fff4dc'][i % 4]);
     const seg = st.t, golpes = st.golpes, puntos = M.puntosFinales(nivel, st), e = M.estrellas(nivel, seg, golpes), n = nivel.n;
     const pinta = (extra, guardado) => muestra(`<p class="cq-sobre">${esc(nivel.nombre)}</p><h2>¡Pantalla superada!</h2>${estrellas(e, !guardado)}
-      <ul class="cq-cuenta"><li class="si">Pasada</li><li class="${seg <= nivel.par ? 'si' : ''}">${mmss(seg)} <small>(había ${nivel.par} s)</small></li><li class="${golpes === 0 ? 'si' : ''}">${golpes === 0 ? 'Ni un croquetazo' : golpes === 1 ? '1 croquetazo' : golpes + ' croquetazos'}</li></ul>
+      <ul class="cq-cuenta"><li class="si">Pasada</li><li class="${seg <= nivel.par ? 'si' : ''}">${mmss(Math.ceil(seg))} <small>(había ${nivel.par} s)</small></li><li class="${golpes === 0 ? 'si' : ''}">${golpes === 0 ? 'Ni un croquetazo' : golpes === 1 ? '1 croquetazo' : golpes + ' croquetazos'}</li></ul>
       <p class="cq-puntos"><b>${puntos}</b> puntos</p><p class="cq-frase">${SHI[e]}</p>${extra}`);
     pinta('<p class="cq-meta">Apuntando en el pasaporte…</p>', false);
     const r = await manda({ n, seg, golpes, puntos });
+    if (r) { cambio = true; pasadas = Math.max(pasadas, n); }
+    if (fase === 'fuera') { if (r) location.reload(); return; }   // salió antes de que contestara el servidor: la lista se pone al día
     if (fase !== 'final' || nivel.n !== n) return;
     if (!r) { pinta(`<p class="cq-meta mal">No se ha podido apuntar (¿sin conexión?).</p><button type="button" class="mu-boton" data-ir="reenvia">Reintentar</button><button type="button" class="cq-otro" data-ir="salir">Salir sin apuntar</button>`, true); pendiente = { n, seg, golpes, puntos }; return; }
     apuntada(r, pinta);
@@ -251,18 +253,31 @@
   }
 
   // ---------- mandos ----------
-  for (const b of pantalla.querySelectorAll('[data-mando]')) {
-    const k = b.dataset.mando;
-    const baja = e => { e.preventDefault(); audio(); if (k === 'tira') mando.pide = reloj; else mando[k] = true; b.classList.add('pulsado'); };
-    const sube = () => { if (k !== 'tira') mando[k] = false; b.classList.remove('pulsado'); };
-    b.addEventListener('pointerdown', baja); b.addEventListener('pointerup', sube); b.addEventListener('pointercancel', sube); b.addEventListener('pointerleave', sube);
-    b.addEventListener('contextmenu', e => e.preventDefault());
+  // Cada dedo pulsa el botón que tiene debajo en cada momento: se puede deslizar el pulgar de ◀ a ▶ sin levantarlo
+  // (el navegador captura el toque en el primer botón, así que se suelta la captura y se mira qué hay debajo al moverse).
+  const botones = [...pantalla.querySelectorAll('[data-mando]')], dedos = new Map();
+  const debajo = e => document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-mando]')?.dataset.mando || null;
+  function mandos() {
+    const v = new Set(dedos.values());
+    mando.izq = v.has('izq'); mando.der = v.has('der');
+    for (const b of botones) b.classList.toggle('pulsado', v.has(b.dataset.mando));
   }
+  function toca(e, k) {
+    if (dedos.get(e.pointerId) === k) return;
+    if (k) dedos.set(e.pointerId, k); else dedos.delete(e.pointerId);
+    if (k === 'tira') mando.pide = reloj;
+    mandos();
+  }
+  const zona = pantalla.querySelector('.cq-mandos');
+  zona.addEventListener('pointerdown', e => { const k = debajo(e); if (!k) return; e.preventDefault(); audio(); try { e.target.releasePointerCapture(e.pointerId); } catch { /* sin captura */ } toca(e, k); });
+  pantalla.addEventListener('pointermove', e => { if (dedos.has(e.pointerId)) toca(e, debajo(e)); });
+  for (const x of ['pointerup', 'pointercancel']) window.addEventListener(x, e => { if (dedos.has(e.pointerId)) toca(e, null); });
+  zona.addEventListener('contextmenu', e => e.preventDefault());
   window.addEventListener('keydown', e => {
     if (fase === 'fuera') return;
     if (e.key === 'ArrowLeft' || e.key === 'a') mando.izq = true;
     else if (e.key === 'ArrowRight' || e.key === 'd') mando.der = true;
-    else if (e.key === ' ' || e.key === 'ArrowUp') { if (fase === 'juego') { if (!e.repeat) mando.pide = reloj; } else if (fase === 'cartel') empieza(); }
+    else if (e.key === ' ' || e.key === 'ArrowUp') { if (fase === 'juego') { if (!e.repeat) mando.pide = reloj; } else if (fase === 'cartel') empieza(); else return; }   // en pausa y al final, el espacio es del botón enfocado
     else if (e.key === 'p' || e.key === 'P') pausa(fase === 'juego');
     else if (e.key === 'Escape') { if (fase === 'juego') pausa(true); else if (fase !== 'final') sal(); }
     else return;
