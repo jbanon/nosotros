@@ -1,12 +1,13 @@
 # Programadores de Nosotros (Javier, 2026-12-10)
 
-Tres sesiones de Claude Code, cada una con control remoto (Javi las ve en claude.ai/code, sección «Nosotros»):
+Cuatro sesiones de Claude Code, cada una con control remoto (Javi las ve en claude.ai/code, sección «Nosotros»):
 
 | Sesión | Modelo | Dónde trabaja | Rama | Puerto local |
 |---|---|---|---|---|
 | **Nosotros-Arq** | Opus | `~/proyectos/love` | `main` | 5100 |
 | **Nosotros-Opus** | Opus | `~/proyectos/love-opus` | `opus` | 5101 |
 | **Nosotros-Sonnet** | Sonnet | `~/proyectos/love-sonnet` | `sonnet` | 5102 |
+| **Nosotros-Fable** | Fable | `~/proyectos/love-fable` | `fable` | 5103 |
 
 Se arrancan solas al encender la máquina, conservando el contexto: `tools/sesiones/nosotros.sh` (crontab `@reboot`).
 
@@ -17,6 +18,8 @@ Se arrancan solas al encender la máquina, conservando el contexto: `tools/sesio
   servicios.
 - **Sonnet**: tareas acotadas, como arreglos, ajustes visuales, textos y contenido, cambios pequeños en páginas o
   revisiones.
+- **Fable** (desde 2026-12-27): el apartado «Briska por el mundo» (`.arq/borradores/briska-por-el-mundo.md`),
+  empezando por China; diseño, contenido y estética muy cuidada.
 - Las tareas llegan de **Javi** (directamente) o de **Arq** (por mensaje). Sin tarea, no se empieza nada. Al terminar,
   avisad a quien os la dio. Si os la dio Arq, también por mensaje: `SendMessage` a `Nosotros-Arq`, y `ListAgents` si no lo
   encontráis.
@@ -48,7 +51,7 @@ cerrados con Javi: mandan) y `.arq/tareas.md` (hilos abiertos). `DISEÑO.md`, so
 - Nada de `git stash`, `git reset --hard`, `git checkout -- .` ni `git clean` fuera de vuestro propio trabajo.
 
 ## Vuestro worktree
-- Opus y Sonnet trabajáis en vuestro propio worktree, así no os pisáis con Arq ni entre vosotros. `App_Data` y
+- Opus, Sonnet y Fable trabajáis en vuestro propio worktree, así no os pisáis con Arq ni entre vosotros. `App_Data` y
   `appsettings.Local.json` son enlaces a los de `love`: la base de datos local y los adjuntos son compartidos.
 - Para subir:
   ```bash
@@ -64,7 +67,7 @@ cerrados con Javi: mandan) y `.arq/tareas.md` (hilos abiertos). `DISEÑO.md`, so
 export PATH=$PATH:~/.dotnet:~/.dotnet/tools DOTNET_ROOT=~/.dotnet
 dotnet build -nologo -v q
 # servidor en vuestro puerto (Kestrel lee el puerto de appsettings.json; se cambia por variable):
-P=5101   # Opus 5101 · Sonnet 5102 · Arq 5100
+P=5101   # Opus 5101 · Sonnet 5102 · Fable 5103 · Arq 5100
 kill $(ss -ltnp | grep ":$P " | grep -o 'pid=[0-9]*' | cut -d= -f2) 2>/dev/null
 (Kestrel__Endpoints__Http__Url=http://0.0.0.0:$P setsid nohup dotnet run --no-build > /tmp/love-$P.log 2>&1 &)
 ```

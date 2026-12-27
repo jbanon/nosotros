@@ -9,6 +9,7 @@
   decisiones → Comida); una skill propia de Alexa queda como opción si la piden.
 
 ## Hilos abiertos
+- **Briska por el mundo** (Javier, 2026-12-27): apartado nuevo por países, primera parada China (Briskas, arcade tipo Pang de 5 pantallas, puzzles, murdokus, cuentos clásicos, historia por capítulos, música libre, estética muy cuidada). Plan en `.arq/borradores/briska-por-el-mundo.md`; lo desarrolla Nosotros-Fable.
 - **Caos familiar**: pantallas 1-4 hechas (la 4 abre a Miranda, la última tiradora). Pendiente: que Javier pruebe el
   pellizco y la rueda en su móvil y ordenador, y las pantallas 3 y 4 (globos) en un móvil real. Más pantallas, cuando
   Javier pase referencias (medidas y rasgos, sin copiar).
@@ -78,6 +79,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-27 · Sesión Nosotros-Fable (worktree love-fable, rama fable, puerto 5103) y plan «Briska por el mundo» (Arq).
 - 2026-12-27 · Cacas al cubo rehecho entero: cintas, cuatro tolvas de 3, palancas, dos ascensores que no paran, juegos A y B; pantalla LCD de píxel propia, reglas probadas y curva calibrada con `tools/cacas` (Opus).
 - 2026-12-26 · Puzzle: cuatro montajes graciosos con las caricaturas de casa («¿Quién pasea a quién?», «Se ha colado en el museo», «Nueve fotos y una intrusa», «Siete Noeles y una croqueta»), hechos con `tools/puzzles`; selector a tres columnas (Opus).
 - 2026-12-26 · Puzzle: foto nueva «Las secuoyas» (Arq).
