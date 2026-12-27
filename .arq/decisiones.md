@@ -1186,6 +1186,11 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Gastos NO lleva la tarjeta (Javier, 2026-12-27: «la parte de Briska es en la portada y en los juegos»).
 - Las Briskas de China están en `Briskas.China` (no salen con el dado), con sala propia en el Salón («Por el mundo · China») y en la portada
   de China, en silueta hasta ganarlas. Cuentan en el total del Salón. Se dan con `Briskas.Desbloquear` al superar cada prueba.
+- **Prueba del oído: cuentos** (`/Mundo/Cuentos`). Seis textos en `Seed/mundo/china/cuentos/*.md`, registrados como lecturas de tipo
+  `cuento` en `MundoBriska` y leídos con el lector de siempre (`/Mundo/Leer/china-cuento-{id}`). Los cuenta el maestro Shi, los apunta
+  Bripulgosa y Briska interrumpe. Orden libre; el botón del final apunta cada uno y los seis → prueba superada y Briskapanda. Texto
+  propio sobre la tradición (no se copia ninguna versión): Mulan es la balada, no la película. Un cuento no empieza con raya de
+  diálogo (la capitular del lector la deformaría).
 - **Prueba del olfato: murdokus** (`/Mundo/Murdokus/{id?}`). Cinco casos en `Seed/murdokus-casa.json` con `"coleccion": "china"`
   (1 fácil, 2 medios, 2 difíciles), comprobados como todos con `tools/murdokus/comprobar.py`. Mismo tablero (`adviento.js`) y misma
   clave de progreso que los de Juegos, pero **solo se juegan en Mundo** (`Caso.Ve` los excluye de Juegos y de sus contadores) y, como no

@@ -25,7 +25,18 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     [
         new(Carta, "carta.md", "carta", "La carta de la Hermandad", "Llegó con lacre, con membrete y con un mordisco", "信", "Acepto la misión", "/Mundo"),
         new(ChinaLlegada, "china/llegada.md", "diario", "De cómo llegamos a China sin billete", "Diario de Bripulgosa · China, día 1", "到", "Hemos llegado", "/Mundo/China"),
+        // Los cuentos del maestro Shi (la prueba del oído): los cuenta él, los apunta Bripulgosa y Briska interrumpe
+        Cuento("nian", "El monstruo de la última noche", "Por qué el Año Nuevo es rojo y hace tanto ruido"),
+        Cuento("carrera", "La gran carrera", "Doce animales, un río y un perro que se entretuvo"),
+        Cuento("mulan", "La balada de Mulan", "La canción de verdad: sin dragón y sin grillo"),
+        Cuento("tejedora", "El pastor y la tejedora", "Dos estrellas, un río de plata y todas las urracas del mundo"),
+        Cuento("serpiente", "La Serpiente Blanca", "Un paraguas prestado en el Lago del Oeste"),
+        Cuento("reymono", "El Rey Mono", "De cómo un mono de piedra puso el cielo patas arriba"),
     ];
+
+    public const string ChinaCuentos = "china-cuentos";
+    static Lectura Cuento(string id, string titulo, string sobre) => new("china-cuento-" + id, $"china/cuentos/{id}.md", "cuento", titulo, sobre, "书", "Lo he escuchado", "/Mundo/Cuentos");
+    public static IEnumerable<Lectura> Cuentos => Lecturas.Where(l => l.Tipo == "cuento");
 
     /// <summary>Las cinco pruebas del maestro Shi y lo demás que lleva China. Se irán abriendo entrega a entrega.</summary>
     public static readonly Apartado[] China =
@@ -33,7 +44,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new("arcade", "玩", "wán · jugar", "La prueba de los reflejos", "Croquetas al vapor: un palillo, cinco pantallas y demasiadas cosas botando.", "/Mundo/Croquetas", "Reflejos"),
         new("puzzles", "拼", "pīn · juntar", "La prueba de la paciencia", "La Gran Muralla, los guerreros de terracota… pieza a pieza, que así se hicieron.", "/Mundo/Puzzles", "Paciencia"),
         new("murdokus", "案", "àn · caso", "La prueba del olfato", "Alguien ha roto el jarrón Ming. Todos dicen que ya estaba así.", "/Mundo/Murdokus", "Olfato"),
-        new("cuentos", "书", "shū · libro", "La prueba del oído", "El Rey Mono, la Serpiente Blanca, Mulan… cuentos de los que no se duerme nadie.", Prueba: "Oído"),
+        new("cuentos", "书", "shū · libro", "La prueba del oído", "El Rey Mono, la Serpiente Blanca, Mulan… cuentos de los que no se duerme nadie.", "/Mundo/Cuentos", "Oído"),
         new("historia", "史", "shǐ · historia", "La prueba de la memoria", "Cuatro mil años de emperadores, inventos y murallas, a cinco minutos el capítulo.", Prueba: "Memoria"),
     ];
 
