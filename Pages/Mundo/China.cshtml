@@ -59,7 +59,7 @@
             </button>
             <p class="mu-cine-pie"><small>El pasaporte de las mil huellas</small><b>Episodio 1 · China</b><span>Cine mudo, menos de tres minutos. Con música de verdad.</span></p>
         </section>
-        <div class="mu-sala" id="mu-sala" hidden>
+        <div class="mu-sala" id="mu-sala" role="dialog" aria-modal="true" aria-label="Episodio 1: China" hidden>
             <video controls playsinline preload="none" poster="/Mundo/China?handler=Cartel&v=@Model.VersionEpisodio" data-src="/Mundo/China?handler=Episodio&v=@Model.VersionEpisodio"></video>
             <button type="button" class="mu-sala-cierra" aria-label="Cerrar el vídeo">×</button>
         </div>
