@@ -112,7 +112,7 @@
       } else {
         caja.innerHTML = `<p class="gl-titulo">🎯 ¡Reto cumplido!</p><p class="dado-motivo">${esc(d.motivo)}</p>
           ${escalera(d.hoy - (d.nueva ? 1 : 0), nivel, max)}
-          <p>Te has ganado una <b>tirada</b> del dado de la BriskaFama. Para la <b>${nivel + 1}ª Briska de hoy</b> necesitas:</p>
+          <p class="dado-pide">Te has ganado una <b>tirada</b> del dado de la BriskaFama. Para la <b>${nivel + 1}ª Briska de hoy</b> necesitas:</p>
           ${retos(nivel)}
           <div class="dado-cara">${DIBUJOS.briska}</div>
           <div class="dado-log" id="dado-log"></div>
@@ -121,7 +121,7 @@
         const linea = (t, cls = '') => { log.insertAdjacentHTML('beforeend', `<p class="${cls}">${t}</p>`); log.lastElementChild.scrollIntoView({ block: 'nearest' }); return log.lastElementChild; };
         caja.querySelector('#dado-tirar').addEventListener('click', e => {
           e.currentTarget.remove();
-          caja.querySelector('.dado-retos')?.remove();   // hace sitio al suspense en móviles bajos
+          caja.querySelectorAll('.dado-pide, .dado-retos').forEach(x => x.remove());   // hace sitio al suspense en móviles bajos
           rodar(caja.querySelector('.dado-cara'), d.cara).then(() => setTimeout(pruebas, 1100));   // que se vea la cara en la que cae
         });
         // Tras salir Briska, las pruebas de la escalera, una a una y con suspense
