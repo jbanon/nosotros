@@ -1,0 +1,113 @@
+@page
+@model Love.Pages.Mundo.PuzzlesModel
+@{
+    ViewData["Title"] = "La prueba de la paciencia · China";
+    var hechos = Model.Lista.Count(p => Model.Progreso.ContainsKey(p.Id));
+    var (tb, timg, tmia) = Model.Terracota;
+    string Tiempo(int s) => $"{s / 60}:{s % 60:00}";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/puzzle.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<div class="mu mu-china pc" id="pc">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/China" aria-label="Volver a China">‹</a>
+        <span class="mu-sello" lang="zh" title="pīn · juntar">拼</span>
+        <div>
+            <p class="cq-ante">China · Prueba de la paciencia</p>
+            <h1>Pieza a pieza</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi" aria-hidden="true"><use href="#mu-shi" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">El maestro Shi <span>seiscientos años de paciencia</span></p>
+            @if (Model.Superada)
+            {
+                <p>«Seis de seis. Y sin morder ninguna pieza, que yo sepa. Si quieres presumir, repítelos con más piezas: yo sigo aquí.»</p>
+            }
+            else
+            {
+                <p>«La muralla se hizo piedra a piedra y tardaron dos mil años. Tú tienes seis puzzles y toda la tarde. No corras, cachorra: aquí el que corre pierde una pieza debajo del sofá.»</p>
+                <p class="mu-acota">Briska ya ha mirado debajo del sofá. Había una croqueta.</p>
+            }
+        </div>
+    </section>
+
+    <p class="pc-cuenta"><b>@hechos de @Model.Lista.Count</b> puzzles montados <span class="pc-barra"><i style="width:@(100 * hechos / Math.Max(1, Model.Lista.Count))%"></i></span></p>
+
+    <ol class="pc-lista">
+        @foreach (var p in Model.Lista)
+        {
+            var h = Model.Progreso.GetValueOrDefault(p.Id);
+            <li>
+                <button type="button" class="pc-carta @(h != null ? "hecho" : "") @(h?.N >= Love.Services.PuzzlesChina.Maestro ? "maestro" : "")" data-puzzle="@p.Id">
+                    <span class="pc-foto"><img src="@p.Mini" alt="" width="480" height="@(480 * p.H / p.W)" loading="lazy" />@if (h != null) { <span class="mu-sello peq" lang="zh" aria-hidden="true">拼</span> }</span>
+                    <b>@p.Titulo</b>
+                    <small>@p.Lugar</small>
+                    @if (h != null) { <span class="pc-estado">@h.N piezas · @Tiempo(h.S)</span> } else { <span class="pc-estado ir">Tocar para montarlo</span> }
+                </button>
+            </li>
+        }
+    </ol>
+
+    <h2 class="mu-seccion"><span>Lo que hay en juego</span></h2>
+    <ul class="mu-briskas cq-premios">
+        <li class="@(tmia ? "mia" : "")">
+            <span class="mu-briska-marco">@if (timg != null) { <img src="@timg" alt="" loading="lazy" /> }</span>
+            <b>@tb.Nombre</b>
+            <span>@(tmia ? tb.Frase : $"Monta los seis puzzles, con las piezas que quieras ({hechos} de {Model.Lista.Count})")</span>
+        </li>
+    </ul>
+
+    <h2 class="mu-seccion"><span>Cómo se juega</span></h2>
+    <ul class="cq-reglas">
+        <li><b>Arrastra</b> cada pieza a su sitio, o tócala y luego toca dónde va. Solo encaja en el suyo.</li>
+        <li><b>16, 36 o 64 piezas</b>: para la prueba vale cualquiera. Con 36 o más, el sello del puzzle sale <b>dorado</b>.</li>
+        <li><b>Guía</b> enseña la foto debajo, muy clarita. <b>Solo bordes</b> deja en la bandeja las piezas del marco.</li>
+        <li>Los tiempos cuentan para los <b>récords de puzzle</b> de siempre, y cada puzzle terminado da su pieza del puzzle de la casa.</li>
+    </ul>
+    <p class="cq-nota">Fotos de Wikimedia Commons, cada una con su autor y su licencia al terminar el puzzle.</p>
+</div>
+
+<div class="pc-capa" id="pc-ficha" role="dialog" aria-modal="true" aria-labelledby="pc-ficha-titulo" hidden>
+    <div class="pc-hoja">
+        <button type="button" class="pc-cierra" id="pc-ficha-cierra" aria-label="Cerrar">×</button>
+        <img id="pc-ficha-img" alt="" />
+        <h2 id="pc-ficha-titulo"></h2>
+        <p class="pc-lugar" id="pc-ficha-lugar"></p>
+        <p class="pc-pregunta">¿Cuántas piezas?</p>
+        <div class="pc-tams">
+            <button type="button" data-n="16"><b>16</b><small>de paseo</small><em data-mejor="16"></em></button>
+            <button type="button" data-n="36"><b>36</b><small>con calma</small><em data-mejor="36"></em></button>
+            <button type="button" data-n="64"><b>64</b><small>de maestro</small><em data-mejor="64"></em></button>
+        </div>
+        <button type="button" class="pc-boton" id="pc-montar">¡A montar!</button>
+    </div>
+</div>
+
+<div class="pc-partida mu-china" id="pc-partida" hidden>
+    <div class="pc-herr">
+        <button type="button" class="pc-chip" id="pc-salir" aria-label="Dejar el puzzle">✕</button>
+        <b class="pc-nombre" id="pc-nombre"></b>
+        <span class="pc-reloj" id="pc-reloj">0:00</span>
+    </div>
+    <div class="pc-herr">
+        <button type="button" class="pc-chip" data-bordes>Solo bordes</button>
+        <button type="button" class="pc-chip" data-guia>Guía</button>
+    </div>
+    <div class="pc-juego" id="pc-juego"></div>
+</div>
+
+<div class="pc-capa" id="pc-fin" role="dialog" aria-modal="true" aria-labelledby="pc-fin-titulo" hidden>
+    <div class="pc-hoja" id="pc-fin-hoja"></div>
+</div>
+@Html.AntiForgeryToken()
+<script id="pc-datos" type="application/json">@Html.Raw(Model.Datos.Replace("</", "<\\/"))</script>
+@section Scripts {
+    <script src="/js/puzzle-motor.js" asp-append-version="true"></script>
+    <script src="/js/mundo/puzzles.js" asp-append-version="true"></script>
+}

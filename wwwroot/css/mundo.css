@@ -342,3 +342,72 @@ body.cq-jugando { overflow: hidden; }
 .mu-cine-pie small { font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--mu-jade-texto); }
 .mu-cine-pie b { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; font-weight: 600; line-height: 1.08; }
 .mu-cine-pie span { font-size: .86rem; line-height: 1.35; color: var(--mu-suave); }
+
+/* ---------- La prueba de la paciencia: puzzles (prefijo pc-; js/mundo/puzzles.js; el tablero es el de puzzle.css) ---------- */
+.pc-cuenta { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: .9rem; color: var(--mu-suave); }
+.pc-cuenta b { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.3rem; font-weight: 600; color: var(--mu-tinta); white-space: nowrap; }
+.pc-barra { flex: 1; height: 8px; border-radius: 99px; background: var(--mu-papel-2); box-shadow: inset 0 0 0 1px var(--mu-linea); overflow: hidden; }
+.pc-barra i { display: block; height: 100%; background: linear-gradient(90deg, var(--mu-rojo), var(--mu-oro)); border-radius: 99px; }
+.pc-lista { list-style: none; margin: 0 0 26px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pc-carta { display: flex; flex-direction: column; gap: 1px; width: 100%; height: 100%; padding: 7px 7px 10px; text-align: left; font: inherit; color: var(--mu-tinta); cursor: pointer;
+  background: var(--mu-tarjeta); border: 1px solid var(--mu-linea); border-radius: 14px; box-shadow: var(--mu-sombra); -webkit-tap-highlight-color: transparent; }
+.pc-carta:active { transform: scale(.98); }
+.pc-carta.hecho { border-color: color-mix(in srgb, var(--mu-jade) 60%, var(--mu-linea)); }
+.pc-carta.maestro { border-color: var(--mu-oro); }
+.pc-foto { position: relative; display: block; margin-bottom: 7px; border-radius: 9px; overflow: hidden; aspect-ratio: 3 / 2; background: var(--mu-papel-2); }
+.pc-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pc-carta:not(.hecho) .pc-foto img { filter: saturate(.35) sepia(.25) brightness(1.02); }
+.pc-foto .mu-sello { position: absolute; right: 6px; bottom: 6px; box-shadow: 0 2px 6px rgba(0, 0, 0, .35), inset 0 0 0 1.5px var(--mu-rojo), inset 0 0 0 2.5px color-mix(in srgb, var(--mu-sobre-rojo) 70%, transparent); }
+.pc-carta.maestro .pc-foto .mu-sello { background: #b8891a; color: #fff6dc; box-shadow: 0 2px 6px rgba(0, 0, 0, .35), inset 0 0 0 1.5px #b8891a, inset 0 0 0 2.5px rgba(255, 246, 220, .75); }
+.pc-carta b { padding: 0 3px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.16rem; font-weight: 600; line-height: 1.1; }
+.pc-carta small { padding: 0 3px; font-size: .74rem; line-height: 1.25; color: var(--mu-suave); }
+.pc-estado { margin-top: auto; padding: 5px 3px 0; font-size: .74rem; font-weight: 800; color: var(--mu-jade-texto); font-variant-numeric: tabular-nums; }
+.pc-estado.ir { color: var(--mu-oro-texto); }
+
+.pc-fija, .pc-fija body { overflow: hidden; }
+.pc-capa { position: fixed; inset: 0; z-index: 85; display: grid; place-items: center; padding: 14px; overflow-y: auto; background: rgba(20, 12, 8, .62); }
+.pc-capa[hidden], .pc-partida[hidden] { display: none; }
+.pc-hoja { position: relative; width: 100%; max-width: 400px; margin: auto; padding: 12px 14px 16px; color: var(--mu-tinta); background: var(--mu-tarjeta); border: 1px solid var(--mu-linea); border-radius: 18px; box-shadow: 0 18px 44px rgba(0, 0, 0, .4); }
+.pc-hoja > img { display: block; width: calc(100% - 10px); margin: 5px 5px 14px; border-radius: 10px; box-shadow: 0 0 0 2px var(--mu-oro), 0 0 0 5px var(--mu-rojo-osc); }
+.pc-hoja h2 { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.7rem; font-weight: 600; line-height: 1.08; }
+.pc-lugar { margin: 2px 0 0; font-size: .86rem; color: var(--mu-suave); }
+.pc-pregunta, .pc-ante { margin: 14px 0 7px; font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--mu-jade-texto); }
+.pc-ante { margin: 0 0 2px; font-variant-numeric: tabular-nums; }
+.pc-cierra { position: absolute; right: 12px; top: 12px; z-index: 1; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(20, 16, 12, .72); color: #fff6df; font: 400 28px/1 Georgia, serif; cursor: pointer; box-shadow: 0 0 0 1.5px rgba(241, 211, 138, .7); }
+.pc-tams { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.pc-tams button { display: grid; gap: 1px; justify-items: center; align-content: start; padding: 9px 4px 8px; font: inherit; color: var(--mu-tinta); cursor: pointer; background: var(--mu-papel-2); border: 2px solid transparent; border-radius: 13px; }
+.pc-tams button.activa { border-color: var(--mu-rojo); background: color-mix(in srgb, var(--mu-rojo) 9%, var(--mu-tarjeta)); }
+.pc-tams b { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.8rem; font-weight: 600; line-height: 1; }
+.pc-tams small { font-size: .74rem; color: var(--mu-suave); }
+.pc-tams em { min-height: 1.1em; font-style: normal; font-size: .68rem; font-weight: 800; color: var(--mu-oro-texto); font-variant-numeric: tabular-nums; }
+.pc-boton { display: block; width: 100%; padding: 12px; font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--mu-sobre-rojo); background: var(--mu-rojo); border: 0; border-radius: 12px; box-shadow: 0 3px 0 var(--mu-rojo-osc); }
+.pc-boton:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--mu-rojo-osc); }
+.pc-boton.suave { margin-top: 8px; color: var(--mu-tinta); background: var(--mu-papel-2); box-shadow: inset 0 0 0 1px var(--mu-linea); }
+.pc-boton + .pc-boton { margin-top: 8px; }
+.pc-marca { margin: 6px 0 0; font-size: .92rem; line-height: 1.35; }
+.pc-marca.mal { color: var(--mu-rojo); font-weight: 800; }
+.pc-dato { margin: 12px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.14rem; line-height: 1.32; }
+.pc-pulga { margin: 12px 0 0; padding: 8px 12px 9px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.08rem; line-height: 1.3; background: var(--mu-papel-2); border-left: 3px solid var(--mu-jade); border-radius: 0 10px 10px 0; }
+.pc-pulga small { display: block; margin-bottom: 2px; font-family: 'Nunito', system-ui, sans-serif; font-style: normal; font-size: .62rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--mu-jade-texto); }
+.pc-credito { margin: 10px 0 14px; font-size: .7rem; line-height: 1.3; color: var(--mu-suave); }
+.pc-briska { display: flex; align-items: center; gap: 12px; margin: 12px 0 0; padding: 10px; border-radius: 12px; background: color-mix(in srgb, var(--mu-oro) 16%, var(--mu-tarjeta)); box-shadow: inset 0 0 0 1.5px var(--mu-oro); }
+.pc-briska img { flex: none; width: 84px; border-radius: 10px; }
+.pc-briska p { margin: 0; display: flex; flex-direction: column; gap: 1px; }
+.pc-briska small { font-size: .64rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--mu-oro-texto); }
+.pc-briska b { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.3rem; font-weight: 600; line-height: 1.1; }
+.pc-briska span { font-size: .8rem; line-height: 1.3; color: var(--mu-suave); }
+
+.pc-partida { position: fixed; inset: 0; z-index: 60; overflow-y: auto; color: var(--mu-tinta); background: var(--mu-papel); padding: calc(8px + env(safe-area-inset-top)) 10px calc(14px + env(safe-area-inset-bottom)); }
+.pc-herr { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.pc-nombre { flex: 1; min-width: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.3rem; font-weight: 600; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc-reloj { font-weight: 900; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.pc-chip { padding: 6px 13px; font: inherit; font-size: .84rem; font-weight: 800; cursor: pointer; color: var(--mu-tinta); background: var(--mu-tarjeta); border: 1px solid var(--mu-linea); border-radius: 99px; }
+.pc-chip.activo { color: var(--mu-sobre-rojo); background: var(--mu-rojo); border-color: var(--mu-rojo); }
+.pc-juego .pz-marco { background: var(--mu-papel-2); box-shadow: inset 0 0 0 1px var(--mu-linea); }
+.pc-juego .pz-tablero { background: var(--mu-tarjeta); box-shadow: 0 0 0 2px var(--mu-oro), 0 0 0 5px var(--mu-rojo-osc); }
+.pc-juego .pz-bandeja { background: var(--mu-tarjeta); box-shadow: none; border: 1px solid var(--mu-linea); }
+@media (min-width: 980px) and (orientation: landscape) {
+  .pc-juego { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 32%); gap: 14px; align-items: start; }
+  .pc-juego .pz-bandeja { margin-top: 0; max-height: calc(100vh - 120px); align-content: flex-start; }
+}
+@media (min-width: 700px) { .pc-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

@@ -31,7 +31,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     public static readonly Apartado[] China =
     [
         new("arcade", "玩", "wán · jugar", "La prueba de los reflejos", "Croquetas al vapor: un palillo, cinco pantallas y demasiadas cosas botando.", "/Mundo/Croquetas", "Reflejos"),
-        new("puzzles", "拼", "pīn · juntar", "La prueba de la paciencia", "La Gran Muralla, los guerreros de terracota… pieza a pieza, que así se hicieron.", Prueba: "Paciencia"),
+        new("puzzles", "拼", "pīn · juntar", "La prueba de la paciencia", "La Gran Muralla, los guerreros de terracota… pieza a pieza, que así se hicieron.", "/Mundo/Puzzles", "Paciencia"),
         new("murdokus", "案", "àn · caso", "La prueba del olfato", "Alguien ha roto el jarrón Ming. Todos dicen que ya estaba así.", Prueba: "Olfato"),
         new("cuentos", "书", "shū · libro", "La prueba del oído", "El Rey Mono, la Serpiente Blanca, Mulan… cuentos de los que no se duerme nadie.", Prueba: "Oído"),
         new("historia", "史", "shǐ · historia", "La prueba de la memoria", "Cuatro mil años de emperadores, inventos y murallas, a cinco minutos el capítulo.", Prueba: "Memoria"),

@@ -1,0 +1,40 @@
+{
+  "puzzles": [
+    {
+      "id": "muralla", "titulo": "La Gran Muralla", "lugar": "Jinshanling, a 130 km de Pekín", "w": 1280, "h": 850,
+      "dato": "Este tramo es de la dinastía Ming, del siglo XVI. Sumando todos los ramales de todas las épocas, la muralla mide más de 21.000 kilómetros. Y no, desde el espacio no se ve a simple vista.",
+      "pulga": "Briska preguntó quién tira la pelota desde el otro lado. Nadie supo qué decirle.",
+      "autor": "Severin.stalder", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:The_Great_Wall_of_China_at_Jinshanling-edit.jpg"
+    },
+    {
+      "id": "terracota", "titulo": "Los guerreros de terracota", "lugar": "Xi'an, foso número 1", "w": 1280, "h": 854,
+      "dato": "Los encontraron en 1974 unos campesinos que cavaban un pozo. Son unos ocho mil soldados de barro, de tamaño natural, y no hay dos caras iguales. Llevan desde el año 210 antes de Cristo guardando la tumba del primer emperador.",
+      "pulga": "Ocho mil soldados y ni uno se movió cuando Briska ladró «¡firmes!». Ya estaban.",
+      "autor": "Jmhullot", "licencia": "CC BY 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Terracotta_Army,_View_of_Pit_1.jpg"
+    },
+    {
+      "id": "ciudad", "titulo": "La Ciudad Prohibida", "lugar": "Pekín, puerta del norte", "w": 1280, "h": 960,
+      "dato": "Se construyó entre 1406 y 1420 y en ella vivieron veinticuatro emperadores. La leyenda le cuenta 9.999 habitaciones y media: una menos que el palacio del cielo, por no ofender. Esta es la Puerta del Poder Divino, la de atrás.",
+      "pulga": "Prohibida, dice. Briska ha entrado por la puerta de atrás, como en la cocina.",
+      "autor": "kallgan", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Forbidden_City_Beijing_Shenwumen_Gate.JPG"
+    },
+    {
+      "id": "rioli", "titulo": "El río Li", "lugar": "Entre Guilin y Yangshuo", "w": 1280, "h": 852,
+      "dato": "Los montes parecen pintados, pero son de roca caliza: el agua lleva millones de años tallándolos. Este paisaje sale en el billete de veinte yuanes, y los barcos tardan unas cuatro horas en bajar de Guilin a Yangshuo.",
+      "pulga": "Briska dice que los montes tienen forma de croqueta puesta de pie. No le falta razón.",
+      "autor": "Halaston", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Rzeka_Li.jpg"
+    },
+    {
+      "id": "templo", "titulo": "El Templo del Cielo", "lugar": "Pekín, Salón de la Oración por las Buenas Cosechas", "w": 1280, "h": 854,
+      "dato": "Aquí venía el emperador una vez al año a pedir buena cosecha. El salón mide 38 metros, es de madera y no lleva ni un clavo. Un rayo lo quemó en 1889 y lo levantaron otra vez, igual que el de 1420.",
+      "pulga": "Briska también ha pedido buena cosecha. De croquetas. Por si alguien escucha.",
+      "autor": "Windmemories", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:2017-05-02_Hall_of_Prayer_for_Good_Harvests_01.jpg"
+    },
+    {
+      "id": "qingming", "titulo": "A lo largo del río", "lugar": "Pintura de Zhang Zeduan, siglo XII", "w": 1280, "h": 640,
+      "dato": "Es un trozo de «A lo largo del río durante el Qingming», un rollo de seda de más de cinco metros de largo y un palmo de alto, con cientos de personas pintadas una a una. Aquí, el puente Arco Iris y un barco que no baja el mástil a tiempo.",
+      "pulga": "Cientos de personas, decenas de puestos. Briska los ha olido todos buscando una croqueta.",
+      "autor": "Zhang Zeduan (1085–1145)", "licencia": "dominio público", "fuente": "https://commons.wikimedia.org/wiki/File:Along_the_River_During_the_Qingming_Festival_(detail_of_original).jpg"
+    }
+  ]
+}

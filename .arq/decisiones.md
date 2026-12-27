@@ -1167,7 +1167,7 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   farolillos». Títulos en Cormorant Garamond, texto en Nunito, hanzi de pincel con Ma Shan Zheng (OFL, autoalojada y recortada:
   `fonts/mashanzheng-mundo.woff2`, familia «Pincel»). Ornamentos en SVG propio: montes de Guilin a la aguada, farolillos, greca, rollos con
   varillas, sellos rojos, lacre. Todo en `css/mundo.css` (prefijo `mu-`), que solo se carga en `/Mundo`.
-- **Las 7 Briskas de China** y cómo se ganan: Kung Fu (las 5 pantallas del arcade), Terracota (puzzle de los guerreros), Briskadragón (récord
+- **Las 7 Briskas de China** y cómo se ganan: Kung Fu (las 5 pantallas del arcade), Terracota (los seis puzzles), Briskadragón (récord
   del arcade), Briskapanda (cuentos), Ópera de Pekín (murdokus), Rey Mono (historia) y Emperatriz (el sello final).
 - **Para todos**, invitados incluidos: `/Mundo` está entre las rutas de niños e invitados (`UserExt.Permitido…`).
 - **Tarjeta permanente en la portada de todos** (Javier): `_MundoTarjeta` en Para ti, en la de los niños y arriba en Juegos; lleva «¡nuevo!»
@@ -1181,6 +1181,11 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Gastos NO lleva la tarjeta (Javier, 2026-12-27: «la parte de Briska es en la portada y en los juegos»).
 - Las Briskas de China están en `Briskas.China` (no salen con el dado), con sala propia en el Salón («Por el mundo · China») y en la portada
   de China, en silueta hasta ganarlas. Cuentan en el total del Salón. Se dan con `Briskas.Desbloquear` al superar cada prueba.
+- **Prueba de la paciencia: puzzles** (`/Mundo/Puzzles`). Seis puzzles con el motor de siempre (`puzzle-motor.js`) y los mismos récords
+  `puzzle16/36/64` (así dan dado y pieza del puzzle de la casa): no hay récords aparte. Fichas en `Seed/mundo/china/puzzles.json` (dato
+  real comprobado + frase de Bripulgosa) e imágenes en `wwwroot/img/mundo/china/puzzles` (son fotos públicas, no llevan a nadie de casa).
+  Montar los seis, con las piezas que sean, supera la prueba y da la Briska de Terracota; con 36 o más el sello del puzzle es dorado
+  (solo adorno). El autor y la licencia de cada foto salen al terminar el puzzle y en `CREDITOS.md`.
 - **Prueba de los reflejos: «Croquetas al vapor»** (`/Mundo/Croquetas`). Briska revienta a palillazos los jiaozi que botan (ella los llama
   croquetas al vapor; Shi, no). Cinco pantallas: Gran Muralla, Ciudad Prohibida, arrozales de Guilin, bosque de bambú y mercado de Año
   Nuevo. Tres farolillos de vida; ayudas (palillo doble, gancho, té, farolillo protector, petardo, vida). Estrellas: pasarla, a tiempo y
