@@ -9,6 +9,7 @@
     string tipo(TipoGasto t) => t.ToString().ToLowerInvariant();
 }
 <div class="cab"><h1>Gastos</h1><a class="accion" href="/Gastos/Recurrentes">Recurrentes 🔁</a><a class="accion" href="/Gastos/Historico">Histórico 📊</a></div>
+@if (User.EsAdmin()) { <partial name="_ResumenTarjeta" model="(Reloj.Hoy, (string?)null)" /> }
 <div class="segmento">
     <a href="?anio=@ant.Year&mes=@ant.Month">‹</a>
     <div class="titulo">@Model.Inicio.ToString("MMMM yyyy")</div>

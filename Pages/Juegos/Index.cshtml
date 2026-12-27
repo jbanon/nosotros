@@ -68,6 +68,17 @@
         <p>Podio, medallero, duelos cara a cara, quién lleva más Briskas… y el dado del día de cada juego 🎲</p>
     </div>
 </a>
+@if (ResumenAnual.EnPortada(Reloj.Hoy)) { <partial name="_ResumenTarjeta" model="(Reloj.Hoy, (string?)null)" /> }
+else if (ResumenAnual.Puede(User) && Reloj.Hoy > ResumenAnual.PortadaHasta)
+{
+    <a class="jg-tarjeta jg-records" href="/Juegos/Resumen">
+        <div class="jg-vista" aria-hidden="true">🍇</div>
+        <div class="jg-texto">
+            <h2>Nuestro 2026</h2>
+            <p>El año de cada uno, uva a uva. Dura menos de dos minutos.</p>
+        </div>
+    </a>
+}
 <a class="jg-tarjeta jg-records jg-salon" href="/Juegos/Salon">
     <div class="jg-vista" aria-hidden="true">🏛️</div>
     <div class="jg-texto">

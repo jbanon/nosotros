@@ -101,10 +101,13 @@ builder.Services.AddScoped<Misterio>();
 builder.Services.AddScoped<Briskas>();
 builder.Services.AddScoped<Marcas>();
 builder.Services.AddScoped<PuzzleCasa>();
+builder.Services.AddScoped<ResumenAnual>();
+builder.Services.AddScoped<ResumenPantallas>();
 builder.Services.AddScoped<Salon>();
 builder.Services.AddHostedService<FrancesProgramador>();
 builder.Services.AddHostedService<EfemeridesProgramador>();
 builder.Services.AddHostedService<ArteProgramador>();
+builder.Services.AddHostedService<ResumenProgramador>();
 builder.Services.AddHostedService<NinasProgramador>();
 builder.Services.AddAntiforgery(o => o.HeaderName = "RequestVerificationToken");
 

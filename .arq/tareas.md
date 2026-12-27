@@ -11,6 +11,7 @@
 ## Hilos abiertos
 - **Cola Opus/Fable** (Javier, 2026-12-27): Opus → «Nuestro 2026» (31-12) → cómic semanal de Briska (4 viñetas los lunes) → aventura gráfica «Briska y el calcetín perdido» por capítulos. Fable → China (entregas) → corto episodio 1. Cada entrega la revisa el otro (Opus revisa a Fable y viceversa) antes de avisar a Arq.
 - **Briska por el mundo · China** (Nosotros-Fable; plan en `.arq/borradores/briska-por-el-mundo.md`, criterios en decisiones): hechas las entregas 1 (esqueleto, estética, carta y llegada) 2 (las 7 Briskas) y 3 (arcade «Croquetas al vapor», que ya da Kung Fu y Dragón; dificultad afinada solo con bot: falta que la pruebe una persona en el móvil). Siguen: corto animado del episodio 1 (Remotion, mudo, música descargada; guion aprobado), 4 puzzles, 5 murdokus, 6 cuentos, 7 historia, 8 música. Pendiente que Javier vea la entrega 1 en el móvil (claro y oscuro).
+- **Nuestro 2026**: Javier lo mira antes del 31 en Admin → Nuestro 2026 (con el de cada uno) y desplegar **antes del 31**: la foto de fin de año la hace el servidor a las 00:00. Falta oír la música en un móvil y ver los datos de producción.
 - **Caos familiar**: pantallas 1-4 hechas (la 4 abre a Miranda, la última tiradora). Pendiente: que Javier pruebe el
   pellizco y la rueda en su móvil y ordenador, y las pantallas 3 y 4 (globos) en un móvil real. Más pantallas, cuando
   Javier pase referencias (medidas y rasgos, sin copiar).
@@ -86,6 +87,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 - 2026-12-27 · Modo oscuro del móvil, repaso de todas las páginas (menos /Mundo y Cacas): arreglados «Un regalo» (franja crema), Caos familiar (hoja y tarjetas), el gran final de Marrones y los campos sin `type`.
 - 2026-12-27 · Briska por el mundo, entrega 1: `/Mundo` (carta de la Hermandad, mapa, pasaporte), `/Mundo/China` (portada con el maestro Shi, las cinco pruebas cerradas) y el diario de llegada de Bripulgosa; estética china propia en claro y oscuro; tarjeta permanente en Para ti, la portada de los niños y Juegos; abierto a niños e invitados. Sin migración (Fable).
 - 2026-12-27 · Sesión Nosotros-Fable (worktree love-fable, rama fable, puerto 5103) y plan «Briska por el mundo» (Arq).
+- 2026-12-27 · «Nuestro 2026» (`/Juegos/Resumen`): resumen del año de cada uno en hasta doce uvas, con música propia, premio para todos y foto fija al dar las doce del 31 (Opus).
 - 2026-12-27 · Cacas al cubo, escenario y aspecto nuevos: ascensores pegados (baja/sube), dos apeaderos abajo y uno arriba, calambre en el fondo; siluetas LCD negras, fondo impreso y consola sobria con botones redondos (Opus).
 - 2026-12-27 · Cacas al cubo rehecho entero: cintas, cuatro tolvas de 3, palancas, dos ascensores que no paran, juegos A y B; pantalla LCD de píxel propia, reglas probadas y curva calibrada con `tools/cacas` (Opus).
 - 2026-12-26 · Puzzle: cuatro montajes graciosos con las caricaturas de casa («¿Quién pasea a quién?», «Se ha colado en el museo», «Nueve fotos y una intrusa», «Siete Noeles y una croqueta»), hechos con `tools/puzzles`; selector a tres columnas (Opus).

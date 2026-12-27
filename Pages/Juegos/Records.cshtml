@@ -23,6 +23,7 @@
     </header>
 
     <a class="btn adv-btn ancho" href="/Juegos/Salon">🏛️ Salón de la Fama</a>
+    @if (ResumenAnual.Puede(User)) { <a class="btn adv-btn ancho" href="/Juegos/Resumen">🍇 Nuestro 2026</a> }
     @if (Model.Tabla.Count == 0)
     {
         <section class="adv-tarjeta cerrada-msg"><span class="grande">🏆</span><p class="msg">Aún no hay récords.</p><p class="suave2">Juega a cualquier cosa y aquí empezará la liga.</p></section>

@@ -82,22 +82,10 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas, Cuescos cues
             if (c.VA != c.VB && pts.ContainsKey(c.A) && pts.ContainsKey(c.B)) pts[c.VA > c.VB ? c.A : c.B][3]++;
 
         // Partidas y juego favorito: lo jugado en cada juego por persona
-        var jugadas = todos.Keys.ToDictionary(k => k, _ => new Dictionary<string, int>());
-        foreach (var (k, l) in Clasif) foreach (var f in l) jugadas[f.U][k] = f.Partidas;
-        foreach (var u in todos.Keys)
-        {
-            var fi = await marcas.FichaDe(u);
-            foreach (var (k, m) in fi.J) if (m.N > jugadas[u].GetValueOrDefault(k)) jugadas[u][k] = m.N;   // también las partidas sin récord
-        }
-        var diarias = await db.JuegoPartidas.Where(p => p.Fin != null).GroupBy(p => new { p.UsuarioId, p.Juego }).Select(g => new { g.Key.UsuarioId, g.Key.Juego, N = g.Count() }).ToListAsync();
-        foreach (var d in diarias) if (jugadas.ContainsKey(d.UsuarioId) && Marcas.Buscar(d.Juego) != null) jugadas[d.UsuarioId][d.Juego] = d.N;
-        foreach (var (k, l) in Duelos) foreach (var c in l)
-            foreach (var u in new[] { c.A, c.B }) if (jugadas.ContainsKey(u)) jugadas[u][k] = jugadas[u].GetValueOrDefault(k) + c.VA + c.VB + c.Empates;
+        var jugadas = await marcas.Jugadas(todos.Keys, Clasif, Duelos);
 
         // Murdokus resueltos por cada uno (casos de la casa y del calendario de Raquel): Config «murdoku:{usuario}:…» con Resuelta
-        var murdokus = new Dictionary<int, int>();
-        foreach (var clave in await db.Configs.Where(c => c.Clave.StartsWith("murdoku:") && c.Valor.Contains("\"Resuelta\":true")).Select(c => c.Clave).ToListAsync())
-            if (int.TryParse(clave.Split(':')[1], out var uid)) murdokus[uid] = murdokus.GetValueOrDefault(uid) + 1;
+        var murdokus = await marcas.Murdokus();
 
         string NombreJuego(string k) => Marcas.Buscar(k)?.Nombre ?? Marcas.Duelos.FirstOrDefault(d => d.Id == k)?.Nombre ?? k;
         int tiradasCasa = 0, seisesCasa = 0;

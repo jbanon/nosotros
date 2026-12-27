@@ -317,4 +317,27 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         foreach (var k in res.Keys) res[k] = res[k].OrderByDescending(c => c.VA + c.VB + c.Empates).ToList();
         return res;
     }
+
+    /// <summary>Cuántas partidas ha jugado cada uno a cada juego (también las que no dieron récord, las diarias y los duelos).</summary>
+    public async Task<Dictionary<int, Dictionary<string, int>>> Jugadas(IReadOnlyCollection<int> usuarios, Dictionary<string, List<Fila>> clasif, Dictionary<string, List<Cara>> duelos)
+    {
+        var jugadas = usuarios.ToDictionary(k => k, _ => new Dictionary<string, int>());
+        foreach (var (k, l) in clasif) foreach (var f in l) if (jugadas.ContainsKey(f.U)) jugadas[f.U][k] = f.Partidas;
+        foreach (var u in usuarios)
+            foreach (var (k, m) in (await FichaDe(u)).J) if (m.N > jugadas[u].GetValueOrDefault(k)) jugadas[u][k] = m.N;   // también las partidas sin récord
+        var diarias = await db.JuegoPartidas.Where(p => p.Fin != null).GroupBy(p => new { p.UsuarioId, p.Juego }).Select(g => new { g.Key.UsuarioId, g.Key.Juego, N = g.Count() }).ToListAsync();
+        foreach (var d in diarias) if (jugadas.ContainsKey(d.UsuarioId) && Buscar(d.Juego) != null) jugadas[d.UsuarioId][d.Juego] = d.N;
+        foreach (var (k, l) in duelos) foreach (var c in l)
+            foreach (var u in new[] { c.A, c.B }) if (jugadas.ContainsKey(u)) jugadas[u][k] = jugadas[u].GetValueOrDefault(k) + c.VA + c.VB + c.Empates;
+        return jugadas;
+    }
+
+    /// <summary>Murdokus resueltos por cada uno en Juegos (casos de la casa y del calendario): Config «murdoku:{usuario}:…» con Resuelta.</summary>
+    public async Task<Dictionary<int, int>> Murdokus()
+    {
+        var r = new Dictionary<int, int>();
+        foreach (var clave in await db.Configs.Where(c => c.Clave.StartsWith("murdoku:") && c.Valor.Contains("\"Resuelta\":true")).Select(c => c.Clave).ToListAsync())
+            if (int.TryParse(clave.Split(':')[1], out var u)) r[u] = r.GetValueOrDefault(u) + 1;
+        return r;
+    }
 }

@@ -1,0 +1,138 @@
+@page
+@model Love.Pages.Juegos.ResumenModel
+@using Love.Services
+@{
+    ViewData["Title"] = "Nuestro 2026";
+    ViewData["SinNav"] = true;
+    var h = Model.H;
+    var n = h.Pantallas.Count;
+    string[] nums = ["cero", "una", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce"];
+    var retrato = $"/Juegos/Resumen?handler=Retrato&de={h.Slug}";
+}
+@section Head {
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/resumen.css" asp-append-version="true" />
+}
+@functions {
+    static string Ancho(int cifra) => $"{Math.Max(2, cifra.ToString("N0").Length)}";
+}
+<div class="rs" id="rs" data-uvas="@n">
+    <h1 class="rs-oculto">Nuestro 2026, el resumen de @h.Nombre</h1>
+    <div class="rs-racimo" id="rs-racimo" aria-hidden="true">
+        @for (var i = 0; i < n; i++) { <span><i></i><b></b></span> }
+    </div>
+    <div class="rs-mandos">
+        <button type="button" id="rs-musica" aria-label="Música" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="16.5" cy="16" r="2.5" /><path class="no" d="M3 3l18 18" /></svg></button>
+        <button type="button" id="rs-pausa" aria-label="Pausa" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M8 5v14M16 5v14" /><path class="pl" d="M8 5l11 7-11 7z" /></svg></button>
+        <a href="@Model.Salida" aria-label="Salir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></a>
+    </div>
+
+    <section class="rs-p rs-portada activa" data-tono="noche" data-tipo="portada">
+        <div class="rs-reloj" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+                <circle class="esfera" cx="100" cy="100" r="93" />
+                @for (var i = 0; i < 12; i++)
+                {
+                    var a = i * Math.PI / 6; var x = 100 + 74 * Math.Sin(a); var y = 100 - 74 * Math.Cos(a);
+                    <g class="@((i == 0 ? 12 : i) <= n ? "uva" : "uva comida")" style="--i:@i" transform="translate(@x.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) @y.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture))"><circle r="11.5" /><path d="M-5 -4a6 6 0 0 1 5-4" /></g>
+                }
+                <g class="aguja h"><path d="M100 100V56" /></g><g class="aguja m"><path d="M100 100V38" /></g><circle class="eje" cx="100" cy="100" r="5" />
+            </svg>
+            @if (h.Cara != "") { <img src="@h.Cara" alt="" /> }
+        </div>
+        <p class="rs-sobre">Las uvas de @h.Nombre</p>
+        <p class="rs-gordo">Nuestro 2026</p>
+        <p class="rs-texto">@(h.Comidas > 0 ? $"El año en {nums[n]} uvas. Eran doce, pero Briska ha pasado antes por la cocina." : "El año en doce uvas, una por campanada.") Se cuenta desde noviembre, que es cuando nació esta app.</p>
+        <div class="rs-empezar">
+            <button type="button" class="rs-btn" data-empezar="1">Empezar con música</button>
+            <button type="button" class="rs-btn hueco" data-empezar="0">Sin música</button>
+        </div>
+        @if (Model.VistaPrevia)
+        {
+            <nav class="rs-previa" aria-label="Vista previa de cada uno"><span>Solo tú ·</span>@foreach (var g in Love.Services.Marrones.Gente) { <a class="@(g.Slug == h.Slug ? "este" : "")" href="/Juegos/Resumen?de=@g.Slug">@g.Nombre</a> }</nav>
+        }
+    </section>
+
+    @for (var i = 0; i < n; i++)
+    {
+        var p = h.Pantallas[i];
+        <section class="rs-p" data-tono="@p.Tono" data-tipo="@p.Tipo" aria-label="@p.Sobre" inert>
+            <div class="rs-fondo" aria-hidden="true"><i></i><i></i><i></i></div>
+            <p class="rs-sobre">@p.Sobre</p>
+            @switch (p.Tipo)
+            {
+                case "cifra":
+                    <p class="rs-cifra" style="--n:@Ancho(p.Cifra)" data-cuenta="@p.Cifra">@p.Cifra.ToString("N0")</p>
+                    <p class="rs-unidad">@p.Unidad</p>
+                    <p class="rs-frase">@p.Titulo</p>
+                    break;
+                case "barras":
+                    <p class="rs-gordo">@p.Titulo</p>
+                    <ol class="rs-barras">
+                        @foreach (var x in p.Lineas) { <li style="--w:@x.Pct%"><span class="rs-ico">@x.Emoji</span><div><b>@x.Titulo</b><i><u></u></i></div><em>@x.Dato</em></li> }
+                    </ol>
+                    break;
+                case "lista":
+                case "casa":
+                    <p class="rs-gordo">@p.Titulo</p>
+                    <ul class="rs-lista @(p.Lineas.Any(x => x.Nota != null) ? "" : "numeros")">
+                        @foreach (var x in p.Lineas)
+                        {
+                            <li class="@(x.Oro ? "oro" : "")"><span class="rs-ico">@x.Emoji</span><div><b>@x.Titulo</b>@if (!string.IsNullOrEmpty(x.Nota)) { <small>@x.Nota</small> }</div><em>@x.Dato</em></li>
+                        }
+                    </ul>
+                    break;
+                case "briskas":
+                    <p class="rs-gordo">@p.Titulo</p>
+                    if (p.Lineas.Count > 0)
+                    {
+                        <ul class="rs-briskas" data-n="@(p.Lineas.Count switch { 1 => "1", <= 4 => "2", <= 9 => "3", _ => "4" })">
+                            @foreach (var x in p.Lineas) { <li><img src="@x.Img" alt="@x.Titulo" /><b>@x.Titulo</b></li> }
+                        </ul>
+                    }
+                    else { <div class="rs-dado" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div> }
+                    break;
+                case "adviento":
+                    <p class="rs-gordo">@p.Titulo</p>
+                    <ol class="rs-ventanas" aria-hidden="true">@for (var k = 1; k <= 24; k++) { <li class="@(p.Numeros.Contains(k) ? "si" : "")" style="--k:@k">@k</li> }</ol>
+                    break;
+                case "cuadros":
+                    <p class="rs-gordo">@p.Titulo</p>
+                    if (p.Numeros.Count > 0) { <div class="rs-cuadros" data-n="@p.Numeros.Count">@foreach (var id in p.Numeros) { <img src="/Arte/Imagen/@id" alt="" onerror="this.remove()" /> }</div> }
+                    break;
+                case "caras":
+                    <p class="rs-gordo">@p.Titulo</p>
+                    if (p.Lineas.Count > 0)
+                    {
+                        <ul class="rs-caras">@foreach (var x in p.Lineas) { <li style="--c:@x.Color;--t:@(x.Pct)"><span>@if (x.Img != null) { <img src="@x.Img" alt="" /> } else { @x.Titulo[..1] }</span><b>@x.Titulo</b><small>@x.Dato</small></li> }</ul>
+                    }
+                    break;
+                case "podio":
+                    <p class="rs-gordo">@p.Titulo</p>
+                    <ul class="rs-podio">
+                        @foreach (var x in p.Lineas)
+                        {
+                            <li class="@(x.Titulo == h.Nombre ? "yo" : "")" style="--c:@x.Color"><span class="rs-cara">@if (x.Img != null) { <img src="@x.Img" alt="" /> } else { @x.Titulo[..1] }</span><div><b>@x.Titulo</b><strong>@x.Dato</strong><small>@x.Nota</small></div><span class="rs-ico">@x.Emoji</span></li>
+                        }
+                    </ul>
+                    break;
+            }
+            @if (p.Texto != null) { <p class="rs-texto">@p.Texto</p> }
+        </section>
+    }
+
+    <section class="rs-p rs-cierre" data-tono="noche" data-tipo="cierre" inert>
+        <div class="rs-foto"><img src="@retrato" alt="Caricatura de @h.Nombre" /><p>@h.Nombre, 2026</p><img class="rs-perra" src="/img/briska/premios/bripulgosa.webp" alt="" /></div>
+        <p class="rs-gordo">Nos vemos en 2027</p>
+        <p class="rs-texto">@(h.EnChina ? "Briska ya está en China contigo, buscando la croqueta al vapor." : "Briska tiene el pasaporte en blanco, la maleta llena de croquetas y una pulga de polizón. Primera parada: China.")</p>
+        <div class="rs-empezar">
+            <a class="rs-btn" href="/Mundo">@(h.EnChina ? "Seguir el viaje" : "Irme con ella")</a>
+            <button type="button" class="rs-btn hueco" id="rs-otra">Verlo otra vez</button>
+        </div>
+    </section>
+
+    <button type="button" class="rs-toca izq" id="rs-ant" aria-label="Anterior"></button>
+    <button type="button" class="rs-toca der" id="rs-sig" aria-label="Siguiente"></button>
+    <canvas id="rs-fiesta" aria-hidden="true"></canvas>
+</div>
+@section Scripts { <script src="/js/resumen.js" asp-append-version="true"></script> }

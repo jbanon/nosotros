@@ -1186,3 +1186,16 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   `wwwroot/js/mundo/croquetas-motor.js`, pantallas en `Seed/mundo/china/croquetas.json` y bot en `tools/mundo/croquetas-sim.js` (pasarlo
   al tocar pantallas o ajustes: el bot fino debe ganar siempre). Todo dibujado en canvas, sin imágenes de fuera. Récord «croquetas» en Marcas
   (suma de puntos); lo apunta el servidor, que también cuenta las estrellas.
+
+
+## Nuestro 2026 (Javier, 2026-12-27) — `/Juegos/Resumen`
+- **Resumen animado de cada uno, hecho en vivo en el navegador** (no es un vídeo): hasta **doce uvas** (diez suyas y dos de la casa) entre la
+  portada y el cierre. Avanza solo (60-115 s con datos normales), a toque o parado con el dedo. Si a alguien le faltan datos, tiene menos uvas:
+  «Briska ha pasado antes por la cocina».
+- **Solo datos que la app guardó de verdad**; lo que no hay, no sale. No se registró: frases del día leídas, tiempo de juego ni nada anterior a noviembre.
+- **Nada de comparaciones que piquen**: sin clasificación; «siete primeros puestos», cada uno con un premio salido de sus datos y, si casi no ha
+  jugado, una promesa («Carta en la manga»), nunca un cero. Las Briskas que faltan se cuentan, pero no se dice cuáles; la Pedorra, solo si está abierta.
+- **Cuándo**: Javi, siempre (Admin → Nuestro 2026, `?de=slug`). El resto, desde el 31-12. Tarjeta en las portadas hasta el 15-01; luego, en Juegos y Récords.
+  Los invitados no lo tienen.
+- **Foto fija**: los récords no llevan año, así que al empezar 2027 `ResumenProgramador` guarda la cuenta en Config `resumen:2026` y ya no cambia.
+- Datos en `Services/ResumenAnual.cs`; textos y orden, en `ResumenPantallas.cs`; aspecto en `css/resumen.css` (`rs-`) y `js/resumen.js`.
