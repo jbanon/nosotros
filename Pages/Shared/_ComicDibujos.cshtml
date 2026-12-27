@@ -1,0 +1,114 @@
+@* Escenarios y objetos del cómic de Briska: símbolos SVG propios, a tinta. Suelo en y=300 de 400. Los colores son variables (--e-…) que cambian de
+   noche (.cm-noche) y en modo oscuro: ver css/comic.css. Se incluye una vez por página. *@
+<svg class="cm-simbolos" aria-hidden="true" width="0" height="0">
+    <defs>
+        <pattern id="cm-puntos" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="5" cy="5" r="1.7" style="fill:var(--e-trama)" /></pattern>
+    </defs>
+
+    <symbol id="cm-salon" viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice">
+        <g class="cm-t">
+            <rect x="-200" y="-400" width="800" height="700" class="pared s" /><rect x="-200" y="-400" width="800" height="700" fill="url(#cm-puntos)" />
+            <rect x="-200" y="286" width="800" height="14" class="blanco" /><path d="M-200 300H600V420H-200z" class="suelo" /><path d="M-200 330H600M-200 366H600M60 300l-24 30M190 330l-8 36M320 300l14 30M250 366l4 40M100 366l-14 40" class="veta" />
+            <g><rect x="26" y="52" width="96" height="112" rx="4" class="blanco" /><rect x="35" y="61" width="78" height="94" class="cielo s" /><circle cx="94" cy="82" r="11" class="astro s" /><path d="M35 138c14-16 24-16 36-4 12-14 26-14 42 2v19H35z" class="planta s" /><path d="M74 61v94M35 106h78" /><path d="M16 44h116M22 46c-6 40-4 90 4 128 16-30 18-80 10-128zM126 46c6 40 4 90-4 128-16-30-18-80-10-128z" class="cortina" /></g>
+            <g><rect x="168" y="62" width="74" height="56" class="madera" /><rect x="176" y="70" width="58" height="40" class="blanco s" /><path d="M176 110l16-20 12 12 10-9 20 17z" class="agua s" /><circle cx="218" cy="80" r="5" class="acento s" /></g>
+            <g><path d="M340 290V150" /><path d="M318 104h44l14 48h-72z" class="luz" /><path d="M322 290h36" /></g>
+            <g><path d="M96 214c0-20 14-30 34-30h118c20 0 34 10 34 30v56H96z" class="sofa" /><path d="M189 186v52" /><path d="M80 226c0-16 32-16 32 0v18h154v-18c0-16 32-16 32 0v66H80z" class="sofa2" /><path d="M112 262h154M94 292v12M284 292v12" /><rect x="118" y="206" width="38" height="36" rx="7" class="acento" transform="rotate(-10 137 224)" /></g>
+            <ellipse cx="200" cy="352" rx="190" ry="30" class="alfombra" /><ellipse cx="200" cy="352" rx="166" ry="22" class="nada fino" />
+        </g>
+    </symbol>
+
+    <symbol id="cm-cocina" viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice">
+        <g class="cm-t">
+            <rect x="-200" y="-400" width="800" height="700" class="pared2 s" /><rect x="-200" y="-400" width="800" height="700" fill="url(#cm-puntos)" />
+            <path d="M-200 128H600V214H-200z" class="azulejo" /><path d="M-200 171H600M20 128v86M63 128v86M106 128v86M149 128v86M192 128v86M235 128v86M278 128v86M321 128v86M364 128v86" class="junta" />
+            <path d="M-200 300H600V420H-200z" class="baldosa" /><path d="M-200 340H600M20 300l-30 120M100 300l-16 120M180 300l-4 120M260 300l10 120M340 300l24 120" class="junta" />
+            <g><rect x="14" y="30" width="92" height="74" class="mueble" /><rect x="106" y="30" width="92" height="74" class="mueble" /><path d="M96 62v14M116 62v14" class="gordo" /></g>
+            <g><rect x="-60" y="208" width="332" height="16" class="blanco" /><rect x="-54" y="224" width="320" height="82" class="mueble" /><path d="M52 224v82M156 224v82M88 240h30M192 240h30M-10 240h30" /></g>
+            <g><path d="M58 208v-14h56v14" class="metal" /><path d="M50 194h72" /><path d="M66 180c-6-9 6-13 0-24M86 180c-6-9 6-13 0-24M106 180c-6-9 6-13 0-24" class="humo" /></g>
+            <g><path d="M176 208c0-22 6-30 6-38h16c0 8 6 16 6 38z" class="acento" /><rect x="180" y="160" width="20" height="10" class="blanco" /></g>
+            <g><rect x="286" y="70" width="98" height="236" rx="10" class="nevera" /><path d="M286 154h98M300 104v32M300 172v44" class="gordo" /><rect x="326" y="92" width="26" height="22" class="luz fino" transform="rotate(-6 339 103)" /><path d="M356 176l5 9 10 1-7 7 2 10-10-5-9 5 2-10-7-7 10-1z" class="acento fino" /><rect x="324" y="206" width="24" height="30" class="blanco fino" transform="rotate(5 336 221)" /></g>
+        </g>
+    </symbol>
+
+    <symbol id="cm-pasillo" viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice">
+        <g class="cm-t">
+            <rect x="-200" y="-400" width="800" height="700" class="pared3 s" /><path d="M-200 196H600V300H-200z" class="mueble" /><path d="M-200 196H600M-40 212h70v74h-70zM46 212h70v74H46zM290 212h70v74h-70zM376 212h70v74h-70z" class="nada" />
+            <rect x="-200" y="286" width="800" height="14" class="blanco" /><path d="M-200 300H600V420H-200z" class="suelo" /><path d="M-200 334H600M-200 372H600M80 300l-18 34M220 334l2 38M330 300l16 34" class="veta" />
+            <g><path d="M140 300V74h124v226" class="blanco" /><rect x="152" y="86" width="100" height="214" class="puerta" /><path d="M168 104h68v70h-68zM168 194h68v84h-68z" class="nada" /><circle cx="240" cy="188" r="6" class="acento" /></g>
+            <g><path d="M22 118h86" class="gordo" /><path d="M36 118v12M64 118v12M92 118v12" /><path d="M26 130c4-8 16-8 20 0l6 54H20z" class="sofa" /><path d="M56 130h18l4 34H52z" class="acento" /><path d="M84 130h16l2 44H82z" class="agua" /></g>
+            <g><path d="M306 90h64v82h-64z" class="madera" /><path d="M314 98h48v66h-48z" class="cielo s" /><path d="M320 158l30-54M334 162l24-42" class="brillo" /></g>
+            <path d="M330 300l6-48h26l6 48z" class="agua" /><path d="M342 252l-4-44M352 252l12-36" class="gordo" /><path d="M338 208c-6-10 4-16 0-24M364 216c8-6 4-16 12-20" />
+        </g>
+    </symbol>
+
+    <symbol id="cm-cama" viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice">
+        <g class="cm-t">
+            <rect x="-200" y="-400" width="800" height="700" class="pared3 s" /><rect x="-200" y="-400" width="800" height="700" fill="url(#cm-puntos)" /><path d="M-200 300H600V420H-200z" class="suelo" />
+            <g><rect x="250" y="50" width="100" height="110" class="blanco" /><rect x="259" y="59" width="82" height="92" class="cielo s" /><circle cx="318" cy="84" r="13" class="astro s" /><path d="M300 59v92M259 105h82" /></g>
+            <path d="M36 300V150c0-26 70-26 70 0v60" class="madera" /><path d="M60 214h286c22 0 30 18 30 40v50H60z" class="sofa" /><rect x="66" y="190" width="84" height="40" rx="16" class="blanco" /><path d="M150 214c20 30 10 60 20 90M60 304v20M372 304v20" />
+        </g>
+    </symbol>
+
+    <symbol id="cm-parque" viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice">
+        <g class="cm-t">
+            <rect x="-200" y="-400" width="800" height="740" class="cielo s" /><circle cx="330" cy="70" r="27" class="astro s" />
+            <path d="M40 84c-18 0-18-24 2-24 4-20 34-20 38-2 20-6 30 26 6 26zM214 52c-14 0-14-18 2-18 4-14 26-14 28 0 16-4 22 18 4 18z" class="nube" />
+            <path d="M-200 262c80-46 150-42 230-8 90-44 190-40 270-4 90-30 200-20 300 20v60H-200z" class="planta2" />
+            <path d="M-200 292H600V420H-200z" class="planta" /><path d="M250 292c-30 30-120 60-150 128h180c10-60 20-100 6-128z" class="camino" />
+            <g><path d="M44 300c6-40 4-70 0-96h28c-4 30-4 58 6 96z" class="madera" /><path d="M58 214C4 226-14 184 14 160c-24-30 6-68 38-54 16-32 62-24 64 8 34 4 36 48 10 58 4 32-34 52-68 42z" class="hoja" /><path d="M22 176c10 8 22 8 30 0M70 150c8 8 20 6 26-2" class="fino nada" /></g>
+            <g><path d="M348 296V136" class="gordo" /><path d="M334 112h28l-4 26h-20z" class="luz" /><path d="M330 112h36" class="gordo" /></g>
+            <g><path d="M176 262h104v12H176zM176 238h104v12H176z" class="madera" /><path d="M190 238v62M266 238v62" /></g>
+            <path d="M-10 316l5-12 5 12M130 312l5-12 5 12M310 330l5-12 5 12M372 316l5-12 5 12" />
+        </g>
+    </symbol>
+
+    <symbol id="cm-calle" viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice">
+        <g class="cm-t">
+            <rect x="-200" y="-400" width="800" height="700" class="cielo s" /><circle cx="196" cy="52" r="22" class="astro s" />
+            <path d="M-120 300V96h128v204z" class="sofa" /><path d="M8 300V60h140v240z" class="pared" /><path d="M248 300V84h160v216z" class="acento2" /><path d="M408 300V130h140v170z" class="pared3" />
+            <path d="M148 300V170h100v130z" class="mueble" /><path d="M142 170l56-46 56 46z" class="tejado" />
+            <path d="M0 60h156M240 84h176" class="gordo" />
+            <g class="ventana"><rect x="28" y="82" width="30" height="40" /><rect x="96" y="82" width="30" height="40" /><rect x="28" y="144" width="30" height="40" /><rect x="96" y="144" width="30" height="40" /><rect x="270" y="108" width="32" height="42" /><rect x="352" y="108" width="32" height="42" /><rect x="180" y="190" width="36" height="32" /></g>
+            <g><rect x="22" y="222" width="112" height="78" class="blanco" /><rect x="32" y="240" width="46" height="60" class="ventana2" /><rect x="90" y="240" width="34" height="60" class="puerta" /><path d="M16 214h124l8 24H8z" class="acento" /><path d="M42 214l-6 24M68 214l-2 24M94 214l2 24M118 214l6 24" /></g>
+            <g><rect x="306" y="206" width="46" height="94" class="puerta" /><circle cx="343" cy="256" r="4" class="luz" /></g><rect x="184" y="244" width="30" height="56" class="puerta" />
+            <path d="M-200 300H600V336H-200z" class="acera" /><path d="M-200 336H600V420H-200z" class="asfalto" /><path d="M-40 300v36M60 300v36M160 300v36M260 300v36M360 300v36" class="junta" /><path d="M-60 378h60M60 378h60M180 378h60M300 378h60" class="raya" />
+            <path d="M388 300V150" class="gordo" /><path d="M374 126h28l-4 26h-20z" class="luz" />
+        </g>
+    </symbol>
+
+    <symbol id="cm-tele" viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice">
+        <g class="cm-t">
+            <rect x="-200" y="-400" width="800" height="700" class="pared2 s" /><rect x="-200" y="-400" width="800" height="700" fill="url(#cm-puntos)" /><rect x="-200" y="286" width="800" height="14" class="blanco" />
+            <path d="M-200 300H600V420H-200z" class="suelo" /><path d="M-200 334H600M-200 372H600M80 300l-18 34M220 334l2 38M330 300l16 34" class="veta" />
+            <g><rect x="96" y="70" width="212" height="132" rx="9" class="negro" /><rect x="106" y="80" width="192" height="112" rx="4" class="pantalla s" /><path d="M106 168c30-22 50-22 74-4 30-26 66-28 118 2v26H106z" class="planta s" /><circle cx="262" cy="106" r="10" class="astro s" /><path d="M150 108h34v10h-34z" class="blanco fino" /><circle cx="196" cy="146" r="9" class="acento fino" /><path d="M118 92l24-10M118 108l54-24" class="brillo" /></g>
+            <path d="M190 202h24v18h-24z" class="negro" /><rect x="66" y="220" width="272" height="66" class="madera" /><path d="M156 220v66M248 220v66M106 250h12M196 250h12M286 250h12" /><path d="M80 286v14M324 286v14" class="gordo" />
+            <g><path d="M22 300l6-50h28l6 50z" class="acento" /><path d="M42 250c-6-30-22-36-32-58 24 2 34 16 34 34 2-30 10-46 28-56 2 28-10 50-26 80z" class="hoja" /></g>
+            <g><path d="M354 96h34M354 140h34" class="gordo" /><path d="M358 96V72h8v24zM368 96V66h9v30zM360 140v-22h10v22zM374 140v-28h8v28z" class="sofa fino" /></g>
+            <ellipse cx="200" cy="352" rx="190" ry="30" class="alfombra" />
+        </g>
+    </symbol>
+
+    <symbol id="cm-rayos" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+        <g class="cm-t s">
+            <rect x="-200" y="-200" width="800" height="800" class="luz" />
+            <path class="rayo" d="@for (var i = 0; i < 18; i++) { var a = i * Math.PI / 9; string C(double v) => v.ToString("0", System.Globalization.CultureInfo.InvariantCulture); <text>M200 230L@(C(200 + 620 * Math.Cos(a))) @(C(230 + 620 * Math.Sin(a)))L@(C(200 + 620 * Math.Cos(a + .17))) @(C(230 + 620 * Math.Sin(a + .17)))Z</text> }" />
+            <rect x="-200" y="-200" width="800" height="800" fill="url(#cm-puntos)" />
+        </g>
+    </symbol>
+
+    @* ---- objetos: 120 × 90, apoyados abajo ---- *@
+    <symbol id="cm-o-arbol" viewBox="0 0 200 260"><g class="cm-o"><path d="M88 214h24v30H88z" fill="#8d5534" /><path d="M70 236h60l-7 22H77z" fill="#d6312b" /><path d="M100 26L142 90h-18l40 58h-22l44 68H14l44-68H36l40-58H58z" fill="#3f9150" /><path d="M66 92c20 14 46 14 70-4M50 148c30 20 70 18 100-6M34 206c40 14 92 12 128-14" stroke="#ffd23f" stroke-width="4" /><path d="M100 4l7 14 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#ffd23f" /><g stroke-width="3"><circle cx="84" cy="80" r="8" fill="#e8604c" /><circle cx="118" cy="112" r="8" fill="#5aa9d6" /><circle cx="76" cy="132" r="8" fill="#ffd23f" /><circle cx="140" cy="172" r="8" fill="#e8604c" /><circle cx="98" cy="176" r="8" fill="#c084fc" /><circle cx="54" cy="194" r="8" fill="#5aa9d6" /></g></g></symbol>
+    <symbol id="cm-o-arbolcaido" viewBox="0 0 260 200"><g class="cm-o"><g transform="translate(248 60) rotate(82)"><path d="M88 214h24v30H88z" fill="#8d5534" /><path d="M100 26L142 90h-18l40 58h-22l44 68H14l44-68H36l40-58H58z" fill="#3f9150" transform="translate(20 -14) scale(.8 1.04)" /><path d="M76 92c14 14 36 14 52-4M62 148c24 20 58 18 80-6" stroke="#ffd23f" stroke-width="4" /><g stroke-width="3"><circle cx="90" cy="84" r="8" fill="#e8604c" /><circle cx="86" cy="140" r="8" fill="#ffd23f" /><circle cx="118" cy="172" r="8" fill="#c084fc" /></g></g><g stroke-width="3"><circle cx="20" cy="190" r="8" fill="#5aa9d6" /><circle cx="196" cy="188" r="8" fill="#e8604c" /></g></g></symbol>
+    <symbol id="cm-o-uvas" viewBox="0 0 120 90"><g class="cm-o"><path d="M60 26c0-10 6-16 14-18" /><path d="M64 20c8-10 20-8 24-4-4 8-14 12-24 4z" fill="#5da33c" /><g fill="#a5d64f"><circle cx="40" cy="36" r="10" /><circle cx="59" cy="34" r="10" /><circle cx="78" cy="37" r="10" /><circle cx="49" cy="51" r="10" /><circle cx="69" cy="52" r="10" /><circle cx="59" cy="66" r="10" /></g><path d="M12 70h96c-4 12-20 16-48 16s-44-4-48-16z" fill="#fff" /></g></symbol>
+    <symbol id="cm-o-croquetas" viewBox="0 0 120 90"><g class="cm-o"><g fill="#e59a2a"><rect x="18" y="52" width="36" height="20" rx="10" /><rect x="66" y="52" width="36" height="20" rx="10" /><rect x="42" y="50" width="36" height="20" rx="10" /><rect x="30" y="34" width="36" height="20" rx="10" transform="rotate(-6 48 44)" /><rect x="58" y="34" width="36" height="20" rx="10" transform="rotate(5 76 44)" /><rect x="44" y="17" width="36" height="20" rx="10" /></g><path d="M52 23h14M40 41h12M68 41h12M50 57h14" stroke="#ffd58a" /><path d="M6 68h108c-6 14-24 18-54 18S12 82 6 68z" fill="#fff" /></g></symbol>
+    <symbol id="cm-o-caja" viewBox="0 0 120 90"><g class="cm-o"><path d="M38 34c-8-20 8-30 14-14 4-18 24-16 20 6 12-10 22 0 10 12z" fill="#c084fc" /><path d="M50 32c2-10 14-12 16-2" fill="#f9a8d4" /><path d="M14 36h92v50H14z" fill="#d7a566" /><path d="M14 36L2 24h30l10 12M106 36l12-12H88L78 36" fill="#e6bd85" /><path d="M50 52h20v12H50z" fill="#fff" /></g></symbol>
+    <symbol id="cm-o-galletas" viewBox="0 0 120 90"><g class="cm-o"><path d="M84 34h24l-4 48H88z" fill="#dff2fb" /><path d="M86 50h20l-3 30H89z" fill="#8fd0ee" stroke="none" /><g fill="#e2ad62"><circle cx="24" cy="62" r="13" /><circle cx="56" cy="62" r="13" /><circle cx="40" cy="48" r="13" /></g><path d="M36 44h.1M44 50h.1M20 60h.1M58 58h.1M52 66h.1M28 66h.1" stroke-width="5" stroke="#7a4a1a" /><path d="M4 70h72c-4 12-16 16-36 16S8 82 4 70z" fill="#fff" /></g></symbol>
+    <symbol id="cm-o-regalos" viewBox="0 0 120 90"><g class="cm-o"><path d="M8 40h50v46H8z" fill="#e23d3d" /><path d="M62 28h50v58H62z" fill="#2f8f6b" /><path d="M32 86V40M8 60h50M87 86V28M62 54h50" stroke="#ffd23f" stroke-width="7" /><path d="M8 40h50v46H8zM62 28h50v58H62z" /><path d="M32 40C14 38 14 22 24 24s8 14 8 16 0-14 10-16 10 14-10 16zM87 28C69 26 69 10 79 12s8 14 8 16 0-14 10-16 10 14-10 16z" fill="#ffd23f" /></g></symbol>
+    <symbol id="cm-o-maletas" viewBox="0 0 120 90"><g class="cm-o"><path d="M24 22v-8h24v8M78 34v-8h20v8" /><rect x="8" y="22" width="58" height="58" rx="7" fill="#2f77c9" /><path d="M22 22v58M52 22v58" /><rect x="58" y="34" width="56" height="46" rx="7" fill="#e2622f" /><path d="M58 52h56" /><path d="M80 48h12v9H80z" fill="#ffd23f" /><path d="M16 80v6M58 80v6M106 80v6" stroke-width="6" /></g></symbol>
+    <symbol id="cm-o-zapatilla" viewBox="0 0 120 90"><g class="cm-o"><path d="M10 78c-4-22 4-40 22-38 16 2 26 16 46 18 24 2 34 10 32 20z" fill="#4a7ac7" /><path d="M14 52c8-16 26-14 34-2 6 8 6 16-4 18-14 2-30-4-30-16z" fill="#f3e3c4" /><path d="M8 78h103v8H12z" fill="#fff" /><path d="M92 58c-6 6-4 10 2 10l-2 8c8 2 14 0 17-4-1-8-7-12-17-14z" fill="#fff" /></g></symbol>
+    <symbol id="cm-o-trofeo" viewBox="0 0 120 90"><g class="cm-o"><path d="M38 86h44l-6-14H44z" fill="#9a5b34" /><path d="M54 72V56h12v16" fill="#ffc933" /><path d="M36 14H20c-2 18 6 28 20 28M84 14h16c2 18-6 28-20 28" /><path d="M34 8h52c2 28-8 48-26 48S32 36 34 8z" fill="#ffc933" /><path d="M86 8c-9 2-7 9-14 9 3 8-2 11 5 16l7-3z" fill="#fff4d8" /><path d="M44 18c0 12 3 20 8 26" stroke="#fff3bd" /></g></symbol>
+    <symbol id="cm-o-periodico" viewBox="0 0 120 90"><g class="cm-o"><path d="M10 74h100v12H10zM14 62h92v12H14zM10 50h100v12H10z" fill="#f3eee2" /><path d="M16 20l84-8 6 34-84 8z" fill="#fffdf6" /><path d="M28 28l60-6" stroke-width="6" /><path d="M29 38l26-2M30 45l26-2" stroke-width="2.5" /><path d="M64 32l28-3 2 12-28 3z" fill="#ffd23f" stroke-width="2.5" /></g></symbol>
+    <symbol id="cm-o-pure" viewBox="0 0 120 90"><g class="cm-o"><path d="M28 72c-10-20 2-26 6-34-10-12-2-24 10-16 8-14 24-14 30 0 14-8 20 4 10 16 6 8 16 16 8 34z" fill="#f6df9b" /><path d="M46 34h.1M70 34h.1" stroke-width="7" /><path d="M46 50c8 8 18 8 26 0" /><path d="M84 28l22-16" stroke-width="6" /><path d="M6 70h108c-6 12-24 16-54 16S12 82 6 70z" fill="#fff" /></g></symbol>
+    <symbol id="cm-o-libro" viewBox="0 0 120 90"><g class="cm-o"><path d="M60 34c-16-12-36-12-52-6v52c16-6 36-6 52 6 16-12 36-12 52-6V28c-16-6-36-6-52 6z" fill="#fffdf6" /><path d="M60 34v52" /><path d="M20 42c10-3 20-2 30 3M20 54c10-3 20-2 30 3M70 45c10-5 20-6 30-3M70 57c10-5 20-6 30-3" stroke-width="2.5" /></g></symbol>
+    <symbol id="cm-o-cuenco" viewBox="0 0 120 90"><g class="cm-o"><path d="M22 46h76l14 40H8z" fill="#e23d3d" /><ellipse cx="60" cy="46" rx="38" ry="10" fill="#8d1f1f" /><path d="M46 66h.1M60 62h.1M74 66h.1" stroke="#fff" stroke-width="8" /><path d="M50 76c2-8 18-8 20 0z" fill="#fff" stroke="#fff" /></g></symbol>
+</svg>

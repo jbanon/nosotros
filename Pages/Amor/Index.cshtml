@@ -48,6 +48,7 @@
     @* Briska por el mundo: tarjeta permanente en la portada de todos (Javier, 2026-12-27) *@
     @* Nuestro 2026: del 31-12 al 15-01 *@
     <partial name="_ResumenTarjeta" model='(Model.Fecha, User.EsAdmin() ? "raquel" : null)' />
+    <partial name="_ComicTarjeta" />
     <partial name="_MundoTarjeta" />
 
     @if (Model.Vineta != null && Model.Vineta.Desvelada)

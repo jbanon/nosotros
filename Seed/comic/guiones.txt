@@ -1,0 +1,583 @@
+# «Las cosas de Briska»: los guiones del cómic de los lunes. Lo lee Services/Comic.cs (se relee solo al cambiar el fichero).
+#
+# == id | Título | tipo | MM-dd..MM-dd     tipo: fecha (sale si el LUNES cae en ese tramo), record, briska, racha o libre
+# -- escenario [noche] [cerca] [lluvia]      salon, cocina, pasillo, cama, parque, calle, tele, rayos
+# @ actores de izquierda a derecha           briska:gesto, pulga, javi, raquel, naia, marcos, elsa, miranda, aroa, {quien}, {otro}
+#                                            gestos: normal, contenta, dormida, susto, sospecha, croqueta, detective, ko, mando
+# * cartela de narrador        ! onomatopeya        + objeto (uvas, croquetas, caja, galletas, regalos, maletas, zapatilla, trofeo, periodico, pure, libro, cuenco; arbol y arbolcaido, grandes y detrás)
+# actor: lo que dice           actor (piensa): …    actor (grita): …
+#
+# Datos: {quien} (nombre), {juego}, {valor} (la marca), {briska} (la Briska nueva), {dias} (racha), {otro} (otra persona de casa).
+# Cuatro viñetas, bocadillos cortos (hasta 90 letras) y como mucho dos por viñeta. {quien} puede ser cualquiera: nada de «listo/lista».
+# Nada que Briska no pueda hacer en casa sin peligro (uvas, chocolate, cebolla…): si sale, alguien le dice que no.
+
+== uvas | Doce por cabeza | fecha | 12-26..01-01
+-- salon
+@ raquel briska:normal
+* 31 de diciembre. Las doce menos cinco.
++ uvas
+raquel: Doce uvas por cabeza. ¡Todos a su sitio!
+briska: ¿Y las mías?
+-- cocina
+@ javi briska:sospecha
+javi: Ni una, Briska. Las uvas son malísimas para los perros.
+briska (piensa): Eso dicen siempre de lo rico.
+-- salon cerca
+@ marcos aroa
+! ¡TOLÓN!
+aroa (grita): ¡Que ya empieza!
+marcos: ¡Ummf! ¡Vamf por la tref!
+-- cocina noche
+@ briska:croqueta pulga
+* Mientras tanto…
++ croquetas
+briska: Diez… once… y doce. ¡Feliz año!
+pulga: Con croquetas también vale. Lo he mirado.
+
+== reyes | Guardia de noche | fecha | 01-02..01-06
+-- salon
+@ aroa raquel
+* Noche de Reyes.
++ galletas
+aroa: Agua para los camellos y galletas para los Reyes.
+raquel: Y nosotros, a dormir.
+-- salon noche
+@ briska:sospecha pulga
++ galletas
+briska: Alguien tendrá que vigilar esas galletas.
+pulga: Y probarlas. Por seguridad.
+-- salon noche
+@ briska:dormida
+* La vigilancia duró cuatro minutos.
+! Zzzzz
+-- salon
+@ elsa briska:contenta
++ regalos
+elsa (grita): ¡Han venido! ¡Y se han comido las galletas!
+briska: Los camellos. Lo vi todo. Con los ojos cerrados.
+
+== propositos | Año nuevo, perra nueva | fecha | 01-08..01-15
+-- salon
+@ briska:contenta pulga
+* Enero. Buenos propósitos.
+briska: Este año, deporte. ¡Todos los días!
+pulga: Me lo apunto. Con lápiz.
+-- parque
+@ elsa briska:susto
+elsa: ¡Venga, Briska! ¡Solo es una vuelta!
+briska: ¿Una vuelta a qué?
+-- parque
+@ elsa pulga
+elsa: ¿Y Briska?
+pulga: En la primera farola. Leyendo las noticias.
+-- salon noche
+@ briska:ko
+* Balance del día: doce metros.
+briska: Mañana toca descanso activo.
+
+== valentin | Mesa para dos | fecha | 02-08..02-14
+-- cocina
+@ javi raquel
+* 14 de febrero.
+javi: Hoy cocino yo. Cena romántica.
+raquel: ¿Con velas?
+-- salon
+@ briska:croqueta
++ cuenco
+briska: Yo he puesto la mesa.
+-- salon noche
+@ raquel javi
+raquel: ¿Por qué hay tres platos?
+javi: Yo he puesto dos.
+-- salon noche cerca
+@ briska:contenta pulga
+briska: Soy el amor de esta casa. Lo pone en mi cuenco.
+pulga: En tu cuenco pone «perro».
+
+== horario | El cambio de hora | fecha | 03-22..03-31
+-- cocina
+@ naia briska:normal
+naia: Esta noche, a las dos serán las tres.
+briska: ¿Y la merienda?
+-- cocina
+@ naia briska:sospecha
+naia: Pues… una hora antes.
+briska: ¿Todos los días?
+-- rayos
+@ briska:croqueta
+! ¡EUREKA!
+briska: ¡Me gusta la ciencia!
+-- salon noche
+@ javi briska:mando
+* A las cuatro de la madrugada.
+javi: Briska, ¿qué haces con el reloj?
+briska: Otra hora más y merendamos.
+
+== vacaciones | Ligera de equipaje | fecha | 06-21..07-04
+-- salon
+@ raquel miranda
+* Nos vamos de vacaciones.
+raquel: Una maleta por persona. ¡Una!
+miranda: ¿Y los zapatos cuentan?
+-- pasillo
+@ briska:contenta
++ maletas
+briska: Yo voy ligera.
+-- pasillo
+@ javi
++ maletas
+! ¡CRAC!
+javi: ¿Qué lleva esta? ¡Pesa como una nevera!
+-- pasillo cerca
+@ pulga briska:normal
+pulga: Cuarenta croquetas y un calcetín.
+briska: El calcetín, por si refresca.
+
+== cole | Vuelta al cole | fecha | 08-31..09-13
+-- salon
+@ marcos miranda
+* Septiembre.
+marcos: Mañana, clase.
+miranda: No lo digas en alto.
+-- salon
+@ naia briska:normal
+briska: Yo también voy. ¿Qué se estudia?
+naia: Mates, lengua, historia… y a media mañana, bocadillo.
+-- rayos
+@ briska:susto
+! ¡¿BOCADILLO?!
+briska: ¿Y eso es obligatorio?
+-- calle
+@ briska:contenta pulga
++ libro
+briska: Quiero repetir curso.
+pulga: Primero hay que empezarlo.
+
+== halloween | Truco o trato | fecha | 10-25..10-31
+-- salon noche
+@ miranda briska:sospecha
+miranda: ¿De qué vas disfrazada?
+briska: De gata.
+-- salon noche cerca
+@ briska:normal pulga
+briska: Miau.
+pulga: Lleva toda la semana ensayando.
+-- calle noche
+@ aroa briska:contenta
+! ¡TOC, TOC!
+aroa (grita): ¿Truco o trato?
+-- calle noche
+@ briska:croqueta pulga
+briska: Trato. Siempre trato.
+pulga: Las gatas no comen croquetas.
+
+== arbol | Ya estaba así | fecha | 11-30..12-06
+-- salon
+@ raquel elsa
+* Hoy se pone el árbol.
++ arbol
+raquel: Primero las luces y luego las bolas.
+elsa: ¡Yo pongo la estrella!
+-- salon cerca
+@ briska:croqueta
+briska (piensa): Bolas. Han puesto cincuenta. Para mí.
+-- rayos
+@ briska:susto
+! ¡CATACRAC!
+-- salon
+@ javi briska:normal
++ arbolcaido
+javi: ¿Qué ha pasado aquí?
+briska: Ya estaba así. Es moderno.
+
+== loteria | El Gordo | fecha | 12-19..12-24
+-- tele
+@ javi briska:normal
+* 22 de diciembre. Sorteo de Navidad.
+javi: Silencio, que puede tocar.
+briska: ¿Tocar qué? ¿La barriga?
+-- tele cerca
+@ javi raquel
+! ¡Mil euroooos!
+raquel: ¿Nos ha tocado algo?
+javi: La pedrea de limpiar la cocina.
+-- cocina
+@ briska:sospecha pulga
+briska: ¿Y si no toca, qué se hace?
+pulga: Se come algo y se dice «salud es lo que importa».
+-- cocina
+@ briska:croqueta
++ croquetas
+briska: ¡Salud! ¡Salud! ¡Y salud!
+
+== r-entrenadora | La entrenadora | record
+-- salon
+@ {quien} briska:normal
+{quien} (grita): ¡{valor} en {juego}! ¡Récord!
+briska: Se lo enseñé yo.
+-- salon cerca
+@ pulga briska:sospecha
+pulga: Tú estabas dormida.
+briska: Enseño así.
+-- salon noche
+@ briska:dormida
+* Reconstrucción de los hechos.
+! Zzzzz
+-- salon
+@ {quien} briska:contenta
+briska: Calma, siesta y confianza. Ese es el método.
+{quien}: Pues oye, funciona.
+
+== r-asiento | Asiento caliente | record
+-- tele noche
+@ briska:mando
+* La víspera.
+briska: Hoy bato yo el récord de {juego}.
+-- rayos
+@ briska:ko
+! ¡PLOF!
+briska: El mando no está hecho para patas.
+-- tele
+@ {quien}
+* Al día siguiente.
+! ¡{valor}!
+{quien} (grita): ¡Toma!
+-- tele
+@ {quien} briska:contenta
+briska: Te dejé el asiento caliente. De nada.
+{quien}: Y con pelos.
+
+== r-extra | ¡Extra, extra! | record
+-- calle
+@ pulga briska:normal
++ periodico
+pulga (grita): ¡Extra, extra! ¡{quien}, {valor} en {juego}!
+-- calle cerca
+@ briska:sospecha pulga
+briska: ¿Y yo? ¿En qué página salgo?
+pulga: En sucesos: «Perra se come el periódico».
+-- rayos
+@ briska:susto
+! ¡ÑAM!
+-- calle
+@ pulga briska:contenta
+pulga: Era el último ejemplar.
+briska: La portada sabía a victoria.
+
+== r-trofeo | Oro macizo | record
+-- salon
+@ {quien} briska:normal
+{quien}: {valor} en {juego}. ¿No hay trofeo?
+briska: Claro que sí. De oro macizo.
+-- cocina
+@ briska:croqueta pulga
+* En los talleres del trofeo.
+briska: Que brille por los dos lados.
+pulga: Eso es aceite.
+-- rayos
+@ {quien}
++ trofeo
+! ¡TACHÁN!
+-- salon cerca
+@ {quien} briska:contenta
+{quien}: Tiene un mordisco.
+briska: Así se comprueba el oro. Lo hacen en las Olimpiadas.
+
+== r-var | El VAR | record
+-- salon
+@ {quien} pulga
+{quien} (grita): ¡{valor}! ¡Récord en {juego}!
+pulga: Un momento. Lo están revisando.
+-- tele
+@ briska:detective
+briska: Veo migas… Otra miga… Y aquí, otra.
+-- tele cerca
+@ pulga briska:detective
+pulga: Eso es tu desayuno.
+briska: Muy sospechoso, mi desayuno.
+-- salon
+@ briska:contenta {quien}
+! ¡VALE!
+briska: Récord confirmado. Y había dos croquetas detrás del sofá.
+
+== r-estatua | Una estatua | record
+-- parque
+@ briska:contenta pulga
+briska: {valor} en {juego}. ¡Eso pide una estatua para {quien}!
+pulga: ¿De mármol?
+-- cocina
+@ briska:sospecha
++ pure
+briska: De puré. El mármol no se puede corregir.
+-- cocina
+@ {otro}
+! ¡CHOF!
+{otro}: ¿Alguien ha visto el puré de la cena?
+-- cocina cerca
+@ {quien} briska:normal
++ pure
+{quien}: ¿Se supone que esa es mi cara?
+briska: De perfil gana mucho.
+
+== r-practica | El secreto | record
+-- salon
+@ {otro} {quien}
+{otro}: ¿Cómo has hecho {valor} en {juego}?
+{quien}: Práctica.
+-- salon cerca
+@ briska:susto pulga
+briska: ¿Práctica? ¿Eso se come?
+pulga: No. Se repite.
+-- tele noche
+@ briska:mando pulga
+* Tres horas después.
+briska: ¿Por qué nivel voy?
+pulga: Por el menú. Aún no has empezado.
+-- tele noche
+@ briska:dormida
+* Mañana, más práctica.
+! Zzzzz
+
+== r-himno | El himno | record
+-- salon
+@ pulga {quien}
+* Ceremonia oficial.
+pulga: En pie. Suena el himno de {quien}.
+-- rayos
+@ briska:contenta
+! ¡AUUUUUU!
+-- pasillo
+@ {otro}
+{otro}: ¿Quién se ha pillado el rabo?
+-- salon
+@ briska:sospecha pulga
+briska: Nadie entiende la música culta.
+pulga: {valor} en {juego} se merecía dos estrofas.
+
+== b-foto | Una más en la foto | briska
+-- salon
+@ {quien} briska:normal
+{quien} (grita): ¡Briska nueva! ¡{briska}!
+briska: ¿Otra Briska?
+-- salon cerca
+@ briska:sospecha pulga
+briska: ¿Más famosa que yo?
+pulga: Eres tú. Disfrazada.
+-- rayos
+@ briska:susto
+! ¡¿YO?!
+-- salon
+@ briska:contenta {quien}
+briska: Entonces os firmo un autógrafo. Uno por disfraz.
+{quien}: Vas a necesitar más boli.
+
+== b-vestidor | El vestidor | briska
+-- salon
+@ raquel javi
+raquel: ¿De dónde saca tantos disfraces?
+javi: Yo no pregunto. Me da miedo.
+-- pasillo
+@ briska:sospecha
++ caja
+briska: Los artistas no revelan sus secretos.
+-- pasillo cerca
+@ pulga
+pulga: Del altillo. Y del cesto de la ropa.
+-- salon
+@ {quien} briska:contenta
+{quien}: ¡Pues {briska} ya está en mi colección!
+briska: Dale recuerdos. Somos íntimas.
+
+== d-racha | La racha | racha
+-- salon
+@ {quien} briska:normal
+{quien} (grita): ¡{dias} días seguidos jugando!
+briska: Yo llevo más.
+-- salon cerca
+@ {quien} pulga
+{quien}: ¿A qué?
+pulga: Pasa y verás.
+-- salon noche
+@ briska:dormida
+* Racha actual: toda la vida.
+! Zzzzz
+-- salon
+@ {quien} briska:contenta
+{quien}: Dormir no cuenta.
+briska: Eso lo dice quien va por detrás.
+
+== zapatilla | La izquierda | libre
+-- pasillo
+@ javi briska:normal
+javi: ¿Alguien ha visto mi zapatilla?
+briska: ¿La izquierda o la derecha?
+-- pasillo cerca
+@ javi briska:sospecha
+javi: La izquierda.
+briska: Esa, no.
+-- pasillo cerca
+@ javi briska:susto
+javi: ¿Y la derecha?
+-- parque
+@ briska:contenta pulga
++ zapatilla
+briska: Necesito un abogado.
+pulga: Cobro en migas.
+
+== guia | Perra guía | libre
+-- calle
+@ briska:contenta marcos
+briska: Soy perra guía. ¡Seguidme!
+marcos: ¿Seguro que es por aquí?
+-- parque
+@ marcos naia
+* Veinte minutos después.
+naia: Por este árbol ya hemos pasado.
+marcos: Tres veces.
+-- cocina
+@ raquel briska:normal
+raquel: Briska, esto es la cocina. De casa.
+briska: Hemos llegado.
+-- cocina
+@ briska:croqueta
++ croquetas
+briska: He guiado perfectamente. Nadie preguntó adónde.
+
+== dieta | Menos croquetas | libre
+-- cocina
+@ raquel briska:normal
+raquel: Briska, a partir de hoy, menos croquetas.
+briska: De acuerdo. ¿Cuántas son menos?
+-- cocina
+@ raquel briska:susto
+raquel: Cinco.
+! ¿CINCO?
+-- cocina cerca
+@ briska:sospecha pulga
++ croquetas
+briska: Si las parto por la mitad, son diez.
+pulga: Y si las partes otra vez, veinte.
+-- cocina
+@ raquel briska:contenta
+briska: ¡Me encanta estar a dieta!
+raquel: Aquí hay algo que no cuadra.
+
+== detective | Caso cerrado | libre
+-- cocina
+@ javi briska:normal
++ cuenco
+javi: Aquí faltan croquetas.
+briska: Déjame a mí.
+-- cocina
+@ briska:detective
+briska: Que nadie se mueva. Huelo al culpable.
+-- cocina cerca
+@ pulga briska:detective
+pulga: Huele a ti.
+briska: Es muy listo. Me imita.
+-- salon
+@ javi briska:contenta
+javi: ¿Y las pruebas?
+briska: Riquísimas. Caso cerrado.
+
+== mando | Un documental | libre
+-- tele
+@ miranda elsa
+miranda: ¿Quién tiene el mando?
+elsa: Yo no.
+-- tele
+@ naia marcos
+naia: Debajo del cojín no está.
+marcos: Ni detrás del sofá.
+-- tele cerca
+@ aroa
+! ¡CLIC!
+aroa: ¡Se ha puesto sola! Un documental de pollos.
+-- tele
+@ briska:contenta pulga
+briska: Qué casualidad.
+pulga: Está sentada encima.
+
+== planetas | Vida en otros planetas | libre
+-- parque noche
+@ briska:normal pulga
+briska: ¿Tú crees que hay vida en otros planetas?
+-- parque noche cerca
+@ pulga
+pulga: Yo vivo en uno. Es negro, calentito y ronca.
+-- rayos noche
+@ briska:contenta
+! ¡RAS, RAS, RAS!
+-- parque noche
+@ briska:normal pulga
+pulga: Y tiene terremotos.
+briska: Pobres. Qué vida más dura.
+
+== nevera | El sentido del deber | libre
+-- salon
+@ raquel briska:dormida
+raquel: Chsss. Briska duerme.
+! Zzzzz
+-- salon
+@ elsa briska:dormida
+elsa (grita): ¡Briska! ¡Al parque!
+! Zzzzz
+-- cocina
+@ javi
+* En la otra punta de la casa, alguien abre la nevera. Muy despacio.
+! clic
+-- cocina
+@ javi briska:croqueta
+javi: ¡Pero si estabas dormida!
+briska: Y soñaba justo con esto.
+
+== foto | Foto de familia | libre
+-- salon
+@ aroa javi
+aroa (grita): ¡Foto de familia!
+javi: Pongo el temporizador. ¡Diez segundos!
+-- salon cerca
+@ briska:sospecha pulga
+briska: Mi lado bueno es este.
+pulga: Y el malo, el que ladra.
+-- rayos
+@ raquel briska:susto javi
+! ¡FLASH!
+-- salon
+@ raquel briska:contenta
+raquel: Solo se ve una nariz.
+briska: Enmarcadla.
+
+== lampara | Toca baño | libre
+-- salon
+@ marcos briska:normal
+marcos: Briska, hoy toca baño.
+-- salon
+@ pulga
+* Briska, hace un segundo.
+! ¡FIUUU!
+pulga: Se ha ido. Sin dejar dirección.
+-- pasillo
+@ briska:sospecha
+briska: Soy una lámpara.
+-- pasillo
+@ raquel briska:sospecha
+raquel: Esta lámpara huele a perro.
+briska: Soy una lámpara de segunda mano.
+
+== coartada | La coartada | libre
+-- salon
+@ naia marcos
+naia: Si Marcos estaba en la cocina…
+marcos: Yo no estaba en la cocina.
+-- salon cerca
+@ miranda briska:normal
+miranda: Eso diría el culpable.
+-- salon
+@ briska:susto
+! ¡OH!
+briska: ¿Qué ha pasado en la cocina?
+-- salon
+@ pulga briska:detective
+pulga: Nada. Es un pasatiempo.
+briska: Voy a contar las croquetas igualmente.

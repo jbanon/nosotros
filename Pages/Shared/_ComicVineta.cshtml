@@ -1,0 +1,40 @@
+@* Una viñeta del cómic. Modelo: la viñeta y su número (1-4). Los tamaños van en cqw (ancho de la propia viñeta): vale igual grande que en miniatura. *@
+@model (Love.Services.Comic.Vineta V, int N)
+@inject IWebHostEnvironment Env
+@{
+    var v = Model.V; var n = v.Actores.Count; var ci = System.Globalization.CultureInfo.InvariantCulture;
+    double[] xs = n switch { 1 => [50], 2 => [27, 73], _ => [18, 50, 82] };
+    // alto de cada uno, en % del ancho de la viñeta
+    double Alto(Love.Services.Comic.Actor a) => (a.Quien switch { "pulga" => 23, "briska" => 47, "javi" => 61, "raquel" => 59, "aroa" => 48, "miranda" or "elsa" => 55, _ => 58 }) * (n > 2 ? .86 : 1) * (v.Cerca ? (a.Quien is "pulga" ? 1.45 : 1.3) : 1);
+    string C(double d) => d.ToString("0.#", ci);
+    string Img(Love.Services.Comic.Actor a) => a.Quien switch
+    {
+        "briska" => $"/img/briska/comic/{a.Gesto}.webp", "pulga" => "/img/briska/comic/pulga.webp",
+        _ => $"/Juegos/Comic?handler=Figura&q={a.Quien}&v=1",
+    };
+    string Nombre(string q) => q switch { "briska" => "Briska", "pulga" => "Bripulgosa", _ => Love.Services.Marrones.Gente.FirstOrDefault(g => g.Slug == q)?.Nombre ?? q };
+    var flojo = v.Sonido != null && v.Sonido == v.Sonido.ToLowerInvariant() && !v.Sonido.Contains('!');
+    var arbol = v.Objeto?.StartsWith("arbol") == true;
+    double X(string q) => v.Actores.FindIndex(a => a.Quien == q) is var i and >= 0 ? xs[i] : 50;
+}
+<div class="cm-v cm-e-@v.Escena @(v.Noche ? "cm-noche" : "") @(v.Cerca ? "cm-cerca" : "") @(v.Actores.Any(a => a.Gesto is "susto" or "ko") ? "cm-ay" : "") @(v.Sonido != null && !flojo ? "cm-con-sonido" : "")">
+    <svg class="cm-fondo" aria-hidden="true"><use href="#cm-@v.Escena" /></svg>
+    @if (v.Cartela != null) { <p class="cm-cartela">@v.Cartela</p> }
+    <div class="cm-globos">
+        @foreach (var b in v.Globos)
+        {
+            var x = X(b.De);
+            <p class="cm-globo @b.Tipo @(x < 40 ? "izq" : x > 60 ? "der" : "cen") @(b.De == "pulga" ? "de-pulga" : "")"><span class="cm-quien">@Nombre(b.De)@(b.Tipo == "piensa" ? ", para sus adentros" : ""): </span>@b.Texto</p>
+        }
+    </div>
+    <div class="cm-actores" style="--alto:@C(v.Actores.Max(Alto))cqw">
+        @if (v.Sonido != null) { <b class="cm-sonido @(v.Sonido.Length > 13 ? "muy" : v.Sonido.Length > 9 ? "largo" : "") @(flojo ? "flojo" : "")">@v.Sonido</b> }
+        @if (arbol) { <svg class="cm-arbol" aria-hidden="true"><use href="#cm-o-@v.Objeto" /></svg> }
+        @for (var i = 0; i < n; i++)
+        {
+            var a = v.Actores[i];
+            <img class="cm-a cm-a-@a.Quien @(a.Quien is "briska" or "pulga" && xs[i] > 60 ? "espejo" : "")" src="@Img(a)" alt="@Nombre(a.Quien)" style="left:@C(xs[i])%;height:@C(Alto(a))cqw" />
+        }
+        @if (v.Objeto != null && !arbol) { <svg class="cm-objeto @(n == 1 ? "lado" : "")" aria-hidden="true"><use href="#cm-o-@v.Objeto" /></svg> }
+    </div>
+</div>

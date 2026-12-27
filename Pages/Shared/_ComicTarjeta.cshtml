@@ -1,0 +1,17 @@
+@* Tarjeta del cómic de Briska en las portadas (Para ti, la de los niños y Juegos). Con «¡nuevo!» hasta que se lee. Estilos en app.css (.cm-tarjeta). *@
+@inject Love.Services.Comic Comics
+@if (Love.Services.Comic.Puede(User) && int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var uidComic))
+{
+    var ultimoComic = (await Comics.Publicados()).LastOrDefault();
+    if (ultimoComic != null && Comics.Montar(ultimoComic) is { } pComic)
+    {
+        var nuevoComic = await Comics.Visto(uidComic) < ultimoComic.N;
+        var gestoComic = pComic.Vinetas.SelectMany(v => v.Actores).LastOrDefault(a => a.Quien == "briska")?.Gesto ?? "contenta";
+        <a class="cm-tarjeta" href="/Juegos/Comic">
+            <span class="cm-tarjeta-dib" aria-hidden="true"><img src="/img/briska/comic/@(gestoComic).webp" alt="" loading="lazy" /></span>
+            <span class="cm-tarjeta-txt"><small>El cómic de los lunes</small><b>@pComic.Titulo</b><span>@(nuevoComic ? "Cuatro viñetas recién salidas." : $"Nº {ultimoComic.N}. Y todos los anteriores.")</span></span>
+            @if (nuevoComic) { <em>¡nuevo!</em> }
+            <i aria-hidden="true">›</i>
+        </a>
+    }
+}

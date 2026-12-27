@@ -1343,3 +1343,14 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - 2026-12-29 · Juegos de la ruta (Arq): todos están hechos por Sonnet salvo el torneo final de España, que es de Fable; no hace falta preguntar por Opus.
 - 2026-12-29 · **Madagascar** (Arq): maestra Maki, lémur de cola anillada que manda en su grupo; la lección es ir juntas con la cola en alto, y el gesto de guía (solo en la despedida), volverse a mirar si la siguen y esperar. Sellos en malgache comprobados. Fuera enteros el culto a los antepasados, los tabúes y las ceremonias (el indri, solo como animal); nada de la película; el bosque que se pierde, una frase; la pobreza no es tema.
 - 2026-12-29 · **Sin personajes inventados de pueblos reales** (Arq, a raíz de Budj Bim): «No ponemos a una persona inventada de un pueblo real a hablar por él»; lo cuenta la pulga o el narrador, con lo que ese pueblo dice públicamente y citas solo reales. Vale para todas las paradas.
+
+## El cómic de Briska: «Las cosas de Briska» (Javier, 2026-12-27) — `/Juegos/Comic`
+- **Cuatro viñetas cada lunes** desde el 28-12-2026, con archivo de todos los números. Tarjeta en las portadas (Para ti y la de los niños) y en
+  Juegos; no en Gastos. Los invitados no lo ven (salen las caricaturas de la familia).
+- **Lo elige el servidor** (`Services/Comic.cs`): si hay guion de fecha (Nochevieja, Reyes, San Valentín…), ese; si no, dos semanas con algo que pasó
+  de verdad en la app la semana anterior (récord, Briska nueva, racha) y una suelta. No repite guion hasta gastar los demás, y protagoniza
+  quien lleve más tiempo sin salir. El número guarda sus datos: el archivo no cambia aunque luego caiga el récord.
+- **Guiones** en `Seed/comic/guiones.txt` (31; el formato, en la cabecera). La broma siempre a costa de Briska, nunca de quien sale: ni marcas malas ni
+  comparaciones. Frases con {quien} sin género. Las Briskas del dado no se enseñan disfrazadas (son sorpresa). Tras tocarlos: `node tools/comic/revisa.js`.
+- **Admin → El cómic de Briska**: Javi ve todos los guiones con datos de ejemplo y puede cambiar el de la semana.
+- Caricaturas recortadas en `Seed/comic/img` (solo con sesión, nunca en wwwroot). Escenarios en SVG propios, con versión de noche y de modo oscuro.

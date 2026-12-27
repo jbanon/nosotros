@@ -72,6 +72,7 @@ builder.Services.AddScoped<Besitos>();
 builder.Services.AddScoped<Squishy>();
 builder.Services.AddScoped<Briskabola>();
 builder.Services.AddScoped<MundoBriska>();
+builder.Services.AddScoped<Comic>();
 builder.Services.AddScoped<CroquetasChina>();
 builder.Services.AddScoped<PuzzlesMundo>();
 builder.Services.AddScoped<CruzaJapon>();
@@ -133,6 +134,7 @@ builder.Services.AddHostedService<FrancesProgramador>();
 builder.Services.AddHostedService<EfemeridesProgramador>();
 builder.Services.AddHostedService<ArteProgramador>();
 builder.Services.AddHostedService<ResumenProgramador>();
+builder.Services.AddHostedService<ComicProgramador>();
 builder.Services.AddHostedService<NinasProgramador>();
 builder.Services.AddAntiforgery(o => o.HeaderName = "RequestVerificationToken");
 

@@ -1,0 +1,62 @@
+@page
+@model Love.Pages.Juegos.ComicModel
+@{
+    var p = Model.P!; var i = Model.Archivo.FindIndex(x => x.N.N == p.N); var prueba = Model.Guion != null;
+    ViewData["Title"] = "Las cosas de Briska";
+    var es = System.Globalization.CultureInfo.GetCultureInfo("es-ES");
+    string Fecha(DateOnly d) => d.ToString(d.Year == Reloj.Hoy.Year ? "d 'de' MMMM" : "d 'de' MMMM 'de' yyyy", es);
+}
+@section Head {
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/comic.css" asp-append-version="true" />
+}
+<div class="cm">
+    <partial name="_ComicDibujos" />
+    <header class="cm-cab">
+        <a class="cm-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div>
+            <p class="cm-serie">Las cosas de Briska</p>
+            <h1>@p.Titulo</h1>
+            <p class="cm-num">@(prueba ? $"Vista previa · {Model.Guion}" : $"Nº {p.N} · lunes, {Fecha(p.Lunes)}")</p>
+        </div>
+    </header>
+
+    <div class="cm-tira">
+        @for (var k = 0; k < p.Vinetas.Count; k++) { <partial name="_ComicVineta" model="(p.Vinetas[k], k + 1)" /> }
+    </div>
+    <p class="cm-fin">Fin. @(prueba || p.N == Model.Ultimo ? "El próximo, el lunes." : "")</p>
+
+    @if (!prueba && Model.Archivo.Count > 1)
+    {
+        <nav class="cm-pasa" aria-label="Otros números">
+            @if (i > 0) { <a href="/Juegos/Comic?n=@(Model.Archivo[i - 1].N.N)" rel="prev"><span aria-hidden="true">‹</span><span><small>Anterior</small>@Model.Archivo[i - 1].P.Titulo</span></a> } else { <span></span> }
+            @if (i < Model.Archivo.Count - 1) { <a class="sig" href="/Juegos/Comic?n=@(Model.Archivo[i + 1].N.N)" rel="next"><span><small>Siguiente</small>@Model.Archivo[i + 1].P.Titulo</span><span aria-hidden="true">›</span></a> }
+        </nav>
+        <h2 class="cm-h2">Todos los números</h2>
+        <ol class="cm-archivo">
+            @foreach (var (num, pag) in Enumerable.Reverse(Model.Archivo))
+            {
+                <li class="@(num.N == p.N ? "este" : "")"><a href="/Juegos/Comic?n=@num.N" aria-current="@(num.N == p.N ? "page" : null)">
+                    <span class="cm-mini" aria-hidden="true"><partial name="_ComicVineta" model="(pag.Vinetas[^1] with { Globos = [], Cartela = null, Sonido = null }, 4)" /></span>
+                    <b>@pag.Titulo</b><small>Nº @num.N · @Fecha(pag.Lunes)</small></a></li>
+            }
+        </ol>
+    }
+
+    @if (User.EsAdmin())
+    {
+        <details class="cm-admin" open="@prueba">
+            <summary>Todos los guiones <span>(solo tú)</span></summary>
+            <p>Cada lunes se elige uno solo: el de la fecha, si toca, o uno que cuente lo de la semana. Aquí los ves con datos de ejemplo y puedes cambiar el de esta semana.</p>
+            @foreach (var (tipo, rotulo) in new[] { ("fecha", "De fecha"), ("record", "Cuando hay un récord"), ("briska", "Cuando sale una Briska"), ("racha", "Cuando hay racha"), ("libre", "Sueltos") })
+            {
+                <h3>@rotulo</h3>
+                <p class="cm-chips">@foreach (var g in Model.Guiones.Where(g => g.Tipo == tipo)) { <a class="@(g.Id == Model.Guion ? "este" : "")" href="/Juegos/Comic?guion=@g.Id">@g.Titulo</a> }</p>
+            }
+            @if (prueba && Reloj.Lunes(Reloj.Hoy) >= Comic.Estreno)
+            {
+                <form method="post" asp-page-handler="Poner"><input type="hidden" name="guion" value="@Model.Guion" /><button class="cm-boton">Poner este esta semana</button></form>
+            }
+        </details>
+    }
+</div>

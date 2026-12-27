@@ -1,0 +1,12 @@
+// Hornea los gestos de Briska (poses.js) y la pulga con contorno blanco de pegatina en wwwroot/img/briska/comic/. Uso: PW=… node tools/comic/hornea.js [gesto…]
+const { chromium } = require(process.env.PW), fs = require('fs'), R = require('path').resolve(__dirname, '../..') + '/', D = R + 'wwwroot/img/briska/comic/', H = __dirname + '/.hornea.html';
+fs.writeFileSync(H, `<base href="file://${R}wwwroot/img/briska/"><script src="file://${R}tools/briskas/taller.js"></script><script src="file://${R}tools/comic/poses.js"></script>`);
+(async () => { const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }), p = await b.newPage(); p.on('pageerror', e => console.log(e.message)); p.on('console', m => console.log(m.text()));
+  await p.goto('file://' + H); const L = process.argv[2] ? process.argv.slice(2) : ['pulga', ...await p.evaluate(() => Object.keys(BRISKAS).filter(k => k.startsWith('c-')).map(k => k.slice(2)))];
+  for (const k of L) { const u = await p.evaluate(async k => { window.B = 'c-' + k; const im = new Image(); im.src = k === 'pulga' ? 'premios/bripulgosa.webp' : await window.salida(); await im.decode();
+      // recorte al dibujo y contorno blanco de pegatina, como las caricaturas
+      const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0); const a = g.getImageData(0, 0, c.width, c.height).data; let x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0; for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (a[(y * c.width + x) * 4 + 3] > 40) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+      const w = x1 - x0 + 1, h = y1 - y0 + 1, m = 6, o = document.createElement('canvas'); o.width = w + 2 * m; o.height = h + 2 * m; const bl = document.createElement('canvas'); bl.width = o.width; bl.height = o.height; const kb = bl.getContext('2d'); kb.drawImage(c, x0, y0, w, h, m, m, w, h); kb.globalCompositeOperation = 'source-in'; kb.fillStyle = '#fffdf6'; kb.fillRect(0, 0, 9999, 9999);
+      const k2 = o.getContext('2d'); for (let i = 0; i < 28; i++) k2.drawImage(bl, 4.5 * Math.cos(i * Math.PI / 14), 4.5 * Math.sin(i * Math.PI / 14)); k2.drawImage(c, x0, y0, w, h, m, m, w, h); return o.toDataURL('image/webp', .92); }, k);
+    fs.writeFileSync(D + k + '.webp', Buffer.from(u.split(',')[1], 'base64')); }
+  fs.unlinkSync(H); console.log(L.join(' ')); await b.close(); })();

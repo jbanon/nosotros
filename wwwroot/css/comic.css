@@ -1,0 +1,107 @@
+/* «Las cosas de Briska»: el cómic de los lunes. Tinta, trama de puntos y pegatinas. Página: .cm; viñeta: .cm-v (medidas en cqw: vale en grande y en
+   miniatura). Los escenarios (Pages/Shared/_ComicDibujos.cshtml) toman los colores de las variables --e-…; .cm-noche y el modo oscuro las cambian. */
+.cm, .cm-tarjeta { --tinta: #221a2c; --papel: #fffaf0; --globo: #fffdf7; --globo-t: #221a2c; --rojo: #d6312b; --amarillo: #ffd23f; --marco: #221a2c; --suave: #675b72; }
+.cm { --e-tinta: #2a2035; --e-trama: #ffffff30;
+  --e-pared: #f7c98b; --e-pared2: #9fd6cf; --e-pared3: #f3b5a5; --e-suelo: #c98b56; --e-veta: #a56c3c; --e-blanco: #fff8ea; --e-cielo: #a9defa; --e-astro: #ffe16b; --e-nube: #fff;
+  --e-planta: #7dbb57; --e-planta2: #a4d07b; --e-hoja: #4f9a4a; --e-cortina: #e8604c; --e-madera: #a9693d; --e-agua: #5aa9d6; --e-acento: #e8604c; --e-acento2: #8fb7e8; --e-luz: #ffe9a3;
+  --e-sofa: #4f8f9c; --e-sofa2: #62a5b2; --e-alfombra: #e9804f; --e-azulejo: #e9f6f2; --e-junta: #7fb5ae; --e-baldosa: #f2e3c6; --e-mueble: #f0a35b; --e-metal: #c7ccd6; --e-nevera: #f4f1ea;
+  --e-puerta: #8d5534; --e-tejado: #b2503a; --e-camino: #ecd6a6; --e-acera: #d9d2c8; --e-asfalto: #8b8794; --e-ventana: #cfeafc; --e-negro: #2a2433; --e-pantalla: #8ed3f5; --e-brillo: #ffffffb0; --e-rayo: #ff9d3c;
+  color: var(--tinta); font-family: Fredoka, Nunito, system-ui, sans-serif; font-size: 17px; line-height: 1.35; max-width: 460px; margin: 0 auto; padding-bottom: 24px; }
+.cm *, .cm-tarjeta * { box-sizing: border-box; }
+body:has(.cm) { background: #ffe9b8 radial-gradient(#f3cf86 1.4px, transparent 1.5px) 0 0 / 13px 13px; }
+.cm-simbolos { position: absolute; }
+.cm a { color: inherit; }
+
+/* cabecera */
+.cm-cab { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 16px; }
+.cm-volver { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding-bottom: 4px; border: 2.5px solid var(--marco); border-radius: 50%; background: var(--papel); font-size: 26px; line-height: 1; text-decoration: none; }
+.cm-cab p { margin: 0; }
+.cm-serie { display: inline-block; padding: 1px 9px 2px; background: var(--rojo); color: #fff; font-weight: 600; font-size: .92rem; transform: rotate(-1.5deg); }
+.cm h1 { margin: 5px 0 2px; font: 400 2.5rem/1 Bangers, Fredoka, sans-serif; letter-spacing: .02em; color: var(--tinta); text-wrap: balance; }
+.cm-num { color: var(--suave); font-size: .95rem; font-weight: 500; }
+
+/* tira */
+.cm-tira { display: grid; gap: 12px; }
+.cm-v { container-type: inline-size; position: relative; display: flex; flex-direction: column; overflow: hidden; aspect-ratio: 1; border: 3px solid var(--marco); border-radius: 5px; background: var(--e-pared); isolation: isolate; }
+.cm-fondo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.cm-cerca .cm-fondo { transform: scale(1.45); transform-origin: 50% 62%; }
+/* trazos y colores de los dibujos (dentro de <use> no se ve lo de fuera del símbolo: los selectores parten de .cm-t) */
+.cm-t { stroke: var(--e-tinta); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+.cm-o { stroke: #2a2035; stroke-width: 3.4; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+.cm-t.s, .cm-t .s { stroke: none; } .cm-t .nada { fill: none; } .cm-t .gordo { stroke-width: 5; } .cm-t .fino { stroke-width: 1.8; }
+.cm-t .pared { fill: var(--e-pared); } .cm-t .pared2 { fill: var(--e-pared2); } .cm-t .pared3 { fill: var(--e-pared3); } .cm-t .suelo { fill: var(--e-suelo); }
+.cm-t .veta { stroke: var(--e-veta); stroke-width: 2; } .cm-t .blanco { fill: var(--e-blanco); } .cm-t .cielo { fill: var(--e-cielo); } .cm-t .astro { fill: var(--e-astro); } .cm-t .nube { fill: var(--e-nube); }
+.cm-t .planta { fill: var(--e-planta); } .cm-t .planta2 { fill: var(--e-planta2); } .cm-t .hoja { fill: var(--e-hoja); } .cm-t .cortina { fill: var(--e-cortina); } .cm-t .madera { fill: var(--e-madera); }
+.cm-t .agua { fill: var(--e-agua); } .cm-t .acento { fill: var(--e-acento); } .cm-t .acento2 { fill: var(--e-acento2); } .cm-t .luz { fill: var(--e-luz); } .cm-t .sofa { fill: var(--e-sofa); } .cm-t .sofa2 { fill: var(--e-sofa2); }
+.cm-t .alfombra { fill: var(--e-alfombra); } .cm-t .azulejo { fill: var(--e-azulejo); } .cm-t .junta { stroke: var(--e-junta); stroke-width: 2; } .cm-t .baldosa { fill: var(--e-baldosa); } .cm-t .mueble { fill: var(--e-mueble); }
+.cm-t .metal { fill: var(--e-metal); } .cm-t .nevera { fill: var(--e-nevera); } .cm-t .puerta { fill: var(--e-puerta); } .cm-t .tejado { fill: var(--e-tejado); } .cm-t .camino { fill: var(--e-camino); }
+.cm-t .acera { fill: var(--e-acera); } .cm-t .asfalto { fill: var(--e-asfalto); } .cm-t .raya { stroke: var(--e-blanco); stroke-width: 6; } .cm-t .ventana, .cm-t .ventana2 { fill: var(--e-ventana); }
+.cm-t .negro { fill: var(--e-negro); } .cm-t .pantalla { fill: var(--e-pantalla); } .cm-t .brillo { stroke: var(--e-brillo); stroke-width: 6; } .cm-t .humo { stroke: var(--e-brillo); } .cm-t .rayo { fill: var(--e-rayo); }
+
+/* textos */
+.cm-cartela { align-self: flex-start; max-width: 86%; margin: 0; padding: 1.4cqw 3cqw 1.7cqw; background: var(--amarillo); color: #221a2c; border: solid var(--marco); border-width: 0 3px 3px 0; border-bottom-right-radius: 5px; font-size: max(4.3cqw, 15px); font-weight: 500; line-height: 1.25; }
+.cm-globos { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 3.4cqw; padding: 3.2cqw 3.2cqw 0; }
+.cm-globo { position: relative; width: fit-content; max-width: 82%; margin: 0; padding: 1.9cqw 3.6cqw 2.2cqw; background: var(--globo); color: var(--globo-t); border: 2.6px solid var(--e-tinta); border-radius: 5.4cqw; font-size: max(4.75cqw, 15px); font-weight: 500; line-height: 1.22; text-wrap: pretty; }
+.cm-globo.cen { align-self: center; } .cm-globo.der { align-self: flex-end; }
+/* pico: un cuadradito girado, con el borde solo por fuera */
+.cm-globo::after { content: ""; position: absolute; bottom: calc(-2cqw - 1.5px); left: 50%; width: 3.6cqw; height: 3.6cqw; background: inherit; border: solid var(--e-tinta); border-width: 0 2.6px 2.6px 0; transform: rotate(45deg) skew(14deg, 14deg); }
+.cm-globo.izq::after { left: clamp(20%, 15cqw, 70%); } .cm-globo.der::after { left: auto; right: clamp(20%, 15cqw, 70%); }
+.cm-globo.grita { font-family: Bangers, Fredoka, sans-serif; font-weight: 400; font-size: max(6.1cqw, 18px); letter-spacing: .025em; line-height: 1.08; border-width: 3.4px; border-radius: 3cqw; padding: 2.2cqw 4cqw; }
+.cm-globo.piensa { border-radius: 9cqw; font-style: italic; padding-inline: 5cqw; }
+.cm-globo.piensa::after { width: 2.8cqw; height: 2.8cqw; bottom: -3.4cqw; border: 2.4px solid var(--e-tinta); border-radius: 50%; transform: none; }
+.cm-globo.de-pulga:not(.grita) { font-size: max(4.4cqw, 15px); }
+.cm-quien { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* actores: apoyados abajo; el hueco reservado evita que un bocadillo largo los tape */
+.cm-actores { position: relative; flex: 1 0 auto; min-height: calc(var(--alto) + 6cqw); }
+.cm-a { position: absolute; bottom: 3cqw; width: auto; max-width: none; transform: translateX(-50%); }
+.cm-a.espejo { transform: translateX(-50%) scaleX(-1); }
+.cm-a-pulga { bottom: 2cqw; } .cm-a-aroa { bottom: -1.5cqw; }
+.cm-cerca .cm-actores { min-height: calc(var(--alto) - 8cqw); } .cm-cerca .cm-a { bottom: -14cqw; } .cm-cerca .cm-a-pulga { bottom: 2cqw; } .cm-cerca .cm-a-aroa { bottom: -8cqw; }
+.cm-objeto { position: absolute; left: 50%; bottom: 1.6cqw; width: 25cqw; height: 18.75cqw; transform: translateX(-50%); filter: drop-shadow(0 0 0 #fffdf6) drop-shadow(1px 0 0 #fffdf6) drop-shadow(-1px 0 0 #fffdf6) drop-shadow(0 -1px 0 #fffdf6); }
+.cm-objeto.lado { left: 81%; width: 30cqw; height: 22.5cqw; }
+.cm-con-sonido .cm-actores { min-height: calc(var(--alto) + 17cqw); } .cm-cerca.cm-con-sonido .cm-actores { min-height: calc(var(--alto) + 4cqw); }
+.cm-arbol { position: absolute; left: 50%; bottom: 8cqw; width: 45cqw; height: 58cqw; transform: translateX(-50%); }
+.cm-sonido { position: absolute; z-index: 2; left: 50%; top: 4cqw; transform: translateX(-50%) rotate(-5deg); white-space: nowrap; font: 400 14cqw/1 Bangers, Fredoka, sans-serif; letter-spacing: .02em; color: var(--amarillo); -webkit-text-stroke: 1.9cqw #221a2c; paint-order: stroke fill; }
+.cm-sonido.largo { font-size: 11.5cqw; } .cm-sonido.muy { font-size: 9cqw; } .cm-sonido.flojo { font-size: 8cqw; left: 84%; color: #fff; }
+.cm-e-rayos .cm-sonido { color: #fff; } .cm-e-rayos .cm-actores { min-height: calc(var(--alto) + 18cqw); }
+
+.cm-e-rayos.cm-ay { --e-luz: #ffd8c2; --e-rayo: #f0705c; }
+
+/* de noche */
+.cm-noche { --e-trama: #ffffff14; --e-pared: #5b4a86; --e-pared2: #3c5f80; --e-pared3: #6a4a7c; --e-suelo: #5a4166; --e-veta: #46305a; --e-blanco: #b9b1dc; --e-cielo: #1d2350; --e-astro: #fff3c4; --e-nube: #5a62a0;
+  --e-planta: #2f5b56; --e-planta2: #3d6f66; --e-hoja: #2b6157; --e-cortina: #8a3a62; --e-madera: #5e3f5e; --e-agua: #3f66a5; --e-acento: #c1506a; --e-acento2: #4a5796; --e-luz: #ffe08a;
+  --e-sofa: #3a4f86; --e-sofa2: #4a619c; --e-alfombra: #7a3f6e; --e-azulejo: #6f8fae; --e-junta: #3d5878; --e-baldosa: #6d6494; --e-mueble: #6e5088; --e-metal: #8b90b4; --e-nevera: #a9a8cf;
+  --e-puerta: #4d3458; --e-tejado: #5e3558; --e-camino: #6f6796; --e-acera: #6c6690; --e-asfalto: #3a3558; --e-ventana: #ffd977; --e-negro: #1a1526; --e-pantalla: #7fc6f2; --e-brillo: #ffffff60; --e-rayo: #6a55c9; --e-tinta: #1a1428; }
+.cm-noche.cm-e-rayos { --e-luz: #4a3a9c; }
+
+/* pie, archivo y guiones */
+.cm-fin { margin: 12px 2px 20px; text-align: right; font: 400 1.25rem/1.2 Bangers, Fredoka, sans-serif; letter-spacing: .03em; }
+.cm-pasa { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cm-pasa a { display: flex; align-items: center; gap: 8px; min-height: 58px; padding: 8px 12px; background: var(--papel); border: 2.5px solid var(--marco); border-radius: 5px; font-weight: 600; line-height: 1.15; text-decoration: none; }
+.cm-pasa a > span:not([aria-hidden]) { flex: 1; min-width: 0; } .cm-pasa .sig { text-align: right; } .cm-pasa small { display: block; font-weight: 500; font-size: .85rem; color: var(--suave); } .cm-pasa [aria-hidden] { font-size: 1.7rem; line-height: 1; }
+.cm-h2 { margin: 28px 0 10px; font: 400 1.7rem/1 Bangers, Fredoka, sans-serif; letter-spacing: .02em; color: var(--tinta); }
+.cm-archivo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+.cm-archivo a { display: block; text-decoration: none; } .cm-archivo b { display: block; margin-top: 6px; font-weight: 600; line-height: 1.15; } .cm-archivo small { color: var(--suave); font-size: .85rem; }
+.cm-mini { display: block; } .cm-archivo .este .cm-v { outline: 4px solid var(--rojo); outline-offset: 1px; }
+.cm-admin { margin-top: 30px; padding: 12px 14px; background: var(--papel); border: 2.5px dashed var(--marco); border-radius: 5px; font-size: .95rem; }
+.cm-admin summary { cursor: pointer; font-weight: 600; min-height: 28px; } .cm-admin summary span, .cm-admin p { color: var(--suave); } .cm-admin h3 { margin: 14px 0 4px; font-size: 1rem; font-weight: 600; color: var(--tinta); }
+.cm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; } .cm-chips a { padding: 7px 11px; border: 1.8px solid var(--marco); border-radius: 5px; text-decoration: none; color: var(--tinta); } .cm-chips .este { background: var(--amarillo); color: #221a2c; }
+.cm-boton { width: 100%; min-height: 50px; margin-top: 16px; border: 2.5px solid var(--marco); border-radius: 5px; background: var(--rojo); color: #fff; font: 600 1.05rem Fredoka, Nunito, sans-serif; cursor: pointer; }
+.cm a:focus-visible, .cm button:focus-visible, .cm summary:focus-visible { outline: 3px solid var(--rojo); outline-offset: 3px; }
+
+@media (min-width: 760px) { .cm { max-width: 860px; } .cm-tira { grid-template-columns: 1fr 1fr; } .cm-archivo { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* modo oscuro: la misma tira, impresa en papel de noche. Los escenarios de día bajan de luz; los de noche ya lo son */
+@media (prefers-color-scheme: dark) {
+  body:has(.cm) { background: #1b1526 radial-gradient(#2c233d 1.4px, transparent 1.5px) 0 0 / 13px 13px; color-scheme: dark; }
+  .cm { --tinta: #f6ecd9; --papel: #2a2139; --globo: #f3e9d6; --marco: #0c0814; --suave: #b9abc9; --amarillo: #f0c23c; --rojo: #cf3a33;
+    --e-trama: #ffffff1c; --e-pared: #c08d58; --e-pared2: #5f9c98; --e-pared3: #b57a70; --e-suelo: #8a5b3a; --e-veta: #6d4427; --e-blanco: #ddd0b8; --e-cielo: #6ba6cc; --e-astro: #f1cd55; --e-nube: #d3dfe8;
+    --e-planta: #568a42; --e-planta2: #76a05a; --e-hoja: #376f38; --e-cortina: #b1463a; --e-madera: #7c4b2d; --e-agua: #3f7ea6; --e-acento: #c04b3b; --e-acento2: #6386b8; --e-luz: #f0d184;
+    --e-sofa: #386974; --e-sofa2: #477e8a; --e-alfombra: #b15d38; --e-azulejo: #b5cfc9; --e-junta: #5c8d87; --e-baldosa: #bba986; --e-mueble: #b87840; --e-metal: #969cab; --e-nevera: #cdc8bd;
+    --e-puerta: #663a22; --e-tejado: #853a2a; --e-camino: #b8a274; --e-acera: #a39c92; --e-asfalto: #5d5968; --e-ventana: #94b9d1; --e-pantalla: #62a9cf; --e-rayo: #d97a22; --e-tinta: #150f1f; }
+  .cm-e-rayos.cm-ay { --e-luz: #e0ae98; --e-rayo: #bf4a3c; }
+  .cm-pasa a, .cm-admin, .cm-volver, .cm-chips a { border-color: #6b5a86; } .cm-v { box-shadow: 0 0 0 1px #4c3f63; }
+  .cm-archivo .este .cm-v { outline-color: var(--amarillo); }
+  .cm a:focus-visible, .cm button:focus-visible, .cm summary:focus-visible { outline-color: var(--amarillo); }
+}
