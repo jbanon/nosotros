@@ -29,7 +29,11 @@
         <svg class="mu-shi" aria-hidden="true"><use href="#mu-shi" /></svg>
         <div class="mu-bocadillo">
             <p class="mu-quien">El maestro Shi <span>león guardián · 600 años sin moverse</span></p>
-            @if (Model.Llegada)
+            @if (Model.Sellado)
+            {
+                <p>«Cinco de cinco. He visto pasar veinticuatro emperadores y a ninguno le di el sello. A ti, sí. No se lo cuentes a nadie: tengo una reputación.»</p>
+            }
+            else if (Model.Llegada)
             {
                 <p>«Cinco pruebas, cachorra. Sin prisa: yo de aquí no me muevo. Y deja ya lo de la croqueta al vapor.»</p>
             }
@@ -39,6 +43,29 @@
             }
         </div>
     </section>
+
+    @if (Model.Sellado)
+    {
+        var emp = Model.Briskas7.First(x => x.B.Id == "emperatriz");
+        <section class="mu-sellado @(Model.RecienSellado ? "recien" : "")" aria-label="El sello de China">
+            <span class="mu-sellazo" lang="zh" aria-hidden="true">中国</span>
+            <div>
+                <p class="mu-ante">@(Model.RecienSellado ? "¡Toc! Sello estampado" : "Pasaporte sellado")</p>
+                <h2>China, superada</h2>
+                <p>Reflejos, paciencia, olfato, oído y memoria. Briska ya es guía de China, y ha llegado la <b>@emp.B.Nombre</b>.</p>
+            </div>
+            @if (emp.Img != null) { <img src="@emp.Img" alt="@emp.B.Nombre" loading="lazy" /> }
+        </section>
+        <a class="mu-rollo mu-diario @(Model.DespedidaLeida ? "" : "toca")" href="/Mundo/Leer/@Love.Services.MundoBriska.ChinaDespedida">
+            <img src="/img/briska/premios/bripulgosa.webp" alt="" width="64" height="72" loading="lazy" />
+            <span class="mu-rollo-txt">
+                <small>El diario de Bripulgosa · último día</small>
+                <b>De cómo nos sellaron el pasaporte</b>
+                <span>@(Model.DespedidaLeida ? "Leído. El maestro sigue negándolo todo." : "Lo que pasó cuando el maestro sacó el sello. Cuatro minutos.")</span>
+            </span>
+            <span class="mu-sello @(Model.DespedidaLeida ? "" : "hueco")" lang="zh" aria-hidden="true">到</span>
+        </a>
+    }
 
     <a class="mu-rollo mu-diario @(Model.Llegada ? "" : "toca")" href="/Mundo/Leer/@Love.Services.MundoBriska.ChinaLlegada">
         <img src="/img/briska/premios/bripulgosa.webp" alt="" width="64" height="72" loading="lazy" />
@@ -86,7 +113,7 @@
     </ol>
 
     <h2 class="mu-seccion"><span>Las siete Briskas de China</span></h2>
-    <p class="mu-entrada">Siete disfraces que Briska jura que le quedan «naturales». Cada uno se gana con una prueba; de momento, solo se dejan ver de lejos.</p>
+    <p class="mu-entrada">Siete disfraces que Briska jura que le quedan «naturales». Cada uno se gana con una prueba; las que faltan solo se dejan ver de lejos.</p>
     <ul class="mu-briskas">
         @foreach (var (b, img, mia) in Model.Briskas7)
         {
@@ -115,7 +142,7 @@
 
     <footer class="mu-pie">
         <svg class="mu-nube" aria-hidden="true"><use href="#mu-nube" /></svg>
-        <p>El sello de China se estampa en el pasaporte cuando Briska supere las cinco pruebas.</p>
+        <p>@(Model.Sellado ? "El sello de China ya está en el pasaporte. El siguiente destino lo anunciará la Hermandad." : "El sello de China se estampa en el pasaporte cuando Briska supere las cinco pruebas.")</p>
         <a href="/Mundo">Ver el pasaporte</a>
     </footer>
 </div>

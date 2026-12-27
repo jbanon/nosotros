@@ -6,10 +6,14 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace Love.Pages.Mundo;
 
 /// <summary>Portada de China, primera parada de «Briska por el mundo»: el maestro Shi, el diario y los apartados del país.</summary>
-public class ChinaModel(MundoBriska mundo, Briskas briskas, IWebHostEnvironment env) : PageModel
+public class ChinaModel(MundoBriska mundo, Briskas briskas, Marcas marcas, IWebHostEnvironment env) : PageModel
 {
     public HashSet<string> Hecho { get; private set; } = [];
     public bool Llegada => Hecho.Contains(MundoBriska.ChinaLlegada);
+    public bool Sellado => Hecho.Contains(MundoBriska.ChinaSello);
+    public bool DespedidaLeida => Hecho.Contains(MundoBriska.ChinaDespedida);
+    /// <summary>Acaba de superar la quinta prueba: es la visita en la que se estampa el sello.</summary>
+    public bool RecienSellado { get; private set; }
     /// <summary>Las siete Briskas de China: su dibujo y si ya la tiene.</summary>
     public List<(Briskas.Briska B, string? Img, bool Mia)> Briskas7 { get; private set; } = [];
 
@@ -18,6 +22,13 @@ public class ChinaModel(MundoBriska mundo, Briskas briskas, IWebHostEnvironment 
         var yo = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         await mundo.Marcar(yo, MundoBriska.Visto);
         Hecho = await mundo.Hecho(yo);
+        // Las cinco pruebas: se estampa el sello (una vez) y llega la Briska Emperatriz
+        if (MundoBriska.CincoPruebas(Hecho) && await mundo.Marcar(yo, MundoBriska.ChinaSello))
+        {
+            Hecho.Add(MundoBriska.ChinaSello);
+            RecienSellado = true;
+            if (await briskas.Desbloquear(yo, "emperatriz")) await marcas.Anunciar(yo, "briska:emperatriz", 0);
+        }
         var mias = await briskas.Desbloqueadas(yo);
         Briskas7 = Briskas.China.Select(b => (b, briskas.Imagen(b), mias.Contains(b.Id))).ToList();
     }

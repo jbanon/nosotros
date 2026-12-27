@@ -10,6 +10,7 @@ public class IndexModel(MundoBriska mundo) : PageModel
     public HashSet<string> Hecho { get; private set; } = [];
     public bool CartaLeida => Hecho.Contains(MundoBriska.Carta);
     public bool EnChina => Hecho.Contains(MundoBriska.ChinaLlegada);
+    public bool ChinaSellada => Hecho.Contains(MundoBriska.ChinaSello);
 
     public async Task OnGetAsync()
     {

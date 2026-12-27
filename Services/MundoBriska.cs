@@ -25,6 +25,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     [
         new(Carta, "carta.md", "carta", "La carta de la Hermandad", "Llegó con lacre, con membrete y con un mordisco", "信", "Acepto la misión", "/Mundo"),
         new(ChinaLlegada, "china/llegada.md", "diario", "De cómo llegamos a China sin billete", "Diario de Bripulgosa · China, día 1", "到", "Hemos llegado", "/Mundo/China"),
+        new(ChinaDespedida, "china/sello.md", "diario", "De cómo nos sellaron el pasaporte", "Diario de Bripulgosa · China, último día", "中国", "Sellado", "/Mundo"),
         // Los cuentos del maestro Shi (la prueba del oído): los cuenta él, los apunta Bripulgosa y Briska interrumpe
         Cuento("nian", "El monstruo de la última noche", "Por qué el Año Nuevo es rojo y hace tanto ruido"),
         Cuento("carrera", "La gran carrera", "Doce animales, un río y un perro que se entretuvo"),
@@ -51,6 +52,9 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     public static (string Marca, string Premio)? Tanda(string tipo) => tipo switch { "cuento" => (ChinaCuentos, "panda"), "historia" => (ChinaHistoria, "reymono"), _ => null };
 
     public const string ChinaCuentos = "china-cuentos";
+    /// <summary>Las cinco pruebas superadas: sello de China en el pasaporte (y la Briska Emperatriz). La despedida solo se lee con el sello.</summary>
+    public const string ChinaSello = "china-sello", ChinaDespedida = "china-despedida";
+    public static bool CincoPruebas(HashSet<string> hecho) => China.Where(a => a.Prueba != null).All(a => hecho.Contains("china-" + a.Id));
     static Lectura Cuento(string id, string titulo, string sobre) => new("china-cuento-" + id, $"china/cuentos/{id}.md", "cuento", titulo, sobre, "书", "Lo he escuchado", "/Mundo/Cuentos");
     public static IEnumerable<Lectura> Cuentos => Lecturas.Where(l => l.Tipo == "cuento");
 

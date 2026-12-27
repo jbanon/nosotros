@@ -75,9 +75,9 @@
             <div><dt>Equipaje</dt><dd>Una pulga que no consta</dd></div>
         </dl>
         <ul class="mu-sellos">
-            <li class="en-curso"><span lang="zh">中国</span><small>China<br />@(Model.EnChina ? "en ello" : "por empezar")</small></li>
+            <li class="@(Model.ChinaSellada ? "sellado" : "en-curso")"><span lang="zh">中国</span><small>China<br />@(Model.ChinaSellada ? "superada" : Model.EnChina ? "en ello" : "por empezar")</small></li>
             @for (var i = 0; i < 5; i++) { <li class="vacio"><span>?</span><small>destino<br />secreto</small></li> }
         </ul>
-        <p class="mu-pas-nota">Cada país, un sello. El siguiente destino lo anuncia la Hermandad cuando China esté sellada.</p>
+        <p class="mu-pas-nota">@(Model.ChinaSellada ? "Primer sello. La Hermandad está deliberando el siguiente destino: se ha oído la palabra «empanadilla» y a alguien roncar." : "Cada país, un sello. El siguiente destino lo anuncia la Hermandad cuando China esté sellada.")</p>
     </section>
 </div>

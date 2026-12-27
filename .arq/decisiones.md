@@ -1189,6 +1189,10 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Gastos NO lleva la tarjeta (Javier, 2026-12-27: «la parte de Briska es en la portada y en los juegos»).
 - Las Briskas de China están en `Briskas.China` (no salen con el dado), con sala propia en el Salón («Por el mundo · China») y en la portada
   de China, en silueta hasta ganarlas. Cuentan en el total del Salón. Se dan con `Briskas.Desbloquear` al superar cada prueba.
+- **Sello de China**. Con las cinco pruebas superadas (`MundoBriska.CincoPruebas`), la siguiente visita a `/Mundo/China` apunta
+  `china-sello` (una sola vez, con el sello cayendo), da la Briska Emperatriz y abre «De cómo nos sellaron el pasaporte»
+  (`china/sello.md`, lectura `china-despedida`, que sin sello redirige a China). El pasaporte de `/Mundo` enseña el sello estampado.
+  Vale también para quien ya tuviera las cinco hechas. El siguiente país no se anuncia: lo decide Javier.
 - **La música del patio** (`/Mundo/Musica`). Seis grabaciones de Wikimedia Commons con CC BY-SA (tres de Zhang Peijian, tres de
   guqin de Charlie Huang), en `Seed/mundo/china/musica/*.m4a`, servidas con sesión y con rangos; catálogo en `musica.json`. Suena
   **solo en su página** y solo cuando se le da (un `<audio>`, al acabar una sigue la siguiente): no hay música de fondo en la portada

@@ -497,3 +497,17 @@ body.cq-jugando { overflow: hidden; }
 .ms-pulga img { flex: none; width: 30px; height: auto; }
 .ms-credito { margin: 0; font-size: .7rem; line-height: 1.35; color: var(--mu-suave); }
 .ms-credito a { color: inherit; }
+
+/* ---------- El sello de China (cinco pruebas superadas) ---------- */
+.mu-sellos .sellado { border: 3px double var(--mu-rojo); color: var(--mu-rojo); background: color-mix(in srgb, var(--mu-rojo) 10%, var(--mu-tarjeta)); transform: rotate(-4deg); box-shadow: 0 0 0 2px color-mix(in srgb, var(--mu-rojo) 18%, transparent); }
+.mu-sellos .sellado span { font-family: 'Pincel', 'Kaiti SC', 'KaiTi', serif; font-size: 1.9rem; white-space: nowrap; line-height: 1; }
+.mu-sellado { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; margin: 0 0 22px; padding: 16px 14px; border-radius: 16px; background: color-mix(in srgb, var(--mu-oro) 14%, var(--mu-tarjeta)); border: 1px solid var(--mu-oro); box-shadow: var(--mu-sombra); }
+.mu-sellazo { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 12px; border: 3px double var(--mu-sobre-rojo); outline: 3px solid var(--mu-rojo); background: var(--mu-rojo); color: var(--mu-sobre-rojo); font-family: 'Pincel', 'Kaiti SC', 'KaiTi', serif; font-size: 2.1rem; line-height: 1; white-space: nowrap; transform: rotate(-5deg); }
+.mu-sellado.recien .mu-sellazo { animation: mu-toc .7s cubic-bezier(.2, 1.4, .4, 1) .3s both; }
+@keyframes mu-toc { from { transform: rotate(-18deg) scale(2.4); opacity: 0; } to { transform: rotate(-5deg) scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mu-sellado.recien .mu-sellazo { animation: none; } }
+.mu-sellado h2 { margin: 2px 0 4px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.6rem; font-weight: 600; line-height: 1.05; }
+.mu-sellado p { margin: 0; font-size: .86rem; line-height: 1.35; }
+.mu-sellado .mu-ante { margin: 0; }
+.mu-sellado img { grid-column: 1 / -1; justify-self: center; width: 150px; height: auto; margin-top: 4px; }
+@media (prefers-color-scheme: dark) { .mu-sellos .sellado { color: #f08a7c; border-color: #f08a7c; } }

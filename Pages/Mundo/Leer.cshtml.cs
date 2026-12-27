@@ -17,6 +17,7 @@ public class LeerModel(MundoBriska mundo, Briskas briskas, Marcas marcas) : Page
     public async Task<IActionResult> OnGetAsync(string id)
     {
         if (MundoBriska.LecturaDe(id) is not { } l) return NotFound();
+        if (l.Id == MundoBriska.ChinaDespedida && !(await mundo.Hecho(Yo)).Contains(MundoBriska.ChinaSello)) return Redirect("/Mundo/China");   // la despedida, solo con el sello
         L = l;
         (Html, Minutos) = mundo.Texto(l);
         Leida = (await mundo.Hecho(Yo)).Contains(l.Id);
@@ -26,6 +27,7 @@ public class LeerModel(MundoBriska mundo, Briskas briskas, Marcas marcas) : Page
     public async Task<IActionResult> OnPostAsync(string id)
     {
         if (MundoBriska.LecturaDe(id) is not { } l) return NotFound();
+        if (l.Id == MundoBriska.ChinaDespedida && !(await mundo.Hecho(Yo)).Contains(MundoBriska.ChinaSello)) return Redirect("/Mundo/China");
         await mundo.Marcar(Yo, l.Id);
         // Tanda completa (los seis cuentos o los ocho capítulos de historia): prueba superada y su Briska
         if (MundoBriska.Tanda(l.Tipo) is var (marca, premio) && (await mundo.Hecho(Yo)) is var h
