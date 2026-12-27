@@ -103,10 +103,12 @@
     <ol class="mu-pruebas">
         @foreach (var a in Love.Services.MundoBriska.ChinaExtras)
         {
-            <li class="mu-prueba cerrada">
+            <li class="mu-prueba @(a.Url == null ? "cerrada" : "")">
+                @if (a.Url != null) { <a class="mu-prueba-todo" href="@a.Url" aria-label="@a.Titulo"></a> }
                 <span class="mu-sello" lang="zh" title="@a.Lectura">@a.Sello</span>
                 <span class="mu-prueba-txt"><small>@a.Lectura</small><b>@a.Titulo</b><span>@a.Texto</span></span>
-                <span class="mu-pronto"><svg aria-hidden="true"><use href="#mu-candado" /></svg>muy pronto</span>
+                @if (a.Url == null) { <span class="mu-pronto"><svg aria-hidden="true"><use href="#mu-candado" /></svg>muy pronto</span> }
+                else { <span class="mkc-ir" aria-hidden="true">›</span> }
             </li>
         }
     </ol>

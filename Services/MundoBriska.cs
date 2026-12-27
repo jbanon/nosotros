@@ -66,7 +66,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
 
     public static readonly Apartado[] ChinaExtras =
     [
-        new("musica", "乐", "yuè · música", "La música del patio", "Guzheng, erhu y flauta de bambú para acompañar el viaje."),
+        new("musica", "乐", "yuè · música", "La música del patio", "Erhu, gaohu y guqin: seis piezas de las de siempre para acompañar el viaje.", "/Mundo/Musica"),
     ];
 
     static string Clave(int usuario) => $"mundo:{usuario}";

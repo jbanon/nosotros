@@ -460,3 +460,40 @@ body.cq-jugando { overflow: hidden; }
 .mu-foto img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; border-radius: 6px; background: color-mix(in srgb, var(--mu-tinta) 6%, var(--mu-tarjeta)); box-shadow: 0 0 0 1px var(--mu-linea), 0 6px 16px -10px rgba(0,0,0,.5); }
 .mu-foto figcaption { margin-top: 7px; font-family: 'Nunito', system-ui, sans-serif; font-size: .8rem; line-height: 1.35; color: var(--mu-suave); text-align: center; text-wrap: balance; }
 .mu-foto figcaption small { display: block; margin-top: 2px; font-size: .68rem; opacity: .85; }
+
+/* ---------- La música del patio (prefijo ms-; js/mundo/musica.js) ---------- */
+.ms-entra { margin: 4px 2px 14px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.18rem; line-height: 1.4; }
+.ms-ahora { position: sticky; top: 8px; z-index: 5; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; padding: 12px 14px 10px; border-radius: 16px; background: var(--mu-tarjeta); border: 1px solid var(--mu-linea); box-shadow: 0 10px 24px -16px rgba(0,0,0,.6); }
+.ms-dale { width: 54px; height: 54px; border-radius: 50%; border: 0; background: var(--mu-rojo); color: var(--mu-sobre-rojo); display: grid; place-items: center; cursor: pointer; box-shadow: 0 3px 0 color-mix(in srgb, var(--mu-rojo) 70%, #000); }
+.ms-dale:active { transform: translateY(2px); box-shadow: 0 1px 0 color-mix(in srgb, var(--mu-rojo) 70%, #000); }
+.ms-dale svg { width: 26px; height: 26px; fill: currentColor; }
+.ms-dale .ms-i-para, .ms-ahora.suena .ms-i-toca { display: none; }
+.ms-ahora.suena .ms-i-para { display: inline; }
+.ms-ahora-txt { min-width: 0; display: flex; flex-direction: column; }
+.ms-ahora-txt small { font-size: .64rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--mu-jade-texto); }
+.ms-ahora-txt b { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 1.36rem; line-height: 1.1; }
+.ms-ahora-txt span { font-size: .8rem; color: var(--mu-suave); }
+.ms-barra { grid-column: 1 / -1; height: 18px; margin-top: 4px; display: flex; align-items: center; cursor: pointer; touch-action: none; position: relative; }
+.ms-barra::before { content: ""; position: absolute; left: 0; right: 0; height: 5px; border-radius: 3px; background: var(--mu-papel-2); box-shadow: inset 0 0 0 1px var(--mu-linea); }
+.ms-barra i { position: relative; height: 5px; width: 0; border-radius: 3px; background: linear-gradient(90deg, var(--mu-rojo), var(--mu-oro)); }
+.ms-tiempo { grid-column: 1 / -1; margin: 0; display: flex; justify-content: space-between; font-size: .7rem; font-weight: 700; color: var(--mu-suave); font-variant-numeric: tabular-nums; }
+.ms-lista { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+.ms-pieza { padding: 6px 14px 12px; border-radius: 14px; background: var(--mu-tarjeta); border: 1px solid var(--mu-linea); }
+.ms-pieza.esta { border-color: var(--mu-jade); box-shadow: inset 0 0 0 1px var(--mu-jade); }
+.ms-toca { width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ms-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ms-txt small { font-size: .64rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--mu-jade-texto); }
+.ms-txt b { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.32rem; font-weight: 600; line-height: 1.12; }
+.ms-ondas { flex: none; display: flex; align-items: flex-end; gap: 3px; height: 18px; opacity: .35; }
+.ms-ondas i { width: 4px; height: 6px; border-radius: 2px; background: var(--mu-jade); }
+.ms-ondas i:nth-child(2) { height: 12px; } .ms-ondas i:nth-child(3) { height: 8px; }
+.ms-pieza.suena .ms-ondas { opacity: 1; }
+.ms-pieza.suena .ms-ondas i { animation: ms-onda .9s ease-in-out infinite alternate; }
+.ms-pieza.suena .ms-ondas i:nth-child(2) { animation-delay: -.3s; } .ms-pieza.suena .ms-ondas i:nth-child(3) { animation-delay: -.6s; }
+@keyframes ms-onda { from { height: 4px; } to { height: 18px; } }
+@media (prefers-reduced-motion: reduce) { .ms-pieza.suena .ms-ondas i { animation: none; } }
+.ms-nota { margin: 2px 0 8px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.1rem; line-height: 1.4; }
+.ms-pulga { margin: 0 0 8px; display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 3px 10px 10px 3px; border-left: 3px solid var(--mu-oro); background: color-mix(in srgb, var(--mu-oro) 20%, var(--mu-tarjeta)); font-size: .84rem; line-height: 1.35; }
+.ms-pulga img { flex: none; width: 30px; height: auto; }
+.ms-credito { margin: 0; font-size: .7rem; line-height: 1.35; color: var(--mu-suave); }
+.ms-credito a { color: inherit; }

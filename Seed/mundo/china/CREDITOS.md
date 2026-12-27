@@ -33,6 +33,21 @@ Descargadas el 2026-12-28 y reducidas a WebP (720–1100 px de ancho). Cambios: 
 parte del fondo vacío del rollo); el resto, enteras. Los capítulos usan además tres fotos de los puzzles (muralla, terracota y
 ciudad, tabla de arriba). El autor y la licencia van al pie de cada imagen. Los textos son propios.
 
+## La música del patio (`china/musica.json`, sonido en `china/musica/*.m4a`)
+
+| Fichero | Pieza | Origen | Autor de la obra | Intérprete | Licencia |
+|---|---|---|---|---|---|
+| `lluvia.m4a` | 雨打芭蕉, «Lluvia sobre el platanero» (gaohu) | <https://commons.wikimedia.org/wiki/File:雨打芭蕉.ogg> | Tradicional cantonesa, arreglo de Qiu Hechou (1917) | Zhang Peijian; grabación de David290 | CC BY-SA 4.0 (permiso VRT) |
+| `lianhuan.m4a` | 连环扣, «Eslabones encadenados» (gaohu) | <https://commons.wikimedia.org/wiki/File:连环扣.ogg> | Yan Laolie, principios del siglo XX | Zhang Peijian; grabación de David290 | CC BY-SA 4.0 (permiso VRT) |
+| `erquan.m4a` | 二泉映月, «La luna reflejada en la Segunda Fuente» (erhu) | <https://commons.wikimedia.org/wiki/File:二泉映月.ogg> | Abing (Hua Yanjun, 1893–1950) | Zhang Peijian; grabación de David290 | CC BY-SA 4.0 (permiso VRT) |
+| `jiukuang.m4a` | 酒狂, «El borracho feliz» (guqin) | <https://commons.wikimedia.org/wiki/File:Jiu_Kuang.ogg> | Tradicional (Shenqi Mipu, 1425) | Charlie Huang | CC BY-SA 3.0 (también GFDL y CC BY 2.5) |
+| `yangguan.m4a` | 阳关三叠, «Tres veces el paso de Yang» (guqin) | <https://commons.wikimedia.org/wiki/File:Guqin-Yangguan_Sandie.ogg> | Tradicional (Qinxue Rumen, 1867) | Charlie Huang | CC BY-SA 3.0 (también GFDL) |
+| `liushui.m4a` | 流水, «Agua que corre» (guqin) | <https://commons.wikimedia.org/wiki/File:Liu_Shui.ogg> | Tradicional (Tianwen Ge Qinpu, 1876) | Charlie Huang | CC BY-SA 3.0 (también GFDL y CC BY 2.5) |
+
+Descargadas de Wikimedia Commons el 2026-12-27 y el 2026-12-28. Cambios: volumen igualado, fundido de entrada de 0,4 s y conversión a
+AAC (80 kbps); enteras, sin cortes. Por la cláusula «compartir igual», estos ficheros quedan bajo la misma licencia que su original.
+Solo se sirven dentro de la app, con sesión; el autor, el intérprete, el origen y la licencia se enseñan debajo de cada pieza.
+
 ## Corto «Episodio 1: China» (`episodio1.mp4`)
 
 - **Música**: «雨打芭蕉» (Yu Da Ba Jiao, «Lluvia sobre el platanero»), música cantonesa tradicional en el arreglo de Qiu Hechou (丘鹤俦,
