@@ -1,0 +1,122 @@
+@* Escenarios, prendas y objetos de «Briska y el calcetín perdido»: símbolos SVG propios, con los colores y trazos del cómic (clases .cm-t y .cm-o de
+   css/comic.css). Las escenas miden «ancho» × 620, con el suelo en y=440; las zonas que se tocan están en Seed/calcetin/capN.json y tienen que cuadrar. *@
+<svg class="cm-simbolos" aria-hidden="true" width="0" height="0">
+    <defs>
+        <pattern id="cz-puntos" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="5" cy="5" r="1.7" style="fill:var(--e-trama)" /></pattern>
+        <clipPath id="cz-pie"><path d="M32 6h34v44c0 7 5 10 11 14l9 7c11 9 5 23-9 23H60c-9 0-15-4-20-11-6-9-8-16-8-27z" /></clipPath>
+    </defs>
+
+    <symbol id="cz-esc-cocina" viewBox="0 0 760 620">
+        <g class="cm-t">
+            <rect width="760" height="440" class="pared2 s" /><rect width="760" height="440" fill="url(#cz-puntos)" />
+            <path d="M140 170H480V300H140z" class="azulejo" /><path d="M140 213H480M140 256H480M184 170v130M228 170v130M272 170v130M316 170v130M360 170v130M404 170v130M448 170v130" class="junta" />
+            <path d="M0 440H760V620H0z" class="baldosa" /><path d="M0 476H760M0 528H760M60 440L-30 620M170 440L110 620M280 440L250 620M390 440L394 620M500 440L538 620M610 440L680 620M720 440L826 620" class="junta" />
+            @* puerta al pasillo *@
+            <path d="M14 440V157h120v283" class="blanco" /><path d="M24 440V167h100v273z" class="pared3" /><path d="M24 440l26-34h74v34z" class="suelo s" /><path d="M50 406V167M50 406h74" class="fino" /><path d="M66 220h40v52H66z" class="madera" /><path d="M74 228h24v36H74z" class="cielo s" />
+            @* muebles altos y campana *@
+            <path d="M140 74h112v96H140zM252 74h112v96H252z" class="mueble" /><path d="M240 122v18M264 122v18" class="gordo" /><path d="M364 74h112v96H364z" class="mueble" /><path d="M464 122v18" class="gordo" />
+            @* encimera: hueco de la lavadora a la izquierda *@
+            <path d="M140 316h340v124H140z" class="mueble" /><path d="M304 316v124M392 316v124M330 338h36M418 338h36" /><rect x="132" y="300" width="356" height="16" class="blanco" />
+            <g><rect x="188" y="316" width="116" height="124" rx="4" class="nevera" /><path d="M188 340h116" /><circle cx="206" cy="328" r="5" class="acento" /><circle cx="224" cy="328" r="5" class="luz" /><path d="M246 328h44" class="gordo" /><circle cx="246" cy="390" r="38" class="metal" /><circle cx="246" cy="390" r="28" class="agua" /><path d="M224 398c8-10 14 4 22-4s14 6 24-2" class="brillo" /><path d="M232 378c8-8 16-6 22 0l-6 12h-12z" class="cortina fino" /></g>
+            @* tarro de galletas *@
+            <g><path d="M312 258h48l-4 42h-40z" class="cielo" /><path d="M308 246h56v12h-56z" class="acento" /><circle cx="336" cy="242" r="5" class="acento" /><circle cx="328" cy="286" r="8" class="mueble fino" /><circle cx="345" cy="288" r="8" class="mueble fino" /><circle cx="337" cy="273" r="8" class="mueble fino" /></g>
+            <g><path d="M420 300c0-20 6-28 6-38h16c0 10 6 18 6 38z" class="planta" /><rect x="426" y="252" width="16" height="10" class="blanco" /><path d="M154 300v-30h26v30" class="metal" /></g>
+            @* nevera, con la nota *@
+            <g><rect x="488" y="156" width="104" height="284" rx="8" class="nevera" /><path d="M488 281h104" /><path d="M502 236v30M502 298v46" class="gordo" /><path d="M514 202h52v68h-52z" class="blanco" transform="rotate(-3 540 236)" /><path d="M524 218h32M524 230h32M524 242h24M524 254h28" class="fino" transform="rotate(-3 540 236)" /><circle cx="540" cy="202" r="6" class="acento fino" /><path d="M566 306l5 9 10 1-7 7 2 10-10-5-9 5 2-10-7-7 10-1z" class="luz fino" /></g>
+            @* puerta del tendedero *@
+            <path d="M622 440V136h128v304" class="blanco" /><rect x="632" y="146" width="108" height="294" class="cielo" /><path d="M632 330c24-22 44-14 58-4 18-16 34-12 50 0v114H632z" class="planta2 s" /><path d="M632 190h108" class="fino" /><path d="M648 190v20h16v-20M690 190v26h20v-26" class="acento" /><path d="M686 146v294M632 370h108" /><path d="M646 356l30-60M700 356l28-56" class="brillo" /><circle cx="696" cy="300" r="5" class="acento" />
+            @* cuenco *@
+            <ellipse cx="612" cy="584" rx="54" ry="8" fill="#00000022" stroke="none" /><path d="M580 546h64l12 38h-88z" class="cortina" /><ellipse cx="612" cy="546" rx="32" ry="8" class="madera" /><path d="M600 568h.1M612 564h.1M624 568h.1" stroke="#fff" stroke-width="7" />
+        </g>
+    </symbol>
+    <symbol id="cz-lavadora-abierta" viewBox="0 0 116 124"><g class="cm-t"><circle cx="58" cy="74" r="38" class="metal" /><circle cx="58" cy="74" r="29" class="negro" /><path d="M36 88c14 8 30 8 44 0" class="brillo" stroke-width="3" /><ellipse cx="18" cy="76" rx="15" ry="37" class="metal" /><ellipse cx="16" cy="76" rx="9" ry="27" class="agua" /></g></symbol>
+
+    <symbol id="cz-esc-tendedero" viewBox="0 0 700 620">
+        <g class="cm-t">
+            <rect width="700" height="440" class="cielo s" /><circle cx="622" cy="84" r="30" class="astro s" /><path d="M300 96c-20 0-20-26 2-26 4-22 38-22 42-2 22-6 32 28 6 28zM486 62c-14 0-14-18 2-18 4-14 26-14 28 0 16-4 22 18 4 18z" class="nube s" />
+            <path d="M240 440V262h92v178z" class="pared" /><path d="M332 440V214h112v226z" class="sofa" /><path d="M444 440V284h86v156z" class="acento2" /><path d="M530 440V240h170v200z" class="pared3" /><path d="M524 240l88-44 94 44z" class="tejado" />
+            <g class="ventana"><rect x="262" y="306" width="22" height="26" class="ventana" /><rect x="350" y="308" width="24" height="28" class="ventana" /><rect x="396" y="308" width="24" height="28" class="ventana" /><rect x="556" y="274" width="28" height="34" class="ventana" /><rect x="640" y="274" width="28" height="34" class="ventana" /></g>
+            <path d="M230 440c30-40 70-34 96-14 40-34 90-26 122 0 40-30 90-26 126-4 40-24 90-22 126 6v12z" class="planta s" />
+            @* barandilla *@
+            <path d="M230 354h470" class="gordo" /><path d="M252 354v86M288 354v86M324 354v86M360 354v86M396 354v86M432 354v86M468 354v86M504 354v86M540 354v86M576 354v86M612 354v86M648 354v86M684 354v86" />
+            <path d="M0 440H700V620H0z" class="acera" /><path d="M0 482H700M0 540H700M90 440L30 620M220 440L186 620M350 440L346 620M480 440L508 620M610 440L668 620" class="junta" />
+            @* pared de la casa y puerta *@
+            <rect x="-4" y="-4" width="234" height="444" class="pared" /><rect x="-4" y="-4" width="234" height="444" fill="url(#cz-puntos)" class="s" /><path d="M16 60h30M170 40h34M150 116h32M196 380h26M150 400h24" class="veta" />
+            <path d="M14 440V150h132v290" class="blanco" /><rect x="25" y="161" width="110" height="279" class="pared2" /><path d="M25 440v-50h110v50z" class="baldosa" /><path d="M78 260h57v130H78z" class="nevera" /><path d="M78 310h57M88 276v20M88 326v30" /><path d="M25 200h40v40H25z" class="mueble" />
+            <g transform="rotate(2 182 256)"><path d="M156 222h52v68h-52z" class="blanco" /><path d="M164 236h36M164 248h30M164 260h36M164 272h22" class="fino" /><circle cx="182" cy="224" r="5" class="acento fino" /></g>
+            @* cuerda y poste *@
+            <path d="M572 440V166" class="gordo" /><path d="M556 176h32" class="gordo" /><circle cx="228" cy="190" r="6" class="metal" /><path d="M228 190c110 10 230 10 344-8" />
+            @* geranio *@
+            <g><path d="M276 478c-4-20-2-34 0-46M268 478c-10-14-18-20-24-32M284 478c8-16 16-22 24-34" /><path d="M250 452c-10-14 12-22 16-8 2-16 24-14 20 2 14-10 26 6 12 14 4 14-14 18-22 10-8 10-28 4-26-18z" class="hoja" /><circle cx="256" cy="426" r="10" class="cortina" /><circle cx="277" cy="418" r="11" class="cortina" /><circle cx="298" cy="428" r="10" class="cortina" /><path d="M240 476h72v14h-72z" class="tejado" /><path d="M246 490h60l-8 40h-44z" class="tejado" /></g>
+            @* paloma *@
+            <g><path d="M448 350c-6-20 8-34 26-32 4-14 22-14 24 0l8 6-9 3c0 16-12 26-30 26z" class="metal" /><path d="M448 350l-14 8 24-4M462 334c8-4 18 0 20 8-8 6-18 4-24 0" class="metal" /><path d="M474 320c6 6 16 6 22 0" class="planta fino" /><circle cx="488" cy="312" r="2" class="negro" /></g>
+        </g>
+    </symbol>
+
+    <symbol id="cz-esc-pasillo" viewBox="0 0 760 620">
+        <g class="cm-t">
+            <rect width="760" height="440" class="pared3 s" /><rect width="760" height="310" fill="url(#cz-puntos)" /><path d="M0 320H760V440H0z" class="mueble" /><path d="M176 338h90v84h-90zM282 338h90v84h-90zM388 338h90v84h-90zM494 338h110v84H494z" class="nada" /><rect y="426" width="760" height="14" class="blanco" />
+            <path d="M0 440H760V620H0z" class="suelo" /><path d="M0 482H760M0 536H760M130 440l-40 42M330 482l-14 54M520 440l20 42M640 482l36 54M220 536l-26 84M470 536l10 84" class="veta" />
+            <path d="M190 496h400l60 74H130z" class="alfombra" /><path d="M206 506h368l44 54H162z" class="nada fino" />
+            @* al salón, a oscuras *@
+            <path d="M18 440V154h148v286" class="blanco" /><rect x="30" y="166" width="124" height="274" class="negro" /><path d="M30 440l30-40h94v40z" fill="#ffffff10" stroke="none" /><path d="M76 250h50v60H76z" fill="#ffffff14" stroke="#ffffff30" /><path d="M60 400V166" stroke="#ffffff20" />
+            @* paragüero *@
+            <path d="M160 440l5-44h30l5 44z" class="agua" /><path d="M184 396l4-40c0-12 14-12 14 0" class="gordo" />
+            @* perchero *@
+            <g><path d="M182 214h100" class="gordo" /><path d="M200 214v12M232 214v12M264 214v12" /><path d="M186 226c6-8 22-8 28 0l6 76h-38z" class="sofa" /><path d="M222 226h20l5 48h-30z" class="acento" /><path d="M254 226h20l6 64h-30z" class="acento2" /><path d="M264 218c26 10 20 50 6 66" class="cortina" fill="none" /></g>
+            @* espejo y cuadros *@
+            <g><rect x="414" y="172" width="76" height="106" rx="4" class="madera" /><rect x="424" y="182" width="56" height="86" class="cielo" /><path d="M432 258l30-64M448 262l24-50" class="brillo" /></g>
+            <g><rect x="318" y="190" width="58" height="46" class="madera" /><path d="M326 198h42v30h-42z" class="luz s" /><path d="M326 228l14-18 10 10 8-6 10 14z" class="planta s" /><rect x="546" y="180" width="46" height="60" class="madera" /><path d="M553 187h32v46h-32z" class="blanco s" /><path d="M561 222c0-20 16-20 16 0M563 204h.1M575 204h.1" /></g>
+            @* a la cocina *@
+            <path d="M622 440V154h132v286" class="blanco" /><rect x="634" y="166" width="108" height="274" class="pared2" /><path d="M634 440v-44h108v44z" class="baldosa" /><path d="M634 270h70v126h-70z" class="mueble" /><path d="M634 258h74v12h-74z" class="blanco" /><path d="M646 258c0-16 6-22 6-30h12c0 8 6 14 6 30z" class="acento" />
+            @* pinzas cocodrilo junto a Aroa *@
+            <path d="M388 478h8v14h-8zM398 474h8v18h-8z" class="agua fino" /><path d="M408 478h8v14h-8z" class="luz fino" />
+            @* cesta *@
+            <ellipse cx="462" cy="556" rx="56" ry="8" fill="#00000022" stroke="none" /><path d="M424 496c-6-18 14-24 20-10 4-18 26-18 28 0 8-12 28-4 24 10z" class="acento2" /><path d="M440 494c2-12 12-14 16-4M468 494c2-14 14-14 18-4" class="cortina" /><path d="M412 494h100l-10 62h-80z" class="luz" /><path d="M416 514h92M419 535h86M436 494l4 62M462 494v62M488 494l-4 62" class="fino" />
+        </g>
+    </symbol>
+
+    <symbol id="cz-esc-salon" viewBox="0 0 640 620">
+        <g class="cm-t">
+            <rect width="640" height="440" class="pared s" /><rect width="640" height="440" fill="url(#cz-puntos)" /><rect y="426" width="640" height="14" class="blanco" />
+            <path d="M0 440H640V620H0z" class="suelo" /><path d="M0 486H640M0 540H640M120 440l-30 46M300 486l-10 54M460 440l16 46M560 486l30 54M210 540l-20 80M420 540l8 80" class="veta" /><ellipse cx="322" cy="540" rx="250" ry="44" class="alfombra" /><ellipse cx="322" cy="540" rx="222" ry="34" class="nada fino" />
+            <path d="M-6 456V194h100v262" class="blanco" /><rect x="-6" y="205" width="90" height="250" class="luz" /><path d="M-6 455v-40h90v40z" class="suelo s" /><path d="M84 455l110 80H-6v-80z" fill="#ffe08a30" stroke="none" />
+            <g><rect x="150" y="104" width="150" height="170" class="blanco" /><rect x="162" y="116" width="126" height="146" class="cielo s" /><circle cx="250" cy="156" r="20" class="astro s" /><path d="M176 146h.1M196 180h.1M210 136h.1M268 214h.1M184 220h.1" stroke="#fff" stroke-width="4" /><path d="M162 236c30-20 60-16 126 0v26H162z" class="planta s" /><path d="M225 116v146M162 189h126" /><path d="M136 94h178M142 96c-6 60-4 140 6 196 18-46 22-130 14-196zM308 96c6 60 4 140-6 196-18-46-22-130-14-196z" class="cortina" /></g>
+            <g><rect x="370" y="150" width="110" height="80" class="madera" /><rect x="380" y="160" width="90" height="60" class="blanco s" /><path d="M380 220l26-32 18 18 14-12 32 26z" class="agua s" /><circle cx="448" cy="176" r="8" class="acento s" /></g>
+            <g><path d="M582 440V262" class="gordo" /><path d="M558 196h48l20 68h-88z" class="blanco" /><path d="M556 440h52" class="gordo" /></g>
+            @* sofá, con patas y sombra debajo *@
+            <g><path d="M174 470h296v24H174z" class="negro s" /><path d="M186 372c0-24 16-36 40-36h192c24 0 40 12 40 36v60H186z" class="sofa" /><path d="M322 338v72" /><path d="M160 392c0-22 42-22 42 0v26h240v-26c0-22 42-22 42 0v80H160z" class="sofa2" /><path d="M202 440h240M176 472v22M468 472v22" class="gordo" /><rect x="376" y="368" width="52" height="46" rx="8" class="acento" transform="rotate(10 402 391)" /></g>
+            @* el hilo rojo, del pasillo al sofá *@
+            <path d="M-6 520c60 30 90-34 130-10s20 40 60 30 60-20 74-56" stroke="#e23d3d" stroke-width="3.4" fill="none" />
+        </g>
+    </symbol>
+    <symbol id="cz-lucecita" viewBox="0 0 44 30"><g stroke="none"><ellipse class="cz-brilla" cx="22" cy="15" rx="21" ry="13" fill="#ffd23f44" /><ellipse cx="22" cy="15" rx="10" ry="7" fill="#ffd23f88" /><circle cx="22" cy="15" r="3.4" fill="#fff6c8" /></g></symbol>
+
+    @* ---- objetos de la bolsa (100 × 100) ---- *@
+    <symbol id="cz-o-colada" viewBox="0 0 100 100"><g class="cm-o"><path d="M22 46c-6-16 12-26 22-14 4-16 28-14 28 2 14-4 18 10 8 16z" fill="#8fb7e8" /><path d="M36 46c0-12 14-14 18-4M58 46c4-12 18-8 16 2" fill="#ffd23f" /><path d="M10 46h80l-8 42H18z" fill="#e8604c" /><path d="M26 58l3 20M42 58l1 20M58 58l-1 20M74 58l-3 20" stroke="#fff6e2" /></g></symbol>
+    <symbol id="cz-o-galleta" viewBox="0 0 100 100"><g class="cm-o"><path d="M50 14c22 0 38 14 38 36S72 88 50 88 12 72 12 50s16-36 38-36z" fill="#e2ad62" /><path d="M36 36h.1M60 32h.1M70 54h.1M48 56h.1M32 62h.1M58 74h.1" stroke="#7a4a1a" stroke-width="10" /><path d="M24 40c4-10 10-14 18-16" stroke="#ffe0a8" /></g></symbol>
+    <symbol id="cz-o-pinzas" viewBox="0 0 100 100"><g class="cm-o"><g transform="rotate(-16 34 50)"><path d="M24 14h9l3 72h-9zM45 14h-9l-3 72h9z" fill="#5aa9d6" /><path d="M24 44h21" stroke-width="5" /></g><g transform="rotate(14 68 52)"><path d="M58 16h9l3 70h-9zM79 16h-9l-3 70h9z" fill="#ffd23f" /><path d="M58 46h21" stroke-width="5" /></g></g></symbol>
+    <symbol id="cz-o-hilo" viewBox="0 0 100 100"><g fill="none" stroke-linecap="round"><path d="M14 74c10-40 30-52 40-34s-18 34-20 14 26-36 42-16-2 44-10 30 8-18 22-6" stroke="#2a2035" stroke-width="11" /><path d="M14 74c10-40 30-52 40-34s-18 34-20 14 26-36 42-16-2 44-10 30 8-18 22-6" stroke="#e23d3d" stroke-width="5.5" /></g></symbol>
+
+    @* ---- prendas de la cuerda (80 × 100, con sus pinzas) ---- *@
+    <symbol id="cz-p-toalla" viewBox="0 0 80 100"><g class="cm-o"><path d="M10 10h60v80H10z" fill="#e8604c" /><path d="M10 68h60M10 76h60" stroke="#fff6e2" /><path d="M10 10h60v80H10z" /><path d="M16 90v6M28 90v6M40 90v6M52 90v6M64 90v6" /><path d="M18 3h6v16h-6zM56 3h6v16h-6z" fill="#ffd23f" stroke-width="2.4" /></g></symbol>
+    <symbol id="cz-p-gorra" viewBox="0 0 80 100"><g class="cm-o"><path d="M12 48c0-24 14-36 30-36s28 14 28 36z" fill="#9aa0ae" /><path d="M42 12v36M12 48c-8 6-8 14 0 16 16-10 38-12 58-8v-8z" fill="#7d8494" /><path d="M42 12h.1" stroke-width="7" /><path d="M38 1h6v15h-6z" fill="#ffd23f" stroke-width="2.4" /></g></symbol>
+    <symbol id="cz-p-camiseta" viewBox="0 0 80 100"><g class="cm-o"><path d="M24 10h8c2 10 14 10 16 0h8l4 22v54H20V32z" fill="#3f7fc4" /><path d="M20 44h40v12H20z" fill="#fff6e2" stroke-width="2.4" /><path d="M20 32l4-22M60 32l-4-22" /><path d="M25 3h6v15h-6zM49 3h6v15h-6z" fill="#ffd23f" stroke-width="2.4" /></g></symbol>
+    <symbol id="cz-p-pijama" viewBox="0 0 80 100"><g class="cm-o"><path d="M22 10h36l16 26-12 8-4-6v28l4 28H46l-6-22-6 22H18l4-28V38l-4 6-12-8z" fill="#f3b5d0" /><path d="M40 12v34M32 56h.1M50 30h.1M30 30h.1M50 58h.1M28 78h.1M54 78h.1" stroke="#fff6e2" stroke-width="6" /><path d="M24 3h6v15h-6zM50 3h6v15h-6z" fill="#ffd23f" stroke-width="2.4" /></g></symbol>
+    <symbol id="cz-p-pantalon" viewBox="0 0 80 100"><g class="cm-o"><path d="M18 10h44l6 62H46l-6-34-6 34H12z" fill="#3d4f8f" /><path d="M18 20h44M40 20v18" /><path d="M16 60l18 2M64 60l-18 2" stroke="#ffb02e" /><path d="M21 3h6v15h-6zM53 3h6v15h-6z" fill="#ffd23f" stroke-width="2.4" /></g></symbol>
+
+    @* ---- calcetines (100 × 100): --a el fondo, --b el dibujo, --c talón, puntera y puño ---- *@
+    @{
+        var dibujos = new (string Id, string Dentro)[]
+        {
+            ("r2", "<path d='M28 28h44M28 42h44' stroke-width='7' class='b' />"),
+            ("r3", "<path d='M28 25h44M28 36h44M28 47h44' stroke-width='5' class='b' />"),
+            ("lunares", "<path d='M42 26h.1M56 32h.1M41 42h.1M57 48h.1M52 62h.1M64 72h.1' stroke-width='9' class='b' />"),
+            ("rombos", "<path d='M49 20l10 13-10 13-10-13zM52 50l9 11-9 11-9-11z' class='bf' />"),
+        };
+    }
+    @foreach (var (id, dentro) in dibujos)
+    {
+        <symbol id="cz-c-@id" viewBox="0 0 100 100"><g class="cz-cal"><g clip-path="url(#cz-pie)"><rect width="100" height="100" class="a" />@Html.Raw(dentro)<path d="M28 0h44v17H28z" class="c" /><circle cx="35" cy="75" r="16" class="c" /><circle cx="90" cy="82" r="17" class="c" /></g><path d="M32 6h34v44c0 7 5 10 11 14l9 7c11 9 5 23-9 23H60c-9 0-15-4-20-11-6-9-8-16-8-27z" class="borde" /><path d="M32 17h34" class="borde fino" /></g></symbol>
+    }
+</svg>

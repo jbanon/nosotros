@@ -1,0 +1,18 @@
+@* Tarjeta de «Briska y el calcetín perdido» en Juegos, desde que se abre el primer capítulo (Javi la ve antes). Estilos en app.css (.cz-tarjeta). *@
+@inject Love.Services.Calcetin Calcetines
+@if (Love.Services.Calcetin.Puede(User) && int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var uidCz))
+{
+    var abiertosCz = Calcetines.Capitulos().Where(c => Calcetines.Abierto(c, User.EsAdmin())).ToList();
+    if (abiertosCz.Count > 0)
+    {
+        var suyoCz = await Calcetines.De(uidCz);
+        var tocaCz = abiertosCz.FirstOrDefault(c => !suyoCz.Hechos.Contains(c.Id));
+        var medioCz = tocaCz != null && suyoCz.Partidas.ContainsKey(tocaCz.Id);
+        <a class="cm-tarjeta cz-tarjeta" href="/Juegos/Calcetin">
+            <span class="cm-tarjeta-dib" aria-hidden="true"><img src="/img/briska/comic/detective.webp" alt="" loading="lazy" /></span>
+            <span class="cm-tarjeta-txt"><small>Una aventura por capítulos</small><b>Briska y el calcetín perdido</b><span>@(tocaCz == null ? suyoCz.Cajon.Values.Sum(l => l.Count) is var nCz && nCz == 1 ? "Caso al día. Llevas un calcetín en el cajón." : $"Caso al día. Llevas {nCz} calcetines en el cajón." : medioCz ? $"Capítulo {tocaCz.N}, a medias. Briska no se ha movido del sitio." : $"Capítulo {tocaCz.N}: {tocaCz.Titulo}. {tocaCz.Sub}.")</span></span>
+            @if (tocaCz != null && !medioCz) { <em>¡nuevo!</em> }
+            <i aria-hidden="true">›</i>
+        </a>
+    }
+}

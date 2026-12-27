@@ -3070,3 +3070,7 @@ button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0
 .cm-tarjeta em { position: absolute; right: 8px; top: 7px; padding: 1px 8px 2px; background: #d6312b; color: #fff; font-style: normal; font-size: .82rem; font-weight: 800; transform: rotate(3deg); }
 .cm-tarjeta > i { align-self: flex-end; font-style: normal; font-size: 2rem; line-height: 1; color: #5a3d00; }
 @media (prefers-color-scheme: dark) { :root:not([data-tema]) .cm-tarjeta { border-color: #0c0814; background-color: #e0b02c; background-image: radial-gradient(#c8961a 1.5px, transparent 1.6px); box-shadow: 0 0 0 1px #6b5a86; } }
+/* «Briska y el calcetín perdido»: la misma tarjeta, en azul de noche */
+.cz-tarjeta { background-color: #9fd6cf; background-image: radial-gradient(#7dbdb5 1.5px, transparent 1.6px); }
+.cz-tarjeta .cm-tarjeta-dib { background: #3f5fa8; } .cz-tarjeta small, .cz-tarjeta > i { color: #14443f; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema]) .cz-tarjeta { background-color: #6fb0a8; background-image: radial-gradient(#5a988f 1.5px, transparent 1.6px); } }

@@ -1354,3 +1354,11 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   comparaciones. Frases con {quien} sin género. Las Briskas del dado no se enseñan disfrazadas (son sorpresa). Tras tocarlos: `node tools/comic/revisa.js`.
 - **Admin → El cómic de Briska**: Javi ve todos los guiones con datos de ejemplo y puede cambiar el de la semana.
 - Caricaturas recortadas en `Seed/comic/img` (solo con sesión, nunca en wwwroot). Escenarios en SVG propios, con versión de noche y de modo oscuro.
+
+## Briska y el calcetín perdido (Javier, 2026-12-28) — `/Juegos/Calcetin`
+- Aventura gráfica en cinco capítulos, **uno por semana**, con **una partida por persona**. Al acabar el 5, una **Briska especial**, a juego con las del
+  taller: secreta (silueta) hasta entonces. El final sorpresa del 5 se cuenta a Arq antes de hacerlo.
+- Hilo: el calcetín de la suerte de Elsa. Briska es inocente y lo demuestra. **Quién lo tiene no se cuenta** en ningún texto visible hasta el 5.
+- Tono: gags en la primera frase, nadie de la familia queda mal, y ni marcas ni comparaciones. La familia sale con sus dibujos del cómic (solo con sesión).
+- Nadie se atasca: pistas de Bripulgosa en tres pasos, sin coste. Los diez calcetines escondidos de cada capítulo son extra.
+- La primera vez que se termina un capítulo da una tirada del dado.

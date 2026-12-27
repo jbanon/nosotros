@@ -1,7 +1,7 @@
 /* «Las cosas de Briska»: el cómic de los lunes. Tinta, trama de puntos y pegatinas. Página: .cm; viñeta: .cm-v (medidas en cqw: vale en grande y en
-   miniatura). Los escenarios (Pages/Shared/_ComicDibujos.cshtml) toman los colores de las variables --e-…; .cm-noche y el modo oscuro las cambian. */
-.cm, .cm-tarjeta { --tinta: #221a2c; --papel: #fffaf0; --globo: #fffdf7; --globo-t: #221a2c; --rojo: #d6312b; --amarillo: #ffd23f; --marco: #221a2c; --suave: #675b72; }
-.cm { --e-tinta: #2a2035; --e-trama: #ffffff30;
+   miniatura). Los escenarios (Pages/Shared/_ComicDibujos.cshtml) toman los colores de las variables --e-… (las usa también «Briska y el calcetín perdido», .cz); .cm-noche y el modo oscuro las cambian. */
+.cm, .cz, .cm-tarjeta { --tinta: #221a2c; --papel: #fffaf0; --globo: #fffdf7; --globo-t: #221a2c; --rojo: #d6312b; --amarillo: #ffd23f; --marco: #221a2c; --suave: #675b72; }
+.cm, .cz { --e-tinta: #2a2035; --e-trama: #ffffff30;
   --e-pared: #f7c98b; --e-pared2: #9fd6cf; --e-pared3: #f3b5a5; --e-suelo: #c98b56; --e-veta: #a56c3c; --e-blanco: #fff8ea; --e-cielo: #a9defa; --e-astro: #ffe16b; --e-nube: #fff;
   --e-planta: #7dbb57; --e-planta2: #a4d07b; --e-hoja: #4f9a4a; --e-cortina: #e8604c; --e-madera: #a9693d; --e-agua: #5aa9d6; --e-acento: #e8604c; --e-acento2: #8fb7e8; --e-luz: #ffe9a3;
   --e-sofa: #4f8f9c; --e-sofa2: #62a5b2; --e-alfombra: #e9804f; --e-azulejo: #e9f6f2; --e-junta: #7fb5ae; --e-baldosa: #f2e3c6; --e-mueble: #f0a35b; --e-metal: #c7ccd6; --e-nevera: #f4f1ea;
@@ -96,7 +96,7 @@ body:has(.cm) { background: #ffe9b8 radial-gradient(#f3cf86 1.4px, transparent 1
 /* modo oscuro: la misma tira, impresa en papel de noche. Los escenarios de día bajan de luz; los de noche ya lo son */
 @media (prefers-color-scheme: dark) {
   body:has(.cm) { background: #1b1526 radial-gradient(#2c233d 1.4px, transparent 1.5px) 0 0 / 13px 13px; color-scheme: dark; }
-  .cm { --tinta: #f6ecd9; --papel: #2a2139; --globo: #f3e9d6; --marco: #0c0814; --suave: #b9abc9; --amarillo: #f0c23c; --rojo: #cf3a33;
+  .cm, .cz { --tinta: #f6ecd9; --papel: #2a2139; --globo: #f3e9d6; --marco: #0c0814; --suave: #b9abc9; --amarillo: #f0c23c; --rojo: #cf3a33;
     --e-trama: #ffffff1c; --e-pared: #c08d58; --e-pared2: #5f9c98; --e-pared3: #b57a70; --e-suelo: #8a5b3a; --e-veta: #6d4427; --e-blanco: #ddd0b8; --e-cielo: #6ba6cc; --e-astro: #f1cd55; --e-nube: #d3dfe8;
     --e-planta: #568a42; --e-planta2: #76a05a; --e-hoja: #376f38; --e-cortina: #b1463a; --e-madera: #7c4b2d; --e-agua: #3f7ea6; --e-acento: #c04b3b; --e-acento2: #6386b8; --e-luz: #f0d184;
     --e-sofa: #386974; --e-sofa2: #477e8a; --e-alfombra: #b15d38; --e-azulejo: #b5cfc9; --e-junta: #5c8d87; --e-baldosa: #bba986; --e-mueble: #b87840; --e-metal: #969cab; --e-nevera: #cdc8bd;

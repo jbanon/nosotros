@@ -73,6 +73,7 @@ builder.Services.AddScoped<Squishy>();
 builder.Services.AddScoped<Briskabola>();
 builder.Services.AddScoped<MundoBriska>();
 builder.Services.AddScoped<Comic>();
+builder.Services.AddScoped<Calcetin>();
 builder.Services.AddScoped<CroquetasChina>();
 builder.Services.AddScoped<PuzzlesMundo>();
 builder.Services.AddScoped<CruzaJapon>();

@@ -1,0 +1,295 @@
+{
+  "id": "cap1", "n": 1, "titulo": "La lavadora", "inicio": "cocina",
+  "intro": [
+    "javi: Siete pares metí en la lavadora. Catorce calcetines.",
+    "javi: Y de la cuerda he recogido trece.",
+    "elsa: Falta el mío. El de rayas. ¡El de la suerte!",
+    "elsa: Mañana hay carrera, y con uno solo corro en círculos.",
+    "briska/sospecha: ¿Por qué me miráis todos?",
+    "javi: Por nada. Por la costumbre.",
+    "briska/susto!: ¡Esta vez no he sido yo!",
+    "pulga: Eso dices siempre.",
+    "briska: Pero esta vez es verdad. Y lo voy a demostrar.",
+    "elsa: Pues yo busco en la cesta del pasillo. Quien lo encuentre primero, avisa.",
+    "pulga: Yo voy de ayudante. Tú pones el hocico y yo, las ideas."
+  ],
+  "objetos": {
+    "colada": { "nombre": "La colada", "texto": ["pulga: Recién lavada. Huele a flores que no existen."] },
+    "galleta": { "nombre": "Una galleta", "texto": ["briska/sospecha~: No la mires. No la mires. No la mires."] },
+    "pinzas": { "nombre": "Pinzas de tender", "texto": ["pulga: Hasta hace un momento eran un cocodrilo."] },
+    "hilo": { "nombre": "Un hilo rojo", "texto": ["briska: Lana roja. Rizada. Es del calcetín, seguro."] }
+  },
+  "papeles": {
+    "coladas": { "titulo": "Coladas, para que nadie improvise", "firma": "Raquel", "lineas": [
+      "**Toallas:** a 60°, giro fuerte, dos tapones de jabón.",
+      "**Lana:** en frío, sin giro, un tapón.",
+      "**Deporte:** más caliente que la lana y más frío que las toallas. El giro, ni como la una ni como las otras. De jabón, igual que la lana.",
+      "**Si va mezclado,** manda lo más delicado. Primero la lana, luego el deporte y, al final, las toallas."
+    ] },
+    "metodo": { "titulo": "El método Javi para tender", "firma": "Javi, inventor", "lineas": [
+      "La **toalla**, en la punta de la puerta, que pesa.",
+      "La **gorra** de Raquel, en la otra punta, que le da el sol.",
+      "La **camiseta** de Elsa, lejos de la toalla: si se tocan, destiñe.",
+      "El **pijama** de Aroa, al lado de la gorra.",
+      "El **pantalón** de Marcos, donde quepa. Como Marcos."
+    ] }
+  },
+  "juegos": {
+    "mandos": {
+      "tipo": "mandos", "titulo": "La lavadora", "papel": "coladas", "sabe": "nota", "falta": "Tres mandos y ni una instrucción. En esta cocina alguien habrá apuntado cómo va.",
+      "ayuda": "Pon el programa que le toca a lo que hay dentro. Si lo acaba, suelta la puerta.",
+      "diales": [
+        { "nombre": "Temperatura", "op": ["Frío", "40°", "60°", "90°"] },
+        { "nombre": "Giro", "op": ["Sin giro", "Suave", "Fuerte"] },
+        { "nombre": "Jabón", "op": ["1 tapón", "2 tapones", "3 tapones"] }
+      ],
+      "empieza": [3, 2, 2], "reglas": ["0>0", "0<2", "1!=0", "1!=2", "2=0"], "boton": "En marcha",
+      "mal": ["¡Piiii! La lavadora dice que no.", "¡Piiii! Algo no cuadra con lo que hay dentro.", "¡Piiii! Vuelve a leer la nota, que lo pone todo."],
+      "gana": { "pon": ["lavadora"], "da": "colada", "di": [
+        "javi!: ¡Se ha abierto!",
+        "briska/contenta: Toalla, camiseta, pijama, pantalón y gorra. Calcetines, cero.",
+        "javi: ¿Y en la goma? Siempre se quedan en la goma.",
+        "briska: Una moneda, un botón y un garbanzo. Calcetín, no.",
+        "pulga: Entonces la lavadora es inocente.",
+        "briska/sospecha: Pues si salió de aquí, se perdió después. ¿Dónde lo tendiste?",
+        "javi: Fuera, en la cuerda. Ya que vas, llévate la colada."
+      ] }
+    },
+    "cuerda": {
+      "tipo": "cuerda", "titulo": "La cuerda de tender", "papel": "metodo", "sabe": "metodo", "falta": "Cada prenda tiene su sitio y Javi es muy suyo. Lo tendrá apuntado por aquí.",
+      "ayuda": "Toca dos prendas para cambiarlas de sitio.", "izq": "La puerta", "der": "El sol",
+      "cosas": { "camiseta": "Camiseta de Elsa", "gorra": "Gorra de Raquel", "toalla": "Toalla", "pijama": "Pijama de Aroa", "pantalon": "Pantalón de Marcos" },
+      "empieza": ["camiseta", "gorra", "toalla", "pijama", "pantalon"],
+      "reglas": [{ "en": ["toalla", 0] }, { "en": ["gorra", 4] }, { "lejos": ["camiseta", "toalla"] }, { "junto": ["pijama", "gorra"] }], "boton": "Así",
+      "mal": ["La cuerda se tuerce. Algo no está en su sitio.", "Casi. Repasa el método, línea por línea.", "La toalla te mira mal. O la gorra. Alguien te mira mal."],
+      "gana": { "pon": ["tendida"], "quita": ["pinzas", "colada"], "da": "hilo", "di": [
+        "naia: ¡Mira! Al correr la cuerda ha salido una pinza que estaba escondida.",
+        "briska/detective: Con un hilo rojo enganchado. ¡El calcetín estuvo aquí!",
+        "naia: Y la pinza está mordida.",
+        "briska: A ver… Estos mordiscos son diminutos. Los míos se llevan la pinza entera.",
+        "briska/contenta!: ¡Soy inocente! ¡Lo dice la dentadura!",
+        "pulga: Habrá sido el viento.",
+        "briska/sospecha: ¿El viento tiene dientes?",
+        "pulga: El del norte, sí. Vamos a la cesta, anda, que Elsa espera."
+      ] }
+    },
+    "parejas": {
+      "tipo": "parejas", "titulo": "Trece calcetines", "ayuda": "Toca dos iguales. Iguales de verdad: mira las rayas y también el talón.",
+      "calcetines": [
+        { "d": "r2", "a": "#3f7fc4", "b": "#fff6e2", "c": "#ffd23f", "n": 2 },
+        { "d": "r3", "a": "#3f7fc4", "b": "#fff6e2", "c": "#ffd23f", "n": 2 },
+        { "d": "r2", "a": "#3f7fc4", "b": "#fff6e2", "c": "#e8604c", "n": 2 },
+        { "d": "lunares", "a": "#4f9a6a", "b": "#fff6e2", "c": "#ffd23f", "n": 2 },
+        { "d": "lunares", "a": "#4f9a6a", "b": "#ffd23f", "c": "#ffd23f", "n": 2 },
+        { "d": "rombos", "a": "#8a63b8", "b": "#ffd23f", "c": "#fff6e2", "n": 2 },
+        { "d": "r3", "a": "#d6312b", "b": "#fff6e2", "c": "#fff6e2", "n": 1 }
+      ],
+      "sobra": "Y sobra uno: el de rayas rojas.", "mal": ["Casi. Mira el talón.", "Se parecen, pero no son hermanos. Serán primos.", "Cuenta las rayas."],
+      "gana": { "pon": ["parejas"], "di": [
+        "elsa: Seis parejas y uno solo. El mío.",
+        "briska/detective: Le falta un hilo en el puño. Justo del color del nuestro.",
+        "elsa: Entonces el otro va soltando lana por donde pasa.",
+        "briska/susto!: ¡Mira el suelo! ¡Hay más hilo! Va por el pasillo y se mete en el salón.",
+        "pulga: Qué casualidad. Yo ahí no entraría. Está oscuro y hay pelusas.",
+        "briska/contenta: Tengo una nariz y una pista. ¡Al salón!"
+      ] }
+    }
+  },
+  "escenas": {
+    "cocina": {
+      "titulo": "La cocina", "ancho": 760, "entra": 330,
+      "capas": [{ "usa": "cz-lavadora-abierta", "si": ["lavadora"], "x": 188, "y": 316, "w": 116, "h": 124 }],
+      "gente": [
+        { "id": "javi", "x": 428, "y": 508, "alto": 262 },
+        { "id": "elsa", "x": 600, "y": 510, "alto": 226, "si": ["!empezado"] }
+      ],
+      "cosas": [
+        { "id": "apasillo", "nombre": "Al pasillo", "x": 74, "y": 300, "w": 104, "h": 270, "ir": "pasillo", "llega": 640 },
+        { "id": "aterraza", "nombre": "Al tendedero", "x": 686, "y": 290, "w": 110, "h": 290, "ir": "tendedero", "llega": 110, "cierra": [
+          { "si": ["!lavadora"], "rot": [["javi: Con las patas vacías no se sale a tender. Norma de la casa."], ["javi: Cuando se abra la lavadora, sales. Con la colada."]] } ] },
+        { "id": "lavadora", "nombre": "La lavadora", "x": 246, "y": 378, "w": 116, "h": 124, "verbos": { "coger": "Abrir" },
+          "oler": [
+            { "si": ["!lavadora"], "pon": ["olida"], "di": ["briska: Huele a toalla. Y a camiseta de correr, o sea, a Elsa.", "pulga: ¿Lana?", "briska: Ni pizca. La lana huele a oveja y me pongo tensa."] },
+            { "di": ["briska: Huele a inocente."] } ],
+          "coger": [
+            { "si": ["lavadora"], "di": ["briska: Vacía. Una moneda, un botón y un garbanzo. El garbanzo no es de nadie."] },
+            { "si": ["!vista"], "pon": ["vista"], "juego": "mandos", "di": ["briska: Está atascada. Se ha parado a medias.", "javi: Alguien ha tocado los mandos. Alguien que llega justo a esa altura con el hocico.", "briska/sospecha: Hay muchos hocicos a esa altura.", "javi: En esta casa, uno.", "pulga: Si acaba el programa, suelta la puerta."] },
+            { "juego": "mandos" } ],
+          "morder": [{ "rot": [["briska: Dura. Con regusto a suavizante."], ["pulga: Se llama lavadora, no lavadura."]] }] },
+        { "id": "nota", "nombre": "Una nota en la nevera", "x": 540, "y": 236, "w": 62, "h": 78, "verbos": { "coger": "Leer" },
+          "oler": [{ "di": ["briska: Huele a Raquel y a imán."] }],
+          "coger": [{ "pon": ["nota"], "papel": "coladas" }],
+          "morder": [{ "di": ["pulga: Si te la comes, no la leemos.", "briska/sospecha: Pues la leo y luego hablamos."] }] },
+        { "id": "nevera", "nombre": "La nevera", "x": 540, "y": 362, "w": 98, "h": 150,
+          "oler": [{ "rot": [["briska/croqueta: Tres croquetas. Balda de en medio. Detrás del yogur."], ["briska: Siguen ahí. Solo comprobaba."]] }],
+          "coger": [{ "rot": [["javi: Briska…", "briska: Estaba mirando si se había metido el calcetín.", "javi: ¿Entre las croquetas?", "briska: Yo me metería ahí."], ["javi: Briska.", "briska: Ya me voy."]] }],
+          "morder": [{ "di": ["briska: Fría. No la recomiendo."] }] },
+        { "id": "tarro", "nombre": "El tarro de las galletas", "x": 336, "y": 272, "w": 56, "h": 62,
+          "oler": [{ "di": ["briska/contenta: Mantequilla. Vainilla. Felicidad."] }],
+          "coger": [
+            { "si": ["pinzas"], "di": ["javi: Ya has cogido una.", "briska: Era para el oso."] },
+            { "si": ["obj:galleta"], "di": ["pulga: Ya llevas una. En la bolsa, que es donde se llevan."] },
+            { "si": ["llena"], "da": "galleta", "di": ["briska/sospecha: La cojo. La guardo. No la muerdo.", "pulga: Estoy presenciando un milagro.", "briska: Es que no me cabe ni una miga."] },
+            { "pon": ["probada"], "rot": [
+              ["briska: Cojo una galleta para luego.", "briska/croqueta: …", "pulga: ¿Y la galleta?", "briska: Ha llegado luego."],
+              ["briska/croqueta: …", "pulga: Otra. Con hambre no hay galleta que llegue a la bolsa."] ] } ],
+          "morder": [{ "di": ["briska: Es de cristal. Lo sé porque ya lo intenté el martes."] }] },
+        { "id": "cuenco", "nombre": "Mi cuenco", "x": 612, "y": 556, "w": 84, "h": 56, "verbos": { "coger": "Mover", "morder": "Comer" },
+          "oler": [{ "si": ["llena"], "di": ["briska: Huele a misión cumplida."] }, { "di": ["briska: Pienso. Otra vez pienso. No pienso."] }],
+          "coger": [{ "di": ["briska: Pesa lo que pesa un cuenco lleno. O sea, demasiado para lo que es."] }],
+          "morder": [
+            { "si": ["llena"], "di": ["briska/ko: No puedo más. Y mira que es raro que lo diga."] },
+            { "si": ["!probada"], "di": ["briska: Eso no es comida. Es un trámite.", "pulga: Pues algún día habrá que hacerlo.", "briska: Primero, una galleta."] },
+            { "pon": ["llena"], "di": ["briska/croqueta: Ñam. Ñam. Ñam.", "briska/ko: Ya está. No me cabe ni una galleta.", "pulga: Eso puede venirnos muy bien."] } ] },
+        { "id": "javi", "nombre": "Javi", "x": 428, "y": 380, "w": 104, "h": 236, "persona": true,
+          "oler": [{ "di": ["briska: Café, suavizante y tranquilidad. Es Javi."] }],
+          "coger": [{ "elige": [
+            { "t": "¿Seguro que eran catorce?", "di": ["javi: Los conté dos veces. La segunda, con los dedos.", "briska: ¿Y te llegaban?", "javi: Me quité los zapatos."] },
+            { "t": "¿Y si se lo ha comido la lavadora?", "si": ["!lavadora"], "di": ["javi: Es lo que pienso yo. Pero no me deja abrirla.", "javi: Raquel dejó apuntado cómo va, en la nevera."] },
+            { "t": "¿Dónde están las pinzas?", "si": ["lavadora", "!pinzas"], "di": ["javi: Estaban en el tendedero. Luego pasó Aroa.", "javi: Y ya no digo más, que luego me riñe el oso."] },
+            { "t": "Yo no he sido", "di": ["javi: Te creo.", "briska/contenta: ¿Sí?", "javi: Un setenta por ciento.", "briska: Es mi récord."] } ] }],
+          "morder": [{ "di": ["pulga: A la familia no se la muerde. Es la norma uno.", "briska: ¿Y la dos?", "pulga: La dos es de croquetas."] }] }
+      ]
+    },
+    "tendedero": {
+      "titulo": "El tendedero", "ancho": 700, "entra": 120,
+      "capas": [
+        { "usa": "cz-p-toalla", "si": ["tendida"], "x": 250, "y": 192, "w": 62, "h": 78 },
+        { "usa": "cz-p-pantalon", "si": ["tendida"], "x": 314, "y": 192, "w": 62, "h": 78 },
+        { "usa": "cz-p-camiseta", "si": ["tendida"], "x": 378, "y": 192, "w": 62, "h": 78 },
+        { "usa": "cz-p-pijama", "si": ["tendida"], "x": 442, "y": 192, "w": 62, "h": 78 },
+        { "usa": "cz-p-gorra", "si": ["tendida"], "x": 506, "y": 192, "w": 62, "h": 78 } ],
+      "gente": [{ "id": "naia", "x": 606, "y": 528, "alto": 236 }],
+      "cosas": [
+        { "id": "acocina", "nombre": "A la cocina", "x": 80, "y": 300, "w": 110, "h": 280, "ir": "cocina", "llega": 640 },
+        { "id": "metodo", "nombre": "Un papel en la pared", "x": 182, "y": 256, "w": 56, "h": 72, "verbos": { "coger": "Leer" },
+          "oler": [{ "di": ["briska: Huele a rotulador y a orgullo."] }],
+          "coger": [{ "pon": ["metodo"], "papel": "metodo" }],
+          "morder": [{ "di": ["briska: Los inventos no se muerden. Se respetan."] }] },
+        { "id": "cuerda", "nombre": "La cuerda de tender", "x": 410, "y": 236, "w": 330, "h": 116, "verbos": { "coger": "Tender" },
+          "oler": [{ "si": ["tendida"], "di": ["briska: Huele a caso medio resuelto."] }, { "di": ["briska: Aquí hubo un calcetín. Con rayas.", "pulga: ¿Las rayas huelen?", "briska: Las rojas, un poco."] }],
+          "coger": [
+            { "si": ["tendida"], "di": ["briska: No la toco. Es la primera vez que algo me queda recto."] },
+            { "si": ["!pinzas"], "pon": ["sinpinzas"], "di": ["briska: Tengo la colada y no hay ni una pinza.", "naia: Se las llevó Aroa. Necesitaba un cocodrilo.", "briska: Como todos, alguna vez."] },
+            { "juego": "cuerda" } ],
+          "morder": [{ "di": ["naia: Si muerdes la cuerda, se cae todo.", "briska/sospecha: Lo digo por preguntar: ¿todo, todo?"] }] },
+        { "id": "maceta", "nombre": "El geranio", "x": 276, "y": 470, "w": 78, "h": 120,
+          "oler": [{ "di": ["briska: Flor, tierra y un hueso que no recuerdo haber escondido.", "briska/contenta: ¡Qué detalle he tenido conmigo!"] }],
+          "coger": [{ "di": ["briska: Mejor lo dejo. Así me llevo otra alegría el mes que viene."] }],
+          "morder": [{ "di": ["briska: Amargo. Las plantas saben defenderse."] }] },
+        { "id": "paloma", "nombre": "La paloma", "x": 470, "y": 326, "w": 66, "h": 58, "verbos": { "coger": "Interrogar" },
+          "oler": [{ "di": ["briska: Huele a pan de otro."] }],
+          "coger": [{ "rot": [["briska/detective: ¿Dónde estabas anoche?", "paloma: Cu.", "briska: ¿Y alguien puede confirmarlo?", "paloma: Cu, cu.", "pulga: Tiene coartada."], ["paloma: Cu.", "briska: No me gusta su tono."]] }],
+          "morder": [{ "di": ["briska: Vuela. Yo no. Sería humillante."] }] },
+        { "id": "naia", "nombre": "Naia", "x": 606, "y": 420, "w": 120, "h": 210, "persona": true,
+          "oler": [{ "di": ["briska: Huele a madera, a cuerdas y a canción a medio hacer."] }],
+          "coger": [{ "elige": [
+            { "t": "¿Qué tocas?", "di": ["naia: Una canción sobre un calcetín que se va de casa.", "briska: ¿Y cómo acaba?", "naia: No lo sé. Date prisa y la termino."] },
+            { "t": "¿Oíste algo anoche?", "di": ["naia: Sí. Un «plinc, plinc, plinc». Muy bajito, como un tambor de juguete.", "briska/sospecha: ¿Y venía de la cuerda?", "naia: Venía, se paró y se fue. Hacia dentro.", "pulga: Goteras. En esta casa hay muchísimas goteras."] },
+            { "t": "¿Sabes tender?", "si": ["!tendida"], "di": ["naia: Yo sí, pero Javi tiene un método. Está en la pared.", "naia: Le ha puesto firma y todo."] } ] }],
+          "morder": [{ "di": ["naia: La guitarra tampoco.", "briska: No he dicho nada.", "naia: Has mirado."] }] }
+      ]
+    },
+    "pasillo": {
+      "titulo": "El pasillo", "ancho": 760, "entra": 620,
+      "gente": [
+        { "id": "aroa", "x": 344, "y": 498, "alto": 172 },
+        { "id": "elsa", "x": 556, "y": 510, "alto": 226 }
+      ],
+      "cosas": [
+        { "id": "acocina", "nombre": "A la cocina", "x": 688, "y": 300, "w": 108, "h": 270, "ir": "cocina", "llega": 140 },
+        { "id": "asalon", "nombre": "Al salón", "x": 92, "y": 300, "w": 124, "h": 270, "ir": "salon", "llega": 120, "cierra": [
+          { "si": ["!parejas"], "rot": [["elsa: Por ahí no hemos mirado.", "briska: Está a oscuras. Primero agotemos las pistas con luz."], ["pulga: ¿El salón? Allí no hay nada. Pelusas. Nada."]] } ] },
+        { "id": "perchero", "nombre": "El perchero", "x": 232, "y": 262, "w": 104, "h": 120,
+          "oler": [{ "di": ["briska/contenta: Parque. Parque. Lluvia. Parque. ¡Es mi mueble favorito!"] }],
+          "coger": [{ "di": ["briska: Si cojo la correa, tendremos que salir. Y estoy trabajando."] }],
+          "morder": [{ "di": ["briska: La manga de la izquierda ya la mordí de cachorra. Tiene valor sentimental."] }] },
+        { "id": "espejo", "nombre": "El espejo", "x": 452, "y": 226, "w": 74, "h": 104, "verbos": { "coger": "Mirarse" },
+          "oler": [{ "di": ["briska: No huele a nadie. Qué sospechoso."] }],
+          "coger": [{ "rot": [["briska/sospecha: Esa perra me está siguiendo.", "pulga: Eres tú.", "briska/contenta: Pues qué guapa."], ["briska/contenta: Sigue igual de guapa."]] }],
+          "morder": [{ "di": ["briska: Ella ha intentado morderme a la vez. Empate."] }] },
+        { "id": "aroa", "nombre": "Aroa", "x": 344, "y": 410, "w": 104, "h": 150, "persona": true,
+          "usar": { "galleta": [{ "pon": ["pinzas"], "quita": "galleta", "da": "pinzas", "di": [
+            "aroa!: ¡Una galleta entera!", "aroa: El oso dice que gracias. Y que está blandita.", "briska/ko~: Blandita.",
+            "aroa: Toma las pinzas. El cocodrilo ya se iba a dormir."] }],
+            "colada": [{ "di": ["aroa: ¡Mi pijama! Está mojado.", "briska: En ello estamos."] }] },
+          "oler": [{ "si": ["pinzas"], "di": ["briska: Huele a galleta. Ay."] }, { "di": ["briska: Huele a cuento y a plástico de colores. Hay pinzas."] }],
+          "coger": [
+            { "si": ["pinzas"], "di": ["aroa: Ahora el cocodrilo es un tren. No hacen falta pinzas, hace falta imaginación."] },
+            { "si": ["lavadora"], "pon": ["trato"], "di": ["briska: Necesito esas pinzas.", "aroa: No son pinzas. Es un cocodrilo.", "briska: Necesito ese cocodrilo.", "aroa: Lo guarda el oso. Y el oso, con hambre, no negocia.", "pulga: ¿Y qué come el oso?", "aroa: Galletas. Enteras. Sin babas."] },
+            { "di": ["aroa: Chsss. Hay un cocodrilo.", "briska: Son pinzas de tender.", "aroa: Eso quiere que pienses."] } ],
+          "morder": [{ "di": ["aroa!: ¡El cocodrilo muerde primero!", "briska/susto: Me retiro con dignidad."] }] },
+        { "id": "elsa", "nombre": "Elsa", "x": 560, "y": 392, "w": 92, "h": 210, "persona": true,
+          "oler": [{ "di": ["briska: Huele a zapatilla y a ganas de ganar."] }],
+          "coger": [{ "elige": [
+            { "t": "¿De verdad da suerte?", "di": ["elsa: Con él he ganado tres carreras.", "briska: ¿Y sin él?", "elsa: Cuatro. Pero con menos suerte."] },
+            { "t": "¿Alguna pista?", "si": ["!tendida"], "di": ["elsa: Aquí hay trece calcetines y ninguna pista.", "elsa: Mira tú por dónde pasaron: la lavadora, la cuerda y esta cesta. En ese orden."] },
+            { "t": "¡Mira qué hilo!", "si": ["tendida", "!parejas"], "di": ["elsa: ¡Es del mío! Ese rojo no lo tiene nadie.", "elsa: Hay que ver a cuál de la cesta le falta. Ayúdame a emparejarlos."] },
+            { "t": "Lo voy a encontrar", "di": ["elsa: Lo sé. Tienes la mejor nariz de la casa.", "briska/contenta: Y del portal."] } ] }],
+          "morder": [{ "di": ["elsa: Te saco cincuenta metros antes de que abras la boca.", "briska: Cien."] }] },
+        { "id": "cesta", "nombre": "La cesta de los calcetines", "x": 462, "y": 520, "w": 100, "h": 76, "verbos": { "coger": "Emparejar" },
+          "usar": { "hilo": [{ "si": ["!parejas"], "juego": "parejas", "di": ["briska/detective: A uno de estos le falta este hilo.", "elsa: Vamos a emparejarlos. El que sobre, habla."] }] },
+          "oler": [{ "di": ["briska: Trece olores distintos. Doce son de limpio. El otro es de aventura."] }],
+          "coger": [
+            { "si": ["parejas"], "di": ["elsa: Doblados y por parejas. Esto hay que enseñárselo a Raquel."] },
+            { "si": ["tendida"], "juego": "parejas", "di": ["briska/detective: A uno de estos le falta el hilo que llevo.", "elsa: Vamos a emparejarlos. El que sobre, habla."] },
+            { "di": ["elsa: Son trece. Ya los he contado.", "pulga: Sin saber qué buscas, un calcetín es solo un calcetín.", "briska: Volveré con una prueba."] } ],
+          "morder": [{ "di": ["elsa: Briska.", "briska: Era para ver si estaban al dente."] }] }
+      ]
+    },
+    "salon": {
+      "titulo": "El salón", "ancho": 640, "entra": 120, "noche": true,
+      "capas": [{ "usa": "cz-lucecita", "si": ["!fin"], "x": 380, "y": 452, "w": 44, "h": 30 }],
+      "gente": [],
+      "cosas": [
+        { "id": "apasillo", "nombre": "Al pasillo", "x": 44, "y": 330, "w": 80, "h": 250, "ir": "pasillo", "llega": 170 },
+        { "id": "lampara", "nombre": "La lámpara", "x": 582, "y": 300, "w": 80, "h": 230, "verbos": { "coger": "Encender" },
+          "oler": [{ "di": ["briska: Huele a bombilla fundida."] }],
+          "coger": [{ "di": ["briska: No se enciende.", "pulga: Qué mala pata. Pues nada, a dormir."] }],
+          "morder": [{ "di": ["briska: Ya me disfracé de esto una vez. Le tengo cariño."] }] },
+        { "id": "sofa", "nombre": "El sofá", "x": 322, "y": 420, "w": 330, "h": 150, "verbos": { "coger": "Mirar debajo" },
+          "oler": [{ "di": ["briska/sospecha: Lana roja. Pelusa. Y algo más. Algo pequeño."] }],
+          "coger": [
+            { "si": ["fin"], "di": ["briska: No quepo. Necesito un plan y ser mucho más pequeña.", "pulga: Eso, para el próximo capítulo."] },
+            { "fin": true, "di": [
+              "briska: El hilo se mete por aquí debajo.", "briska/sospecha: Está muy oscuro. Pero al fondo hay… ¿una lucecita?",
+              "paraalguien!: ¡Plinc! ¡Plinc! ¡Plinc!", "briska/susto!: ¡Se ha apagado!",
+              "pulga: Goteras. Lo que yo te diga.", "briska/detective: Las goteras no apagan la luz."] } ],
+          "morder": [{ "di": ["briska: Este cojín y yo tenemos un acuerdo."] }] }
+      ]
+    }
+  },
+  "calcetines": [
+    { "id": "c1", "esc": "cocina", "x": 520, "y": 142, "gira": 80 }, { "id": "c2", "esc": "cocina", "x": 172, "y": 288, "gira": -20 }, { "id": "c3", "esc": "cocina", "x": 398, "y": 164, "gira": 8 },
+    { "id": "c4", "esc": "tendedero", "x": 246, "y": 184, "gira": 0 }, { "id": "c5", "esc": "tendedero", "x": 520, "y": 420, "gira": 14 }, { "id": "c6", "esc": "tendedero", "x": 304, "y": 424, "gira": -30 },
+    { "id": "c7", "esc": "pasillo", "x": 252, "y": 316, "gira": 10 }, { "id": "c8", "esc": "pasillo", "x": 474, "y": 160, "gira": 84 }, { "id": "c9", "esc": "pasillo", "x": 170, "y": 402, "gira": -12 },
+    { "id": "c10", "esc": "salon", "x": 214, "y": 372, "gira": 24 }
+  ],
+  "objetivos": [
+    { "hecho": "lavadora", "titulo": "Abrir la lavadora", "pistas": [
+      "Una lavadora se abre cuando acaba. Y acaba cuando el programa es el bueno.",
+      "Huele la lavadora para saber qué hay dentro. Luego lee la nota de la nevera.",
+      "Hay toallas y ropa de deporte: manda el deporte. 40°, giro suave y un tapón." ] },
+    { "hecho": "pinzas", "titulo": "Conseguir pinzas para tender", "pistas": [
+      "Las pinzas las tiene Aroa, en el pasillo. Y su oso tiene hambre.",
+      "Hay galletas en la cocina, pero con hambre te las comes por el camino. ¿Y si comes antes?",
+      "Prueba una galleta, vacía tu cuenco, coge otra galleta y dásela a Aroa: tócala en la bolsa y luego toca a Aroa." ] },
+    { "hecho": "tendida", "titulo": "Tender la colada", "pistas": [
+      "Javi tiende siempre igual. Está muy orgulloso y lo ha puesto en la pared del tendedero.",
+      "Empieza por las puntas: la toalla en la puerta y la gorra al sol. El pijama va pegado a la gorra.",
+      "Desde la puerta: toalla, pantalón, camiseta, pijama y gorra." ] },
+    { "hecho": "parejas", "titulo": "Emparejar los calcetines", "pistas": [
+      "El hilo es de un calcetín. Y los calcetines están en la cesta del pasillo.",
+      "Toca la cesta y empareja. Hay tres parejas azules que solo cambian en las rayas o en el talón.",
+      "Azules: unos tienen tres rayas; otros, dos y el talón amarillo; otros, dos y el talón rojo. Verdes: lunares claros con claros y amarillos con amarillos." ] },
+    { "hecho": "fin", "titulo": "Seguir el hilo", "pistas": [
+      "¿De verdad hay que seguirlo? Con lo bien que se está aquí.",
+      "El hilo entra en el salón. La puerta está al fondo del pasillo.",
+      "En el salón, mira debajo del sofá. Pero que conste que yo no te lo he dicho." ] }
+  ],
+  "cierre": ["El calcetín ha entrado debajo del sofá.", "Y alguien, ahí debajo, ha apagado la luz."],
+  "vagos": {
+    "usar": ["briska: Aquí no pega.", "pulga: Tienes mucha imaginación. Demasiada.", "briska: Lo intento otra vez, pero de otra manera. O no."],
+    "calcetin": ["briska/contenta: ¡Otro para el cajón!", "pulga: Uno más. Esta casa es un misterio de lana.", "briska: Este no es. Pero me lo quedo."]
+  }
+}

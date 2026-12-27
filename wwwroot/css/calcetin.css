@@ -1,0 +1,88 @@
+/* «Briska y el calcetín perdido». Tinta y colores del cómic (comic.css: las variables --e-… y los trazos .cm-t/.cm-o). Portada: .cz-portada; partida: .cz-juego. */
+.cz * { box-sizing: border-box; }
+.cz-cal .a { fill: var(--a); } .cz-cal .b { stroke: var(--b); fill: none; stroke-linecap: round; } .cz-cal .bf { fill: var(--b); } .cz-cal .c { fill: var(--c); }
+.cz-cal .borde { fill: none; stroke: #2a2035; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; } .cz-cal .fino { stroke-width: 3; }
+.cz-volver, .cz-ico { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2.5px solid var(--marco); border-radius: 50%; background: var(--papel); color: var(--tinta) !important; text-decoration: none; cursor: pointer; }
+.cz-volver { padding-bottom: 4px; font-size: 26px; line-height: 1; }
+.cz-ico svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .cz-ico .no, .cz-ico.callado .si { display: none; } .cz-ico.callado .no { display: inline; }
+.cz a:focus-visible, .cz button:focus-visible { outline: 3px solid var(--rojo); outline-offset: 2px; }
+
+/* ---------- portada ---------- */
+body:has(.cz-portada) { background: #cfeae5 radial-gradient(#a9d3cc 1.4px, transparent 1.5px) 0 0 / 13px 13px; }
+.cz-titulo { position: relative; } .cz-titulo .cz-volver { position: absolute; left: 0; top: 0; z-index: 2; }
+.cz-cartel { position: relative; height: 210px; border: 3px solid var(--marco); border-radius: 6px; background: #3f5fa8 radial-gradient(#ffffff22 1.6px, transparent 1.7px) 0 0 / 11px 11px; overflow: hidden; }
+.cz-cartel img { position: absolute; right: 4px; top: 16px; height: 232px; }
+.cz-cartel h1 { position: absolute; left: 14px; bottom: 14px; max-width: 62%; margin: 0; font: 400 2.75rem/.95 Bangers, Fredoka, sans-serif; letter-spacing: .02em; color: #ffd23f; -webkit-text-stroke: 7px #221a2c; paint-order: stroke fill; }
+.cz-cartel h1 small { display: block; font-size: 1.5rem; color: #fff; }
+.cz-intro { margin: 14px 2px 16px; }
+.cz-caps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cz-caps a, .cz-caps div { display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 8px 12px 8px 8px; background: var(--papel); border: 2.5px solid var(--marco); border-radius: 6px; color: var(--tinta); text-decoration: none; }
+.cz-caps div { background: none; border-style: dashed; min-height: 56px; }
+.cz-n { flex: none; display: grid; place-items: center; width: 46px; height: 46px; background: var(--rojo); color: #fff; font: 400 1.7rem/1 Bangers, sans-serif; border-radius: 4px; } .cz-caps div .cz-n { background: none; color: var(--suave); } .cz-caps .hecho .cz-n { background: #2f7a52; }
+.cz-t { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; } .cz-t b { font-weight: 600; font-size: 1.12rem; } .cz-t span, .cz-t small { color: var(--suave); font-size: .92rem; }
+.cz-ir { flex: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.cz-portada h2 { margin: 26px 0 4px; font: 400 1.7rem/1 Bangers, Fredoka, sans-serif; letter-spacing: .02em; } .cz-nota { margin: 0 0 10px; color: var(--suave); }
+.cz-cajon-t { display: flex; justify-content: space-between; margin: 0 2px 4px; font-weight: 600; } .cz-cajon-t span { font-weight: 500; color: var(--suave); }
+.cz-cajon { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 14px; padding: 10px; background: #a9693d; border: 3px solid var(--marco); border-radius: 6px; box-shadow: inset 0 10px 0 #00000026; }
+.cz-cajon svg { width: 100%; } .cz-cajon .falta { filter: brightness(0); opacity: .22; }
+
+/* ---------- partida ---------- */
+.cz-juego { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; max-width: none; margin: 0; padding: env(safe-area-inset-top) 0 0; background: var(--papel); font-size: 16px; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+body:has(.cz-juego) { overflow: hidden; background: var(--papel, #fffaf0); }
+.cz-cab { flex: none; min-height: 64px; display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-bottom: 3px solid var(--marco); }
+.cz-donde { flex: 1; min-width: 0; margin: 0; line-height: 1.15; } .cz-donde b { display: block; font: 400 1.35rem/1 Bangers, Fredoka, sans-serif; letter-spacing: .02em; } .cz-donde span { display: block; font-size: .86rem; color: var(--suave); }
+.cz-cuenta { flex: none; display: flex; align-items: center; gap: 2px; font-weight: 600; font-size: .92rem; } .cz-cuenta svg { width: 24px; height: 24px; }
+.cz-visor { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; background: var(--e-tinta); touch-action: none; cursor: pointer; transition: opacity .18s; } .cz-visor.funde { opacity: 0; }
+.cz-mundo { position: absolute; left: 0; top: 0; height: 620px; transform-origin: 0 0; transition: transform .4s ease-out; } .cz-mundo.quieto { transition: none; }
+.cz-mundo > svg, .cz-mundo > img { position: absolute; pointer-events: none; max-width: none; }
+.cz-fondo { left: 0; top: 0; height: 620px; }
+.cz-mundo > img { transform: translateX(-50%); }
+.cz-briska { height: 178px; top: 420px; transition: left var(--anda, .5s) linear; } .cz-mundo > img.espejo { transform: translateX(-50%) scaleX(-1); }
+.cz-pulga { height: 62px; top: 540px; transition: left var(--anda, .5s) linear .08s; }
+.cz-briska.anda { animation: cz-anda .26s ease-in-out infinite alternate; } @keyframes cz-anda { from { margin-top: 0; } to { margin-top: -7px; } }
+.cz-habla { animation: cz-dice .3s ease-out; } @keyframes cz-dice { 40% { margin-top: -6px; } }
+.cz-zona { position: absolute; padding: 0; border: 0; background: none; border-radius: 12px; cursor: pointer; }
+.cz-zona span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--inv, 1)); width: max-content; max-width: 130px; padding: 1px 7px 2px; background: #ffd23f; color: #221a2c; border: 2px solid #221a2c; border-radius: 4px; font: 600 13px/1.2 Fredoka, Nunito, sans-serif; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.cz-ver .cz-zona, .cz-zona.elegida { box-shadow: 0 0 0 4px #ffd23f, 0 0 0 7px #221a2c; } .cz-ver .cz-zona span { opacity: 1; }
+.cz-zona.sale::after { content: ""; position: absolute; left: 50%; bottom: 10px; width: 30px; height: 30px; margin-left: -15px; border: solid #221a2c; border-width: 0 0 0 0; background: #ffd23f; clip-path: polygon(0 32%, 52% 32%, 52% 6%, 100% 50%, 52% 94%, 52% 68%, 0 68%); filter: drop-shadow(0 0 0 #221a2c); } .cz-zona.sale.izq::after { transform: scaleX(-1); }
+.cz-suelto { position: absolute; width: 56px; height: 56px; padding: 11px; border: 0; background: none; cursor: pointer; } .cz-suelto svg { width: 34px; height: 34px; display: block; }
+.cz-brilla { animation: cz-late 1.6s ease-in-out infinite alternate; } @keyframes cz-late { from { opacity: .3; } }
+
+.cz-globo { position: absolute; z-index: 3; width: max-content; max-width: min(88%, 420px); padding: 8px 14px 10px; background: var(--globo); color: var(--globo-t); border: 2.6px solid var(--e-tinta); border-radius: 18px; font: 500 1.06rem/1.28 Fredoka, Nunito, sans-serif; text-align: left; text-wrap: pretty; cursor: pointer; }
+.cz-globo:focus-visible { outline: none !important; }
+.cz-globo b { display: block; font-size: .8rem; font-weight: 600; color: #8d2a20; } .cz-globo::after { content: "▸"; position: absolute; right: 9px; bottom: 1px; font-size: .85rem; color: #8d2a20; animation: cz-late .7s ease-in-out infinite alternate; }
+.cz-globo i { position: absolute; bottom: -8px; width: 14px; height: 14px; margin-left: -7px; background: inherit; border: solid var(--e-tinta); border-width: 0 2.6px 2.6px 0; transform: rotate(45deg); }
+.cz-globo.grita span { font: 400 1.4rem/1.1 Bangers, Fredoka, sans-serif; letter-spacing: .025em; } .cz-globo.piensa { border-radius: 28px; font-style: italic; } .cz-globo.piensa i { border-radius: 50%; border-width: 2.4px; bottom: -15px; width: 10px; height: 10px; }
+
+.cz-pie { flex: none; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); border-top: 3px solid var(--marco); }
+.cz-accion { min-height: 80px; } .cz-accion p { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 26px; margin: 0 0 4px; font-weight: 600; } .cz-accion p.nada { min-height: 76px; justify-content: center; text-align: center; font-weight: 500; color: var(--suave); }
+.cz-verbos { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.cz-boton { min-height: 48px; padding: 4px 10px; border: 2.5px solid var(--marco); border-radius: 6px; background: var(--amarillo); color: #221a2c; font: 600 1.05rem/1.15 Fredoka, Nunito, sans-serif; cursor: pointer; } .cz-boton:active { transform: translateY(2px); } .cz-boton.rojo { background: var(--rojo); color: #fff; } .cz-boton.claro { background: var(--globo); color: var(--globo-t); }
+.cz-bolsa { display: flex; align-items: stretch; gap: 8px; margin-top: 8px; }
+.cz-objetos { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; min-height: 58px; padding: 4px 8px; border: 2.5px dashed var(--suave); border-radius: 6px; color: var(--suave); font-size: .92rem; }
+.cz-objetos button { flex: none; width: 50px; height: 50px; padding: 3px; border: 2.5px solid transparent; border-radius: 6px; background: none; cursor: pointer; } .cz-objetos button.lista { background: var(--amarillo); border-color: var(--marco); } .cz-objetos svg { width: 100%; height: 100%; display: block; }
+.cz-pista { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 74px; padding: 2px 4px 3px; border: 2.5px solid var(--marco); border-radius: 6px; background: var(--globo); color: var(--globo-t); font: 600 .9rem/1.1 Fredoka, Nunito, sans-serif; cursor: pointer; } .cz-pista img { height: 34px; }
+.cz-sinred { margin: 6px 0 0; padding: 4px 8px; background: var(--rojo); color: #fff; border-radius: 4px; font-size: .9rem; }
+
+/* paneles, papeles y elecciones */
+.cz-capa { position: absolute; inset: 0; z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 14px; background: #1a1428b8; overflow-y: auto; } .cz-capa[hidden] { display: none; } .cz-capa.abajo { place-items: end center; background: #1a142866; }
+.cz-hoja { position: relative; width: min(100%, 440px); padding: 16px; background: var(--papel); color: var(--tinta); border: 3px solid var(--marco); border-radius: 8px; outline: 0; } @media (prefers-color-scheme: dark) { .cz-hoja { border-color: #6b5a86; } }
+.cz-hoja h2 { margin: 0 44px 6px 0; font: 400 1.7rem/1 Bangers, Fredoka, sans-serif; letter-spacing: .02em; } .cz-hoja > p { margin: 0 0 12px; } .cz-hoja > .cz-boton + p { margin-top: 12px; }
+.cz-cierra { position: absolute; right: 8px; top: 8px; } .cz-hoja .ancho { display: block; width: 100%; margin-top: 10px; } .cz-hoja a.cz-boton { display: grid; place-items: center; text-decoration: none; }
+.cz-dice { min-height: 1.35em; font-weight: 600; } .cz-hoja.no { animation: cz-no .3s; } @keyframes cz-no { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+.cz-papel { margin: 0 0 12px; padding: 12px 14px 10px; background: #fffbe9; color: #2a2035; border-radius: 3px; box-shadow: 0 2px 0 #0003, inset 0 0 0 1px #0001; } .cz-papel p { margin: 0 0 7px; } .cz-papel h3 { margin: 0 0 8px; font-size: 1.1rem; font-weight: 600; } .cz-papel footer { text-align: right; font-style: italic; }
+.cz-dial { display: grid; grid-template-columns: minmax(0, 1fr) 46px 88px 46px; align-items: center; gap: 6px; margin-bottom: 8px; } .cz-dial b { font-weight: 600; } .cz-dial output { text-align: center; padding: 10px 2px; background: #1a2b26; color: #9ff0c0; border-radius: 4px; font-weight: 600; font-size: .98rem; line-height: 1.15; }
+.cz-cuerda { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding-top: 6px; border-top: 4px solid var(--suave); } .cz-cuerda button { padding: 0 0 4px; border: 2.5px solid transparent; border-radius: 6px; background: none; color: var(--tinta); font: 500 .8rem/1.1 Fredoka, Nunito, sans-serif; cursor: pointer; } .cz-cuerda svg { display: block; width: 100%; margin-top: -10px; } .cz-cuerda .toca, .cz-montones .toca { background: var(--amarillo); border-color: var(--marco); color: #221a2c; }
+.cz-lados { display: flex; justify-content: space-between; margin: 0 2px 4px; font-size: .9rem; color: var(--suave); }
+.cz-montones { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; } .cz-montones button { aspect-ratio: 1; padding: 2px; border: 2.5px solid transparent; border-radius: 6px; background: none; cursor: pointer; transition: opacity .3s, transform .3s; } .cz-montones svg { display: block; width: 100%; height: 100%; } .cz-montones .fuera { opacity: 0; transform: scale(.4); pointer-events: none; }
+.cz-opciones { display: grid; gap: 8px; } .cz-opciones .dicho { opacity: .62; }
+.cz-fin { text-align: center; } .cz-fin h2 { margin: 6px 0 10px; font-size: 2.4rem; color: var(--rojo); } .cz-fin small { font-weight: 600; } .cz-fin img { height: 130px; } @media (prefers-color-scheme: dark) { .cz-fin h2 { color: #ff8d7c; } body:has(.cz-portada) { background: #14211f radial-gradient(#22393a 1.4px, transparent 1.5px) 0 0 / 13px 13px; color-scheme: dark; } .cz-caps a, .cz-cajon, .cz-cartel, .cz-volver, .cz-ico { border-color: #6b5a86; } .cz-caps .hecho .cz-n { background: #2f7a52; } }
+
+@media (max-width: 359px) { .cz-cab { gap: 5px; padding-inline: 7px; } .cz-cab .cz-volver, .cz-cab .cz-ico { width: 40px; height: 40px; } .cz-donde b { font-size: 1.12rem; } .cz-donde span { font-size: .78rem; } .cz-cuenta svg { width: 18px; } .cz-cuenta { font-size: .82rem; } .cz-dial { grid-template-columns: 46px minmax(0, 1fr) 46px; gap: 2px 6px; } .cz-dial b { grid-column: 1 / -1; } }
+
+/* tumbado: la escena a la izquierda y los mandos a la derecha */
+@media (orientation: landscape) and (max-height: 560px) {
+  .cz-juego { display: grid; grid-template: auto 1fr / 1fr 270px; } .cz-cab { grid-column: 1 / -1; min-height: 0; padding-block: 3px; } .cz-visor { min-width: 0; } .cz-pie { border-top: 0; border-left: 3px solid var(--marco); overflow-y: auto; }
+}
+@media (min-width: 760px) and (min-height: 561px) { .cz-pie { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; } .cz-bolsa { margin-top: 0; } .cz-portada { max-width: 620px; } }
+@media (prefers-reduced-motion: reduce) { .cz *, .cz-mundo { animation: none !important; transition: none !important; } }

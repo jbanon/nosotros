@@ -1,0 +1,7 @@
+[
+  { "n": 1, "id": "cap1", "titulo": "La lavadora", "sub": "Entran catorce y salen trece", "desde": "2027-01-02" },
+  { "n": 2, "id": "cap2", "titulo": "Debajo del sofá", "sub": "Un mundo de pelusas", "desde": null },
+  { "n": 3, "id": "cap3", "titulo": "Los cuartos", "sub": "Aquí alguien miente. Un poco", "desde": null },
+  { "n": 4, "id": "cap4", "titulo": "El parque", "sub": "Todo se huele", "desde": null },
+  { "n": 5, "id": "cap5", "titulo": "El altillo", "sub": "Y hasta aquí podemos leer", "desde": null }
+]

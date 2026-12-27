@@ -1,0 +1,91 @@
+@page
+@model Love.Pages.Juegos.CalcetinModel
+@{
+    ViewData["Title"] = "Briska y el calcetín perdido";
+    if (Model.Cap != null) ViewData["SinNav"] = true;
+    var es = System.Globalization.CultureInfo.GetCultureInfo("es-ES");
+    var cajon = Model.Capitulos.Where(f => f.Abierto).ToList();
+}
+@section Head {
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/comic.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/calcetin.css" asp-append-version="true" />
+}
+@if (Model.Cap == null)
+{
+    <div class="cz cz-portada">
+        <partial name="_CalcetinDibujos" />
+        <header class="cz-titulo">
+            <a class="cz-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+            <div class="cz-cartel">
+                <img src="/img/briska/comic/detective.webp" alt="Briska con gorra de detective y una lupa" />
+                <h1><small>Briska y el</small> calcetín perdido</h1>
+            </div>
+        </header>
+        <p class="cz-intro">Entraron catorce en la lavadora y salieron trece. Todos miran a Briska. Por una vez, no ha sido ella. Y piensa demostrarlo.</p>
+        <ol class="cz-caps">
+            @foreach (var f in Model.Capitulos)
+            {
+                <li class="@(f.Abierto ? "abierto" : "") @(f.Hecho ? "hecho" : "")">
+                    @if (f.Abierto)
+                    {
+                        <a href="/Juegos/Calcetin?cap=@f.C.N">
+                            <span class="cz-n">@f.C.N</span>
+                            <span class="cz-t"><b>@f.C.Titulo</b><span>@(f.Empezado ? $"A medias. Toca: {f.Ahora!.ToLower(es)}" : f.C.Sub)</span>@if (f.Antes) { <small>Solo lo ves tú: se abre el @f.C.Desde!.Value.ToString("d 'de' MMMM", es)</small> }</span>
+                            <span class="cz-ir">@(f.Empezado ? "Seguir" : f.Hecho ? "Resuelto" : "Jugar")</span>
+                        </a>
+                    }
+                    else
+                    {
+                        <div><span class="cz-n">@f.C.N</span><span class="cz-t"><b>Capítulo @f.C.N</b><span>@(f.C.Desde is { } d ? $"Se abre el {d.ToString("d 'de' MMMM", es)}" : "Briska aún está atando cabos")</span></span></div>
+                    }
+                </li>
+            }
+        </ol>
+        <h2>El cajón de los calcetines</h2>
+        <p class="cz-nota">En cada capítulo hay diez calcetines sueltos por la casa. Ninguno es el de Elsa, pero también tienen dueño.</p>
+        @foreach (var f in cajon)
+        {
+            <p class="cz-cajon-t">Capítulo @f.C.N <span>@f.Cajon.Count de @Love.Services.Calcetin.Calcetines</span></p>
+            <div class="cz-cajon" role="img" aria-label="@f.Cajon.Count calcetines de @Love.Services.Calcetin.Calcetines">
+                @for (var i = 0; i < Love.Services.Calcetin.Calcetines; i++)
+                {
+                    var c = Love.Services.Calcetin.Pintas[i];
+                    <svg viewBox="0 0 100 100" class="@(f.Cajon.Contains($"c{i + 1}") ? "" : "falta")" style="--a:@c.A;--b:@c.B;--c:@c.C"><use href="#cz-c-@c.D" /></svg>
+                }
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="cz cz-juego" id="cz" data-cap="@Model.Cap.N">
+        <partial name="_CalcetinDibujos" />
+        <h1 class="cm-quien">Capítulo @Model.Cap.N: @Model.Cap.Titulo</h1>
+        <header class="cz-cab">
+            <a class="cz-volver" href="/Juegos/Calcetin" aria-label="Volver a los capítulos">‹</a>
+            <p class="cz-donde"><b id="cz-sitio"></b><span id="cz-meta"></span></p>
+            <span class="cz-cuenta" id="cz-cuenta" aria-live="polite"></span>
+            <button type="button" class="cz-ico" id="cz-ver" aria-label="Enseñar lo que se puede tocar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c5-8 15-8 20 0-5 8-15 8-20 0z" /><circle cx="12" cy="12" r="3.2" /></svg></button>
+            <button type="button" class="cz-ico" id="cz-mudo" aria-label="Sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" /><path class="si" d="M16 9c2 2 2 4 0 6M19 6.5c4 4 4 7 0 11" /><path class="no" d="M16 9.5l5 5M21 9.5l-5 5" /></svg></button>
+        </header>
+        <div class="cz-visor" id="cz-visor">
+            <div class="cz-mundo" id="cz-mundo"></div>
+            <button type="button" class="cz-globo" id="cz-globo" hidden><b id="cz-quien"></b><span id="cz-frase"></span><i id="cz-pico" aria-hidden="true"></i></button>
+        </div>
+        <div class="cz-pie">
+            <div class="cz-accion" id="cz-accion" aria-live="polite"></div>
+            <div class="cz-bolsa"><div class="cz-objetos" id="cz-objetos"></div><button type="button" class="cz-pista" id="cz-pista"><img src="/img/briska/comic/pulga.webp" alt="" />Pista</button></div>
+            <p class="cz-sinred" id="cz-sinred" hidden>Sin guardar: no hay conexión. Se reintenta solo.</p>
+        </div>
+        <div class="cz-capa" id="cz-capa" hidden><div class="cz-hoja" id="cz-hoja" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+        <script id="cz-datos" type="application/json">@Html.Raw(Model.Datos)</script>
+    </div>
+}
+@section Scripts {
+    @if (Model.Cap != null)
+    {
+        <script src="/js/calcetin-motor.js" asp-append-version="true"></script>
+        <script src="/js/calcetin.js" asp-append-version="true"></script>
+    }
+}
