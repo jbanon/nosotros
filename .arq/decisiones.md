@@ -1176,7 +1176,7 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Los destinos siguientes son secretos: en el pasaporte salen como «destino secreto» hasta que Javier los decida.
 - **Modo oscuro siempre** (Javier, 2026-12-27): si el móvil está en oscuro, todo lo de Mundo se ve en oscuro, y cuidado. Cada entrega se
   mira en capturas en claro y en oscuro. La tarjeta de las portadas es de laca roja con colores fijos: se lee igual sobre cualquier tema.
-- La tarjeta va también, en pequeño, al pie de **Gastos** solo para Javi (es su portada).
+- Gastos NO lleva la tarjeta (Javier, 2026-12-27: «la parte de Briska es en la portada y en los juegos»).
 - Las Briskas de China están en `Briskas.China` (no salen con el dado), con sala propia en el Salón («Por el mundo · China») y en la portada
   de China, en silueta hasta ganarlas. Cuentan en el total del Salón. Se dan con `Briskas.Desbloquear` al superar cada prueba.
 - **Prueba de los reflejos: «Croquetas al vapor»** (`/Mundo/Croquetas`). Briska revienta a palillazos los jiaozi que botan (ella los llama
