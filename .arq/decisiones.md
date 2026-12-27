@@ -1201,3 +1201,7 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   Los invitados no lo tienen.
 - **Foto fija**: los récords no llevan año, así que al empezar 2027 `ResumenProgramador` guarda la cuenta en Config `resumen:2026` y ya no cambia.
 - Datos en `Services/ResumenAnual.cs`; textos y orden, en `ResumenPantallas.cs`; aspecto en `css/resumen.css` (`rs-`) y `js/resumen.js`.
+- **Licencias de material de fuera** (Arq, 2026-12-27): además de dominio público, CC0 y CC-BY, valen **CC BY-SA** (con atribución en la
+  propia obra y en CREDITOS.md; uso privado con sesión) y NC. ND no, si se corta o se monta.
+- **Corto «Episodio 1: China»**: mudo (Javier), con rótulos y la tira de Bripulgosa como subtítulo, vertical 1080×1920, música real
+  descargada. Hecho con Remotion en `tools/mundo/corto/`; el mp4 y su cartel viven en `Seed/mundo/china/` y los sirve `/Mundo/China` con sesión.

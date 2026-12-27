@@ -1,0 +1,17 @@
+{
+  "name": "corto-china",
+  "private": true,
+  "description": "El pasaporte de las mil huellas · Episodio 1: China (corto animado, Remotion)",
+  "scripts": {
+    "estudio": "remotion studio src/index.jsx",
+    "foto": "remotion still src/index.jsx Episodio1",
+    "render": "remotion render src/index.jsx Episodio1"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "^4.0.551",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.551"
+  }
+}

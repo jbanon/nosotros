@@ -10,7 +10,7 @@
 
 ## Hilos abiertos
 - **Cola Opus/Fable** (Javier, 2026-12-27): Opus → «Nuestro 2026» (31-12) → cómic semanal de Briska (4 viñetas los lunes) → aventura gráfica «Briska y el calcetín perdido» por capítulos. Fable → China (entregas) → corto episodio 1. Cada entrega la revisa el otro (Opus revisa a Fable y viceversa) antes de avisar a Arq.
-- **Briska por el mundo · China** (Nosotros-Fable; plan en `.arq/borradores/briska-por-el-mundo.md`, criterios en decisiones): hechas las entregas 1 (esqueleto, estética, carta y llegada) 2 (las 7 Briskas) y 3 (arcade «Croquetas al vapor», que ya da Kung Fu y Dragón; dificultad afinada solo con bot: falta que la pruebe una persona en el móvil). Siguen: corto animado del episodio 1 (Remotion, mudo, música descargada; guion aprobado), 4 puzzles, 5 murdokus, 6 cuentos, 7 historia, 8 música. Pendiente que Javier vea la entrega 1 en el móvil (claro y oscuro).
+- **Briska por el mundo · China** (Nosotros-Fable; plan en `.arq/borradores/briska-por-el-mundo.md`, criterios en decisiones): hechas las entregas 1 (esqueleto, estética, carta y llegada) 2 (las 7 Briskas) y 3 (arcade «Croquetas al vapor», que ya da Kung Fu y Dragón; dificultad afinada solo con bot: falta que la pruebe una persona en el móvil). El corto del episodio 1 está hecho y en `/Mundo/China` (pendiente de la revisión de Opus y de verlo en un móvil real). Siguen: 4 puzzles, 5 murdokus, 6 cuentos, 7 historia, 8 música. Pendiente que Javier vea la entrega 1 en el móvil (claro y oscuro).
 - **Nuestro 2026**: Javier lo mira antes del 31 en Admin → Nuestro 2026 (con el de cada uno) y desplegar **antes del 31**: la foto de fin de año la hace el servidor a las 00:00. Falta oír la música en un móvil y ver los datos de producción.
 - **Caos familiar**: pantallas 1-4 hechas (la 4 abre a Miranda, la última tiradora). Pendiente: que Javier pruebe el
   pellizco y la rueda en su móvil y ordenador, y las pantallas 3 y 4 (globos) en un móvil real. Más pantallas, cuando
@@ -82,6 +82,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 
 ## Resueltas
 - 2026-12-28 · Dado de las Briskas sin números: seis caras dibujadas (2 Briska, 2 caca, croqueta, calcetín), el doble de fácil, frases por cara; «Un regalo» igual y ya no pisa la frase.
+- 2026-12-27 · Briska por el mundo: corto mudo «El pasaporte de las mil huellas · Episodio 1: China» (2 min 30 s, vertical, Remotion en `tools/mundo/corto`), con música tradicional real (CC BY-SA) y reproductor en la portada de China, servido con sesión (Fable).
 - 2026-12-27 · Mundo: fuera la tarjeta de Gastos (Javier: Briska va en portadas y Juegos, no en Gastos) (Arq).
 - 2026-12-27 · Calendario de capítulos: un domingo que pasa sin que nadie lo guarde ya no se salta; lo toma la cola desde el último publicado.
 - 2026-12-27 · Briska por el mundo, entrega 3: «Croquetas al vapor», la prueba de los reflejos (arcade de 5 pantallas dibujado en canvas, motor puro y bot en `tools/mundo`); da Briska Kung Fu y Briskadragón, récord en Marcas y prueba «superada» en la portada de China (Fable).

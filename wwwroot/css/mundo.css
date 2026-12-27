@@ -322,3 +322,12 @@ body.cq-jugando { overflow: hidden; }
 .cq-centro { display: flex; flex-direction: column; justify-content: center; gap: 6px; }
 @media (min-width: 700px) { .cq-pantalla { padding-left: max(10px, calc(50vw - 280px)); padding-right: max(10px, calc(50vw - 280px)); } }
 .cq-reglas b, .cq-nivel-txt small + b ~ * b { font-family: inherit; font-weight: 800; }
+
+/* ===== El corto (portada de China) ===== */
+.mu-cine { display: flex; align-items: center; gap: 14px; margin: 0 0 26px; padding: 12px; background: var(--mu-tarjeta); border: 1px solid var(--mu-linea); border-radius: 16px; box-shadow: var(--mu-sombra); }
+.mu-cine-marco { flex: none; width: 42%; max-width: 190px; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: #1c1a17; box-shadow: 0 0 0 2px var(--mu-oro), 0 0 0 5px var(--mu-rojo-osc); margin: 5px; }
+.mu-cine-marco video { display: block; width: 100%; height: 100%; object-fit: cover; background: #f4ecd8; }
+.mu-cine-pie { margin: 0; display: flex; flex-direction: column; gap: 3px; }
+.mu-cine-pie small { font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--mu-jade-texto); }
+.mu-cine-pie b { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; font-weight: 600; line-height: 1.08; }
+.mu-cine-pie span { font-size: .86rem; line-height: 1.35; color: var(--mu-suave); }

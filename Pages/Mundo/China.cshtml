@@ -50,6 +50,16 @@
         <span class="mu-sello @(Model.Llegada ? "" : "hueco")" lang="zh" aria-hidden="true">到</span>
     </a>
 
+    @if (Model.HayEpisodio)
+    {
+        <section class="mu-cine">
+            <div class="mu-cine-marco">
+                <video controls playsinline preload="none" poster="/Mundo/China?handler=Cartel" src="/Mundo/China?handler=Episodio"></video>
+            </div>
+            <p class="mu-cine-pie"><small>El pasaporte de las mil huellas</small><b>Episodio 1 · China</b><span>Cine mudo, dos minutos y medio. Con música de verdad.</span></p>
+        </section>
+    }
+
     <h2 class="mu-seccion"><span>Las cinco pruebas del maestro</span></h2>
     <ol class="mu-pruebas">
         @foreach (var a in Love.Services.MundoBriska.China)
