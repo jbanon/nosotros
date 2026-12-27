@@ -17,6 +17,22 @@ sellos) son propios.
 
 Lo común a todos los países (mapa y tipografía de pincel), en `../CREDITOS.md`.
 
+## Historia por capítulos (`china/historia/*.md`, imágenes en `wwwroot/img/mundo/china/historia/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `hueso.webp` | Omóplato de buey con inscripciones oraculares, hacia 1200 a. C. (Museo Nacional de China) | <https://commons.wikimedia.org/wiki/File:Shang_dynasty_inscribed_scapula.jpg> | BabelStone | CC BY-SA 3.0 |
+| `qin.webp` | Qin Shi Huang, retrato imaginado, hacia 1850 | <https://commons.wikimedia.org/wiki/File:Qinshihuang.jpg> | Anónimo | Dominio público |
+| `zhangqian.webp` | Zhang Qian se despide del emperador Wu, mural de la cueva 323 de Mogao, siglo VIII | <https://commons.wikimedia.org/wiki/File:ZhangQianTravels.jpg> | Anónimo | Dominio público |
+| `sutra.webp` | Frontispicio del Sutra del Diamante, 868 (Biblioteca Británica) | <https://commons.wikimedia.org/wiki/File:Jingangjing.jpg> | Anónimo | Dominio público |
+| `libai.webp` | «Li Bai paseando», siglo XIII (Museo Nacional de Tokio) | <https://commons.wikimedia.org/wiki/File:Liang_Kai_-_Li_Bai_Strolling.jpg> | Liang Kai | Dominio público |
+| `jirafa.webp` | «Jirafa de tributo con su cuidador», 1414 o copia del siglo XVI | <https://commons.wikimedia.org/wiki/File:Tribute_Giraffe_with_Attendant.jpg> | Atribuido a Shen Du | Dominio público |
+| `yongle.webp` | Retrato sedente del emperador Yongle (Museo Nacional del Palacio, Taipéi) | <https://commons.wikimedia.org/wiki/File:Anonymous-Ming_Chengzu.jpg> | Anónimo | Dominio público |
+
+Descargadas el 2026-12-28 y reducidas a WebP (720–1100 px de ancho). Cambios: la jirafa y el Li Bai están recortados (se quita
+parte del fondo vacío del rollo); el resto, enteras. Los capítulos usan además tres fotos de los puzzles (muralla, terracota y
+ciudad, tabla de arriba). El autor y la licencia van al pie de cada imagen. Los textos son propios.
+
 ## Corto «Episodio 1: China» (`episodio1.mp4`)
 
 - **Música**: «雨打芭蕉» (Yu Da Ba Jiao, «Lluvia sobre el platanero»), música cantonesa tradicional en el arreglo de Qiu Hechou (丘鹤俦,

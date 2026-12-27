@@ -32,7 +32,23 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Cuento("tejedora", "El pastor y la tejedora", "Dos estrellas, un río de plata y todas las urracas del mundo"),
         Cuento("serpiente", "La Serpiente Blanca", "Un paraguas prestado en el Lago del Oeste"),
         Cuento("reymono", "El Rey Mono", "De cómo un mono de piedra puso el cielo patas arriba"),
+
+        // La historia de China en ocho ratos (la prueba de la memoria), con sus fotos y obras
+        Historia("huesos", "Preguntas en un hueso", "Los reyes Shang, los adivinos y la escritura más antigua de China"),
+        Historia("emperador", "El hombre que quiso durar para siempre", "El Primer Emperador y su ejército de barro"),
+        Historia("seda", "El camino que nadie llamó así", "Zhang Qian, los camellos y la Ruta de la Seda"),
+        Historia("inventos", "Cuatro inventos y un susto", "Papel, imprenta, brújula y pólvora"),
+        Historia("muralla", "La muralla que son muchas", "Tres mentiras y una verdad sobre la Gran Muralla"),
+        Historia("tang", "Cuando los funcionarios eran poetas", "La China de los Tang, Li Bai y Du Fu"),
+        Historia("zhenghe", "Los barcos del tesoro", "El almirante Zheng He y una jirafa que pasó por otra cosa"),
+        Historia("ciudad", "La casa del maestro Shi", "La Ciudad Prohibida, de Yongle al último emperador"),
     ];
+
+    public const string ChinaHistoria = "china-historia";
+    static Lectura Historia(string id, string titulo, string sobre) => new("china-historia-" + id, $"china/historia/{id}.md", "historia", titulo, sobre, "史", "Me lo sé", "/Mundo/Historia");
+    public static IEnumerable<Lectura> Capitulos => Lecturas.Where(l => l.Tipo == "historia");
+    /// <summary>Las tandas de lecturas que son una prueba: tipo → (marca de prueba superada, Briska que dan).</summary>
+    public static (string Marca, string Premio)? Tanda(string tipo) => tipo switch { "cuento" => (ChinaCuentos, "panda"), "historia" => (ChinaHistoria, "reymono"), _ => null };
 
     public const string ChinaCuentos = "china-cuentos";
     static Lectura Cuento(string id, string titulo, string sobre) => new("china-cuento-" + id, $"china/cuentos/{id}.md", "cuento", titulo, sobre, "书", "Lo he escuchado", "/Mundo/Cuentos");
@@ -45,7 +61,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new("puzzles", "拼", "pīn · juntar", "La prueba de la paciencia", "La Gran Muralla, los guerreros de terracota… pieza a pieza, que así se hicieron.", "/Mundo/Puzzles", "Paciencia"),
         new("murdokus", "案", "àn · caso", "La prueba del olfato", "Alguien ha roto el jarrón Ming. Todos dicen que ya estaba así.", "/Mundo/Murdokus", "Olfato"),
         new("cuentos", "书", "shū · libro", "La prueba del oído", "El Rey Mono, la Serpiente Blanca, Mulan… cuentos de los que no se duerme nadie.", "/Mundo/Cuentos", "Oído"),
-        new("historia", "史", "shǐ · historia", "La prueba de la memoria", "Cuatro mil años de emperadores, inventos y murallas, a cinco minutos el capítulo.", Prueba: "Memoria"),
+        new("historia", "史", "shǐ · historia", "La prueba de la memoria", "Cuatro mil años de emperadores, inventos y murallas, a cinco minutos el capítulo.", "/Mundo/Historia", "Memoria"),
     ];
 
     public static readonly Apartado[] ChinaExtras =
@@ -83,7 +99,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
 
     /// <summary>
     /// Texto de Seed/mundo → HTML seguro. Bloques separados por una línea en blanco: «## » título, «&gt; » nota al margen de Bripulgosa,
-    /// «---» adorno, líneas que empiezan por «—» diálogo; dentro, *cursiva* y **negrita**.
+    /// «---» adorno, «![pie | crédito](/img/…)» foto, líneas que empiezan por «—» diálogo; dentro, *cursiva* y **negrita**.
     /// </summary>
     public static string Html(string texto)
     {
@@ -92,7 +108,14 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         {
             var b = crudo.Trim('\n', ' ');
             if (b.Length == 0) continue;
-            if (b == "---") sb.Append("<div class=\"mu-orn\" aria-hidden=\"true\"><i></i></div>");
+            if (Foto().Match(b) is { Success: true } f)
+            {
+                sb.Append("<figure class=\"mu-foto\"><img src=\"").Append(WebUtility.HtmlEncode(f.Groups[3].Value)).Append("\" alt=\"\" loading=\"lazy\" /><figcaption>")
+                  .Append(EnLinea(f.Groups[1].Value));
+                if (f.Groups[2].Success) sb.Append("<small>").Append(WebUtility.HtmlEncode(f.Groups[2].Value.Trim())).Append("</small>");
+                sb.Append("</figcaption></figure>");
+            }
+            else if (b == "---") sb.Append("<div class=\"mu-orn\" aria-hidden=\"true\"><i></i></div>");
             else if (b.StartsWith("## ")) sb.Append("<h2>").Append(EnLinea(b[3..])).Append("</h2>");
             else if (b.StartsWith("> ")) sb.Append("<aside class=\"mu-nota\">").Append(EnLinea(string.Join(' ', b.Split('\n').Select(l => l.TrimStart('>', ' '))))).Append("</aside>");
             else sb.Append(b.StartsWith('—') ? "<p class=\"mu-dice\">" : "<p>").Append(EnLinea(string.Join(' ', b.Split('\n').Select(l => l.Trim())))).Append("</p>");
@@ -102,6 +125,8 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
 
     static string EnLinea(string s) => Cursiva().Replace(Negrita().Replace(WebUtility.HtmlEncode(s.Trim()), "<b>$1</b>"), "<i>$1</i>");
 
+    /// <summary>«![pie de foto | autor y licencia](/img/…)»: una foto con su pie y su crédito.</summary>
+    [GeneratedRegex(@"^!\[([^|\]]+)(?:\|([^\]]+))?\]\((/img/[\w/.\-]+)\)$")] private static partial Regex Foto();
     [GeneratedRegex(@"\*\*(.+?)\*\*")] private static partial Regex Negrita();
     [GeneratedRegex(@"\*(.+?)\*")] private static partial Regex Cursiva();
 }

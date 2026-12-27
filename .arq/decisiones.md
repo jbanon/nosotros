@@ -1189,6 +1189,12 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Gastos NO lleva la tarjeta (Javier, 2026-12-27: «la parte de Briska es en la portada y en los juegos»).
 - Las Briskas de China están en `Briskas.China` (no salen con el dado), con sala propia en el Salón («Por el mundo · China») y en la portada
   de China, en silueta hasta ganarlas. Cuentan en el total del Salón. Se dan con `Briskas.Desbloquear` al superar cada prueba.
+- **Prueba de la memoria: historia** (`/Mundo/Historia`). Ocho capítulos en `Seed/mundo/china/historia/*.md`, lecturas de tipo
+  `historia`, **todos abiertos** (sin publicación semanal: van dentro de la prueba). Mismo lector y mismo trío (Shi cuenta, Bripulgosa
+  apunta, Briska pregunta); los ocho → prueba superada y Briska Rey Mono (`MundoBriska.Tanda` une tipo de lectura, marca y premio).
+  Las fotos van en el texto como `![pie | autor, licencia](/img/…)` y cada una en `CREDITOS.md`. Rigor: lo dudoso se cuenta como
+  «dicen» o «cuentan» (Wang Yirong y la botica, la princesa del moño, la luna de Li Bai, el tamaño de los barcos del tesoro) y se
+  desmienten los tópicos (la muralla no se ve desde la Luna, no es una sola, nadie la llamó Ruta de la Seda).
 - **Prueba del oído: cuentos** (`/Mundo/Cuentos`). Seis textos en `Seed/mundo/china/cuentos/*.md`, registrados como lecturas de tipo
   `cuento` en `MundoBriska` y leídos con el lector de siempre (`/Mundo/Leer/china-cuento-{id}`). Los cuenta el maestro Shi, los apunta
   Bripulgosa y Briska interrumpe. Orden libre; el botón del final apunta cada uno y los seis → prueba superada y Briskapanda. Texto

@@ -27,11 +27,12 @@ public class LeerModel(MundoBriska mundo, Briskas briskas, Marcas marcas) : Page
     {
         if (MundoBriska.LecturaDe(id) is not { } l) return NotFound();
         await mundo.Marcar(Yo, l.Id);
-        // Los seis cuentos escuchados: prueba del oído superada y Briskapanda
-        if (l.Tipo == "cuento" && (await mundo.Hecho(Yo)) is var h && MundoBriska.Cuentos.All(c => h.Contains(c.Id)))
+        // Tanda completa (los seis cuentos o los ocho capítulos de historia): prueba superada y su Briska
+        if (MundoBriska.Tanda(l.Tipo) is var (marca, premio) && (await mundo.Hecho(Yo)) is var h
+            && MundoBriska.Lecturas.Where(x => x.Tipo == l.Tipo).All(x => h.Contains(x.Id)))
         {
-            await mundo.Marcar(Yo, MundoBriska.ChinaCuentos);
-            if (await briskas.Desbloquear(Yo, "panda")) { await marcas.Anunciar(Yo, "briska:panda", 0); return Redirect(l.Volver + "?nueva=true"); }
+            await mundo.Marcar(Yo, marca);
+            if (await briskas.Desbloquear(Yo, premio)) { await marcas.Anunciar(Yo, "briska:" + premio, 0); return Redirect(l.Volver + "?nueva=true"); }
         }
         return Redirect(l.Volver);
     }

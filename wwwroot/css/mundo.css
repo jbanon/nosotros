@@ -455,3 +455,8 @@ body.cq-jugando { overflow: hidden; }
 @media (max-width: 359px) { .mkc .mgrid tr:first-child th { font-size: .5rem; letter-spacing: -.03em; overflow: visible; } }
 .mkc-hecho { margin: 0 0 10px; text-align: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.2rem; }
 .cu-nueva { margin: 4px 0 16px; }
+/* Fotos y obras dentro de una lectura (capítulos de historia) */
+.mu-foto { margin: 1.1em -6px 1.3em; }
+.mu-foto img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; border-radius: 6px; background: color-mix(in srgb, var(--mu-tinta) 6%, var(--mu-tarjeta)); box-shadow: 0 0 0 1px var(--mu-linea), 0 6px 16px -10px rgba(0,0,0,.5); }
+.mu-foto figcaption { margin-top: 7px; font-family: 'Nunito', system-ui, sans-serif; font-size: .8rem; line-height: 1.35; color: var(--mu-suave); text-align: center; text-wrap: balance; }
+.mu-foto figcaption small { display: block; margin-top: 2px; font-size: .68rem; opacity: .85; }

@@ -20,9 +20,9 @@
             {
                 <img class="mu-autora" src="/img/briska/premios/bripulgosa.webp" alt="Bripulgosa" width="76" height="86" />
             }
-            <p class="mu-ante">@(Model.L.Tipo == "cuento" ? "Cuentos del maestro Shi" : Model.L.Sobre)</p>
+            <p class="mu-ante">@(Model.L.Tipo == "cuento" ? "Cuentos del maestro Shi" : Model.L.Tipo == "historia" ? "Historia de China" : Model.L.Sobre)</p>
             <h1>@Model.L.Titulo</h1>
-            @if (Model.L.Tipo == "cuento") { <p class="mu-lema">@Model.L.Sobre</p> }
+            @if (Model.L.Tipo is "cuento" or "historia") { <p class="mu-lema">@Model.L.Sobre</p> }
             <p class="mu-minutos">@Model.Minutos min de lectura</p>
         </header>
         <div class="mu-texto">@Html.Raw(Model.Html)</div>
