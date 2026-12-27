@@ -20,6 +20,7 @@
             <p class="cm-num">@(prueba ? $"Vista previa · {Model.Guion}" : $"Nº {p.N} · lunes, {Fecha(p.Lunes)}")</p>
         </div>
     </header>
+    @if (Model.Aviso != null) { <p class="cm-aviso" role="alert">@Model.Aviso</p> }
 
     <div class="cm-tira">
         @for (var k = 0; k < p.Vinetas.Count; k++) { <partial name="_ComicVineta" model="(p.Vinetas[k], k + 1)" /> }

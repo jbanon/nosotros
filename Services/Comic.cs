@@ -13,7 +13,7 @@ namespace Love.Services;
 /// en la app la semana anterior: un récord, una Briska nueva, una racha; si no hay nada, o de vez en cuando, un guion suelto; y en fechas señaladas,
 /// el suyo. Los guiones están en Seed/comic/guiones.txt. Cada lunes se elige uno y se guarda con sus datos (Config «comic:numeros»): ya no cambia.
 /// </summary>
-public class Comic(AppDb db, ConfigService cfg, Marcas marcas, IWebHostEnvironment env)
+public class Comic(AppDb db, ConfigService cfg, Marcas marcas, IWebHostEnvironment env, ILogger<Comic> log)
 {
     public record Actor(string Quien, string Gesto);
     public record Globo(string De, string Tipo, string Texto);
@@ -73,10 +73,15 @@ public class Comic(AppDb db, ConfigService cfg, Marcas marcas, IWebHostEnvironme
     }
 
     // ---------- números ----------
-    public async Task<List<Numero>> Numeros()
+    public async Task<List<Numero>> Numeros() => await Guardados() ?? [];
+
+    /// <summary>Null si lo guardado no se entiende: entonces no hay cómic, pero tampoco se pisa el archivo.</summary>
+    async Task<List<Numero>?> Guardados()
     {
         var v = await cfg.Get(Clave);
-        return v.Length == 0 ? [] : JsonSerializer.Deserialize<List<Numero>>(v) ?? [];
+        if (v.Length == 0) return [];
+        try { return JsonSerializer.Deserialize<List<Numero>>(v); }
+        catch (JsonException e) { log.LogError(e, "Cómic: no se entiende Config «{Clave}»", Clave); return null; }
     }
 
     /// <summary>Los que se pueden leer ya, del primero al último. Si falta el de esta semana (servidor parado el lunes), se hace ahora.</summary>
@@ -86,6 +91,8 @@ public class Comic(AppDb db, ConfigService cfg, Marcas marcas, IWebHostEnvironme
         return await Numeros();
     }
 
+    /// <summary>Hace el número de la semana si falta; con «elegido», lo cambia por ese guion. Null si aún no toca, si el elegido cuenta
+    /// algo que esa semana no ha pasado (nunca se publica un dato de ejemplo) o si lo guardado no se entiende.</summary>
     public async Task<Numero?> Poner(DateOnly hoy, string? elegido = null)
     {
         var lunes = Reloj.Lunes(hoy);
@@ -94,10 +101,10 @@ public class Comic(AppDb db, ConfigService cfg, Marcas marcas, IWebHostEnvironme
         await turno.WaitAsync();
         try
         {
-            var l = await Numeros();
+            if (await Guardados() is not { } l) return null;
             var ya = l.FirstOrDefault(x => x.Lunes == clave);
             if (ya != null && elegido == null) return ya;
-            var (g, datos) = await Elegir(lunes, l.Where(x => x.Lunes != clave).ToList(), elegido);
+            if (await Elegir(lunes, l.Where(x => x.Lunes != clave).ToList(), elegido) is not var (g, datos)) return null;
             if (ya != null) { ya.Guion = g.Id; ya.Datos = datos; }
             else l.Add(ya = new() { N = l.Count + 1, Lunes = clave, Guion = g.Id, Datos = datos });
             await cfg.Set(Clave, JsonSerializer.Serialize(l));
@@ -126,6 +133,7 @@ public class Comic(AppDb db, ConfigService cfg, Marcas marcas, IWebHostEnvironme
                 if (!Dentro(m.F) || m.M <= 0 || id == "borron" || Marcas.Solos.FirstOrDefault(j => j.Id == id) is not { } j || j.Formato == "puntos") continue;
                 var otras = fichas.Where(x => x.Key != g.Id && x.Value.J.TryGetValue(id, out var y) && y.F != null && y.M > 0).Select(x => x.Value.J[id].M).ToList();
                 var casa = otras.All(o => j.Formato == "seg" ? m.M <= o : m.M >= o);
+                if (m.N < 2 && !(casa && otras.Count > 0)) continue;   // la primera partida solo es récord si gana a alguien
                 l.Add(new("record", slug, new() { ["juego"] = j.Nombre, ["valor"] = RecordsModel.Valor(j.Formato, m.M) }, (casa ? 2 : 0) + (otras.Count > 0 ? 1 : 0)));
             }
             if (fichas[g.Id] is { Racha: >= 5 } f && f.Ult != null && string.CompareOrdinal(f.Ult, lunes.AddDays(-2).ToString("yyyy-MM-dd")) >= 0) l.Add(new("racha", slug, new() { ["dias"] = $"{f.Racha}" }, f.Racha >= 10 ? 1 : 0));
@@ -136,7 +144,7 @@ public class Comic(AppDb db, ConfigService cfg, Marcas marcas, IWebHostEnvironme
         return l;
     }
 
-    async Task<(Guion, Dictionary<string, string>)> Elegir(DateOnly lunes, List<Numero> antes, string? elegido)
+    async Task<(Guion, Dictionary<string, string>)?> Elegir(DateOnly lunes, List<Numero> antes, string? elegido)
     {
         var todos = Guiones(); var hechos = await Hechos(lunes);
         int Usado(string id) => antes.FindLastIndex(x => x.Guion == id);   // -1: nunca; cuanto mayor, más reciente
@@ -157,7 +165,7 @@ public class Comic(AppDb db, ConfigService cfg, Marcas marcas, IWebHostEnvironme
         if (g.Tipo is "record" or "briska" or "racha")
         {
             // Que vayan saliendo todos: primero quien lleva más tiempo sin salir; de lo suyo, lo mejor
-            var h = hechos.Where(x => x.Tipo == g.Tipo).OrderBy(x => Salio(x.Quien)).ThenByDescending(x => x.Peso).FirstOrDefault() ?? Ejemplo(g.Tipo);
+            if (hechos.Where(x => x.Tipo == g.Tipo).OrderBy(x => Salio(x.Quien)).ThenByDescending(x => x.Peso).FirstOrDefault() is not { } h) return null;
             datos = new(h.Datos) { ["quien"] = h.Quien };
         }
         datos["otro"] = Otro(datos.GetValueOrDefault("quien"), lunes.DayNumber / 7);
@@ -169,6 +177,7 @@ public class Comic(AppDb db, ConfigService cfg, Marcas marcas, IWebHostEnvironme
         ? string.CompareOrdinal(md, g.Desde) >= 0 && string.CompareOrdinal(md, g.Hasta) <= 0
         : string.CompareOrdinal(md, g.Desde) >= 0 || string.CompareOrdinal(md, g.Hasta) <= 0;
 
+    /// <summary>Solo para la vista previa: esto no ha pasado.</summary>
     static Hecho Ejemplo(string tipo) => tipo switch
     {
         "record" => new(tipo, "elsa", new() { ["juego"] = "Tablas relámpago", ["valor"] = "41 aciertos" }, 0),

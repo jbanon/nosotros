@@ -88,6 +88,7 @@ body:has(.cm) { background: #ffe9b8 radial-gradient(#f3cf86 1.4px, transparent 1
 .cm-admin summary { cursor: pointer; font-weight: 600; min-height: 28px; } .cm-admin summary span, .cm-admin p { color: var(--suave); } .cm-admin h3 { margin: 14px 0 4px; font-size: 1rem; font-weight: 600; color: var(--tinta); }
 .cm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; } .cm-chips a { padding: 7px 11px; border: 1.8px solid var(--marco); border-radius: 5px; text-decoration: none; color: var(--tinta); } .cm-chips .este { background: var(--amarillo); color: #221a2c; }
 .cm-boton { width: 100%; min-height: 50px; margin-top: 16px; border: 2.5px solid var(--marco); border-radius: 5px; background: var(--rojo); color: #fff; font: 600 1.05rem Fredoka, Nunito, sans-serif; cursor: pointer; }
+.cm-aviso { margin: 0 0 14px; padding: 9px 12px; background: var(--amarillo); color: #221a2c; border: 2.5px solid var(--marco); border-radius: 5px; font-weight: 600; }
 .cm a:focus-visible, .cm button:focus-visible, .cm summary:focus-visible { outline: 3px solid var(--rojo); outline-offset: 3px; }
 
 @media (min-width: 760px) { .cm { max-width: 860px; } .cm-tira { grid-template-columns: 1fr 1fr; } .cm-archivo { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

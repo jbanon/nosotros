@@ -1349,7 +1349,7 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   Juegos; no en Gastos. Los invitados no lo ven (salen las caricaturas de la familia).
 - **Lo elige el servidor** (`Services/Comic.cs`): si hay guion de fecha (Nochevieja, Reyes, San Valentín…), ese; si no, dos semanas con algo que pasó
   de verdad en la app la semana anterior (récord, Briska nueva, racha) y una suelta. No repite guion hasta gastar los demás, y protagoniza
-  quien lleve más tiempo sin salir. El número guarda sus datos: el archivo no cambia aunque luego caiga el récord.
+  quien lleve más tiempo sin salir. Nunca se publica un dato inventado, tampoco al elegirlo a mano; la primera partida solo es récord si gana a alguien. El número guarda sus datos: el archivo no cambia aunque luego caiga el récord.
 - **Guiones** en `Seed/comic/guiones.txt` (31; el formato, en la cabecera). La broma siempre a costa de Briska, nunca de quien sale: ni marcas malas ni
   comparaciones. Frases con {quien} sin género. Las Briskas del dado no se enseñan disfrazadas (son sorpresa). Tras tocarlos: `node tools/comic/revisa.js`.
 - **Admin → El cómic de Briska**: Javi ve todos los guiones con datos de ejemplo y puede cambiar el de la semana.
