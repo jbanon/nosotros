@@ -81,6 +81,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-28 · Más Briskas: 1/3, 1/4 y 1/5 en la escalera, y «la tirada del día» en Juegos por jugar a lo que sea (una por persona y día).
 - 2026-12-28 · Briska por el mundo: prueba de la paciencia de China, seis puzzles (Gran Muralla, guerreros, Ciudad Prohibida, río Li, Templo del Cielo y una pintura del siglo XII) con fotos libres de Commons, ficha con dato al terminar y Briska de Terracota al montar los seis (Fable).
 - 2026-12-28 · Dado de las Briskas sin números: seis caras dibujadas (2 Briska, 2 caca, croqueta, calcetín), el doble de fácil, frases por cara; «Un regalo» igual y ya no pisa la frase.
 - 2026-12-27 · Briska por el mundo: corto mudo «El pasaporte de las mil huellas · Episodio 1: China» (2 min 40 s, vertical, Remotion en `tools/mundo/corto`), con música tradicional real (CC BY-SA) y reproductor en la portada de China, servido con sesión (Fable).

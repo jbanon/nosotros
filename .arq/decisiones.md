@@ -667,9 +667,12 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   Briskageko porque les encantan las salamandras. Orden de desbloqueo: cachas, geko, filósofa, leona, astronauta,
   sirena, superheroína; luego (2026-12-01) axolote, reno, unicornio, chef, pirata y bailarina.
 - **La escalera de Briska** (Javier, 2026-12-06): hasta **3 Briskas nuevas al día** (antes 1), cada una más difícil.
-  1ª: que salga la cara de Briska (1/3). 2ª: además, que Briska no se coma el dado (1/6). 3ª: además, que no llame el
-  cartero, porque Briska sale a ladrar y la nueva se escapa (1/12). Lo decide el servidor (`Briskas.Tirada(nivel)`,
-  contador `Dados.N` del día) y `dado.js` lo cuenta con suspense, prueba a prueba.
+  1ª: que salga la cara de Briska (1/3). 2ª: además, que Briska no se coma el dado (se libra 3 de 4: 1/4). 3ª: además,
+  que no llame el cartero (no llama 4 de 5: 1/5), porque Briska sale a ladrar y la nueva se escapa. Lo decide el
+  servidor (`Briskas.Tirada(nivel)`, contador `Dados.N` del día) y `dado.js` lo cuenta con suspense, prueba a prueba.
+- **La tirada del día** (2026-12-28, «tienen que tocar más Briskas»): una por persona y día por haber jugado a lo que
+  sea (gane o pierda). Tarjeta en Juegos: apagada hasta jugar, encendida para tocarla; caduca a medianoche. Cuenta para
+  el máximo de 3 y para la escalera. Orientativo: casi a diario, 2-3 Briskas por semana (`Marcas.TiradaDelDia`).
 - **El dado ya no tiene números** (Javier, 2026-12-28): seis caras dibujadas (`dado.js`, `Briskas.Caras`): dos Briska
   (ganan), dos caca, una croqueta y un calcetín. Cada cara mala tiene sus frases. Ningún texto habla de «un 6».
 

@@ -17,6 +17,7 @@
 @inject Love.Services.PuzzleCasa PuzzleCasa
 @inject Love.Services.Regalos Regalos
 @inject Love.Services.Marrones Marrones
+@inject Love.Services.Marcas Marcas
 @inject Love.Services.MarronesEntregas MrEntregas
 @inject Love.Services.Borron Borron
 @{
@@ -61,6 +62,35 @@
 }
 <div class="jg-menu compacto" id="jg-menu">
 <script>try { if (localStorage.getItem("juegos-vista") === "detalle") document.currentScript.parentElement.classList.remove("compacto"); } catch { }</script>
+@{
+    var delDia = await Marcas.TiradaDelDia(yo);
+}
+@if (delDia == Love.Services.Marcas.DelDia.Lista)
+{
+    <button type="button" class="jg-dia activa" id="jg-dia">
+        <span class="jg-dia-ico" aria-hidden="true">🎲</span>
+        <span><b>Tienes la tirada del día</b><small>Por haber jugado hoy. Toca para tirar: caduca a medianoche.</small></span>
+    </button>
+    <script>
+        document.getElementById('jg-dia').addEventListener('click', async e => {
+            const b = e.currentTarget; if (b.disabled) return; b.disabled = true;
+            try {
+                const r = await fetch('/Juegos/Records?handler=DelDia', { method: 'POST', headers: { 'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value } });
+                if (!r.ok) throw new Error(r.status);
+                const j = await r.json(); b.remove(); if (j.dado) window.dadoBriska(j.dado);
+            } catch { b.disabled = false; b.querySelector('small').textContent = 'No ha habido suerte con la conexión. Toca otra vez.'; }
+        });
+        addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+    </script>
+}
+else if (delDia == Love.Services.Marcas.DelDia.Jugar)
+{
+    <p class="jg-dia" id="jg-dia">
+        <span class="jg-dia-ico" aria-hidden="true">🎲</span>
+        <span><b>La tirada del día te espera</b><small>Juega una partida a lo que sea, gana o pierde, y vuelve aquí a tirar.</small></span>
+    </p>
+    <script>addEventListener('pageshow', e => { if (e.persisted) location.reload(); });</script>
+}
 <a class="jg-tarjeta jg-records" href="/Juegos/Records">
     <div class="jg-vista" aria-hidden="true">🏆</div>
     <div class="jg-texto">

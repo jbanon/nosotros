@@ -227,7 +227,7 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         var total = Briskas.Total;
         var d = await DadosDe(u);
         var hoy = Reloj.Hoy.ToString("yyyy-MM-dd");
-        if (d.D != hoy) { d.D = hoy; d.J = new(); d.Nueva = false; d.N = 0; }
+        if (d.D != hoy) { d.D = hoy; d.J = new(); d.P = new(); d.Nueva = false; d.N = 0; }
         if (d.Nueva && d.N == 0) d.N = 1;   // días guardados con la regla de antes (una al día)
         if (d.J.Contains(juego)) return null;   // la tirada de este juego ya se dio hoy (o ya se avisó de por qué no)
         d.J.Add(juego);
@@ -246,6 +246,36 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
             pruebas = pruebas.Select(x => new { id = x.Id, ok = x.Ok }),
             briska = b == null ? null : new { id = b.Id, nombre = b.Nombre, frase = b.Frase, img = briskas.Imagen(b) },
         };
+    }
+
+    // ---------- La tirada del día (Javier, 2026-12-28: «tienen que tocar más Briskas») ----------
+    /// <summary>No: ya la ha usado, o ya no caben más Briskas. Jugar: la tendrá en cuanto juegue una partida. Lista: a tirar.</summary>
+    public enum DelDia { No, Jugar, Lista }
+    const string ClaveDia = "dia";
+    static readonly SemaphoreSlim turnoDia = new(1, 1);
+
+    public async Task<DelDia> TiradaDelDia(int u)
+    {
+        var hoy = Reloj.Hoy;
+        var d = await DadosDe(u);
+        var esHoy = d.D == hoy.ToString("yyyy-MM-dd");
+        if (esHoy && (d.J.Contains(ClaveDia) || d.N >= Briskas.MaxAlDia)) return DelDia.No;
+        var ya = await briskas.Desbloqueadas(u);
+        if (Briskas.Todas.All(b => ya.Contains(b.Id))) return DelDia.No;
+        if (esHoy && (d.J.Count > 0 || d.P.Count > 0)) return DelDia.Lista;
+        if ((await FichaDe(u)).Ult == hoy.ToString("yyyy-MM-dd")) return DelDia.Lista;
+        // Línea del tiempo e Historia solo dejan su partida en la base de datos
+        var desde = DateTime.UtcNow.AddDays(-2);
+        var fines = await db.JuegoPartidas.Where(p => p.UsuarioId == u && p.Fin > desde).Select(p => p.Fin!.Value).ToListAsync();
+        return fines.Any(f => DateOnly.FromDateTime(Reloj.Local(f)) == hoy) ? DelDia.Lista : DelDia.Jugar;
+    }
+
+    /// <summary>Gasta la tirada del día. Null si no la tiene. De una en una: un doble toque no tira dos veces.</summary>
+    public async Task<object?> TirarDelDia(int u)
+    {
+        await turnoDia.WaitAsync();
+        try { return await TiradaDelDia(u) == DelDia.Lista ? await Tirar(u, ClaveDia, "La tirada del día, por haber jugado hoy") : null; }
+        finally { turnoDia.Release(); }
     }
 
     /// <summary>Dado para quien gana un duelo (desde los servicios singleton, con su propio scope).</summary>

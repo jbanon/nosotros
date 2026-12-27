@@ -129,19 +129,23 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
 
     public record Prueba(string Id, bool Ok);
 
+    /// <summary>Las pruebas extra de la escalera y cuántas veces de cuántas salen bien.</summary>
+    static readonly (string Id, int Bien, int De)[] Escollos = [("mordisco", 3, 4), ("cartero", 4, 5)];
+
     /// <summary>
     /// La escalera de Briska: la 1ª Briska del día sale con la cara de Briska (1 de 3). Para la 2ª, además, Briska no se
-    /// tiene que comer el dado (1 de 6). Para la 3ª, además, no puede llamar el cartero, que Briska sale a ladrar y la
-    /// nueva se escapa (1 de 12). Las pruebas se hacen en orden y en cuanto una falla ya no se sigue.
+    /// tiene que comer el dado (se libra 3 de cada 4: 1 de 4). Para la 3ª, además, no puede llamar el cartero, que Briska
+    /// sale a ladrar y la nueva se escapa (no llama 4 de cada 5: 1 de 5). Las pruebas van en orden y en cuanto una falla
+    /// ya no se sigue.
     /// </summary>
     public static (string Cara, List<Prueba> Pruebas, bool Gana) Tirada(int nivel)
     {
         var pruebas = new List<Prueba>();
         var cara = Caras[Random.Shared.Next(Caras.Length)];
         if (cara != CaraPremio) return (cara, pruebas, false);
-        foreach (var id in new[] { "mordisco", "cartero" }.Take(Math.Clamp(nivel, 0, 2)))
+        foreach (var (id, bien, de) in Escollos.Take(Math.Clamp(nivel, 0, 2)))
         {
-            var ok = Random.Shared.Next(2) == 0;
+            var ok = Random.Shared.Next(de) < bien;
             pruebas.Add(new(id, ok));
             if (!ok) return (cara, pruebas, false);
         }
