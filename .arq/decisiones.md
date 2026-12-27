@@ -675,6 +675,9 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   cualquier página de juego (ocho toques, o seguir veinte segundos tras el primero): un juego nuevo no tiene que hacer
   nada. Tarjeta en Juegos: apagada hasta jugar, encendida para tocarla; caduca a medianoche. Cuenta para
   el máximo de 3 y para la escalera. Orientativo: casi a diario, 2-3 Briskas por semana (`Marcas.TiradaDelDia`).
+- **Hornada 3 del dado** (2026-12-28, Javier dio vía libre para que no se acaben en un mes): 12 más, al final del orden
+  (25 en total con las del dado): bombera, jardinera, DJ, detective, surfista, ninja del sofá, abuelita, doctora, vaquera,
+  maga, cartera (guiño al cartero del dado) y pintora.
 - **El dado ya no tiene números** (Javier, 2026-12-28): seis caras dibujadas (`dado.js`, `Briskas.Caras`): dos Briska
   (ganan), dos caca, una croqueta y un calcetín. Cada cara mala tiene sus frases. Ningún texto habla de «un 6».
 

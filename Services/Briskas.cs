@@ -40,6 +40,19 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("chef", "Briska Chef", "Estrella Michelin en croquetas. Las prueba todas antes de servir, por si acaso."),
         new("pirata", "Briska Pirata", "Sabe dónde está el tesoro: lo enterró ella en el jardín. Es un hueso."),
         new("bailarina", "Briska Bailarina", "Domina El lago de los cisnes. Sobre todo la parte de perseguir a los patos."),
+        // Hornada 3 del dado (2026-12-28), para que no se acaben en un mes
+        new("bombera", "Briska Bombera", "Ha venido a apagar un incendio. El incendio era una bandeja de croquetas. Ya no queda ni el humo."),
+        new("jardinera", "Briska Jardinera", "Planta huesos para que salga un árbol de jamón. Lleva tres primaveras. Sigue confiando."),
+        new("dj", "DJ Briska", "Pincha hasta las tantas. Todos sus temas llevan un «guau» de fondo y ninguno tiene letra."),
+        new("detective", "Briska Detective", "Ha resuelto el caso de la croqueta desaparecida. La culpable sigue en libertad. Y relamiéndose."),
+        new("surfista", "Briska Surfista", "Coge la ola perfecta. Luego sale del agua y se sacude al lado de quien está más seco."),
+        new("ninja", "Briska Ninja del Sofá", "Invisible, silenciosa, letal: sube al sofá sin que nadie la vea. La delatan los pelos."),
+        new("abuelita", "Briska Abuelita", "Te está tejiendo una bufanda. Lleva seis metros y no piensa parar."),
+        new("doctora", "Doctora Briska", "Receta: un paseo cada ocho horas y una croqueta en ayunas. Sin copago."),
+        new("vaquera", "Briska Vaquera", "La más rápida del Oeste. Sobre todo si lo que suena es un paquete de salchichas."),
+        new("maga", "Briska la Maga", "Hace desaparecer la cena ante tus ojos. El truco de devolverla todavía no se lo sabe."),
+        new("cartera", "Briska Cartera", "Se ha hecho cartera para poder ladrarse a sí misma. Es el trabajo de sus sueños."),
+        new("pintora", "Briska Pintora", "Toda su obra son retratos de croquetas. Dice que atraviesa su etapa rebozada."),
     ];
 
     /// <summary>Las que no salen con el dado: se ganan con algo concreto (la socorrista, terminando un puzzle).</summary>
