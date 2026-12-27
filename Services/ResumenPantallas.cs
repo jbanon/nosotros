@@ -140,11 +140,11 @@ public class ResumenPantallas(Love.Data.AppDb db, Briskas briskas, Marrones marr
         Suma(total.Sum(x => x.Murdokus), "murdoku resuelto", "murdokus resueltos", "🔍");
         Suma(foto.PiezasCasa, "pieza del puzzle de todos", "piezas del puzzle de todos", "🧩");
         Suma(foto.Galas, "Gran Fiesta", "Grandes Fiestas", "🎉");
-        Si(nuestro.Count > 0, () => new("casa", "vino", "Entre todos", "Nuestra casa en números", foto.PuzzleCasa ? "Y el puzzle de la casa, terminado. A catorce manos y ninguna pata." : "A catorce manos y cuatro patas.")
+        Si(nuestro.Count > 0, () => new("casa", "vino", "Entre todos", "Nuestra casa en números", foto.PuzzleCasa ? $"Y el puzzle de la casa, terminado. A {EnLetra(2 * gente.Count)} manos y ninguna pata." : $"A {EnLetra(2 * gente.Count)} manos y cuatro patas.")
         {
             Lineas = nuestro, Numeros = [],
         });
-        l.Add(new("podio", "cava", "Un podio como es debido", "Siete primeros puestos", "Se ha medido con un metro de costura. Todos a la misma altura.") { Lineas = Premios(gente, foto) });
+        l.Add(new("podio", "cava", "Un podio como es debido", $"{Mayuscula(EnLetra(gente.Count))} primeros puestos", "Se ha medido con un metro de costura. Todos a la misma altura.") { Lineas = Premios(gente, foto) });
 
         return new(yo.Nombre, slug, marrones.UrlCara(slug), l, Uvas - l.Count, foto.Fecha != null, (await mundo.Hecho(yo.Id)).Contains(MundoBriska.ChinaLlegada));
     }
@@ -152,6 +152,7 @@ public class ResumenPantallas(Love.Data.AppDb db, Briskas briskas, Marrones marr
     string? Cara(Rol r) => Marrones.SlugDe(r) is { } s && marrones.UrlCara(s) is { Length: > 0 } u ? u : null;
 
     /// <summary>Los premios: cada uno con su dato de verdad (y con un mínimo, que «curiosidad sin freno» por un juego sonaría a guasa). Se reparten empezando por lo que más distingue a cada cual; nadie repite y nadie se queda sin el suyo.</summary>
+    // Sin premios de Arte ni de nada que sea solo de Javi y Raquel: el podio lo ven también los niños
     static readonly (string Titulo, string Emoji, Func<ResumenAnual.Datos, int> Valor, string Uno, string Varios, int Minimo)[] Catalogo =
     [
         ("Olfato de detective", "🔍", d => d.Murdokus, "murdoku", "murdokus", 2),
@@ -160,7 +161,6 @@ public class ResumenPantallas(Love.Data.AppDb db, Briskas briskas, Marrones marr
         ("Paciencia infinita", "🧩", d => d.Puzzles, "puzzle", "puzzles", 1),
         ("Bote perfecto", "🏀", d => d.PantallasBola, "pantalla de Briskabola", "pantallas de Briskabola", 2),
         ("Puntería con goma", "💥", d => d.PantallasCaos, "pantalla de Caos familiar", "pantallas de Caos familiar", 1),
-        ("Mirada de museo", "🖼️", d => d.Obras, "obra", "obras", 3),
         ("Cabeza bien amueblada", "🤔", d => d.Marrones, "marrón pensado", "marrones pensados", 2),
         ("Alma de la fiesta", "🎉", d => d.CaraACara.Values.Sum() + d.Galas, "partida en compañía", "partidas en compañía", 3),
         ("Jaque y merienda", "♟️", d => d.Ajedrez, "problema de ajedrez", "problemas de ajedrez", 3),
@@ -176,6 +176,10 @@ public class ResumenPantallas(Love.Data.AppDb db, Briskas briskas, Marrones marr
     [
         ("Carta en la manga", "🃏", "se la guarda para 2027"), ("Factor sorpresa", "🎩", "nadie lo ve venir"), ("Calma de campeonato", "🛋️", "sin prisa y con manta"), ("Jugada maestra", "🗝️", "la prepara en secreto"),
     ];
+
+    static readonly string[] Letras = ["cero", "un", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce", "trece", "catorce", "quince", "dieciséis"];
+    static string EnLetra(int n) => n < Letras.Length ? Letras[n] : $"{n}";
+    static string Mayuscula(string t) => char.ToUpper(t[0]) + t[1..];
 
     List<Linea> Premios(List<Persona> gente, ResumenAnual.Foto foto)
     {

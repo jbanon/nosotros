@@ -14,7 +14,7 @@ namespace Love.Services;
 /// Los textos y las pantallas están en <see cref="ResumenPantallas"/>.
 /// </summary>
 public class ResumenAnual(AppDb db, ConfigService cfg, Marcas marcas, Briskas briskas, PuzzleCasa puzzle, Briskabola bola, CriptofrasesCasa criptos,
-    Marrones marrones, Borron borron, Cuescos cuescos)
+    Marrones marrones, Borron borron, Cuescos cuescos, ILogger<ResumenAnual> log)
 {
     public const int Anio = 2026;
     /// <summary>Se abre a todos el 31 y la tarjeta está en las portadas hasta el 15 de enero; luego se queda en Juegos y en Récords.</summary>
@@ -96,9 +96,13 @@ public class ResumenAnual(AppDb db, ConfigService cfg, Marcas marcas, Briskas br
         try
         {
             if (fija != null) return fija;
-            if (await cfg.Get(Clave) is { Length: > 0 } v && JsonSerializer.Deserialize<Foto>(v) is { } f) return fija = f;
+            Foto? f = null; var rota = false;
+            if (await cfg.Get(Clave) is { Length: > 0 } v)
+                try { f = JsonSerializer.Deserialize<Foto>(v); }
+                catch (JsonException e) { rota = true; log.LogError(e, "Nuestro 2026: no se puede leer la foto guardada en {Clave}; se cuenta en vivo", Clave); }
+            if (f != null) return fija = f;
             f = await Contar();
-            if (Reloj.Ahora < Cierre) return f;
+            if (rota || Reloj.Ahora < Cierre) return f;   // la rota no se pisa: quizá se pueda recuperar a mano
             f.Fecha = Reloj.Ahora.ToString("yyyy-MM-dd HH:mm");
             await cfg.Set(Clave, JsonSerializer.Serialize(f));
             return fija = f;
@@ -246,7 +250,7 @@ public class ResumenProgramador(IServiceScopeFactory scopes, ILogger<ResumenProg
                     {
                         using var s = scopes.CreateScope();
                         var f = await s.ServiceProvider.GetRequiredService<ResumenAnual>().Ver();
-                        log.LogInformation("Nuestro 2026: foto guardada el {Fecha}", f.Fecha);
+                        if (f.Fecha != null) log.LogInformation("Nuestro 2026: foto guardada el {Fecha}", f.Fecha);
                         return;
                     }
                     catch (Exception e) { log.LogError(e, "No se pudo guardar la foto de 2026"); falta = TimeSpan.FromMinutes(1); }
