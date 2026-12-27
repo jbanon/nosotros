@@ -104,9 +104,4 @@
         }
     </div>
 }
-@if (User.EsAdmin())
-{
-    @* Gastos es la portada de Javi: la tarjeta de Briska por el mundo, discreta, al final (Javier, 2026-12-27) *@
-    <div class="mu-mini"><partial name="_MundoTarjeta" /></div>
-}
 <a class="fab" href="/Gastos/Editar?fecha=@((Model.Inicio.Month == Reloj.Hoy.Month && Model.Inicio.Year == Reloj.Hoy.Year ? Reloj.Hoy : Model.Inicio).ToString("yyyy-MM-dd"))" aria-label="Nuevo gasto">+</a>
