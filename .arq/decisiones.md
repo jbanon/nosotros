@@ -1179,3 +1179,10 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - La tarjeta va también, en pequeño, al pie de **Gastos** solo para Javi (es su portada).
 - Las Briskas de China están en `Briskas.China` (no salen con el dado), con sala propia en el Salón («Por el mundo · China») y en la portada
   de China, en silueta hasta ganarlas. Cuentan en el total del Salón. Se dan con `Briskas.Desbloquear` al superar cada prueba.
+- **Prueba de los reflejos: «Croquetas al vapor»** (`/Mundo/Croquetas`). Briska revienta a palillazos los jiaozi que botan (ella los llama
+  croquetas al vapor; Shi, no). Cinco pantallas: Gran Muralla, Ciudad Prohibida, arrozales de Guilin, bosque de bambú y mercado de Año
+  Nuevo. Tres farolillos de vida; ayudas (palillo doble, gancho, té, farolillo protector, petardo, vida). Estrellas: pasarla, a tiempo y
+  sin croquetazos. Cinco pantallas → Briska Kung Fu y prueba superada; 12 estrellas de 15 → Briskadragón. Motor puro en
+  `wwwroot/js/mundo/croquetas-motor.js`, pantallas en `Seed/mundo/china/croquetas.json` y bot en `tools/mundo/croquetas-sim.js` (pasarlo
+  al tocar pantallas o ajustes: el bot fino debe ganar siempre). Todo dibujado en canvas, sin imágenes de fuera. Récord «croquetas» en Marcas
+  (suma de puntos); lo apunta el servidor, que también cuenta las estrellas.

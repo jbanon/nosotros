@@ -71,6 +71,7 @@ builder.Services.AddScoped<Besitos>();
 builder.Services.AddScoped<Squishy>();
 builder.Services.AddScoped<Briskabola>();
 builder.Services.AddScoped<MundoBriska>();
+builder.Services.AddScoped<CroquetasChina>();
 builder.Services.AddScoped<Cuescos>();
 builder.Services.AddScoped<JuegosDiarios>();
 builder.Services.AddSingleton<BriskaImagenes>();

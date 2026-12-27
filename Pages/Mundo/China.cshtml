@@ -54,7 +54,8 @@
     <ol class="mu-pruebas">
         @foreach (var a in Love.Services.MundoBriska.China)
         {
-            <li class="mu-prueba @(a.Url == null ? "cerrada" : "")">
+            var hecha = Model.Hecho.Contains("china-" + a.Id);
+            <li class="mu-prueba @(a.Url == null ? "cerrada" : "") @(hecha ? "hecha" : "")">
                 @if (a.Url != null) { <a href="@a.Url" class="mu-prueba-todo" aria-label="@a.Titulo"></a> }
                 <span class="mu-sello" lang="zh" title="@a.Lectura">@a.Sello</span>
                 <span class="mu-prueba-txt">
@@ -63,6 +64,8 @@
                     <span>@a.Texto</span>
                 </span>
                 @if (a.Url == null) { <span class="mu-pronto"><svg aria-hidden="true"><use href="#mu-candado" /></svg>muy pronto</span> }
+                else if (hecha) { <span class="mu-pronto mu-hecha"><svg aria-hidden="true"><use href="#mu-huella" /></svg>superada</span> }
+                else { <span class="mu-ir" aria-hidden="true">›</span> }
             </li>
         }
     </ol>

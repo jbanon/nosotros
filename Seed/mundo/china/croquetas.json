@@ -1,0 +1,219 @@
+{
+  "pantallas": [
+    {
+      "n": 1,
+      "id": "muralla",
+      "nombre": "La Gran Muralla",
+      "par": 30,
+      "frase": "Veintiún mil kilómetros de muralla para que no entrara nadie. Las croquetas han entrado botando.",
+      "bolas": [
+        {
+          "t": 3,
+          "x": 90,
+          "y": 120,
+          "d": 1
+        }
+      ],
+      "plataformas": [],
+      "premios": {
+        "3": "farol",
+        "9": "doble"
+      }
+    },
+    {
+      "n": 2,
+      "id": "ciudad",
+      "nombre": "La Ciudad Prohibida",
+      "par": 45,
+      "frase": "Casi mil edificios y ningún felpudo. Ojo con la viga: las croquetas rebotan en ella.",
+      "bolas": [
+        {
+          "t": 3,
+          "x": 80,
+          "y": 90,
+          "d": 1
+        },
+        {
+          "t": 2,
+          "x": 290,
+          "y": 150,
+          "d": -1
+        }
+      ],
+      "plataformas": [
+        {
+          "x": 140,
+          "y": 196,
+          "w": 80,
+          "h": 12
+        }
+      ],
+      "premios": {
+        "3": "doble",
+        "10": "te",
+        "17": "farol"
+      }
+    },
+    {
+      "n": 3,
+      "id": "guilin",
+      "nombre": "Los arrozales de Guilin",
+      "par": 55,
+      "frase": "Las terrazas de arroz se rompen de un palillazo. Lo que haya encima, cae.",
+      "bolas": [
+        {
+          "t": 3,
+          "x": 180,
+          "y": 90,
+          "d": 1
+        },
+        {
+          "t": 3,
+          "x": 60,
+          "y": 120,
+          "d": 1
+        }
+      ],
+      "plataformas": [
+        {
+          "x": 36,
+          "y": 214,
+          "w": 84,
+          "h": 12,
+          "rompe": true
+        },
+        {
+          "x": 240,
+          "y": 214,
+          "w": 84,
+          "h": 12,
+          "rompe": true
+        }
+      ],
+      "premios": {
+        "2": "gancho",
+        "9": "farol",
+        "16": "te",
+        "24": "doble"
+      }
+    },
+    {
+      "n": 4,
+      "id": "bambu",
+      "nombre": "El bosque de bambú",
+      "par": 65,
+      "frase": "Entre los bambúes no se ve venir nada. Para eso es la prueba.",
+      "bolas": [
+        {
+          "t": 3,
+          "x": 80,
+          "y": 90,
+          "d": 1
+        },
+        {
+          "t": 3,
+          "x": 280,
+          "y": 90,
+          "d": -1
+        },
+        {
+          "t": 2,
+          "x": 180,
+          "y": 300,
+          "d": 1
+        }
+      ],
+      "plataformas": [
+        {
+          "x": 0,
+          "y": 250,
+          "w": 64,
+          "h": 12
+        },
+        {
+          "x": 296,
+          "y": 250,
+          "w": 64,
+          "h": 12
+        },
+        {
+          "x": 150,
+          "y": 150,
+          "w": 60,
+          "h": 12,
+          "rompe": true
+        }
+      ],
+      "premios": {
+        "2": "doble",
+        "10": "te",
+        "18": "farol",
+        "26": "gancho",
+        "32": "vida"
+      }
+    },
+    {
+      "n": 5,
+      "id": "mercado",
+      "nombre": "El mercado de Año Nuevo",
+      "par": 80,
+      "frase": "Farolillos, petardos y tres cestas enteras de croquetas al vapor sueltas. Feliz Año Nuevo.",
+      "bolas": [
+        {
+          "t": 3,
+          "x": 70,
+          "y": 80,
+          "d": 1
+        },
+        {
+          "t": 3,
+          "x": 290,
+          "y": 80,
+          "d": -1
+        },
+        {
+          "t": 3,
+          "x": 180,
+          "y": 250,
+          "d": 1
+        },
+        {
+          "t": 1,
+          "x": 120,
+          "y": 330,
+          "d": -1
+        }
+      ],
+      "plataformas": [
+        {
+          "x": 60,
+          "y": 180,
+          "w": 56,
+          "h": 12,
+          "rompe": true
+        },
+        {
+          "x": 152,
+          "y": 180,
+          "w": 56,
+          "h": 12
+        },
+        {
+          "x": 244,
+          "y": 180,
+          "w": 56,
+          "h": 12,
+          "rompe": true
+        }
+      ],
+      "premios": {
+        "2": "gancho",
+        "8": "farol",
+        "15": "petardo",
+        "24": "doble",
+        "32": "te",
+        "40": "vida"
+      }
+    }
+  ]
+}
