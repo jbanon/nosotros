@@ -9,9 +9,9 @@ El motor es puro y está al principio de `wwwroot/js/cacas.js` (en Node, `requir
 
 | Perfil | A: puntos · minutos · llegan a 100 | B: puntos · minutos |
 |---|---|---|
-| muy patoso, 650 ms | 48 · 1,7 · 0 % | 20 · 0,7 |
-| principiante, 480 ms | 98 · 2,5 · 45 % | 37 · 1,1 |
-| normal, 340 ms | 194 · 3,7 · 100 % | 70 · 1,5 |
-| bueno, 240 ms | 392 · 5,7 · 98 % | 227 · 2,8 |
-| fiera, 160 ms | 733 · 7,9 · 100 % | 563 · 5,2 |
-| perfecto, 100 ms | 1058 · 9,5 · 100 % | 893 · 7,1 |
+| muy patoso, 650 ms | 29 · 1,4 · 0 % | 16 · 0,8 |
+| principiante, 480 ms | 76 · 2,4 · 30 % | 35 · 1,1 |
+| normal, 340 ms | 189 · 3,9 · 93 % | 94 · 1,8 |
+| bueno, 240 ms | 340 · 5,9 · 98 % | 200 · 3,1 |
+| fiera, 160 ms | 763 · 8,7 · 100 % | 656 · 6,1 |
+| perfecto, 100 ms | más de 5000 · 20 (tope del simulador) | más de 5000 · 20 |

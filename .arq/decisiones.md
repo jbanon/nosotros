@@ -1039,13 +1039,17 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 
 ## Cacas al cubo (Javier, 2026-12-08; rehecho de nuevo el 2026-12-27)
 - Las dos primeras versiones no le gustaron («es una mierda total»). Quiere **la mecánica del *Mario's Cement Factory*, con Briska arriba
-  cagando**. Criterio nuevo: **la mecánica, lo más fiel posible; la réplica, no**: ni nombre, ni sprites, ni pantalla copiada, ni aspecto de
-  Nintendo. Casa, dibujos de píxel, sonidos y textos propios; LCD genérico.
-- **Reglas**: cinta → tolva de arriba → tolva de abajo → cubo, a cada lado. Palanca en cada balcón, **una caca por toque** (1 punto arriba,
-  2 al cubo). Cada tolva aguanta 3; la 4.ª desborda y le cae al de la calle. Ascensor izquierdo sube, derecho baja, tres cabinas cada uno,
-  rellano en medio. Fallos: desbordar, hueco sin cabina, aplastarse. 3 y fin. Cada 300 puntos se borran los fallos o, sin fallos, puntos dobles.
-- **Ritmo**: tic-tac (en los pares se mueve el lado izquierdo; en los impares, el derecho). Raquel, al instante, una casilla por toque. Manga
-  ancha de 95 ms con la cabina que acaba de irse o está al llegar, y un paso de más para saltar «por los pelos» antes de aplastarse.
+  cagando**: la mecánica, lo más fiel posible. A la tercera (2026-12-27) precisó: «ese no es el escenario, faltan dos apeaderos abajo» y «la
+  estética, similar a la original». **Parecido en estilo y disposición, no réplica**: dibujos, casa y consola propios, sin nombre ni logotipo.
+- **Escenario**: seis casillas de ancho: palanca, pasillo, ascensor que **baja**, ascensor que **sube** (pegados, sin rellano en medio), pasillo,
+  palanca. Dos plantas con palancas; debajo, **dos apeaderos** (uno por lado, solo para esperar) y otro arriba a la derecha. Cinco alturas.
+- **Reglas**: rampa → tolva de arriba → tolva de abajo → camión, a cada lado. **Una caca por toque** (1 punto arriba, 2 al camión). Cada tolva
+  aguanta 3; la 4.ª desborda. Fallos: desbordar, hueco sin cabina, calambre en el fondo, aplastarse en el techo. 3 y fin. Cada 300 puntos se
+  borran los fallos o, sin fallos, puntos dobles **hasta el siguiente fallo**.
+- **Aspecto**: LCD clásico. Siluetas negras de trazo limpio, segmentos apagados muy tenues, fondo impreso en colores planos y suaves, números
+  de 7 segmentos, consola sobria y botones redondos. **Nada de píxeles de colores.**
+- **Ritmo**: tic-tac (en los pares, los ascensores; en los impares, las rampas). Raquel, al instante, una casilla por toque. Manga ancha de
+  95 ms con la cabina que acaba de irse o está al llegar.
 - Briska avisa (se agacha 3 tics); desde 60 puntos, dos. Juego B = empezar con 140 puntos de dificultad. Un solo récord («cacas») para los dos;
   se conservan los de antes. Reto del dado: 100 puntos.
 - Reglas y equilibrio, con `tools/cacas` (`pruebas.js` y `sim.js`). **Al tocar la curva, volver a pasarlos.**

@@ -2,22 +2,24 @@
 // El jugador: «ms» por toque, un «despiste» (parte de los tics en que no hace nada) y la ruta planificada con los ascensores (no se tira al hueco).
 const M = require('../../wwwroot/js/cacas.js'), AJ = M.AJ;
 const clon = s => ({ t: s.t, r: { ...s.r }, asc: [s.asc[0].slice(), s.asc[1].slice()] });
-function ticAsc(s) { s.t++; const l = s.t % 2; s.asc[l] = s.asc[l].map(c => (c + 1) % AJ.ciclo); return !(M.enAscensor(s.r) === l && M.altura(l, s.asc[l][s.r.cab]) === null); }
-function paso(s, d) {
-  const n = { t: s.t, r: { ...s.r }, asc: s.asc }, l = M.enAscensor(s.r), dir = d === 'izq' ? -1 : 1, nx = s.r.x + dir;
-  if (l < 0 && (nx < 0 || nx > 4 || M.cabinaEn(s, nx === 1 ? 0 : 1, s.r.f) < 0)) return null;
-  const e = { ...n, vidas: 9, ev: [] }; return M.mover(e, d) === 'bloq' ? null : n;
+function ticAsc(s) {   // solo los ascensores; false si Raquel acaba mal
+  s.t++; if (s.t % 2) return true; s.asc = s.asc.map(a => a.map(c => (c + 1) % AJ.ciclo));
+  const l = M.enAscensor(s.r), h = M.alturaR(s); return l < 0 || (l === 0 ? h !== null : h !== 0);
 }
-const clave = s => [s.t % 2, s.r.x, s.r.f, s.r.cab, s.asc[0][0], s.asc[1][0]].join();
-/** Ruta más corta hasta (x, f), con hasta B toques por tic: { tics, primeros } */
-function ruta(e, x, f, B) {
+function paso(s, d) {
+  const h = M.alturaR(s), nx = s.r.x + (d === 'izq' ? -1 : 1); if ((nx === 2 || nx === 3) ? M.cabinaEn(s, nx - 2, h) < 0 : !M.haySitio(nx, h)) return null;
+  const n = { t: s.t, r: { ...s.r }, asc: s.asc }; M.mover(n, d); return n;
+}
+const clave = s => [s.t % 2, s.r.x, s.r.cab < 0 ? s.r.h : 'c' + s.r.cab, s.asc[0][0], s.asc[1][0]].join();
+/** Ruta más corta hasta (x, h), con hasta B toques por tic: { tics, primeros } */
+function ruta(e, x, h, B) {
   let fr = [{ s: clon(e), p: null }]; const vistos = new Set();
   for (let t = 0; t < 40 && fr.length; t++) {
     const sig = [];
     for (const { s, p } of fr) {
       const pila = [[s, []]];
       while (pila.length) {
-        const [u, q] = pila.pop(); if (u.r.x === x && u.r.f === f) return { tics: t, primeros: p ?? q };
+        const [u, q] = pila.pop(); if (u.r.x === x && u.r.h === h) return { tics: t, primeros: p ?? q };
         const n = clon(u); if (ticAsc(n)) { const k = clave(n); if (!vistos.has(k)) { vistos.add(k); sig.push({ s: n, p: p ?? q }); } }
         if (q.length < B) for (const d of ['izq', 'der']) { const c = paso(u, d); if (c) pila.push([c, [...q, d]]); }
       }
@@ -32,8 +34,8 @@ function objetivo(e, B) {
   for (const k of [0, 1]) for (const f of [0, 1]) {
     const n = e.tolva[f][k]; if (!n) continue;
     const hueco = f ? 9 : AJ.cap - e.tolva[1][k] - cayendo(e, k); if (hueco <= 0) continue;
-    const r = ruta(e, k ? 4 : 0, f, B); if (!r) continue;
-    const arriba = e.tolva[0][k] + e.cinta[k].length; let urg = 0;
+    const r = ruta(e, k ? 5 : 0, AJ.planta[f], B); if (!r) continue;
+    const arriba = e.tolva[0][k] + e.rampa[k].length; let urg = 0;
     if (arriba >= AJ.cap) urg = f === 0 || e.tolva[1][k] >= AJ.cap ? 30 : 0;
     c.push({ k, f, r, v: urg + Math.min(n, hueco) * 3 + f - r.tics });
   }
@@ -45,9 +47,9 @@ function partida(semilla, ms, despiste, modo, maxMin = 20) {
     const mt = M.msTic(e); cred = Math.min(2, cred + mt / ms); if (ido > 0) ido -= mt; else if (rnd() < despiste * mt / 1000) ido = 900;
     let B = ido > 0 ? 0 : Math.floor(cred); const o = B > 0 ? objetivo(e, B) : null;
     if (o) for (const d of o.r.primeros) { if (B < 1) break; M.mover(e, d); B--; cred--; }
-    while (o && B > 0 && e.r.x === (o.k ? 4 : 0) && e.r.f === o.f && e.tolva[o.f][o.k] && (o.f || e.tolva[1][o.k] + cayendo(e, o.k) < AJ.cap)) { M.soltar(e); B--; cred--; }
-    // sin plan y dentro de una cabina: se baja antes del final
-    if (B > 0 && M.enAscensor(e.r) >= 0) { const h = M.alturaR(e); if ((M.enAscensor(e.r) === 0 && h <= 1) || (M.enAscensor(e.r) === 1 && h >= 3)) { M.mover(e, e.r.x === 1 ? 'der' : 'izq'); cred--; } }
+    while (o && B > 0 && e.r.x === (o.k ? 5 : 0) && e.r.h === AJ.planta[o.f] && e.tolva[o.f][o.k] && (o.f || e.tolva[1][o.k] + cayendo(e, o.k) < AJ.cap)) { M.soltar(e); B--; cred--; }
+    // sin plan y dentro de una cabina: se baja en el primer sitio que haya
+    if (B > 0 && !o && M.enAscensor(e.r) >= 0) { const h = M.alturaR(e), d = e.r.x === 2 ? [1, 'izq'] : [4, 'der']; if (M.haySitio(d[0], h)) { M.mover(e, d[1]); cred--; } }
     M.tic(e); t += mt; for (const v of e.ev) if (v.startsWith('fallo')) fallos.push([v.slice(6), t / 60000, e.puntos]);
     for (const p of [100, 300]) if (e.puntos >= p) hitos[p] ??= t / 60000;
   }
