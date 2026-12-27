@@ -81,6 +81,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 
 ## Resueltas
 - 2026-12-27 · Briska por el mundo, entrega 2: las siete Briskas de China dibujadas con el taller (Kung Fu, Dragón, Terracota, Ópera, Panda, Rey Mono, Emperatriz), sala «Por el mundo · China» en el Salón y galería en la portada de China, en silueta hasta ganarlas; tarjeta pequeña al pie de Gastos para Javi (Fable).
+- 2026-12-27 · Modo oscuro del móvil, repaso de todas las páginas (menos /Mundo y Cacas): arreglados «Un regalo» (franja crema), Caos familiar (hoja y tarjetas), el gran final de Marrones y los campos sin `type`.
 - 2026-12-27 · Briska por el mundo, entrega 1: `/Mundo` (carta de la Hermandad, mapa, pasaporte), `/Mundo/China` (portada con el maestro Shi, las cinco pruebas cerradas) y el diario de llegada de Bripulgosa; estética china propia en claro y oscuro; tarjeta permanente en Para ti, la portada de los niños y Juegos; abierto a niños e invitados. Sin migración (Fable).
 - 2026-12-27 · Sesión Nosotros-Fable (worktree love-fable, rama fable, puerto 5103) y plan «Briska por el mundo» (Arq).
 - 2026-12-27 · Cacas al cubo, escenario y aspecto nuevos: ascensores pegados (baja/sube), dos apeaderos abajo y uno arriba, calambre en el fondo; siluetas LCD negras, fondo impreso y consola sobria con botones redondos (Opus).

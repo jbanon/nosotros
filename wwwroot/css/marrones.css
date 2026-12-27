@@ -481,6 +481,8 @@ body:has(nav.barra) .mr-aviso { bottom: 84px; }
   :root:not([data-tema]) .mr-silueta, :root:not([data-tema]) .mr-revelado .mr-cara1, :root:not([data-tema]) .mr-sil-grande,
   :root:not([data-tema]) .mr-volver, :root:not([data-tema]) .mr-escribe input, :root:not([data-tema]) .mr-area, :root:not([data-tema]) .mr-jcom { border-color: var(--borde); }
   :root:not([data-tema]) .mr-aviso { border: 2px solid var(--amarillo); }
+  /* el gran final, en ámbar apagado: el amarillo a toda pantalla deslumbraba */
+  :root:not([data-tema]) .mr-gran-final { background: repeating-conic-gradient(from 0deg at 50% 110%, #4b3a1e 0 8deg, #3d2e17 8deg 16deg); }
 }
 
 /* ---------- cierre de temporada ---------- */

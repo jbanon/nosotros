@@ -28,6 +28,8 @@
   :root:not([data-tema]) .check.on, :root:not([data-tema]) .linea-compra.comprado .check { background: var(--ok); border-color: var(--ok); }
   :root:not([data-tema]) .linea-compra { border-top-color: rgba(255,255,255,.07); }
   :root:not([data-tema]) .idea { border-top-color: rgba(255,255,255,.07); }
+  /* campos sin type="…": el navegador los dejaba blancos (especificidad mínima, las clases mandan) */
+  :where(:root:not([data-tema])) input:where(:not([type])) { color: var(--tinta); background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 8px; padding: 6px 8px; }
 }
 * { box-sizing: border-box; }
 button { color: inherit; }
@@ -333,6 +335,9 @@ html[data-tema] body .contenido { padding: 0; max-width: none; }
 [data-tema=cumple]      { --fondo-1: #ffe9a8; --fondo-2: #ffc2d1; --fondo-3: #c9e8ff; --texto-amor: #3f2a3a; --acento-amor: #a52a62; --tarjeta-amor: rgba(255,255,255,.66); }
 [data-tema=otono]       { --fondo-1: #fcf6ee; --fondo-2: #f7e8d8; --fondo-3: #f0d6bf; --texto-amor: #47261a; --acento-amor: #963b23; --tarjeta-amor: rgba(255,252,247,.78); }
 [data-tema=halloween]   { --fondo-1: #1b1033; --fondo-2: #2d1b4e; --fondo-3: #4a1e3a; --texto-amor: #fbe9d2; --acento-amor: #ff8c2b; --tarjeta-amor: rgba(255,255,255,.12); }
+/* Cabecera de página normal (.cab) dentro de un tema oscuro: sin esto salía una franja crema (Un regalo) */
+html[data-tema=navidad] .cab, html[data-tema=halloween] .cab { background: var(--fondo-2); color: var(--texto-amor); padding-left: 16px; padding-right: 16px; }
+html[data-tema=navidad] .cab .volver, html[data-tema=halloween] .cab .volver { color: var(--texto-amor); }
 [data-tema=navidad] .tarjeta-amor, [data-tema=halloween] .tarjeta-amor { border-color: rgba(255,255,255,.25); }
 [data-tema=navidad] .barra, [data-tema=halloween] .barra { background: rgba(20,10,30,.55); border-top-color: rgba(255,255,255,.12); }
 [data-tema=navidad] .barra a, [data-tema=halloween] .barra a { color: rgba(255,255,255,.7); }

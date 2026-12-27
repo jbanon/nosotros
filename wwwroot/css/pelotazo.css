@@ -135,3 +135,13 @@ button.pz-pant:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--tr
     background: #ff7a2f; color: #fff; box-shadow: 0 4px 0 #241a2e; cursor: pointer; }
 .pz-btn.pz-claro { background: #fff; color: #241a2e; }
 .pz-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #241a2e; }
+
+/* Modo oscuro del móvil (Javier, 2026-12-27): la hoja de instrucciones y las tarjetas, sin fogonazo crema */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-tema]) .pz-hoja { --papel: #32254c; --tinta: #f6effc; --suave: #c6b8d9; color: var(--tinta); }
+    :root:not([data-tema]) .pz-pant { background: #40315e; }
+    :root:not([data-tema]) .pz-pant.cerrada { background: #271c3d; }
+    :root:not([data-tema]) .pz-tir { background: linear-gradient(#1b1850, #3a2a5c 70%, #40315e 70%); }
+    :root:not([data-tema]) .pz-tir.si { background: linear-gradient(#2a2270, #5a3a7c 70%, #5c4a16 70%); }
+    :root:not([data-tema]) .pz-tir.cerrado { background: linear-gradient(#2b2840, #3b3650 70%, #271c3d 70%); }
+}
