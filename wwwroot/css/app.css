@@ -1990,7 +1990,8 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 .dado-caja .gl-titulo { font-size: 1.25rem; font-weight: 900; margin: 0 0 4px; }
 .dado-caja p { margin: 6px 0; }
 .dado-motivo { font-size: .85rem; opacity: .85; }
-.dado-cara { font-size: 5.5rem; line-height: 1; margin: 12px auto 6px; display: inline-block; text-shadow: 0 0 22px rgba(253,224,71,.85); transition: transform .08s; }
+.dado-cara { width: 104px; height: 104px; margin: 12px auto 6px; display: block; filter: drop-shadow(0 0 14px rgba(253,224,71,.7)); transition: transform .08s; }
+.dado-svg { display: block; width: 100%; height: 100%; }
 .dado-caja .btn { margin-top: 10px; }
 .dado-botones { display: flex; gap: 8px; } .dado-botones > * { flex: 1; }
 @keyframes dado-aparece { from { opacity: 0; } }
@@ -2886,8 +2887,8 @@ body.ccb-jugando { overflow: hidden; }
 .rg-fichas { display: flex; justify-content: center; gap: 8px; }
 .rg-fichas span { font-size: 26px; transition: opacity .4s, filter .4s; }
 .rg-fichas span.ya { opacity: .3; filter: grayscale(1); }
-.rg-dado { font-size: 96px; line-height: 1.1; margin: 8px 0 2px; color: #4a1530; transition: transform .25s; display: inline-block; }
-.rg-dado.seis { color: #d6336c; text-shadow: 0 0 24px #fff, 0 0 40px #ff5d8f; }
+.rg-dado { width: 116px; height: 116px; margin: 10px auto 8px; transition: transform .1s; }
+.rg-dado.gana { filter: drop-shadow(0 0 10px #fff) drop-shadow(0 0 22px #ff5d8f); }
 .rg-msg { min-height: 2.6em; font-weight: 700; margin: 4px 0 10px; }
 .rg-tirar { font-size: 1.15rem; padding: 14px; }
 .rg-sub { font-size: 1rem; margin: 20px 0 8px; text-align: center; }

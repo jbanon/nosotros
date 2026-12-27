@@ -17,7 +17,7 @@
     <div class="rg-dentro" id="rg-dentro">
         <article class="rg-carta">
             <p class="rg-para">Para Raquel ❤️</p>
-            <p>El dado y tú teníais una cuenta pendiente. Montones de tiradas y ni un mísero 6… En esta casa eso no podía seguir así.</p>
+            <p>El dado y tú teníais una cuenta pendiente. Montones de tiradas y ni una sola Briska… En esta casa eso no podía seguir así.</p>
             <p>Aquí tienes <b>5 tiradas extra</b> del dado de la BriskaFama. <b>Por guapa</b> y <b>por ser el amor de esta familia</b>.</p>
             <p>El dado ha prometido portarse. Y Briska, no comerse ninguno 🐾</p>
             <p class="rg-firma">Javi</p>
@@ -25,7 +25,7 @@
 
         <div class="rg-mesa">
             <div class="rg-fichas" id="rg-fichas" aria-label="Tiradas"></div>
-            <div class="rg-dado" id="rg-dado">🎲</div>
+            <div class="rg-dado" id="rg-dado"></div>
             <p class="rg-msg" id="rg-msg" aria-live="polite">Cuando quieras. Sin prisa: son tuyas.</p>
             <button type="button" class="btn primario ancho rg-tirar" id="rg-tirar">🎲 Tirar</button>
         </div>
@@ -45,7 +45,7 @@
 <script>
 (() => {
   const rg = document.getElementById('rg'), $ = id => document.getElementById(id);
-  const CARAS = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+  const Caras = window.dadoCaras;
   const total = +rg.dataset.total, sim = rg.dataset.sim === '1';
   let usadas = +rg.dataset.usadas, ganadas = @Html.Raw(ganadas), ocupado = false;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -56,13 +56,9 @@
   const fl = rg.querySelector('.rg-flotan');
   for (let i = 0; i < 14; i++) { const s = document.createElement('span'); s.textContent = ['❤️', '💖', '✨', '🐾'][i % 4]; s.style.left = (i * 7.3 % 100) + '%'; s.style.animationDelay = (i * .9 % 8) + 's'; s.style.fontSize = (14 + i % 4 * 5) + 'px'; fl.appendChild(s); }
 
-  const MALOS = {
-    3: 'Un 3. El dado está calentando motores… 🔥',
-    5: '¡Un 5! A un puntito. Se está haciendo el interesante 🙄',
-  };
   const BUENOS = [
-    '¡SEIS! ¿Lo ves? Solo hacía falta pedírselo con cariño.',
-    '¡OTRO SEIS! Briska jura que no ha tocado el dado 🐾',
+    '¡BRISKA! ¿Lo ves? Solo hacía falta pedírselo con cariño.',
+    '¡OTRA VEZ ELLA! Briska jura que no ha tocado el dado 🐾',
     '¡Y TRES! El dado se ha enamorado de ti. Como todos en esta casa ❤️',
   ];
 
@@ -114,21 +110,22 @@
     } catch { $('rg-msg').textContent = 'Se ha perdido la conexión. Prueba otra vez.'; ocupado = false; $('rg-tirar').disabled = false; return; }
     if (d.fin) { usadas = total; ocupado = false; pintar(); return; }
     const el = $('rg-dado'); el.classList.add('rueda');
-    for (let n = 1; n <= 20; n++) { el.textContent = CARAS[Math.floor(Math.random() * 6)]; el.style.transform = `rotate(${(Math.random() - .5) * 70}deg)`; await espera(40 + n * n * 1.3); }
-    el.classList.remove('rueda'); el.textContent = CARAS[d.dado - 1]; el.style.transform = 'scale(1.25)';
-    el.classList.toggle('seis', d.dado === 6);
+    el.classList.remove('gana');
+    await Caras.rodar(el, d.cara);
+    el.classList.remove('rueda'); el.classList.toggle('gana', d.cara === 'briska');
     usadas = d.n;
-    if (d.dado === 6) {
+    if (d.cara === 'briska') {
       const frase = BUENOS[Math.min(ganadas.length, 2)];
       $('rg-msg').textContent = frase;
       await espera(700);
       if (d.briska) { ganadas.push(d.briska); await revelar(d.briska, frase); }
-      else if (d.todas) $('rg-msg').textContent = '¡SEIS! Pero ya tienes todas las Briskas… el dado se ha quedado con las ganas 🏆';
-    } else $('rg-msg').textContent = MALOS[d.dado] || `Un ${d.dado}. El dado se lo está pensando…`;
-    ocupado = false; $('rg-tirar').disabled = false; el.style.transform = '';
-    pintar();
+      else if (d.todas) $('rg-msg').textContent = '¡BRISKA! Pero ya tienes todas las Briskas… el dado se ha quedado con las ganas 🏆';
+    } else $('rg-msg').textContent = Caras.frase(d.cara);
+    pintar();   // todavía «ocupado»: así no pisa la frase de la cara con «Te quedan N tiradas»
+    ocupado = false; $('rg-tirar').disabled = false;
   };
 
+  $('rg-dado').innerHTML = Caras.svg('briska');
   pintar();
 })();
 </script>

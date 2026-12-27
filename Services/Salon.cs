@@ -73,7 +73,7 @@ public class Salon(AppDb db, Briskas briskas, Marcas marcas, Marrones marrones, 
             return new(b.Nombre, mia && img == null ? "Javi la está dibujando… 🎨" : b.Frase, img, "🐾", mia, b.Como ?? pista, Estrella: b.Fundadora,
                 Dato: b.Id == Briskas.Pedorra && mia ? como.StartsWith("escoba") ? "🧹 Ganada a escobazos" : "🎁 Regalada" : null);
         }
-        var l = Briskas.Fundadoras.Concat(Briskas.Todas).Select(b => P(b, "Sale con un 6 en el dado. Cada juego te da una tirada al día si cumples su reto 🎲"))
+        var l = Briskas.Fundadoras.Concat(Briskas.Todas).Select(b => P(b, "Sale con la cara de Briska en el dado. Cada juego te da una tirada al día si cumples su reto 🎲"))
             .Concat(Briskas.Especiales.Where(b => Briskas.Visible(b, pedorra)).Select(b => P(b, "Es especial: no sale con el dado"))).ToList();
         return new("briskas", "Las Briskas", "🐾", "Todas son Briska. Ella lo niega.", "/Juegos/Records#dado", "Cómo se tira el dado", l);
     }

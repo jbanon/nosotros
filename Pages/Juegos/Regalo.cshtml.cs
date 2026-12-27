@@ -8,7 +8,7 @@ namespace Love.Pages.Juegos;
 
 /// <summary>
 /// Regalo para Raquel (Javier, 2026-12-10): 5 tiradas extra del dado de la BriskaFama «por guapa y por ser el amor de la
-/// familia», trucadas para que salgan 3 seises (<see cref="Regalos.DadosRaquel"/>). No cuentan para el límite del día.
+/// familia», trucadas para que salga 3 veces la cara de Briska (<see cref="Regalos.DadosRaquel"/>). No cuentan para el límite del día.
 /// Javi lo ve en vista previa: tira sin que se guarde nada.
 /// </summary>
 public class RegaloModel(Regalos regalos, Briskas briskas, Marcas marcas) : PageModel
@@ -46,15 +46,15 @@ public class RegaloModel(Regalos regalos, Briskas briskas, Marcas marcas) : Page
         {
             if (n < 0 || n >= Total) return BadRequest();
             var dadoS = Regalos.DadosRaquel[n];
-            var vistas = Regalos.DadosRaquel.Take(n).Count(d => d == 6);   // las que ya «ganó» en la simulación
-            var bS = dadoS == 6 ? Briskas.Todas.Where(b => !ya.Contains(b.Id)).Skip(vistas).FirstOrDefault() : null;
-            return new JsonResult(new { n = n + 1, dado = dadoS, briska = bS == null ? null : Json(bS), todas = dadoS == 6 && bS == null });
+            var vistas = Regalos.DadosRaquel.Take(n).Count(d => d == Briskas.CaraPremio);   // las que ya «ganó» en la simulación
+            var bS = dadoS == Briskas.CaraPremio ? Briskas.Todas.Where(b => !ya.Contains(b.Id)).Skip(vistas).FirstOrDefault() : null;
+            return new JsonResult(new { n = n + 1, cara = dadoS, briska = bS == null ? null : Json(bS), todas = dadoS == Briskas.CaraPremio && bS == null });
         }
         var t = await regalos.TiradasDe(Yo) ?? new(0, []);
         if (t.Usadas >= Total) return new JsonResult(new { fin = true });
         var dado = Regalos.DadosRaquel[t.Usadas];
         Briskas.Briska? nueva = null;
-        if (dado == 6)
+        if (dado == Briskas.CaraPremio)
         {
             nueva = Briskas.Todas.FirstOrDefault(b => !ya.Contains(b.Id));
             if (nueva != null && await briskas.Desbloquear(Yo, nueva.Id))
@@ -65,6 +65,6 @@ public class RegaloModel(Regalos regalos, Briskas briskas, Marcas marcas) : Page
         }
         t = t with { Usadas = t.Usadas + 1 };
         await regalos.GuardarTiradas(Yo, t);
-        return new JsonResult(new { n = t.Usadas, dado, briska = nueva == null ? null : Json(nueva), todas = dado == 6 && nueva == null });
+        return new JsonResult(new { n = t.Usadas, cara = dado, briska = nueva == null ? null : Json(nueva), todas = dado == Briskas.CaraPremio && nueva == null });
     }
 }

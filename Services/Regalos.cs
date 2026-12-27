@@ -123,11 +123,11 @@ public class Regalos(ConfigService cfg, Briskas briskas, Marcas marcas, Cuescos 
     }
 
     // ---------- Tiradas de regalo para Raquel (Javier, 2026-12-10) ----------
-    // «Ha tirado el dado un montón de veces y ni un 6»: 5 tiradas extra, por guapa y por ser el amor de la familia.
-    // Trucadas: salen 3 seises (3 Briskas nuevas). En Config["regalo:tiradas:{id}"] = «usadas;id1,id2» (sin clave = sin abrir).
+    // «Ha tirado el dado un montón de veces y ni una vez ha ganado»: 5 tiradas extra, por guapa y por ser el amor de la familia.
+    // Trucadas: sale 3 veces la cara de Briska (3 Briskas nuevas). En Config["regalo:tiradas:{id}"] = «usadas;id1,id2» (sin clave = sin abrir).
 
     /// <summary>Lo que sale en cada tirada, en orden.</summary>
-    public static readonly int[] DadosRaquel = [3, 6, 5, 6, 6];
+    public static readonly string[] DadosRaquel = ["caca", "briska", "calcetin", "briska", "briska"];
     static readonly ConcurrentDictionary<int, bool> abiertos = new();
     static string ClaveTiradas(int u) => $"regalo:tiradas:{u}";
 

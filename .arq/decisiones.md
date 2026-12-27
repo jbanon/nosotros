@@ -667,9 +667,11 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   Briskageko porque les encantan las salamandras. Orden de desbloqueo: cachas, geko, filósofa, leona, astronauta,
   sirena, superheroína; luego (2026-12-01) axolote, reno, unicornio, chef, pirata y bailarina.
 - **La escalera de Briska** (Javier, 2026-12-06): hasta **3 Briskas nuevas al día** (antes 1), cada una más difícil.
-  1ª: un 6 (1/6). 2ª: un 6 y que Briska no se coma el dado (1/12). 3ª: además, que no llame el cartero, porque Briska
-  sale a ladrar y la nueva se escapa (1/24). Lo decide el servidor (`Briskas.TirarDado(usuario, nivel)`, contador
-  `Dados.N` del día) y `dado.js` lo cuenta con suspense, prueba a prueba. Bloques usa la misma ventana del dado.
+  1ª: que salga la cara de Briska (1/3). 2ª: además, que Briska no se coma el dado (1/6). 3ª: además, que no llame el
+  cartero, porque Briska sale a ladrar y la nueva se escapa (1/12). Lo decide el servidor (`Briskas.Tirada(nivel)`,
+  contador `Dados.N` del día) y `dado.js` lo cuenta con suspense, prueba a prueba.
+- **El dado ya no tiene números** (Javier, 2026-12-28): seis caras dibujadas (`dado.js`, `Briskas.Caras`): dos Briska
+  (ganan), dos caca, una croqueta y un calcetín. Cada cara mala tiene sus frases. Ningún texto habla de «un 6».
 
 ## Salón de la Fama (Javier, 2026-12-14)
 - Sustituye al Salón de la BriskaFama (el dado conserva su nombre): `/Juegos/Salon`, `?de=slug` para visitar a otro. Una sala

@@ -91,8 +91,8 @@ public class ResumenPantallas(Love.Data.AppDb db, Briskas briskas, Marrones marr
         Si(d.Tiradas > 0 || mias.Count > 0, () =>
         {
             var faltan = Briskas.Total - Briskas.Fundadoras.Length - mias.Count;   // cuántas, sin decir cuáles
-            return new("briskas", "menta", d.Tiradas > 0 ? $"{P(d.Tiradas, "tirada", "tiradas")} de dado{(d.Seises > 0 ? " · " + P(d.Seises, "seis", "seises") : "")}" : "Tu colección",
-                mias.Count == 0 ? "El seis se resiste" : P(mias.Count, "Briska nueva", "Briskas nuevas"),
+            return new("briskas", "menta", d.Tiradas > 0 ? $"{P(d.Tiradas, "tirada", "tiradas")} de dado{(d.Seises > 0 ? " · " + P(d.Seises, "premio", "premios") : "")}" : "Tu colección",
+                mias.Count == 0 ? "La cara de Briska se resiste" : P(mias.Count, "Briska nueva", "Briskas nuevas"),
                 mias.Count == 0 ? "Está mirando desde debajo del sofá. En 2027 sale, que hay jamón."
                     : faltan > 0 ? $"{(faltan == 1 ? "Queda 1" : $"Quedan {faltan}")} por descubrir. No vamos a decir cuáles." : "Las tienes todas. Se ha llamado a la prensa.")
             {

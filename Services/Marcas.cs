@@ -105,7 +105,7 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         public bool Nueva { get; set; }         // (antiguo) ese día ya entró una Briska nueva
         public int N { get; set; }              // Briskas nuevas ese día (máximo Briskas.MaxAlDia)
         public int T { get; set; }              // tiradas en total
-        public int S { get; set; }              // seises (Briskas nuevas) en esas tiradas
+        public int S { get; set; }              // Briskas nuevas en esas tiradas (se llamaba «seises»)
     }
     public record Noticia(int U, string J, int V, string F);
 
@@ -235,14 +235,14 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         if (sin != null) { await Escribir($"dados:{u}", d); return new { sinDado = sin, motivo, hoy = d.N }; }
         d.T++;
         var nivel = d.N;
-        var (dado, b, nueva, _, pruebas) = await briskas.TirarDado(u, nivel);
+        var (cara, b, nueva, _, pruebas) = await briskas.TirarDado(u, nivel);
         if (nueva) { d.N++; d.Nueva = true; d.S++; }
         await Escribir($"dados:{u}", d);
         if (nueva && b != null) await Anunciar(u, "briska:" + b.Id, 0);
         var tengo = Briskas.Fundadoras.Length + ya.Count + (nueva ? 1 : 0);
         return new
         {
-            dado, nueva, motivo, tengo, total, nivel, hoy = d.N, max = Briskas.MaxAlDia,
+            cara, nueva, motivo, tengo, total, nivel, hoy = d.N, max = Briskas.MaxAlDia,
             pruebas = pruebas.Select(x => new { id = x.Id, ok = x.Ok }),
             briska = b == null ? null : new { id = b.Id, nombre = b.Nombre, frase = b.Frase, img = briskas.Imagen(b) },
         };

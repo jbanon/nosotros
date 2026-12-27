@@ -5,7 +5,7 @@ namespace Love.Services;
 
 /// <summary>
 /// Las Briskas del Salón de la Fama (<see cref="Salon"/>): colección fija de Briskas con el cuerpo de otra cosa, premios de la Aventura de Bloques.
-/// Al completar la aventura se tira un dado (en el servidor): solo con un 6 se desbloquea la siguiente de la colección
+/// Al completar la aventura se tira un dado (en el servidor): solo con la cara de Briska se desbloquea la siguiente de la colección
 /// (por persona, en Config["briskas:{id}"]). La imagen es wwwroot/img/briska/premios/{Id}.webp o .png (las primeras las dibujó Claude, ver tools/briskas);
 /// mientras no exista se enseña una silueta. Se pueden añadir más al final de la lista.
 /// </summary>
@@ -121,36 +121,45 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         return true;
     }
 
-    public const int CaraPremio = 6;
+    /// <summary>Las seis caras del dado (dibujos en dado.js). Las dos de Briska ganan; las demás tienen cada una su guasa.</summary>
+    public static readonly string[] Caras = ["briska", "briska", "caca", "caca", "croqueta", "calcetin"];
+    public const string CaraPremio = "briska";
     /// <summary>Hasta tres Briskas nuevas al día, cada una más difícil.</summary>
     public const int MaxAlDia = 3;
 
     public record Prueba(string Id, bool Ok);
 
     /// <summary>
-    /// La escalera de Briska: la 1ª Briska del día sale con un 6 (1 de 6). Para la 2ª, además, Briska no se tiene que
-    /// comer el dado (1 de 12). Para la 3ª, además, no puede llamar el cartero, que Briska sale a ladrar y la nueva se
-    /// escapa (1 de 24). Las pruebas se hacen en orden y en cuanto una falla ya no se sigue.
-    /// Si ya las tiene todas, no se tira.
+    /// La escalera de Briska: la 1ª Briska del día sale con la cara de Briska (1 de 3). Para la 2ª, además, Briska no se
+    /// tiene que comer el dado (1 de 6). Para la 3ª, además, no puede llamar el cartero, que Briska sale a ladrar y la
+    /// nueva se escapa (1 de 12). Las pruebas se hacen en orden y en cuanto una falla ya no se sigue.
     /// </summary>
-    public async Task<(int Dado, Briska? B, bool Nueva, bool Todas, List<Prueba> Pruebas)> TirarDado(int usuario, int nivel = 0)
+    public static (string Cara, List<Prueba> Pruebas, bool Gana) Tirada(int nivel)
     {
-        var ya = await Desbloqueadas(usuario);
         var pruebas = new List<Prueba>();
-        var sig = Todas.FirstOrDefault(b => !ya.Contains(b.Id));
-        if (sig == null) return (0, null, false, true, pruebas);
-        var dado = Random.Shared.Next(1, 7);
-        if (dado != CaraPremio) return (dado, null, false, false, pruebas);
+        var cara = Caras[Random.Shared.Next(Caras.Length)];
+        if (cara != CaraPremio) return (cara, pruebas, false);
         foreach (var id in new[] { "mordisco", "cartero" }.Take(Math.Clamp(nivel, 0, 2)))
         {
             var ok = Random.Shared.Next(2) == 0;
             pruebas.Add(new(id, ok));
-            if (!ok) return (dado, null, false, false, pruebas);
+            if (!ok) return (cara, pruebas, false);
         }
+        return (cara, pruebas, true);
+    }
+
+    /// <summary>Tira y, si gana, desbloquea la siguiente de la colección. Si ya las tiene todas, no se tira.</summary>
+    public async Task<(string Cara, Briska? B, bool Nueva, bool Todas, List<Prueba> Pruebas)> TirarDado(int usuario, int nivel = 0)
+    {
+        var ya = await Desbloqueadas(usuario);
+        var sig = Todas.FirstOrDefault(b => !ya.Contains(b.Id));
+        if (sig == null) return ("", null, false, true, []);
+        var (cara, pruebas, gana) = Tirada(nivel);
+        if (!gana) return (cara, null, false, false, pruebas);
         ya.Add(sig.Id);
         var c = await db.Configs.FindAsync(Clave(usuario));
         if (c == null) db.Configs.Add(new Config { Clave = Clave(usuario), Valor = string.Join(",", ya) }); else c.Valor = string.Join(",", ya);
         await db.SaveChangesAsync();
-        return (dado, sig, true, false, pruebas);
+        return (cara, sig, true, false, pruebas);
     }
 }

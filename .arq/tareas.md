@@ -81,6 +81,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-28 · Dado de las Briskas sin números: seis caras dibujadas (2 Briska, 2 caca, croqueta, calcetín), el doble de fácil, frases por cara; «Un regalo» igual y ya no pisa la frase.
 - 2026-12-27 · Mundo: fuera la tarjeta de Gastos (Javier: Briska va en portadas y Juegos, no en Gastos) (Arq).
 - 2026-12-27 · Calendario de capítulos: un domingo que pasa sin que nadie lo guarde ya no se salta; lo toma la cola desde el último publicado.
 - 2026-12-27 · Briska por el mundo, entrega 3: «Croquetas al vapor», la prueba de los reflejos (arcade de 5 pantallas dibujado en canvas, motor puro y bot en `tools/mundo`); da Briska Kung Fu y Briskadragón, récord en Marcas y prueba «superada» en la portada de China (Fable).
