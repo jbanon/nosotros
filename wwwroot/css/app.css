@@ -2943,16 +2943,6 @@ button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0
 .mu-tarjeta-ir { font-size: 2rem; line-height: 1; color: #ffd98a; }
 @keyframes mu-tarjeta-mece { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 @media (prefers-reduced-motion: reduce) { .mu-tarjeta-farol { animation: none; } }
-<<<<<<< HEAD
-/* La misma tarjeta, discreta (al pie de Gastos, la portada de Javi) */
-.mu-mini { margin-top: 18px; }
-.mu-mini .mu-tarjeta { padding: 9px 10px 9px 12px; gap: 10px; border-radius: 14px; box-shadow: 0 4px 12px rgba(140, 28, 22, .2), inset 0 0 0 1.5px #c9a227; }
-.mu-mini .mu-tarjeta-farol { width: 17px; height: 41px; margin-top: -9px; }
-.mu-mini .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-size: 1.5rem; }
-.mu-mini .mu-tarjeta-txt b { font-size: 1.15rem; }
-.mu-mini .mu-tarjeta-txt span { display: none; }
-.mu-mini .mu-tarjeta-ir { font-size: 1.5rem; }
-=======
 
 /* ===== Nuestro 2026: tarjeta de las portadas (31-12 a 15-01). La página, en css/resumen.css ===== */
 .rs-tarjeta { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; margin: 0 0 14px; padding: 14px 14px 14px 16px; border-radius: 18px; color: #1e2b10; background: #d9ec9f; text-decoration: none; box-shadow: 0 10px 24px rgba(70, 95, 20, .22); }
@@ -2968,4 +2958,3 @@ button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0
   :root:not([data-tema]) .rs-tarjeta small, :root:not([data-tema]) .rs-tarjeta > i { color: #b9da6b; }
   :root:not([data-tema]) .rs-tarjeta circle { stroke: #26380f; }
 }
->>>>>>> 93dc2e5 (Nuestro 2026: el resumen del año de cada uno, en doce uvas)

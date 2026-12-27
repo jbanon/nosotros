@@ -1191,11 +1191,11 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 ## Nuestro 2026 (Javier, 2026-12-27) — `/Juegos/Resumen`
 - **Resumen animado de cada uno, hecho en vivo en el navegador** (no es un vídeo): hasta **doce uvas** (diez suyas y dos de la casa) entre la
   portada y el cierre. Avanza solo (60-115 s con datos normales), a toque o parado con el dedo. Si a alguien le faltan datos, tiene menos uvas:
-  «Briska ha pasado antes por la cocina».
+  «Bripulgosa ha pasado antes por la cocina» (Briska no: las uvas son tóxicas para los perros y hay niños mirando).
 - **Solo datos que la app guardó de verdad**; lo que no hay, no sale. No se registró: frases del día leídas, tiempo de juego ni nada anterior a noviembre.
 - **Nada de comparaciones que piquen**: sin clasificación; «siete primeros puestos», cada uno con un premio salido de sus datos y, si casi no ha
   jugado, una promesa («Carta en la manga»), nunca un cero. En el podio no entra nada de Arte (lo ven los niños). Las Briskas que faltan se cuentan, pero no se dice cuáles; la Pedorra, solo si está abierta.
-- **Cuándo**: Javi, siempre (Admin → Nuestro 2026, `?de=slug`). El resto, desde el 31-12. Tarjeta en las portadas hasta el 15-01; luego, en Juegos y Récords.
+- **Cuándo**: Javi, siempre (Admin → Nuestro 2026, `?de=slug`). El resto, desde el 31-12. Tarjeta en las portadas (no en Gastos: ahí no va nada de Briska) hasta el 15-01; luego, en Juegos y Récords.
   Los invitados no lo tienen.
 - **Foto fija**: los récords no llevan año, así que al empezar 2027 `ResumenProgramador` guarda la cuenta en Config `resumen:2026` y ya no cambia.
 - Datos en `Services/ResumenAnual.cs`; textos y orden, en `ResumenPantallas.cs`; aspecto en `css/resumen.css` (`rs-`) y `js/resumen.js`.
