@@ -11,6 +11,14 @@
   const raiz = document.documentElement;
 
   let P = null, n = 36, R = null, t0 = 0, reloj = 0, jugando = false, cambio = false;
+  // El reloj solo corre con la página a la vista: un puzzle que se deja para mañana no suma la noche
+  let acum = 0;
+  const llevo = () => acum + (t0 && !document.hidden ? performance.now() - t0 : 0);
+  document.addEventListener('visibilitychange', () => {
+    if (!jugando || !R) return;
+    if (document.hidden) { if (t0) acum += performance.now() - t0; t0 = 0; } else if (acum || cargado) t0 = performance.now();
+  });
+  let cargado = false;
 
   // ---------- La ficha: elegir piezas ----------
   function pintaTams() {
@@ -39,15 +47,15 @@
     $('pc-ficha').hidden = true; $('pc-partida').hidden = false; raiz.classList.add('pc-fija');
     $('pc-nombre').textContent = P.titulo; $('pc-reloj').textContent = '0:00';
     document.querySelectorAll('#pc-partida .pc-chip.activo').forEach(b => b.classList.remove('activo'));
-    jugando = true; t0 = 0;
+    jugando = true; t0 = 0; acum = 0; cargado = false;
     history.pushState({ pc: 1 }, '');   // para que «atrás» pregunte antes de tirar el puzzle
     R = crear({
       cont: $('pc-juego'), src: P.img, cols: lado, filas: lado, semilla: Math.floor(Math.random() * 1e9), bandeja: todas,
-      alCargar: () => { t0 = performance.now(); },
+      alCargar: () => { cargado = true; if (!document.hidden) t0 = performance.now(); },
       alAcabar: terminar,
     });
     clearInterval(reloj);
-    reloj = setInterval(() => { if (t0 && jugando) $('pc-reloj').textContent = mmss(Math.floor((performance.now() - t0) / 1000)); }, 500);
+    reloj = setInterval(() => { if (cargado && jugando) $('pc-reloj').textContent = mmss(Math.floor(llevo() / 1000)); }, 500);
   }
   function cerrarPartida() {
     jugando = false; clearInterval(reloj); R?.destruir(); R = null;
@@ -80,7 +88,7 @@
 
   async function terminar() {
     jugando = false; clearInterval(reloj);
-    const seg = Math.max(1, Math.round((performance.now() - t0) / 1000));
+    const seg = Math.max(1, Math.round(llevo() / 1000));
     $('pc-reloj').textContent = mmss(seg);
     sonidoFin();
     fin(seg, await apuntar(seg));
@@ -98,7 +106,7 @@
       ${briska}
       <p class="pc-dato">${esc(P.dato)}</p>
       <p class="pc-pulga"><small>Bripulgosa, cronista</small>${esc(P.pulga)}</p>
-      <p class="pc-credito">${P.licencia === 'dominio público' ? `Pintura: ${esc(P.autor)}. Dominio público.` : `Foto: ${esc(P.autor)} · ${esc(P.licencia)}`} · Wikimedia Commons</p>
+      <p class="pc-credito">${P.licenciaUrl ? `Foto: ${esc(P.autor)} · <a href="${esc(P.licenciaUrl)}" target="_blank" rel="noopener">${esc(P.licencia)}</a>` : `Pintura: ${esc(P.autor)}. Dominio público.`} · <a href="${esc(P.fuente)}" target="_blank" rel="noopener">Wikimedia Commons</a></p>
       ${j ? '' : '<button type="button" class="pc-boton" id="pc-reintenta">Guardar otra vez</button>'}
       <button type="button" class="pc-boton ${j ? '' : 'suave'}" id="pc-seguir">${j?.superada && j.primera ? 'Volver con el maestro' : 'A por otro'}</button>`;
     $('pc-fin').hidden = false;

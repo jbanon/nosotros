@@ -28,7 +28,7 @@ public class PuzzlesModel(PuzzlesChina puzzles, Briskas briskas, Marcas marcas) 
             if (clas.TryGetValue($"puzzle{n}", out var f) && f.FirstOrDefault() is { } x) mejores[n] = x.Valor;
         Datos = JsonSerializer.Serialize(new
         {
-            puzzles = Lista.Select(p => new { id = p.Id, titulo = p.Titulo, lugar = p.Lugar, img = p.Img, w = p.W, h = p.H, dato = p.Dato, pulga = p.Pulga, autor = p.Autor, licencia = p.Licencia }),
+            puzzles = Lista.Select(p => new { id = p.Id, titulo = p.Titulo, lugar = p.Lugar, img = p.Img, w = p.W, h = p.H, dato = p.Dato, pulga = p.Pulga, autor = p.Autor, licencia = p.Licencia, fuente = p.Fuente, licenciaUrl = p.LicenciaUrl }),
             hechos = Progreso.ToDictionary(x => x.Key, x => new { n = x.Value.N, s = x.Value.S }),
             mejores, maestro = PuzzlesChina.Maestro,
         });
