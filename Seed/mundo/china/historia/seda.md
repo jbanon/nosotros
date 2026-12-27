@@ -70,7 +70,7 @@ Hacia el este venían los caballos, el vidrio, la plata, y un montón de cosas d
 
 —¿Cómo lo llamaban?
 
-—De ninguna manera. Era el camino a tal ciudad, y luego el camino a la siguiente. El nombre se lo puso en 1877 un geógrafo alemán, **Richthofen**, cuando ya hacía siglos que casi nadie lo usaba. Y no era un camino: eran muchos, que se juntaban y se separaban como las ramas de un río.
+—De ninguna manera. Era el camino a tal ciudad, y luego el camino a la siguiente. El nombre lo hizo famoso en 1877 un geógrafo alemán, **Richthofen**, cuando ya hacía siglos que casi nadie lo usaba. Y no era un camino: eran muchos, que se juntaban y se separaban como las ramas de un río.
 
 Briska se quedó mirando el pañuelo de la turista, que ya se alejaba.
 

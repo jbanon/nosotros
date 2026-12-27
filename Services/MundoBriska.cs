@@ -77,11 +77,19 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// <summary>Apunta una marca (haber entrado, haber leído algo). Devuelve si era nueva.</summary>
     public async Task<bool> Marcar(int usuario, string marca)
     {
-        var h = await Hecho(usuario);
-        if (!h.Add(marca)) return false;
-        await cfg.Set(Clave(usuario), string.Join(',', h));
-        return true;
+        // Leer, añadir y guardar de uno en uno por persona: dos envíos casi a la vez no se pisan la lista
+        var cerrojo = Cerrojos.GetOrAdd(usuario, _ => new SemaphoreSlim(1, 1));
+        await cerrojo.WaitAsync();
+        try
+        {
+            var h = await Hecho(usuario);
+            if (!h.Add(marca)) return false;
+            await cfg.Set(Clave(usuario), string.Join(',', h));
+            return true;
+        }
+        finally { cerrojo.Release(); }
     }
+    static readonly System.Collections.Concurrent.ConcurrentDictionary<int, SemaphoreSlim> Cerrojos = new();
 
     /// <summary>¿Hay que enseñarle el aviso de novedad? Solo hasta que entra por primera vez.</summary>
     public async Task<bool> Nuevo(int usuario) => !(await Hecho(usuario)).Contains(Visto);

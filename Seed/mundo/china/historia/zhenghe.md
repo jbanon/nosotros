@@ -66,7 +66,7 @@ Hubo un último viaje, en 1431. Zheng He murió durante él, o al poco de volver
 
 Y se acabó. Se dejaron pudrir los barcos en los muelles. Con el tiempo se prohibió construir naves de muchos mástiles, y hasta salir a alta mar. Se cuenta que un ministro mandó esconder o quemar los diarios de los viajes, para que a nadie se le ocurriera repetirlos.
 
-Sesenta y cinco años después del último viaje, cuatro barcos pequeños llegaron a la India desde el otro lado, dando la vuelta a África. Eran portugueses.
+Sesenta y cinco años después del último viaje, tres barcos pequeños llegaron a la India desde el otro lado, dando la vuelta a África. Eran portugueses.
 
 —O sea —dijo Briska—, que tenían los barcos más grandes del mundo y los aparcaron.
 

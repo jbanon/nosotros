@@ -1,4 +1,4 @@
-Hoy el maestro Shi avisó antes de empezar, que es un detalle.
+Hoy el maestro Shi tuvo un detalle antes de empezar.
 
 —El de hoy tiene una serpiente —avisó el maestro Shi.
 
@@ -42,7 +42,7 @@ Se casaron y abrieron su propia botica. Él atendía el mostrador. Ella, que en 
 
 ## El monje
 
-Había en un templo cercano, el de la Montaña de Oro, un monje llamado **Fahai**. Fahai tenía poderes, tenía buena vista y tenía una idea muy clara: cada cosa en su sitio. Las personas, con las personas. Las serpientes, en el monte. Que una serpiente fuera buena, curase enfermos y quisiera a su marido no le parecía una razón.
+Había en el templo de la Montaña de Oro un monje llamado **Fahai**. Fahai tenía poderes, tenía buena vista y tenía una idea muy clara: cada cosa en su sitio. Las personas, con las personas. Las serpientes, en el monte. Que una serpiente fuera buena, curase enfermos y quisiera a su marido no le parecía una razón.
 
 Fue a ver a Xu Xian.
 

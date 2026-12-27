@@ -34,13 +34,13 @@ Dos siglos después, hacia 1040, un artesano llamado **Bi Sheng** dio el paso si
 
 —¿Y por qué todo el mundo dice Gutenberg?
 
-—Porque a él le salió mejor negocio. Gutenberg tenía que hacer veintitantas letras. Bi Sheng, varios miles de signos. Para el chino, tallar la página entera seguía saliendo más a cuenta.
+—Porque lo tenía más fácil. Gutenberg tenía que hacer veintitantas letras. Bi Sheng, varios miles de signos. Para el chino, tallar la página entera seguía saliendo más a cuenta.
 
 ## Tres: la brújula
 
 Los chinos conocían desde antiguo una piedra rara, la **piedra imán**, que atrae el hierro. Y se dieron cuenta de algo todavía más raro: si la dejas girar libre, siempre acaba apuntando al mismo sitio.
 
-Con ella hicieron primero una cuchara. Una cuchara de piedra imán sobre una placa de bronce pulido: se le daba vueltas y, al pararse, el mango señalaba al sur. No era para viajar. Era para adivinar, y para decidir hacia dónde debía mirar una casa o una tumba.
+Con ella, cuentan, hicieron primero una cuchara. Una cuchara de piedra imán sobre una placa de bronce pulido: se le daba vueltas y, al pararse, el mango señalaba al sur. No era para viajar. Era para adivinar, y para decidir hacia dónde debía mirar una casa o una tumba.
 
 —Un momento. ¿Al sur?
 

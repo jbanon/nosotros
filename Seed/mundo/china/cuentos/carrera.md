@@ -76,7 +76,7 @@ El último fue el **cerdo**, que a medio camino tuvo hambre, comió, y después 
 
 —¿Y el gato? —preguntó Briska.
 
-—El gato llegó cuando ya estaba todo repartido. Mojado y sin año. Por eso no hay año del gato. Y por eso, dicen, desde aquel día los gatos persiguen a las ratas y no se fían del agua.
+—El gato llegó cuando ya estaba todo repartido. Mojado y sin año. Por eso en China no hay año del gato. Y por eso, dicen, desde aquel día los gatos persiguen a las ratas y no se fían del agua.
 
 Briska lo pensó.
 

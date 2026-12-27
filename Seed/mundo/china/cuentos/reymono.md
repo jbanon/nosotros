@@ -30,7 +30,7 @@ Cruzó dos mares en una balsa buscando a alguien que le enseñara a no morirse. 
 
 > Briska ha preguntado si se puede aprender por correspondencia.
 
-Solo le faltaba un arma. Bajó al palacio del Rey Dragón del Mar del Este y probó todas las que tenía: ninguna le pesaba bastante. Al fondo había un pilar de hierro que habían usado para medir la profundidad del mar. Pesaba como un monte. El mono lo cogió con una mano, le dijo «más pequeño» y el pilar se encogió hasta ser un bastón; «más», y fue una aguja. Se la guardó detrás de la oreja y se fue sin dar las gracias.
+Solo le faltaba un arma. Bajó al palacio del Rey Dragón del Mar del Este y probó todas las que tenía: ninguna le pesaba bastante. Al fondo había un pilar de hierro que habían usado para medir la profundidad del mar. Pesaba como un monte. El mono lo cogió con una mano, le dijo «más pequeño» y el pilar se encogió hasta ser un bastón; «más», y fue una aguja. Se la guardó dentro de la oreja y se fue sin dar las gracias.
 
 De paso bajó al otro mundo, pidió el libro donde están apuntados los días de cada uno, buscó su nombre y lo tachó. Y ya que estaba, tachó el de todos los monos.
 

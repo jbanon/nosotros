@@ -2,7 +2,7 @@ El maestro Shi dice que hay una época de China que todos los chinos, si pudiera
 
 ## La ciudad más grande del mundo
 
-Entre los años 618 y 907 mandó en China la dinastía **Tang**. Su capital, **Chang'an**, donde hoy está Xi'an, tenía cerca de un **millón de habitantes** cuando las grandes ciudades de Europa no llegaban a cincuenta mil.
+Entre los años 618 y 907 mandó en China la dinastía **Tang**. Su capital, **Chang'an**, donde hoy está Xi'an, tenía cerca de un **millón de habitantes** cuando casi ninguna ciudad de Europa llegaba a cincuenta mil.
 
 Era un rectángulo perfecto, rodeado de muralla, con las calles en cuadrícula: once de norte a sur, catorce de este a oeste. La avenida central medía ciento cincuenta metros de ancho. La ciudad estaba partida en más de cien barrios, cada uno con su tapia y sus puertas, que se cerraban de noche al toque de tambor.
 

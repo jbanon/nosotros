@@ -1,4 +1,4 @@
-El maestro Shi empezó hoy con una advertencia, que es su manera de crear ambiente.
+Hoy el maestro Shi no arrancó hasta dejar una cosa clara, que es su manera de crear ambiente.
 
 —Este no es un cuento —dijo el maestro Shi—. Es una canción. Tiene mil quinientos años y cabe en una hoja.
 
