@@ -232,7 +232,7 @@
   // en la página de un juego, ocho toques o seguir ahí veinte segundos después del primero ya es haber jugado.
   (() => {
     const ruta = location.pathname.toLowerCase();
-    if (!/^\/(juegos\/(?!(records|salon|resumen|frases|regalo)\b)[a-z]|mundo\/croquetas|adviento\/dia\/)/.test(ruta)) return;
+    if (!/^\/(juegos\/(?!(records|salon|resumen|frases|regalo|comic)\b)[a-z]|mundo\/(croquetas|puzzles|murdokus)|adviento\/dia\/)/.test(ruta)) return;
     let toques = 0, reloj = 0, avisado = false;
     const avisa = () => {
       if (avisado || !token()) return;
