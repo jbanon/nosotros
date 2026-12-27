@@ -53,11 +53,16 @@
     @if (Model.HayEpisodio)
     {
         <section class="mu-cine">
-            <div class="mu-cine-marco">
-                <video controls playsinline preload="none" poster="/Mundo/China?handler=Cartel" src="/Mundo/China?handler=Episodio"></video>
-            </div>
-            <p class="mu-cine-pie"><small>El pasaporte de las mil huellas</small><b>Episodio 1 · China</b><span>Cine mudo, dos minutos y medio. Con música de verdad.</span></p>
+            <button type="button" class="mu-cine-marco" id="mu-cine-abre" aria-label="Ver el episodio 1 a pantalla completa">
+                <img src="/Mundo/China?handler=Cartel&v=@Model.VersionEpisodio" alt="" width="1080" height="1920" loading="lazy" />
+                <span class="mu-cine-dale" aria-hidden="true"></span>
+            </button>
+            <p class="mu-cine-pie"><small>El pasaporte de las mil huellas</small><b>Episodio 1 · China</b><span>Cine mudo, menos de tres minutos. Con música de verdad.</span></p>
         </section>
+        <div class="mu-sala" id="mu-sala" hidden>
+            <video controls playsinline preload="none" poster="/Mundo/China?handler=Cartel&v=@Model.VersionEpisodio" data-src="/Mundo/China?handler=Episodio&v=@Model.VersionEpisodio"></video>
+            <button type="button" class="mu-sala-cierra" aria-label="Cerrar el vídeo">×</button>
+        </div>
     }
 
     <h2 class="mu-seccion"><span>Las cinco pruebas del maestro</span></h2>
@@ -112,3 +117,6 @@
         <a href="/Mundo">Ver el pasaporte</a>
     </footer>
 </div>
+@section Scripts {
+    <script src="/js/mundo/cine.js" asp-append-version="true"></script>
+}

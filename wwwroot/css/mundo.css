@@ -326,7 +326,18 @@ body.cq-jugando { overflow: hidden; }
 /* ===== El corto (portada de China) ===== */
 .mu-cine { display: flex; align-items: center; gap: 14px; margin: 0 0 26px; padding: 12px; background: var(--mu-tarjeta); border: 1px solid var(--mu-linea); border-radius: 16px; box-shadow: var(--mu-sombra); }
 .mu-cine-marco { flex: none; width: 42%; max-width: 190px; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: #1c1a17; box-shadow: 0 0 0 2px var(--mu-oro), 0 0 0 5px var(--mu-rojo-osc); margin: 5px; }
-.mu-cine-marco video { display: block; width: 100%; height: 100%; object-fit: cover; background: #f4ecd8; }
+.mu-cine-marco { position: relative; padding: 0; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mu-cine-marco img { display: block; width: 100%; height: 100%; object-fit: cover; background: #f4ecd8; }
+.mu-cine-dale { position: absolute; left: 50%; top: 58%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: rgba(140, 28, 22, .92); box-shadow: 0 0 0 3px #f1d38a, 0 6px 14px rgba(0, 0, 0, .35); }
+.mu-cine-dale::after { content: ""; position: absolute; left: 23px; top: 17px; border: solid transparent; border-width: 12px 0 12px 19px; border-left-color: #fff6df; }
+.mu-cine-marco:active .mu-cine-dale { transform: scale(.93); }
+.mu-cine-marco:focus-visible { outline: 3px solid var(--mu-jade-texto); outline-offset: 6px; }
+/* La sala: el vídeo, a pantalla entera */
+.mu-sala { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; background: #0c0a08; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+.mu-sala[hidden] { display: none; }
+.mu-sala video { display: block; width: 100%; height: 100%; object-fit: contain; background: #0c0a08; }
+.mu-sala-cierra { position: absolute; right: 10px; top: calc(10px + env(safe-area-inset-top)); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(20, 16, 12, .72); color: #fff6df; font: 400 30px/1 Georgia, serif; cursor: pointer; box-shadow: 0 0 0 1.5px rgba(241, 211, 138, .7); }
+.mu-en-sala, .mu-en-sala body { overflow: hidden; }
 .mu-cine-pie { margin: 0; display: flex; flex-direction: column; gap: 3px; }
 .mu-cine-pie small { font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--mu-jade-texto); }
 .mu-cine-pie b { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; font-weight: 600; line-height: 1.08; }

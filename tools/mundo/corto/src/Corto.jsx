@@ -4,7 +4,9 @@ import React from 'react';
 import {AbsoluteFill, Audio, Img, Series, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import {C, SERIF, SANS, PINCEL, tramo, visible, salta, Papel, Montes, Farol, Patio, Briska, Shi, Sello, Palabras, Bocadillo, Narra, Rotulo, Escena} from './piezas.jsx';
 
-export const ESCENAS = [300, 450, 300, 450, 450, 390, 360, 540, 510, 390, 360];
+export const ESCENAS = [300, 450, 370, 472, 450, 390, 430, 540, 540, 390, 450];
+// Las Briskas de China, en silueta hasta que se ganen (como en la portada y en el Salón)
+const SILUETAS = true;
 export const TOTAL = ESCENAS.reduce((a, b) => a + b, 0);
 
 const SHI = {x: 292, y: 1480, k: 1.05}, BRI = {x: 812, y: 1490, k: 480};
@@ -71,7 +73,7 @@ const Carta = () => {
 // ---------- 3 · Las normas ----------
 const Normas = () => {
   const f = useCurrentFrame(), {fps} = useVideoConfig();
-  const nota = salta(f, fps, 128, {damping: 8, stiffness: 200, mass: .6});
+  const nota = salta(f, fps, 186, {damping: 8, stiffness: 200, mass: .6});
   const normas = ['Una prueba superada, un sello.', 'Se guía con la cabeza alta. Y el rabo, también.', 'No se admiten acompañantes.'];
   return (
     <Papel>
@@ -88,14 +90,14 @@ const Normas = () => {
           );
         })}
       </div>
-      {f >= 128 && (
-        <div style={{position: 'absolute', left: 330, top: 840, width: 600, padding: '34px 40px 40px', boxSizing: 'border-box', background: '#f6dd76', boxShadow: '0 16px 26px rgba(60,30,8,.35)', transformOrigin: '50% 0', transform: `rotate(${4 + (1 - nota) * 14}deg) scale(${2.2 - 1.2 * nota})`, opacity: Math.min(1, nota * 3)}}>
+      {f >= 186 && (
+        <div style={{position: 'absolute', left: 400, top: 1010, width: 600, padding: '34px 40px 40px', boxSizing: 'border-box', background: '#f6dd76', boxShadow: '0 16px 26px rgba(60,30,8,.35)', transformOrigin: '50% 0', transform: `rotate(${4 + (1 - nota) * 14}deg) scale(${2.2 - 1.2 * nota})`, opacity: Math.min(1, nota * 3)}}>
           <div style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 70, lineHeight: 1.05, color: '#3b2a08'}}>Esta no la he leído.</div>
           <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 30, color: '#7d5f0a', marginTop: 12, textAlign: 'right'}}>— B.</div>
           <div style={{position: 'absolute', left: 250, top: -22, width: 100, height: 40, background: 'rgba(255,255,255,.55)', transform: 'rotate(-3deg)'}} />
         </div>
       )}
-      <Narra lineas={[{de: 176, a: 294, txt: 'Una servidora no es acompañante: es equipaje de mano.'}]} />
+      <Narra lineas={[{de: 240, a: 364, txt: 'Una servidora no es acompañante: es equipaje de mano.'}]} />
     </Papel>
   );
 };
@@ -106,15 +108,16 @@ const Caja = ({x, y, k = 1, tapa = 0, gira = 0}) => (
     {tapa < .02 && [[62, 0], [146, 1.5]].map(([fx, s], i) => <g key={i} transform={`translate(${fx} 44)`}><ellipse rx="26" ry="30" fill="#c62f25" /><ellipse cx="-8" cy="-4" rx="8" ry="18" fill="#ffd28a" opacity=".45" /><rect x="-10" y="-34" width="20" height="7" rx="2" fill={C.oro} /></g>)}
     <rect x="10" y="62" width="190" height="136" rx="6" fill="#c89a5b" stroke="#5b3d22" strokeWidth="5" />
     <path d="M10 102H200M10 150H200M72 62V198M138 62V198" stroke="#5b3d22" strokeWidth="3" opacity=".4" />
-    <rect x="46" y="110" width="118" height="46" rx="4" fill={C.crema} stroke="#5b3d22" strokeWidth="3" />
-    <text x="105" y="141" textAnchor="middle" fontFamily="Nunito, sans-serif" fontWeight="800" fontSize="17" letterSpacing="1.5" fill={C.rojo}>FAROLILLOS</text>
+    <rect x="26" y="108" width="158" height="48" rx="4" fill={C.crema} stroke="#5b3d22" strokeWidth="3" />
+    <text x="105" y="141" textAnchor="middle" fontFamily="Nunito, sans-serif" fontWeight="800" fontSize="19" letterSpacing="1.5" fill={C.rojo}>FAROLILLOS</text>
     <g transform={`translate(${tapa * 90} ${-tapa * 150}) rotate(${tapa * 50} 105 60)`} opacity={1 - tapa * .9}>
       <rect x="2" y="50" width="206" height="22" rx="5" fill="#d9ad6c" stroke="#5b3d22" strokeWidth="5" />
     </g>
   </svg>
 );
 const Viaje = () => {
-  const f = useCurrentFrame(), {fps} = useVideoConfig();
+  // f0 es el fotograma de verdad; f se para 22 fotogramas en el billete, para que dé tiempo a leer la tira
+  const f0 = useCurrentFrame(), {fps} = useVideoConfig(), f = f0 < 138 ? f0 : Math.max(138, f0 - 22);
   const u = tramo(f, 170, 400), A = [490, 110], Q = [656, 20], B = [823, 111];
   const en = t => [(1 - t) ** 2 * A[0] + 2 * t * (1 - t) * Q[0] + t * t * B[0], (1 - t) ** 2 * A[1] + 2 * t * (1 - t) * Q[1] + t * t * B[1]];
   const [cx, cy] = en(u), esc = 1080 / 560, mx = x => (x - 380) * esc, my = y => 330 + (y - 20) * esc;
@@ -128,30 +131,30 @@ const Viaje = () => {
         <path d={`M${A} Q${Q} ${B}`} fill="none" stroke={C.rojo} strokeWidth="2.4" strokeDasharray="1 5" strokeLinecap="round" pathLength="100" style={{strokeDasharray: '1.2 2.2', clipPath: `inset(0 ${100 - u * 100}% 0 0)`}} opacity={f >= 150 ? 1 : 0} />
         <circle cx={A[0]} cy={A[1]} r="5" fill={C.jade} stroke={C.crema} strokeWidth="2" />
         <circle cx={B[0]} cy={B[1]} r={5 + (u >= 1 ? Math.abs(Math.sin(f / 6)) * 3 : 0)} fill={C.rojo} stroke={C.crema} strokeWidth="2" />
-        <text x={A[0]} y={A[1] + 22} textAnchor="middle" fontFamily="Nunito, sans-serif" fontWeight="800" fontSize="13" fill={C.jadeOsc}>Casa</text>
-        <text x={B[0]} y={B[1] + 24} textAnchor="middle" fontFamily="Nunito, sans-serif" fontWeight="800" fontSize="13" fill={C.rojo}>Pekín</text>
+        <text x={A[0]} y={A[1] + 30} textAnchor="middle" fontFamily="Nunito, sans-serif" fontWeight="800" fontSize="21" fill={C.jadeOsc}>Casa</text>
+        <text x={B[0]} y={B[1] + 30} textAnchor="middle" fontFamily="Nunito, sans-serif" fontWeight="800" fontSize="21" fill={C.rojo}>Pekín</text>
       </svg>
       <div style={{position: 'absolute', left: 0, right: 0, top: 322, height: 8, background: C.oro}} /><div style={{position: 'absolute', left: 0, right: 0, top: 330 + 240 * esc, height: 8, background: C.oro}} />
       {f >= 170 && f < 440 && <>
-        <Caja x={mx(cx)} y={my(cy) + 30} k={.26} gira={Math.sin(f / 7) * 8} />
+        <Caja x={mx(cx)} y={my(cy) + 30} k={.26} gira={Math.sin(f0 / 7) * 8} />
         <div style={{position: 'absolute', left: mx(cx) + 40, top: my(cy) - 110 - (f % 40), fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 44, color: C.suave, opacity: 1 - (f % 40) / 40}}>Zzz</div>
       </>}
       {/* abajo: Briska, el billete mordido y la caja */}
-      {f < 200 && <Briska x={540} y={1460} k={470} opacidad={1 - tramo(f, 150, 165)} gira={Math.sin(f / 9) * 2} />}
+      {f < 200 && <Briska x={540} y={1460} k={470} opacidad={1 - tramo(f, 150, 165)} gira={Math.sin(f0 / 9) * 2} />}
       {f < 140 && (
-        <div style={{position: 'absolute', left: 690, top: 1090, width: 300, height: 150, background: C.tarjeta, border: `4px solid ${C.jade}`, borderRadius: 14, transform: `rotate(${12 + Math.sin(f / 8) * 3}deg)`, boxShadow: '0 10px 18px rgba(60,30,8,.3)', overflow: 'hidden', opacity: visible(f, 6, 140)}}>
+        <div style={{position: 'absolute', left: 690, top: 1090, width: 300, height: 150, background: C.tarjeta, border: `4px solid ${C.jade}`, borderRadius: 14, transform: `rotate(${12 + Math.sin(f0 / 8) * 3}deg)`, boxShadow: '0 10px 18px rgba(60,30,8,.3)', overflow: 'hidden', opacity: visible(f, 6, 140)}}>
           <div style={{background: C.jade, color: C.crema, fontFamily: SANS, fontWeight: 800, fontSize: 26, letterSpacing: '.1em', padding: '8px 18px'}}>BILLETE</div>
           <div style={{fontFamily: SERIF, fontWeight: 700, fontSize: 44, padding: '10px 18px', color: C.tinta}}>MAD → PEK</div>
           {[[300, 150, 62], [230, 160, 40], [310, 80, 42]].map(([x, y, r], i) => <div key={i} style={{position: 'absolute', left: x - r, top: y - r, width: r * 2, height: r * 2, borderRadius: '50%', background: C.papel}} />)}
         </div>
       )}
       {f >= 150 && f < 215 && <Caja x={540} y={1470 - (1 - cae) * 900 - tramo(f, 195, 215, Easing.in(Easing.cubic)) * 1700} k={1.15} gira={(1 - cae) * 10} />}
-      <Rotulo txt="9.200 km" y={990} de={300} a={444} tam={190} fuente={SERIF} />
-      <Rotulo txt="Dormida." y={1190} de={330} a={444} tam={96} color={C.jadeOsc} giro={-3} />
+      <Rotulo txt="9.200 km" y={990} de={322} a={466} tam={190} fuente={SERIF} />
+      <Rotulo txt="Dormida." y={1190} de={352} a={466} tam={96} color={C.jadeOsc} giro={-3} />
       <Narra lineas={[
-        {de: 10, a: 142, txt: 'La Hermandad le mandó un billete de avión. Se lo comió. «Para que no se pierda.»', tam: 52},
-        {de: 150, a: 292, txt: 'En el aeropuerto olió a frito, se metió en una caja de farolillos y se durmió.', tam: 52},
-        {de: 340, a: 444, txt: 'Once horas de vuelo. Ni se enteró.'},
+        {de: 10, a: 164, txt: 'La Hermandad le mandó un billete de avión. Se lo comió. «Para que no se pierda.»', tam: 52},
+        {de: 172, a: 314, txt: 'En el aeropuerto olió a frito, se metió en una caja de farolillos y se durmió.', tam: 52},
+        {de: 362, a: 466, txt: 'Once horas de vuelo. Ni se enteró.'},
       ]} />
     </Papel>
   );
@@ -210,14 +213,14 @@ const Saludo = () => {
 // ---------- 7 · Shi, que se dice de dos maneras ----------
 const Nombre = () => {
   const f = useCurrentFrame();
-  const rizo = f >= 292 && f < 345 ? Math.sin((f - 292) / 2.5) * 22 * (1 - tramo(f, 320, 345)) : 0;
+  const rizo = f >= 356 && f < 410 ? Math.sin((f - 356) / 2.5) * 22 * (1 - tramo(f, 384, 410)) : 0;
   return (
     <EnElPatio rizo={rizo}>
       <DiceShi de={8} a={150} tam={60} txt="Shi: «león» o «piedra», según el tono. En Europa nos llaman perros de Fu." />
-      <DiceShi de={150} a={202} txt="Perros. Sin ánimo de ofender." />
-      <DiceBriska de={202} a={292} tam={60} txt="Es lo más bonito que le han dicho en seiscientos años." />
-      {f >= 296 && f < 350 && <svg width="260" height="220" style={{position: 'absolute', left: 452, top: 640, opacity: visible(f, 296, 350)}}><path d="M230 20q-110 20-200 170m0 0l6-44m-6 44l42-16" fill="none" stroke={C.crema} strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" /><path d="M230 20q-110 20-200 170m0 0l6-44m-6 44l42-16" fill="none" stroke={C.rojo} strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" /></svg>}
-      <Narra lineas={[{de: 286, a: 356, txt: 'Yo juraría que se le movió un rizo.'}]} />
+      <DiceShi de={150} a={224} txt="Perros. Sin ánimo de ofender." />
+      <DiceBriska de={224} a={352} tam={58} txt="Ninguno. Es lo más bonito que le han dicho a usted en seiscientos años." />
+      {f >= 358 && f < 414 && <svg width="260" height="220" style={{position: 'absolute', left: 452, top: 640, opacity: visible(f, 358, 414)}}><path d="M230 20q-110 20-200 170m0 0l6-44m-6 44l42-16" fill="none" stroke={C.crema} strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" /><path d="M230 20q-110 20-200 170m0 0l6-44m-6 44l42-16" fill="none" stroke={C.rojo} strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" /></svg>}
+      <Narra lineas={[{de: 350, a: 426, txt: 'Yo juraría que se le movió un rizo.'}]} />
     </EnElPatio>
   );
 };
@@ -289,11 +292,11 @@ const Pruebas = () => {
               </div>
             </div>
             <Sello x={170} y={y + 98} txt={han} lado={140} de={de} gira={i % 2 ? 4 : -5} />
-            {f >= de + 26 && <Briska cual={briska} x={890} y={y + 206} k={222} brinco={(1 - b) * -60} gira={(1 - b) * 20} opacidad={Math.min(1, b * 2)} respira={false} />}
+            {f >= de + 26 && <Briska cual={briska} x={890} y={y + (SILUETAS ? 186 : 206)} k={SILUETAS ? 176 : 222} brinco={(1 - b) * -60} gira={(1 - b) * 20} opacidad={Math.min(1, b * 2)} respira={false} silueta={SILUETAS} />}
           </React.Fragment>
         );
       })}
-      <Narra lineas={[{de: 440, a: 506, txt: 'Cinco pruebas, cinco disfraces. Dice que le quedan «naturales».', tam: 50}]} />
+      <Narra lineas={[{de: 396, a: 534, txt: 'Cinco pruebas, cinco disfraces. Dice que le quedan «naturales».', tam: 50}]} />
     </Papel>
   );
 };
@@ -312,7 +315,7 @@ const Trato = () => {
         <svg width="1080" height="1080" viewBox="-540 -540 1080 1080" style={{position: 'absolute', left: 0, top: 30, opacity: e * .9, transform: `rotate(${f / 3}deg) scale(${e})`}}>
           {Array.from({length: 16}, (_, i) => <path key={i} d="M0 0L-46 -520 46 -520Z" fill={i % 2 ? '#f6c343' : '#fde9a9'} opacity=".8" transform={`rotate(${i * 22.5})`} />)}
         </svg>
-        <Briska cual="emperatriz" x={540} y={860} k={520} brinco={(1 - e) * -200} opacidad={Math.min(1, e * 2)} />
+        <Briska cual="emperatriz" x={540} y={860} k={520} brinco={(1 - e) * -200} opacidad={Math.min(1, e * 2)} silueta={SILUETAS} />
       </>}
       <Narra lineas={[{de: 318, a: 386, txt: 'Esa es para el final.'}]} />
     </EnElPatio>
@@ -329,23 +332,23 @@ const Cierre = () => {
       <div style={{position: 'absolute', left: 190, top: 200, width: 700, height: 760, transform: `translateY(${(1 - p) * 300}px) rotate(${-3 + (1 - p) * 8}deg)`, opacity: Math.min(1, p * 2)}}>
         <div style={{position: 'absolute', inset: 0, background: '#2f6f5e', borderRadius: '18px 34px 34px 18px', boxShadow: '0 24px 44px rgba(40,20,5,.4), inset 14px 0 0 rgba(0,0,0,.18)'}} />
         <div style={{position: 'absolute', left: 50, top: 34, right: 26, bottom: 30, background: C.tarjeta, borderRadius: '8px 24px 24px 8px', border: `3px solid ${C.linea}`}}>
-          <div style={{textAlign: 'center', marginTop: 40, fontFamily: SANS, fontWeight: 800, fontSize: 28, letterSpacing: '.16em', textTransform: 'uppercase', color: C.jadeOsc}}>Pasaporte de las mil huellas</div>
+          <div style={{textAlign: 'center', marginTop: 40, fontFamily: SANS, fontWeight: 800, fontSize: 25, letterSpacing: '.1em', textTransform: 'uppercase', color: C.jadeOsc}}>Pasaporte de las mil huellas</div>
           <div style={{height: 3, background: C.oro, margin: '18px 80px 0'}} />
           <div style={{position: 'absolute', left: 0, right: 0, top: 170, height: 340, transform: `scale(${late})`}}><Sello x={312} y={170} txt="中国" lado={290} hueco /></div>
           <div style={{position: 'absolute', left: 0, right: 0, bottom: 56, textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600, fontSize: 54, color: C.rojo}}>China · en curso</div>
         </div>
       </div>
-      <div style={{position: 'absolute', left: 80, right: 80, top: 1010, textAlign: 'center', opacity: tramo(f, 170, 195)}}>
+      <div style={{position: 'absolute', left: 70, right: 70, top: 1000, textAlign: 'center', opacity: tramo(f, 150, 172)}}>
         <div style={{fontFamily: SERIF, fontWeight: 600, fontSize: 70, lineHeight: 1.05, color: C.tinta}}>El pasaporte de las mil huellas</div>
         <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 30, letterSpacing: '.2em', textTransform: 'uppercase', color: C.rojo, marginTop: 10}}>Episodio 1 · China</div>
-        <div style={{height: 3, background: C.oro, margin: '30px 220px'}} />
-        <div style={{fontFamily: SANS, fontWeight: 600, fontSize: 37, lineHeight: 1.36, color: C.suave}}>
+        <div style={{height: 3, background: C.oro, margin: '24px 220px'}} />
+        <div style={{fontFamily: SANS, fontWeight: 600, fontSize: 42, lineHeight: 1.3, color: C.suave}}>
           <b style={{color: C.tinta}}>Música:</b> «Yu Da Ba Jiao» (Lluvia sobre el platanero), tradicional cantonesa en arreglo de Qiu Hechou (1917). Gaohu: Zhang Peijian. Licencia CC BY-SA 4.0, Wikimedia Commons.<br />
           <b style={{color: C.tinta}}>Letras:</b> Ma Shan Zheng, Cormorant Garamond y Nunito (OFL).<br />
           Hecho en casa, con una perra, una pulga y un león de piedra.
         </div>
       </div>
-      <Narra lineas={[{de: 30, a: 160, txt: 'Mañana, más. Si madruga.'}]} />
+      <Narra lineas={[{de: 26, a: 142, txt: 'Mañana, más. Si madruga.'}]} />
     </Papel>
   );
 };

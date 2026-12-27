@@ -101,13 +101,13 @@ export const Patio = () => (
 
 // ---------- personajes ----------
 /** Una Briska recortable. «anda»: brinca; «gira»: grados; «k»: ancho en px. Se ancla por los pies en (x, y). */
-export const Briska = ({cual = 'viajera', x, y, k = 420, gira = 0, brinco = 0, espejo = false, opacidad = 1, respira = true}) => {
+export const Briska = ({cual = 'viajera', x, y, k = 420, gira = 0, brinco = 0, espejo = false, opacidad = 1, respira = true, silueta = false}) => {
   const f = useCurrentFrame();
   const r = respira ? 1 + Math.sin(f / 14) * .012 : 1;
   return (
     <Img src={staticFile(`${cual}.webp`)} style={{
       position: 'absolute', left: x - k / 2, top: y - k * 1.12 - brinco, width: k, height: k * 1.12, objectFit: 'contain', objectPosition: '50% 100%', opacity: opacidad,
-      transformOrigin: '50% 100%', transform: `rotate(${gira}deg) scale(${espejo ? -1 : 1}, ${r})`, filter: 'drop-shadow(0 10px 8px rgba(40,20,5,.28))',
+      transformOrigin: '50% 100%', transform: `rotate(${gira}deg) scale(${espejo ? -1 : 1}, ${r})`, filter: silueta ? 'brightness(0) drop-shadow(0 0 3px rgba(255,236,170,.9))' : 'drop-shadow(0 10px 8px rgba(40,20,5,.28))',
     }} />
   );
 };

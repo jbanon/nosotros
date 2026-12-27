@@ -1,6 +1,6 @@
 # Corto «El pasaporte de las mil huellas · Episodio 1: China»
 
-Corto mudo de 2 min 30 s (1080 × 1920, 30 fps) hecho con [Remotion](https://www.remotion.dev): vídeo escrito en React y renderizado en
+Corto mudo de 2 min 40 s (1080 × 1920, 30 fps) hecho con [Remotion](https://www.remotion.dev): vídeo escrito en React y renderizado en
 esta máquina. El resultado va a `Seed/mundo/china/episodio1.mp4` (+ `episodio1.jpg`, el cartel) y se ve en `/Mundo/China`, con sesión.
 
 - `src/piezas.jsx`: el recortable (fondos, Briska, Shi, sellos, bocadillos, la tira de Bripulgosa que hace de subtítulo).

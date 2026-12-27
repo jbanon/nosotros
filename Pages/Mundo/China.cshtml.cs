@@ -25,6 +25,8 @@ public class ChinaModel(MundoBriska mundo, Briskas briskas, IWebHostEnvironment 
     // El corto «El pasaporte de las mil huellas · Episodio 1» (tools/mundo/corto): vive en Seed y solo se sirve con sesión
     string Corto(string fichero) => Path.Combine(env.ContentRootPath, "Seed", "mundo", "china", fichero);
     public bool HayEpisodio => System.IO.File.Exists(Corto("episodio1.mp4"));
+    /// <summary>Cambia cuando se vuelve a renderizar el corto: va en la dirección para que el móvil no enseñe el antiguo guardado.</summary>
+    public string VersionEpisodio => System.IO.File.GetLastWriteTimeUtc(Corto("episodio1.mp4")).Ticks.ToString("x");
 
     public IActionResult OnGetEpisodio() => Fichero("episodio1.mp4", "video/mp4");
     public IActionResult OnGetCartel() => Fichero("episodio1.jpg", "image/jpeg");
