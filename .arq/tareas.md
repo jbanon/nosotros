@@ -81,6 +81,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-28 · Puzzle (rápidos y el de la casa): franja libre a la derecha de la bandeja para deslizarla con el dedo; con 64 piezas no se llegaba a las de abajo (Fable).
 - 2026-12-28 · Más Briskas: 1/3, 1/4 y 1/5 en la escalera, y «la tirada del día» en Juegos por jugar a lo que sea (una por persona y día).
 - 2026-12-28 · Briska por el mundo: prueba del olfato de China, cinco murdokus (el jarrón Ming, el pato laqueado, el dragón que roncaba, la barba del General y el ladrillo de té), comprobados con `tools/murdokus`, con el tablero de siempre vestido de China; los cinco dan la Briska de la Ópera (Fable).
 - 2026-12-28 · Briska por el mundo: prueba de la paciencia de China, seis puzzles (Gran Muralla, guerreros, Ciudad Prohibida, río Li, Templo del Cielo y una pintura del siglo XII) con fotos libres de Commons, ficha con dato al terminar y Briska de Terracota al montar los seis (Fable).

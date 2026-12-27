@@ -24,6 +24,9 @@
 .pz-pieza.recien { animation: pz-encaja .5s ease-out; z-index: 2; }
 @keyframes pz-encaja { 0% { transform: scale(1.18); filter: brightness(1.4) drop-shadow(0 0 6px #fde047); } 100% { transform: none; } }
 .pz-bandeja { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; align-items: center; margin-top: 10px; padding: 8px; min-height: 64px; max-height: 42vh; overflow-y: auto; background: var(--tarjeta); border-radius: 14px; box-shadow: var(--sombra); }
+/* Franja libre a la derecha: sobre las piezas el dedo arrastra, así que la bandeja se desliza por ahí (con 64 piezas no se llegaba a las de abajo). El Borrón no la lleva: su bandeja no tiene tope de alto. */
+.pz .pz-bandeja { padding-right: 40px; background-image: radial-gradient(circle, var(--linea) 1.6px, transparent 2px); background-size: 8px 10px; background-repeat: repeat-y; background-position: right 15px top 6px; background-attachment: local; }
+.pz .pz-bandeja.vacia { padding-right: 8px; background-image: none; }
 .pz-bandeja.vacia::after { content: 'Aquí aparecerán tus piezas 🧩'; color: var(--suave); font-size: .85rem; }
 .pz-hueco { display: block; }
 .pz-pieza.vuela { position: fixed; z-index: 60; cursor: grabbing; filter: drop-shadow(0 10px 10px rgba(0, 0, 0, .35)); }
