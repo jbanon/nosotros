@@ -81,6 +81,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-28 · La música del patio: las seis piezas igualadas a −16 LUFS desde los originales (antes había casi 7 dB entre la más fuerte y la más floja) (Fable).
 - 2026-12-28 · Briska por el mundo: sello de China. Con las cinco pruebas superadas se estampa el sello en el pasaporte, llega la Briska Emperatriz y se abre la despedida del diario de Bripulgosa (Fable).
 - 2026-12-28 · Briska por el mundo: «La música del patio» de China, seis piezas tradicionales libres (gaohu, erhu y guqin, unos 29 min) con reproductor propio, nota de cada pieza y créditos (Fable).
 - 2026-12-28 · Briska por el mundo: prueba de la memoria de China, la historia en ocho capítulos de unos 5 min con fotos y obras (huesos oraculares, Primer Emperador, Ruta de la Seda, inventos, Gran Muralla, los Tang, Zheng He y la Ciudad Prohibida); leerlos da la Briska Rey Mono (Fable).
