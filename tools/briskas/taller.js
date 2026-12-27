@@ -869,7 +869,7 @@ const BRISKAS = {
   // ---------- Hornada 3 del dado (2026-12-28) ----------
   bombera: {
     color: `#dc2626`,
-    arriba: 56,
+    arriba: 68,
     detras: `
       ${piernas('#1f2937')}
       ${bota(166, 444, '#111827', '#facc15', 9)}${bota(254, 444, '#111827', '#facc15', 9, true)}
@@ -878,8 +878,8 @@ const BRISKAS = {
       <!-- la manguera: sale de la espalda, pasa por delante y echa agua -->
       ${miembro([[96, 446], [60, 420], [68, 372], [116, 384], [190, 398], [272, 374], [328, 348]], 22, 22, '#d6a34a', { borde: L })}
       ${forma('M318,338 L372,312 L382,338 L330,362 Z', '#9ca3af', { sombra: 'M310,350 L390,330 L390,370 L310,370 Z', opSombra: .25, luz: 'M332,338 L366,322', anchoLuz: 4, borde: L4 })}
-      <path d="M378,322 C392,300 390,278 404,262 M380,326 C398,318 402,306 414,304 M376,318 C382,292 372,272 378,252" fill="none" stroke="#151515" stroke-width="11" stroke-linecap="round"/>
-      <path d="M378,322 C392,300 390,278 404,262 M380,326 C398,318 402,306 414,304 M376,318 C382,292 372,272 378,252" fill="none" stroke="#7dd3fc" stroke-width="6" stroke-linecap="round"/>
+      <path d="M372,320 C380,298 376,278 388,262 M376,326 C390,318 390,306 398,300 M370,318 C372,292 360,272 364,252" fill="none" stroke="#151515" stroke-width="11" stroke-linecap="round"/>
+      <path d="M372,320 C380,298 376,278 388,262 M376,326 C390,318 390,306 398,300 M370,318 C372,292 360,272 364,252" fill="none" stroke="#7dd3fc" stroke-width="6" stroke-linecap="round"/>
       ${miembro([[128, 292], [96, 338], [136, 384]], 38, 30, '#dc2626')}
       ${patita(146, 390, 21, -30)}
       ${miembro([[292, 292], [342, 316], [318, 358]], 38, 30, '#dc2626', { lado: 1 })}
@@ -934,7 +934,7 @@ const BRISKAS = {
       ${cuentas([[158, 270], [182, 318], [210, 334], [238, 318], [262, 270]], 6, 15, '#fbbf24', '#fff6d0')}
       ${croqueta(210, 340, 0, 19)}
       <!-- mesa de mezclas -->
-      ${forma('M70,388 L350,388 L364,460 L56,460 Z', '#1f2937', { sombra: 'M40,436 L380,436 L380,470 L40,470 Z', opSombra: .35, luz: 'M90,397 L330,397', anchoLuz: 4, opLuz: .35, dentro: '<path d="M56,430 L370,430" stroke="#22d3ee" stroke-width="5"/>' })}
+      ${forma('M70,388 L350,388 L364,460 L56,460 Z', '#64748b', { sombra: 'M40,436 L380,436 L380,470 L40,470 Z', opSombra: .35, luz: 'M90,397 L330,397', anchoLuz: 4, opLuz: .35, dentro: '<path d="M56,430 L370,430" stroke="#67e8f9" stroke-width="6"/>' })}
       ${[118, 302].map((x, i) => `<ellipse cx="${x}" cy="390" rx="52" ry="19" fill="#111827" ${L}/><ellipse cx="${x}" cy="390" rx="36" ry="12" fill="none" stroke="#4b5563" stroke-width="2"/><ellipse cx="${x}" cy="390" rx="17" ry="6" fill="${i ? '#22d3ee' : '#f472b6'}"/><circle cx="${x}" cy="390" r="3" fill="#151515"/>`).join('')}
       ${[182, 204, 226].map((x, i) => `<path d="M${x},440 v14" stroke="#4b5563" stroke-width="5" stroke-linecap="round"/><rect x="${x - 7}" y="${441 + i * 3}" width="14" height="7" rx="2" fill="${['#f472b6', '#fde047', '#22d3ee'][i]}" ${L4}/>`).join('')}
       ${miembro([[128, 292], [94, 330], [120, 374]], 38, 30, '#6d28d9')}
@@ -1006,7 +1006,7 @@ const BRISKAS = {
       <path d="M232,36 Q248,28 264,36" fill="none" stroke="#151515" stroke-width="8"/></g>`,
   },
   ninja: {
-    color: `#1e293b`,
+    color: `#3b5488`,
     detras: `
       <!-- el sofá, su territorio -->
       ${forma('M52,452 L52,290 C52,258 92,250 116,270 C150,240 270,240 304,270 C328,250 368,258 368,290 L368,452 Z', '#14b8a6', { sombra: 'M40,240 L96,240 L96,470 L40,470 Z', opSombra: .24, luz: 'M350,292 L350,370', anchoLuz: 8, dentro: '<path d="M70,452 V300 M350,452 V300" stroke="#0f766e" stroke-width="4"/>' })}
@@ -1015,9 +1015,9 @@ const BRISKAS = {
       ${forma('M84,430 L336,430 L336,462 L84,462 Z', '#0d9488', { sombra: 'M70,448 L350,448 L350,480 L70,480 Z', luz: 'M100,437 L320,437', anchoLuz: 4 })}
       <!-- el cojín conquistado -->
       ${forma('M296,306 C320,320 352,314 372,300 C366,326 368,352 378,372 C352,362 322,364 298,376 C308,354 308,330 296,306 Z', '#f472b6', { sombra: 'M290,344 L390,344 L390,390 L290,390 Z', opSombra: .2, luz: 'M326,320 C340,321 352,318 360,313', anchoLuz: 4, borde: L4 })}
-      ${sentada('#1e293b', { barriga: '#334155', colorPies: PIEL, colorManos: PIEL })}
+      ${sentada('#3b5488', { barriga: '#5773ab', colorPies: PIEL, colorManos: PIEL })}
       ${forma('M124,370 C170,388 250,388 298,370 L300,392 C250,410 170,410 120,392 Z', '#dc2626', { sombra: 'M100,386 L320,386 L320,420 L100,420 Z', luz: 'M150,378 C200,392 240,392 276,378', anchoLuz: 4, borde: L4 })}
-      <path d="M168,262 L242,356 M254,262 L190,344" stroke="#475569" stroke-width="7" stroke-linecap="round"/>
+      <path d="M168,262 L242,356 M254,262 L190,344" stroke="#8aa3d1" stroke-width="7" stroke-linecap="round"/>
       <!-- estrellas ninja, de cartón -->
       ${[[56, 268, 24], [378, 232, 20]].map(([x, y, r]) => `<path d="M${x},${y - r} L${x + r * .3},${y - r * .3} L${x + r},${y} L${x + r * .3},${y + r * .3} L${x},${y + r} L${x - r * .3},${y + r * .3} L${x - r},${y} L${x - r * .3},${y - r * .3} Z" fill="#cbd5e1" ${L4}/><circle cx="${x}" cy="${y}" r="5" fill="#475569" ${L4}/>`).join('')}`,
     delante: `
@@ -1025,24 +1025,26 @@ const BRISKAS = {
       <g transform="translate(0,24)">
       ${cinta([[124, 34], [88, 14], [56, 26], [26, 8]], 22, 8, ['#dc2626'])}
       ${cinta([[126, 46], [94, 52], [72, 80], [46, 86]], 20, 7, ['#b91c1c'])}
-      ${forma('M118,54 C160,20 282,10 338,38 L334,10 C282,-20 160,-10 116,26 Z', '#1e293b', { sombra: 'M100,36 L350,24 L350,70 L100,70 Z', opSombra: .3, luz: 'M150,14 C200,-4 262,-6 312,10', anchoLuz: 5, colorLuz: '#94a3b8', opLuz: .6, borde: L4 })}
+      ${forma('M118,54 C160,20 282,10 338,38 L334,10 C282,-20 160,-10 116,26 Z', '#3b5488', { sombra: 'M100,36 L350,24 L350,70 L100,70 Z', opSombra: .3, luz: 'M150,14 C200,-4 262,-6 312,10', anchoLuz: 5, colorLuz: '#94a3b8', opLuz: .6, borde: L4 })}
       ${forma('M196,-2 L272,-6 L274,22 L198,26 Z', '#cbd5e1', { sombra: 'M180,14 L290,14 L290,30 L180,30 Z', opSombra: .2, luz: 'M208,4 L260,1', anchoLuz: 4, opLuz: .8, borde: L4 })}
       <circle cx="235" cy="12" r="6" fill="#334155"/><circle cx="225" cy="4" r="3" fill="#334155"/><circle cx="235" cy="1" r="3" fill="#334155"/><circle cx="245" cy="4" r="3" fill="#334155"/></g>`,
   },
   abuelita: {
     color: `#a78bfa`,
-    arriba: 56,
+    arriba: 68,
     detras: `
       <!-- mecedora -->
       ${forma('M74,450 L74,262 C74,232 110,226 130,248 L130,450 Z', '#92400e', { sombra: 'M60,230 L96,230 L96,460 L60,460 Z', opSombra: .24, luz: 'M118,266 L118,420', anchoLuz: 5 })}
       ${forma('M290,450 L290,248 C310,226 346,232 346,262 L346,450 Z', '#92400e', { sombra: 'M280,230 L306,230 L306,460 L280,460 Z', opSombra: .24, luz: 'M334,266 L334,420', anchoLuz: 5 })}
-      <path d="M50,450 C130,478 290,478 370,450" fill="none" stroke="#151515" stroke-width="20" stroke-linecap="round"/><path d="M50,450 C130,478 290,478 370,450" fill="none" stroke="#b45309" stroke-width="10" stroke-linecap="round"/>
+      <path d="M50,442 C130,470 290,470 370,442" fill="none" stroke="#151515" stroke-width="20" stroke-linecap="round"/><path d="M50,442 C130,470 290,470 370,442" fill="none" stroke="#b45309" stroke-width="10" stroke-linecap="round"/>
       ${sentada('#a78bfa', { barriga: '#ddd6fe', colorMuslos: '#7c6bb0', colorPies: '#f472b6', colorManos: PIEL })}
       <!-- toquilla -->
       ${forma('M112,258 C160,284 260,284 308,258 C322,290 300,320 270,324 L210,366 L150,324 C120,320 98,290 112,258 Z', '#f472b6', { sombra: 'M90,310 L330,310 L330,380 L90,380 Z', opSombra: .2, luz: 'M150,288 C190,300 230,300 270,288', anchoLuz: 5, borde: L4, dentro: '<path d="M120,290 q15,14 30,0 t30,0 t30,0 t30,0 t30,0 t30,0" fill="none" stroke="#be185d" stroke-width="3"/>' })}
       <circle cx="210" cy="296" r="11" fill="url(#oro)" ${L4}/>
-      <!-- la bufanda sin fin, las agujas y el ovillo -->
-      ${forma('M160,386 L262,386 L268,428 C300,434 330,420 366,436 L360,466 C322,454 288,470 250,458 L156,424 Z', '#22d3ee', { sombra: 'M140,436 L380,436 L380,480 L140,480 Z', opSombra: .22, dentro: '<path d="M140,398 L280,398 M146,414 L280,414" stroke="#f8fafc" stroke-width="7"/><path d="M286,420 L278,470 M314,420 L306,470 M340,424 L334,470" stroke="#f8fafc" stroke-width="7"/>', borde: L4 })}
+      <!-- la bufanda sin fin: cuelga de las agujas y se va serpenteando por el suelo -->
+      ${miembro([[226, 396], [232, 440], [268, 454], [304, 434], [330, 416], [360, 436]], 36, 34, '#22d3ee', { borde: L, luz: false, dentro: '<path d="M230,392 C234,430 230,450 266,452 C308,454 304,414 334,416 C354,418 362,434 366,446" fill="none" stroke="#f8fafc" stroke-width="56" stroke-dasharray="9 19"/>' })}
+      <path d="M368,424 l18,-8 M372,434 l20,-1 M372,444 l18,8 M366,452 l12,13" fill="none" stroke="#151515" stroke-width="9" stroke-linecap="round"/><path d="M368,424 l18,-8 M372,434 l20,-1 M372,444 l18,8 M366,452 l12,13" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/>
+      ${forma('M158,372 L266,372 L262,406 L162,406 Z', '#22d3ee', { sombra: 'M140,394 L280,394 L280,420 L140,420 Z', opSombra: .2, borde: L4, dentro: '<path d="M150,384 h130 M150,397 h130" stroke="#f8fafc" stroke-width="6"/>' })}
       <path d="M118,352 L226,398 M304,352 L196,398" stroke="#151515" stroke-width="12" stroke-linecap="round"/><path d="M118,352 L226,398 M304,352 L196,398" stroke="#e5e7eb" stroke-width="5" stroke-linecap="round"/>
       <circle cx="116" cy="351" r="8" fill="#dc2626" ${L4}/><circle cx="306" cy="351" r="8" fill="#dc2626" ${L4}/>
       ${patita(160, 376, 21, -35)}${patita(262, 376, 21, 35)}
@@ -1058,7 +1060,7 @@ const BRISKAS = {
   },
   doctora: {
     color: `#f8fafc`,
-    arriba: 36,
+    arriba: 48,
     detras: `
       ${piernas('#0d9488')}
       ${zapato(164, 446, '#f8fafc', { flip: true, suela: '#14b8a6' })}${zapato(256, 446, '#f8fafc', { suela: '#14b8a6' })}
@@ -1089,8 +1091,9 @@ const BRISKAS = {
     detras: `
       <!-- el lazo, que ya ha pillado una croqueta -->
       <path d="M58,262 C20,330 36,400 96,420 C130,430 120,396 100,384" fill="none" stroke="#151515" stroke-width="13" stroke-linecap="round"/><path d="M58,262 C20,330 36,400 96,420 C130,430 120,396 100,384" fill="none" stroke="#e9c46a" stroke-width="6" stroke-linecap="round"/>
-      <ellipse cx="52" cy="206" rx="46" ry="62" fill="none" stroke="#151515" stroke-width="13"/><ellipse cx="52" cy="206" rx="46" ry="62" fill="none" stroke="#e9c46a" stroke-width="6"/>
-      ${croqueta(46, 190, -24, 25)}
+      <ellipse cx="70" cy="206" rx="42" ry="62" fill="none" stroke="#151515" stroke-width="13"/><ellipse cx="70" cy="206" rx="42" ry="62" fill="none" stroke="#e9c46a" stroke-width="6"/>
+      <path d="M42,184 L56,200 M84,210 L104,200" stroke="#151515" stroke-width="4" stroke-linecap="round"/>
+      ${[[[48, 150], [40, 164], [42, 180]], [[57, 201], [68, 210], [82, 210]], [[105, 198], [113, 186], [111, 170]]].map(p => miembro(p, 23, 23, '#c2502f', { borde: L, opLuz: .6 })).join('')}
       ${piernas('#1d4ed8')}
       ${bota(166, 440, '#92400e', '#451a03', 10, true)}${bota(254, 440, '#92400e', '#451a03', 10)}
       ${forma(TORSO, '#ef4444', { sombra: TORSO_SOMBRA, luz: TORSO_LUZ, anchoLuz: 10, dentro: '<path d="M90,300 h250 M90,340 h250 M90,380 h250 M150,240 v180 M190,240 v180 M230,240 v180 M270,240 v180" stroke="#fecaca" stroke-width="5" opacity=".7"/>' })}
@@ -1127,7 +1130,7 @@ const BRISKAS = {
       ${miembro([[128, 290], [86, 306], [66, 268]], 38, 28, '#1f2937')}
       <path d="M72,270 L30,180" stroke="#151515" stroke-width="17" stroke-linecap="round"/><path d="M72,270 L30,180" stroke="#111827" stroke-width="9" stroke-linecap="round"/><path d="M38,197 L30,180" stroke="#f8fafc" stroke-width="9" stroke-linecap="round"/>
       ${patita(64, 262, 21, 140)}
-      ${estrella(26, 160, 22)}${estrella(62, 138, 11)}${estrella(8, 214, 9)}${estrella(84, 190, 8, '#f9a8d4')}
+      ${estrella(34, 158, 22)}${estrella(68, 136, 11)}${estrella(24, 214, 9)}${estrella(84, 190, 8, '#f9a8d4')}
       <!-- la chistera de las croquetas -->
       ${miembro([[292, 292], [334, 318], [348, 344]], 38, 28, '#1f2937', { lado: 1 })}
       ${croqueta(330, 348, -30, 22)}${croqueta(372, 340, 26, 22)}${croqueta(352, 320, 4, 22)}
@@ -1176,10 +1179,11 @@ const BRISKAS = {
     arriba: 66,
     detras: `
       <!-- caballete con su obra -->
+      <g transform="translate(-14,0)">
       <path d="M358,250 L330,462 M358,250 L394,462" stroke="#151515" stroke-width="17" stroke-linecap="round"/><path d="M358,250 L330,462 M358,250 L394,462" stroke="#b45309" stroke-width="8" stroke-linecap="round"/>
       ${forma('M312,292 h90 v100 h-90 Z', '#fdfcf7', { dentro: '<path d="M312,362 h90 v32 h-90 Z" fill="#a7f3d0"/>' })}
       ${croqueta(357, 340, -20, 32)}
-      ${forma('M306,392 h102 v13 h-102 Z', '#92400e', { borde: L4 })}
+      ${forma('M306,392 h102 v13 h-102 Z', '#92400e', { borde: L4 })}</g>
       ${piernas('#475569')}
       ${zapato(164, 446, '#dc2626', { flip: true })}${zapato(256, 446, '#dc2626')}
       ${forma(TORSO, '#e2e8f0', { sombra: TORSO_SOMBRA, luz: TORSO_LUZ, anchoLuz: 10, dentro: [[160, 330, '#ef4444', 14], [248, 388, '#3b82f6', 16], [182, 394, '#22c55e', 10], [262, 326, '#facc15', 11], [212, 366, '#a855f7', 8]].map(([x, y, c, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x + r}" cy="${y + r * .7}" r="${r * .35}" fill="${c}"/><circle cx="${x - r * .9}" cy="${y + r * .9}" r="${r * .25}" fill="${c}"/>`).join('') })}
