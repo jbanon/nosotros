@@ -12,13 +12,16 @@ namespace Love.Services;
 /// </summary>
 public class MurdokusCasa(IWebHostEnvironment env)
 {
-    /// <summary>Coleccion: "casa" (casos de la familia), "raquel" (la saga de Raquel y San Antonio), "bournemouth" o "cine" (casos de películas y cuentos); cada una tiene su propia escalera.</summary>
+    /// <summary>Coleccion: "casa" (casos de la familia), "raquel" (la saga de Raquel y San Antonio), "bournemouth", "cine" (casos de películas y cuentos) o "china" (la prueba del olfato de Briska por el mundo); cada una tiene su propia escalera.</summary>
     public record Caso(string Id, string Titulo, string Dificultad, string[] Protagonistas, string Datos, string Coleccion = "casa", string[]? Solo = null, Foto[]? Fotos = null)
     {
         public AdvientoCasilla Casilla => new() { Tipo = TipoCasilla.Murdoku, Titulo = Titulo, Datos = Datos };
         /// <summary>«solo» en el JSON (nombres de rol): el caso no existe para los demás.</summary>
-        public bool Ve(ClaimsPrincipal u) => Puede(u) && (Solo == null || Solo.Any(u.IsInRole));
+        public bool Ve(ClaimsPrincipal u) => Coleccion != China && Puede(u) && (Solo == null || Solo.Any(u.IsInRole));
     }
+
+    /// <summary>Los casos de China (Briska por el mundo): no son de la casa; se juegan en /Mundo/Murdokus y también entran los invitados.</summary>
+    public const string China = "china";
 
     /// <summary>«fotos» en el JSON: archivo de Seed/murdokus-img y pie.</summary>
     public record Foto(string Archivo, string Pie);

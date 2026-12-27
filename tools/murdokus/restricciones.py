@@ -241,4 +241,51 @@ CASOS = {
         lambda ab, ac, bc: ac[0] != 1,               # Appleby, catalejo no
         lambda ab, ac, bc: ab[0] in (1, 3),          # Appleby: mesa coja o chimenea
     ],
+    # --- Briska por el mundo · China (2026-12-28): se juegan en /Mundo/Murdokus ---
+    # Briska0 Mantou1 urraca2 · vitrina0 mostrador1 puerta2 · «ya estaba así»0 viento1 dormía2
+    "jarron-ming": [
+        lambda ab, ac, bc: ab[0] != 0,               # Briska no llega a la vitrina
+        lambda ab, ac, bc: bc[1] == 1,               # debajo del mostrador, el viento
+        lambda ab, ac, bc: ac[0] != 1,               # Briska no culpó al viento
+        lambda ab, ac, bc: ac[1] != 1,               # Mantou tampoco
+        lambda ab, ac, bc: bc[0] != 0,               # desde la vitrina nadie dijo «ya estaba así»
+    ],
+    # Wang0 Mei1 Bao2 Briska3 · cocina0 despensa1 patio2 comedor3 · cucharón0 abanico1 farolillo2 servilleta3
+    "pato-laqueado": [
+        lambda ab, ac, bc: ab[0] in (0, 1),          # Wang: cocina o despensa
+        lambda ab, ac, bc: bc[2] == 2,               # el farolillo, en el patio
+        lambda ab, ac, bc: ac[1] == 1,               # la tía Mei, con su abanico
+        lambda ab, ac, bc: bc[1] not in (0, 1),      # en la despensa, ni abanico ni cucharón
+        lambda ab, ac, bc: ac[3] != 2 and ab[3] != 0,  # Briska ni farolillo ni cocina
+        lambda ab, ac, bc: bc[0] == 0,               # en la cocina, cucharón
+    ],
+    # Lao0 Lin1 Dong2 Briska3 · cabeza0 lomo1 barriga2 cola3 · tambor0 mandarinas1 petardos2 manta3
+    "dragon-ronca": [
+        lambda ab, ac, bc: bc[0] not in (3, 2),      # en la cabeza, ni manta ni petardos
+        lambda ab, ac, bc: ac[2] == 2,               # Dong, petardos
+        lambda ab, ac, bc: (ab[1] == 1) != (ac[1] == 0),   # la abuela Lin: o lomo o tambor, no las dos
+        lambda ab, ac, bc: ab[0] in (0, 3),          # Lao, en una punta
+        lambda ab, ac, bc: ab[3] != 1 and ac[3] != 1,  # Briska ni lomo ni mandarinas
+        lambda ab, ac, bc: ab[2] != 2,               # Dong no iba en la barriga
+        lambda ab, ac, bc: ac[0] != 1,               # Lao sin mandarinas
+    ],
+    # General0 Dama1 Bufón2 Rey Mono3 · camerino0 bambalinas1 músicos2 tejado3 · antes del gong0 primer acto1 descanso2 aplausos3
+    "barba-general": [
+        lambda ab, ac, bc: ab[3] not in (0, 2),      # el Rey Mono ni camerino ni músicos
+        lambda ab, ac, bc: bc[3] != 3,               # en los aplausos, nadie en el tejado
+        lambda ab, ac, bc: ac[0] in (0, 2),          # el General: antes del gong o en el descanso
+        lambda ab, ac, bc: (ab[1] == 1) != (ac[1] == 2),   # la Dama: o bambalinas o descanso, no las dos
+        lambda ab, ac, bc: ac[2] != 1,               # el Bufón no en el primer acto
+        lambda ab, ac, bc: (ab[2] == 2) != (ac[2] == 2),   # el Bufón: o músicos o descanso, no las dos
+        lambda ab, ac, bc: ac[3] in (2, 3),          # el Rey Mono no se movió hasta el descanso
+    ],
+    # Hu0 An1 monje2 camello3 · Dunhuang0 Turfán1 Kashgar2 Samarcanda3 · seda0 porcelana1 papel2 té3
+    "te-caravana": [
+        lambda ab, ac, bc: ac[1] in (0, 1),          # An: seda o porcelana
+        lambda ab, ac, bc: (ab[0] == 3) != (ac[0] == 1),   # Hu: o Samarcanda o porcelana, no las dos
+        lambda ab, ac, bc: bc[2] == 1 or bc[3] == 1, # la porcelana, en Kashgar o Samarcanda
+        lambda ab, ac, bc: bc[0] == 0,               # en Dunhuang, la seda
+        lambda ab, ac, bc: (ab[2] == 3) != (ac[2] == 3),   # el monje: o Samarcanda o té, no las dos
+        lambda ab, ac, bc: ab[2] in (2, 3),          # el monje pasó de Dunhuang y Turfán
+    ],
 }

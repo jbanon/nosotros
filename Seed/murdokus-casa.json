@@ -1781,6 +1781,361 @@
         3
       ],
       "explicacion": "Supongamos que Mr. Grimble no estaba en la barra: entonces tenía la factura, y como la factura no estaba bajo la diana ni junto a la chimenea, él estaría en la mesa coja. Mrs. Appleby se iría a la chimenea, el reverendo a la barra y Hobbs a la diana, con el himnario. Para la chimenea solo quedaría el catalejo, y Mrs. Appleby no lo tenía. Imposible. Así que Mr. Grimble estaba en la barra, y sin factura. Al reverendo le queda la chimenea; a Mrs. Appleby, la mesa coja; y a Hobbs, la diana, los dardos y el himnario. En la chimenea estaba el catalejo. La factura no podía estar bajo la diana y Mr. Grimble no la tenía: el paraguas abierto era suyo, porque no se fía de los techos. La factura la tenía Mrs. Appleby.\nLlevaba años doblada en ocho, calzando la mesa coja. Raquel la desdobla y lee: «Una escalera de hierro, negra. Que empiece donde no llegue nadie. Que termine donde no haya nada. Que se vea bien desde el bar».\n«La encargó mi abuela», confiesa Mrs. Appleby. «Teníamos enfrente una iglesia preciosa y el bar era una ruina. La gente la miraba, decía “qué bonita” y se marchaba. Lo bonito se mira en un minuto, querida. Lo que no se entiende da para dos teteras». El herrero, que era un profesional, preguntó adónde tenía que llevar la escalera. Y la abuela, dando una palmadita en el mostrador, contestó: «Aquí».\nY aquí lleva. Lleva tantos años trayendo a la gente a esta ventana que ya nadie recuerda haber entrado por otra cosa. Unos vienen por el té, se quedan por la escalera y acaban hablando con el de la mesa de al lado, que es, bien mirado, lo más alto que ha subido nunca nadie por ella. El reverendo carraspea: la parroquia lo sabe desde el principio, y de ahí las meriendas. Mr. Grimble cierra el paraguas, conmovido. El inspector Hobbs tacha «es una escalera» y escribe «es una puerta».\nTodo esto lo cuenta Mrs. Appleby y lo jura el reverendo, que merienda gratis. Raquel no se creyó ni la mitad. Pidió otra tetera para discutir la otra mitad."
+    },
+    {
+      "id": "jarron-ming",
+      "titulo": "El jarrón Ming que ya estaba así",
+      "dificultad": "fácil",
+      "coleccion": "china",
+      "protagonistas": [
+        "Briska",
+        "el maestro Shi"
+      ],
+      "caso": "En la tienda del anticuario Fang había un jarrón Ming de seiscientos años, azul y blanco, con un dragón pintado. Había. Ahora hay catorce trozos y tres sospechosos que estaban dentro cuando sonó el ¡crac!: Briska, el gato Mantou y una urraca que entra por el tragaluz. Cada uno estaba en un sitio y cada uno tiene su excusa. El maestro Shi, que es de la quinta del jarrón, ha venido a poner orden. El jarrón estaba encima de la vitrina: quien estuviera allí arriba, lo tiró.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El gato Mantou",
+            "La urraca"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Encima de la vitrina",
+            "Debajo del mostrador",
+            "En la puerta"
+          ],
+          "cortos": [
+            "Vitrina",
+            "Mostrador",
+            "Puerta"
+          ]
+        },
+        {
+          "nombre": "¿Qué dice?",
+          "items": [
+            "«Ya estaba así»",
+            "«Ha sido el viento»",
+            "«Yo dormía»"
+          ],
+          "cortos": [
+            "Ya estaba",
+            "El viento",
+            "Dormía"
+          ]
+        }
+      ],
+      "pistas": [
+        "Briska no llega a lo alto de la vitrina ni de puntillas. Lo ha intentado: arriba hay un cuenco que huele a galleta.",
+        "Quien estaba debajo del mostrador le echó la culpa al viento. Debajo del mostrador no corre ni gota de aire.",
+        "Briska no culpó al viento. Para ella el viento es un amigo: le trae olores.",
+        "El gato Mantou tampoco habló del viento. Mantou no da explicaciones tan largas.",
+        "Desde lo alto de la vitrina nadie dijo «ya estaba así». Desde allí arriba se veía de sobra que no."
+      ],
+      "remate": "Catorce trozos, un dragón partido por la mitad y una excusa que no se sostiene. ¿Quién estaba encima de la vitrina?",
+      "solucion": [
+        1,
+        0,
+        2
+      ],
+      "explicacion": "Debajo del mostrador se habló del viento, y ni Briska ni Mantou hablaron del viento: el del mostrador era la urraca. Briska no llega a la vitrina, así que estaba en la puerta, y a Mantou le queda lo alto de la vitrina. Desde allí nadie dijo «ya estaba así», luego Mantou dijo «yo dormía» y la frase de siempre fue de Briska, que la suelta por costumbre aunque no haya hecho nada. Culpable: el gato Mantou. Dormía, sí: encima de la vitrina, y al estirarse empujó seiscientos años de porcelana. El maestro Shi ha dictado sentencia: el jarrón se cose con grapas de metal, como se ha hecho siempre en China, y el gato duerme en el suelo. Y Briska, por una vez, era inocente. Lo ha pedido por escrito."
+    },
+    {
+      "id": "pato-laqueado",
+      "titulo": "El pato que no llegó a la mesa",
+      "dificultad": "media",
+      "coleccion": "china",
+      "protagonistas": [
+        "Briska",
+        "la familia Wang"
+      ],
+      "caso": "Banquete de Año Nuevo en casa de la familia Wang. El plato fuerte es un pato laqueado que lleva dos días colgado, brillante como un farol. A la hora de servirlo, en la fuente solo queda el brillo. Cuatro sospechosos andaban por la casa, cada uno en un sitio y cada uno con algo en las manos (o en la boca). El pato esperaba en la despensa: quien entró allí, se lo zampó.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "El cocinero Wang",
+            "La tía Mei",
+            "El aprendiz Bao",
+            "Briska"
+          ],
+          "cortos": [
+            "Wang",
+            "Tía Mei",
+            "Bao",
+            "Briska"
+          ]
+        },
+        {
+          "nombre": "¿Dónde?",
+          "items": [
+            "En la cocina",
+            "En la despensa",
+            "En el patio",
+            "En el comedor"
+          ],
+          "cortos": [
+            "Cocina",
+            "Despensa",
+            "Patio",
+            "Comedor"
+          ]
+        },
+        {
+          "nombre": "¿Con qué?",
+          "items": [
+            "Un cucharón",
+            "Un abanico",
+            "Un farolillo",
+            "Una servilleta"
+          ],
+          "cortos": [
+            "Cucharón",
+            "Abanico",
+            "Farolillo",
+            "Servilleta"
+          ]
+        }
+      ],
+      "pistas": [
+        "El cocinero Wang no sale de sus dominios en día de banquete: o estaba en la cocina o estaba en la despensa.",
+        "El farolillo se estaba colgando al aire libre, en el patio. Dentro de casa ya no cabe ni uno.",
+        "La tía Mei no suelta su abanico ni para dormir. Hoy tampoco.",
+        "En la despensa no entró ningún abanico ni ningún cucharón: allí no hay sitio ni para abanicarse ni para remover.",
+        "Briska no sabe colgar farolillos, y en la cocina no la dejan entrar desde lo de las empanadillas.",
+        "En la cocina había alguien con un cucharón. Como debe ser."
+      ],
+      "remate": "En la despensa quedó una fuente vacía, muy limpia, y ni una miga. ¿Quién entró?",
+      "solucion": [
+        3,
+        1,
+        3
+      ],
+      "explicacion": "La tía Mei lleva el abanico. En la cocina había un cucharón, en la despensa no entró ningún abanico y en el patio se colgaba el farolillo: a la tía Mei solo le queda el comedor. Briska no entra en la cocina y no estaba en el patio, porque allí estaba quien colgaba el farolillo y ella no sabe: Briska estaba en la despensa. Al cocinero Wang, que no sale de cocina y despensa, le queda la cocina y su cucharón, y el aprendiz Bao colgaba el farolillo en el patio. Briska llevaba la servilleta. Al cuello. Culpable: Briska, ladrona pero educada. El cocinero Wang dice que es el mejor elogio que le han hecho nunca a su pato, y que el año que viene asa dos."
+    },
+    {
+      "id": "dragon-ronca",
+      "titulo": "El dragón que roncaba",
+      "dificultad": "media",
+      "coleccion": "china",
+      "protagonistas": [
+        "Briska",
+        "Bripulgosa"
+      ],
+      "caso": "Desfile de Año Nuevo. El dragón de papel mide veinte metros y lo llevan entre muchos, pero hoy no arranca: de dentro sale un ronquido. Cuatro sospechosos iban metidos en el dragón, cada uno en una parte y cada uno con algo entre manos. El ronquido sale de debajo de una manta: quien la tenga es quien duerme.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "El tamborilero Lao",
+            "La abuela Lin",
+            "El pequeño Dong",
+            "Briska"
+          ],
+          "cortos": [
+            "Lao",
+            "Abuela Lin",
+            "Dong",
+            "Briska"
+          ]
+        },
+        {
+          "nombre": "¿En qué parte?",
+          "items": [
+            "En la cabeza",
+            "En el lomo",
+            "En la barriga",
+            "En la cola"
+          ],
+          "cortos": [
+            "Cabeza",
+            "Lomo",
+            "Barriga",
+            "Cola"
+          ]
+        },
+        {
+          "nombre": "¿Con qué?",
+          "items": [
+            "Un tambor",
+            "Mandarinas",
+            "Petardos",
+            "Una manta"
+          ],
+          "cortos": [
+            "Tambor",
+            "Mandarinas",
+            "Petardos",
+            "Manta"
+          ]
+        }
+      ],
+      "pistas": [
+        "En la cabeza del dragón no había ni manta ni petardos: desde ahí se dirige, y hay que ir despierto y con las dos cejas.",
+        "El pequeño Dong llevaba petardos. Dong siempre lleva petardos. Su madre ya ni pregunta.",
+        "De la abuela Lin se sabe una de estas dos cosas, pero no las dos: o iba en el lomo, o llevaba el tambor.",
+        "El tamborilero Lao iba en una punta del dragón: o en la cabeza o en la cola.",
+        "Briska no iba en el lomo ni llevaba mandarinas. Las mandarinas la hacen estornudar.",
+        "El pequeño Dong no iba en la barriga: ahí no hay ventana y él quiere ver el desfile.",
+        "El tamborilero Lao no llevaba mandarinas: necesita las dos manos."
+      ],
+      "remate": "El ronquido hace temblar el papel y las escamas. ¿Quién tiene la manta?",
+      "solucion": [
+        3,
+        2,
+        3
+      ],
+      "explicacion": "Las mandarinas no las llevaba Lao, ni Dong (que lleva petardos), ni Briska: las llevaba la abuela Lin. Como no llevaba el tambor, iba en el lomo. Dong no iba en la cabeza (allí no hay petardos), ni en la barriga, ni en el lomo, que es de la abuela: iba en la cola. A Lao, que va en una punta, le queda la cabeza, y a Briska, la barriga. En la cabeza no hay manta, así que Lao llevaba el tambor y la manta era de Briska. Culpable: Briska, dormida en la barriga del dragón, que es donde mejor se está: oscuro, calentito y con vaivén. El desfile salió con media hora de retraso y un dragón que, según Bripulgosa, nunca había tenido tanta personalidad."
+    },
+    {
+      "id": "barba-general",
+      "titulo": "La barba del General",
+      "dificultad": "difícil",
+      "coleccion": "china",
+      "protagonistas": [
+        "Briska",
+        "la compañía de la ópera"
+      ],
+      "caso": "Ópera de Pekín, noche de estreno. El General sale a escena con la cara pintada de rojo, la lanza, las cuatro banderas a la espalda… y sin barba. La barba postiza, negra y hasta la cintura, ha desaparecido. Cuatro personajes anduvieron sueltos por el teatro, cada uno en un sitio y en un momento distinto de la función. La barba apareció al final, entre los músicos: quien estuvo con ellos, se la llevó.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "El General",
+            "La Dama",
+            "El Bufón",
+            "El Rey Mono"
+          ],
+          "cortos": [
+            "General",
+            "Dama",
+            "Bufón",
+            "Rey Mono"
+          ]
+        },
+        {
+          "nombre": "¿Dónde?",
+          "items": [
+            "En el camerino",
+            "Entre bambalinas",
+            "Con los músicos",
+            "En el tejado"
+          ],
+          "cortos": [
+            "Camerino",
+            "Bambalinas",
+            "Músicos",
+            "Tejado"
+          ]
+        },
+        {
+          "nombre": "¿Cuándo?",
+          "items": [
+            "Antes del primer gong",
+            "En el primer acto",
+            "En el descanso",
+            "Durante los aplausos"
+          ],
+          "cortos": [
+            "Antes",
+            "1.er acto",
+            "Descanso",
+            "Aplausos"
+          ]
+        }
+      ],
+      "pistas": [
+        "El Rey Mono no pisó el camerino ni se acercó a los músicos: dice que él ya viene pintado de casa y que el gong le desafina las orejas.",
+        "Durante los aplausos no había nadie en el tejado. Nadie se pierde los aplausos por unas tejas.",
+        "El General solo anduvo suelto antes del primer gong o en el descanso: el resto del tiempo estaba en escena, a la vista de todos.",
+        "De la Dama se sabe una de estas dos cosas, pero no las dos: o estuvo entre bambalinas, o se movió en el descanso.",
+        "El Bufón no se escapó en el primer acto: el primer acto es suyo, con la nariz pintada de blanco y todo.",
+        "Del Bufón, lo mismo que de la Dama: o estuvo con los músicos, o se movió en el descanso. Las dos cosas, no.",
+        "El Rey Mono no se movió hasta el descanso. Antes estaba ocupado: tiene setenta y dos transformaciones que repasar."
+      ],
+      "remate": "La barba apareció cuando el público aplaudía, colgada de un tambor, tan campante. ¿Quién estuvo con los músicos?",
+      "solucion": [
+        2,
+        2,
+        3
+      ],
+      "explicacion": "En el primer acto no se movió el General, ni el Bufón, ni el Rey Mono: fue la Dama. Como no fue en el descanso, la Dama estuvo entre bambalinas. Al Rey Mono, que no pisó el camerino ni a los músicos, le queda el tejado; y como en los aplausos no había nadie allí arriba, subió en el descanso. El Bufón, entonces, no se movió en el descanso, así que estuvo con los músicos; y el General, que solo podía antes del gong o en el descanso, fue antes del gong y al camerino, a buscar una barba que ya no estaba. Al Bufón le quedan los aplausos. Culpable: el Bufón, que llevaba veinte años haciendo reír con la nariz blanca y quería saber, una sola noche, qué se siente con barba de general. Se la probó detrás del tambor grande. Dice que pica."
+    },
+    {
+      "id": "te-caravana",
+      "titulo": "El ladrillo de té de la caravana",
+      "dificultad": "difícil",
+      "coleccion": "china",
+      "protagonistas": [
+        "Briska",
+        "Bripulgosa"
+      ],
+      "caso": "Ruta de la Seda, hace más de mil años. Una caravana sale de China hacia el oeste con cuatro viajeros y cuatro cargas. En aquel tiempo el té viajaba prensado en ladrillos, duros como piedras, que en algunos sitios servían hasta de moneda. A mitad de camino, del ladrillo de té solo queda la cuerda. Cada viajero se apartó de la caravana en una parada distinta, y cada uno cargaba con una cosa. Quien cargaba con el té sabrá qué fue de él.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "El mercader Hu",
+            "La tejedora An",
+            "El monje viajero",
+            "El camello Gruñón"
+          ],
+          "cortos": [
+            "Hu",
+            "An",
+            "Monje",
+            "Camello"
+          ]
+        },
+        {
+          "nombre": "¿Dónde se apartó?",
+          "items": [
+            "En Dunhuang",
+            "En Turfán",
+            "En Kashgar",
+            "En Samarcanda"
+          ],
+          "cortos": [
+            "Dunhuang",
+            "Turfán",
+            "Kashgar",
+            "Samarcanda"
+          ]
+        },
+        {
+          "nombre": "¿Qué cargaba?",
+          "items": [
+            "La seda",
+            "La porcelana",
+            "El papel",
+            "El té"
+          ],
+          "cortos": [
+            "Seda",
+            "Porcelana",
+            "Papel",
+            "Té"
+          ]
+        }
+      ],
+      "pistas": [
+        "La tejedora An cargaba con algo delicado: o la seda o la porcelana.",
+        "Del mercader Hu se sabe una de estas dos cosas, pero no las dos: o llegó hasta Samarcanda, o cargaba con la porcelana.",
+        "La porcelana aguantó entera hasta muy lejos: quien la llevaba se apartó en Kashgar o en Samarcanda.",
+        "Quien se apartó en Dunhuang, la primera parada, llevaba la seda: allí se paga bien y pronto.",
+        "Del monje viajero, lo mismo que del mercader: o llegó hasta Samarcanda, o cargaba con el té. Las dos cosas, no.",
+        "El monje pasó de largo por Dunhuang y por Turfán: tenía prisa por llegar al oeste."
+      ],
+      "remate": "Del ladrillo de té queda una cuerda mordida y un aliento que tumba. ¿Quién cargaba con el té?",
+      "solucion": [
+        3,
+        1,
+        3
+      ],
+      "explicacion": "Si el mercader Hu hubiera llegado a Samarcanda, no llevaría la porcelana, y el monje, que pasó de Turfán, se habría apartado en Kashgar y cargaría con el té. Pero la porcelana se apartó en Kashgar o en Samarcanda, y allí estarían el monje con su té y Hu sin porcelana: imposible. Así que Hu llevaba la porcelana y se apartó en Kashgar. El monje llegó entonces a Samarcanda y no llevaba el té. A la tejedora An le queda la seda, luego se apartó en Dunhuang, y al monje, el papel: sus libros. El té lo cargaba el camello Gruñón, que se apartó en Turfán. Culpable: el camello, que se comió el ladrillo creyendo que era pienso muy bien prensado. Estuvo tres noches sin pegar ojo, mirando las estrellas. Bripulgosa dice que nunca ha visto a nadie tan despierto ni tan arrepentido."
     }
   ]
 }

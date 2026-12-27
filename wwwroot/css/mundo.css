@@ -414,3 +414,42 @@ body.cq-jugando { overflow: hidden; }
   .pc-juego .pz-bandeja { margin-top: 0; max-height: calc(100vh - 120px); align-content: flex-start; }
 }
 @media (min-width: 700px) { .pc-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- La prueba del olfato: murdokus (prefijo mkc-; el tablero es el de adviento.js, con los colores de China) ---------- */
+.mkc { --acento-amor: var(--mu-rojo); --texto-amor: var(--mu-tinta); --tarjeta-amor: var(--mu-tarjeta); }
+.mkc-lista { list-style: none; margin: 0 0 26px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.mkc-caso { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--mu-tarjeta); border: 1px solid var(--mu-linea); border-radius: 14px; box-shadow: var(--mu-sombra); }
+.mkc-caso.hecho { border-color: color-mix(in srgb, var(--mu-jade) 60%, var(--mu-linea)); }
+.mkc-caso.cerrado { opacity: .62; box-shadow: none; }
+.mkc-caso:has(.mu-prueba-todo):active { transform: scale(.985); }
+.mkc-num { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; font-weight: 600; line-height: 1; padding-bottom: 3px; color: var(--mu-rojo); border: 1.5px solid color-mix(in srgb, var(--mu-rojo) 55%, transparent); }
+.mkc-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.mkc-txt small { font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--mu-jade-texto); }
+.mkc-txt small span { letter-spacing: .05em; color: var(--mu-oro-texto); }
+.mkc-txt b { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.28rem; font-weight: 600; line-height: 1.1; }
+.mkc-txt > span { font-size: .8rem; line-height: 1.3; color: var(--mu-suave); }
+.mkc-ir { flex: none; font-size: 1.6rem; line-height: 1; color: var(--mu-oro-texto); }
+.mkc-candado { flex: none; width: 20px; height: 20px; color: var(--mu-suave); }
+.mkc .adv-tarjeta { margin-top: 10px; background: var(--mu-tarjeta); border: 1px solid var(--mu-linea); border-radius: 16px; box-shadow: var(--mu-sombra); backdrop-filter: none; -webkit-backdrop-filter: none; color: var(--mu-tinta); }
+.mkc .murdoku-caso { font-size: 1.22rem; }
+.mkc .murdoku-pistas { font-size: .95rem; }
+.mkc .murdoku-pistas li::marker { color: var(--mu-rojo); font-weight: 800; }
+.mkc .murdoku-remate { color: var(--mu-rojo); }
+.mkc .mgrid .mtit { color: var(--mu-jade-texto); opacity: 1; }
+.mkc .mgrid td { background: var(--mu-papel-2); box-shadow: inset 0 0 0 1px var(--mu-linea); }
+.mkc .mgrid td.x { color: var(--mu-rojo); }
+.mkc .mgrid td.v { color: var(--mu-jade-texto); background: color-mix(in srgb, var(--mu-jade) 20%, var(--mu-tarjeta)); box-shadow: inset 0 0 0 1.5px var(--mu-jade); }
+.mkc .murdoku-acusacion h3 { color: var(--mu-jade-texto); opacity: 1; }
+.mkc .chip { background: var(--mu-papel-2); border-color: var(--mu-linea); color: inherit; font-size: .85rem; padding: 7px 12px; }
+.mkc .chip.on { background: var(--mu-rojo); border-color: var(--mu-rojo); color: var(--mu-sobre-rojo); }
+.mkc .murdoku-explica { background: var(--mu-papel-2); border-left: 3px solid var(--mu-jade); border-radius: 0 12px 12px 0; }
+.mkc .adv-btn { color: var(--mu-tinta); background: var(--mu-papel-2); border-color: var(--mu-linea); }
+.mkc .adv-btn.primario { background: var(--mu-rojo); border-color: var(--mu-rojo); color: var(--mu-sobre-rojo); }
+.mkc .adv-btn.fantasma { background: transparent; border-color: transparent; color: var(--mu-jade-texto); }
+.mkc .adv-msg.mal { color: var(--mu-rojo); } .mkc .adv-msg.bien { color: var(--mu-jade-texto); }
+@media (prefers-color-scheme: dark) { .mkc .murdoku-remate, .mkc .mgrid td.x, .mkc .adv-msg.mal, .mkc .murdoku-pistas li::marker, .mkc-num { color: #f08a7c; } }
+#mkc-fin { margin: 4px 0 20px; }
+#mkc-fin .pc-briska { margin-bottom: 12px; }
+#mkc-fin .pc-boton { text-align: center; text-decoration: none; box-sizing: border-box; color: var(--mu-sobre-rojo); }
+.mkc .mgrid tr:first-child th { font-size: .6rem; letter-spacing: -.01em; padding: 0 0 2px; text-overflow: clip; }
+.mkc-hecho { margin: 0 0 10px; text-align: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.2rem; }
