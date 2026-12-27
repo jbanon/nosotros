@@ -116,8 +116,8 @@ public static class UserExt
     /// <summary>Página de inicio de cada uno.</summary>
     public static string Inicio(this ClaimsPrincipal u) => u.EsAdmin() ? "/Gastos" : u.EsNina() ? "/Hola" : u.EsInvitado() ? "/Juegos" : "/Amor";
     public static bool PermitidoInvitado(string ruta) =>
-        ruta == "/" || new[] { "/Juegos", "/Login" }.Any(p => ruta.Equals(p, StringComparison.OrdinalIgnoreCase) || ruta.StartsWith(p + "/", StringComparison.OrdinalIgnoreCase));
+        ruta == "/" || new[] { "/Juegos", "/Mundo", "/Login" }.Any(p => ruta.Equals(p, StringComparison.OrdinalIgnoreCase) || ruta.StartsWith(p + "/", StringComparison.OrdinalIgnoreCase));
     /// <summary>Lo único que pueden abrir las niñas (además de los ficheros estáticos): su página y todos los juegos.</summary>
     public static bool PermitidoNina(string ruta) =>
-        (ruta == "/" || new[] { "/Hola", "/Juegos", "/Login" }.Any(p => ruta.Equals(p, StringComparison.OrdinalIgnoreCase) || ruta.StartsWith(p + "/", StringComparison.OrdinalIgnoreCase)));
+        (ruta == "/" || new[] { "/Hola", "/Juegos", "/Mundo", "/Login" }.Any(p => ruta.Equals(p, StringComparison.OrdinalIgnoreCase) || ruta.StartsWith(p + "/", StringComparison.OrdinalIgnoreCase)));
 }

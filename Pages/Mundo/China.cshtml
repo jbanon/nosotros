@@ -1,0 +1,88 @@
+@page
+@model Love.Pages.Mundo.ChinaModel
+@{
+    ViewData["Title"] = "China · Briska por el mundo";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<div class="mu mu-china">
+    <header class="mu-portada">
+        <partial name="_ChinaPaisaje" />
+        <a class="mu-volver" href="/Mundo" aria-label="Volver al mapa">‹</a>
+        <svg class="mu-farol f1" aria-hidden="true"><use href="#mu-farol" /></svg>
+        <svg class="mu-farol f2" aria-hidden="true"><use href="#mu-farol" /></svg>
+        <div class="mu-rotulo">
+            <p class="mu-hanzi" lang="zh" aria-hidden="true">中国</p>
+            <span class="mu-sello peq" lang="zh" aria-hidden="true">犬</span>
+        </div>
+    </header>
+    <div class="mu-titulo">
+        <p class="mu-ante">Briska por el mundo · primera parada</p>
+        <h1>China</h1>
+        <p class="mu-lema">Zhōngguó, «el país del centro». Briska opina que el centro es donde esté el cuenco.</p>
+    </div>
+    <div class="mu-greca" aria-hidden="true"></div>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi" aria-hidden="true"><use href="#mu-shi" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">El maestro Shi <span>león guardián · 600 años sin moverse</span></p>
+            @if (Model.Llegada)
+            {
+                <p>«Cinco pruebas, cachorra. Sin prisa: yo de aquí no me muevo. Y deja ya lo de la croqueta al vapor.»</p>
+            }
+            else
+            {
+                <p>«Hay una perra dormida en una caja de farolillos y una pulga tomando notas. Que alguien me lo explique.»</p>
+            }
+        </div>
+    </section>
+
+    <a class="mu-rollo mu-diario @(Model.Llegada ? "" : "toca")" href="/Mundo/Leer/@Love.Services.MundoBriska.ChinaLlegada">
+        <img src="/img/briska/premios/bripulgosa.webp" alt="" width="64" height="72" loading="lazy" />
+        <span class="mu-rollo-txt">
+            <small>El diario de Bripulgosa · día 1</small>
+            <b>De cómo llegamos a China sin billete</b>
+            <span>@(Model.Llegada ? "Leído. Se puede volver a leer, que la pulga escribe bien." : "Empieza por aquí: cinco minutos y una empanadilla.")</span>
+        </span>
+        <span class="mu-sello @(Model.Llegada ? "" : "hueco")" lang="zh" aria-hidden="true">到</span>
+    </a>
+
+    <h2 class="mu-seccion"><span>Las cinco pruebas del maestro</span></h2>
+    <ol class="mu-pruebas">
+        @foreach (var a in Love.Services.MundoBriska.China)
+        {
+            <li class="mu-prueba @(a.Url == null ? "cerrada" : "")">
+                @if (a.Url != null) { <a href="@a.Url" class="mu-prueba-todo" aria-label="@a.Titulo"></a> }
+                <span class="mu-sello" lang="zh" title="@a.Lectura">@a.Sello</span>
+                <span class="mu-prueba-txt">
+                    <small>@a.Lectura</small>
+                    <b>@a.Titulo</b>
+                    <span>@a.Texto</span>
+                </span>
+                @if (a.Url == null) { <span class="mu-pronto"><svg aria-hidden="true"><use href="#mu-candado" /></svg>muy pronto</span> }
+            </li>
+        }
+    </ol>
+
+    <h2 class="mu-seccion"><span>Y además</span></h2>
+    <div class="mu-extras">
+        @foreach (var a in Love.Services.MundoBriska.ChinaExtras)
+        {
+            <div class="mu-extra cerrada">
+                <span class="mu-sello" lang="zh" title="@a.Lectura">@a.Sello</span>
+                <b>@a.Titulo</b>
+                <span>@a.Texto</span>
+                <span class="mu-pronto"><svg aria-hidden="true"><use href="#mu-candado" /></svg>muy pronto</span>
+            </div>
+        }
+    </div>
+
+    <footer class="mu-pie">
+        <svg class="mu-nube" aria-hidden="true"><use href="#mu-nube" /></svg>
+        <p>El sello de China se estampa en el pasaporte cuando Briska supere las cinco pruebas.</p>
+        <a href="/Mundo">Ver el pasaporte</a>
+    </footer>
+</div>

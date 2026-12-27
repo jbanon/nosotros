@@ -1,0 +1,39 @@
+@* Cabecera de China: los montes de Guilin a la aguada, con niebla, sol rojo y una barca. Dibujo propio (SVG). *@
+@{
+    var ci = System.Globalization.CultureInfo.InvariantCulture;
+    string N(double v) => v.ToString("0.#", ci);
+    // Un monte kárstico: joroba alta y redonda, algo torcida (s), apoyada en la línea y0
+    string Monte(double x, double w, double h, double y0, double s = 0) =>
+        $"M{N(x - w / 2)} {N(y0)}C{N(x - w / 2 + w * .06)} {N(y0 - h * .62)} {N(x - w * .3 + s)} {N(y0 - h)} {N(x + s)} {N(y0 - h)}S{N(x + w / 2 - w * .06)} {N(y0 - h * .62)} {N(x + w / 2)} {N(y0)}z";
+    string Fila(double y0, params (double X, double W, double H, double S)[] ms) => string.Concat(ms.Select(m => Monte(m.X, m.W, m.H, y0, m.S)));
+    var lejos = Fila(232, (20, 70, 96, 4), (74, 58, 128, -3), (128, 66, 84, 2), (182, 54, 112, 5), (236, 72, 70, -2), (300, 60, 104, 3), (352, 70, 132, -4), (396, 60, 80, 0));
+    var medio = Fila(246, (-6, 84, 104, 0), (52, 62, 150, 5), (112, 74, 92, -4), (214, 64, 76, 3), (276, 70, 128, -5), (338, 66, 88, 2), (398, 84, 118, 0));
+    var cerca = Fila(262, (16, 96, 86, 3), (96, 62, 58, -2), (318, 78, 66, 4), (384, 92, 102, -3));
+}
+<svg class="mu-paisaje" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Los montes de Guilin entre la niebla, con el sol rojo y una barca en el río">
+    <defs>
+        <linearGradient id="mu-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-cielo-1)" /><stop offset=".7" stop-color="var(--mu-cielo-2)" /><stop offset="1" stop-color="var(--mu-papel)" /></linearGradient>
+        <linearGradient id="mu-niebla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-niebla)" stop-opacity="0" /><stop offset=".55" stop-color="var(--mu-niebla)" stop-opacity=".92" /><stop offset="1" stop-color="var(--mu-niebla)" stop-opacity="0" /></linearGradient>
+        <linearGradient id="mu-agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-niebla)" stop-opacity=".0" /><stop offset=".35" stop-color="var(--mu-papel)" stop-opacity=".9" /><stop offset="1" stop-color="var(--mu-papel)" /></linearGradient>
+        <radialGradient id="mu-halo"><stop offset=".55" stop-color="var(--mu-sol)" stop-opacity=".28" /><stop offset="1" stop-color="var(--mu-sol)" stop-opacity="0" /></radialGradient>
+    </defs>
+    <rect width="390" height="300" fill="url(#mu-cielo)" />
+    <circle cx="286" cy="84" r="62" fill="url(#mu-halo)" />
+    <circle cx="286" cy="84" r="31" fill="var(--mu-sol)" />
+    <g class="mu-aves" fill="none" stroke="var(--mu-tinta)" stroke-width="1.5" stroke-linecap="round" opacity=".6">
+        <path d="M118 62q5-5 9 0q4-5 9 0" /><path d="M146 48q4-4 7 0q3-4 7 0" /><path d="M96 80q3-3 6 0q3-3 6 0" />
+    </g>
+    <path d="@lejos" fill="var(--mu-monte)" opacity=".2" />
+    <rect class="mu-bruma b1" x="-60" y="176" width="510" height="64" fill="url(#mu-niebla)" />
+    <path d="@medio" fill="var(--mu-monte)" opacity=".42" />
+    <rect class="mu-bruma b2" x="-60" y="204" width="510" height="56" fill="url(#mu-niebla)" />
+    <path d="@cerca" fill="var(--mu-monte)" opacity=".8" />
+    <rect x="0" y="246" width="390" height="54" fill="url(#mu-agua)" />
+    <g stroke="var(--mu-monte)" stroke-width="1.2" stroke-linecap="round" opacity=".28"><path d="M150 276h44M214 284h62M120 290h30M236 270h26" /></g>
+    @* La barca de bambú con su barquero *@
+    <g class="mu-barca" fill="var(--mu-monte)" opacity=".9" transform="translate(0 -6)">
+        <path d="M176 271c10 3.4 34 3.4 46 0l-3 3.6c-10 2-30 2-40 0z" />
+        <path d="M196 271v-13M193.4 258h5.2l-2.6-4.2z" stroke="var(--mu-monte)" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M197.5 262l12-9" fill="none" stroke="var(--mu-monte)" stroke-width="1.1" />
+    </g>
+</svg>

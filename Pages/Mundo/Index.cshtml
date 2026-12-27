@@ -1,0 +1,83 @@
+@page
+@model Love.Pages.Mundo.IndexModel
+@{
+    ViewData["Title"] = "Briska por el mundo";
+    // Mapa equirectangular de img/mundo/tierra.svg (1000 × 400, de 84° N a 60° S): dónde cae cada sitio
+    var ci = System.Globalization.CultureInfo.InvariantCulture;
+    (double X, double Y) En(double lon, double lat) => ((lon + 180) / 360 * 1000, (84 - lat) / 144 * 400);
+    string N(double v) => v.ToString("0.#", ci);
+    var casa = En(-3.7, 40.4); var china = En(116.4, 39.9);
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<div class="mu mu-inicio">
+    <header class="mu-cab">
+        <a class="mu-volver suelto" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <p class="mu-ante">El pasaporte de las mil huellas</p>
+        <h1>Briska por el mundo</h1>
+        <p class="mu-lema">Para ser perra guía de verdad hay que saber guiar en cualquier parte. Briska ha entendido «comer en cualquier parte», pero va igualmente.</p>
+    </header>
+
+    <a class="mu-rollo mu-carta @(Model.CartaLeida ? "" : "toca")" href="/Mundo/Leer/@Love.Services.MundoBriska.Carta">
+        <span class="mu-lacre" aria-hidden="true"><svg><use href="#mu-huella" /></svg></span>
+        <span class="mu-rollo-txt">
+            <small>@(Model.CartaLeida ? "La carta de la Hermandad" : "Ha llegado una carta")</small>
+            <b>@(Model.CartaLeida ? "Misión aceptada" : "Con lacre, con membrete y con un mordisco")</b>
+            <span>@(Model.CartaLeida ? "Se puede releer. Sobre todo las normas, que Briska no se las sabe." : "De la Muy Antigua Hermandad de Perros Guía del Mundo. Ábrela: por aquí empieza todo.")</span>
+        </span>
+    </a>
+
+    <figure class="mu-mapa">
+        <svg viewBox="392 14 536 248" role="img" aria-label="Mapa: de casa, en España, a China">
+            <use href="/img/mundo/tierra.svg#t" x="0" y="0" width="1000" height="400" class="mu-tierra" />
+            <path class="mu-ruta" d="M@(N(casa.X)) @(N(casa.Y))Q@(N((casa.X + china.X) / 2)) @(N(casa.Y - 96)) @(N(china.X)) @(N(china.Y))" />
+            <g transform="translate(@N(casa.X) @N(casa.Y))">
+                <circle r="5.5" class="mu-punto-casa" />
+                <text class="mu-rot" x="0" y="25" text-anchor="middle">Casa</text>
+            </g>
+            <g transform="translate(@N(china.X) @N(china.Y))">
+                <circle r="14" class="mu-latido" />
+                <circle r="7" class="mu-punto-china" />
+                <text class="mu-rot fuerte" x="0" y="36" text-anchor="middle">China</text>
+            </g>
+            <g class="mu-rosa" transform="translate(432 222)">
+                <circle r="17" /><path d="M0-22L4.5 0 0 22-4.5 0z" /><path d="M-22 0L0-4.5 22 0 0 4.5z" class="h" />
+                <text y="-26" text-anchor="middle">N</text>
+            </g>
+        </svg>
+        <figcaption>9.200 kilómetros en línea recta. Briska los hizo dormida.</figcaption>
+    </figure>
+
+    <a class="mu-parada" href="/Mundo/China">
+        <span class="mu-parada-arte" aria-hidden="true">
+            <svg class="mu-farol"><use href="#mu-farol" /></svg>
+            <span class="mu-hanzi" lang="zh">中国</span>
+        </span>
+        <span class="mu-parada-txt">
+            <small>Primera parada · @(Model.EnChina ? "Briska ya está allí" : "abierta")</small>
+            <b>China</b>
+            <span>El maestro Shi, cinco pruebas, siete Briskas y una discusión sobre quién inventó la croqueta.</span>
+        </span>
+        <span class="mu-ir" aria-hidden="true">›</span>
+    </a>
+
+    <section class="mu-pasaporte" aria-label="El pasaporte de Briska">
+        <div class="mu-pas-tapa">
+            <svg aria-hidden="true"><use href="#mu-huella" /></svg>
+            <p>Pasaporte<br /><b>de las mil huellas</b></p>
+        </div>
+        <dl class="mu-pas-datos">
+            <div><dt>Titular</dt><dd>Briska</dd></div>
+            <div><dt>Profesión</dt><dd>Perra guía (en prácticas)</dd></div>
+            <div><dt>Señas</dt><dd>Negra, brillante, huele a croqueta</dd></div>
+            <div><dt>Equipaje</dt><dd>Una pulga que no consta</dd></div>
+        </dl>
+        <ul class="mu-sellos">
+            <li class="en-curso"><span lang="zh">中国</span><small>China<br />@(Model.EnChina ? "en ello" : "por empezar")</small></li>
+            @for (var i = 0; i < 5; i++) { <li class="vacio"><span>?</span><small>destino<br />secreto</small></li> }
+        </ul>
+        <p class="mu-pas-nota">Cada país, un sello. El siguiente destino lo anuncia la Hermandad cuando China esté sellada.</p>
+    </section>
+</div>

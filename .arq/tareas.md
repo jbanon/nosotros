@@ -9,7 +9,7 @@
   decisiones → Comida); una skill propia de Alexa queda como opción si la piden.
 
 ## Hilos abiertos
-- **Briska por el mundo** (Javier, 2026-12-27): apartado nuevo por países, primera parada China (Briskas, arcade tipo Pang de 5 pantallas, puzzles, murdokus, cuentos clásicos, historia por capítulos, música libre, estética muy cuidada). Plan en `.arq/borradores/briska-por-el-mundo.md`; lo desarrolla Nosotros-Fable.
+- **Briska por el mundo · China** (Nosotros-Fable; plan en `.arq/borradores/briska-por-el-mundo.md`, criterios en decisiones): hecha la entrega 1 (esqueleto, estética, carta y llegada). Siguen: 2 Briskas de China, 3 arcade de 5 pantallas, 4 puzzles, 5 murdokus, 6 cuentos, 7 historia, 8 música. Pendiente que Javier vea la entrega 1 en el móvil (claro y oscuro).
 - **Caos familiar**: pantallas 1-4 hechas (la 4 abre a Miranda, la última tiradora). Pendiente: que Javier pruebe el
   pellizco y la rueda en su móvil y ordenador, y las pantallas 3 y 4 (globos) en un móvil real. Más pantallas, cuando
   Javier pase referencias (medidas y rasgos, sin copiar).
@@ -79,6 +79,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-27 · Briska por el mundo, entrega 1: `/Mundo` (carta de la Hermandad, mapa, pasaporte), `/Mundo/China` (portada con el maestro Shi, las cinco pruebas cerradas) y el diario de llegada de Bripulgosa; estética china propia en claro y oscuro; tarjeta permanente en Para ti, la portada de los niños y Juegos; abierto a niños e invitados. Sin migración (Fable).
 - 2026-12-27 · Sesión Nosotros-Fable (worktree love-fable, rama fable, puerto 5103) y plan «Briska por el mundo» (Arq).
 - 2026-12-27 · Cacas al cubo, escenario y aspecto nuevos: ascensores pegados (baja/sube), dos apeaderos abajo y uno arriba, calambre en el fondo; siluetas LCD negras, fondo impreso y consola sobria con botones redondos (Opus).
 - 2026-12-27 · Cacas al cubo rehecho entero: cintas, cuatro tolvas de 3, palancas, dos ascensores que no paran, juegos A y B; pantalla LCD de píxel propia, reglas probadas y curva calibrada con `tools/cacas` (Opus).

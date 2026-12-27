@@ -1,0 +1,21 @@
+@* Tarjeta de «Briska por el mundo · China», permanente en la portada de todos (Javier, 2026-12-27): Para ti, la de los niños y Juegos.
+   Mientras no se haya entrado nunca lleva el aviso «nuevo». Estilos en app.css (.mu-tarjeta). *@
+@inject Love.Services.MundoBriska MundoB
+@{
+    var nuevoMundo = int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var uidMundo) && await MundoB.Nuevo(uidMundo);
+}
+<a class="mu-tarjeta" href="/Mundo">
+    <svg class="mu-tarjeta-farol" viewBox="0 0 40 96" aria-hidden="true">
+        <path d="M20 0v14M20 63v9" stroke="#e3bd52" stroke-width="1.6" /><rect x="13" y="13" width="14" height="5" rx="1.5" fill="#e3bd52" /><rect x="13" y="58" width="14" height="5" rx="1.5" fill="#e3bd52" />
+        <ellipse cx="20" cy="38" rx="17" ry="21" fill="#ffb347" /><ellipse cx="20" cy="38" rx="17" ry="21" fill="#e8452f" opacity=".72" />
+        <path d="M20 17v42M12 19.5c-5 11-5 26 0 37M28 19.5c5 11 5 26 0 37" fill="none" stroke="#7d1610" stroke-width="1.1" opacity=".55" />
+        <path d="M17 72h6l-.6 22h-1.2l-.4-16-.5 16h-1.2l-.4-16-.5 16h-1.2z" fill="#e3bd52" />
+    </svg>
+    <span class="mu-tarjeta-hanzi" lang="zh" aria-hidden="true">中国</span>
+    <span class="mu-tarjeta-txt">
+        <small>Briska por el mundo@(nuevoMundo ? " · ¡nuevo!" : "")</small>
+        <b>Primera parada: China</b>
+        <span>@(nuevoMundo ? "Le ha llegado una carta con lacre y con un mordisco. Ábrela." : "El maestro Shi, las cinco pruebas y la croqueta al vapor.")</span>
+    </span>
+    <span class="mu-tarjeta-ir" aria-hidden="true">›</span>
+</a>

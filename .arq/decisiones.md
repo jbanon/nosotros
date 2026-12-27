@@ -1152,3 +1152,24 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Una pantalla se abre al superar la anterior (Javi, todas). Progreso en Config `bumpy:{u}`. Récords «bumpy» (pantallas) y «bumpyN»
   (suma de los mejores tiempos del mundo N); los apunta el servidor. Dado del día: superar la última pantalla con el mundo completo.
 - Las pantallas están en `Seed/bumpy/` (se sirven solo con sesión). **Ninguna se sube sin pasar `tools/bumpy/comprobar.js`.**
+
+## Briska por el mundo (Javier, 2026-12-27) — plan en `.arq/borradores/briska-por-el-mundo.md`
+- **Historia marco, «El pasaporte de las mil huellas»** (aprobada por Javier): la Muy Antigua Hermandad de Perros Guía del Mundo le manda a
+  Briska una carta con lacre: para ser perra guía de verdad hay que guiar en cualquier parte. Pasaporte en blanco; en cada país un maestro
+  pone **cinco pruebas** (reflejos, paciencia, olfato, oído y memoria = juego, puzzles, murdokus, cuentos e historia) y estampa su sello.
+  **Bripulgosa** va de polizón y narra el diario. Gag fijo: Briska cree que la croqueta se inventó en cada país al que llega.
+- **China**: el maestro es **Shi**, león guardián de piedra de la Ciudad Prohibida (600 años sin moverse; *shī* león, *shí* piedra; harto de
+  que lo llamen «perro de Fu»). El jiaozi es «la croqueta al vapor». Samurái y kárate son de Japón: solo como metedura de pata de Briska.
+- **Estética de China**: rojo laca `#B3261E`, oro viejo `#C9A227`, tinta, papel de arroz `#F4ECD8`, jade y azul porcelana; en oscuro, «noche de
+  farolillos». Títulos en Cormorant Garamond, texto en Nunito, hanzi de pincel con Ma Shan Zheng (OFL, autoalojada y recortada:
+  `fonts/mashanzheng-mundo.woff2`, familia «Pincel»). Ornamentos en SVG propio: montes de Guilin a la aguada, farolillos, greca, rollos con
+  varillas, sellos rojos, lacre. Todo en `css/mundo.css` (prefijo `mu-`), que solo se carga en `/Mundo`.
+- **Las 7 Briskas de China** y cómo se ganan: Kung Fu (las 5 pantallas del arcade), Terracota (puzzle de los guerreros), Briskadragón (récord
+  del arcade), Briskapanda (cuentos), Ópera de Pekín (murdokus), Rey Mono (historia) y Emperatriz (el sello final).
+- **Para todos**, invitados incluidos: `/Mundo` está entre las rutas de niños e invitados (`UserExt.Permitido…`).
+- **Tarjeta permanente en la portada de todos** (Javier): `_MundoTarjeta` en Para ti, en la de los niños y arriba en Juegos; lleva «¡nuevo!»
+  hasta que se entra por primera vez.
+- Montaje: `Services/MundoBriska.cs` (catálogo y lo hecho por cada uno en Config `mundo:{id}`, marcas separadas por comas), textos en
+  `Seed/mundo/` (formato: `## `, `> ` nota de Bripulgosa, `---`, `*cursiva*`, `**negrita**`), páginas `/Mundo`, `/Mundo/China` y
+  `/Mundo/Leer/{id}`. Sin migración. Material de fuera, siempre apuntado en `Seed/mundo/CREDITOS.md` y `Seed/mundo/china/CREDITOS.md`.
+- Los destinos siguientes son secretos: en el pasaporte salen como «destino secreto» hasta que Javier los decida.
