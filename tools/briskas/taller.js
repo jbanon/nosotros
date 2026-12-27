@@ -685,6 +685,16 @@ const BRISKAS = {
       ${forma('M118,54 C160,22 282,12 336,38 L334,16 C282,-10 160,-2 118,30 Z', '#dc2626', { sombra: 'M100,36 L350,26 L350,70 L100,70 Z', opSombra: .22, luz: 'M150,22 C200,6 262,4 310,16', anchoLuz: 5, borde: L4 })}
       <circle cx="122" cy="42" r="11" fill="#b91c1c" ${L4}/></g>`,
   },
+  // La Briska del corto «El pasaporte de las mil huellas»: sin disfraz, con su pañuelo rojo y el pasaporte en el regazo
+  viajera: {
+    color: PIEL,
+    detras: sentada(PIEL, {
+      regazo: `${forma('M150,368 L236,360 L244,440 L158,448 Z', '#2f6f5e', { sombra: 'M140,410 L250,410 L250,452 L140,452 Z', opSombra: .25, luz: 'M228,370 L234,430', anchoLuz: 4, borde: L4, dentro: '<circle cx="197" cy="396" r="15" fill="none" stroke="#e9c46a" stroke-width="5"/><path d="M176,424 l44,-4" stroke="#e9c46a" stroke-width="5" stroke-linecap="round"/>' })}`,
+    }) + `
+      ${forma('M124,256 C170,286 250,286 296,256 L302,282 C250,318 170,318 118,282 Z', '#dc2626', { sombra: 'M100,290 L320,290 L320,330 L100,330 Z', opSombra: .2, luz: 'M160,278 C200,290 232,290 264,278', anchoLuz: 5, borde: L4 })}
+      ${forma('M196,300 L236,300 L250,362 L214,344 L190,366 Z', '#b91c1c', { sombra: 'M180,340 L260,340 L260,372 L180,372 Z', opSombra: .22, borde: L4 })}
+      <circle cx="214" cy="302" r="13" fill="#dc2626" ${L4}/>`,
+  },
   terracota: {
     color: `#b9714f`,
     arriba: 46,
