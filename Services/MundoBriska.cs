@@ -37,7 +37,6 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
 
     public static readonly Apartado[] ChinaExtras =
     [
-        new("briskas", "犬", "quǎn · perro", "Las siete Briskas de China", "Siete disfraces que Briska jura que le quedan «naturales»."),
         new("musica", "乐", "yuè · música", "La música del patio", "Guzheng, erhu y flauta de bambú para acompañar el viaje."),
     ];
 

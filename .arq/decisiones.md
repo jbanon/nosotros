@@ -1173,3 +1173,8 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   `Seed/mundo/` (formato: `## `, `> ` nota de Bripulgosa, `---`, `*cursiva*`, `**negrita**`), páginas `/Mundo`, `/Mundo/China` y
   `/Mundo/Leer/{id}`. Sin migración. Material de fuera, siempre apuntado en `Seed/mundo/CREDITOS.md` y `Seed/mundo/china/CREDITOS.md`.
 - Los destinos siguientes son secretos: en el pasaporte salen como «destino secreto» hasta que Javier los decida.
+- **Modo oscuro siempre** (Javier, 2026-12-27): si el móvil está en oscuro, todo lo de Mundo se ve en oscuro, y cuidado. Cada entrega se
+  mira en capturas en claro y en oscuro. La tarjeta de las portadas es de laca roja con colores fijos: se lee igual sobre cualquier tema.
+- La tarjeta va también, en pequeño, al pie de **Gastos** solo para Javi (es su portada).
+- Las Briskas de China están en `Briskas.China` (no salen con el dado), con sala propia en el Salón («Por el mundo · China») y en la portada
+  de China, en silueta hasta ganarlas. Cuentan en el total del Salón. Se dan con `Briskas.Desbloquear` al superar cada prueba.

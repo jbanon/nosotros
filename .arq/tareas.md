@@ -10,7 +10,7 @@
 
 ## Hilos abiertos
 - **Cola Opus/Fable** (Javier, 2026-12-27): Opus → «Nuestro 2026» (31-12) → cómic semanal de Briska (4 viñetas los lunes) → aventura gráfica «Briska y el calcetín perdido» por capítulos. Fable → China (entregas) → corto episodio 1. Cada entrega la revisa el otro (Opus revisa a Fable y viceversa) antes de avisar a Arq.
-- **Briska por el mundo · China** (Nosotros-Fable; plan en `.arq/borradores/briska-por-el-mundo.md`, criterios en decisiones): hecha la entrega 1 (esqueleto, estética, carta y llegada). Siguen: 2 Briskas de China, 3 arcade de 5 pantallas, 4 puzzles, 5 murdokus, 6 cuentos, 7 historia, 8 música. Pendiente que Javier vea la entrega 1 en el móvil (claro y oscuro).
+- **Briska por el mundo · China** (Nosotros-Fable; plan en `.arq/borradores/briska-por-el-mundo.md`, criterios en decisiones): hechas las entregas 1 (esqueleto, estética, carta y llegada) y 2 (las 7 Briskas, aún sin poder ganarse). Siguen: corto animado del episodio 1 (Remotion; guion a validar por Javier), 3 arcade de 5 pantallas, 4 puzzles, 5 murdokus, 6 cuentos, 7 historia, 8 música. Pendiente que Javier vea la entrega 1 en el móvil (claro y oscuro).
 - **Caos familiar**: pantallas 1-4 hechas (la 4 abre a Miranda, la última tiradora). Pendiente: que Javier pruebe el
   pellizco y la rueda en su móvil y ordenador, y las pantallas 3 y 4 (globos) en un móvil real. Más pantallas, cuando
   Javier pase referencias (medidas y rasgos, sin copiar).
@@ -80,6 +80,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-27 · Briska por el mundo, entrega 2: las siete Briskas de China dibujadas con el taller (Kung Fu, Dragón, Terracota, Ópera, Panda, Rey Mono, Emperatriz), sala «Por el mundo · China» en el Salón y galería en la portada de China, en silueta hasta ganarlas; tarjeta pequeña al pie de Gastos para Javi (Fable).
 - 2026-12-27 · Briska por el mundo, entrega 1: `/Mundo` (carta de la Hermandad, mapa, pasaporte), `/Mundo/China` (portada con el maestro Shi, las cinco pruebas cerradas) y el diario de llegada de Bripulgosa; estética china propia en claro y oscuro; tarjeta permanente en Para ti, la portada de los niños y Juegos; abierto a niños e invitados. Sin migración (Fable).
 - 2026-12-27 · Sesión Nosotros-Fable (worktree love-fable, rama fable, puerto 5103) y plan «Briska por el mundo» (Arq).
 - 2026-12-27 · Cacas al cubo, escenario y aspecto nuevos: ascensores pegados (baja/sube), dos apeaderos abajo y uno arriba, calambre en el fondo; siluetas LCD negras, fondo impreso y consola sobria con botones redondos (Opus).

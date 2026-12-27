@@ -121,10 +121,19 @@ body {
 .cerrada .mu-sello { background: transparent; color: color-mix(in srgb, var(--mu-rojo) 78%, var(--mu-tinta)); box-shadow: none; border: 1.5px solid color-mix(in srgb, var(--mu-rojo) 45%, transparent); }
 @media (prefers-color-scheme: dark) { .cerrada .mu-sello, .mu-sello.hueco { color: #f08a7c; } }
 
-.mu-extras { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 28px; }
-.mu-extra { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 12px 13px; background: var(--mu-tarjeta); border: 1px solid var(--mu-linea); border-radius: 14px; }
-.mu-extra b { font-size: 1.16rem; font-weight: 600; line-height: 1.12; margin-top: 6px; }
-.mu-extra > span:not(.mu-sello):not(.mu-pronto) { font-size: .82rem; line-height: 1.3; color: var(--mu-suave); }
+.mu-entrada { margin: -6px 6px 14px; text-align: center; font-size: .9rem; line-height: 1.35; color: var(--mu-suave); }
+.mu-briskas { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mu-briskas li { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 10px 13px; text-align: center; background: var(--mu-tarjeta); border: 1px solid var(--mu-linea); border-radius: 14px; }
+.mu-briskas li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.mu-briska-marco { display: grid; place-items: end center; width: 112px; height: 112px; margin-bottom: 6px; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--mu-oro) 30%, var(--mu-tarjeta)), var(--mu-papel-2) 72%); box-shadow: inset 0 0 0 2px var(--mu-oro), inset 0 0 0 5px var(--mu-tarjeta); }
+.mu-briska-marco img { width: 86%; height: 90%; object-fit: contain; object-position: 50% 100%; filter: brightness(0) opacity(.32); }
+.mu-briskas .mia .mu-briska-marco img { filter: none; }
+.mu-briskas b { font-size: 1.14rem; font-weight: 600; line-height: 1.12; }
+.mu-briskas li > span:last-child { font-size: .8rem; line-height: 1.3; color: var(--mu-suave); }
+@media (prefers-color-scheme: dark) { .mu-briska-marco img { filter: brightness(0) invert(1) opacity(.2); } }
+.mu-enlace { margin: 0 0 26px; text-align: center; font-size: .88rem; }
+.mu-enlace a { font-weight: 800; color: var(--mu-jade-texto); border-bottom: 1px solid currentColor; }
 
 .mu-pie { text-align: center; padding: 4px 18px 8px; color: var(--mu-suave); font-size: .86rem; }
 .mu-pie .mu-nube { width: 58px; height: 27px; color: var(--mu-oro); opacity: .8; }

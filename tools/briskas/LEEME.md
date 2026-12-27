@@ -33,3 +33,9 @@ Para añadir una nueva: una entrada en `BRISKAS` (aquí) y otra en `Services/Bri
 ## BriskaPedorra (2026-12-18)
 `B="pedorra"` con `salida()`, como las demás; usa `nube()` y el hueco `regazo` de `sentada()`. Va en WebP a `Seed/detras/pedorra.webp`
 (nunca a wwwroot: es secreta como «¡Elsa, detrás!»).
+
+## Briskas de China (2026-12-27, «Briska por el mundo»)
+`kungfu`, `terracota`, `dragon`, `panda`, `opera`, `reymono` y `emperatriz`, al final de `BRISKAS`. Ayudas nuevas: `cuentas()` (collares e
+hileras de perlas), `bota()` (calzado de tela con suela) y, en `sentada()`, `colorMuslos` y `colorBrazos` (el panda). Tramas `placas`
+(armadura de terracota) y `lishui` (las olas del bajo de la túnica imperial). Las cintas y diademas que van en la frente llevan un
+`translate(0, 24)`: sin él flotan por encima de la cabeza. Van en WebP a `wwwroot/img/briska/premios/` y en `Briskas.China`.

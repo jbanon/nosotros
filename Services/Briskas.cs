@@ -52,6 +52,20 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new(Pedorra, "BriskaPedorra", "Ella no ha sido. Lo jura con aureola y todo. La nube verde que la sigue a todas partes opina otra cosa.",
             Img: "/Juegos/Detras?handler=Fichero&f=pedorra.webp&v=1", Como: "Se gana llevando la escoba en «¡Elsa, detrás!» y ganando la partida 🧹"),
     ];
+    /// <summary>
+    /// Las de «Briska por el mundo · China» (Javier, 2026-12-27): tampoco salen con el dado; cada una se gana con una de las pruebas del
+    /// maestro Shi (ver MundoBriska). En el Salón tienen su sala, «Por el mundo · China». Dibujadas con tools/briskas/taller.js.
+    /// </summary>
+    public static readonly Briska[] China =
+    [
+        new("kungfu", "Briska Kung Fu", "Postura de la grulla, mirada de tigre y reflejos de croqueta: desaparece antes de que la veas.", Como: "Se gana pasando las cinco pantallas de la prueba de los reflejos"),
+        new("dragon", "Briskadragón", "Baila la danza del dragón de Año Nuevo. La cabeza va por un lado y la cola, por donde le da la gana.", Como: "Se gana con una gran marca en la prueba de los reflejos"),
+        new("terracota", "Briska de Terracota", "La guerrera número 8.001. Es la única que se mueve cuando nadie mira. Sobre todo si huele a merienda.", Como: "Se gana montando el puzzle de los guerreros"),
+        new("opera", "Briska de la Ópera", "Plumas de faisán, mangas de agua y muchísimo drama. Sobre todo si el cuenco está vacío.", Como: "Se gana resolviendo los casos de la prueba del olfato"),
+        new("panda", "Briskapanda", "Come bambú catorce horas al día. Dice que no es una croqueta, pero que cruje.", Como: "Se gana escuchando los cuentos del maestro Shi"),
+        new("reymono", "Briska Rey Mono", "Setenta y dos transformaciones y una nube voltereta. Las usa todas para llegar antes a la cocina.", Como: "Se gana leyendo la historia de China"),
+        new("emperatriz", "Briska Emperatriz", "Se ha sentado en el Trono del Dragón y no hay quien la baje. Ha decretado merienda perpetua.", Como: "Se gana con el sello de China en el pasaporte"),
+    ];
     public const string Pedorra = "pedorra";
     /// <summary>La BriskaPedorra no existe para nadie hasta que Javi abra «¡Elsa, detrás!» (ni para los invitados, nunca).</summary>
     public static bool Visible(Briska b, bool puedeCuescos) => b.Id != Pedorra || puedeCuescos;
@@ -59,7 +73,7 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
     public static string ClavePedorra(int u) => $"briskas:pedorra:{u}";
 
     /// <summary>Cuántas hay en el salón, contándolas todas.</summary>
-    public static int Total => Fundadoras.Length + Todas.Length + Especiales.Length - (Cuescos.AbiertoYa ? 0 : 1);
+    public static int Total => Fundadoras.Length + Todas.Length + Especiales.Length + China.Length - (Cuescos.AbiertoYa ? 0 : 1);
 
     const string FraseNoel = "Reparte regalos en una noche. Las croquetas, en cambio, no han llegado a ninguna casa.";
     static readonly Dictionary<string, (string Nombre, string Frase)> Noel = new()
