@@ -223,6 +223,13 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
     /// (ver <see cref="Briskas.TirarDado"/>).</summary>
     public async Task<object?> Tirar(int u, string juego, string motivo)
     {
+        await turnoDado.WaitAsync();
+        try { return await TirarSinTurno(u, juego, motivo); }
+        finally { turnoDado.Release(); }
+    }
+
+    async Task<object?> TirarSinTurno(int u, string juego, string motivo)
+    {
         var ya = await briskas.Desbloqueadas(u);
         var total = Briskas.Total;
         var d = await DadosDe(u);
@@ -252,7 +259,7 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
     /// <summary>No: ya la ha usado, o ya no caben más Briskas. Jugar: la tendrá en cuanto juegue una partida. Lista: a tirar.</summary>
     public enum DelDia { No, Jugar, Lista }
     const string ClaveDia = "dia";
-    static readonly SemaphoreSlim turnoDia = new(1, 1);
+    static readonly SemaphoreSlim turnoDado = new(1, 1);   // todas las tiradas, de una en una: dos a la vez se pisaban
 
     public async Task<DelDia> TiradaDelDia(int u)
     {
@@ -273,9 +280,9 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
     /// <summary>Gasta la tirada del día. Null si no la tiene. De una en una: un doble toque no tira dos veces.</summary>
     public async Task<object?> TirarDelDia(int u)
     {
-        await turnoDia.WaitAsync();
-        try { return await TiradaDelDia(u) == DelDia.Lista ? await Tirar(u, ClaveDia, "La tirada del día, por haber jugado hoy") : null; }
-        finally { turnoDia.Release(); }
+        await turnoDado.WaitAsync();
+        try { return await TiradaDelDia(u) == DelDia.Lista ? await TirarSinTurno(u, ClaveDia, "La tirada del día, por haber jugado hoy") : null; }
+        finally { turnoDado.Release(); }
     }
 
     /// <summary>Dado para quien gana un duelo (desde los servicios singleton, con su propio scope).</summary>

@@ -77,7 +77,11 @@
             try {
                 const r = await fetch('/Juegos/Records?handler=DelDia', { method: 'POST', headers: { 'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value } });
                 if (!r.ok) throw new Error(r.status);
-                const j = await r.json(); b.remove(); if (j.dado) window.dadoBriska(j.dado);
+                const j = await r.json();
+                if (j.dado) { b.remove(); window.dadoBriska(j.dado); return; }
+                b.classList.remove('activa');   // pasó la medianoche con la página abierta, o ya se tiró en otro móvil
+                b.querySelector('b').textContent = 'Esa tirada ya no está';
+                b.querySelector('small').textContent = 'Caducó a medianoche o ya se tiró. Juega un rato y vuelve: la de hoy te espera.';
             } catch { b.disabled = false; b.querySelector('small').textContent = 'No ha habido suerte con la conexión. Toca otra vez.'; }
         });
         addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
@@ -87,7 +91,7 @@ else if (delDia == Love.Services.Marcas.DelDia.Jugar)
 {
     <p class="jg-dia" id="jg-dia">
         <span class="jg-dia-ico" aria-hidden="true">🎲</span>
-        <span><b>La tirada del día te espera</b><small>Juega una partida a lo que sea, gana o pierde, y vuelve aquí a tirar.</small></span>
+        <span><b>La tirada del día te espera</b><small>Juega un rato a lo que sea, ganes o pierdas, y vuelve aquí a tirar.</small></span>
     </p>
     <script>addEventListener('pageshow', e => { if (e.persisted) location.reload(); });</script>
 }

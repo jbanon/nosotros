@@ -177,6 +177,13 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas, Cuescos cues
     /// <summary>La tirada del día (la tarjeta de Juegos).</summary>
     public async Task<IActionResult> OnPostDelDia() => new JsonResult(new { dado = await marcas.TirarDelDia(Yo) });
 
+    /// <summary>Ha jugado un rato a algo (lo avisa dado.js, gane o pierda): cuenta el día y enciende la tirada del día.</summary>
+    public async Task<IActionResult> OnPostJugado()
+    {
+        await marcas.Actividad(Yo, pieza: false);
+        return new JsonResult(new { ok = true });
+    }
+
     public async Task<IActionResult> OnPostImportar([FromBody] JsonObject m)
     {
         if (m == null) return BadRequest();

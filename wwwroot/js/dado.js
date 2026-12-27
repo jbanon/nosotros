@@ -228,6 +228,26 @@
     }));
   };
 
+  // La tirada del día: «juega a lo que sea, gana o pierde». Muchos juegos no avisan al perder, así que se mira aquí:
+  // en la página de un juego, ocho toques o seguir ahí veinte segundos después del primero ya es haber jugado.
+  (() => {
+    const ruta = location.pathname.toLowerCase();
+    if (!/^\/(juegos\/(?!(records|salon|resumen|frases|regalo)\b)[a-z]|mundo\/croquetas|adviento\/dia\/)/.test(ruta)) return;
+    let toques = 0, reloj = 0, avisado = false;
+    const avisa = () => {
+      if (avisado || !token()) return;
+      avisado = true;
+      fetch('/Juegos/Records?handler=Jugado', { method: 'POST', keepalive: true, headers: { 'RequestVerificationToken': token() } })
+        .then(r => { if (!r.ok) avisado = false; }, () => { avisado = false; });
+    };
+    const toque = () => {
+      if (++toques >= 8) avisa();
+      reloj ||= setTimeout(() => { reloj = 0; if (document.visibilityState === 'visible') avisa(); }, 20000);
+    };
+    addEventListener('pointerdown', toque, true);
+    addEventListener('keydown', toque, true);
+  })();
+
   window.dadoBriska = d => { if (!d) return Promise.resolve(); cola = cola.then(() => mostrar(d)); return cola; };
 
   window.marcaJuego = async (juego, valor, exito, espera = 1200) => {
