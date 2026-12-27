@@ -452,4 +452,6 @@ body.cq-jugando { overflow: hidden; }
 #mkc-fin .pc-briska { margin-bottom: 12px; }
 #mkc-fin .pc-boton { text-align: center; text-decoration: none; box-sizing: border-box; color: var(--mu-sobre-rojo); }
 .mkc .mgrid tr:first-child th { font-size: .6rem; letter-spacing: -.01em; padding: 0 0 2px; text-overflow: clip; }
+@media (max-width: 359px) { .mkc .mgrid tr:first-child th { font-size: .5rem; letter-spacing: -.03em; overflow: visible; } }
 .mkc-hecho { margin: 0 0 10px; text-align: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.2rem; }
+.cu-nueva { margin: 4px 0 16px; }

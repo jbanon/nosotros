@@ -369,7 +369,7 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         return jugadas;
     }
 
-    /// <summary>Murdokus resueltos por cada uno en Juegos (casos de la casa y del calendario): Config «murdoku:{usuario}:…» con Resuelta.</summary>
+    /// <summary>Murdokus resueltos por cada uno (casos de la casa, del calendario y los de Mundo): Config «murdoku:{usuario}:…» con Resuelta.</summary>
     public async Task<Dictionary<int, int>> Murdokus()
     {
         var r = new Dictionary<int, int>();

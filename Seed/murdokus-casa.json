@@ -1999,7 +1999,7 @@
         "Briska",
         "la compañía de la ópera"
       ],
-      "caso": "Ópera de Pekín, noche de estreno. El General sale a escena con la cara pintada de rojo, la lanza, las cuatro banderas a la espalda… y sin barba. La barba postiza, negra y hasta la cintura, ha desaparecido. Cuatro personajes anduvieron sueltos por el teatro, cada uno en un sitio y en un momento distinto de la función. La barba apareció al final, entre los músicos: quien estuvo con ellos, se la llevó.",
+      "caso": "Ópera de Pekín, noche de estreno. Cae el telón, el público aplaude, y el General sale a saludar con la cara pintada de rojo, la lanza, las cuatro banderas a la espalda… y sin barba. La barba postiza, negra y hasta la cintura, se la había quitado un momento al acabar, y ha desaparecido. Cuatro personajes anduvieron sueltos por el teatro, cada uno en un sitio y en un momento distinto de la función. La barba apareció al final, entre los músicos: quien estuvo con ellos, se la llevó.",
       "categorias": [
         {
           "nombre": "¿Quién?",
@@ -2054,7 +2054,7 @@
         "De la Dama se sabe una de estas dos cosas, pero no las dos: o estuvo entre bambalinas, o se movió en el descanso.",
         "El Bufón no se escapó en el primer acto: el primer acto es suyo, con la nariz pintada de blanco y todo.",
         "Del Bufón, lo mismo que de la Dama: o estuvo con los músicos, o se movió en el descanso. Las dos cosas, no.",
-        "El Rey Mono no se movió hasta el descanso. Antes estaba ocupado: tiene setenta y dos transformaciones que repasar."
+        "El Rey Mono no se movió antes del descanso: tenía setenta y dos transformaciones que repasar."
       ],
       "remate": "La barba apareció cuando el público aplaudía, colgada de un tambor, tan campante. ¿Quién estuvo con los músicos?",
       "solucion": [
@@ -2062,7 +2062,7 @@
         2,
         3
       ],
-      "explicacion": "En el primer acto no se movió el General, ni el Bufón, ni el Rey Mono: fue la Dama. Como no fue en el descanso, la Dama estuvo entre bambalinas. Al Rey Mono, que no pisó el camerino ni a los músicos, le queda el tejado; y como en los aplausos no había nadie allí arriba, subió en el descanso. El Bufón, entonces, no se movió en el descanso, así que estuvo con los músicos; y el General, que solo podía antes del gong o en el descanso, fue antes del gong y al camerino, a buscar una barba que ya no estaba. Al Bufón le quedan los aplausos. Culpable: el Bufón, que llevaba veinte años haciendo reír con la nariz blanca y quería saber, una sola noche, qué se siente con barba de general. Se la probó detrás del tambor grande. Dice que pica."
+      "explicacion": "En el primer acto no se movió el General, ni el Bufón, ni el Rey Mono: fue la Dama. Como no fue en el descanso, la Dama estuvo entre bambalinas. Al Rey Mono, que no pisó el camerino ni a los músicos, le queda el tejado; y como en los aplausos no había nadie allí arriba, subió en el descanso. El Bufón, entonces, no se movió en el descanso, así que estuvo con los músicos; y el General, que solo podía antes del gong o en el descanso, fue antes del gong y al camerino, a repasarse la pintura. Al Bufón le quedan los aplausos. Culpable: el Bufón, que llevaba veinte años haciendo reír con la nariz blanca y quería saber, una sola noche, qué se siente con barba de general. Se la probó detrás del tambor grande. Dice que pica."
     },
     {
       "id": "te-caravana",

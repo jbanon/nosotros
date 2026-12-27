@@ -277,7 +277,7 @@ CASOS = {
         lambda ab, ac, bc: (ab[1] == 1) != (ac[1] == 2),   # la Dama: o bambalinas o descanso, no las dos
         lambda ab, ac, bc: ac[2] != 1,               # el Bufón no en el primer acto
         lambda ab, ac, bc: (ab[2] == 2) != (ac[2] == 2),   # el Bufón: o músicos o descanso, no las dos
-        lambda ab, ac, bc: ac[3] in (2, 3),          # el Rey Mono no se movió hasta el descanso
+        lambda ab, ac, bc: ac[3] in (2, 3),          # el Rey Mono no se movió antes del descanso
     ],
     # Hu0 An1 monje2 camello3 · Dunhuang0 Turfán1 Kashgar2 Samarcanda3 · seda0 porcelana1 papel2 té3
     "te-caravana": [
