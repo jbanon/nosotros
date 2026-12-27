@@ -85,3 +85,8 @@ kill $(ss -ltnp | grep ":$P " | grep -o 'pid=[0-9]*' | cut -d= -f2) 2>/dev/null
 - Piezas comunes: `Reloj` (hora de Madrid), `ConfigService` (clave-valor en la tabla Config), `Marcas` (récords y dado
   diario), `Briskas` (Salón de la BriskaFama), `AgenteService` (`claude -p` en segundo plano), `Ninas` (los niños),
   `js/dado.js`, `css/app.css`.
+
+## Revisión cruzada (Javier, 2026-12-27)
+Opus y Fable se revisan entre ellos: al terminar una entrega, mandad el commit al otro (`SendMessage`) para una revisión de
+código y de aspecto (capturas claro/oscuro). Quien revisa contesta con fallos concretos o «OK»; los arreglos los hace el autor.
+Solo después se avisa a Nosotros-Arq. Revisar no bloquea vuestra propia cola: hacedlo al acabar el paso en el que estéis.

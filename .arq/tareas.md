@@ -9,6 +9,7 @@
   decisiones → Comida); una skill propia de Alexa queda como opción si la piden.
 
 ## Hilos abiertos
+- **Cola Opus/Fable** (Javier, 2026-12-27): Opus → «Nuestro 2026» (31-12) → cómic semanal de Briska (4 viñetas los lunes) → aventura gráfica «Briska y el calcetín perdido» por capítulos. Fable → China (entregas) → corto episodio 1. Cada entrega la revisa el otro (Opus revisa a Fable y viceversa) antes de avisar a Arq.
 - **Briska por el mundo · China** (Nosotros-Fable; plan en `.arq/borradores/briska-por-el-mundo.md`, criterios en decisiones): hecha la entrega 1 (esqueleto, estética, carta y llegada). Siguen: 2 Briskas de China, 3 arcade de 5 pantallas, 4 puzzles, 5 murdokus, 6 cuentos, 7 historia, 8 música. Pendiente que Javier vea la entrega 1 en el móvil (claro y oscuro).
 - **Caos familiar**: pantallas 1-4 hechas (la 4 abre a Miranda, la última tiradora). Pendiente: que Javier pruebe el
   pellizco y la rueda en su móvil y ordenador, y las pantallas 3 y 4 (globos) en un móvil real. Más pantallas, cuando
