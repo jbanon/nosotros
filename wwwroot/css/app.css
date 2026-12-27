@@ -1986,7 +1986,7 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 
 /* Dado de la BriskaFama fuera de la aventura (js/dado.js) */
 .dado-capa { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 16px; background: rgba(10,8,30,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: dado-aparece .3s; }
-.dado-caja { width: min(360px, 100%); text-align: center; color: #fff; padding: 22px 18px 18px; border-radius: 26px; background: radial-gradient(120% 90% at 50% 0%, #7c3aed 0%, #4c1d95 55%, #1e1b4b 100%); border: 2px solid rgba(253,224,71,.6); box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 40px rgba(124,58,237,.5); }
+.dado-caja { width: min(360px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; text-align: center; color: #fff; padding: 22px 18px 18px; border-radius: 26px; background: radial-gradient(120% 90% at 50% 0%, #7c3aed 0%, #4c1d95 55%, #1e1b4b 100%); border: 2px solid rgba(253,224,71,.6); box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 40px rgba(124,58,237,.5); }
 .dado-caja .gl-titulo { font-size: 1.25rem; font-weight: 900; margin: 0 0 4px; }
 .dado-caja p { margin: 6px 0; }
 .dado-motivo { font-size: .85rem; opacity: .85; }

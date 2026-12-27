@@ -118,7 +118,7 @@ else if (ResumenAnual.Puede(User) && Reloj.Hoy > ResumenAnual.PortadaHasta)
     <a class="jg-regalo" href="/Juegos/Regalo">
         <span class="jg-regalo-ico" aria-hidden="true">🎁</span>
         <span><b>@(User.EsAdmin() ? "El regalo de Raquel" : "Tienes un regalo 💝")</b>
-        <small>@(User.EsAdmin() ? "Vista previa: 5 tiradas extra (3 seises)" : rgT == null ? "5 tiradas extra del dado, solo para ti" : $"Te quedan {rgN - rgT.Usadas} tiradas extra")</small></span>
+        <small>@(User.EsAdmin() ? "Vista previa: 5 tiradas extra (3 con premio)" : rgT == null ? "5 tiradas extra del dado, solo para ti" : $"Te quedan {rgN - rgT.Usadas} tiradas extra")</small></span>
     </a>
 }
 @if (await Cuescos.Puede(User))

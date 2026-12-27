@@ -47,13 +47,15 @@
   const espera = ms => new Promise(r => setTimeout(r, ms));
   // La tirada: las caras van pasando mientras el dado gira, cada vez más despacio, hasta la que decidió el servidor
   async function rodar(el, cara) {
-    const orden = ['briska', 'caca', 'croqueta', 'briska', 'calcetin', 'caca'], vueltas = 18, ini = Math.floor(Math.random() * 6);
+    const orden = ['briska', 'caca', 'croqueta', 'briska', 'calcetin', 'caca'], vueltas = 18;
+    let ini; // la penúltima cara no puede ser ya la final: parecería que el dado se para un paso antes
+    do ini = Math.floor(Math.random() * 6); while (orden[(ini + vueltas - 1) % 6] === cara);
     for (let n = 1; n < vueltas; n++) {
       el.innerHTML = DIBUJOS[orden[(ini + n) % 6]];
       el.style.transform = `rotate(${(n % 2 ? 1 : -1) * (8 + Math.random() * 22)}deg) scale(${n % 2 ? .9 : 1.05})`;
       await espera(60 + n * n * 1.1);
     }
-    el.innerHTML = DIBUJOS[cara]; el.style.transform = 'scale(1.15)';
+    el.innerHTML = DIBUJOS[cara]; el.style.transform = '';
   }
   window.dadoCaras = { svg: c => DIBUJOS[c] || '', rodar, frase: c => azar(FRASES[c] || ['El dado se lo está pensando…']) };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -116,9 +118,10 @@
           <div class="dado-log" id="dado-log"></div>
           <button type="button" class="btn adv-btn primario ancho" id="dado-tirar">¡Tirar el dado!</button>`;
         const log = caja.querySelector('#dado-log');
-        const linea = (t, cls = '') => { log.insertAdjacentHTML('beforeend', `<p class="${cls}">${t}</p>`); return log.lastElementChild; };
+        const linea = (t, cls = '') => { log.insertAdjacentHTML('beforeend', `<p class="${cls}">${t}</p>`); log.lastElementChild.scrollIntoView({ block: 'nearest' }); return log.lastElementChild; };
         caja.querySelector('#dado-tirar').addEventListener('click', e => {
           e.currentTarget.remove();
+          caja.querySelector('.dado-retos')?.remove();   // hace sitio al suspense en móviles bajos
           rodar(caja.querySelector('.dado-cara'), d.cara).then(() => setTimeout(pruebas, 1100));   // que se vea la cara en la que cae
         });
         // Tras salir Briska, las pruebas de la escalera, una a una y con suspense
@@ -134,6 +137,7 @@
               await espera(900);
               l.className = p.ok ? 'dado-bien' : 'dado-mal';
               l.textContent = azar(p.ok ? t.bien : t.mal);
+              l.scrollIntoView({ block: 'nearest' });
               await espera(p.ok ? 1300 : 2400);
               if (!p.ok) break;
             }
