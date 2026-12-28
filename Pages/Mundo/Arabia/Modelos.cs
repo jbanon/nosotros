@@ -10,3 +10,15 @@ public class IndexModel(MundoBriska mundo, Briskas briskas, Marcas marcas, IWebH
 {
     public override MundoBriska.Pais Pais => MundoBriska.Arabia;
 }
+
+[SoloAbierto("arabia")]
+public class TourModel(IWebHostEnvironment env) : Mundo.TourModel(env)
+{
+    public override MundoBriska.Pais Pais => MundoBriska.Arabia;
+}
+
+[SoloAbierto("arabia")]
+public class PuzzlesModel(PuzzlesMundo puzzles, Briskas briskas, Marcas marcas) : Mundo.PuzzlesModel(puzzles, briskas, marcas)
+{
+    public override MundoBriska.Pais Pais => MundoBriska.Arabia;
+}

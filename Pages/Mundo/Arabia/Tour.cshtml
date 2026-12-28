@@ -1,0 +1,36 @@
+@page
+@model Love.Pages.Mundo.Arabia.TourModel
+@{
+    ViewData["Title"] = "Un paseo por Arabia";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosArabia" />
+<div class="mu mu-china mu-arabia tr">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Arabia" aria-label="Volver a Arabia">‹</a>
+        <span class="mu-sello" lang="ar" dir="rtl" title="safar · viaje">سفر</span>
+        <div>
+            <p class="cq-ante">Arabia · De las dunas al mar</p>
+            <h1>Un paseo por Arabia</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-yamila" aria-hidden="true"><use href="#mu-yamila" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">La maestra Yamila <span>guía oficial · va al paso, y el paso lo pone ella</span></p>
+            <p>«Antes de las pruebas, el país. Son @Model.Laminas.Count paradas, de las dunas al mar. Se va andando y sin hablar mucho. La arena no se acaba, así que no hace falta correr para verla toda.»</p>
+            <p class="mu-acota">Unos cinco minutos, al paso de la maestra. Briska ha preguntado si se puede ir más deprisa. La maestra ha masticado. Eso era un no.</p>
+        </div>
+    </section>
+
+    <partial name="_TourLaminas" model="Model" />
+
+    <footer class="tr-fin">
+        <p>«Hasta aquí. Ya has visto la arena y el mar. Lo de en medio son las pruebas.»</p>
+        <a class="mu-boton" href="/Mundo/Arabia">Volver a Arabia</a>
+    </footer>
+</div>

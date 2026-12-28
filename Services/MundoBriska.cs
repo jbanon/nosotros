@@ -164,14 +164,14 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Pruebas =
         [
             new("arcade", "لعب", "laʿib · juego", "La prueba de los reflejos", "Alfombra voladora: el dedo apoyado sube, al soltarlo baja. Entre torres, faroles y halcones.", "/Juegos/Alfombra", "Reflejos", "genio"),
-            new("puzzles", "صورة", "ṣūra · imagen", "La prueba de la paciencia", "Una ciudad tallada en la roca, un barco de vela y una lámina de hace ochocientos años.", "/Mundo/Arabia/Puzzles", "Paciencia", "mercader") { Pronto = true },
+            new("puzzles", "صورة", "ṣūra · imagen", "La prueba de la paciencia", "Una ciudad tallada en la roca, dos barcos de vela y un astrolabio de hace ochocientos años.", "/Mundo/Arabia/Puzzles", "Paciencia", "mercader"),
             new("murdokus", "لغز", "lughz · enigma", "La prueba del olfato", "Alguien ha frotado la lámpara del zoco. Y en la caravana falta un dátil.", "/Mundo/Arabia/Murdokus", "Olfato", "halconera") { Pronto = true },
             new("cuentos", "حكاية", "ḥikāya · cuento", "La prueba del oído", "Un marino con muy mala suerte y muy buena memoria, y un pescador que sacó del mar lo que no esperaba.", "/Mundo/Arabia/Cuentos", "Oído", "simbad") { Pronto = true },
             new("historia", "ذاكرة", "dhākira · memoria", "La prueba de la memoria", "La casa donde se guardaba todo lo que se sabía, y quién les puso nombre a las estrellas.", "/Mundo/Arabia/Historia", "Memoria", "astronoma") { Pronto = true },
         ],
         Extras =
         [
-            new("tour", "سفر", "safar · viaje", "Un paseo por Arabia", "De las dunas al mar, al paso de la maestra Yamila. Sin prisa ninguna.", null),
+            new("tour", "سفر", "safar · viaje", "Un paseo por Arabia", "De las dunas al mar, al paso de la maestra Yamila. Sin prisa ninguna.", "/Mundo/Arabia/Tour"),
         ],
     };
 
