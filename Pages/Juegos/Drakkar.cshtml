@@ -6,6 +6,7 @@
     const int Prueba = Love.Services.DrakkarNoruega.OlaPrueba;
 }
 @section Head {
+    <link rel="stylesheet" href="/css/mimo.css" asp-append-version="true" />
     <link rel="stylesheet" href="/css/drakkar.css" asp-append-version="true" />
 }
 <div class="dr" id="dr" data-mejor="@f.O" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
@@ -49,6 +50,7 @@
 </div>
 @Html.AntiForgeryToken()
 @section Scripts {
+    <script src="/js/mundo/mimo.js" asp-append-version="true"></script>
     <script src="/js/mundo/drakkar-motor.js" asp-append-version="true"></script>
     <script src="/js/mundo/drakkar.js" asp-append-version="true"></script>
 }

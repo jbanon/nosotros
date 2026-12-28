@@ -14,6 +14,20 @@
 
   let st = null, losas = [], seg = 0, empezada = false, limpia = true, delDia = false, marcando = false;
 
+  const K = window.Mimo;
+  const guia = K.guia(mesa, 'pi-guia', [['pisa', 'Toca la losa que brilla.'], ['marca', 'Ahí hay trampa: deja el dedo quieto y clava un banderín.'], ['num', 'Cada número cuenta las trampas que tiene pegadas. Ya sabes más que yo.', 4500]], 'egipto');
+  let charlaT = 0;
+  const comenta = (frases, animo, siempre) => { if (guia.activa || (!siempre && Date.now() - charlaT < 12000)) return; charlaT = Date.now(); K.globo(mesa, 'egipto', K.uno(frases), 2600, animo); };
+  /** Enciende la losa del paso de la guía: una segura para pisar o una trampa para marcar. */
+  function ilumina() {
+    losas.forEach(b => b.classList.remove('guia'));
+    if (!guia.activa || st.estado !== 'jugando') return;
+    // en la guía se señala sin más: una losa junto a lo abierto, segura para pisar; o una trampa que ya se puede deducir
+    const orilla = j => !st.abierta[j] && !st.marca[j] && M.vecinas(st, j).some(v => st.abierta[v]);
+    const i = guia.actual === 'pisa' ? [...st.abierta.keys()].find(j => orilla(j) && !st.trampa[j]) : guia.actual === 'marca' ? M.deduce({ ...st, sabida: st.marca }).trampas.find(j => !st.marca[j]) : undefined;
+    if (i !== undefined) losas[i].classList.add('guia');
+  }
+
   // ---------- sonido ----------
   let AC = null, mudo = lee('pi-mudo') === true;
   function audio() { try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch { AC = null; } }
@@ -54,6 +68,7 @@
     nuevas.forEach(i => losas[i].classList.add('sale'));
     $('pi-quedan').textContent = st.total - M.marcas(st);
     $('pi-pista').disabled = fin;
+    ilumina();
   }
   const hora = () => $('pi-tiempo').textContent = mmss(seg);
 
@@ -62,7 +77,8 @@
   function empezar(semilla, nivel, dia = false) {
     st = M.crear(semilla, nivel); seg = 0; empezada = false; limpia = true; delDia = dia;
     cierra(); apaga(); hora(); monta(); salva();
-    di('El claro ya está despejado. Los números dicen cuántas trampas hay alrededor.', 3500);
+    K.callaGlobo(mesa);
+    if (guia.activa) { guia.empieza(); ilumina(); } else di('El claro ya está despejado. Los números dicen cuántas trampas hay alrededor.', 3500);
   }
   function recupera(g) {
     st = M.crear(g.semilla, g.nivel);
@@ -73,19 +89,29 @@
   }
   function marca(i) {
     if (!M.marca(st, i)) return;
-    empezada = true; apaga(); SON.marca(); navigator.vibrate?.(25); pinta(); salva();
+    empezada = true; apaga(); SON.marca(); navigator.vibrate?.(25); guia.paso('marca'); pinta(); salva();
+    if (st.marca[i]) { losas[i].classList.add('clava'); if (Math.random() < .25) comenta(['Banderín. Yo habría puesto un pis, pero vale.', 'Marcado. Ni la momia lo pisa.', 'Muy profesional. ¿Me das un premio?']); }
+    setTimeout(ilumina, 700);
   }
   function pisa(i) {
     const r = M.abre(st, i);
     if (!r.abiertas.length && r.trampa < 0) return;
-    empezada = true; apaga(); pinta(r.abiertas); salva();
-    if (st.estado === 'caida') { SON.trampa(); navigator.vibrate?.(120); limpia = false; salva(); setTimeout(caida, 700); }
+    empezada = true; apaga(); guia.paso('pisa'); pinta(r.abiertas); salva(); setTimeout(ilumina, 700); navigator.vibrate?.(8);
+    if (st.estado === 'caida') { SON.trampa(); navigator.vibrate?.([120, 60, 120]); mesa.classList.remove('mm-tiembla'); void mesa.offsetWidth; mesa.classList.add('mm-tiembla'); limpia = false; salva(); setTimeout(caida, 700); }
     else if (st.estado === 'ganada') gana();
-    else r.abiertas.length > 4 ? SON.muchas() : SON.pisa();
+    else if (r.abiertas.length > 4) { SON.muchas(); comenta(['Huelo... momia. O un bocadillo de hace cuatro mil años.', '¡Menudo claro! Aquí cabe mi cama.', 'He despejado yo. Con la mirada.', 'Si encuentras un hueso, es mío. Aunque sea de faraón.'], 'feliz'); }
+    else SON.pisa();
   }
+  const SUSTOS = [
+    ['Una serpiente', 'Briska ha pisado donde no era. La serpiente está más sorprendida que ella.'],
+    ['Escarabajos', 'Miles. Briska asegura que solo se ha comido dos.'],
+    ['Un foso de arena', 'Ha caído de culo, que es como caen los profesionales.'],
+    ['La momia', 'Estaba durmiendo la siesta. Se ha levantado de muy mal humor y sin vendas en condiciones.'],
+  ];
   function caida() {
     if (st.estado !== 'caida') return;
-    muestra(`<p class="pi-sobre">¡Trampa!</p><h2>Una serpiente</h2><p>Briska ha pisado donde no era. La serpiente está más sorprendida que ella.</p>
+    const [que, frase] = K.uno(SUSTOS);
+    muestra(`<p class="pi-sobre">¡Trampa!</p><h2>${que}</h2>${K.escena('egipto', 'mareo', frase)}
       <button type="button" class="pi-boton" data-va="levanta">Salir y seguir (sin récord)</button>
       <button type="button" class="pi-enlace" data-va="repite">Repetir esta cámara desde el principio</button>
       <button type="button" class="pi-enlace" data-va="menu">Elegir otra cámara</button>`);
@@ -143,7 +169,9 @@
     SON.gana(); salva(); pinta();
     const t = Math.max(1, Math.round(seg)), L = M.NIVELES[st.nivel], partida = st;
     if (delDia && st.semilla === HOY) { const h = hechos(); h[st.nivel] = Math.min(t, h[st.nivel] || t); guarda(HECHOS, h); }
-    const cab = `<p class="pi-sobre">${L.nombre}</p><h2>¡Tesoro a la vista!</h2><p class="pi-cifra"><b>${mmss(t)}</b></p>`;
+    guia.quita(); K.callaGlobo(mesa); navigator.vibrate?.([30, 40, 30, 40, 80]); K.confeti(document.getElementById('pi'), 60, ['#ffd65c', '#e2a020', '#2c9c92', '#c2417a']);
+    const frase = K.uno(['El faraón dice que puedes quedarte una moneda. Briska ya se ha comido dos.', 'Ni un rasguño. La momia está indignada.', 'Briska posa para el jeroglífico de la temporada.', 'Tesoro encontrado: oro, joyas y una pelota de tenis.']);
+    const cab = `<p class="pi-sobre">${L.nombre}</p><h2>¡Tesoro a la vista!</h2>${K.escena('egipto', 'feliz', frase)}<p class="pi-cifra"><b>${mmss(t)}</b></p>`;
     const botones = `<button type="button" class="pi-boton" data-va="menu">Otra cámara</button>`;
     const nota = txt => muestra(cab + `<p>${txt}</p>` + botones);
     await new Promise(ok => setTimeout(ok, 900));

@@ -1,0 +1,86 @@
+// El «mimo» común de los juegos de las paradas: la guía de la primera partida (frases cortas que avanzan cuando haces el
+// gesto), la cara de Briska disfrazada según el país (dibujo propio), sus comentarios a media partida, el confeti y el
+// marcador que sube solo al final. Cada juego le dice en qué caja pintar.
+(function (raiz) {
+  // ---------- Briska: cabeza de labrador negro, con el disfraz de cada sitio ----------
+  const TRAJES = {
+    arabia: '<path d="M22 33Q24 8 50 8t28 25Q64 24 50 24T22 33z" fill="#f4efe2" stroke="#2a1420" stroke-width="2.5"/><path d="M27 26q23-12 46 0M33 17q18-6 34 2" fill="none" stroke="#c2417a" stroke-width="2.5"/><circle cx="50" cy="22" r="4.5" fill="#2c9c92" stroke="#2a1420" stroke-width="2"/>',
+    egipto: '<path d="M22 34q28-14 56-6M24 24q24-6 50 2M31 66q20 8 40-3M36 16q16-4 30 3" fill="none" stroke="#eee3c4" stroke-width="7" stroke-linecap="round"/><path d="M76 66q9 8 6 20" fill="none" stroke="#eee3c4" stroke-width="6" stroke-linecap="round"/>',
+    rusia: '<path d="M24 30Q24 6 50 6t26 24z" fill="#8a5a3a" stroke="#2a1420" stroke-width="2.5"/><rect x="20" y="25" width="60" height="12" rx="6" fill="#d9c3a0" stroke="#2a1420" stroke-width="2.5"/><path d="M20 34q-8 6-6 24 8 2 10-6z M80 34q8 6 6 24-8 2-10-6z" fill="#8a5a3a" stroke="#2a1420" stroke-width="2.5"/>',
+    noruega: '<path d="M25 31Q25 10 50 10t25 21z" fill="#b9c4cc" stroke="#2a1420" stroke-width="2.5"/><rect x="23" y="27" width="54" height="7" rx="3" fill="#8a6a3a" stroke="#2a1420" stroke-width="2"/><path d="M27 22Q8 20 10 2q4 12 20 11z M73 22q19-2 17-20-4 12-20 11z" fill="#f4e6c4" stroke="#2a1420" stroke-width="2.5"/>',
+  };
+  const OJOS = {
+    feliz: '<path d="M32 46q6-8 12 0M56 46q6-8 12 0" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>',
+    normal: '<g fill="#fff"><circle cx="38" cy="45" r="6.5"/><circle cx="62" cy="45" r="6.5"/></g><g fill="#5a3416"><circle cx="39" cy="46" r="4"/><circle cx="61" cy="46" r="4"/></g><g fill="#fff"><circle cx="40.5" cy="44" r="1.4"/><circle cx="62.5" cy="44" r="1.4"/></g>',
+    mareo: '<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M33 41l10 10M43 41l-10 10M57 41l10 10M67 41l-10 10"/></g>',
+    dormida: '<path d="M32 46q6 6 12 0M56 46q6 6 12 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+  };
+  function cara(traje, animo = 'normal') {
+    return '<svg class="mm-cara mm-' + animo + '" viewBox="0 0 100 100" aria-hidden="true">'
+      + '<path d="M24 34Q4 36 8 62q3 14 18 6z M76 34q20 2 16 28-3 14-18 6z" fill="#17151a" stroke="#000" stroke-width="2"/>'
+      + '<path d="M22 46Q22 20 50 20t28 26q0 16-8 24-4 20-20 20t-20-20q-8-8-8-24z" fill="#2b272e" stroke="#000" stroke-width="2"/>'
+      + '<ellipse cx="50" cy="70" rx="17" ry="14" fill="#3a353e"/><ellipse cx="50" cy="63" rx="8" ry="5.5" fill="#0b0a0d"/>'
+      + (animo === 'feliz' || animo === 'mareo' ? '<path d="M44 75q6 4 12 0-1 12-6 12t-6-12z" fill="#e86a7a" stroke="#000" stroke-width="1.5"/>' : '<path d="M42 76q8 6 16 0" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>')
+      + OJOS[animo] + (TRAJES[traje] || '') + '</svg>';
+  }
+  const uno = lista => lista[Math.floor(Math.random() * lista.length)];
+
+  // ---------- Briska comenta a media partida ----------
+  let globoT = 0;
+  function globo(caja, traje, texto, ms = 2200, animo = 'normal') {
+    let g = caja.querySelector(':scope > .mm-globo');
+    if (!g) { g = document.createElement('div'); g.className = 'mm-globo'; g.setAttribute('role', 'status'); caja.appendChild(g); }
+    g.innerHTML = cara(traje, animo) + '<p></p>'; g.lastChild.textContent = texto;
+    g.hidden = false; g.classList.remove('sale'); void g.offsetWidth; g.classList.add('sale');
+    clearTimeout(globoT); globoT = setTimeout(() => g.hidden = true, ms);
+  }
+  const callaGlobo = caja => { clearTimeout(globoT); const g = caja.querySelector(':scope > .mm-globo'); if (g) g.hidden = true; };
+
+  // ---------- la primera partida, guiada ----------
+  /** `pasos`: [[id, texto]]. `paso(id)` avanza si ese es el que toca. Solo la primera vez (se apunta en el móvil). */
+  function guia(caja, clave, pasos, traje) {
+    let i = 0, el = null, ocupada = false;
+    try { if (localStorage.getItem(clave)) i = pasos.length; } catch { }
+    function pinta() {
+      if (i >= pasos.length) return quita();
+      if (!el) { el = document.createElement('div'); el.className = 'mm-guia'; el.setAttribute('role', 'status'); caja.appendChild(el); }
+      if (pasos[i][2]) { const id = pasos[i][0]; setTimeout(() => api.paso(id), pasos[i][2]); }
+      el.innerHTML = cara(traje, 'feliz') + '<p></p>'; el.children[1].textContent = pasos[i][1];
+      el.classList.remove('sale'); void el.offsetWidth; el.classList.add('sale');
+    }
+    function quita() { el?.remove(); el = null; }
+    function fin() { try { localStorage.setItem(clave, '1'); } catch { } }
+    const api = {
+      empieza() { ocupada = false; if (i < pasos.length) pinta(); },
+      get actual() { return pasos[i]?.[0] ?? null; },
+      get activa() { return i < pasos.length; },
+      paso(id) {
+        if (ocupada || pasos[i]?.[0] !== id) return false;
+        ocupada = true; el?.classList.add('bien');
+        setTimeout(() => { ocupada = false; if (++i >= pasos.length) { fin(); quita(); } else { el?.classList.remove('bien'); pinta(); } }, 650);
+        return true;
+      },
+      quita,
+    };
+    return api;
+  }
+
+  // ---------- fiesta ----------
+  function confeti(caja, n = 36, colores = ['#ffd65c', '#ff7a59', '#5fd6b0', '#7fb4ff', '#f27ac0']) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const capa = document.createElement('div'); capa.className = 'mm-confeti'; capa.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < n; i++) { const s = document.createElement('i'); s.style.cssText = `left:${Math.random() * 100}%;background:${colores[i % colores.length]};animation-delay:${Math.random() * .5}s;animation-duration:${1.4 + Math.random()}s;--x:${(Math.random() - .5) * 90}px;--g:${(Math.random() - .5) * 900}deg`; capa.appendChild(s); }
+    caja.appendChild(capa); setTimeout(() => capa.remove(), 3000);
+  }
+  /** La cifra grande sube sola. */
+  function cuenta(el, hasta, ms = 700) {
+    if (!el) return;
+    const t0 = performance.now();
+    const va = t => { const q = Math.min(1, (t - t0) / ms); el.textContent = Math.round(hasta * (1 - (1 - q) ** 3)); if (q < 1) requestAnimationFrame(va); };
+    requestAnimationFrame(va);
+  }
+  /** La escena del cartel final: Briska y lo que dice. */
+  const escena = (traje, animo, frase) => `<div class="mm-fin">${cara(traje, animo)}<p>${frase}</p></div>`;
+
+  raiz.Mimo = { cara, uno, globo, callaGlobo, guia, confeti, cuenta, escena };
+})(window);

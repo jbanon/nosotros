@@ -40,3 +40,6 @@
 .dr-hacha { flex: none; width: 100%; max-width: 460px; margin: 0 auto; height: 62px; border-radius: 18px; border: 1px solid rgba(253, 240, 216, .4); background: #1f7aa3; color: #fff; font: 800 1.15rem 'Nunito', system-ui, sans-serif; cursor: pointer; }
 .dr-hacha:active { background: #14557a; }
 html.dr-jugando { overflow: hidden; }
+.dr-hacha.pide { animation: dr-pide .7s ease-in-out infinite alternate; }
+@keyframes dr-pide { to { box-shadow: 0 0 0 5px #fff3a8; } }
+.dr-cartel .mm-cara { width: 76px; height: 76px; }

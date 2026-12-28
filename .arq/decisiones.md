@@ -1303,3 +1303,4 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 
 - **Juegos adelantados con tema de país** (Arq, 2026-12-28): cerrados (solo admin, sin rastro en Juegos, Récords ni noticias) hasta que abre su parada; entonces salen a la vez en Juegos y en la parada. Única excepción: el Solitario, visible ya (lo pidió Javier), sin nada muy francés a la vista (ni bandera, torre Eiffel o «París»).
 - Juegos clásicos con dueño: mecánica sí, réplica no — piezas, tablero, puntuación y algún giro de la casa propios (revisión de la leñera, 2026-12-28).
+- Cada juego de parada lleva (Arq/Javier «muy cuidados», 2026-12-29): primera partida guiada y breve, sonido y jugo (vibración, partículas, final con gracia), curva de dificultad medida con bot y escrita en el commit, capturas en marcha a 390/320 claro y oscuro, y un detalle de humor con Briska.

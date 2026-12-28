@@ -42,3 +42,4 @@
 .le-mandos button { flex: 1; min-width: 0; height: 52px; border-radius: 14px; border: 1px solid rgba(253, 240, 216, .35); background: rgba(253, 240, 216, .1); color: inherit; font-size: 1.3rem; touch-action: none; cursor: pointer; }
 .le-mandos button:active { background: rgba(253, 240, 216, .3); }
 html.le-jugando { overflow: hidden; }
+.le-cartel .mm-cara { width: 76px; height: 76px; }

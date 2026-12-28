@@ -8,6 +8,11 @@
   const pantalla = $('av-pantalla'), marco = $('av-marco'), lienzo = $('av-canvas'), cartel = $('av-cartel'), c = lienzo.getContext('2d');
   const PRUEBA = +raiz.dataset.prueba || 500, PENDIENTE = 'av-pendiente' + (raiz.dataset.u || '');
   let mejor = +raiz.dataset.mejor || 0, jugadas = 0;
+  const K = window.Mimo;
+  const guia = K.guia(marco, 'av-guia', [['sube', 'Pon el dedo y no lo levantes: subimos.'], ['baja', 'Suéltalo: bajamos.'], ['datil', 'Eso es. Coge un dátil y no beses las torres.']], 'arabia');
+  // lo que Briska va diciendo por el camino
+  const CHARLA = { 100: 'Yo controlo. Soy de Bagdad de toda la vida.', 250: '¿Falta mucho? Tengo arena en una oreja.', 400: 'Si ves a mi madre, di que voy en bus.', 750: 'Esta alfombra no estaba homologada, ¿no?', 1000: 'MIL METROS. Que alguien me traiga un dátil.' };
+  let dicho = 0;
   const token = () => document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
 
   // ---------- sonido: un laúd de juguete ----------
@@ -55,12 +60,13 @@
 
   function eventos() {
     for (const e of st.ev) {
-      if (e.k === 'datil') { SON.datil(); salta(AJ.X + 8, st.y, 6, '#ffd66b'); }
-      else if (e.k === 'lampara') { SON.lampara(); salta(AJ.X, st.y, 18, '#ffe27a'); di('¡La lámpara!'); }
+      if (e.k === 'datil') { SON.datil(); salta(AJ.X + 8, st.y, 8, '#ffd66b'); navigator.vibrate?.(12); guia.paso('datil'); }
+      else if (e.k === 'lampara') { SON.lampara(); salta(AJ.X, st.y, 18, '#ffe27a'); di('¡La lámpara!'); K.globo(marco, 'arabia', 'Una lámpara. La froto yo, que tengo patas expertas.', 2200, 'feliz'); }
       else if (e.k === 'genio') { SON.genio(); tiembla = .25; salta(AJ.X, st.y, 26, '#8fe8ff'); di('¡El genio te ha librado!'); navigator.vibrate?.(60); }
       else if (e.k === 'golpe') { SON.golpe(); tiembla = .45; salta(AJ.X, st.y, 20, '#fbeed6'); navigator.vibrate?.(100); }
     }
-    if (!hito && M.metros(st) >= PRUEBA) { hito = true; if (mejor < PRUEBA) { SON.reto(); di(`¡${PRUEBA} metros! Reto superado`, 2.4); } }
+    for (const m in CHARLA) if (dicho < +m && M.metros(st) >= +m) { dicho = +m; K.globo(marco, 'arabia', CHARLA[m]); }
+    if (!hito && M.metros(st) >= PRUEBA) { hito = true; if (mejor < PRUEBA) { SON.reto(); K.confeti(marco); di(`¡${PRUEBA} metros! Reto superado`, 2.4); } }
   }
 
   function pinta() {
@@ -100,6 +106,9 @@
       if (st.y < AJ.SUELO - AJ.RY) { st.vy = Math.min(420, st.vy + 1100 * dt); st.y = Math.min(AJ.SUELO - AJ.RY, st.y + st.vy * dt); } else st.vy = 0;
       espera += dt; if (espera > 1) acaba();
     }
+    if (fase === 'juego' && guia.activa) {   // la guía: cada paso se da al hacerlo
+      if (sube() && st.vy < -60) guia.paso('sube'); else if (!sube() && st.vy > 60) guia.paso('baja');
+    }
     if (tiembla > 0) tiembla = Math.max(0, tiembla - dt);
     if (aviso && (aviso.t -= dt) <= 0) aviso = null;
     for (const g of chispas) { g.t += dt; g.x += g.vx * dt; g.y += g.vy * dt; g.vy += 200 * dt; } chispas = chispas.filter(g => g.t < g.vida);
@@ -110,7 +119,7 @@
   function muestra(html) { cartel.innerHTML = html; cartel.hidden = false; cartel.scrollTop = 0; }
   function nueva(semilla) {
     st = M.crear({ semilla: semilla ?? ((Math.random() * 0x7fffffff) | 0) });
-    acum = 0; chispas = []; aviso = null; hito = false; comp = 0; hudAntes = ''; enviada = false; dedos.clear(); tecla = false; cartel.hidden = true; fase = 'juego'; antes = performance.now(); hud();
+    acum = 0; chispas = []; aviso = null; hito = false; comp = 0; hudAntes = ''; enviada = false; dedos.clear(); tecla = false; cartel.hidden = true; dicho = 0; K.callaGlobo(marco); guia.empieza(); fase = 'juego'; antes = performance.now(); hud();
   }
   function abre(semilla) {
     pantalla.hidden = false; document.body.style.overflow = 'hidden'; medidas(); nueva(semilla);
@@ -147,23 +156,26 @@
     return r;
   }
   const CAUSAS = {
-    torre: ['¡Contra una torre!', 'El vecino del tercero pide que la próxima vez llame a la puerta.'],
-    farol: ['¡Contra los faroles!', 'Briska dice que estaban en medio. Llevan ahí trescientos años.'],
-    halcon: ['¡Contra un halcón!', 'El halcón se ha ofendido muchísimo y lo va a poner por escrito.'],
-    arena: ['¡A la arena!', 'Aterrizaje de emergencia. Hay arena hasta en las orejas.'],
+    torre: ['¡Contra una torre!', ['El vecino del tercero pide que la próxima vez llame a la puerta.', 'La torre no se ha movido. Briska lo va a denunciar igual.', 'He entrado por la ventana. Me han ofrecido té.']],
+    farol: ['¡Contra los faroles!', ['Briska dice que estaban en medio. Llevan ahí trescientos años.', 'Ahora soy una lámpara de diseño.', 'He visto la luz. Era un farol.']],
+    halcon: ['¡Contra un halcón!', ['El halcón se ha ofendido muchísimo y lo va a poner por escrito.', 'Solo quería olerle. Protocolo perruno.', 'Él tampoco miraba.']],
+    arena: ['¡A la arena!', ['Aterrizaje de emergencia. Hay arena hasta en las orejas.', 'No me he caído: he ido a enterrar un hueso.', 'El desierto está muy duro para lo blandito que parece.']],
   };
   async function acaba() {
-    const [titulo, frase] = CAUSAS[st.causa] || ['Fin del vuelo', ''], m = M.metros(st);
-    const cab = `<p class="av-sobre">${titulo}</p><h2>${m} metros</h2><p>${frase}</p><p><b>${M.puntos(st)}</b> puntos · ${st.datiles} ${st.datiles === 1 ? 'dátil' : 'dátiles'}</p>`;
+    const [titulo, frases] = CAUSAS[st.causa] || ['Fin del vuelo', ['Otra.']], m = M.metros(st);
+    guia.quita(); K.callaGlobo(marco);
+    const cab = `<p class="av-sobre">${titulo}</p><h2><span data-cuenta="${m}">0</span> metros</h2>${K.escena('arabia', 'mareo', K.uno(frases))}<p><b>${M.puntos(st)}</b> puntos · ${st.datiles} ${st.datiles === 1 ? 'dátil' : 'dátiles'}</p>`;
     const botones = `<button type="button" class="av-boton" data-va="otra">Otra vez</button><button type="button" class="av-otro" data-va="sal">Salir</button>`;
-    SON.fin(); muestra(cab + '<p>Apuntando…</p>' + botones);
+    SON.fin(); muestra(cab + '<p>Apuntando…</p>' + botones); K.cuenta(cartel.querySelector('[data-cuenta]'), m);
     const vuelo = st, r = await envia(3);
     if (st !== vuelo || fase !== 'final') return;
     if (!r || r.rechazada) return muestra(cab + `<p>${r ? 'Este vuelo no cuenta: no le han salido las cuentas al genio.' : 'Sin conexión: se apuntará la próxima vez que abras la alfombra.'}</p>` + botones);
     const lineas = [r.record ? '<b>¡Récord tuyo!</b>' : r.mejor ? `Tu récord: ${r.mejor} puntos.` : ''];
     if (m >= PRUEBA && mejor < PRUEBA) lineas.push('Reto de la alfombra, <b>superado</b>.'); else if (Math.max(mejor, m) < PRUEBA) lineas.push(`El reto son ${PRUEBA} metros.`);
+    const fiesta = r.record || (m >= PRUEBA && mejor < PRUEBA);
     mejor = Math.max(mejor, m);
-    muestra(cab + `<p>${lineas.join(' ')}</p>` + botones);
+    muestra(cab + `<p>${lineas.join(' ')}</p>` + botones); cartel.querySelector('[data-cuenta]').textContent = m;
+    if (fiesta) { K.confeti(marco, 50); SON.reto(); }
     if (r.dado) setTimeout(() => window.dadoBriska?.(r.dado), 1200);
   }
   cartel.addEventListener('click', async e => {

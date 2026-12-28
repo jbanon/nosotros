@@ -9,6 +9,11 @@
   let mejor = +raiz.dataset.mejor || 0;
   const token = () => document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
 
+  const K = window.Mimo;
+  const guia = K.guia(marco, 'dr-guia', [['vira', 'Arrastra el dedo: hacia allí va el barco.'], ['hacha', 'Ahora dale al botón del hacha.'], ['vuelve', 'Vuelve sola. Varias dianas de un tiro valen más.', 4000]], 'noruega');
+  let charlaT = 0;
+  const comenta = (frases, animo, siempre) => { if (guia.activa || (!siempre && Date.now() - charlaT < 8000)) return; charlaT = Date.now(); K.globo(marco, 'noruega', K.uno(frases), 2400, animo); };
+
   // ---------- sonido: un cuerno de juguete ----------
   let AC = null, mudo = false;
   try { mudo = localStorage.getItem('dr-mudo') === '1'; } catch { }
@@ -116,7 +121,7 @@
     if (st.sierpe) repite(st.sierpe.x, st.sierpe.y, 60, (x, y) => sierpe(st.sierpe, x, y));
     if (st.fuera <= 0 && !(st.barco.gracia > 0 && Math.sin(reloj * 24) > 0)) repite(st.barco.x, st.barco.y, 30, barco);
     for (const h of st.hachas) repite(h.x, h.y, 14, (x, y) => hacha(x, y, reloj * 18));
-    for (const g of chispas) { c.globalAlpha = 1 - g.t / g.vida; c.fillStyle = g.col; c.beginPath(); c.arc(g.x, g.y, g.r, 0, TAU); c.fill(); }
+    for (const g of chispas) { c.globalAlpha = 1 - g.t / g.vida; c.fillStyle = g.col; if (g.txt) { c.font = '800 15px Nunito, system-ui, sans-serif'; c.textAlign = 'center'; c.fillText(g.txt, g.x, g.y); continue; } c.beginPath(); c.arc(g.x, g.y, g.r, 0, TAU); c.fill(); }
     c.globalAlpha = 1;
     if (dedo) {   // el timón bajo el dedo
       c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 2; c.beginPath(); c.arc(dedo.ox, dedo.oy, 44, 0, TAU); c.stroke();
@@ -126,18 +131,19 @@
     c.restore();
   }
   const di = (txt, seg = 1.6) => aviso = { txt, t: seg };
+  const flota = (x, y, txt) => chispas.push({ x, y, vx: 0, vy: -34, r: 0, vida: .8, t: 0, txt, col: '#fff3c4' });
   const salta = (x, y, n, col) => { for (let i = 0; i < n; i++) { const a = Math.random() * TAU, v = 25 + Math.random() * 90; chispas.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 1.5 + Math.random() * 2.5, vida: .35 + Math.random() * .4, t: 0, col }); } };
   function eventos() {
     for (const e of st.ev) {
-      if (e.k === 'parte') salta(e.x, e.y, 8 + e.talla * 6, '#e8f6ff');
+      if (e.k === 'parte') { salta(e.x, e.y, 8 + e.talla * 6, '#e8f6ff'); if (e.golpe) flota(e.x, e.y, '+' + AJ.TEMPANO[e.talla].pts); navigator.vibrate?.(10); if (e.talla === 2) tiembla = Math.max(tiembla, .15); }
       else if (e.k === 'raja') salta(e.x, e.y, 5, '#9cc8e2');
-      else if (e.k === 'combo') di('¡En cadena ×' + e.n + '!', 1);
-      else if (e.k === 'barril') di('¡Bacalao!', 1);
+      else if (e.k === 'combo') { di('¡En cadena ×' + e.n + '!', 1); if (e.n > 2) comenta(['¡Eso lo he enseñado yo! Con un palo.', 'Skol. Digo guau.'], 'feliz'); }
+      else if (e.k === 'barril') { di('¡Bacalao! +' + AJ.BARRIL.pts, 1); comenta(['Bacalao. El viaje ya ha merecido la pena.', 'No es para comer. Bueno, este trocito.', 'Huele fatal. Me encanta.'], 'feliz', true); }
       else if (e.k === 'vida') di('¡Una vida más!');
-      else if (e.k === 'sierpe') di('¡La serpiente!', 2);
+      else if (e.k === 'sierpe') { di('¡La serpiente!', 2); comenta(['Eso NO es un palo.', 'Le he ladrado. No se ha ido. Te toca.'], 'mareo', true); }
       else if (e.k === 'sierpeFuera') { salta(e.x, e.y, 30, '#7fe0a0'); di('¡La serpiente se vuelve al fondo!', 2); }
       else if (e.k === 'choque') { salta(e.x, e.y, 28, '#ffb03a'); tiembla = .5; navigator.vibrate?.(110); }
-      else if (e.k === 'ola' && st.ola > 1) di('Mar ' + e.n);
+      else if (e.k === 'ola' && st.ola > 1) { di('Mar ' + e.n); K.confeti(marco, 18, ['#5fd6b0', '#bfe0ff', '#b98cf0']); comenta(['Me estoy mareando un poquito.', '¿Ya hemos llegado? ¿Y ahora?', 'Veo tierra. No, es un témpano.'], 'mareo'); }
       else if (e.k === 'fin') { fase = 'final'; dedo = null; setTimeout(acaba, 900); }
       SON[e.k]?.();
     }
@@ -163,7 +169,12 @@
     }
     if (fase === 'juego') {
       acum += dt;
-      while (acum >= AJ.DT && fase === 'juego') { M.paso(st, mandos()); acum -= AJ.DT; tira = false; eventos(); }
+      while (acum >= AJ.DT && fase === 'juego') {
+        const m = mandos();
+        if (guia.activa) { st.barco.gracia = Math.max(st.barco.gracia, .5); if (m.remo || m.giro) guia.paso('vira'); if (m.tira) guia.paso('hacha'); }
+        M.paso(st, m); acum -= AJ.DT; tira = false; eventos();
+      }
+      $('dr-hacha').classList.toggle('pide', guia.actual === 'hacha');
       hud();
     }
     pinta();
@@ -174,7 +185,7 @@
   function suelta() { dedo = null; tira = false; teclas.clear(); }
   function nueva(semilla) {
     st = M.crear({ semilla: semilla ?? (Math.random() * 2 ** 31) | 0 }); fase = 'juego'; acum = 0; enviada = false; hito = false; aviso = null; chispas = []; hudAntes = ''; suelta();
-    cartel.hidden = true; hud();
+    cartel.hidden = true; hud(); K.callaGlobo(marco); guia.empieza();
   }
   function abre(semilla) { pantalla.hidden = false; document.documentElement.classList.add('dr-jugando'); medidas(); nueva(semilla); cancelAnimationFrame(raf); antes = performance.now(); raf = requestAnimationFrame(cuadro); }
   const empezada = () => st && !enviada && st.puntos > 0;
@@ -210,8 +221,9 @@
   async function acaba() {
     if (fase !== 'final') return;
     const partida = st, n = st.ola;
-    const cab = `<p class="dr-sobre">Al agua</p><h2>Mar ${n}</h2><p><b>${st.puntos}</b> puntos · ${st.barriles} ${st.barriles === 1 ? 'barril' : 'barriles'}</p>`;
+    const cab = `<p class="dr-sobre">Al agua</p><h2>Mar ${n}</h2>${K.escena('noruega', n >= PRUEBA ? 'feliz' : 'mareo', K.uno(n >= PRUEBA ? ['Briska exige que la llamen «la Terrible».', 'Los escaldos cantarán esto. Desafinando.'] : ['Briska sabe nadar. Lo que no sabe es salir con dignidad.', 'El casco se queda. Eso no se negocia.', 'Hundida, pero oliendo a bacalao.']))}<p><b>${st.puntos}</b> puntos · ${st.barriles} ${st.barriles === 1 ? 'barril' : 'barriles'}</p>`;
     const botones = '<button type="button" class="dr-boton" data-va="otra">Otra vez</button><button type="button" class="dr-otro" data-va="sal">Salir</button>';
+    guia.quita(); K.callaGlobo(marco);
     muestra(cab + '<p>Apuntando…</p>' + botones);
     const r = st.puntos < 1 ? { nada: true } : await envia(3);
     if (st !== partida || fase !== 'final') return;
@@ -219,8 +231,10 @@
     if (!r || r.rechazada) return muestra(cab + `<p>${r ? 'Esta travesía no cuenta: no le salen las cuentas al cartógrafo.' : 'Sin conexión: se apuntará la próxima vez que abras el drakkar.'}</p>` + botones);
     const lineas = [r.record ? '<b>¡Récord tuyo!</b>' : r.mejor ? `Tu récord: ${r.mejor} puntos.` : ''];
     if (n >= PRUEBA && mejor < PRUEBA) lineas.push('Reto del drakkar, <b>superado</b>.'); else if (Math.max(mejor, n) < PRUEBA) lineas.push(`El reto es llegar al mar ${PRUEBA}.`);
+    const fiesta = r.record || (n >= PRUEBA && mejor < PRUEBA);
     mejor = Math.max(mejor, n);
     muestra(cab + `<p>${lineas.join(' ')}</p>` + botones);
+    if (fiesta) { K.confeti(marco, 50); SON.reto(); }
     if (r.dado) setTimeout(() => window.dadoBriska?.(r.dado), 1200);
   }
   cartel.addEventListener('click', e => {

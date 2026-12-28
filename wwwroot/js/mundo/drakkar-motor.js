@@ -56,8 +56,8 @@
     const t = st.tempanos[i];
     if (h && --t.golpes > 0) { st.ev.push({ k: 'raja', x: t.x, y: t.y }); return; }
     st.tempanos.splice(i, 1);
-    puntua(st, AJ.TEMPANO[t.talla].pts, h);
-    st.ev.push({ k: 'parte', x: t.x, y: t.y, talla: t.talla });
+    if (h) puntua(st, AJ.TEMPANO[t.talla].pts, h);   // estrellarse no puntúa
+    st.ev.push({ k: 'parte', x: t.x, y: t.y, talla: t.talla, golpe: !!h });
     const a = Math.atan2(t.vy, t.vx);
     if (t.talla === 2) {
       tempano(st, 1, t.x, t.y, a + 1.2); tempano(st, 1, t.x, t.y, a - 1.2); tempano(st, 0, t.x, t.y, a + Math.PI);

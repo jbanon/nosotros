@@ -1,0 +1,24 @@
+/* El mimo común de los juegos de las paradas (js/mundo/mimo.js). */
+.mm-cara { flex: none; width: 56px; height: 56px; }
+.mm-globo, .mm-guia { position: absolute; z-index: 5; display: flex; align-items: center; gap: 8px; pointer-events: none; }
+.mm-globo { left: 6px; right: 6px; bottom: 6px; }
+.mm-guia { left: 8px; right: 8px; top: 12%; justify-content: center; }
+.mm-globo p, .mm-guia p { margin: 0; padding: 9px 13px; border-radius: 16px; background: #fffaf0; color: #2a1a10; font: 800 .9rem/1.25 'Nunito', system-ui, sans-serif; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); border: 2px solid #2a1420; }
+.mm-guia p { font-size: 1.05rem; max-width: 250px; }
+.mm-guia .mm-cara { width: 66px; height: 66px; animation: mm-bote 1.1s ease-in-out infinite; }
+.mm-guia.bien p { background: #c9f5c4; }
+.mm-globo.sale, .mm-guia.sale { animation: mm-sale .3s cubic-bezier(.3, 1.6, .5, 1); }
+.mm-globo[hidden] { display: none; }
+.mm-fin { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.mm-fin .mm-cara { width: 92px; height: 92px; animation: mm-bote 1.6s ease-in-out infinite; }
+.mm-fin .mm-mareo { animation: mm-mareo 1.4s ease-in-out infinite; }
+.mm-fin p { margin: 0; font-style: italic; font-size: .88rem; line-height: 1.3; }
+.mm-confeti { position: absolute; inset: 0; z-index: 8; overflow: hidden; pointer-events: none; }
+.mm-confeti i { position: absolute; top: -12px; width: 8px; height: 13px; border-radius: 2px; animation: mm-cae linear both; }
+.mm-tiembla { animation: mm-tiembla .22s linear; }
+@keyframes mm-cae { to { transform: translate(var(--x), 105vh) rotate(var(--g)); } }
+@keyframes mm-sale { from { transform: translateY(14px) scale(.8); opacity: 0; } }
+@keyframes mm-bote { 50% { transform: translateY(-6px); } }
+@keyframes mm-mareo { 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
+@keyframes mm-tiembla { 25% { transform: translate(3px, 2px); } 50% { transform: translate(-3px, -1px); } 75% { transform: translate(2px, -2px); } }
+@media (prefers-reduced-motion: reduce) { .mm-cara, .mm-tiembla, .mm-globo.sale, .mm-guia.sale { animation: none !important; } }

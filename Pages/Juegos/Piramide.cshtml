@@ -4,6 +4,7 @@
     ViewData["Title"] = "Las trampas de la pirámide";
 }
 @section Head {
+    <link rel="stylesheet" href="/css/mimo.css" asp-append-version="true" />
     <link rel="stylesheet" href="/css/piramide.css" asp-append-version="true" />
 }
 <div class="pi" id="pi" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value" data-hoy="@Love.Services.Reloj.Hoy.DayNumber">
@@ -28,6 +29,7 @@
     <div class="pi-velo" id="pi-velo" hidden><div class="pi-cartel" id="pi-cartel" role="dialog" aria-modal="true"></div></div>
 </div>
 @section Scripts {
+    <script src="/js/mundo/mimo.js" asp-append-version="true"></script>
     <script src="/js/mundo/piramide-motor.js" asp-append-version="true"></script>
     <script src="/js/mundo/piramide.js" asp-append-version="true"></script>
 }

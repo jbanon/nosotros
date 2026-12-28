@@ -41,3 +41,10 @@
 .pi-boton { width: 100%; min-height: 46px; border: none; border-radius: 24px; background: #1c6f8c; color: #fff; font: 800 1rem 'Nunito', system-ui, sans-serif; cursor: pointer; }
 .pi-enlace { background: none; border: none; padding: 4px; color: #175a72; font: 800 .86rem 'Nunito', system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
 .pi-cifra b { display: block; font-size: 2.2rem; font-variant-numeric: tabular-nums; color: #1c6f8c; }
+
+.pi-mesa { position: relative; }
+.pi-losa.guia { animation: pi-guia .8s ease-in-out infinite alternate; position: relative; z-index: 1; }
+.pi-losa.clava { animation: pi-clava .28s cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes pi-guia { to { box-shadow: 0 0 0 4px #fff3a8, 0 0 18px 6px #ffd65c; filter: brightness(1.25); } }
+@keyframes pi-clava { from { transform: scale(1.5) rotate(-14deg); } }
+.pi-mesa .mm-guia { top: 0; }

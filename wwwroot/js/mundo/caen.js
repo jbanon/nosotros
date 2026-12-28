@@ -9,6 +9,12 @@
   let mejor = +raiz.dataset.mejor || 0;
   const token = () => document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
 
+  const K = window.Mimo;
+  const guia = K.guia(marco, 'le-guia', [['gira', 'Toca la leñera: el tarugo gira.'], ['mueve', 'Ahora arrástralo de lado.'], ['suelta', 'Latigazo hacia abajo (o ⤓) y al suelo.'], ['fila', 'Fila entera, a la estufa. Si se apaga, me hielo.', 4000]], 'rusia');
+  let charlaT = 0;
+  const comenta = (frases, animo, siempre) => { if (guia.activa || (!siempre && Date.now() - charlaT < 9000)) return; charlaT = Date.now(); K.globo(marco, 'rusia', K.uno(frases), 2400, animo); };
+  const tiembla = () => { lienzo.classList.remove('mm-tiembla'); void lienzo.offsetWidth; lienzo.classList.add('mm-tiembla'); };
+
   // ---------- sonido: una balalaica de juguete ----------
   let AC = null, mudo = false;
   try { mudo = localStorage.getItem('le-mudo') === '1'; } catch { }
@@ -93,9 +99,13 @@
       if (e.k === 'lineas') {
         SON.lineas(e.filas.length); navigator.vibrate?.(30 * e.filas.length);
         for (const y of e.filas) for (let i = 0; i < 16; i++) chispas.push({ x: Math.random() * COLS * L, y: (y + .5) * L, vx: (Math.random() - .5) * 60, vy: -40 - Math.random() * 90, r: 1.5 + Math.random() * 2.5, vida: .4 + Math.random() * .4, t: 0, col: i % 2 ? '#ffb03a' : '#ffe27a' });
+        if (e.filas.length > 1) comenta(['¡Así! Me tumbo delante y no me muevo hasta mayo.', 'Calorcito en la barriga. Sigue.', 'Se me está poniendo cara de samovar.'], 'feliz');
+        else if (Math.random() < .2) comenta(['Ese tarugo lo quería yo para morderlo.', 'Muy bien apilado. Mi abuela no lo haría mejor.', 'Uno más a la estufa.'], 'feliz');
+        if (e.filas.length > 2) K.confeti(marco, 30, ['#ffb03a', '#ffe27a', '#ff7a2e']);
         if (e.pina) di('¡La piña prende!'); else if (e.filas.length > 2) di('¡Menuda hoguera!');
       } else if (e.k === 'nivel') { SON.nivel(); di('Nivel ' + e.n); }
-      else if (e.k === 'apagada') di('¡La estufa se apaga! Entra nieve', 2.2);
+      else if (e.k === 'apagada') { di('¡La estufa se apaga! Entra nieve', 2.2); comenta(['Se me ha congelado el rabo. En serio. Mira.', '¡Cierra la puerta! Digo... quema algo.'], 'mareo', true); tiembla(); }
+      else if (e.k === 'golpe') { SON.golpe(); tiembla(); navigator.vibrate?.(14); guia.paso('suelta'); }
       else if (e.k === 'llena') { SON.llena(); navigator.vibrate?.(120); fase = 'final'; acaba(); }
       else SON[e.k]?.();
     }
@@ -122,14 +132,18 @@
     }
     pinta();
   }
-  function manda(a) { if (fase !== 'juego') return; M.manda(st, a); eventos(); hud(); }
+  function manda(a) {
+    if (fase !== 'juego' || !M.manda(st, a)) return;
+    if (a === 'gira') guia.paso('gira'); else if (a === 'izq' || a === 'der') guia.paso('mueve');
+    eventos(); hud();
+  }
 
   // ---------- partidas y carteles ----------
   function muestra(html) { cartel.innerHTML = html; cartel.hidden = false; cartel.scrollTop = 0; }
   function nueva(semilla) {
     st = M.crear({ semilla: semilla ?? (Math.random() * 2 ** 31) | 0 }); fase = 'juego'; acum = 0; enviada = false; hito = false; aviso = null; chispas = []; hudAntes = '';
     for (const k in tecla) delete tecla[k];
-    cartel.hidden = true; hud();
+    cartel.hidden = true; hud(); K.callaGlobo(marco); guia.empieza();
   }
   function abre(semilla) { pantalla.hidden = false; document.documentElement.classList.add('le-jugando'); medidas(); nueva(semilla); cancelAnimationFrame(raf); antes = performance.now(); raf = requestAnimationFrame(cuadro); }
   const empezada = () => st && !enviada && st.puntos > 0;
@@ -164,16 +178,19 @@
   }
   async function acaba() {
     const partida = st, n = st.lineas;
-    const cab = `<p class="le-sobre">Hasta el techo</p><h2>${n} ${n === 1 ? 'fila' : 'filas'}</h2><p><b>${st.puntos}</b> puntos · nivel ${st.nivel}</p>`;
+    const cab = `<p class="le-sobre">Hasta el techo</p><h2><span data-cuenta>${n}</span> ${n === 1 ? 'fila' : 'filas'}</h2>${K.escena('rusia', n >= PRUEBA ? 'dormida' : 'mareo', K.uno(n >= PRUEBA ? ['Estufa llena. Briska ronca en tres idiomas.', 'Con esta leña se calienta toda Siberia y sobra para un caldo.'] : n < 5 ? ['Eso no calienta ni un bigote.', 'Briska se ha puesto dos bufandas y te mira.'] : ['La pila ha ganado. Briska exige una manta.', 'Había un hueco. Siempre hay un hueco. Briska lo vio.', 'Sepultada en leña, pero muy digna.']))}<p><b>${st.puntos}</b> puntos · nivel ${st.nivel}</p>`;
     const botones = '<button type="button" class="le-boton" data-va="otra">Otra vez</button><button type="button" class="le-otro" data-va="sal">Salir</button>';
-    muestra(cab + '<p>Apuntando…</p>' + botones);
+    guia.quita(); K.callaGlobo(marco);
+    muestra(cab + '<p>Apuntando…</p>' + botones); K.cuenta(cartel.querySelector('[data-cuenta]'), n);
     const r = await envia(3);
     if (st !== partida || fase !== 'final') return;
     if (!r || r.rechazada) return muestra(cab + `<p>${r ? 'Esta partida no cuenta: a la estufa no le salen las cuentas.' : 'Sin conexión: se apuntará la próxima vez que abras la leñera.'}</p>` + botones);
     const lineas = [r.record ? '<b>¡Récord tuyo!</b>' : r.mejor ? `Tu récord: ${r.mejor} puntos.` : ''];
     if (n >= PRUEBA && mejor < PRUEBA) lineas.push('Reto de la leñera, <b>superado</b>.'); else if (Math.max(mejor, n) < PRUEBA) lineas.push(`El reto son ${PRUEBA} filas.`);
+    const fiesta = r.record || (n >= PRUEBA && mejor < PRUEBA);
     mejor = Math.max(mejor, n);
     muestra(cab + `<p>${lineas.join(' ')}</p>` + botones);
+    if (fiesta) { K.confeti(marco, 50); SON.reto(); }
     if (r.dado) setTimeout(() => window.dadoBriska?.(r.dado), 1200);
   }
   cartel.addEventListener('click', e => {
