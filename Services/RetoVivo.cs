@@ -3,12 +3,12 @@ using System.Security.Claims;
 namespace Love.Services;
 
 /// <summary>
-/// El reto en vivo (Javier, 2026-12-29): de 2 a 4 móviles juegan a la vez a «Croquetas al vapor» o a «Cruza, Briska», con la
+/// El reto en vivo (Javier, 2026-12-28): de 2 a 4 móviles juegan a la vez a «Croquetas al vapor» o a «Cruza, Briska», con la
 /// misma semilla, durante 1, 2, 3 o 5 minutos; gana quien más puntos haga. Cada 30 s se carga un pedo de Briska (uno guardado
 /// como mucho) que le cae a quien mejor vaya de los demás y lo deja lento 10 s. Todo en memoria, sondeo de ~1 s: si el servidor
 /// se reinicia, el reto se cancela; si alguien se queda sin red, cuenta lo último que mandó. Solo las victorias se guardan.
 /// </summary>
-public class RetoVivo(IServiceScopeFactory scopes)
+public class RetoVivo(IServiceScopeFactory scopes, ILogger<RetoVivo> log)
 {
     public const int MaxSalas = 3, MaxJugadores = 4, CargaSeg = 30, LentoSeg = 10, CuentaSeg = 7, GraciaSeg = 8;
     public static readonly int[] Minutos = [1, 2, 3, 5];
@@ -48,8 +48,10 @@ public class RetoVivo(IServiceScopeFactory scopes)
         }
         salas.RemoveAll(s => s.J.Count == 0 || ahora - s.Toque > TimeSpan.FromMinutes(20) || (s.Inicio != null && ahora > s.Final.AddMinutes(3)));
     }
-    Sala? Mia(int u) => salas.FirstOrDefault(s => s.J.Any(j => j.Id == u));
-    Sala? Mia(int u, string? sala) => salas.FirstOrDefault(s => s.Id == sala && s.J.Any(j => j.Id == u));
+    // quien salió con la partida en marcha se queda en ella solo como marca (Visto a cero): ya no es «su» sala
+    static bool Sigue(Sala s, int u) => s.J.Any(j => j.Id == u && j.Visto != default);
+    Sala? Mia(int u) => salas.FirstOrDefault(s => Sigue(s, u));
+    Sala? Mia(int u, string? sala) => salas.FirstOrDefault(s => s.Id == sala && Sigue(s, u));
 
     /// <summary>Quién espera rival en un juego que puedes jugar (para el aviso en Juegos).</summary>
     public string? RetoPara(ClaimsPrincipal u, int yo)
@@ -102,7 +104,7 @@ public class RetoVivo(IServiceScopeFactory scopes)
     /// <summary>De la pantalla final a la sala de espera, con la misma gente.</summary>
     public void Revancha(int yo)
     {
-        lock (l) { if (Mia(yo) is { Cerrada: true } s) { s.Inicio = null; s.Cerrada = false; s.Toque = DateTime.UtcNow; foreach (var j in s.J) j.Visto = DateTime.UtcNow.AddSeconds(j.Id == yo ? 0 : 35); } }   // los demás tienen un minuto para volver del podio
+        lock (l) { if (Mia(yo) is { Cerrada: true } s) { s.J.RemoveAll(j => j.Visto == default); if (s.J.All(j => j.Id != s.Creador)) s.Creador = yo; s.Inicio = null; s.Cerrada = false; s.Toque = DateTime.UtcNow; foreach (var j in s.J) j.Visto = DateTime.UtcNow.AddSeconds(j.Id == yo ? 0 : 35); } }   // los demás tienen un minuto para volver del podio
     }
 
     public void Salir(int yo) { lock (l) SalirDe(yo); }
@@ -190,9 +192,13 @@ public class RetoVivo(IServiceScopeFactory scopes)
         var ganan = s.J.Where(j => j.Puntos == max).Select(j => j.Id).ToList();
         _ = Task.Run(async () =>
         {
-            using var sc = scopes.CreateScope();
-            var cfg = sc.ServiceProvider.GetRequiredService<ConfigService>();
-            foreach (var id in ganan) { int.TryParse(await cfg.Get($"retovivo:{id}"), out var n); await cfg.Set($"retovivo:{id}", (n + 1).ToString()); }
+            try
+            {
+                using var sc = scopes.CreateScope();
+                var cfg = sc.ServiceProvider.GetRequiredService<ConfigService>();
+                foreach (var id in ganan) { int.TryParse(await cfg.Get($"retovivo:{id}"), out var n); await cfg.Set($"retovivo:{id}", (n + 1).ToString()); }
+            }
+            catch (Exception e) { log.LogError(e, "No se ha podido apuntar la victoria del reto en vivo"); }
         });
     }
 }

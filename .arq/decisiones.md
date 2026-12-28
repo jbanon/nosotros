@@ -1320,7 +1320,7 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - 2026-12-28 · Rusia (Fable): la maestra es **Matriona, una matrioshka que son cinco** (la de fuera pone la primera prueba y la pequeña, que no se abre, la última); llama a Briska «palomita». El taller es de Fiódor, tornero. La prueba de la leñera se supera con 25 filas en una partida **o 60 entre todas**, para que no se quede nadie sin sello por un juego de bloques.
 - 2026-12-28 · Laponia (Fable, con el OK de Arq): centrada en la Laponia finlandesa y con sellos en finés; la maestra es Aila, una rena (en invierno solo ellas llevan cuernos) que toma a Briska por perro pastor («la nueva»). Sin Papá Noel: el «cliente del norte» no se nombra nunca; solo asoma por una nota firmada «J.» y unas huellas de trineo que se acaban a media cuesta. Nada de vestir a Briska con traje sami. El trineo vale como prueba con 1.000 m en una bajada o 3.000 entre todas.
 
-## Reto en vivo (Javier, 2026-12-29)
+## Reto en vivo (Javier, 2026-12-28)
 - Croquetas y Cruza sin fin, de 2 a 4, por tiempo (1, 2, 3 o 5 min), gana quien más puntos; si caes, reapareces con penalización (5 s).
 - Pedo de Briska: uno cada 30 s, máximo uno guardado; lo recibe quien va primero (o el segundo si eres tú): verde y lento 10 s, y se ve quién lo ha tirado.
 - 2026-12-28 · Noruega (Fable, con el OK de Arq): llegada a las Lofoten en temporada del bacalao; sellos en bokmål; el maestro es Gunnar, una gaviota del puerto que cobra peaje en pescado y llama a Briska «grumete»; la patrona es Ingrid. Las iglesias pueden salir como arquitectura; lo que no se hace es broma religiosa (Arq). El mar de allí no se hiela: los témpanos son solo del juego.
