@@ -195,6 +195,13 @@ else if (ResumenAnual.Puede(User) && Reloj.Hoy > ResumenAnual.PortadaHasta)
 }
 @* Briska por el mundo · China, arriba del todo (Javier, 2026-12-27) *@
 <partial name="_MundoTarjeta" />
+@if (Love.Services.PinatasMexico.Abierto(User))
+{
+<a class="jg-regalo" href="/Juegos/Pinatas">
+    <span class="jg-regalo-ico" aria-hidden="true">🪅</span>
+    <span><b>Las piñatas de Briska</b><small>Romper piñatas a pelotazos, coger los dulces y esquivar el chile@(Love.Services.PinatasMexico.YaAbierto ? "" : " · solo lo ves tú hasta el 8-4")</small></span>
+</a>
+}
 @if (Love.Services.AwaleSenegal.Abierto(User))
 {
 <a class="jg-regalo" href="/Juegos/Awale">
