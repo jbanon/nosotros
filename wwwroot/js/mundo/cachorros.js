@@ -194,7 +194,8 @@
     if (fase !== 'cartel' || nivel !== k) return;
     const extra = !r ? 'Sin conexión: se apuntará la próxima vez que abras el juego.' : r.rechazada ? 'Este no se ha podido apuntar.'
       : [r.record ? `<b>¡Récord!</b> ${r.total} puntos en total.` : `${r.total} puntos en total.`, antesHechos < PRUEBA && r.superada ? 'Reto de los cachorros, <b>superado</b>.' : ''].join(' ');
-    muestra(cab + `<p>${extra}</p>` + pie);
+    const premios = (r?.briskas || []).map(b => `<p class="cx-premio">${b.img ? `<img src="${b.img}" alt="" width="96" height="108">` : ''}<b>¡${b.nombre}!</b><br>${b.frase}</p>`).join('');
+    muestra(cab + premios + `<p>${extra}</p>` + pie);
     if (r?.dado) setTimeout(() => window.dadoBriska?.(r.dado), 1200);
   }
   cartel.addEventListener('click', e => {

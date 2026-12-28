@@ -1,0 +1,55 @@
+@* Cabecera del Reino Unido: Londres bajo la lluvia. El río, un puente de dos torres, la torre del reloj, un autobús rojo de dos
+   pisos cruzando, farolas y paraguas. Dibujo propio (SVG). *@
+@{
+    var ci = System.Globalization.CultureInfo.InvariantCulture;
+    string N(double v) => v.ToString("0.#", ci);
+}
+<svg class="mu-paisaje" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Londres bajo la lluvia: el río, un puente de dos torres, la torre del reloj y un autobús rojo de dos pisos cruzando">
+    <defs>
+        <linearGradient id="mu-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-cielo-1)" /><stop offset=".75" stop-color="var(--mu-cielo-2)" /></linearGradient>
+        <linearGradient id="mu-rio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-mar-1)" /><stop offset="1" stop-color="var(--mu-mar-2)" /></linearGradient>
+    </defs>
+    <rect width="390" height="300" fill="url(#mu-cielo)" />
+    @* nubes *@
+    <g fill="var(--mu-niebla)" opacity=".8"><path class="mu-nube" d="M20 62c0-12 16-16 24-8 6-12 26-10 28 4 12-2 18 14 6 18H26c-10 0-12-10-6-14z" /><path class="mu-nube" d="M250 44c0-10 14-14 20-6 6-10 22-8 24 4 10-2 14 12 4 14h-44c-8 0-10-8-4-12z" /></g>
+    @* la ciudad al fondo: tejados, una cúpula sin más y la torre del reloj *@
+    <path d="M0 210v-34h18v-12h14v16h20v-26h12v26h22v-14h16v14h20v-40h10v40h24v-18h18v18h26v-10h20v10h22v-22h14v22h24v-30h16v30h20v-14h18v14h26v34z" fill="var(--mu-monte)" opacity=".7" />
+    <g transform="translate(64 96)">
+        <rect x="-11" y="0" width="22" height="114" fill="var(--mu-monte)" /><path d="M-13 0h26L0-34z" fill="var(--mu-monte)" /><rect x="-13" y="-2" width="26" height="6" fill="var(--mu-oro)" />
+        <circle cx="0" cy="22" r="8.500" fill="var(--mu-luz)" stroke="var(--mu-madera)" stroke-width="1.400" /><path d="M0 22v-6M0 22l4 2" stroke="var(--mu-madera)" stroke-width="1.400" stroke-linecap="round" />
+    </g>
+    @* el puente de dos torres *@
+    <g>
+        <path d="M0 196h390v12H0z" fill="var(--mu-azul)" />
+        <path d="M0 176q70 34 150-52M390 176q-70 34-150-52" fill="none" stroke="var(--mu-azul)" stroke-width="3" />
+        @foreach (var x in new[] { 150.0, 240.0 })
+        {
+            <g transform="translate(@(N(x)) 0)">
+                <rect x="-14" y="112" width="28" height="100" fill="var(--mu-piedra)" stroke="var(--mu-madera)" stroke-width="1.400" /><path d="M-16 112h32L0 80z" fill="var(--mu-azul)" stroke="var(--mu-madera)" stroke-width="1.400" stroke-linejoin="round" />
+                <path d="M-7 196v-22a7 7 0 0 1 14 0v22z" fill="var(--mu-madera)" opacity=".7" /><rect x="-5" y="126" width="10" height="14" fill="var(--mu-luz)" /><rect x="-5" y="148" width="10" height="14" fill="var(--mu-luz)" />
+            </g>
+        }
+        <path d="M164 128h62v8h-62z" fill="var(--mu-azul)" />
+    </g>
+    @* el autobús de dos pisos *@
+    <g class="mu-bus" transform="translate(286 196)">
+        <rect x="-30" y="-38" width="60" height="36" rx="5" fill="var(--mu-rojo)" stroke="var(--mu-madera)" stroke-width="1.400" />
+        <g fill="var(--mu-luz)"><rect x="-25" y="-33" width="10" height="9" /><rect x="-12" y="-33" width="10" height="9" /><rect x="1" y="-33" width="10" height="9" /><rect x="14" y="-33" width="10" height="9" /><rect x="-25" y="-18" width="10" height="9" /><rect x="-12" y="-18" width="10" height="9" /><rect x="1" y="-18" width="10" height="9" /></g>
+        <circle cx="-17" cy="-2" r="5" fill="var(--mu-madera)" /><circle cx="17" cy="-2" r="5" fill="var(--mu-madera)" />
+    </g>
+    @* el río *@
+    <rect y="208" width="390" height="92" fill="url(#mu-rio)" />
+    <g stroke="var(--mu-nieve)" stroke-opacity=".3" stroke-width="1.400" stroke-linecap="round"><path class="mu-ola" d="M30 226h26M170 236h34M300 222h28M100 256h30M240 258h36" /></g>
+    @* la orilla, con farola y dos paraguas *@
+    <path d="M0 268c70-8 140-6 210 0s120 4 180-4v36H0z" fill="var(--mu-piedra)" />
+    <path d="M0 284c70-8 150-6 220 0s120 2 170-4v20H0z" fill="var(--mu-papel)" />
+    <g transform="translate(336 268)"><path d="M0 0v-46" stroke="var(--mu-madera)" stroke-width="3" /><path d="M-7-58h14l-3 12h-8z" fill="var(--mu-luz)" stroke="var(--mu-madera)" stroke-width="1.400" /><circle cx="0" cy="-52" r="14" fill="var(--mu-luz)" opacity=".25" /></g>
+    @foreach (var (x, c) in new[] { (96.0, "var(--mu-rojo)"), (124.0, "var(--mu-oro)") })
+    {
+        <g transform="translate(@(N(x)) 272)"><path d="M0 0v-22" stroke="var(--mu-madera)" stroke-width="2" /><path d="M-14-22a14 12 0 0 1 28 0z" fill="@c" stroke="var(--mu-madera)" stroke-width="1.400" stroke-linejoin="round" /><circle cx="0" cy="-12" r="4" fill="var(--mu-madera)" /><path d="M-4-8h8v10h-8z" fill="var(--mu-madera)" /></g>
+    }
+    @* la lluvia *@
+    <g class="mu-lluvia" stroke="var(--mu-nieve)" stroke-opacity=".5" stroke-width="1.300" stroke-linecap="round">
+        @for (var i = 0; i < 26; i++) { var x = 8 + i * 15; var y = 20 + (i * 53) % 170; <path d="M@(x) @(y)l-4 12" /> }
+    </g>
+</svg>

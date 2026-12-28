@@ -157,7 +157,18 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("gaviota", "Briska Gaviota", "Alas grises, pico amarillo y un bocadillo que hace un momento era tuyo. Grita «¡mío!» en noruego. Se entiende igual.", Como: "Se gana con el sello de Noruega en el pasaporte"),
     ];
 
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega };
+    /// <summary>Las de «Briska por el mundo · Reino Unido»: cada una se gana con una prueba de la maestra Gwen.</summary>
+    public static readonly Briska[] ReinoUnido =
+    [
+        new("paraguas", "Briska del Paraguas", "Impermeable, botas de agua y un paraguas que el viento ya ha vuelto del revés dos veces. Dice que no llueve tanto. Lo dice chorreando.", Como: "Se gana resolviendo 5 niveles de «Los cachorros de Briska» (Reino Unido)"),
+        new("guardia", "Briska de la Guardia", "Casaca roja y un gorro de pelo más alto que ella. No se mueve, no parpadea, no sonríe. Aguanta así hasta que alguien abre una bolsa de patatas.", Como: "Se gana montando los puzzles de la prueba de la paciencia del Reino Unido"),
+        new("bobby", "Briska Guardia de Barrio", "Casco alto, capa azul y un silbato. Dirige el tráfico con mucha autoridad. Los coches no le hacen caso, pero los patos sí.", Como: "Se gana resolviendo los casos de la prueba del olfato del Reino Unido"),
+        new("tetera", "Briska de la Hora del Té", "Delantal, tetera y una torre de pastas de tres pisos. A las cinco en punto se para el mundo. A las cinco y dos ya no queda torre.", Como: "Se gana escuchando los cuentos de la maestra Gwen"),
+        new("gaitera", "Briska Gaitera", "Falda de cuadros, boina con pompón y una gaita. Ha conseguido que suene. Nadie le había pedido que sonara.", Como: "Se gana leyendo la historia del Reino Unido"),
+        new("corgi", "Briska Corgi", "Orejas enormes de punta y el pecho blanco. Lo de las patas cortas no ha podido ser: anda agachada y dice que es lo mismo.", Como: "Se gana con el sello del Reino Unido en el pasaporte"),
+    ];
+
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido };
     /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
     public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";

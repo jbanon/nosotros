@@ -11,8 +11,8 @@
 }
 <div class="cx" id="cx" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
     <header class="cx-cab">
-        <a class="cx-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
-        <div><p class="cx-ante">Briska por el mundo</p><h1>Los cachorros de Briska</h1></div>
+        <a class="cx-volver" href="@(Request.Query["de"] == "juegos" ? "/Juegos" : "/Mundo/ReinoUnido")" aria-label="Volver">‹</a>
+        <div><p class="cx-ante">Reino Unido · Prueba de los reflejos</p><h1>Los cachorros de Briska</h1></div>
     </header>
     <p class="cx-entrada">En Londres llueve y los cachorros del parque quieren irse a casa. Andan solos, en fila, sin mirar. Ábreles camino, que de mirar ya se encarga Briska (no mira).</p>
     <ul class="cx-cifras">

@@ -8,20 +8,22 @@ namespace Love.Services;
 /// hay que abrir camino hasta casa. Niveles propios en Seed/cachorros-niveles.json (tools/mundo/cachorros-sim.js). El móvil
 /// manda las órdenes que ha dado, con su paso, y aquí se vuelve a jugar el nivel (mismas reglas que js/mundo/cachorros-motor.js)
 /// para darlo por bueno. Hasta que abre su parada solo lo ve el administrador: el destino es sorpresa.
+/// Es la prueba de los reflejos del Reino Unido: abre con el país y, con cinco niveles, da la prueba y su Briska (Fable).
 /// </summary>
-public class CachorrosLondres(ConfigService cfg, Marcas marcas, IWebHostEnvironment env)
+public class CachorrosLondres(ConfigService cfg, Marcas marcas, IWebHostEnvironment env, MundoBriska mundo, Briskas briskas)
 {
     public const string Juego = "cachorros";
     public const int NivelesPrueba = 5;
-    public static readonly DateTime Abre = new(2027, 2, 18, 16, 0, 0);
-    public static bool YaAbierto => Reloj.Ahora >= Abre;
-    public static bool Abierto(ClaimsPrincipal u) => YaAbierto || u.EsAdmin();
+    static MundoBriska.Pais Pais => MundoBriska.ReinoUnido;
+    public static bool YaAbierto => Pais.YaAbierto;
+    public static bool Abierto(ClaimsPrincipal u) => Pais.Abierto(u);
+    public record Premio(string Nombre, string Frase, string? Img);
 
     public record Nivel(string Nombre, string Pista, int Cachorros, int Meta, Dictionary<string, int> Ordenes, string[] Filas, JsonElement[][] Solucion, int? Cada);
     /// <summary>Lo que lleva: los mejores puntos de cada nivel superado (por número).</summary>
     public class Ficha { public Dictionary<int, int> N { get; set; } = []; }
     public record Orden(int T, int Perro, char K);
-    public record Resultado(int Puntos, int Salvados, int Total, bool Record, bool Superada, object? Dado);
+    public record Resultado(int Puntos, int Salvados, int Total, bool Record, bool Superada, List<Premio> Briskas, object? Dado);
 
     static string Clave(int u) => $"cachorros:{u}";
     static List<Nivel>? _niveles;
@@ -46,8 +48,20 @@ public class CachorrosLondres(ConfigService cfg, Marcas marcas, IWebHostEnvironm
         f.N[nivel] = Math.Max(puntos, f.N.GetValueOrDefault(nivel));
         await cfg.Set(Clave(u), JsonSerializer.Serialize(f));
         var total = f.N.Values.Sum(); var prueba = f.N.Count >= NivelesPrueba;
+        var nuevas = new List<Premio>();
+        if (prueba)
+        {
+            await mundo.Marcar(u, Pais.Marca("arcade"));
+            var id = Pais.Prueba("arcade").Premio!;
+            if (await briskas.Desbloquear(u, id))
+            {
+                var b = Pais.Briska(id);
+                nuevas.Add(new(b.Nombre, b.Frase, briskas.Imagen(b)));
+                await marcas.Anunciar(u, "briska:" + id, 0);
+            }
+        }
         var (record, _, dado) = await marcas.Apuntar(u, Juego, total, prueba);
-        return new(puntos, salvados, total, record, prueba, dado);
+        return new(puntos, salvados, total, record, prueba, nuevas, dado);
     }
 
     // ---------- las reglas, repetidas ----------

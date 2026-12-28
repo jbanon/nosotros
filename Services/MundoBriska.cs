@@ -51,6 +51,8 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         public bool RotuloAbajo { get; init; }
         /// <summary>El rótulo del mapa va a la izquierda del punto (cuando el vecino de la derecha lo pisa).</summary>
         public bool RotuloIzquierda { get; init; }
+        /// <summary>Nombre corto para el mapa, si el entero no cabe.</summary>
+        public string? RotuloMapa { get; init; }
         /// <summary>Dónde cae en el mapa.</summary>
         public required double Lon { get; init; }
         public required double Lat { get; init; }
@@ -283,7 +285,33 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
-    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega];
+    /// <summary>
+    /// Reino Unido (ruta de Javier, 2026-12-28): se abre el jueves 18-2-2027 a las 16:00. La caja de pescado de Noruega llega de
+    /// madrugada al mercado de pescado de Londres. Sellos en inglés. La maestra es Gwen, una corgi galesa que mide un palmo y manda
+    /// en todo sin levantar la voz: pide perdón antes de cada orden y a las cinco para el mundo para el té. Llama a Briska
+    /// «querida». Los cachorros del juego son sus alumnos, no de Briska. La del puesto de pescado frito es Maggie.
+    /// </summary>
+    public static readonly Pais ReinoUnido = new("reinounido", "Reino Unido", "Britain", "en", "/Mundo/ReinoUnido")
+    {
+        Parada = "Novena parada", Icono = "mu-paraguas", Maestro = "La maestra Gwen", Lon = -0.1, Lat = 51.5, Episodio = 9, RotuloIzquierda = true, RotuloMapa = "R. Unido",   // Londres
+        Abre = new DateTime(2027, 2, 18, 16, 0, 0),
+        Resumen = "La maestra Gwen, una corgi que manda en todo pidiendo perdón; cinco pruebas, seis Briskas y una fila de cachorros bajo la lluvia.",
+        Emoji = "☂️", SalaTexto = "Seis disfraces más. El de guardia no se mueve ni parpadea. Casi nunca.", BriskaSello = "corgi",
+        Pruebas =
+        [
+            new("arcade", "play", "play · juego", "La prueba de los reflejos", "Los cachorros de Briska: una fila de cachorros que andan solos y no miran por dónde. Hay que abrirles camino.", "/Juegos/Cachorros", "Reflejos", "paraguas"),
+            new("puzzles", "picture", "picture · imagen", "La prueba de la paciencia", "Tres fotos de una isla donde hasta las piedras hacen fila.", "/Mundo/ReinoUnido/Puzzles", "Paciencia", "guardia") { Pronto = true },
+            new("murdokus", "clue", "clue · pista", "La prueba del olfato", "Aquí los misterios pasan a la hora del té, y nadie levanta la voz.", "/Mundo/ReinoUnido/Murdokus", "Olfato", "bobby") { Pronto = true },
+            new("cuentos", "tale", "tale · cuento", "La prueba del oído", "Cuentos con gigantes, gatos y alcaldes, contados con muy buenos modales.", "/Mundo/ReinoUnido/Cuentos", "Oído", "tetera") { Pronto = true },
+            new("historia", "memory", "memory · memoria", "La prueba de la memoria", "Una niña que encontró un monstruo en una piedra, y los primeros perros que guiaron a alguien.", "/Mundo/ReinoUnido/Historia", "Memoria", "gaitera") { Pronto = true },
+        ],
+        Extras =
+        [
+            new("tour", "tour", "tour · paseo", "Un paseo por el Reino Unido", "De las montañas del norte al río de Londres, con paraguas.", null),
+        ],
+    };
+
+    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido];
     /// <summary>
     /// Las que se enseñan en el mapa y en el pasaporte: las que ya puede abrir y, cerrada, solo la siguiente («próximamente»).
     /// De las de más allá no se dice ni el nombre: el destino es sorpresa.
@@ -314,6 +342,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(Arabia.Despedida, "arabia/sello.md", "diario", "De cómo nos sellaron bajo las estrellas", "Diario de Bripulgosa · Arabia, última noche", "بلاد العرب", "Sellado", "/Mundo", "arabia"),
         new(Laponia.Llegada, "laponia/llegada.md", "diario", "De cómo llegamos a Laponia con un oso que toca el tambor", "Diario de Bripulgosa · Laponia, día 1", "matka", "Leído", "/Mundo/Laponia", "laponia"),
         new(Noruega.Llegada, "noruega/llegada.md", "diario", "De cómo llegamos a Noruega y nos cobraron la entrada", "Diario de Bripulgosa · Noruega, día 1", "reise", "Leído", "/Mundo/Noruega", "noruega"),
+        new(ReinoUnido.Llegada, "reinounido/llegada.md", "diario", "De cómo llegamos a Londres oliendo a pescado", "Diario de Bripulgosa · Reino Unido, día 1", "diary", "Leído", "/Mundo/ReinoUnido", "reinounido"),
         new(Noruega.Despedida, "noruega/sello.md", "diario", "De cómo nos sellaron con una pata mojada", "Diario de Bripulgosa · Noruega, último día", "Norge", "Sellado", "/Mundo", "noruega"),
         new(Laponia.Despedida, "laponia/sello.md", "diario", "De cómo nos selló una señora con cuernos", "Diario de Bripulgosa · Laponia, último día", "Lappi", "Sellado", "/Mundo", "laponia"),
         new(Rusia.Despedida, "rusia/sello.md", "diario", "De cómo nos sellaron cinco veces", "Diario de Bripulgosa · Rusia, último día", "Россия", "Sellado", "/Mundo", "rusia"),

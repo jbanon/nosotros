@@ -19,6 +19,8 @@
         <radialGradient id="mu-farol-luz" cx=".42" cy=".4" r=".6">
             <stop offset="0" stop-color="#ffd27a" stop-opacity=".75" /><stop offset=".55" stop-color="#ff9a52" stop-opacity=".18" /><stop offset="1" stop-color="#000" stop-opacity=".16" />
         </radialGradient>
+        @* Reino Unido: un paraguas, para la tarjeta del mapa *@
+        @if (Love.Services.MundoBriska.ReinoUnido.Abierto(User)) {<symbol id="mu-paraguas" viewBox="0 0 48 42"><path d="M24 6C12 6 4 14 3 24c3-3 6-3 8 0 3-3 7-3 10 0h6c3-3 7-3 10 0 2-3 5-3 8 0C44 14 36 6 24 6z" fill="#e23a4e" /><path d="M24 6c-5 4-6 12-3 18M24 6c5 4 6 12 3 18" fill="none" stroke="#96091f" stroke-width="1.400" /><path d="M24 3v4M24 24v11q0 4-4 4t-4-4" fill="none" stroke="#fff4dc" stroke-width="2.200" stroke-linecap="round" /></symbol>}
         @* Noruega: una gaviota, para la tarjeta del mapa *@
         @if (Love.Services.MundoBriska.Noruega.Abierto(User)) {<symbol id="mu-gaviota" viewBox="0 0 48 38"><path d="M24 8c7 0 11 5 11 12 0 6-4 10-11 10S13 26 12 20c0-3 1-6 3-8" fill="#fff4dc" /><path d="M27 15c7 1 13 6 17 13-7 2-14 1-18-3-2-3-1-8 1-10z" fill="#c9d3da" /><circle cx="19" cy="11" r="7.500" fill="#fff4dc" /><path d="M12.500 12.500L2 15c-1 1.500 0 3 2 3l9.500-1.500z" fill="#f2c230" /><circle cx="16.500" cy="10" r="1.500" fill="#17435e" /><path d="M20 30v5M27 30v5M17 35.500h6M24 35.500h6" stroke="#f2c230" stroke-width="2" stroke-linecap="round" /></symbol>}
         @* Laponia: una rena con su cuerna, para la tarjeta del mapa *@

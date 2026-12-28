@@ -35,6 +35,6 @@ public class CachorrosModel(CachorrosLondres cachorros) : PageModel
         }
         catch (Exception e) when (e is InvalidOperationException or FormatException or OverflowException or ArgumentOutOfRangeException or NullReferenceException) { return BadRequest(); }
         var r = await cachorros.Fin(Yo, nivel, ordenes);
-        return r == null ? BadRequest() : new JsonResult(new { puntos = r.Puntos, total = r.Total, record = r.Record, superada = r.Superada, dado = r.Dado });
+        return r == null ? BadRequest() : new JsonResult(new { puntos = r.Puntos, total = r.Total, record = r.Record, superada = r.Superada, briskas = r.Briskas.Select(b => new { nombre = b.Nombre, frase = b.Frase, img = b.Img }), dado = r.Dado });
     }
 }
