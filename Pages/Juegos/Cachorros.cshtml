@@ -1,0 +1,59 @@
+@page
+@model Love.Pages.Juegos.CachorrosModel
+@{
+    ViewData["Title"] = "Los cachorros de Briska";
+    var f = Model.Ficha;
+    const int Prueba = Love.Services.CachorrosLondres.NivelesPrueba;
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mimo.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/cachorros.css" asp-append-version="true" />
+}
+<div class="cx" id="cx" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
+    <header class="cx-cab">
+        <a class="cx-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div><p class="cx-ante">Briska por el mundo</p><h1>Los cachorros de Briska</h1></div>
+    </header>
+    <p class="cx-entrada">En Londres llueve y los cachorros del parque quieren irse a casa. Andan solos, en fila, sin mirar. Ábreles camino, que de mirar ya se encarga Briska (no mira).</p>
+    <ul class="cx-cifras">
+        <li><b id="cx-total">@f.N.Values.Sum()</b><span>puntos</span></li>
+        <li><b id="cx-hechos">@f.N.Count/10</b><span>niveles</span></li>
+    </ul>
+    <p class="cx-liston">@(f.N.Count >= Prueba ? "Reto superado. A por todas las estrellas." : $"El reto: resolver {Prueba} niveles.")</p>
+    <ol class="cx-niveles" id="cx-niveles"></ol>
+    <h2>Cómo se juega</h2>
+    <ul class="cx-reglas">
+        <li>Elige una <b>orden</b> abajo y <b>toca un cachorro</b>. En <b>pausa</b> también vale.</li>
+        <li><b>Sentado</b> frena a los demás, <b>Escarba</b> baja, <b>Roe</b> abre de frente, <b>Escalera</b> sube, <b>Paraguas</b> para las caídas y <b>¡Guau!</b> los da la vuelta a todos.</li>
+        <li>Ni al agua ni caídas de más de cuatro casillas. La piedra oscura no se toca.</li>
+        <li>Hay que llevar a casa los que pide cada nivel. Las órdenes que sobren dan puntos.</li>
+    </ul>
+</div>
+
+<div class="cx-pantalla" id="cx-pantalla" hidden>
+    <div class="cx-hud">
+        <button type="button" class="cx-mini" id="cx-salir" aria-label="Salir">✕</button>
+        <div class="cx-num"><b id="cx-casa">0/0</b><span>en casa</span></div>
+        <div class="cx-num"><b id="cx-faltan">0</b><span>por salir</span></div>
+        <button type="button" class="cx-mini" id="cx-pausa" aria-label="Pausa">❚❚</button>
+        <button type="button" class="cx-mini" id="cx-prisa" aria-label="Deprisa">▶▶</button>
+        <button type="button" class="cx-mini" id="cx-mudo" aria-label="Sonido">♪</button>
+    </div>
+    <p class="cx-cual" id="cx-cual"></p>
+    <div class="cx-marco" id="cx-marco">
+        <canvas id="cx-canvas"></canvas>
+        <div class="cx-cartel" id="cx-cartel" hidden></div>
+    </div>
+    <div class="cx-ordenes" id="cx-ordenes"></div>
+    <div class="cx-pie">
+        <button type="button" id="cx-repite">↻ Repetir</button>
+        <button type="button" id="cx-terminar">⚑ Terminar</button>
+    </div>
+</div>
+<script id="cx-datos" type="application/json">@Html.Raw(Model.Datos.Replace("</", "<\\/"))</script>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script src="/js/mundo/mimo.js" asp-append-version="true"></script>
+    <script src="/js/mundo/cachorros-motor.js" asp-append-version="true"></script>
+    <script src="/js/mundo/cachorros.js" asp-append-version="true"></script>
+}
