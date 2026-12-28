@@ -41,3 +41,19 @@ sin más cambios; en la app se trocean como puzzle. La atribución se enseña al
 
 Descargadas de Wikimedia Commons el 2026-12-28 (al tamaño original las que no llegan a 1280 px; 960 px de ancho las verticales),
 pasadas a WebP, sin más cambios. «El tren más largo del mundo» reutiliza `tour/tren.webp` y `tour/via.webp`.
+
+## La música del taller (`rusia/musica.json`, sonido en `rusia/musica/*.m4a`)
+
+| Fichero | Pieza | Origen | Autor de la obra | Intérprete | Licencia de la grabación |
+|---|---|---|---|---|---|
+| `gusli.m4a` | гусли, pieza para gusli de 25 cuerdas | <https://commons.wikimedia.org/wiki/File:Gusli_25-stringed_tune_by_Kirill_Bogomilov.webm> | Kirill Bogomilov | Kirill Bogomilov; grabación de Kirill Dorokhov | CC BY-SA 4.0 |
+| `korobushka.m4a` | «Коробушка» («Korobushka»), canción tradicional (disco Victor, 1927) | <https://commons.wikimedia.org/wiki/File:Коробушка,_Давид_Медов,_акк._оркестр,_Victor,_1927.ogg> | Tradicional; letra de Nikolái Nekrásov (1861) | David Medoff con orquesta de acordeones | Dominio público |
+
+Descargadas de Wikimedia Commons por Atlas (candidatas en muestras de 30 s). Elegidas por Arq el 2026-12-28 (la 2 de fondo y la 2
+y la 4 en el apartado), porque Javier dijo «las dudas, lo recomendado»; él puede cambiarlas. Descartadas: la 3 («Kalinka», hecha
+con sintetizador: Javier no quiere nada generado) y la 1 (no consta qué obra tocan). Nadie las ha oído: ni Atlas ni Fable pueden.
+Cambios: silencio recortado al principio y al final, volumen igualado a −19 LUFS (loudnorm de ffmpeg en dos pasadas) y conversión
+a AAC (80 kbps). Enteras, sin cortes. Solo se sirven dentro de la app, con sesión.
+
+`musica/fondo.m4a` (la música de fondo de la portada, apagada por defecto) es `gusli.m4a`, entera y en bucle, a −28 LUFS, con un
+fundido de entrada de 1,5 s.

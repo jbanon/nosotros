@@ -225,6 +225,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Extras =
         [
             new("tour", "круг", "krug · vuelta", "Un paseo por Rusia", "De Moscú al lago más hondo del mundo, sin bajarse del tren.", "/Mundo/Rusia/Tour"),
+            new("musica", "звук", "zvuk · sonido", "La música del taller", "Un gusli de veinticinco cuerdas y un disco de 1927 que se acelera solo.", "/Mundo/Rusia/Musica"),
         ],
     };
 

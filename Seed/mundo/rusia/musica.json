@@ -1,0 +1,28 @@
+[
+  {
+    "id": "gusli",
+    "hanzi": "гусли",
+    "titulo": "Veinticinco cuerdas",
+    "instrumento": "Gusli",
+    "seg": 85,
+    "nota": "El gusli es el instrumento de cuerda más antiguo de Rusia: una caja plana de madera con las cuerdas tendidas por encima, que se toca sobre las rodillas, pulsando con una mano y apagando con la otra las cuerdas que no tienen que sonar. Era el instrumento de los que iban de pueblo en pueblo cantando las historias de los héroes de antes. Los antiguos tenían cinco o siete cuerdas. Este tiene veinticinco. Es la que suena bajito en la portada.",
+    "pulga": "La cuarta dice que con esto se cuentan mejor los cuentos. La pequeña, que con esto se cuentan más largos. Briska se ha dormido en el compás tres, que por lo visto era lo que se pretendía.",
+    "autor": "Kirill Bogomilov",
+    "interprete": "Kirill Bogomilov (gusli); grabación de Kirill Dorokhov",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Gusli_25-stringed_tune_by_Kirill_Bogomilov.webm"
+  },
+  {
+    "id": "korobushka",
+    "hanzi": "Коробушка",
+    "titulo": "La cajita del buhonero",
+    "instrumento": "Voz y acordeones",
+    "seg": 181,
+    "nota": "«Korobushka» quiere decir «cajita»: la que llevaba al hombro el vendedor ambulante, llena de telas y de cintas. La canción cuenta cómo regatea con una muchacha, y la letra sale de un poema de 1861. La melodía es de las más conocidas del mundo, aunque casi nadie sabe cómo se llama: empieza despacio y se va acelerando, porque es para bailar. Este disco es de 1927, con orquesta de acordeones, y suena a lo que es: se oye la aguja.",
+    "pulga": "Briska ha oído la palabra «cajita» y ha ido derecha a la nuestra. Dice que se la sabe. No se la sabe, pero ha movido el rabo a compás, cada vez más deprisa, hasta que ha tirado un bote de barniz.",
+    "autor": "Canción tradicional rusa; letra de Nikolái Nekrásov (1861)",
+    "interprete": "David Medoff, con orquesta de acordeones; disco Victor, 1927",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Коробушка,_Давид_Медов,_акк._оркестр,_Victor,_1927.ogg"
+  }
+]
