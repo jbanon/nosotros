@@ -398,6 +398,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Extras =
         [
             new("tour", "سفر", "safar · viaje", "Un paseo por Marruecos", "De la ciudad azul del norte a las dunas del sur, con el maestro por arriba.", "/Mundo/Marruecos/Tour"),
+            new("musica", "نغم", "nagham · melodía", "La radio de la azotea", "Una canción de Casablanca de las de ahora y un disco de 1929 con una voz de las de antes.", "/Mundo/Marruecos/Musica"),
         ],
     };
 

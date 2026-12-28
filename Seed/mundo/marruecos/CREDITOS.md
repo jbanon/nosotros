@@ -28,4 +28,22 @@ a WebP, sin recortes ni más cambios. El autor y la licencia de cada foto van en
 | `dromedarios.webp` | Dromedarios en Erg Chebbi | <https://commons.wikimedia.org/wiki/File:%22Ein_beeindruckender_Teil_der_Sahara%22._05.jpg> | Holger Uwe Schmitt | CC BY-SA 4.0 |
 
 Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
-sin más cambios (salvo `dromedarios.webp`, recortada por los lados a 1146×716 para que las piezas no salgan demasiado alargadas); en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle. 
+sin más cambios (salvo `dromedarios.webp`, recortada por los lados a 1146×716 para que las piezas no salgan demasiado alargadas); en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle.
+
+## La radio de la azotea (`marruecos/musica.json`, sonido en `marruecos/musica/*.m4a`)
+
+| Fichero | Pieza | Origen | Autor de la obra | Intérprete | Licencia de la grabación |
+|---|---|---|---|---|---|
+| `matensah.m4a` | «Ma tensah» | <https://commons.wikimedia.org/wiki/File:مجموعة_استرياس_-ماتنساه.wav> | Rachid Kasraoui (letra y música) | Grupo Estrellas (Casablanca, 2016) | CC BY-SA 4.0 (subida por el propio autor como obra suya) |
+| `aita.m4a` | «Aita baidauía» | <https://commons.wikimedia.org/wiki/File:Âaita_Baidaouiya_(1929).ogg> | Canto tradicional | Aicha El Hertitia; grabado por Harold Fleming en Casablanca, julio de 1929 (disco Gramophone K-4631) | Dominio público |
+| `fondo.m4a` | Música de laúd (pieza 1) | <https://commons.wikimedia.org/wiki/File:Oud_music_by_Andy_R._Jordan_1V2_long.mp3> | Andy R. Jordan | Andy R. Jordan, laúd (encargo de la Fundación Wikimedia, 2018); no es un intérprete marroquí | CC BY-SA 3.0 |
+
+Descargadas de Wikimedia Commons por Atlas. Elegidas por Arq el 2026-12-28 entre cuatro candidatas; Javier puede cambiarlas.
+Licencias leídas en la ficha de cada una en Commons (Fable, 2026-12-28). Nadie las ha oído: ni Atlas ni Fable pueden.
+La letra de la aita no se ha traducido y no se afirma nada de ella. Cambios: silencio recortado al principio y al final, volumen
+igualado a −19 LUFS (loudnorm de ffmpeg en dos pasadas) y conversión a AAC (80 kbps). Van enteras, sin cortes. La versión así
+cambiada de «Ma tensah» se comparte con la misma licencia que su original (CC BY-SA 4.0). Solo se sirven dentro de la app, con sesión.
+
+`musica/fondo.m4a` (la música de fondo de la portada, apagada por defecto) es la pieza entera, con fundido de entrada de 1,5 s
+y de salida de 6 s, en bucle, a −28 LUFS. La versión así cambiada se comparte con la misma licencia que su original (CC BY-SA 3.0).
+
