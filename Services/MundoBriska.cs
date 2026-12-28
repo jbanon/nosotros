@@ -308,6 +308,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Extras =
         [
             new("tour", "tour", "tour · paseo", "Un paseo por el Reino Unido", "De las montañas del norte al río de Londres, con paraguas.", "/Mundo/ReinoUnido/Tour"),
+            new("musica", "sound", "sound · sonido", "La música de la isla", "Una banda de gaitas que no sabe tocar bajito y una canción de hace cuatrocientos años.", "/Mundo/ReinoUnido/Musica"),
         ],
     };
 

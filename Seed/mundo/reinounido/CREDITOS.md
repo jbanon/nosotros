@@ -29,3 +29,21 @@ a WebP, sin recortes ni más cambios. El autor y la licencia de cada foto van en
 
 Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle. 
+
+## La música de la isla (`reinounido/musica.json`, sonido en `reinounido/musica/*.m4a`)
+
+| Fichero | Pieza | Origen | Autor de la obra | Intérprete | Licencia de la grabación |
+|---|---|---|---|---|---|
+| `gaitas.m4a` | «Skye Boat Song», banda de gaitas | <https://commons.wikimedia.org/wiki/File:Skye_Boat_Song.ogg> | Tradicional escocesa (letra de 1884) | Clan Stewart Pipe Band; Pandora Records | CC BY-SA 2.0 |
+| `greensleeves.m4a` | «Greensleeves», instrumentos antiguos | <https://commons.wikimedia.org/wiki/File:Greensleeves._La_Juglaresa.opus> | Anónimo inglés, siglo XVI | Emilio Villalba y Sara Marina, disco «La Pequeña Juglaresa» (2020) | CC BY 3.0 |
+| `fondo.m4a` | Serenata para cuerdas, op. 20, primer movimiento | <https://commons.wikimedia.org/wiki/File:Serenade_for_Strings_-mvt-1-_Elgar.ogg> | Edward Elgar (1857-1934), dominio público | Cuerdas del Ejército de EE. UU. (U.S. Army Strings) | Dominio público (obra del gobierno federal de EE. UU.) |
+
+Descargadas de Wikimedia Commons por Atlas. Elegidas por Arq el 2026-12-28 entre ocho candidatas, porque Javier dijo «las dudas,
+lo recomendado»; él puede cambiarlas. Nadie las ha oído: ni Atlas ni Fable pueden. De «Greensleeves» no sabemos si lleva voz.
+Cambios: silencio recortado al principio y al final, volumen igualado a −19 LUFS (loudnorm de ffmpeg en dos pasadas) y conversión
+a AAC (80 kbps). Las dos del apartado van enteras, sin cortes. Las versiones así cambiadas de «Skye Boat Song» y «Greensleeves» se
+comparten con la misma licencia que su original (CC BY-SA 2.0 y CC BY 3.0). Solo se sirven dentro de la app, con sesión.
+
+`musica/fondo.m4a` (la música de fondo de la portada, apagada por defecto) es el primer movimiento de la serenata: el fichero de
+Commons trae la obra entera (12 min 37 s) y se ha cortado en la pausa tras el primer movimiento (0:00–3:17), con fundido de
+entrada de 1,5 s y de salida de 6 s, en bucle, a −28 LUFS.

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "gaitas",
+    "hanzi": "Skye Boat Song",
+    "titulo": "La canción de la barca de Skye",
+    "instrumento": "Gaitas",
+    "seg": 60,
+    "nota": "Una banda de gaitas escocesas, de las de verdad: muchas gaitas tocando lo mismo a la vez. La melodía es un aire antiguo de remeros, y la letra que le pusieron en 1884 cuenta una huida: la de un príncipe que en 1746, perdida la batalla, escapó en barca a la isla de Skye disfrazado de criada. La gaita es un instrumento que no sabe callarse: el aire sale de una bolsa que se aprieta con el brazo, así que suena sin parar, sin silencios entre nota y nota, con tres tubos que zumban siempre igual por debajo. Dura un minuto. Se oye desde lejos.",
+    "pulga": "Briska ha aullado desde la primera nota hasta la última, muy afinada, mirando al techo. La maestra ha esperado al final, ha pedido perdón y ha dicho que cantar está muy bien, querida, pero que se avisa.",
+    "autor": "Tradicional escocesa",
+    "interprete": "Clan Stewart Pipe Band; Pandora Records",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Skye_Boat_Song.ogg"
+  },
+  {
+    "id": "greensleeves",
+    "hanzi": "Greensleeves",
+    "titulo": "Mangas verdes",
+    "instrumento": "Instrumentos antiguos",
+    "seg": 153,
+    "nota": "La canción inglesa más vieja que casi todo el mundo sabe tararear. Está apuntada por primera vez en 1580, y habla de una dama de mangas verdes que no hace ni caso a quien le canta. Durante siglos se ha contado que la compuso un rey, Enrique VIII, para una novia. No es verdad: está hecha a una moda que llegó a Inglaterra cuando él ya había muerto. Pero el cuento ha durado más que el rey. Aquí la tocan dos músicos españoles, Emilio Villalba y Sara Marina, con instrumentos como los de entonces, en un disco de música antigua pensado para niños.",
+    "pulga": "La maestra se la sabe entera y la ha seguido con una oreja, muy discreta. Briska ha preguntado de qué color eran las otras mangas. No consta. Lo he apuntado como asunto pendiente desde 1580.",
+    "autor": "Anónimo inglés, siglo XVI",
+    "interprete": "Emilio Villalba y Sara Marina, del disco «La Pequeña Juglaresa» (2020)",
+    "licencia": "CC BY 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Greensleeves._La_Juglaresa.opus"
+  }
+]
