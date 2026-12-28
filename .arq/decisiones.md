@@ -1169,6 +1169,10 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Las pantallas están en `Seed/bumpy/` (se sirven solo con sesión). **Ninguna se sube sin pasar `tools/bumpy/comprobar.js`.**
 
 ## Briska por el mundo (Javier, 2026-12-27) — plan en `.arq/borradores/briska-por-el-mundo.md`
+- **Ruta y ritmo** (Javier, 2026-12-28): 25 paradas, una por semana, los jueves a las 16:00 (hora de Madrid), en el orden y con los
+  juegos de `.arq/borradores/ruta-mundo.md`. Cada país lleva un «pequeño tour» (8-10 fotos comentadas). Desde India, parada estándar
+  (más pequeña que China y Japón; ver el borrador). Juegos clásicos: se copia la mecánica, nunca el nombre, los dibujos ni los niveles,
+  y no se repiten juegos que ya hay en la app. Nada religioso en maestros, Briskas ni gags. Las dudas, «lo recomendado».
 - **Historia marco, «El pasaporte de las mil huellas»** (aprobada por Javier): la Muy Antigua Hermandad de Perros Guía del Mundo le manda a
   Briska una carta con lacre: para ser perra guía de verdad hay que guiar en cualquier parte. Pasaporte en blanco; en cada país un maestro
   pone **cinco pruebas** (reflejos, paciencia, olfato, oído y memoria = juego, puzzles, murdokus, cuentos e historia) y estampa su sello.

@@ -1,6 +1,6 @@
 # Programadores de Nosotros (Javier, 2026-12-10)
 
-Cuatro sesiones de Claude Code, cada una con control remoto (Javi las ve en claude.ai/code, sección «Nosotros»):
+Cinco sesiones de Claude Code, cada una con control remoto (Javi las ve en claude.ai/code, sección «Nosotros»):
 
 | Sesión | Modelo | Dónde trabaja | Rama | Puerto local |
 |---|---|---|---|---|
@@ -8,6 +8,7 @@ Cuatro sesiones de Claude Code, cada una con control remoto (Javi las ve en clau
 | **Nosotros-Opus** | Opus | `~/proyectos/love-opus` | `opus` | 5101 |
 | **Nosotros-Sonnet** | Sonnet | `~/proyectos/love-sonnet` | `sonnet` | 5102 |
 | **Nosotros-Fable** | Fable | `~/proyectos/love-fable` | `fable` | 5103 |
+| **Nosotros-Atlas** | Fable | `~/proyectos/love-atlas` | `atlas` | 5104 |
 
 Se arrancan solas al encender la máquina, conservando el contexto: `tools/sesiones/nosotros.sh` (crontab `@reboot`).
 
@@ -20,6 +21,8 @@ Se arrancan solas al encender la máquina, conservando el contexto: `tools/sesio
   revisiones.
 - **Fable** (desde 2026-12-27): el apartado «Briska por el mundo» (`.arq/borradores/briska-por-el-mundo.md`),
   empezando por China; diseño, contenido y estética muy cuidada.
+- **Atlas** (desde 2026-12-28): contenido de las paradas de «Briska por el mundo» (tour del país, cuentos, historia,
+  puzzles, murdokus y música), siempre por delante de la parada que toca. Fable es quien manda en cada parada.
 - Las tareas llegan de **Javi** (directamente) o de **Arq** (por mensaje). Sin tarea, no se empieza nada. Al terminar,
   avisad a quien os la dio. Si os la dio Arq, también por mensaje: `SendMessage` a `Nosotros-Arq`, y `ListAgents` si no lo
   encontráis.
@@ -67,7 +70,7 @@ cerrados con Javi: mandan) y `.arq/tareas.md` (hilos abiertos). `DISEÑO.md`, so
 export PATH=$PATH:~/.dotnet:~/.dotnet/tools DOTNET_ROOT=~/.dotnet
 dotnet build -nologo -v q
 # servidor en vuestro puerto (Kestrel lee el puerto de appsettings.json; se cambia por variable):
-P=5101   # Opus 5101 · Sonnet 5102 · Fable 5103 · Arq 5100
+P=5101   # Opus 5101 · Sonnet 5102 · Fable 5103 · Atlas 5104 · Arq 5100
 kill $(ss -ltnp | grep ":$P " | grep -o 'pid=[0-9]*' | cut -d= -f2) 2>/dev/null
 (Kestrel__Endpoints__Http__Url=http://0.0.0.0:$P setsid nohup dotnet run --no-build > /tmp/love-$P.log 2>&1 &)
 ```
@@ -87,6 +90,6 @@ kill $(ss -ltnp | grep ":$P " | grep -o 'pid=[0-9]*' | cut -d= -f2) 2>/dev/null
   `js/dado.js`, `css/app.css`.
 
 ## Revisión cruzada (Javier, 2026-12-27)
-Opus y Fable se revisan entre ellos: al terminar una entrega, mandad el commit al otro (`SendMessage`) para una revisión de
+Opus, Fable, Atlas y Sonnet se revisan entre ellos: al terminar una entrega, mandad el commit al otro (`SendMessage`) para una revisión de
 código y de aspecto (capturas claro/oscuro). Quien revisa contesta con fallos concretos o «OK»; los arreglos los hace el autor.
 Solo después se avisa a Nosotros-Arq. Revisar no bloquea vuestra propia cola: hacedlo al acabar el paso en el que estéis.

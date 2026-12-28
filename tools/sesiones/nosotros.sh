@@ -1,9 +1,10 @@
 #!/bin/bash
-# Arranca (si no están ya) las cuatro sesiones de Claude Code de Nosotros, con control remoto y conservando su contexto:
+# Arranca (si no están ya) las cinco sesiones de Claude Code de Nosotros, con control remoto y conservando su contexto:
 #   Nosotros-Arq    (~/proyectos, retoma su conversación por id)
 #   Nosotros-Opus   (~/proyectos/love-opus, --continue)
 #   Nosotros-Sonnet (~/proyectos/love-sonnet, --continue)
 #   Nosotros-Fable  (~/proyectos/love-fable, --continue)
+#   Nosotros-Atlas  (~/proyectos/love-atlas, --continue)
 # Idempotente: si la sesión tmux ya existe, no la toca. Se lanza a mano o al encender (crontab @reboot).
 # Roles y reglas: .arq/programadores.md
 set -uo pipefail
@@ -41,3 +42,4 @@ lanzar nosotros-arq    Nosotros-Arq    "$BASE"             -      "$ARQ_ID" prog
 lanzar nosotros-opus   Nosotros-Opus   "$BASE/love-opus"   opus   -
 lanzar nosotros-sonnet Nosotros-Sonnet "$BASE/love-sonnet" sonnet -
 lanzar nosotros-fable  Nosotros-Fable  "$BASE/love-fable"  fable  -
+lanzar nosotros-atlas  Nosotros-Atlas  "$BASE/love-atlas"  fable  -
