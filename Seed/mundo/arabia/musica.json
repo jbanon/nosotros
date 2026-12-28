@@ -1,0 +1,28 @@
+[
+  {
+    "id": "oud",
+    "hanzi": "عود",
+    "titulo": "El laúd de las caravanas",
+    "instrumento": "Oud",
+    "seg": 68,
+    "nota": "El oud es un laúd con la panza de media pera, el mástil corto y sin trastes, y once cuerdas: cinco parejas y una suelta. Se toca con una púa larga. Es el abuelo del laúd y de la guitarra: llegó a Europa por España hace más de mil años, y hasta el nombre se quedó, porque «laúd» viene de «al-ʿūd», que quiere decir «la madera». Es la que suena bajito en la portada.",
+    "pulga": "La maestra Yamila dice que con esta música se camina mejor. Luego no ha caminado. Dice que también se está parada mejor.",
+    "autor": "Andy R. Jordan",
+    "interprete": "Andy R. Jordan (oud)",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Oud_music_by_Andy_R._Jordan_1V2_long.mp3"
+  },
+  {
+    "id": "qanun",
+    "hanzi": "قانون",
+    "titulo": "Setenta y tantas cuerdas",
+    "instrumento": "Qanun",
+    "seg": 76,
+    "nota": "El qanun es una cítara plana, con forma de trapecio, que se toca sentado y con el instrumento sobre las rodillas. Tiene unas setenta y ocho cuerdas, de tres en tres, y se pulsan con dos púas sujetas a los dedos índices con unos anillos. En un lado lleva unas palanquitas para subir o bajar cada nota un poco, menos que de una tecla del piano a la siguiente: de ahí salen esas notas que parecen estar entre dos notas.",
+    "pulga": "Briska ha querido contar las cuerdas. Va por la nueve. Dice que se mueven. Le he explicado que eso es precisamente lo que hacen.",
+    "autor": "Ariel Qassis",
+    "interprete": "Ariel Qassis (qanun), 2007",
+    "licencia": "CC BY-SA 2.5",
+    "fuente": "https://commons.wikimedia.org/wiki/File:ArabicQanunSample.ogg"
+  }
+]

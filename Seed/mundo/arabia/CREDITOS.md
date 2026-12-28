@@ -42,3 +42,18 @@ ficha de Commons no dice el lugar: por eso el puzzle solo dice «océano Índico
 
 Descargadas de Wikimedia Commons el 2026-12-28 al tamaño original (no llegan a 1280 px), pasadas a WebP, sin más cambios.
 «Los nombres de las estrellas» reutiliza además `puzzles/astrolabio.webp`.
+
+## La música de la hoguera (`arabia/musica.json`, sonido en `arabia/musica/*.m4a`)
+
+| Fichero | Pieza | Origen | Autor de la obra | Intérprete | Licencia de la grabación |
+|---|---|---|---|---|---|
+| `oud.m4a` | عود, oud solo (1) | <https://commons.wikimedia.org/wiki/File:Oud_music_by_Andy_R._Jordan_1V2_long.mp3> | Andy R. Jordan | Andy R. Jordan (encargo de la Fundación Wikimedia) | CC BY-SA 3.0 |
+| `qanun.m4a` | قانون, qanun solo | <https://commons.wikimedia.org/wiki/File:ArabicQanunSample.ogg> | Ariel Qassis | Ariel Qassis, 2007 | CC BY-SA 2.5 |
+
+Descargadas de Wikimedia Commons por Atlas (candidatas en muestras de 30 s). Elegidas por Arq el 2026-12-28 (la 2 de fondo y la 2 y la 4 en el apartado), porque
+Javier dijo «las dudas, lo recomendado»; él puede cambiarlas. Nadie las ha oído: ni Atlas ni Fable pueden. Cambios: silencio
+recortado al principio y al final, volumen igualado a −19 LUFS (loudnorm de ffmpeg en dos pasadas) y conversión a AAC (80 kbps).
+Enteras, sin cortes. Solo se sirven dentro de la app, con sesión; autor, intérprete, origen y licencia se enseñan debajo de cada pieza.
+
+`musica/fondo.m4a` (la música de fondo de la portada, apagada por defecto) es `oud.m4a`, entera y en bucle, a −28 LUFS, con un
+fundido de entrada de 1,5 s.

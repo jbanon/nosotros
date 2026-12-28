@@ -1,0 +1,28 @@
+[
+  {
+    "id": "bashraf",
+    "hanzi": "بشرف",
+    "titulo": "Un disco de 1931",
+    "instrumento": "Conjunto egipcio",
+    "seg": 210,
+    "nota": "Esto es un disco de pizarra grabado hace casi cien años, y suena a lo que es: se oye la aguja. Un bashraf es una pieza solo para instrumentos, de las que se tocaban para abrir un concierto, y esta va en el modo hijaz, que es el que a nuestros oídos suena enseguida «a Oriente». No se sabe cómo se llamaban los músicos: el disco salió en 1931 en una colección alemana de música del mundo y nadie apuntó sus nombres. Es la que suena bajito en la portada.",
+    "pulga": "Es la que tiene Hasán puesta en la radio de la balda. La maestra Nefer duerme al lado y mueve una oreja en los redobles. Dice que no la está escuchando.",
+    "autor": "Tradicional («Bashraf Kuzum», maqam hijaz, segunda parte)",
+    "interprete": "Conjunto egipcio sin identificar; colección «Musik des Orients», 1931",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Baschrav_Kuzum_Maqam_Hijaz_part_2_(1931).ogg"
+  },
+  {
+    "id": "munira",
+    "hanzi": "منيرة المهدية",
+    "titulo": "La voz de Munira",
+    "instrumento": "Voz y conjunto",
+    "seg": 190,
+    "nota": "Munira al-Mahdiyya fue de las primeras cantantes egipcias que grabaron discos y la primera gran estrella de los teatros de El Cairo: la llamaban «la sultana del canto». Este disco es de hacia 1914. Entonces se cantaba delante de una bocina, sin micrófono, y había que hacerlo fuerte y de un tirón, porque en cada cara cabían tres minutos y no se podía repetir.",
+    "pulga": "Briska ha ladeado la cabeza hasta que se le ha doblado una oreja y así se ha quedado los tres minutos. Dice que no entiende la letra pero que la señora tiene razón.",
+    "autor": "Canción tradicional egipcia («Aldahre Kata Awsali»)",
+    "interprete": "Munira al-Mahdiyya; disco Baidaphon, hacia 1914",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Aldahre_Kata_Awsali_(c._1914).ogg"
+  }
+]

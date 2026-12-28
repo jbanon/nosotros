@@ -10,12 +10,16 @@ public class MusicaModel(IWebHostEnvironment env) : PageModel
     public record Pieza(string Id, string Hanzi, string Titulo, string Instrumento, int Seg, string Nota, string Pulga, string Autor, string Interprete, string Licencia, string Fuente)
     {
         public string Dura => $"{Seg / 60}:{Seg % 60:00}";
-        public string LicenciaUrl => Licencia switch
+        public string LicenciaUrl
         {
-            "CC0" => "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
-            "CC BY 3.0" => "https://creativecommons.org/licenses/by/3.0/deed.es",
-            _ => Licencia.EndsWith("4.0") ? "https://creativecommons.org/licenses/by-sa/4.0/deed.es" : "https://creativecommons.org/licenses/by-sa/3.0/deed.es",
-        };
+            get
+            {
+                if (Licencia == "CC0") return "https://creativecommons.org/publicdomain/zero/1.0/deed.es";
+                if (Licencia == "Dominio público") return "https://creativecommons.org/publicdomain/mark/1.0/deed.es";
+                var p = Licencia.Split(' ');   // «CC BY-SA 4.0», «CC BY 3.0», «CC BY-SA 2.5»…
+                return p.Length == 3 && p[0] == "CC" ? $"https://creativecommons.org/licenses/{p[1].ToLowerInvariant()}/{p[2]}/deed.es" : "https://creativecommons.org/licenses/by-sa/3.0/deed.es";
+            }
+        }
         /// <summary>Dónde está publicada la grabación, para el enlace del crédito.</summary>
         public string Sitio => Fuente.Contains("archive.org") ? "Internet Archive" : "Wikimedia Commons";
     }

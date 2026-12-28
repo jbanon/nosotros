@@ -517,6 +517,7 @@ body.cq-jugando { overflow: hidden; }
 .ms-pulga img { flex: none; width: 30px; height: auto; }
 .ms-credito { margin: 0; font-size: .7rem; line-height: 1.35; color: var(--mu-suave); }
 .ms-credito a { color: inherit; }
+.ms-credito [lang="hi"] { font-family: 'PincelHi', 'Kohinoor Devanagari', 'Noto Sans Devanagari', sans-serif; }
 
 /* ---------- El sello de China (cinco pruebas superadas) ---------- */
 .mu-sellos .sellado { border: 3px double var(--mu-rojo); color: var(--mu-rojo); background: color-mix(in srgb, var(--mu-rojo) 10%, var(--mu-tarjeta)); transform: rotate(-4deg); box-shadow: 0 0 0 2px color-mix(in srgb, var(--mu-rojo) 18%, transparent); }

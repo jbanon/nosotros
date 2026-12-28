@@ -43,3 +43,18 @@ licencia (CC BY-SA 4.0 y GFDL): se usa con la CC BY-SA 4.0.
 
 Descargadas de Wikimedia Commons el 2026-12-28, reducidas a 1280 px de ancho como mucho en WebP, sin recortes. El pie y el crédito de
 cada una van en el propio texto (`historia/cero.md` y `historia/taj.md`).
+
+## La música del atardecer (`india/musica.json`, sonido en `india/musica/*.m4a`)
+
+| Fichero | Pieza | Origen | Autor de la obra | Intérprete | Licencia de la grabación |
+|---|---|---|---|---|---|
+| `yaman.m4a` | यमन, raga Yaman, sitar solo | <https://commons.wikimedia.org/wiki/File:Sitar_sample_yaman.ogg> | Tradicional (raga) | Tito Dutta, 2011 | CC BY-SA 3.0 |
+| `sitartabla.m4a` | Sitar y tabla en directo (raga sin identificar), Freedom Jam, Bangalore, 16-8-2015 | <https://commons.wikimedia.org/wiki/File:Sitar_and_Tabla_rendition_-_Freedom_Jam,_August_2015.oga> | Improvisación sobre un raga | Ashok Ayengar (sitar); tablista sin identificar | CC BY-SA 4.0 |
+
+Descargadas de Wikimedia Commons por Atlas (candidatas en muestras de 30 s). Elegidas por Arq el 2026-12-28 (la 2 de fondo y la 2 y la 1 en el apartado), porque
+Javier dijo «las dudas, lo recomendado»; él puede cambiarlas. Nadie las ha oído: ni Atlas ni Fable pueden. Cambios: silencio
+recortado al principio y al final, volumen igualado a −19 LUFS (loudnorm de ffmpeg en dos pasadas) y conversión a AAC (80 kbps).
+Enteras, sin cortes. Solo se sirven dentro de la app, con sesión; autor, intérprete, origen y licencia se enseñan debajo de cada pieza.
+
+`musica/fondo.m4a` (la música de fondo de la portada, apagada por defecto) es `yaman.m4a`, entera y en bucle, a −28 LUFS, con un
+fundido de entrada de 1,5 s.

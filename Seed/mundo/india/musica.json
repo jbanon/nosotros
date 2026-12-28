@@ -1,0 +1,28 @@
+[
+  {
+    "id": "yaman",
+    "hanzi": "यमन",
+    "titulo": "Raga Yaman",
+    "instrumento": "Sitar",
+    "seg": 103,
+    "nota": "Un raga no es una canción: es un camino de notas, con sus reglas, por el que el músico se pasea improvisando. Yaman es de los primeros que se aprenden y se toca al caer la tarde, cuando se encienden las luces. El sitar tiene el mástil largo y unas veinte cuerdas: se tocan seis o siete, y las demás, que van por debajo, suenan solas cuando las de arriba las despiertan. Es la que suena bajito en la portada.",
+    "pulga": "Briska ha preguntado quién toca las cuerdas de abajo. Le he dicho que nadie, que vibran por simpatía. Dice que a ella le pasa igual cuando alguien abre una bolsa.",
+    "autor": "Tradicional (raga Yaman)",
+    "interprete": "Tito Dutta (grabación de 2011)",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Sitar_sample_yaman.ogg"
+  },
+  {
+    "id": "sitartabla",
+    "hanzi": "",
+    "titulo": "Sitar y tabla, en directo",
+    "instrumento": "Sitar y tabla",
+    "seg": 1122,
+    "nota": "Un concierto de verdad, grabado en Bangalore en agosto de 2015, con su sala y su público. Dura casi diecinueve minutos y va como van estas cosas: el sitar empieza solo y despacio, tanteando; luego entra la tabla, que son dos tambores pequeños que se tocan con los dedos, y entre los dos van apretando el paso hasta el final. No hace falta oírla entera de una vez. Pero el final gana mucho si se ha oído el principio.",
+    "pulga": "La maestra Moti lleva el compás con la trompa y no ha fallado ni uno en diecinueve minutos. Briska lo lleva con el rabo. Va a otra cosa, pero con muchísima convicción.",
+    "autor": "Improvisación sobre un raga",
+    "interprete": "Ashok Ayengar (sitar), con tabla; Bangalore, 16 de agosto de 2015",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Sitar_and_Tabla_rendition_-_Freedom_Jam,_August_2015.oga"
+  }
+]

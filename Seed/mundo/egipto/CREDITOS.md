@@ -44,3 +44,18 @@ reproducción fiel de una obra de hace más de tres mil años (dominio público)
 
 Descargadas de Wikimedia Commons el 2026-12-28 (miniatura de 1280 px el dibujo y de 960 px de ancho las verticales), pasadas a WebP,
 sin más cambios. «Cómo se levanta una pirámide» reutiliza además `puzzles/giza.webp`.
+
+## La música de la radio (`egipto/musica.json`, sonido en `egipto/musica/*.m4a`)
+
+| Fichero | Pieza | Origen | Autor de la obra | Intérprete | Licencia de la grabación |
+|---|---|---|---|---|---|
+| `bashraf.m4a` | بشرف, «Bashraf Kuzum» en maqam hijaz, segunda parte (disco 22 de «Musik des Orients», E. M. von Hornbostel, Berlín, 1931) | <https://commons.wikimedia.org/wiki/File:Baschrav_Kuzum_Maqam_Hijaz_part_2_(1931).ogg> | Tradicional | Conjunto egipcio sin identificar | Dominio público |
+| `munira.m4a` | «Aldahre Kata Awsali», canción tradicional egipcia (disco Baidaphon, hacia 1914) | <https://commons.wikimedia.org/wiki/File:Aldahre_Kata_Awsali_(c._1914).ogg> | Tradicional | Munira al-Mahdiyya | Dominio público |
+
+Descargadas de Wikimedia Commons por Atlas (candidatas en muestras de 30 s). Elegidas por Arq el 2026-12-28 (la 1 de fondo y la 1 y la 3 en el apartado), porque
+Javier dijo «las dudas, lo recomendado»; él puede cambiarlas. Nadie las ha oído: ni Atlas ni Fable pueden. Cambios: silencio
+recortado al principio y al final, volumen igualado a −19 LUFS (loudnorm de ffmpeg en dos pasadas) y conversión a AAC (80 kbps).
+Enteras, sin cortes. Solo se sirven dentro de la app, con sesión; autor, intérprete, origen y licencia se enseñan debajo de cada pieza.
+
+`musica/fondo.m4a` (la música de fondo de la portada, apagada por defecto) es `bashraf.m4a`, entera y en bucle, a −28 LUFS, con un
+fundido de entrada de 1,5 s.

@@ -147,6 +147,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Extras =
         [
             new("tour", "सैर", "sair · paseo", "Un paseo por India", "De las montañas al mar, con la maestra Moti delante abriendo paso.", "/Mundo/India/Tour"),
+            new("musica", "सुर", "sur · nota", "La música del atardecer", "Sitar y tabla: una pieza corta y un concierto entero.", "/Mundo/India/Musica"),
         ],
     };
 
@@ -172,6 +173,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Extras =
         [
             new("tour", "سفر", "safar · viaje", "Un paseo por Arabia", "De las dunas al mar, al paso de la maestra Yamila. Sin prisa ninguna.", "/Mundo/Arabia/Tour"),
+            new("musica", "نغم", "nagham · melodía", "La música de la hoguera", "Un laúd y una cítara de setenta y tantas cuerdas, para cuando la caravana para.", "/Mundo/Arabia/Musica"),
         ],
     };
 
@@ -198,6 +200,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Extras =
         [
             new("tour", "سفر", "safar · viaje", "Un paseo por Egipto", "Nilo arriba, con la maestra Nefer delante. No espera a nadie.", "/Mundo/Egipto/Tour"),
+            new("musica", "نغم", "nagham · melodía", "La música de la radio", "Dos discos de hace cien años, con su ruido de aguja. Hasán no pone otros.", "/Mundo/Egipto/Musica"),
         ],
     };
 
