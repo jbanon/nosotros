@@ -358,7 +358,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
-    /// <summary>La duodécima parada. Solo existe para los demás a partir de <c>Abre</c>. El juego (unas olimpiadas) lo hace Sonnet.</summary>
+    /// <summary>La duodécima parada. Solo existe para los demás a partir de <c>Abre</c>. El juego (unas olimpiadas) es de Sonnet.</summary>
     public static readonly Pais Grecia = new("grecia", "Grecia", "ΕΛΛΑΔΑ", "el", "/Mundo/Grecia")
     {
         Parada = "Duodécima parada", Icono = "mu-olivo", Maestro = "La maestra Jelona", Lon = 21.6, Lat = 37.6, Episodio = 12, RotuloDerecha = true,   // Olimpia
@@ -367,15 +367,15 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Emoji = "🫒", SalaTexto = "Seis disfraces más. La liebre va ganando la carrera por tanto que se ha echado a dormir.", BriskaSello = "tortuga",
         Pruebas =
         [
-            new("arcade", "ΠΑΙΧΝΙΔΙ", "pechnídi · juego", "La prueba de las patas", "Correr, saltar y lanzar en el estadio más viejo del mundo. La entrenadora es una tortuga, y tiene opiniones.", "/Juegos/Olimpiadas?de=mundo", "Patas", "olimpica") { Pronto = true },
-            new("puzzles", "ΕΙΚΟΝΑ", "ikóna · imagen", "La prueba de la paciencia", "Tres fotos de un país hecho de islas, que ya viene en trozos de fábrica.", "/Mundo/Grecia/Puzzles", "Paciencia", "capitana") { Pronto = true },
+            new("arcade", "ΠΑΙΧΝΙΔΙ", "pechnídi · juego", "La prueba de las patas", "Carrera, salto y disco contra una cabra, una gata y una tortuga. La entrenadora es otra tortuga, y tiene opiniones.", "/Juegos/Olimpiadas?de=mundo", "Patas", "olimpica"),
+            new("puzzles", "ΕΙΚΟΝΑ", "ikóna · imagen", "La prueba de la paciencia", "Tres fotos de un país hecho de islas, que ya viene en trozos de fábrica.", "/Mundo/Grecia/Puzzles", "Paciencia", "capitana"),
             new("murdokus", "ΙΧΝΟΣ", "íjnos · rastro", "La prueba del olfato", "En el pueblo ha pasado algo, y aquí todo se discute en la plaza, con calma y durante horas.", "/Mundo/Grecia/Murdokus", "Olfato", "aceitunera") { Pronto = true },
             new("cuentos", "ΜΥΘΟΣ", "mýthos · fábula", "La prueba del oído", "Animales que hablan desde hace dos mil quinientos años y un marinero que tardó diez en volver a casa.", "/Mundo/Grecia/Cuentos", "Oído", "liebre") { Pronto = true },
             new("historia", "ΜΝΗΜΗ", "mními · memoria", "La prueba de la memoria", "Unas carreras que paraban las guerras y una máquina que durmió dos mil años en el fondo del mar.", "/Mundo/Grecia/Historia", "Memoria", "buzo") { Pronto = true },
         ],
         Extras =
         [
-            new("tour", "ΒΟΛΤΑ", "vólta · paseo", "Un paseo por Grecia", "De las montañas del norte a las islas del sur, sin correr.", "/Mundo/Grecia/Tour") { Pronto = true },
+            new("tour", "ΒΟΛΤΑ", "vólta · paseo", "Un paseo por Grecia", "De las montañas del norte a las islas del sur, sin correr.", "/Mundo/Grecia/Tour"),
         ],
     };
 

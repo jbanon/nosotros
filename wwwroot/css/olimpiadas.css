@@ -49,3 +49,7 @@
 .ol-mandos .ol-accion { flex: 1.4; background: #5d7a2a; font-size: 1.2rem; }
 .ol-cartel table { width: 100%; border-collapse: collapse; font-size: .84rem; }
 .ol-cartel td { padding: 2px 4px; text-align: left; } .ol-cartel td:last-child { text-align: right; white-space: nowrap; } .ol-cartel tr.yo { font-weight: 800; background: rgba(226, 160, 32, .25); }
+
+/* La Briska que da la prueba de Grecia, en el cartel del medallero */
+.ol-premio { margin: 8px 0; font-size: .92rem; line-height: 1.3; }
+.ol-premio img { width: 72px; height: auto; display: block; margin: 0 auto 4px; }

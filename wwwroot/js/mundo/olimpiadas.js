@@ -248,8 +248,10 @@
     if (n >= PRUEBA && mejor < PRUEBA) lineas.push('Reto de las Olimpiadas, <b>superado</b>.'); else if (Math.max(mejor, n) < PRUEBA) lineas.push(`El reto son ${PRUEBA} puntos.`);
     const fiesta = r.record || (n >= PRUEBA && mejor < PRUEBA);
     mejor = Math.max(mejor, n);
-    muestra(cab + `<p>${lineas.join(' ')}</p>` + botones);
-    if (fiesta) { K.confeti(marco, 50); SON.oro(); }
+    const premio = (r.briskas || []).map(b => `<p class="ol-premio">${b.img ? `<img src="${b.img}" alt="">` : ''}<b>¡${b.nombre}!</b><br>${b.frase}</p>`).join('');
+    if (premio) lineas.push('Prueba de la maestra, <b>superada</b>.');
+    muestra(cab + premio + `<p>${lineas.join(' ')}</p>` + botones);
+    if (fiesta || premio) { K.confeti(marco, 50); SON.oro(); }
     if (r.dado) setTimeout(() => window.dadoBriska?.(r.dado), 1200);
   }
   cartel.addEventListener('click', e => {

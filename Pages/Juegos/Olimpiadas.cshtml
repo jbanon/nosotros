@@ -11,7 +11,8 @@
 }
 <div class="ol" id="ol" data-mejor="@f.P" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
     <header class="ol-cab">
-        <a class="ol-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        @{ var deMundo = Request.Query["de"] == "mundo"; }
+        <a class="ol-volver" href="@(deMundo ? "/Mundo/Grecia" : "/Juegos")" aria-label="@(deMundo ? "Volver a Grecia" : "Volver a Juegos")">‹</a>
         <div><p class="ol-ante">Briska por el mundo</p><h1>Las Olimpiadas de Briska</h1></div>
     </header>
     <p class="ol-entrada">En Grecia inventaron esto de competir sudando, y Briska quiere medalla. Tres pruebas contra una cabra, una gata y una tortuga que se toma muy en serio lo suyo.</p>

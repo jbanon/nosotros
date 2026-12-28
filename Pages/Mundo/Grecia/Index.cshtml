@@ -88,7 +88,7 @@
     @if (Model.Pais.Extras.FirstOrDefault(a => a.Id == "tour") is { Url: not null, Pronto: false } paseo)
     {
     <a class="mu-paseo" href="@paseo.Url">
-        <img src="/img/mundo/grecia/tour/acropolis.webp" asp-append-version="true" alt="" width="1280" height="960" loading="lazy" />
+        <img src="/img/mundo/grecia/tour/acropolis.webp" asp-append-version="true" alt="" width="1280" height="800" loading="lazy" />
         <span class="mu-paseo-txt">
             <span class="mu-sello peq" lang="el" aria-hidden="true">@paseo.Sello</span>
             <small>Antes de las pruebas · unos cinco minutos</small>
