@@ -22,7 +22,7 @@ La salsa de hoy lleva albahaca, y la albahaca se había acabado. La venden en el
 
 De la plaza ya he escrito. Cien coches, todos a la vez, ninguno espera.
 
-La maestra se ha quitado el delantal. No se lo había visto quitar. Ha salido a la puerta, ha mirado la plaza y se ha quedado quieta.
+La maestra se ha quitado el delantal y lo ha colgado detrás de la puerta. Colgarlo, no se lo había visto nunca. Ha salido a la puerta, ha mirado la plaza y se ha quedado quieta.
 
 —Antes la cruzaba sin pensar —ha dicho—. Ahora los oigo, pero ya no los veo venir. Llevo dos años mandando a Beppe. Y Beppe trae perejil.
 
