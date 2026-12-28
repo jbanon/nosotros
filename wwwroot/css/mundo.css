@@ -1043,3 +1043,54 @@ html:has(.mu-italia) body {
 .mu-parada-arte .mu-pizza { position: absolute; left: 50%; top: 3px; width: 44px; height: 36px; translate: -50% 0; }
 /* El italiano: IMMAGINE es la más larga */
 .mu-sello[lang="it"] { font-size: .46rem; } .mu-sello.peq[lang="it"] { font-size: .28rem; }
+
+/* ================= Grecia (duodécima parada) =================
+   .mu-grecia cambia la paleta: azul del Egeo, blanco de cal, verde de olivo y tierra de la pista.
+   Los sellos van en griego, en mayúsculas (Advent Pro recortada, 'PincelEl'), en horizontal. */
+html:has(.mu-grecia) {
+  --mu-papel: #f6f3ea; --mu-papel-2: #ebe6d6; --mu-tarjeta: #fffdf8; --mu-tinta: #1f2a33; --mu-suave: #5b6670; --mu-linea: #d9d6c4;
+  --mu-rojo: #1f5fa8; --mu-rojo-osc: #164a85; --mu-sobre-rojo: #f2f7ff;
+  --mu-oro: #b8862a; --mu-oro-texto: #73520a; --mu-jade: #6b7d2a; --mu-jade-texto: #4a5a14; --mu-azul: #a8552f;
+  --mu-madera: #26303a; --mu-sombra: 0 10px 26px rgba(30, 50, 80, .14);
+  --mu-cielo-1: #6fb3e8; --mu-cielo-2: #d9eefb; --mu-niebla: #ffffff; --mu-monte: #8fa3a0; --mu-sol: #fff3c4;
+  --mu-nieve: #ffffff; --mu-mar-1: #2f7fc0; --mu-mar-2: #c98f5e; --mu-piedra: #efe6d2; --mu-luz: #f7c531;
+}
+@media (prefers-color-scheme: dark) {
+  html:has(.mu-grecia) {
+    --mu-papel: #0f1418; --mu-papel-2: #161d23; --mu-tarjeta: #1f2830; --mu-tinta: #e8eef2; --mu-suave: #a3b0ba; --mu-linea: #33414c;
+    --mu-rojo: #6fa8e8; --mu-rojo-osc: #2f6fb8; --mu-sobre-rojo: #081320;
+    --mu-oro: #e0b653; --mu-oro-texto: #ecca78; --mu-jade: #8fa34a; --mu-jade-texto: #c6d98a; --mu-azul: #b0704a;
+    --mu-madera: #0c1014; --mu-sombra: 0 10px 26px rgba(0, 0, 0, .5);
+    --mu-cielo-1: #0b1630; --mu-cielo-2: #2a4a78; --mu-niebla: #4a6488; --mu-monte: #2a3a44; --mu-sol: #f1e6b8;
+    --mu-nieve: #dfe6ea; --mu-mar-1: #173a5c; --mu-mar-2: #5a4030; --mu-piedra: #8a8674; --mu-luz: #f7c531;
+  }
+}
+html:has(.mu-grecia) body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%231f5fa8' stroke-opacity='.06' stroke-width='1.400'%3E%3Cpath d='M0 40c8-8 16-8 24 0s16 8 24 0M0 16c8-8 16-8 24 0s16 8 24 0'/%3E%3C/g%3E%3C/svg%3E");
+}
+.mu-grecia .mu-rotulo { top: 56px; right: 16px; }
+.mu-grecia .mu-rotulo .mu-hanzi { font-size: 2rem; letter-spacing: .1em; color: #fff; text-shadow: 0 2px 0 #164a85, 0 0 14px rgba(20, 50, 90, .7); }
+/* La greca: aquí, por fin, una greca de verdad */
+.mu-grecia .mu-greca { background-color: #fff; background-size: 28px 14px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 12h24V2H8v6h10' fill='none' stroke='%231f5fa8' stroke-width='2'/%3E%3C/svg%3E"); }
+.mu-jelona { width: 96px; height: 96px; margin-top: -6px; }
+.mu-va { animation: mu-va 70s linear infinite; }
+@keyframes mu-va { 0% { translate: -170px 0; } 100% { translate: 260px 0; } }
+.mu-olivo-copa { transform-origin: 0 -60px; animation: mu-ropa 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .mu-va, .mu-olivo-copa { animation: none; } }
+/* En el mapa: la tarjeta de Grecia, azul del Egeo */
+.mu-parada-grecia { background: radial-gradient(130% 150% at 0% 0%, #3f8fd0 0%, #1f5fa8 50%, #123a6b 100%); box-shadow: 0 10px 24px rgba(20, 40, 80, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-parada-arte .mu-olivo { position: absolute; left: 50%; top: 3px; width: 44px; height: 36px; translate: -50% 0; }
+/* El griego */
+[lang="el"].mu-hanzi, [lang="el"].mu-sello, [lang="el"].mu-sellazo, .mu-sellos span[lang="el"] { font-family: 'PincelEl', 'Nunito', system-ui, sans-serif !important; font-weight: 700; writing-mode: horizontal-tb; letter-spacing: .03em; }
+.mu-sello[lang="el"] { font-size: .56rem; letter-spacing: 0; padding-top: .1em; }
+.mu-sello.peq[lang="el"] { font-size: .34rem; letter-spacing: -.02em; } .mu-sello.grande[lang="el"] { font-size: 1.15rem; }
+.mu-sellazo[lang="el"] { font-size: 1.15rem; white-space: nowrap; }
+.mu-sellos span[lang="el"] { font-size: .9rem !important; }
+.mu-parada-arte [lang="el"].mu-hanzi { font-size: .82rem; line-height: 1.05; margin: 46px 0 0; text-align: center; writing-mode: horizontal-tb; color: #fff; }
+.mu-va { animation-delay: -26s; }
+@media (prefers-color-scheme: dark) {
+  .mu-grecia .mu-bocadillo .mu-quien, .mu-grecia .cerrada .mu-sello, .mu-grecia .mu-sello.hueco, .mu-grecia .mu-sellos .en-curso, .mu-grecia .mu-prueba .mu-ir, .mu-grecia .cq-mejor.ir,
+  .mu-grecia .mu-texto > p:first-child::first-letter, .mu-grecia.mkc .murdoku-remate, .mu-grecia .mkc-num { color: #8fc0f2; }
+  .mu-grecia .mu-texto b { color: #a9d0f5; }
+  .mu-grecia .mu-sellos .sellado { color: #8fc0f2; border-color: #8fc0f2; }
+}

@@ -358,7 +358,28 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
-    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia];
+    /// <summary>La duodécima parada. Solo existe para los demás a partir de <c>Abre</c>. El juego (unas olimpiadas) lo hace Sonnet.</summary>
+    public static readonly Pais Grecia = new("grecia", "Grecia", "ΕΛΛΑΔΑ", "el", "/Mundo/Grecia")
+    {
+        Parada = "Duodécima parada", Icono = "mu-olivo", Maestro = "La maestra Jelona", Lon = 21.6, Lat = 37.6, Episodio = 12, RotuloDerecha = true,   // Olimpia
+        Abre = new DateTime(2027, 3, 11, 16, 0, 0),
+        Resumen = "La maestra Jelona, una tortuga de Olimpia que entrena corredores sin haber corrido nunca; cinco pruebas, seis Briskas y ninguna prisa.",
+        Emoji = "🫒", SalaTexto = "Seis disfraces más. La liebre va ganando la carrera por tanto que se ha echado a dormir.", BriskaSello = "tortuga",
+        Pruebas =
+        [
+            new("arcade", "ΠΑΙΧΝΙΔΙ", "pechnídi · juego", "La prueba de las patas", "Correr, saltar y lanzar en el estadio más viejo del mundo. La entrenadora es una tortuga, y tiene opiniones.", "/Juegos/Olimpiadas?de=mundo", "Patas", "olimpica") { Pronto = true },
+            new("puzzles", "ΕΙΚΟΝΑ", "ikóna · imagen", "La prueba de la paciencia", "Tres fotos de un país hecho de islas, que ya viene en trozos de fábrica.", "/Mundo/Grecia/Puzzles", "Paciencia", "capitana") { Pronto = true },
+            new("murdokus", "ΙΧΝΟΣ", "íjnos · rastro", "La prueba del olfato", "En el pueblo ha pasado algo, y aquí todo se discute en la plaza, con calma y durante horas.", "/Mundo/Grecia/Murdokus", "Olfato", "aceitunera") { Pronto = true },
+            new("cuentos", "ΜΥΘΟΣ", "mýthos · fábula", "La prueba del oído", "Animales que hablan desde hace dos mil quinientos años y un marinero que tardó diez en volver a casa.", "/Mundo/Grecia/Cuentos", "Oído", "liebre") { Pronto = true },
+            new("historia", "ΜΝΗΜΗ", "mními · memoria", "La prueba de la memoria", "Unas carreras que paraban las guerras y una máquina que durmió dos mil años en el fondo del mar.", "/Mundo/Grecia/Historia", "Memoria", "buzo") { Pronto = true },
+        ],
+        Extras =
+        [
+            new("tour", "ΒΟΛΤΑ", "vólta · paseo", "Un paseo por Grecia", "De las montañas del norte a las islas del sur, sin correr.", "/Mundo/Grecia/Tour") { Pronto = true },
+        ],
+    };
+
+    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia];
     /// <summary>
     /// Las que se enseñan en el mapa y en el pasaporte: las que ya puede abrir y, cerrada, solo la siguiente («próximamente»).
     /// De las de más allá no se dice ni el nombre: el destino es sorpresa.
@@ -392,6 +413,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(ReinoUnido.Llegada, "reinounido/llegada.md", "diario", "De cómo llegamos a Londres oliendo a pescado", "Diario de Bripulgosa · Reino Unido, día 1", "diary", "Leído", "/Mundo/ReinoUnido", "reinounido"),
         new(Francia.Llegada, "francia/llegada.md", "diario", "De cómo llegamos a París dentro de una cesta", "Diario de Bripulgosa · Francia, día 1", "journal", "Leído", "/Mundo/Francia", "francia"),
         new(Italia.Llegada, "italia/llegada.md", "diario", "De cómo llegamos a Roma sin frenar", "Diario de Bripulgosa · Italia, día 1", "diario", "Leído", "/Mundo/Italia", "italia"),
+        new(Grecia.Llegada, "grecia/llegada.md", "diario", "De cómo llegamos a Grecia en un barco de noche", "Diario de Bripulgosa · Grecia, día 1", "ΤΕΤΡΑΔΙΟ", "Leído", "/Mundo/Grecia", "grecia"),
         new(Italia.Despedida, "italia/sello.md", "diario", "De cómo nos sellaron con tomate", "Diario de Bripulgosa · Italia, último día", "Italia", "Sellado", "/Mundo", "italia"),
         new(Francia.Despedida, "francia/sello.md", "diario", "De cómo nos sellaron con una trufa", "Diario de Bripulgosa · Francia, último día", "France", "Sellado", "/Mundo", "francia"),
         new(ReinoUnido.Despedida, "reinounido/sello.md", "diario", "De cómo nos sellaron a las cinco en punto", "Diario de Bripulgosa · Reino Unido, último día", "Britain", "Sellado", "/Mundo", "reinounido"),

@@ -2942,6 +2942,7 @@ button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0
 /* Kanji de pincel para Japón (Yuji Syuku, OFL, recortada; ver Seed/mundo/CREDITOS.md) */
 @font-face { font-family: 'PincelJa'; src: url('/fonts/yujisyuku-mundo.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'PincelFi'; src: url('/fonts/josefin-mundo.woff2') format('woff2'); font-weight: 700; font-display: swap; }   /* Laponia: Josefin Sans 700 recortada */
+@font-face { font-family: 'PincelEl'; src: url('/fonts/adventpro-mundo.woff2') format('woff2'); font-weight: 700; font-display: swap; }   /* Grecia: Advent Pro 700 recortada a las mayúsculas griegas */
 @font-face { font-family: 'PincelRu'; src: url('/fonts/ruslan-mundo.woff2') format('woff2'); font-display: swap; }   /* Rusia: Ruslan Display recortada */
 @font-face { font-family: 'PincelAr'; src: url('/fonts/arefruqaa-mundo.woff2') format('woff2'); font-display: swap; }   /* Arabia: Aref Ruqaa recortada */
 @font-face { font-family: 'PincelHi'; src: url('/fonts/yatraone-mundo.woff2') format('woff2'); font-display: swap; }   /* India: Yatra One recortada */
@@ -2978,6 +2979,10 @@ button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0
 .mu-tarjeta-egipto .mu-tarjeta-cupula { align-self: center; width: 44px; height: 34px; margin: 0; animation: none; }
 .mu-tarjeta-egipto .mu-tarjeta-hanzi { writing-mode: horizontal-tb; direction: rtl; font-family: 'PincelAr', serif; font-size: 1.25rem; line-height: 1; color: #fff4dc; white-space: nowrap; }
 .mu-tarjeta-egipto .mu-tarjeta-txt small, .mu-tarjeta-egipto .mu-tarjeta-ir { color: #ffe2a0; }
+.mu-tarjeta-grecia { background: radial-gradient(130% 150% at 0% 0%, #3f8fd0 0%, #1f5fa8 50%, #123a6b 100%); box-shadow: 0 10px 24px rgba(20, 30, 60, .32), inset 0 0 0 1.5px #e0b653, inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-tarjeta-grecia .mu-tarjeta-cupula { align-self: center; width: 44px; height: 35px; margin: 0; animation: none; }
+.mu-tarjeta-grecia .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelEl', sans-serif; font-weight: 700; font-size: .7rem; letter-spacing: .04em; line-height: 1; color: #fff; white-space: nowrap; }
+.mu-tarjeta-grecia .mu-tarjeta-txt small, .mu-tarjeta-grecia .mu-tarjeta-ir { color: #ffe2a0; }
 .mu-tarjeta-italia { background: radial-gradient(130% 150% at 0% 0%, #3f9a63 0%, #2a6e45 45%, #a53320 100%); box-shadow: 0 10px 24px rgba(20, 30, 60, .32), inset 0 0 0 1.5px #e0b653, inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-tarjeta-italia .mu-tarjeta-cupula { align-self: center; width: 44px; height: 35px; margin: 0; animation: none; }
 .mu-tarjeta-italia .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelFi', sans-serif; font-weight: 700; font-size: .66rem; letter-spacing: .04em; text-transform: uppercase; line-height: 1; color: #fff; white-space: nowrap; }

@@ -1,5 +1,5 @@
 @* Tarjeta de «Briska por el mundo», permanente en la portada de todos (Javier, 2026-12-27): Para ti, la de los niños y Juegos.
-   Anuncia la última parada abierta: China; desde el 31-12 a las 16:00, Japón; desde el 7-1, India; desde el 14-1, Arabia; desde el 21-1, Egipto; desde el 28-1, Rusia; desde el 4-2, Laponia; desde el 11-2, Noruega; desde el 18-2, Reino Unido (antes no dice nada: es sorpresa,
+   Anuncia la última parada abierta: China; desde el 31-12 a las 16:00, Japón; desde el 7-1, India; desde el 14-1, Arabia; desde el 21-1, Egipto; desde el 28-1, Rusia; desde el 4-2, Laponia; desde el 11-2, Noruega; desde el 18-2, Reino Unido; después, Francia, Italia y Grecia (antes no dice nada: es sorpresa,
    también para el administrador). Lleva el aviso «nuevo» mientras no se haya entrado nunca o no se haya leído la llegada a Japón. Estilos en app.css. *@
 @inject Love.Services.MundoBriska MundoB
 @{
@@ -13,15 +13,31 @@
     var reinounido = Love.Services.MundoBriska.ReinoUnido.YaAbierto;
     var francia = Love.Services.MundoBriska.Francia.YaAbierto;
     var italia = Love.Services.MundoBriska.Italia.YaAbierto;
+    var grecia = Love.Services.MundoBriska.Grecia.YaAbierto;
     var nuevoMundo = false;
     if (int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var uidMundo))
     {
         var hechoMundo = await MundoB.Hecho(uidMundo);
         nuevoMundo = !hechoMundo.Contains(Love.Services.MundoBriska.Visto)
-            || (italia ? !hechoMundo.Contains(Love.Services.MundoBriska.Italia.Llegada) : francia ? !hechoMundo.Contains(Love.Services.MundoBriska.Francia.Llegada) : reinounido ? !hechoMundo.Contains(Love.Services.MundoBriska.ReinoUnido.Llegada) : noruega ? !hechoMundo.Contains(Love.Services.MundoBriska.Noruega.Llegada) : laponia ? !hechoMundo.Contains(Love.Services.MundoBriska.Laponia.Llegada) : rusia ? !hechoMundo.Contains(Love.Services.MundoBriska.Rusia.Llegada) : egipto ? !hechoMundo.Contains(Love.Services.MundoBriska.Egipto.Llegada) : arabia ? !hechoMundo.Contains(Love.Services.MundoBriska.Arabia.Llegada) : india ? !hechoMundo.Contains(Love.Services.MundoBriska.India.Llegada) : japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
+            || (grecia ? !hechoMundo.Contains(Love.Services.MundoBriska.Grecia.Llegada) : italia ? !hechoMundo.Contains(Love.Services.MundoBriska.Italia.Llegada) : francia ? !hechoMundo.Contains(Love.Services.MundoBriska.Francia.Llegada) : reinounido ? !hechoMundo.Contains(Love.Services.MundoBriska.ReinoUnido.Llegada) : noruega ? !hechoMundo.Contains(Love.Services.MundoBriska.Noruega.Llegada) : laponia ? !hechoMundo.Contains(Love.Services.MundoBriska.Laponia.Llegada) : rusia ? !hechoMundo.Contains(Love.Services.MundoBriska.Rusia.Llegada) : egipto ? !hechoMundo.Contains(Love.Services.MundoBriska.Egipto.Llegada) : arabia ? !hechoMundo.Contains(Love.Services.MundoBriska.Arabia.Llegada) : india ? !hechoMundo.Contains(Love.Services.MundoBriska.India.Llegada) : japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
     }
 }
-@if (italia)
+@if (grecia)
+{
+<a class="mu-tarjeta mu-tarjeta-grecia" href="/Mundo">
+    <span class="mu-tarjeta-arte" aria-hidden="true">
+    <svg class="mu-tarjeta-farol mu-tarjeta-cupula" viewBox="0 0 48 38" aria-hidden="true"><path d="M5 33C16 22 30 12 45 5" fill="none" stroke="#5a4a22" stroke-width="2.200" stroke-linecap="round" /><g fill="#8fa34a" stroke="#3f4a1c" stroke-width="1.300" stroke-linejoin="round"><path d="M12 27c-6-2-9-7-8-13 5 2 9 6 8 13z" /><path d="M20 20c-5-4-6-10-3-15 4 3 6 9 3 15z" /><path d="M30 14c-3-5-2-10 2-13 3 4 2 9-2 13z" /><path d="M16 25c5 4 12 4 16 0-5-4-11-4-16 0z" /><path d="M26 18c5 3 11 2 15-2-5-3-11-3-15 2z" /><path d="M37 10c3 1 6 0 9-3-4-2-7-1-9 3z" /></g><ellipse cx="22" cy="31" rx="4" ry="5" fill="#3b2f52" stroke="#1f1830" stroke-width="1.300" /><ellipse cx="33" cy="26" rx="3.600" ry="4.600" fill="#6b7d2a" stroke="#3f4a1c" stroke-width="1.300" /><path d="M20 28q1-2 3-2M31 23q1-2 3-2" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1" stroke-linecap="round" /></svg>
+    <span class="mu-tarjeta-hanzi" lang="el" aria-hidden="true">ΕΛΛΑΔΑ</span>
+    </span>
+    <span class="mu-tarjeta-txt">
+        <small>Briska por el mundo@(nuevoMundo ? " · ¡nuevo!" : "")</small>
+        <b>Duodécima parada: Grecia</b>
+        <span>@(nuevoMundo ? "Un barco de noche, una fiambrera que pesa más que Briska y, en el estadio más viejo del mundo, una entrenadora sin prisa." : "La maestra Jelona, una tortuga de Olimpia que entrena corredores sin haber corrido nunca; cinco pruebas y ninguna prisa.")</span>
+    </span>
+    <span class="mu-tarjeta-ir" aria-hidden="true">›</span>
+</a>
+}
+else if (italia)
 {
 <a class="mu-tarjeta mu-tarjeta-italia" href="/Mundo">
     <span class="mu-tarjeta-arte" aria-hidden="true">

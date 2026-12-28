@@ -1,0 +1,41 @@
+@* Cabecera de Grecia: el estadio viejo de Olimpia por la mañana. Al fondo, el mar y una isla; en la loma, tres columnas
+   con su dintel; un olivo retorcido que da sombra, y la pista de tierra, por la que una tortuga va muy despacio.
+   Dibujo propio (SVG). *@
+<svg class="mu-paisaje" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Un estadio antiguo junto al mar: tres columnas en una loma, un olivo viejo y una pista de tierra por la que avanza una tortuga muy despacio">
+    <defs>
+        <linearGradient id="mu-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-cielo-1)" /><stop offset=".8" stop-color="var(--mu-cielo-2)" /></linearGradient>
+    </defs>
+    <rect width="390" height="300" fill="url(#mu-cielo)" />
+    <circle cx="70" cy="78" r="26" fill="var(--mu-sol)" opacity=".95" />
+    <g fill="var(--mu-niebla)" opacity=".8"><path class="mu-nube" d="M250 52c0-10 14-14 20-6 6-10 22-8 24 4 10-2 14 12 4 14h-44c-8 0-10-8-4-12z" /></g>
+    @* el mar y una isla *@
+    <path d="M0 168h390v40H0z" fill="var(--mu-mar-1)" /><path d="M0 178h60M90 186h70M210 176h50M300 188h70" stroke="var(--mu-nieve)" stroke-opacity=".45" stroke-width="1.600" stroke-linecap="round" />
+    <path d="M236 168c14-16 34-22 52-14 14-8 30-4 40 14z" fill="var(--mu-monte)" />
+    @* la loma, con las tres columnas y el dintel *@
+    <path d="M0 232v-44c40-22 90-26 150-6 30 10 50 30 60 50z" fill="var(--mu-jade)" opacity=".55" /><path d="M0 232v-30c50-16 110-14 170 8l20 22z" fill="var(--mu-jade)" opacity=".5" />
+    <g transform="translate(40 96)" stroke="var(--mu-madera)" stroke-width="1.400" stroke-linejoin="round">
+        <path d="M-8 96h112v8H-8z" fill="var(--mu-piedra)" /><path d="M-4 0h78v10H-4z" fill="var(--mu-piedra)" /><path d="M-8-8h86l-4 8H-4z" fill="var(--mu-nieve)" />
+        @foreach (var x in new[] { 0, 30, 60 })
+        {
+            <g transform="translate(@x 10)"><path d="M-3 0h20v6H-3zM-3 80h20v6H-3z" fill="var(--mu-nieve)" /><path d="M0 6h14v74H0z" fill="var(--mu-piedra)" /><path d="M4.700 8v70M9.300 8v70" stroke-width="1" opacity=".45" /></g>
+        }
+        @* la cuarta columna, caída hace mucho *@
+        <g transform="translate(92 86)"><path d="M0 0h14v10H0z" fill="var(--mu-piedra)" /><path d="M18 2l22-6 3 10-22 6z" fill="var(--mu-piedra)" /></g>
+    </g>
+    @* el olivo *@
+    <g transform="translate(318 232)">
+        <path d="M-8 0c2-18-8-26-4-44 2 10 8 12 10 22 2-12 0-22 8-34 0 14 8 20 4 34 4-8 10-10 12-20 4 18-6 24-6 42z" fill="var(--mu-azul)" stroke="var(--mu-madera)" stroke-width="1.400" stroke-linejoin="round" />
+        <g class="mu-olivo-copa" fill="var(--mu-jade)" stroke="var(--mu-madera)" stroke-width="1.400"><ellipse cx="-26" cy="-58" rx="26" ry="18" /><ellipse cx="22" cy="-64" rx="30" ry="20" /><ellipse cx="-2" cy="-82" rx="28" ry="18" /></g>
+    </g>
+    @* la pista de tierra, con sus calles, y la línea de salida de piedra *@
+    <path d="M0 232h390v68H0z" fill="var(--mu-mar-2)" /><path d="M0 232h390" stroke="var(--mu-madera)" stroke-width="1.400" />
+    <g stroke="var(--mu-nieve)" stroke-opacity=".55" stroke-width="2"><path d="M0 250h390M0 268h390" /></g>
+    <path d="M118 234h8v52h-8z" fill="var(--mu-piedra)" stroke="var(--mu-madera)" stroke-width="1.200" />
+    <path d="M0 286c70-8 150-6 220 0s120 2 170-4v20H0z" fill="var(--mu-papel)" />
+    @* la tortuga, que va *@
+    <g class="mu-va" transform="translate(140 262)">
+        <g fill="#b9b37a" stroke="var(--mu-madera)" stroke-width="1.200"><path d="M-12 2h7v7h-7zM7 2h7v7H7z" /><path d="M16-2c8-4 14 0 13 6-4 3-9 2-13-1z" /></g>
+        <path d="M-17 4c0-14 8-22 17-22s17 8 17 22z" fill="#8a6a3a" stroke="var(--mu-madera)" stroke-width="1.400" stroke-linejoin="round" /><path d="M-8-8h16M-12 0h24M0-17v21" stroke="#5a3f1c" stroke-width="1.200" />
+        <circle cx="25" cy="0" r="1.300" fill="var(--mu-madera)" />
+    </g>
+</svg>

@@ -190,7 +190,18 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("loba", "Briska Loba", "Capucha gris de loba, delantal de cuadros y un cucharón. Aúlla «mangia» a la luna. La luna no tiene hambre, pero se lo come todo.", Como: "Se gana con el sello de Italia en el pasaporte"),
     ];
 
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia };
+    /// <summary>Las de «Briska por el mundo · Grecia»: cada una se gana con una prueba de la maestra Jelona.</summary>
+    public static readonly Briska[] Grecia =
+    [
+        new("olimpica", "Briska Olímpica", "Corona de olivo, dorsal con el número uno y una cinta en la frente. Sale antes del silbato, llega la primera y da otra vuelta por si acaso. La corona se la ha comido.", Como: "Se gana con la prueba de las patas de Grecia"),
+        new("capitana", "Briska Capitana", "Gorra de capitán, jersey de rayas y un catalejo. Manda un barco de pesca entre las islas. Ha gritado «tierra» seis veces. Era la misma isla.", Como: "Se gana montando los puzzles de la prueba de la paciencia de Grecia"),
+        new("aceitunera", "Briska Aceitunera", "Pañuelo en la cabeza, delantal y una cesta de aceitunas. Las cuenta cada noche. Siempre faltan. Ella no se lo explica.", Como: "Se gana resolviendo los casos de la prueba del olfato de Grecia"),
+        new("liebre", "Briska Liebre", "Orejas largas de liebre, dorsal y una almohada. Va ganando la carrera por tanto que se ha echado a dormir. La tortuga acaba de pasar. No hagáis ruido.", Como: "Se gana escuchando los cuentos de la maestra Jelona"),
+        new("buzo", "Briska Buzo", "Escafandra de latón, botas de plomo y una esponja. Baja al fondo del mar a buscar tesoros. Ha subido con una rueda llena de dientes y no piensa soltarla.", Como: "Se gana leyendo la historia de Grecia"),
+        new("tortuga", "Briska Tortuga", "Caparazón a la espalda, silbato al cuello y un cronómetro que no mira. Va despacio por primera vez en su vida. Dice «sigá, sigá» y, de momento, se lo cree.", Como: "Se gana con el sello de Grecia en el pasaporte"),
+    ];
+
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia };
     /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
     public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";

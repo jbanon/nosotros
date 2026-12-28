@@ -1,0 +1,36 @@
+@page
+@model Love.Pages.Mundo.Grecia.TourModel
+@{
+    ViewData["Title"] = "Un paseo por Grecia";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosGrecia" />
+<div class="mu mu-china mu-grecia tr">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Grecia" aria-label="Volver a Grecia">‹</a>
+        <span class="mu-sello" lang="el" title="vólta · paseo">ΒΟΛΤΑ</span>
+        <div>
+            <p class="cq-ante">Grecia · De norte a sur</p>
+            <h1>Un paseo por Grecia</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-jelona" aria-hidden="true"><use href="#mu-jelona" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">La maestra Jelona <span>guía sin prisa · en su excursión nadie se queda atrás: la última es ella</span></p>
+            <p>«Antes de las pruebas, el país. Son @Model.Laminas.Count paradas. Sigá, sigá: estas piedras llevan aquí más de dos mil años y no se van a ir.»</p>
+            <p class="mu-acota">Unos cinco minutos. Briska los ha hecho en dos y ha tenido que esperar tres. La maestra dice que eso es exactamente lo mismo.</p>
+        </div>
+    </section>
+
+    <partial name="_TourLaminas" model="Model" />
+
+    <footer class="tr-fin">
+        <p>«Y ya está. Grecia entera. ¿Ves? Has llegado antes que yo, pero al mismo sitio.»</p>
+        <a class="mu-boton" href="/Mundo/Grecia">Volver a Grecia</a>
+    </footer>
+</div>
