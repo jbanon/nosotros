@@ -117,8 +117,8 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
             new("arcade", "遊", "asobu · jugar", "La prueba de los reflejos", "Cruza, Briska: calles, vías y ríos de carpas, salto a salto y sin pararse a oler.", "/Mundo/Japon/Cruza", "Reflejos", "karateka"),
             new("puzzles", "絵", "e · estampa", "La prueba de la paciencia", "La gran ola, el monte Fuji, un castillo blanco… pieza a pieza.", "/Mundo/Japon/Puzzles", "Paciencia", "maiko"),
             new("murdokus", "謎", "nazo · misterio", "La prueba del olfato", "Alguien ha podado el bonsái de más. Tenía ochenta años y ahora tiene flequillo.", "/Mundo/Japon/Murdokus", "Olfato", "kabuki"),
-            new("cuentos", "話", "hanashi · cuento", "La prueba del oído", "Un niño que salió de un melocotón, una princesa de la luna y un pescador que llegó tarde.", "/Mundo/Japon/Cuentos", "Oído", "haiku") { Pronto = true },
-            new("historia", "史", "shi · historia", "La prueba de la memoria", "Reinas, samuráis, un país cerrado con llave y unas estampas que dieron la vuelta al mundo.", "/Mundo/Japon/Historia", "Memoria", "samurai") { Pronto = true },
+            new("cuentos", "話", "hanashi · cuento", "La prueba del oído", "Un niño que salió de un melocotón, una princesa de la luna y un pescador que llegó tarde.", "/Mundo/Japon/Cuentos", "Oído", "haiku"),
+            new("historia", "史", "shi · historia", "La prueba de la memoria", "Reinas, samuráis, un país cerrado con llave y unas estampas que dieron la vuelta al mundo.", "/Mundo/Japon/Historia", "Memoria", "samurai"),
         ],
         Extras =
         [
@@ -220,6 +220,13 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Historia(China, "tang", "Cuando los funcionarios eran poetas", "La China de los Tang, Li Bai y Du Fu"),
         Historia(China, "zhenghe", "Los barcos del tesoro", "El almirante Zheng He y una jirafa que pasó por otra cosa"),
         Historia(China, "ciudad", "La casa del maestro Shi", "La Ciudad Prohibida, de Yongle al último emperador"),
+
+        // Japón (textos de Atlas): los cuentos y los capítulos del maestro Baozi
+        Cuento(Japon, "momotaro", "El niño del melocotón", "Momotarō, tres bolitas de mijo y un perro que se apuntó el primero"),
+        Cuento(Japon, "kaguya", "La princesa de la luna", "El cuento más antiguo de Japón: una caña que brilla, cinco pretendientes y un monte que echa humo"),
+
+        Historia(Japon, "samurais", "Los que sirven", "Los samuráis, el shōgun y un viento que llegó dos veces a tiempo"),
+        Historia(Japon, "cerrado", "El país cerrado con llave", "Dos siglos y medio de paz, una isla con forma de abanico y cuatro barcos negros"),
 
         // India (textos de Atlas): dos cuentos y dos capítulos de la maestra Moti
         Cuento(India, "mono", "El mono y el cocodrilo", "Un cuento de hace dos mil años, un río muy ancho y un corazón guardado en una rama"),

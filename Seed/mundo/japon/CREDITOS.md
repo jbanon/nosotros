@@ -49,3 +49,15 @@ bucle y AAC a 64 kbps. Sin limitador ni ningún otro proceso. Su crédito comple
   Cambios: seis cortes pegados (`tools/mundo/corto/musica3.sh`), ganancia fija por corte, limitador, fundido final y AAC. Los dos
   autores salen en los créditos del vídeo. La segunda suena dentro de un santuario, pero es ambiente de fiesta, no un rito.
   El corto solo se sirve dentro de la app, con sesión. Pendiente: que Javier la oiga (la música se elige oyendo).
+
+## Historia (`japon/historia/*.md`, imágenes en `img/mundo/japon/historia/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `armadura.webp` | Armadura (gusoku) de samurái, siglos XVI y XVIII | <https://commons.wikimedia.org/wiki/File:Armor_(Gusoku)_MET_DT305411.jpg> | Saotome Iyetada y Myōchin Munesuke; foto del Museo Metropolitano de Arte | CC0 |
+| `mongoles.webp` | Takezaki Suenaga contra los mongoles, «Mōko Shūrai Ekotoba» (hacia 1293) | <https://commons.wikimedia.org/wiki/File:M%C5%8Dko_Sh%C5%ABrai_Ekotoba.jpg> | Autor desconocido | Dominio público |
+| `dejima.webp` | Plano de la factoría holandesa de Dejima (1824-1825) | <https://commons.wikimedia.org/wiki/File:Plattegrond_van_Deshima.jpg> | Lámina del libro de Isaac Titsingh (1745–1812); Biblioteca Real de los Países Bajos | Dominio público |
+| `barconegro.webp` | Hoja de noticias japonesa sobre la flota de Perry (1854) | <https://commons.wikimedia.org/wiki/File:Japanese_1854_print_Commodore_Perry.jpg> | Autor desconocido | Dominio público |
+
+Descargadas de Wikimedia Commons el 2026-12-28, reducidas a 1280 px de lado mayor en WebP, sin recortes ni más cambios. El pie de
+cada imagen lleva su autor y su licencia.
