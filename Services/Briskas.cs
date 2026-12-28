@@ -223,7 +223,18 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("mona", "Briska Mona", "Disfraz de mona rojiza, orejas redondas, cola larga y un puñado de semillas. Las cuenta sin mirar. Le salen de más, de menos y, una vez, justas.", Como: "Se gana con el sello de Senegal en el pasaporte"),
     ];
 
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal };
+    /// <summary>Las de «Briska por el mundo · Estados Unidos»: cada una se gana con una prueba del maestro Rusty.</summary>
+    public static readonly Briska[] Eeuu =
+    [
+        new("pinball", "Briska del Pinball", "Gorra de camionera con las gafas de sol encima, chaleco vaquero y una bola de acero debajo de la pata. Dice que la tiene controlada. La bola opina otra cosa.", Como: "Se gana con la prueba del pulso de Estados Unidos"),
+        new("guardabosques", "Briska Guardabosques", "Sombrero de ala ancha, prismáticos y un cartel de «no dar de comer a los osos». Lo ha leído tres veces, buscando dónde dice algo de los perros.", Como: "Se gana montando los puzzles de la prueba de la paciencia de Estados Unidos"),
+        new("sheriff", "Briska Sheriff", "Sombrero, pañuelo al cuello y una estrella de hojalata. La lleva torcida y dice que es a propósito. Interroga a todo el mundo menos a sí misma.", Como: "Se gana resolviendo los casos de la prueba del olfato de Estados Unidos"),
+        new("bueyazul", "Briska Buey Azul", "Disfraz de buey azul, con cuernos y todo. El del cuento era tan grande que sus huellas se llenaron de agua y hoy son lagos. Las suyas, de momento, son charcos.", Como: "Se gana escuchando los cuentos del maestro Rusty"),
+        new("aviadora", "Briska Aviadora", "Gorro de cuero, gafas de aviadora y bufanda al viento. Su primer vuelo ha durado bastante menos de doce segundos. Despegó desde una silla.", Como: "Se gana leyendo la historia de Estados Unidos"),
+        new("mapache", "Briska Mapache", "Capucha gris con orejas, cola a rayas y una llave inglesa. Lo arregla todo. Lo que no estaba roto, también.", Como: "Se gana con el sello de Estados Unidos en el pasaporte"),
+    ];
+
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal, ["eeuu"] = Eeuu };
     /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
     public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";

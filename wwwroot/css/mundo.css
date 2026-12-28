@@ -1173,3 +1173,37 @@ html:has(.mu-senegal) body {
 /* En el mapa: la tarjeta de Senegal, mango y buganvilla */
 .mu-parada-senegal { background: radial-gradient(130% 150% at 0% 0%, #e08a2a 0%, #9a2f5c 52%, #3a1a4a 100%); box-shadow: 0 10px 24px rgba(60, 20, 40, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-arte .mu-baobab { position: absolute; left: 50%; top: 3px; width: 44px; height: 36px; translate: -50% 0; }
+
+/* ================= Estados Unidos (decimoquinta parada) =================
+   .mu-eeuu cambia la paleta: rojo óxido, turquesa de cafetería, crema y asfalto sobre papel de arena, con un fondo de
+   rayas de carretera. Los sellos van en inglés ('PincelFi'), en horizontal. */
+html:has(.mu-eeuu) {
+  --mu-papel: #f8f0e2; --mu-papel-2: #efe2cc; --mu-tarjeta: #fffaf0; --mu-tinta: #24201e; --mu-suave: #6a605a; --mu-linea: #e2d0b4;
+  --mu-rojo: #b8432a; --mu-rojo-osc: #8a2e1c; --mu-sobre-rojo: #fff6f0;
+  --mu-oro: #d99a1c; --mu-oro-texto: #7a5206; --mu-jade: #5a7f4a; --mu-jade-texto: #3a5a2e; --mu-azul: #1f7f86;
+  --mu-madera: #2a2420; --mu-sombra: 0 10px 26px rgba(60, 40, 30, .14);
+  --mu-cielo-1: #e88a4a; --mu-cielo-2: #fbe0b0; --mu-niebla: #fff0dc; --mu-monte: #b0553a; --mu-sol: #fbd24a;
+  --mu-nieve: #fffaf0; --mu-tierra: #dcae78; --mu-asfalto: #4a4644; --mu-cal: #f6ecd8;
+}
+@media (prefers-color-scheme: dark) {
+  html:has(.mu-eeuu) {
+    --mu-papel: #151210; --mu-papel-2: #1e1916; --mu-tarjeta: #28211e; --mu-tinta: #f5eadc; --mu-suave: #b8aaa0; --mu-linea: #44362e;
+    --mu-rojo: #f08a6a; --mu-rojo-osc: #b8553a; --mu-sobre-rojo: #200c06;
+    --mu-oro: #e8b44a; --mu-oro-texto: #f0c872; --mu-jade: #5f8f4a; --mu-jade-texto: #a6d89e; --mu-azul: #5fbfc4;
+    --mu-madera: #0c0a08; --mu-sombra: 0 10px 26px rgba(0, 0, 0, .5);
+    --mu-cielo-1: #1a1a3a; --mu-cielo-2: #b8553a; --mu-niebla: #5a4648; --mu-monte: #3a2420; --mu-sol: #f2a04a;
+    --mu-nieve: #efe2d0; --mu-tierra: #5a4030; --mu-asfalto: #1e1c1c; --mu-cal: #a89880;
+  }
+}
+html:has(.mu-eeuu) body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='48'%3E%3Cpath d='M18 6v14' stroke='%23b8432a' stroke-opacity='.07' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.mu-eeuu .mu-rotulo { top: 56px; right: 16px; }
+.mu-eeuu .mu-rotulo .mu-hanzi { font-size: 2rem; line-height: 1; color: #fff; text-shadow: 0 2px 0 var(--mu-rojo-osc), 0 0 14px rgba(60, 20, 10, .6); }
+/* La greca: la raya discontinua de la carretera */
+.mu-eeuu .mu-greca { background: var(--mu-asfalto)
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Crect x='6' y='5.500' width='16' height='3' rx='1' fill='%23f0c050'/%3E%3C/svg%3E") repeat-x 0 0 / 28px 14px; }
+.mu-rusty { width: 96px; height: 96px; margin-top: -6px; }
+/* En el mapa: la tarjeta de Estados Unidos, atardecer en el desierto */
+.mu-parada-eeuu { background: radial-gradient(130% 150% at 0% 0%, #e0903a 0%, #b8432a 46%, #1f4a5a 100%); box-shadow: 0 10px 24px rgba(40, 30, 30, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-parada-arte .mu-ruta { position: absolute; left: 50%; top: 3px; width: 44px; height: 36px; translate: -50% 0; }

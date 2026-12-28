@@ -31,6 +31,6 @@ public class PinballModel(PinballCarretera pinball) : PageModel
         }
         catch (Exception e) when (e is InvalidOperationException or FormatException or OverflowException) { return BadRequest(); }
         var r = await pinball.Fin(Yo, puntos, viajes, segundos);
-        return r == null ? BadRequest() : new JsonResult(new { record = r.Record, mejor = r.Mejor, superada = r.Superada, dado = r.Dado });
+        return r == null ? BadRequest() : new JsonResult(new { record = r.Record, mejor = r.Mejor, superada = r.Superada, briskas = r.Briskas.Select(b => new { nombre = b.Nombre, frase = b.Frase, img = b.Img }), dado = r.Dado });
     }
 }

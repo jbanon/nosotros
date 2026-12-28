@@ -1,0 +1,36 @@
+@page
+@model Love.Pages.Mundo.EstadosUnidos.TourModel
+@{
+    ViewData["Title"] = "Un paseo por Estados Unidos";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosEeuu" />
+<div class="mu mu-china mu-eeuu tr">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/EstadosUnidos" aria-label="Volver a Estados Unidos">‹</a>
+        <span class="mu-sello" lang="en" title="tour · paseo">tour</span>
+        <div>
+            <p class="cq-ante">Estados Unidos · De norte a sur</p>
+            <h1>Un paseo por Estados Unidos</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-rusty" aria-hidden="true"><use href="#mu-rusty" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">El maestro Rusty <span>conduce despacio · y no pregunta cuánto falta</span></p>
+            <p>«Antes de las pruebas, el país. Son @Model.Laminas.Count paradas y es muy ancho. Yo conduzco. Tú mira.»</p>
+            <p class="mu-acota">Unos cinco minutos. Briska ha preguntado cuánto falta antes de arrancar. El maestro dice que eso se pregunta una vez por estado, como mucho.</p>
+        </div>
+    </section>
+
+    <partial name="_TourLaminas" model="Model" />
+
+    <footer class="tr-fin">
+        <p>«Y ya está. De costa a costa. Ahora, a trabajar.»</p>
+        <a class="mu-boton" href="/Mundo/EstadosUnidos">Volver a Estados Unidos</a>
+    </footer>
+</div>

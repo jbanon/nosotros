@@ -1,0 +1,36 @@
+@* Cabecera de Estados Unidos: la Ruta 66 en el desierto, al caer la tarde. Mesetas al fondo, la carretera que se pierde
+   en el horizonte con sus postes, y la gasolinera del maestro: marquesina, un surtidor y el cartel alto. Dibujo propio (SVG). *@
+<svg class="mu-paisaje" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Una carretera recta en el desierto al atardecer, con mesetas al fondo, postes de teléfono y una gasolinera antigua con un surtidor y un cartel alto">
+    <defs>
+        <linearGradient id="mu-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-cielo-1)" /><stop offset=".8" stop-color="var(--mu-cielo-2)" /></linearGradient>
+    </defs>
+    <rect width="390" height="300" fill="url(#mu-cielo)" />
+    <circle cx="150" cy="176" r="34" fill="var(--mu-sol)" opacity=".95" />
+    <g fill="var(--mu-niebla)" opacity=".7"><path class="mu-nube" d="M40 80c0-10 14-14 20-6 6-10 22-8 24 4 10-2 14 12 4 14H44c-8 0-10-8-4-12z" /><path class="mu-nube" d="M210 110c0-7 10-10 15-4 4-7 16-6 17 3 8-1 10 8 3 10h-32c-6 0-7-6-3-9z" /></g>
+    @* las mesetas *@
+    <g fill="var(--mu-monte)"><path d="M0 200v-34h14v-22h30v20h18v36z" /><path d="M84 200v-22h8v-34h12v34h10v22z" /><path d="M190 200v-30h40v-10h34v14h20v26z" /><path d="M330 200v-40h22v-14h38v54z" /></g>
+    <path d="M0 198h390v20H0z" fill="var(--mu-monte)" opacity=".6" />
+    @* el suelo y la carretera *@
+    <path d="M0 208h390v92H0z" fill="var(--mu-tierra)" />
+    <path d="M150 208h14l120 92H-20z" fill="var(--mu-asfalto)" /><path d="M157 212l-2 8M151 228l-6 14M138 254l-12 26" fill="none" stroke="var(--mu-oro)" stroke-width="2.400" stroke-linecap="round" />
+    @* los postes *@
+    <g stroke="var(--mu-madera)" stroke-linecap="round"><path d="M176 212v-18M172 198h8" stroke-width="1.200" /><path d="M196 226v-30M190 202h12" stroke-width="1.600" /><path d="M226 250v-50M217 208h18" stroke-width="2.200" /><path d="M176 197q10 6 20 4q14 8 30 6" fill="none" stroke-width=".8" /></g>
+    @* la gasolinera *@
+    <g stroke="var(--mu-madera)" stroke-width="1.400" stroke-linejoin="round">
+        <path d="M286 268v-44h84v44z" fill="var(--mu-cal)" /><path d="M280 226h96v-8h-96z" fill="var(--mu-rojo)" />
+        <path d="M296 268v-26h18v26z" fill="var(--mu-azul)" /><path d="M324 252v-14h36v14z" fill="var(--mu-cielo-2)" /><path d="M342 238v14" stroke-width="1" />
+        @* la marquesina y el surtidor *@
+        <path d="M236 232h52v-6h-52z" fill="var(--mu-rojo)" /><path d="M244 232v38" stroke-width="2.400" />
+        <path d="M256 270v-24c0-4 12-4 12 0v24z" fill="var(--mu-rojo)" /><circle cx="262" cy="240" r="6" fill="var(--mu-cal)" /><path d="M268 254c6 0 6 10 2 14" fill="none" stroke-width="1.600" />
+        @* el cartel alto *@
+        <path d="M312 218v-56" stroke-width="2.600" /><path d="M290 162v-26h44v26z" fill="var(--mu-oro)" /><text x="312" y="155" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" fill="var(--mu-madera)" stroke="none">GAS</text>
+    </g>
+    @* el camión, aparcado *@
+    <g class="mu-camion" stroke="var(--mu-madera)" stroke-width="1.400" stroke-linejoin="round">
+        <path d="M20 268v-34h64v34z" fill="var(--mu-cal)" /><path d="M84 268v-24h14l8 10v14z" fill="var(--mu-azul)" /><path d="M88 254v-7h8l5 7z" fill="var(--mu-cielo-2)" /><path d="M100 244v-12" stroke-width="2" />
+        <g fill="var(--mu-madera)"><circle cx="34" cy="270" r="6" /><circle cx="48" cy="270" r="6" /><circle cx="94" cy="270" r="6" /></g>
+    </g>
+    @* unas matas *@
+    <g fill="var(--mu-jade)" opacity=".85"><path d="M190 282c2-8 6-8 8 0 2-10 8-10 8 0z" /><path d="M318 288c2-7 5-7 7 0 2-9 7-9 7 0z" /><path d="M4 290c2-7 5-7 7 0 2-9 7-9 7 0z" /></g>
+    <path d="M0 292c70-6 150-4 220 0s120 2 170-2v10H0z" fill="var(--mu-papel)" />
+</svg>

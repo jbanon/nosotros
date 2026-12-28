@@ -2979,6 +2979,10 @@ button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0
 .mu-tarjeta-egipto .mu-tarjeta-cupula { align-self: center; width: 44px; height: 34px; margin: 0; animation: none; }
 .mu-tarjeta-egipto .mu-tarjeta-hanzi { writing-mode: horizontal-tb; direction: rtl; font-family: 'PincelAr', serif; font-size: 1.25rem; line-height: 1; color: #fff4dc; white-space: nowrap; }
 .mu-tarjeta-egipto .mu-tarjeta-txt small, .mu-tarjeta-egipto .mu-tarjeta-ir { color: #ffe2a0; }
+.mu-tarjeta-eeuu { background: radial-gradient(130% 150% at 0% 0%, #e0903a 0%, #b8432a 46%, #1f4a5a 100%); box-shadow: 0 10px 24px rgba(40, 30, 30, .32), inset 0 0 0 1.5px #f0c050, inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-tarjeta-eeuu .mu-tarjeta-cupula { align-self: center; width: 44px; height: 35px; margin: 0; animation: none; }
+.mu-tarjeta-eeuu .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelFi', sans-serif; font-size: .8rem; line-height: 1; color: #fff4dc; white-space: nowrap; }
+.mu-tarjeta-eeuu .mu-tarjeta-txt small, .mu-tarjeta-eeuu .mu-tarjeta-ir { color: #ffe2a0; }
 .mu-tarjeta-senegal { background: radial-gradient(130% 150% at 0% 0%, #e08a2a 0%, #9a2f5c 52%, #3a1a4a 100%); box-shadow: 0 10px 24px rgba(60, 20, 40, .32), inset 0 0 0 1.5px #f0c050, inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-tarjeta-senegal .mu-tarjeta-cupula { align-self: center; width: 44px; height: 35px; margin: 0; animation: none; }
 .mu-tarjeta-senegal .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelFi', sans-serif; font-size: .62rem; line-height: 1; color: #fff4dc; white-space: nowrap; }

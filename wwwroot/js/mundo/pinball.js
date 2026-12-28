@@ -193,7 +193,9 @@
     if (!r || r.rechazada) return muestra(cab + `<p>${r ? 'Esta partida no se ha podido apuntar.' : 'Sin conexión: se apuntará la próxima vez que abras el juego.'}</p>` + pie);
     const lineas = [r.record ? '<b>¡Récord tuyo!</b>' : r.mejor ? `Tu récord: ${r.mejor} puntos.` : '', !superada && r.superada ? 'Reto del pinball, <b>superado</b>.' : ''];
     const fiesta = r.record || (!superada && r.superada); superada = r.superada; mejor = Math.max(mejor, n);
-    muestra(cab + `<p>${lineas.join(' ')}</p>` + pie);
+    const premio = (r.briskas || []).map(b => `<p class="pb-premio">${b.img ? `<img src="${b.img}" alt="">` : ''}<b>¡${b.nombre}!</b><br>${b.frase}</p>`).join('');
+    if (premio) lineas.push('Prueba del maestro, <b>superada</b>.');
+    muestra(cab + premio + `<p>${lineas.join(' ')}</p>` + pie);
     if (fiesta) { K.confeti(marco, 50, ['#ffd23f', '#ef6bd0', '#3fd0e0']); arpegio([523, 659, 784, 1047]); }
     if (r.dado) setTimeout(() => window.dadoBriska?.(r.dado), 1200);
   }

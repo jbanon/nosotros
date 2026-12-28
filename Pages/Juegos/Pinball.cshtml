@@ -11,7 +11,8 @@
 }
 <div class="pb" id="pb" data-mejor="@f.M" data-superada="@(hecha ? 1 : 0)" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
     <header class="pb-cab">
-        <a class="pb-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        @{ var deMundo = Request.Query["de"] == "mundo"; }
+        <a class="pb-volver" href="@(deMundo ? "/Mundo/EstadosUnidos" : "/Juegos")" aria-label="@(deMundo ? "Volver a Estados Unidos" : "Volver a Juegos")">‹</a>
         <div><p class="pb-ante">Briska por el mundo</p><h1>El pinball de la carretera</h1></div>
     </header>
     <p class="pb-entrada">De costa a costa en una bola de acero. Briska va de copiloto: saca la cabeza por la ventanilla y no mira el mapa.</p>
