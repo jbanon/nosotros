@@ -272,9 +272,9 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         [
             new("arcade", "lek", "lek · juego", "La prueba de los reflejos", "El drakkar de Briska: témpanos, dos hachas que vuelven y algo muy largo debajo del agua.", "/Juegos/Drakkar", "Reflejos", "vikinga"),
             new("puzzles", "bilde", "bilde · imagen", "La prueba de la paciencia", "Tres fotos de un país que es casi todo orilla.", "/Mundo/Noruega/Puzzles", "Paciencia", "pescadora"),
-            new("murdokus", "spor", "spor · rastro", "La prueba del olfato", "En un puerto siempre falta un pescado. El maestro dice que él no ha sido. Lo dice mucho.", "/Mundo/Noruega/Murdokus", "Olfato", "farera") { Pronto = true },
-            new("cuentos", "saga", "saga · relato", "La prueba del oído", "Cuentos de troles, contados a gritos y con interrupciones para comer.", "/Mundo/Noruega/Cuentos", "Oído", "trol") { Pronto = true },
-            new("historia", "minne", "minne · recuerdo", "La prueba de la memoria", "Los vikingos de verdad y un pescado que dio la vuelta al mundo.", "/Mundo/Noruega/Historia", "Memoria", "jersey") { Pronto = true },
+            new("murdokus", "spor", "spor · rastro", "La prueba del olfato", "En un puerto siempre falta un pescado. El maestro dice que él no ha sido. Lo dice mucho.", "/Mundo/Noruega/Murdokus", "Olfato", "farera"),
+            new("cuentos", "saga", "saga · relato", "La prueba del oído", "Cuentos de troles, contados a gritos y con interrupciones para comer.", "/Mundo/Noruega/Cuentos", "Oído", "trol"),
+            new("historia", "minne", "minne · recuerdo", "La prueba de la memoria", "Los vikingos de verdad y un pescado que dio la vuelta al mundo.", "/Mundo/Noruega/Historia", "Memoria", "jersey"),
         ],
         Extras =
         [
@@ -383,7 +383,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
 
         // Noruega (textos de Atlas): Gunnar cuenta a gritos; los cuentos, en el muelle, y la historia, desde lo alto del mástil
         Cuento(Noruega, "cabritos", "Los tres cabritos Gruff", "Un puente, un trol que cobra por pasar y tres hermanos que se llaman igual"),
-        Cuento(Noruega, "comilon", "El que se midió con el trol comiendo", "Un queso, una olla de gachas y un trol que no miró por la ventana"),
+        Cuento(Noruega, "comilon", "El que se midió con el trol comiendo", "Un queso, una olla de gachas y un trol que no miró la puerta"),
 
         Historia(Noruega, "vikingos", "Los vikingos de verdad", "Sin cuernos y con peine: un barco que se doblaba, monedas de Bagdad y América quinientos años antes"),
         Historia(Noruega, "bacalao", "El bacalao que dio la vuelta al mundo", "Un pez que camina, se cuelga y se embarca, un náufrago de Venecia y un guiso noruego con nombre español"),

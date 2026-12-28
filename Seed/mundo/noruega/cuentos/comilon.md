@@ -166,6 +166,6 @@ El maestro traga sin masticar, pero tiene que parar a respirar. Briska mastica, 
 
 Acabaron los dos tumbados en las tablas del muelle, panza arriba, sin poder moverse. Nadie ha sabido decir quién ganó. Ingrid ha dicho que el cajón.
 
-> Para el archivo: Askeladden sale en muchísimos cuentos noruegos, y siempre igual: el pequeño, el que no cuenta, y el que al final gana, porque piensa en vez de empujar. Este lo apuntaron también Asbjørnsen y Moe. Las gachas de aquí se hacen con nata agria y se comen con canela, y al trol le habrían sentado mejor de poco en poco. Lo de que el sol los vuelve de piedra se cuenta en todo el norte: los troles son grandes y fuertes, pero se lo creen todo y nunca miran la hora.
+> Para el archivo: Askeladden sale en muchísimos cuentos noruegos, y siempre igual: el pequeño, el que no cuenta, y el que al final gana, porque piensa en vez de empujar. Este lo apuntaron también Asbjørnsen y Moe, con un final más bruto; el nuestro está prestado de otros cuentos de troles. Las gachas de aquí se hacen con nata agria y se comen con canela, y al trol le habrían sentado mejor de poco en poco. Lo de que el sol los vuelve de piedra se cuenta en todo el norte: los troles son grandes y fuertes, pero se lo creen todo y nunca miran la hora.
 
 Briska ha dormido toda la tarde. El maestro también, en el poste, con la gorra encima de los ojos. No han reconocido nada ninguno de los dos.
