@@ -251,6 +251,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 - 2026-12-24 · Briskabola destacada arriba en Juegos para todos (Arq).
 | Fecha | Tarea | Commit |
 |---|---|---|
+| 2026-12-28 | Pasada de calidad de los juegos a toques simulados (390/320): se llega al premio en todos los de parada; en móvil pequeño «otra vez» se quedaba fuera del cartel final (regla común en `mimo.css`); revisión de Italia, Grecia y la portada de Marruecos | 7b14470 |
 | 2026-12-25 | Arte: los capítulos salen solos, uno cada domingo, y las obras se importan solas al arrancar; índice de colecciones por temas (lo que falta, cerrado y con su fecha) y anterior/siguiente en obras y capítulos | — |
 | 2026-12-24 | Briskabola, mundo 3 «Briska se queda sola»: 10 pantallas más difíciles (`Seed/bumpy/mundo-3.json`), nueve de 12×6 que juntan dos habitaciones del mundo 2 y un final de 12×12; récord «bumpy3»; tarjeta de Juegos con 30 pantallas y tres mundos; todas pasan `tools/bumpy/comprobar.js` (el mundo 3 tarda unos 2 min) | — |
 | 2026-12-24 | Briskabola, mundo 2 «Sábado de limpieza»: 10 pantallas inventadas (`Seed/bumpy/mundo-2.json`), con un pasillo de 18×6, un ascensor de 6×18 y un final de 12×12; récord «bumpy2»; todas pasan `tools/bumpy/comprobar.js` | — |
