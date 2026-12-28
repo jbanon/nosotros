@@ -86,6 +86,7 @@ builder.Services.AddScoped<PinatasMexico>();
 builder.Services.AddScoped<LlamaPeru>();
 builder.Services.AddScoped<HieloAntartida>();
 builder.Services.AddScoped<LemurMadagascar>();
+builder.Services.AddScoped<SafariSudafrica>();
 builder.Services.AddScoped<PiramideEgipto>();
 builder.Services.AddScoped<SerpienteIndia>();
 builder.Services.AddScoped<Cuescos>();

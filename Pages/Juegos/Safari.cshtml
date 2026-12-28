@@ -1,0 +1,58 @@
+@page
+@model Love.Pages.Juegos.SafariModel
+@{
+    ViewData["Title"] = "Safari de Briska";
+    var f = Model.Ficha;
+    const int Prueba = Love.Services.SafariSudafrica.PuntosPrueba;
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mimo.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/safari.css" asp-append-version="true" />
+}
+<div class="sf" id="sf" data-mejor="@f.P" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
+    <header class="sf-cab">
+        <a class="sf-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div><p class="sf-ante">Briska por el mundo</p><h1>Safari de Briska</h1></div>
+    </header>
+    <p class="sf-entrada">El todoterreno avanza, los animales salen cuando quieren y hay 24 fotos en el carrete. Briska va de ayudante: asoma las orejas delante del objetivo.</p>
+    <ul class="sf-cifras">
+        <li><b>@f.P</b><span>puntos de récord</span></li>
+        <li><b>@f.E/8</b><span>especies en un paseo</span></li>
+        <li><b>@f.N</b><span>paseos</span></li>
+    </ul>
+    <button type="button" class="sf-boton" id="sf-jugar">@(f.N == 0 ? "Arrancar" : "Otro paseo")</button>
+    <p class="sf-liston">@(f.P >= Prueba ? "Reto superado. Ahora, a por el récord de la casa." : $"El reto: sacar un álbum de {Prueba} puntos.")</p>
+    <h2>Cómo se juega</h2>
+    <ul class="sf-reglas">
+        <li><b>Pon el dedo</b>, arrastra el visor y <b>suelta</b> para disparar.</li>
+        <li>Puntúa <b>centrar</b> al animal, que <b>llene</b> la foto (hay dos objetivos) y pillarlo <b>haciendo algo</b>.</li>
+        <li>De cada especie cuenta tu mejor foto; las demás buenas suman un poco.</li>
+        <li>Si salen las <b>orejas de Briska</b>, la foto vale la mitad.</li>
+    </ul>
+    <p class="sf-nota">En el ordenador: ratón; Z cambia de objetivo y P pausa.</p>
+</div>
+
+<div class="sf-pantalla" id="sf-pantalla" hidden>
+    <div class="sf-hud">
+        <button type="button" class="sf-mini" id="sf-salir" aria-label="Salir">✕</button>
+        <div class="sf-num"><b id="sf-puntos">0</b><span>puntos</span></div>
+        <div class="sf-num"><b id="sf-especies">0/8</b><span>especies</span></div>
+        <div class="sf-num"><b id="sf-carrete">24</b><span>fotos</span></div>
+        <button type="button" class="sf-mini" id="sf-pausa" aria-label="Pausa">❚❚</button>
+        <button type="button" class="sf-mini" id="sf-mudo" aria-label="Sonido">♪</button>
+    </div>
+    <div class="sf-marco" id="sf-marco">
+        <canvas id="sf-canvas"></canvas>
+        <div class="sf-cartel" id="sf-cartel" hidden></div>
+    </div>
+    <div class="sf-mandos">
+        <button type="button" id="sf-ancho" class="puesto">🌍 Ancho</button>
+        <button type="button" id="sf-cerca">🔍 Cerca</button>
+    </div>
+</div>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script src="/js/mundo/mimo.js" asp-append-version="true"></script>
+    <script src="/js/mundo/safari-motor.js" asp-append-version="true"></script>
+    <script src="/js/mundo/safari.js" asp-append-version="true"></script>
+}

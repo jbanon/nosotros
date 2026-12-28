@@ -17,7 +17,7 @@ public class LemurMadagascar(ConfigService cfg, Marcas marcas)
     public static bool Abierto(ClaimsPrincipal u) => YaAbierto || u.EsAdmin();
 
     /// <summary>Lo que lleva: la subida más alta y la mejor puntuación, mangos de todas las subidas y subidas hechas.</summary>
-    public class Ficha { public int M { get; set; } public int P { get; set; } public int G { get; set; } public int N { get; set; } }
+    public class Ficha { public int M { get; set; } public int P { get; set; } public int G { get; set; } public int T { get; set; } public int N { get; set; } }
     public record Resultado(int Puntos, bool Record, int Mejor, bool Superada, object? Dado);
 
     static string Clave(int u) => $"lemur:{u}";
@@ -39,7 +39,8 @@ public class LemurMadagascar(ConfigService cfg, Marcas marcas)
         if (metros > seg * 60 + 20 || mangos > metros / 8 + 5) return null;
         var puntos = metros + mangos * 10;
         var f = await Leer(u);
-        f.N++; f.G += mangos; f.M = Math.Max(f.M, metros); f.P = Math.Max(f.P, puntos);
+        f.N++; f.G += mangos; f.T += metros;   // T: metros entre todas, para la vía acumulada de la parada
+        f.M = Math.Max(f.M, metros); f.P = Math.Max(f.P, puntos);
         await cfg.Set(Clave(u), JsonSerializer.Serialize(f));
         var (record, mejor, dado) = await marcas.Apuntar(u, Juego, puntos, metros >= MetrosPrueba);
         return new(puntos, record, mejor, f.M >= MetrosPrueba, dado);
