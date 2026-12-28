@@ -5,8 +5,8 @@ etapas del viaje». Cada parada lleva la estructura de China (`briska-por-el-mun
 clonado (mecánica, nunca nombre, dibujos ni niveles del original), puzzles, murdokus, cuentos, historia, música
 descargada y libre, sello, despedida y corto. 
 
-Los juegos se pueden hacer antes que su parada: se publican en Juegos con el tema de su país y, cuando abre la parada,
-pasan a ser su prueba (Briska y sello).
+Los juegos se pueden hacer antes que su parada, pero quedan cerrados (solo el admin) hasta que abre: entonces salen a la
+vez en Juegos y en la parada, como su prueba (Briska y sello). Excepción: el Solitario, visible ya (lo pidió Javier).
 
 ## Ritmo (Javier, 2026-12-28): una parada por semana, 25 en total (más África)
 Se abre una cada **jueves a las 16:00** (hora de Madrid), siguiendo a Japón (31-12-2026). Cerrada y tapada (noticias,
