@@ -284,6 +284,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(Rusia.Llegada, "rusia/llegada.md", "diario", "De cómo llegamos a Rusia envueltas en algodón", "Diario de Bripulgosa · Rusia, día 1", "путь", "Leído", "/Mundo/Rusia", "rusia"),
         new(Arabia.Despedida, "arabia/sello.md", "diario", "De cómo nos sellaron bajo las estrellas", "Diario de Bripulgosa · Arabia, última noche", "بلاد العرب", "Sellado", "/Mundo", "arabia"),
         new(Laponia.Llegada, "laponia/llegada.md", "diario", "De cómo llegamos a Laponia con un oso que toca el tambor", "Diario de Bripulgosa · Laponia, día 1", "matka", "Leído", "/Mundo/Laponia", "laponia"),
+        new(Laponia.Despedida, "laponia/sello.md", "diario", "De cómo nos selló una señora con cuernos", "Diario de Bripulgosa · Laponia, último día", "Lappi", "Sellado", "/Mundo", "laponia"),
         new(Rusia.Despedida, "rusia/sello.md", "diario", "De cómo nos sellaron cinco veces", "Diario de Bripulgosa · Rusia, último día", "Россия", "Sellado", "/Mundo", "rusia"),
         new(Egipto.Despedida, "egipto/sello.md", "diario", "De cómo nos selló una gata sin mirar", "Diario de Bripulgosa · Egipto, último día", "مصر", "Sellado", "/Mundo", "egipto"),
         new(Japon.Despedida, "japon/sello.md", "diario", "De cómo el maestro encontró el sello", "Diario de Bripulgosa · Japón, último día", "日本", "Sellado", "/Mundo", "japon"),
