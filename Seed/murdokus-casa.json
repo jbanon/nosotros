@@ -3851,6 +3851,138 @@
         1
       ],
       "explicacion": "Yorgos no estaba en la salida: estaba junto al banco o en la cuesta. Supón que estaba en la cuesta. Entonces, de su pareja vale la otra cosa, y se manchó de polvo. Eleni ya no puede estar en la cuesta, así que de su pareja vale lo otro: se manchó de aceite. A Briska solo le quedaría la hierba, y Briska no se manchó de hierba. No puede ser: Yorgos estaba junto al banco, y entonces no se manchó de polvo. Junto al banco tampoco había hierba: se manchó de aceite. Briska no se manchó de hierba, y el aceite ya tiene dueño: se manchó de polvo. La hierba es de Eleni. Si Eleni no se manchó de aceite, de su pareja vale lo otro: estaba en la cuesta de hierba. A Briska le queda la salida. Culpable: Yorgos. Acabó el primero, como siempre, y con prisa, como siempre. Antes de correr se había untado de aceite de oliva las piernas y los brazos, que es como se ha hecho aquí desde hace casi tres mil años, y todavía le resbalaban las manos. Quiso calzarse sin sentarse y sin mirar. Cogió lo primero que encontró: una sandalia suya y una de Eleni, que le queda pequeña. Ha dado la vuelta al pueblo cojeando y sin saber por qué. La maestra lo supo por la hebilla, que tenía una huella de aceite con la forma de un pulgar. Eleni estaba en la cuesta de hierba, tumbada, descansando a su manera, y tiene la espalda verde. Briska estaba en la salida, esperando con las cuatro patas en tensión a que alguien dijera «ya», por si había otra carrera, y el polvo de la pista se le ve poco, pero se le ve. Yorgos ha devuelto la sandalia. La maestra le ha mandado sentarse en el banco a descalzarse despacio, las dos, una detrás de otra. Dice Yorgos que ha sido la prueba más difícil de su vida."
+    },
+    {
+      "id": "te-sin-hierbabuena",
+      "titulo": "El té sin hierbabuena",
+      "dificultad": "fácil",
+      "coleccion": "marruecos",
+      "protagonistas": [
+        "Briska",
+        "el maestro Laqlaq"
+      ],
+      "caso": "A media tarde, el hombre de los azulejos deja el martillo y hace té. Es la única hora del día en que el patio se queda en silencio. Pone la tetera, el azúcar, los vasos pequeños y, lo último, un manojo de hierbabuena que compra cada mañana y deja a remojo junto a la tetera. Hoy ha ido a echarla y no estaba. Ha hecho el té sin ella. Lo ha probado, ha mirado el vaso con mucha pena y ha vuelto a coger el martillo, que es lo peor que podía pasar, porque ya no ha habido silencio. El maestro Laqlaq lo ha visto todo desde la azotea, pero no lo dice: ha castañeteado dos veces, que quiere decir «espera», y ha mirado a Briska. Antes del té había tres por el taller: Briska, la gata del montón azul y Driss, el del taxi, que había subido a traer un paquete. Cada uno estaba en un sitio y cada uno llevaba algo encima. Quien estaba junto a la tetera, se llevó la hierbabuena.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "La gata del taller",
+            "Driss, el del taxi"
+          ],
+          "cortos": [
+            "Briska",
+            "Gata",
+            "Driss"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto a la tetera",
+            "En la azotea",
+            "En la puerta verde"
+          ],
+          "cortos": [
+            "Tetera",
+            "Azotea",
+            "Puerta"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba encima?",
+          "items": [
+            "Hojas verdes",
+            "Polvo azul",
+            "Plumas"
+          ],
+          "cortos": [
+            "Hojas",
+            "Polvo",
+            "Plumas"
+          ]
+        }
+      ],
+      "pistas": [
+        "Driss no llevaba hojas verdes encima. Dice que lo verde, en el té y no en la chaqueta.",
+        "Driss tampoco llevaba plumas. La gallina del taxi hoy no viajaba.",
+        "Driss no estaba en la azotea. Son cuatro pisos de escalera y él, si no es en coche, no sube.",
+        "De la gata, una cosa o la otra, pero no las dos: o estaba junto a la tetera, o llevaba polvo azul.",
+        "Junto a la tetera no había plumas. Las plumas del maestro caen en la azotea, y en la azotea se quedan."
+      ],
+      "remate": "Un té sin hierbabuena y un martillo que no calla. ¿Quién estaba junto a la tetera?",
+      "solucion": [
+        1,
+        0,
+        0
+      ],
+      "explicacion": "Driss no llevaba ni hojas ni plumas: llevaba polvo azul. Entonces el polvo azul no es de la gata, y de su pareja vale la otra cosa: estaba junto a la tetera. Junto a la tetera no había plumas, y el polvo ya tiene dueño: la gata llevaba hojas verdes. Las plumas son de Briska. Driss no estaba en la azotea, y la tetera ya está ocupada: estaba en la puerta verde. A Briska le queda la azotea. Culpable: la gata. A los gatos la hierbabuena les hace una cosa rara: la huelen y se les olvida quiénes son. Esta, que no se mueve del montón azul en todo el día, hoy ha abierto un ojo, ha olido el manojo en remojo, se ha levantado, lo ha sacado del agua con los dientes y se lo ha llevado a su montón. Se ha tumbado encima. Se ha restregado. Cuando Briska la ha encontrado, estaba panza arriba, con hojas en los bigotes, y es la primera vez que alguien del taller la ve despierta más de un minuto. Driss estaba en la puerta verde, apoyado donde no debía, y se ha llevado media pared de polvo azul en la espalda. Briska estaba en la azotea, mirando hacia arriba por practicar, justo debajo del nido, y tenía dos plumas blancas en la cabeza que nadie le ha dicho. El hombre de los azulejos ha mirado el manojo aplastado, ha mirado a la gata y ha vuelto a hacer el té, con lo que quedaba. Ha dicho que sabe un poco a gata. Se lo ha tomado. El maestro ha castañeteado tres veces, y luego ha habido silencio hasta el final de la tarde."
+    },
+    {
+      "id": "nudo-de-mas",
+      "titulo": "La alfombra con un nudo de más",
+      "dificultad": "difícil",
+      "coleccion": "marruecos",
+      "protagonistas": [
+        "Briska",
+        "el maestro Laqlaq"
+      ],
+      "caso": "Enfrente del taller, en un portal, teje Jadiya. Lleva cuatro meses con la misma alfombra: azul, con una estrella blanca en el centro, nudo a nudo, de memoria, sin dibujo. Hace miles de nudos al día y sabe dónde va cada uno. Esta mañana se ha sentado al telar, ha mirado la estrella y ha dicho que ahí había uno que no era suyo. Uno solo, rojo, en mitad del azul, un poco torcido. A cualquiera le habría costado una semana verlo. El maestro Laqlaq, a quien el orden le importa más que el desayuno, ha bajado hasta el borde de la azotea para mirar. Dice que un nudo fuera de sitio es como un azulejo del revés: se ve desde el cielo. Antes de que Jadiya llegara había tres en la calle: Briska, Sami, el aprendiz del taller de azulejos, y Hakim, que vende hierbabuena en un carro. Cada uno estaba en un sitio y cada uno se manchó de algo. Quien estaba junto al telar, hizo el nudo.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El aprendiz Sami",
+            "Hakim, el de la hierbabuena"
+          ],
+          "cortos": [
+            "Briska",
+            "Sami",
+            "Hakim"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto al telar",
+            "En la fuente",
+            "En la calle de los calderos"
+          ],
+          "cortos": [
+            "Telar",
+            "Fuente",
+            "Calderos"
+          ]
+        },
+        {
+          "nombre": "¿De qué se manchó?",
+          "items": [
+            "Lana roja",
+            "Agua",
+            "Hollín"
+          ],
+          "cortos": [
+            "Lana",
+            "Agua",
+            "Hollín"
+          ]
+        }
+      ],
+      "pistas": [
+        "Briska no se manchó de hollín. Los calderos le gustan de lejos: de cerca, con tanto martillazo, se le mueven las orejas solas.",
+        "De Sami, una cosa o la otra, pero no las dos: o estaba en la fuente, o se manchó de lana roja.",
+        "De Hakim, también una cosa o la otra, pero no las dos: o estaba en la calle de los calderos, o se manchó de agua.",
+        "Hakim no estaba junto al telar. El carro no cabe en ese portal, y él no se separa del carro.",
+        "Briska tampoco estaba junto al telar. La lana le da estornudos desde que metió la nariz en un ovillo."
+      ],
+      "remate": "Miles de nudos azules y uno rojo, torcido. ¿Quién estaba junto al telar?",
+      "solucion": [
+        1,
+        0,
+        0
+      ],
+      "explicacion": "Ni Hakim ni Briska estaban junto al telar: estaba Sami. Si Sami estaba junto al telar, no estaba en la fuente, y de su pareja vale la otra cosa: se manchó de lana roja. A Hakim le quedan la fuente o la calle de los calderos. Supón que estaba en la fuente: de su pareja valdría entonces el agua, y a Briska le quedarían los calderos y el hollín. Pero Briska no se manchó de hollín. No puede ser: Hakim estaba en la calle de los calderos, y entonces no se manchó de agua; la lana ya es de Sami, así que se manchó de hollín. A Briska le quedan la fuente y el agua. Culpable: el aprendiz Sami. Lleva un año cortando estrellas de azulejo y ninguna le sale todavía con las ocho puntas iguales. Esta mañana llegó antes que nadie, vio el telar solo y la estrella de Jadiya, perfecta, hecha con hilo, y quiso saber cómo se hace un nudo. Solo uno. Cogió la primera lana que encontró, que era roja, lo ató como pudo y se fue corriendo, con una hebra colgando de la manga. El maestro vio la hebra desde arriba antes que el nudo. Hakim estaba en la calle de los calderos, esperando a que le arreglaran la tetera del carro, y se apoyó en lo que no debía. Briska estaba en la fuente. Dice que solo había pasado una vez. Estaba mojada hasta el collar. Jadiya no ha deshecho el nudo. Ha llamado a Sami, lo ha sentado a su lado y le ha hecho hacer cien, despacio, uno debajo de otro, en un trapo viejo. Al número cien le ha salido derecho. Dice Jadiya que el rojo se queda en la alfombra: que dentro de cuarenta años alguien lo encontrará y se preguntará quién fue. El maestro no está de acuerdo. Ha castañeteado una vez, ha cambiado de pata y se ha vuelto a subir."
     }
   ]
 }

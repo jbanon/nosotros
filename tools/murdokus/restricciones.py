@@ -505,4 +505,20 @@ CASOS = {
         lambda ab, ac, bc: (ab[2] == 0) != (ac[2] == 2),
         lambda ab, ac, bc: bc[0] != 0,
     ],
+    # Briska0 gata1 Driss2 · tetera0 azotea1 puerta2 · hojas0 polvo1 plumas2
+    "te-sin-hierbabuena": [
+        lambda ab, ac, bc: ac[2] != 0,
+        lambda ab, ac, bc: ac[2] != 2,
+        lambda ab, ac, bc: ab[2] != 1,
+        lambda ab, ac, bc: (ab[1] == 0) != (ac[1] == 1),
+        lambda ab, ac, bc: bc[0] != 2,
+    ],
+    # Briska0 Sami1 Hakim2 · telar0 fuente1 calderos2 · lana0 agua1 hollín2
+    "nudo-de-mas": [
+        lambda ab, ac, bc: ac[0] != 2,
+        lambda ab, ac, bc: (ab[1] == 1) != (ac[1] == 0),
+        lambda ab, ac, bc: (ab[2] == 2) != (ac[2] == 1),
+        lambda ab, ac, bc: ab[2] != 0,
+        lambda ab, ac, bc: ab[0] != 0,
+    ],
 }
