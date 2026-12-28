@@ -1,14 +1,14 @@
 [
-{"nombre":"El primer escalón","par":10,"filas":["######","#.#.*#","#...@#","#.$..#","#....#","######"],"solucion":"LLLDRRDRUU"},
-{"nombre":"Dos andenes","par":12,"filas":["#######","#.*#..#","#...$.#","##$..@#","#....*#","#######"],"solucion":"UULDDLDRLLUU"},
-{"nombre":"La llama se ha sentado","par":14,"filas":["######","#..*##","#L$..#","#..#@#","#....#","######"],"solucion":"ULULLBDBDRULUR"},
-{"nombre":"La plaza del sol","par":17,"filas":["#######","#..#..#","#.$#*.#","#...$.#","#..*L@#","#######"],"solucion":"BLULLDLBUUURDDLDR"},
-{"nombre":"El camino del inca","par":26,"filas":["#######","#*.#@.#","#...#.#","#.*.#L#","#.$$..#","##....#","#######"],"solucion":"RDBDBDLDLLUDRRULULRDDLULUU"},
-{"nombre":"La muralla","par":32,"filas":["#######","###.$*#","##.$@.#","#*$.#.#","#*....#","#...#.#","#######"],"solucion":"RDDLLULURURLDDDRRUULULDDURRDDLLL"},
-{"nombre":"El mirador","par":30,"filas":["#######","#.#...#","#*.$..#","##L.#*#","#...$@#","#...###","#######"],"solucion":"LLDLLURDRURRUULLLBDBDRULURRURD"},
-{"nombre":"Los almacenes","par":31,"filas":["#######","##*...#","#..$#*#","##..$.#","#*..$L#","#..@#.#","#######"],"solucion":"UULUURDURRDDBDLLDLUUURDRDLLRRRU"},
-{"nombre":"La puerta de tres lados","par":36,"filas":["########","#..$.*.#","#@.#..L#","#..*.$.#","##.*.$.#","#.....##","########"],"solucion":"DRRRUURRBDBDLULDLDDRRULULLUURRDRRDLL"},
-{"nombre":"El templo del agua","par":44,"filas":["########","#*..#..#","##...#.#","#..$@.*#","##L.$$.#","#..##.*#","########"],"solucion":"ULLBRRDLDLUUDRRRRDDLURULLULULDDRDRRURDLLLURR"},
-{"nombre":"La ciudadela","par":49,"filas":["########","#*.L.*.#","#..###.#","#$.#...#","#.$.$..#","#.@.#*.#","########"],"solucion":"RURURDLLDLLURUUUBBBDDDRRURRDLLLDLUUULURDDDLUURURR"},
-{"nombre":"Arriba del todo","par":75,"filas":["########","#......#","###.$$##","#.$.#@.#","#**.*L.#","#..#...#","########"],"solucion":"RDDLLULBUUURRDDUULLDDDLLURDRRDRRBULLLLRRRUUULLDDUURRDDDLLUURURDDULLDDRDRRUL"}
+{"nombre":"El primer escalón","par":10,"nota":34.8,"filas":["######","#.#.*#","#...@#","#.$..#","#....#","######"],"solucion":"LLLDRRDRUU"},
+{"nombre":"Dos andenes","par":12,"nota":42.7,"filas":["#######","#.*#..#","#...$.#","##$..@#","#....*#","#######"],"solucion":"UULDDLDRLLUU"},
+{"nombre":"La llama se ha sentado","par":14,"nota":40.7,"filas":["######","#*..##","#..$.#","#..@L#","#..#.#","######"],"solucion":"LUURDRBDLLDLUU"},
+{"nombre":"La plaza del sol","par":19,"nota":61,"filas":["#######","#..#*.#","#.$@..#","#L.$.*#","#...#.#","#######"],"solucion":"RDLDLLBURLBURRLDRRU"},
+{"nombre":"El camino del inca","par":24,"nota":72,"filas":["#######","#.....#","#.L...#","##.#$##","#@.$..#","#**...#","#######"],"solucion":"RUBURRDDLRRDLLLURRUULLDD"},
+{"nombre":"La muralla","par":31,"nota":77.2,"filas":["#######","#*.#.*#","#$.#$.#","#.....#","#@$..*#","#.#.###","#######"],"solucion":"UUDRRRRUULDRDDLLURDRUUDLLLLDRRR"},
+{"nombre":"El mirador","par":32,"nota":79.3,"filas":["#######","#*.*.##","##....#","#...$##","#..$..#","##@.L.#","#######"],"solucion":"RURRDBLBULUURULLDRRDLDDRRULDLUUU"},
+{"nombre":"Los almacenes","par":37,"nota":92.3,"filas":["#######","#..**.#","#*..#L#","#$.$..#","#..$#.#","#..@.##","#######"],"solucion":"LUURLDDRUULUURRRBDBDLLULURDDDLLURDRUU"},
+{"nombre":"La puerta de tres lados","par":51,"nota":113.2,"filas":["########","#....*.#","#@*..#.#","#*.#$$.#","#...$.L#","##...#.#","########"],"solucion":"URRRRRDDBDLLUUDDRRULDLLDLUULUURRDLULDURRRDDRDLLDLUU"},
+{"nombre":"El templo del agua","par":51,"nota":120.4,"filas":["########","#.@#...#","#..L**.#","#.#.#..#","##.$$.$#","##....*#","########"],"solucion":"DBRBRBRDRDLDLLURDRURUBULLLDURRRDDLURULDDDLLLURRDRUU"},
+{"nombre":"La ciudadela","par":55,"nota":124.3,"filas":["########","#...#..#","#..$.L*#","#..#...#","#.$##$*#","##.@..*#","########"],"solucion":"LUDRRRRUUUULBDLLULLDRRRRURDDBLDUULLLLDDRDRRRLLLUULURRRR"},
+{"nombre":"Arriba del todo","par":74,"nota":159.2,"filas":["########","#.#...##","#.$$.$.#","#.#.##.#","#.@*.*.#","##.L..*#","########"],"solucion":"DBRBURRRUULULLDDUURRDLULDRRRDDLLDLLURRRLLLLUURRDULLDDRRRLUUURRDLULDDURRRDD"}
 ]

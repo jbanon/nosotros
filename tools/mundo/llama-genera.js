@@ -2,6 +2,7 @@
 // con las que piden lo que toca. Con llama, se exige que sin ladrar no tengan solución.   node tools/mundo/llama-genera.js
 const M = require('../../wwwroot/js/mundo/llama-motor.js');
 const fs = require('fs');
+const { analiza } = require('./niveles-util.js');
 let z = 20270415; const r = () => (z = (z * 48271) % 2147483647) / 2147483647;
 const uno = l => l[Math.floor(r() * l.length)];
 
@@ -29,19 +30,20 @@ function sala(w, h, piedras, llama) {
   if (llama && !pon('L')) return null;
   return g.map(f => f.join(''));
 }
-/** El mismo juego que el motor, pero en números: casillas de suelo numeradas y cada posición, un índice. Anchura. */
-function rapido(filas, sinLadrar, tope) {
+/** El mismo juego que el motor, pero en números (casillas de suelo numeradas), que va mucho más deprisa. */
+function juego(filas) {
   const n = M.lee(filas), suelo = [], id = new Map();
   n.muro.forEach((m, i) => { if (!m) { id.set(i, suelo.length); suelo.push(i); } });
   const N = suelo.length, v = ['U', 'D', 'L', 'R'].map(d => suelo.map(i => { const a = i + M.DIRS[d][0] + M.DIRS[d][1] * n.w; return id.has(a) ? id.get(a) : -1; }));
-  const marca = new Set(n.marcas.map(m => id.get(m))), K = n.piedras.length, conLlama = n.llama >= 0;
-  const codigo = (b, l, p) => { let c = 0; for (let k = K - 1; k >= 0; k--) c = c * N + p[k]; return (c * (N + 1) + l) * N + b; };
-  const visto = new Uint8Array(N ** K * (N + 1) * N), cola = [], de = [], jug = [];
-  const p0 = n.piedras.map(x => id.get(x)).sort((a, b) => a - b), l0 = conLlama ? id.get(n.llama) : N;
-  cola.push([id.get(n.briska), l0, p0]); de.push(-1); jug.push(''); visto[codigo(cola[0][0], l0, p0)] = 1;
-  const camino = k => { let s = ''; for (; k > 0; k = de[k]) s = jug[k] + s; return s; };
-  for (let k = 0; k < cola.length; k++) {
-    const [b, l, p] = cola[k];
+  const marca = new Set(n.marcas.map(m => id.get(m))), conLlama = n.llama >= 0;
+  // a cuántos pasos está cada casilla de la marca más cercana
+  const lejos = suelo.map(() => 99), cola = [...marca]; cola.forEach(c => lejos[c] = 0);
+  for (let k = 0; k < cola.length; k++) for (const d of v) { const a = d[cola[k]]; if (a >= 0 && lejos[a] > lejos[cola[k]] + 1) { lejos[a] = lejos[cola[k]] + 1; cola.push(a); } }
+  const inicio = [id.get(n.briska), conLlama ? id.get(n.llama) : N, n.piedras.map(x => id.get(x)).sort((a, b) => a - b)];
+  const clave = ([b, l, p]) => { let c = l * N + b; for (const x of p) c = c * N + x; return c; };
+  /** sinLadrar: como si no hubiera voz. soloAcercar: lo que haría quien empuja siempre hacia la marca. */
+  const sigue = ([b, l, p], { sinLadrar, soloAcercar } = {}) => {
+    const r = [];
     for (let d = 0; d < 5; d++) {
       let nb = b, nl = l, np = p;
       if (d === 4) {
@@ -54,12 +56,26 @@ function rapido(filas, sinLadrar, tope) {
       } else {
         const a = v[d][b]; if (a < 0 || a === l) continue;
         const q = p.indexOf(a);
-        if (q >= 0) { const c = v[d][a]; if (c < 0 || c === l || p.includes(c)) continue; np = p.slice(); np[q] = c; np.sort((x, y) => x - y); }
+        if (q >= 0) {
+          const c = v[d][a]; if (c < 0 || c === l || p.includes(c)) continue;
+          if (soloAcercar && lejos[c] >= lejos[a]) continue;
+          np = p.slice(); np[q] = c; np.sort((x, y) => x - y);
+        }
         nb = a;
       }
-      const c = codigo(nb, nl, np); if (visto[c]) continue;
-      visto[c] = 1; cola.push([nb, nl, np]); de.push(k); jug.push('UDLRB'[d]);
-      if (np !== p && np.every(x => marca.has(x))) return camino(cola.length - 1);
+      r.push({ j: 'UDLRB'[d], s: [nb, nl, np], gana: np !== p && np.every(x => marca.has(x)) });
+    }
+    return r;
+  };
+  return { inicio, clave, sigue };
+}
+function resuelve(g, opciones, tope = 8e5) {
+  const visto = new Set([g.clave(g.inicio)]), cola = [g.inicio], de = [-1], jug = [''];
+  for (let k = 0; k < cola.length; k++) {
+    for (const { j, s, gana } of g.sigue(cola[k], opciones)) {
+      const c = g.clave(s); if (visto.has(c)) continue;
+      visto.add(c); cola.push(s); de.push(k); jug.push(j);
+      if (gana) { let r = ''; for (let i = cola.length - 1; i > 0; i = de[i]) r = jug[i] + r; return r; }
       if (cola.length > tope) return null;
     }
     cola[k] = null;
@@ -70,15 +86,23 @@ function rapido(filas, sinLadrar, tope) {
 const destino = __dirname + '/../../Seed/llama-niveles.json';
 const niveles = fs.existsSync(destino) ? JSON.parse(fs.readFileSync(destino, 'utf8')) : [];
 const guarda = () => fs.writeFileSync(destino, '[\n' + niveles.map(n => JSON.stringify(n)).join(',\n') + '\n]\n');
+// Los dos primeros enseñan. Del tercero en adelante: que empujando siempre hacia la marca no salga (el «ajá»), que si hay
+// llama haya que ladrar, y que cada uno sea más difícil que el anterior (jugadas, callejones sin salida y posiciones).
 for (const [w, h, piedras, llama, min, max, nombre] of PLAN.slice(niveles.length)) {
-  let hecho = false;
-  for (let intento = 0; intento < 200000 && !hecho; intento++) {
+  const k = niveles.length, antes = k > 2 ? niveles[k - 1].nota : 0, buenos = [], quiero = k < 2 ? 1 : 6, fin = Date.now() + 40000;
+  for (let intento = 0; intento < 400000 && buenos.length < quiero && !(buenos.length && Date.now() > fin); intento++) {
     const f = sala(w, h, piedras, llama); if (!f) continue;
-    const sol = rapido(f, false, 3e6);
-    if (sol == null || sol.length < min || sol.length > max) continue;
-    if (llama && (!sol.includes('B') || rapido(f, true, 3e6) != null)) continue;
-    niveles.push({ nombre, par: sol.length, filas: f, solucion: sol }); hecho = true; guarda();
-    console.log(niveles.length, nombre, sol.length, sol, `(${intento} salas)`);
+    const g = juego(f), sol = resuelve(g, {});
+    if (sol == null || sol.length < min || sol.length > max + (k > 6 ? 12 : 0)) continue;
+    if (llama && (!sol.includes('B') || resuelve(g, { sinLadrar: true }) != null)) continue;
+    if (k >= 2 && resuelve(g, { soloAcercar: true }) != null) continue;
+    const a = analiza(g.inicio, s => g.sigue(s), g.clave, 6e5);
+    if (!a || a.nota <= antes + .5) continue;
+    buenos.push({ nombre, par: a.sol.length, nota: a.nota, filas: f, solucion: a.sol });
   }
-  if (!hecho) throw new Error('no sale: ' + nombre);
+  if (!buenos.length) throw new Error('no sale: ' + nombre);
+  // de los buenos, el más suave que siga subiendo: así queda sitio para los siguientes
+  const n = buenos.sort((a, b) => a.nota - b.nota)[k < 2 ? 0 : Math.floor(buenos.length / 3)];
+  niveles.push(n); guarda();
+  console.log(niveles.length, nombre, n.par, 'nota', n.nota, `(de ${buenos.length})`);
 }

@@ -11,7 +11,7 @@
 
   const K = window.Mimo;
   const guia = K.guia(marco, 'll-guia', [['anda', 'Toca una casilla o desliza el dedo.'], ['empuja', 'Empuja la piedra hasta el sol.', 4500]], 'peru');
-  const guiaLlama = K.guia(marco, 'll-guia-llama', [['ladra', 'La llama no se empuja. Ponte en línea y toca «¡Guau!».']], 'peru');
+  const guiaLlama = K.guia(marco, 'll-guia-llama', [['ladra', 'La llama no se empuja. Ponte en línea y toca «¡Guau!».', 5500]], 'peru');
   const comenta = (frases, animo) => { if (guia.activa || guiaLlama.activa) return; K.globo(marco, 'peru', K.uno(frases), 2200, animo); };
 
   // ---------- sonido ----------
