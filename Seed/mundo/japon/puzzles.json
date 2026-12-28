@@ -1,0 +1,40 @@
+{
+  "puzzles": [
+    {
+      "id": "ola", "titulo": "La gran ola", "lugar": "Frente a Kanagawa, estampa de Hokusai, hacia 1831", "w": 1280, "h": 860,
+      "dato": "Se llama «Bajo la ola de Kanagawa» y es una de las «Treinta y seis vistas del monte Fuji». Sí, el Fuji está: es el triangulito del fondo. Hokusai tenía unos setenta años cuando la dibujó, y al ser un grabado en madera se imprimieron miles de copias.",
+      "pulga": "Briska quería surfearla. Luego ha visto a los de las barcas y ha dicho que mejor mira desde la orilla.",
+      "autor": "Katsushika Hokusai (1760–1849)", "licencia": "Dominio público", "fuente": "https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg"
+    },
+    {
+      "id": "fuji", "titulo": "El Fuji rojo", "lugar": "«Viento del sur, cielo despejado», estampa de Hokusai, hacia 1831", "w": 1280, "h": 854,
+      "dato": "Algunas mañanas de finales del verano el sol del amanecer pone la montaña rojiza, y Hokusai la pintó así, con casi nada: un monte, un bosque y un cielo de nubes pequeñas. El Fuji es un volcán de 3.776 metros y su última erupción fue en 1707.",
+      "pulga": "Briska dice que la montaña está roja de vergüenza porque la miran mucho.",
+      "autor": "Katsushika Hokusai (1760–1849)", "licencia": "Dominio público", "fuente": "https://commons.wikimedia.org/wiki/File:Red_Fuji_southern_wind_clear_morning.jpg"
+    },
+    {
+      "id": "puente", "titulo": "Chaparrón en el puente", "lugar": "Edo (hoy Tokio), estampa de Hiroshige, 1857", "w": 845, "h": 1280,
+      "dato": "La lluvia son cientos de rayas finísimas talladas en la madera una a una. La estampa es de la serie «Cien famosas vistas de Edo», y a Van Gogh le gustó tanto que la copió al óleo en 1887.",
+      "pulga": "Siete personas corriendo y ni una ha pensado en meterse debajo del puente. Briska sí: es su sitio de las tormentas.",
+      "autor": "Utagawa Hiroshige (1797–1858)", "licencia": "Dominio público", "fuente": "https://commons.wikimedia.org/wiki/File:Hiroshige,_Sudden_shower_over_Shin-%C5%8Chashi_bridge_and_Atake,_1857.jpg"
+    },
+    {
+      "id": "himeji", "titulo": "El castillo de Himeji", "lugar": "Himeji, prefectura de Hyōgo", "w": 1280, "h": 720,
+      "dato": "Lo llaman el castillo de la Garza Blanca. La torre principal se terminó en 1609 y es casi toda de madera. En 1945 los bombardeos quemaron buena parte de la ciudad y el castillo se quedó en pie.",
+      "pulga": "Briska ha contado los tejados. Cuando iba por el doce se ha distraído con las palomas.",
+      "autor": "Anagoria", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:20260429_Burg_Himeji_01,_Hy%C5%8Dgo,_Japan_anagoria.jpg"
+    },
+    {
+      "id": "torii", "titulo": "El torii de Itsukushima", "lugar": "Isla de Miyajima, bahía de Hiroshima", "w": 1280, "h": 854,
+      "dato": "Un torii es la puerta que separa el mundo de todos los días del terreno sagrado. Este mide unos 16 metros, no está clavado en el fondo (se sostiene por su propio peso) y con la marea baja se puede ir andando hasta él.",
+      "pulga": "Briska ha preguntado dónde está el timbre. Una puerta en medio del mar y sin timbre.",
+      "autor": "JordyMeow", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Itsukushima_Gate.jpg"
+    },
+    {
+      "id": "pabellon", "titulo": "El Pabellón Dorado", "lugar": "Kinkaku-ji, Kioto", "w": 1280, "h": 720,
+      "dato": "Fue la casa de retiro de un shogun y después un templo zen. Las dos plantas de arriba están cubiertas de pan de oro. En 1950 un monje le prendió fuego, y en 1955 lo volvieron a levantar igual.",
+      "pulga": "Briska mira el reflejo y quiere saber cuál de los dos es el de oro de verdad.",
+      "autor": "Basile Morin", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Water_reflection_of_Kinkaku-ji_Temple_a_sunny_day,_Kyoto,_Japan.jpg"
+    }
+  ]
+}
