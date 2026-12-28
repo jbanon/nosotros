@@ -18,19 +18,22 @@ pasan a ser su prueba (Briska y sello).
 | 5 | Egipto | Buscaminas: trampas en la pirámide | Javier quería buscaminas |
 | 6 | Rusia | Bloques que caen (Tetris, que nació allí) | Transiberiano, matrioskas |
 | 7 | Laponia | Trineo cuesta abajo (SkiFree) | abrirla en diciembre de 2027 |
-| 8 | Noruega | Rompeladrillos de hielo (Arkanoid), bajo la aurora | vikingos, fiordos |
+| 8 | Noruega | Drakkar entre icebergs (Asteroids), bajo la aurora | vikingos, fiordos |
 | 9 | Reino Unido | Cachorros que hay que guiar (Lemmings, que nació en Escocia) | |
 | 10 | Francia | Solitario (Klondike), en un café | Javier quería el solitario de Windows |
 | 11 | Italia | Rally a lo loco por Roma (Death Rally) | el grande; Opus |
-| 12 | Grecia | El laberinto del Minotauro (Pac-Man) | |
+| 12 | Grecia | Olimpiadas (Track & Field: correr, saltar, lanzar) | |
 | 13 | Estados Unidos | Pinball de carretera | |
 | 14 | México | Piñatas invasoras (Space Invaders) | |
 | 15 | Perú | Empujar bloques en Machu Picchu (Sokoban), con una llama | |
-| 16 | Brasil | Fútbol de mesa a dos (air hockey, duelo) | |
+| 16 | Brasil | Ritmo de samba (tocar al compás, tipo Guitar Hero) | carnaval |
 | 17 | Antártida | Resbalar por el hielo (puzle de deslizar), con pingüinos | |
 | 18 | Australia | Artillería por turnos (Worms), con canguros | |
 | 19 | Kenia | Carrera sin fin por la sabana (runner) | safari |
 | 20 | España | Vuelta a casa: gran final, torneo con los juegos del viaje | |
 
 Duelo en vivo (pantalla infinita, minutos elegidos, pedo de Briska): Croquetas y Cruza primero; después, los que
-encajen (Serpiente, Bloques, Rally, Fútbol de mesa).
+encajen (Serpiente, Bloques, Rally, Olimpiadas).
+
+No repetir lo que ya hay en Juegos: rompeladrillos («Bloques» y el del adviento), comecocos (adviento) y ping pong.
+Por eso Noruega, Grecia y Brasil cambiaron (Arq, 2026-12-28).
