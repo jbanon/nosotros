@@ -20,7 +20,7 @@ public class PelotazoModel(Marcas marcas, Love.Services.Marrones mr) : PageModel
         new(5, "pelotazo5", "🏰", "La muralla vieja", null), new(6, "pelotazo6", "🎆", "La traca de fin de año", null),
         new(7, "pelotazo7", "😴", "Tres balones y a dormir", null)];
     /// <summary>Puntos para 2 y 3 estrellas en cada pantalla (también en el js).</summary>
-    public static readonly int[][] Estrellas = [[60000, 80000], [48000, 58000], [46000, 55000], [50000, 62000], [50000, 62000], [52000, 64000], [34000, 40000]];
+    public static readonly int[][] Estrellas = [[60000, 80000], [48000, 58000], [46000, 55000], [50000, 62000], [50000, 62000], [52000, 64000], [30000, 38000]];
     /// <summary>Los rivales posibles (la familia); el tirador activo nunca sale de rival (el js lo cambia por Elsa).</summary>
     public static readonly string[] Rivales = ["javi", "raquel", "naia", "marcos", "miranda", "aroa", "elsa"];
     /// <summary>Tiradores: Elsa desde el principio; los demás se abren al superar una pantalla (tener récord en ella).

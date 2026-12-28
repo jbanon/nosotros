@@ -118,5 +118,7 @@ El bot normal dice ahora quién queda en pie cuando pierde (`quedanAlPerder`).
 Pantallas 5-7 (2026-12-28). Cifras del bot (±3°, 12 partidas, sin poderes):
 - 5 «La muralla vieja» (piedra; 6 balones, 50.000/62.000): voraz 3 tiros, normal 7 de 12.
 - 6 «La traca de fin de año» (petardos en dos cadenas; 6 balones, 52.000/64.000): voraz 2 tiros, normal 6 de 12.
-- 7 «Tres balones y a dormir» (3 balones, 34.000/40.000): un tiro no basta, voraz 2, normal 4 de 12. Con `jefes: []` salía
+- 7 «Tres balones y a dormir» (3 balones, 30.000/38.000): un tiro no basta, voraz 2, normal 4 de 12. Con `jefes: []` salía
   ganable de un tiro: Javi de jefe es lo que obliga a pensar el segundo.
+  Puntos del voraz: 69.100, 83.800 y 41.700. En la 7 las 3★ piden ganar en 2 tiros (el balón que sobra son 10.000); ganando
+  con los tres salen unos 31.000, que son 2★.
