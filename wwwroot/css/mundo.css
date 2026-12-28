@@ -1094,3 +1094,4 @@ html:has(.mu-grecia) body {
   .mu-grecia .mu-texto b { color: #a9d0f5; }
   .mu-grecia .mu-sellos .sellado { color: #8fc0f2; border-color: #8fc0f2; }
 }
+@media (prefers-color-scheme: dark) { .mu-grecia .murdoku-pistas li::marker, .mu-grecia .murdoku-remate, .mu-grecia .mgrid td.x, .mu-grecia .adv-msg.mal { color: #8fc0f2; } }

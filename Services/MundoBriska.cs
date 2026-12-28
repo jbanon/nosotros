@@ -369,9 +369,9 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         [
             new("arcade", "ΠΑΙΧΝΙΔΙ", "pechnídi · juego", "La prueba de las patas", "Carrera, salto y disco contra una cabra, una gata y una tortuga. La entrenadora es otra tortuga, y tiene opiniones.", "/Juegos/Olimpiadas?de=mundo", "Patas", "olimpica"),
             new("puzzles", "ΕΙΚΟΝΑ", "ikóna · imagen", "La prueba de la paciencia", "Tres fotos de un país hecho de islas, que ya viene en trozos de fábrica.", "/Mundo/Grecia/Puzzles", "Paciencia", "capitana"),
-            new("murdokus", "ΙΧΝΟΣ", "íjnos · rastro", "La prueba del olfato", "En el pueblo ha pasado algo, y aquí todo se discute en la plaza, con calma y durante horas.", "/Mundo/Grecia/Murdokus", "Olfato", "aceitunera") { Pronto = true },
-            new("cuentos", "ΜΥΘΟΣ", "mýthos · fábula", "La prueba del oído", "Animales que hablan desde hace dos mil quinientos años y un marinero que tardó diez en volver a casa.", "/Mundo/Grecia/Cuentos", "Oído", "liebre") { Pronto = true },
-            new("historia", "ΜΝΗΜΗ", "mními · memoria", "La prueba de la memoria", "Unas carreras que paraban las guerras y una máquina que durmió dos mil años en el fondo del mar.", "/Mundo/Grecia/Historia", "Memoria", "buzo") { Pronto = true },
+            new("murdokus", "ΙΧΝΟΣ", "íjnos · rastro", "La prueba del olfato", "En el pueblo ha pasado algo, y aquí todo se discute en la plaza, con calma y durante horas.", "/Mundo/Grecia/Murdokus", "Olfato", "aceitunera"),
+            new("cuentos", "ΜΥΘΟΣ", "mýthos · fábula", "La prueba del oído", "Animales que hablan desde hace dos mil quinientos años y un marinero que tardó diez en volver a casa.", "/Mundo/Grecia/Cuentos", "Oído", "liebre"),
+            new("historia", "ΜΝΗΜΗ", "mními · memoria", "La prueba de la memoria", "Unas carreras que paraban las guerras y una máquina que durmió dos mil años en el fondo del mar.", "/Mundo/Grecia/Historia", "Memoria", "buzo"),
         ],
         Extras =
         [

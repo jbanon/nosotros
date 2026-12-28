@@ -146,4 +146,4 @@ Briska no ha dicho nada. Ha movido el rabo ella también, dos veces, sin darse c
 
 > Para el archivo: el cuento está en la «Odisea», un poema de más de doce mil versos que cuenta el viaje de vuelta de Ulises; en griego se llama Odiseo, y por eso a un viaje largo y lleno de líos se le sigue llamando «una odisea». Es mitología: las historias que los antiguos griegos se contaban sobre héroes, gigantes y dioses. En el poema, lo de la cueva es bastante más feroz; la maestra lo ha contado a su manera, con el vino y las legañas. El truco del nombre y el de las ovejas son tal cual, y tienen casi tres mil años.
 
-Briska ha pasado la prueba. Le han preguntado cómo salieron de la cueva y ha dicho: «esperando». Es una palabra que no le había oído nunca. La maestra ha tocado el silbato con la pata, que es su manera de aplaudir.
+Briska ha pasado la prueba. Le han preguntado cómo salieron de la cueva y ha dicho: «esperando». Es una palabra que le he oído dos veces en doce países. La maestra ha tocado el silbato con la pata, que es su manera de aplaudir.
