@@ -89,7 +89,7 @@
             <span class="mu-hanzi" lang="@p.Lengua">@p.Sello</span>
         </span>
         <span class="mu-parada-txt">
-            <small>@p.Parada · @(Model.Llegada(p) ? "Briska ya está allí" : "abierta")</small>
+            <small>@p.Parada · @(Model.Sellado(p) ? "pasaporte sellado" : Model.Llegada(p) ? "Briska ya está allí" : "abierta")</small>
             <b>@p.Nombre</b>
             <span>@p.Resumen</span>
         </span>
