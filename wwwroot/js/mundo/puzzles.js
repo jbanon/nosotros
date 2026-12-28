@@ -1,4 +1,5 @@
-// La prueba de la paciencia de China (ver Pages/Mundo/Puzzles.cshtml.cs y Services/PuzzlesChina.cs).
+// La prueba de la paciencia de cada país (ver Pages/Mundo/Puzzles.cshtml.cs y Services/PuzzlesMundo.cs). La página de un país
+// que no sea China dice en #pc cuál es su dirección (data-base) y la de su portada (data-pais).
 // Seis puzzles con el motor de siempre (puzzle-motor.js): se elige uno, cuántas piezas, se monta contra el reloj
 // y al terminar sale su ficha, con el dato, la pulga y el autor de la foto.
 (() => {
@@ -9,6 +10,7 @@
   const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   const { crear, sonidoFin } = window.PuzzleMotor;
   const raiz = document.documentElement;
+  const BASE = $('pc').dataset.base || '/Mundo/Puzzles', PAIS = $('pc').dataset.pais || '/Mundo/China';
 
   let P = null, n = 36, R = null, t0 = 0, reloj = 0, jugando = false, cambio = false;
   // El reloj solo corre con la página a la vista: un puzzle que se deja para mañana no suma la noche
@@ -83,7 +85,7 @@
   });
 
   // ---------- El final ----------
-  const apuntar = seg => fetch('/Mundo/Puzzles?handler=Hecho', { method: 'POST', headers: { 'Content-Type': 'application/json', RequestVerificationToken: token() }, body: JSON.stringify({ id: P.id, n, seg }) })
+  const apuntar = seg => fetch(BASE + '?handler=Hecho', { method: 'POST', headers: { 'Content-Type': 'application/json', RequestVerificationToken: token() }, body: JSON.stringify({ id: P.id, n, seg }) })
     .then(r => r.ok ? r.json() : null).catch(() => null);
 
   async function terminar() {
@@ -111,7 +113,7 @@
       <button type="button" class="pc-boton ${j ? '' : 'suave'}" id="pc-seguir">${j?.superada && j.primera ? 'Volver con el maestro' : 'A por otro'}</button>`;
     $('pc-fin').hidden = false;
     $('pc-reintenta')?.addEventListener('click', async e => { e.currentTarget.disabled = true; e.currentTarget.textContent = 'Guardando…'; fin(seg, await apuntar(seg)); });
-    $('pc-seguir').addEventListener('click', () => { location.href = j?.superada && j.primera ? '/Mundo/China' : '/Mundo/Puzzles'; });
+    $('pc-seguir').addEventListener('click', () => { location.href = j?.superada && j.primera ? PAIS : BASE; });
     $('pc-seguir').focus();
     if (j?.dado) setTimeout(() => window.dadoBriska?.(j.dado), 1800);
   }

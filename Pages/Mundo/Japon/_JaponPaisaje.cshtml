@@ -1,0 +1,53 @@
+@* Cabecera de Japón: el monte Fuji nevado al amanecer, el sol rojo, un torii en el agua y una rama de cerezo. Dibujo propio (SVG). *@
+@{
+    var ci = System.Globalization.CultureInfo.InvariantCulture;
+    string N(double v) => v.ToString("0.#", ci);
+    // Pétalos de cerezo: un puñado, repartidos con una secuencia fija
+    var petalos = Enumerable.Range(0, 14).Select(i => (X: (i * 67 + 23) % 380 + 5, Y: (i * 41 + 17) % 150 + 20, G: i * 47 % 360, S: 0.7 + (i % 4) * 0.18, D: -(i * 1.3))).ToList();
+    // Flores de la rama: cinco pétalos redondos
+    string Flor(double x, double y, double r) => string.Concat(Enumerable.Range(0, 5).Select(k => { var a = (k * 72 - 90) * Math.PI / 180; return $"<circle cx=\"{N(x + Math.Cos(a) * r * .62)}\" cy=\"{N(y + Math.Sin(a) * r * .62)}\" r=\"{N(r * .5)}\" />"; }));
+    var flores = new (double X, double Y, double R)[] { (18, 30, 9), (44, 44, 8), (70, 36, 10), (96, 58, 8), (30, 62, 7), (120, 50, 9), (60, 70, 6.5), (146, 70, 7.5), (8, 52, 7), (104, 30, 6.5) };
+}
+<svg class="mu-paisaje" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="El monte Fuji nevado, con el sol rojo, una puerta torii en el agua y una rama de cerezo en flor">
+    <defs>
+        <linearGradient id="mu-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-cielo-1)" /><stop offset=".7" stop-color="var(--mu-cielo-2)" /><stop offset="1" stop-color="var(--mu-papel)" /></linearGradient>
+        <linearGradient id="mu-niebla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-niebla)" stop-opacity="0" /><stop offset=".55" stop-color="var(--mu-niebla)" stop-opacity=".92" /><stop offset="1" stop-color="var(--mu-niebla)" stop-opacity="0" /></linearGradient>
+        <linearGradient id="mu-agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-niebla)" stop-opacity="0" /><stop offset=".4" stop-color="var(--mu-papel)" stop-opacity=".9" /><stop offset="1" stop-color="var(--mu-papel)" /></linearGradient>
+        <linearGradient id="mu-fuji" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-monte)" stop-opacity=".95" /><stop offset="1" stop-color="var(--mu-monte)" stop-opacity=".45" /></linearGradient>
+        <radialGradient id="mu-halo"><stop offset=".55" stop-color="var(--mu-sol)" stop-opacity=".26" /><stop offset="1" stop-color="var(--mu-sol)" stop-opacity="0" /></radialGradient>
+    </defs>
+    <rect width="390" height="300" fill="url(#mu-cielo)" />
+    <circle cx="290" cy="92" r="64" fill="url(#mu-halo)" />
+    <circle cx="290" cy="92" r="32" fill="var(--mu-sol)" />
+    @* el Fuji: laderas largas y cóncavas, cumbre chata y nieve en picos *@
+    <path d="M-30 252C60 236 120 190 164 122c5-8 10-12 16-12h18c6 0 11 4 16 12 44 68 104 114 206 130z" fill="url(#mu-fuji)" />
+    <path d="M164 122c5-8 10-12 16-12h18c6 0 11 4 16 12 8 12 16 24 25 35l-11-7-7 12-9-13-8 15-9-14-8 12-8-13-9 9-10 4c8-11 16-23 24-40z" fill="var(--mu-nieve)" />
+    <rect class="mu-bruma b1" x="-60" y="196" width="510" height="60" fill="url(#mu-niebla)" />
+    @* colinas de pinos, a los lados *@
+    <path d="M-10 262c20-26 44-34 70-22 18-16 40-14 56 6 12-6 22-4 30 6v20H-10z" fill="var(--mu-monte)" opacity=".5" />
+    <path d="M250 268c18-22 40-26 60-12 20-20 46-20 64-2 10-4 20-2 28 4v20H250z" fill="var(--mu-monte)" opacity=".62" />
+    <rect class="mu-bruma b2" x="-60" y="226" width="510" height="50" fill="url(#mu-niebla)" />
+    <rect x="0" y="250" width="390" height="50" fill="url(#mu-agua)" />
+    <g stroke="var(--mu-monte)" stroke-width="1.2" stroke-linecap="round" opacity=".26"><path d="M40 280h40M210 286h56M110 292h30M290 276h30" /></g>
+    @* el torii, con los pies en el agua *@
+    <g class="mu-torii-agua" fill="var(--mu-rojo)" stroke="var(--mu-rojo-osc)" stroke-width="1" stroke-linejoin="round">
+        <path d="M168 234h5l1.500 46h-8zM205 234h5l1.500 46h-8z" />
+        <path d="M158 228c20 4 42 4 62 0l2.500 7c-22 4-45 4-67 0z" />
+        <rect x="163" y="242" width="52" height="5" rx="1" />
+        <path d="M187 235h4v7h-4z" />
+    </g>
+    <g stroke="var(--mu-rojo)" stroke-width="1.6" stroke-linecap="round" opacity=".3"><path d="M165 284h10M203 284h10M168 290h6M205 290h6" /></g>
+    @* la rama de cerezo que entra por la esquina *@
+    <g class="mu-rama">
+        <path d="M-8 22C30 30 70 34 104 52c20 10 34 14 52 16M52 38c8 14 10 22 8 34M100 50c6-10 12-14 24-16" fill="none" stroke="var(--mu-monte)" stroke-width="3.4" stroke-linecap="round" />
+        @foreach (var f in flores)
+        {
+            <g fill="var(--mu-flor)">@Html.Raw(Flor(f.X, f.Y, f.R))</g>
+            <circle cx="@N(f.X)" cy="@N(f.Y)" r="@N(f.R * .2)" fill="var(--mu-sol)" opacity=".7" />
+        }
+    </g>
+    @foreach (var p in petalos)
+    {
+        <ellipse class="mu-petalo" cx="@p.X" cy="@p.Y" rx="@N(3.6 * p.S)" ry="@N(2.1 * p.S)" transform="rotate(@p.G @p.X @p.Y)" fill="var(--mu-flor)" style="animation-delay:@(N(p.D))s" />
+    }
+</svg>

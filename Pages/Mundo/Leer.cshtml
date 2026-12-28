@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
 }
 <partial name="_Simbolos" />
-<div class="mu mu-leer @(carta ? "es-carta" : "es-diario")">
+<div class="mu mu-leer @(carta ? "es-carta" : "es-diario") @(Model.Pais is { Id: not "china" } p ? "mu-" + p.Id : "")">
     <a class="mu-volver suelto" href="@Model.L.Volver" aria-label="Volver">‹</a>
     <article class="mu-pliego">
         <header class="mu-pliego-cab">
@@ -20,14 +20,14 @@
             {
                 <img class="mu-autora" src="/img/briska/premios/bripulgosa.webp" alt="Bripulgosa" width="76" height="86" />
             }
-            <p class="mu-ante">@(Model.L.Tipo == "cuento" ? "Cuentos del maestro Shi" : Model.L.Tipo == "historia" ? "Historia de China" : Model.L.Sobre)</p>
+            <p class="mu-ante">@(Model.L.Tipo == "cuento" ? $"Cuentos {Model.Pais!.DelMaestro}" : Model.L.Tipo == "historia" ? $"Historia de {Model.Pais!.Nombre}" : Model.L.Sobre)</p>
             <h1>@Model.L.Titulo</h1>
             @if (Model.L.Tipo is "cuento" or "historia") { <p class="mu-lema">@Model.L.Sobre</p> }
             <p class="mu-minutos">@Model.Minutos min de lectura</p>
         </header>
         <div class="mu-texto">@Html.Raw(Model.Html)</div>
         <form method="post" class="mu-fin">
-            <span class="mu-sello grande" lang="zh" aria-hidden="true">@Model.L.Sello</span>
+            <span class="mu-sello grande" lang="@(Model.Pais?.Lengua ?? "zh")" aria-hidden="true">@Model.L.Sello</span>
             <button class="mu-boton">@(Model.Leida ? "Volver" : Model.L.Boton)</button>
         </form>
     </article>

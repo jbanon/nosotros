@@ -9,6 +9,7 @@ namespace Love.Pages.Mundo;
 public class LeerModel(MundoBriska mundo, Briskas briskas, Marcas marcas) : PageModel
 {
     public MundoBriska.Lectura L { get; private set; } = null!;
+    public MundoBriska.Pais? Pais => MundoBriska.PaisDe(L.Pais);
     public string Html { get; private set; } = "";
     public int Minutos { get; private set; }
     public bool Leida { get; private set; }
@@ -18,9 +19,13 @@ public class LeerModel(MundoBriska mundo, Briskas briskas, Marcas marcas) : Page
     async Task<MundoBriska.Pais?> SinSello(MundoBriska.Lectura l) =>
         MundoBriska.DespedidaDe(l) is { } p && !(await mundo.Hecho(Yo)).Contains(p.MarcaSello) ? p : null;
 
+    /// <summary>Las lecturas de un país que aún no ha abierto no existen (salvo para el administrador).</summary>
+    bool Cerrada(MundoBriska.Lectura l) => MundoBriska.PaisDe(l.Pais) is { } p && !p.Abierto(User);
+
     public async Task<IActionResult> OnGetAsync(string id)
     {
         if (MundoBriska.LecturaDe(id) is not { } l) return NotFound();
+        if (Cerrada(l)) return Redirect("/Mundo");
         if (await SinSello(l) is { } p) return Redirect(p.Url);
         L = l;
         (Html, Minutos) = mundo.Texto(l);
@@ -31,6 +36,7 @@ public class LeerModel(MundoBriska mundo, Briskas briskas, Marcas marcas) : Page
     public async Task<IActionResult> OnPostAsync(string id)
     {
         if (MundoBriska.LecturaDe(id) is not { } l) return NotFound();
+        if (Cerrada(l)) return Redirect("/Mundo");
         if (await SinSello(l) is { } p) return Redirect(p.Url);
         await mundo.Marcar(Yo, l.Id);
         // Tanda completa (los seis cuentos o los ocho capítulos de historia): prueba superada y su Briska

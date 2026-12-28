@@ -1237,6 +1237,16 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   `wwwroot/js/mundo/croquetas-motor.js`, pantallas en `Seed/mundo/china/croquetas.json` y bot en `tools/mundo/croquetas-sim.js` (pasarlo
   al tocar pantallas o ajustes: el bot fino debe ganar siempre). Todo dibujado en canvas, sin imágenes de fuera. Récord «croquetas» en Marcas
   (suma de puntos); lo apunta el servidor, que también cuenta las estrellas.
+- **Japón, segunda parada** (Javier, 2026-12-28). **Se abre el 31-12-2026 a las 16:00, hora de Madrid, en el servidor**
+  (`Pais.Abre`); antes sale en el mapa como «próximamente» y sus páginas y lecturas devuelven al mapa (`[SoloAbierto]`), salvo al
+  administrador, que entra para revisar. Sus Briskas no cuentan ni salen en el Salón hasta esa hora. **Maestro: Baozi**, un panda
+  gordito, torpe y glotón, maestro de kung-fu chino de intercambio («el maestro Croqueta al Vapor»); diseño, nombre y ropa
+  nuestros, nada de la película, y que no se confunda con la Briskapanda. Trata a Briska de «compañera». Cinco pruebas como en
+  China. **Juego: «Cruza, Briska»**, carriles infinitos (calles, vías, río con troncos y nenúfares, algo que te atrapa si te
+  paras, croquetas y récord), con aspecto nuestro y japonés. Siete Briskas: Karateka (reflejos), Sumo (croquetas del juego),
+  Maiko (puzzles), Kabuki (murdokus), Poeta (cuentos), Samurái (historia) y Shogun (sello). En Japón hay croquetas de verdad
+  (*korokke*): por una vez Briska tiene razón. Paleta: índigo, bermellón, blanco arroz y rosa de cerezo, con olas seigaiha;
+  kanji con Yuji Syuku recortada (`PincelJa`). La música se elige oyendo muestras. Si no llega todo, se abre lo que esté.
 - **Un país es un dato** (Arq, 2026-12-28, paso 0 de Japón). Todo lo que cambia de un país a otro y no es texto de una página está en
   `MundoBriska.Pais` (pruebas con su Briska de premio, marcas «{país}-…», sello, carpeta `Seed/mundo/{país}`, sala del Salón, punto del
   mapa) y `MundoBriska.Paises` es la lista de paradas. Los servicios y modelos reciben el país (`PuzzlesMundo`, `PaisModel`, y

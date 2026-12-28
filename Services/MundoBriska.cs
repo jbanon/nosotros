@@ -15,7 +15,11 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// Un apartado de un país. <paramref name="Sello"/> es el carácter de su sello; sin <paramref name="Url"/>, aún no está abierto.
     /// Con <paramref name="Prueba"/> es una de las pruebas del maestro y <paramref name="Premio"/> es la Briska que da superarla.
     /// </summary>
-    public record Apartado(string Id, string Sello, string Lectura, string Titulo, string Texto, string? Url = null, string? Prueba = null, string? Premio = null);
+    public record Apartado(string Id, string Sello, string Lectura, string Titulo, string Texto, string? Url = null, string? Prueba = null, string? Premio = null)
+    {
+        /// <summary>Tiene página, pero aún no se enseña como abierto (le falta el contenido): en la portada sale «muy pronto».</summary>
+        public bool Pronto { get; init; }
+    }
 
     /// <summary>Algo que se lee: la carta de la Hermandad, un capítulo del diario de Bripulgosa o un cuento o capítulo de historia de un país (<paramref name="Pais"/>).</summary>
     public record Lectura(string Id, string Fichero, string Tipo, string Titulo, string Sobre, string Sello, string Boton, string Volver, string? Pais = null);
@@ -33,6 +37,16 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         /// <summary>El símbolo de _Simbolos que adorna su tarjeta.</summary>
         public required string Icono { get; init; }
         public required string Maestro { get; init; }
+        /// <summary>Cuándo se abre, en hora de Madrid. Sin fecha, abierto desde siempre.</summary>
+        public DateTime? Abre { get; init; }
+        /// <summary>¿Ha llegado su hora? (La del servidor, en Europe/Madrid: no depende del móvil.)</summary>
+        public bool YaAbierto => Abre == null || Reloj.Ahora >= Abre || AbiertoEnPruebas;
+        /// <summary>¿Puede entrar? Todos cuando llega su hora; el administrador, antes, para revisarlo.</summary>
+        public bool Abierto(System.Security.Claims.ClaimsPrincipal u) => YaAbierto || u.EsAdmin();
+        // Solo en desarrollo: MUNDO_ABIERTO=1 abre lo que aún no ha llegado, para probarlo sin ser administrador
+        static readonly bool AbiertoEnPruebas = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development" && Environment.GetEnvironmentVariable("MUNDO_ABIERTO") == "1";
+        /// <summary>«del maestro Shi».</summary>
+        public string DelMaestro => "d" + char.ToLowerInvariant(Maestro[0]) + Maestro[1..];
         /// <summary>Dónde cae en el mapa.</summary>
         public required double Lon { get; init; }
         public required double Lat { get; init; }
@@ -86,8 +100,28 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
-    /// <summary>Las paradas abiertas, en el orden del viaje.</summary>
-    public static readonly Pais[] Paises = [China];
+    /// <summary>
+    /// Japón (Javier, 2026-12-28): se abre el 31-12-2026 a las 16:00. El maestro Baozi es un panda de intercambio, maestro de kung-fu
+    /// chino que ha venido a aprender (sobre todo, a comer). Los apartados con <c>Pronto</c> esperan a que llegue su contenido.
+    /// </summary>
+    public static readonly Pais Japon = new("japon", "Japón", "日本", "ja", "/Mundo/Japon")
+    {
+        Parada = "Segunda parada", Icono = "mu-torii", Maestro = "El maestro Baozi", Lon = 139.7, Lat = 35.7, Episodio = 2,
+        Abre = new DateTime(2026, 12, 31, 16, 0, 0),
+        Resumen = "El maestro Baozi, un panda de intercambio; cinco pruebas, siete Briskas y un cruce con muchísima gente.",
+        Emoji = "🎏", SalaTexto = "Siete disfraces más. Briska dice que el de sumo no es un disfraz.", BriskaSello = "shogun",
+        Pruebas =
+        [
+            new("arcade", "遊", "asobu · jugar", "La prueba de los reflejos", "Cruza, Briska: calles, vías y ríos de carpas, salto a salto y sin pararse a oler.", "/Mundo/Japon/Cruza", "Reflejos", "karateka") { Pronto = true },
+            new("puzzles", "絵", "e · estampa", "La prueba de la paciencia", "La gran ola, el monte Fuji, un castillo blanco… pieza a pieza.", "/Mundo/Japon/Puzzles", "Paciencia", "maiko") { Pronto = true },
+            new("murdokus", "謎", "nazo · misterio", "La prueba del olfato", "Alguien ha podado el bonsái de más. Tenía ciento veinte años y ahora tiene flequillo.", "/Mundo/Japon/Murdokus", "Olfato", "kabuki") { Pronto = true },
+            new("cuentos", "話", "hanashi · cuento", "La prueba del oído", "Un niño que salió de un melocotón, una princesa de la luna y un pescador que llegó tarde.", "/Mundo/Japon/Cuentos", "Oído", "haiku") { Pronto = true },
+            new("historia", "史", "shi · historia", "La prueba de la memoria", "Reinas, samuráis, un país cerrado con llave y unas estampas que dieron la vuelta al mundo.", "/Mundo/Japon/Historia", "Memoria", "samurai") { Pronto = true },
+        ],
+    };
+
+    /// <summary>Las paradas, en el orden del viaje. Las que tienen fecha no existen para nadie (salvo el administrador) hasta que llega: ver <see cref="Pais.Abierto"/>.</summary>
+    public static readonly Pais[] Paises = [China, Japon];
     public static Pais? PaisDe(string? id) => Paises.FirstOrDefault(p => p.Id == id);
 
     public static readonly Lectura[] Lecturas =
@@ -95,6 +129,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(Carta, "carta.md", "carta", "La carta de la Hermandad", "Llegó con lacre, con membrete y con un mordisco", "信", "Acepto la misión", "/Mundo"),
         new(China.Llegada, "china/llegada.md", "diario", "De cómo llegamos a China sin billete", "Diario de Bripulgosa · China, día 1", "到", "Hemos llegado", "/Mundo/China", "china"),
         new(China.Despedida, "china/sello.md", "diario", "De cómo nos sellaron el pasaporte", "Diario de Bripulgosa · China, último día", "中国", "Sellado", "/Mundo", "china"),
+        new(Japon.Llegada, "japon/llegada.md", "diario", "De cómo llegamos a Japón en la misma caja", "Diario de Bripulgosa · Japón, día 1", "着", "Hemos llegado", "/Mundo/Japon", "japon"),
         // Los cuentos del maestro Shi (la prueba del oído): los cuenta él, los apunta Bripulgosa y Briska interrumpe
         Cuento(China, "nian", "El monstruo de la última noche", "Por qué el Año Nuevo es rojo y hace tanto ruido"),
         Cuento(China, "carrera", "La gran carrera", "Doce animales, un río y un perro que se entretuvo"),

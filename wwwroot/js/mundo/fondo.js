@@ -1,10 +1,10 @@
-// Música de fondo de la portada de China. Apagada mientras nadie la pida: el botón de la cabecera la enciende y
+// Música de fondo de la portada de un país (China; las demás dicen su clave en data-clave). Apagada mientras nadie la pida: el botón de la cabecera la enciende y
 // la elección se recuerda en este móvil (localStorage). La pista ya viene grabada suave (Seed/mundo/china/musica/fondo.m4a),
 // porque el iPhone no deja bajar el volumen desde la página. Se calla con el corto abierto y al salir de la pestaña.
 (() => {
   const boton = document.getElementById('mu-fondo');
   if (!boton) return;
-  const CLAVE = 'mundo-china-musica', SITIO = 'mundo-china-musica-seg';
+  const CLAVE = boton.dataset.clave || 'mundo-china-musica', SITIO = CLAVE + '-seg';
   const lee = (alm, k) => { try { return alm.getItem(k); } catch { return null; } };
   const pon = (alm, k, v) => { try { alm.setItem(k, v); } catch { } };
   const sala = document.getElementById('mu-sala');

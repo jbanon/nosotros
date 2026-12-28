@@ -530,3 +530,53 @@ body.cq-jugando { overflow: hidden; }
 .mu-sellado .mu-ante { margin: 0; }
 .mu-sellado img { grid-column: 1 / -1; justify-self: center; width: 150px; height: auto; margin-top: 4px; }
 @media (prefers-color-scheme: dark) { .mu-sellos .sellado { color: #f08a7c; border-color: #f08a7c; } }
+
+/* ================= Japón (segunda parada) =================
+   Mismas piezas que China (.mu-china es la estructura; .mu-japon cambia la paleta): índigo, bermellón de torii, blanco arroz y
+   rosa de cerezo, con olas seigaiha de fondo. Las variables van en html para que también cambie el papel de toda la página. */
+html:has(.mu-japon) {
+  --mu-papel: #f5f2ea; --mu-papel-2: #e9e5d9; --mu-tarjeta: #fdfbf6; --mu-tinta: #1a2238; --mu-suave: #565d75; --mu-linea: #d3d5dc;
+  --mu-rojo: #cf3f2a; --mu-rojo-osc: #9d2b1b; --mu-sobre-rojo: #fff6ea;
+  --mu-oro: #c9a227; --mu-oro-texto: #7d5f0a; --mu-jade: #33528a; --mu-jade-texto: #2a4474; --mu-azul: #1f3f7a;
+  --mu-madera: #2a3352; --mu-sombra: 0 10px 26px rgba(26, 34, 56, .14);
+  --mu-cielo-1: #f6cfd0; --mu-cielo-2: #fbeee4; --mu-niebla: #fdf8f3; --mu-monte: #2c3d66; --mu-sol: #d8402b;
+  --mu-nieve: #fffdf8; --mu-flor: #f4a9b8;
+}
+@media (prefers-color-scheme: dark) {
+  html:has(.mu-japon) {
+    --mu-papel: #0f1320; --mu-papel-2: #151a2a; --mu-tarjeta: #1b2134; --mu-tinta: #eef0f7; --mu-suave: #a9b1c8; --mu-linea: #333b55;
+    --mu-rojo: #dd4f38; --mu-rojo-osc: #a6331f; --mu-sobre-rojo: #fff1e2;
+    --mu-oro: #d8b043; --mu-oro-texto: #e6c766; --mu-jade: #6f93d6; --mu-jade-texto: #a9c2f0; --mu-azul: #9db9ee;
+    --mu-madera: #46527a; --mu-sombra: 0 10px 26px rgba(0, 0, 0, .5);
+    --mu-cielo-1: #121831; --mu-cielo-2: #4b2a48; --mu-niebla: #7f4d6c; --mu-monte: #080b16; --mu-sol: #f0623f;
+    --mu-nieve: #c9cfe2; --mu-flor: #d98aa0;
+  }
+}
+/* Olas seigaiha, muy tenues, en vez de la celosía */
+html:has(.mu-japon) body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cg fill='none' stroke='%2333528a' stroke-opacity='.1' stroke-width='1.3'%3E%3Cpath d='M0 24a24 24 0 0 1 48 0M8 24a16 16 0 0 1 32 0M16 24a8 8 0 0 1 16 0'/%3E%3Cpath d='M-24 12a24 24 0 0 1 48 0M-16 12a16 16 0 0 1 32 0M-8 12a8 8 0 0 1 16 0M24 12a24 24 0 0 1 48 0M32 12a16 16 0 0 1 32 0M40 12a8 8 0 0 1 16 0'/%3E%3C/g%3E%3C/svg%3E");
+}
+[lang="ja"].mu-hanzi, [lang="ja"].mu-sello, [lang="ja"].mu-sellazo, .mu-sellos span[lang="ja"] { font-family: 'PincelJa', 'Hiragino Mincho ProN', 'Yu Mincho', serif !important; }
+.mu-sello[lang="ja"] { font-size: 1.55rem; }
+.mu-sello.peq[lang="ja"] { font-size: 1.05rem; } .mu-sello.grande[lang="ja"] { font-size: 2.3rem; }
+/* La greca pasa a ser una franja de olas en índigo */
+.mu-japon .mu-greca { background: var(--mu-jade)
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cg fill='none' stroke='%23f5f2ea' stroke-opacity='.75' stroke-width='1.2'%3E%3Cpath d='M0 14a14 14 0 0 1 28 0M5 14a9 9 0 0 1 18 0M10 14a4 4 0 0 1 8 0'/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 0 / 28px 14px; }
+.mu-japon .mu-rotulo .mu-hanzi { font-size: 3.1rem; }
+.mu-baozi { width: 82px; height: 82px; margin-top: -3px; }
+.mu-petalo { opacity: .85; transform-box: fill-box; animation: mu-petalo 9s ease-in-out infinite; }
+@keyframes mu-petalo { 0% { translate: 0 -10px; opacity: 0; } 15% { opacity: .85; } 85% { opacity: .85; } 100% { translate: -34px 46px; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mu-petalo { animation: none; } }
+/* En el mapa: la parada que aún no ha abierto, y la tarjeta de Japón (índigo en vez de laca roja) */
+.mu-ruta.pendiente { opacity: .45; }
+.mu-punto-pronto { fill: var(--mu-papel); stroke: var(--mu-suave); stroke-width: 2; }
+.mu-parada.pronto { background: var(--mu-tarjeta); color: var(--mu-suave) !important; border: 1.5px dashed var(--mu-linea); box-shadow: none; }
+.mu-parada.pronto .mu-parada-txt small { color: var(--mu-rojo); }
+.mu-parada.pronto .mu-parada-txt b { color: var(--mu-tinta); }
+.mu-parada.pronto .mu-hanzi { color: var(--mu-suave); text-shadow: none; opacity: .7; }
+.mu-parada.pronto .mu-torii { opacity: .55; filter: grayscale(.6); }
+.mu-parada-candado { flex: none; width: 22px; height: 22px; color: var(--mu-suave); }
+.mu-parada-arte .mu-torii { position: absolute; left: -4px; top: 2px; width: 30px; height: 28px; }
+.mu-parada-japon { background: radial-gradient(130% 150% at 0% 0%, #3f62a8 0%, #2b4684 45%, #1b2c5a 100%); box-shadow: 0 10px 24px rgba(27, 44, 90, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-parada-arte [lang="ja"].mu-hanzi { font-size: 2.2rem; }
+.mu-sellos .pronto span { font-size: 1.6rem; opacity: .6; }

@@ -44,7 +44,7 @@ public class Salon(AppDb db, Briskas briskas, Marcas marcas, Marrones marrones, 
     public async Task<List<Sala>> De(ClaimsPrincipal mira, Dueno d)
     {
         var salas = new List<Sala> { await SalaBriskas(d, await cuescos.Puede(mira)) };
-        foreach (var p in MundoBriska.Paises) salas.Add(await SalaMundo(d, p));
+        foreach (var p in MundoBriska.Paises.Where(p => p.Abierto(mira))) salas.Add(await SalaMundo(d, p));
         if (d.Slug != null && await cuescos.Puede(mira)) salas.Add(await SalaCuescos(d));   // secreto hasta que Javi lo abra
         if (await marrones.Puede(mira) && d.Slug != null) salas.Add(await SalaMarrones(mira, d));
         salas.Add(await SalaPuzzles(mira, d));

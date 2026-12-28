@@ -8,6 +8,7 @@
     string N(double v) => v.ToString("0.#", ci);
     var cn = Love.Services.MundoBriska.China; var cnSellada = Model.Sellado(cn);
     var casa = En(-3.7, 40.4); var china = En(cn.Lon, cn.Lat);
+    var otros = Love.Services.MundoBriska.Paises.Skip(1).ToList();
 }
 @section Head {
     <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
@@ -43,6 +44,18 @@
                 <circle r="7" class="mu-punto-china" />
                 <text class="mu-rot fuerte" x="0" y="36" text-anchor="middle">China</text>
             </g>
+            @{ var desde = china; }
+            @foreach (var p in otros)
+            {
+                var aqui = En(p.Lon, p.Lat); var abierto = p.Abierto(User);
+                <path class="mu-ruta @(abierto ? "" : "pendiente")" d="M@(N(desde.X)) @(N(desde.Y))Q@(N((desde.X + aqui.X) / 2)) @(N(Math.Min(desde.Y, aqui.Y) - 26)) @(N(aqui.X)) @(N(aqui.Y))" />
+                <g transform="translate(@N(aqui.X) @N(aqui.Y))">
+                    @if (abierto) { <circle r="14" class="mu-latido" /> }
+                    <circle r="@(abierto ? 7 : 5)" class="@(abierto ? "mu-punto-china" : "mu-punto-pronto")" />
+                    <text class="mu-rot @(abierto ? "fuerte" : "")" x="0" y="-13" text-anchor="middle">@p.Nombre</text>
+                </g>
+                desde = aqui;
+            }
             <g class="mu-rosa" transform="translate(432 222)">
                 <circle r="17" /><path d="M0-22L4.5 0 0 22-4.5 0z" /><path d="M-22 0L0-4.5 22 0 0 4.5z" class="h" />
                 <text y="-26" text-anchor="middle">N</text>
@@ -53,7 +66,23 @@
 
     @foreach (var p in Love.Services.MundoBriska.Paises)
     {
-    <a class="mu-parada" href="@p.Url">
+    if (!p.Abierto(User))
+    {
+    <div class="mu-parada pronto">
+        <span class="mu-parada-arte" aria-hidden="true">
+            <svg class="@p.Icono"><use href="#@p.Icono" /></svg>
+            <span class="mu-hanzi" lang="@p.Lengua">@p.Sello</span>
+        </span>
+        <span class="mu-parada-txt">
+            <small>@p.Parada · próximamente</small>
+            <b>@p.Nombre</b>
+            <span>La caja ya va de camino. Se abre el @p.Abre!.Value.ToString("d 'de' MMMM", new System.Globalization.CultureInfo("es-ES")) a las @p.Abre.Value.ToString("H:mm").</span>
+        </span>
+        <svg class="mu-parada-candado" aria-hidden="true"><use href="#mu-candado" /></svg>
+    </div>
+    continue;
+    }
+    <a class="mu-parada @(p.Id == "china" ? "" : "mu-parada-" + p.Id)" href="@p.Url">
         <span class="mu-parada-arte" aria-hidden="true">
             <svg class="@p.Icono"><use href="#@p.Icono" /></svg>
             <span class="mu-hanzi" lang="@p.Lengua">@p.Sello</span>
@@ -81,7 +110,8 @@
         <ul class="mu-sellos">
             @foreach (var p in Love.Services.MundoBriska.Paises)
             {
-            <li class="@(Model.Sellado(p) ? "sellado" : "en-curso")"><span lang="@p.Lengua">@p.Sello</span><small>@p.Nombre<br />@(Model.Sellado(p) ? "superada" : Model.Llegada(p) ? "en ello" : "por empezar")</small></li>
+            if (!p.Abierto(User)) { <li class="vacio pronto"><span lang="@p.Lengua">@p.Sello</span><small>@p.Nombre<br />próximamente</small></li> continue; }
+            <li class="@(Model.Sellado(p) ? "sellado" : "en-curso")"><span lang="@p.Lengua">@p.Sello</span><small>@p.Nombre<br />@(Model.Sellado(p) ? (p.Nombre.EndsWith('a') ? "superada" : "superado") : Model.Llegada(p) ? "en ello" : "por empezar")</small></li>
             }
             @for (var i = Love.Services.MundoBriska.Paises.Length; i < Love.Pages.Mundo.IndexModel.Sellos; i++) { <li class="vacio"><span>?</span><small>destino<br />secreto</small></li> }
         </ul>

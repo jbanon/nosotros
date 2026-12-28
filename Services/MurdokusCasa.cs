@@ -17,10 +17,10 @@ public class MurdokusCasa(IWebHostEnvironment env)
     {
         public AdvientoCasilla Casilla => new() { Tipo = TipoCasilla.Murdoku, Titulo = Titulo, Datos = Datos };
         /// <summary>«solo» en el JSON (nombres de rol): el caso no existe para los demás.</summary>
-        public bool Ve(ClaimsPrincipal u) => Coleccion != China && Puede(u) && (Solo == null || Solo.Any(u.IsInRole));
+        public bool Ve(ClaimsPrincipal u) => MundoBriska.PaisDe(Coleccion) == null && Puede(u) && (Solo == null || Solo.Any(u.IsInRole));
     }
 
-    /// <summary>Los casos de China (Briska por el mundo): no son de la casa; se juegan en /Mundo/Murdokus y también entran los invitados.</summary>
+    /// <summary>Los casos de los países de Briska por el mundo (la colección es el id del país: «china», «japon») no son de la casa: se juegan en su página de Mundo y también entran los invitados.</summary>
     public const string China = "china";
 
     /// <summary>«fotos» en el JSON: archivo de Seed/murdokus-img y pie.</summary>

@@ -42,6 +42,7 @@ public class PuzzlesMundo(IWebHostEnvironment env, ConfigService cfg, MundoBrisk
     public List<Puzzle> Lista(MundoBriska.Pais pais)
     {
         var ruta = Path.Combine(pais.Carpeta(env), "puzzles.json");
+        if (!File.Exists(ruta)) return [];   // el país aún no tiene puzzles
         var de = File.GetLastWriteTimeUtc(ruta);
         if (!_listas.TryGetValue(pais.Id, out var x) || x.De != de)
             _listas[pais.Id] = x = (JsonSerializer.Deserialize<Fichero>(File.ReadAllText(ruta))!.Puzzles.Select(p => p with { Pais = pais.Id }).ToList(), de);

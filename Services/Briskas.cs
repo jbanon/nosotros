@@ -79,9 +79,21 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("reymono", "Briska Rey Mono", "Setenta y dos transformaciones y una nube voltereta. Las usa todas para llegar antes a la cocina.", Como: "Se gana leyendo la historia de China"),
         new("emperatriz", "Briska Emperatriz", "Se ha sentado en el Trono del Dragón y no hay quien la baje. Ha decretado merienda perpetua.", Como: "Se gana con el sello de China en el pasaporte"),
     ];
+    /// <summary>Las de «Briska por el mundo · Japón» (Javier, 2026-12-28): cada una se gana con una prueba del maestro Baozi.</summary>
+    public static readonly Briska[] Japon =
+    [
+        new("karateka", "Briska Karateka", "Cinturón negro de nacimiento. Parte tablas con la cola, casi siempre sin querer.", Como: "Se gana superando la prueba de los reflejos de Japón"),
+        new("sumo", "Briska Sumo", "Categoría: peso croqueta. Nadie la ha movido del sofá desde que empezó el torneo.", Como: "Se gana reuniendo croquetas en la prueba de los reflejos de Japón"),
+        new("maiko", "Briska Maiko", "Sombrilla, kimono y pasitos cortos. Tarda tres horas en arreglarse y dos segundos en revolcarse.", Como: "Se gana montando los puzzles de la prueba de la paciencia de Japón"),
+        new("kabuki", "Briska Kabuki", "Maquillaje de guerrero furioso y pose congelada. Lleva así desde que oyó abrirse la nevera.", Como: "Se gana resolviendo los casos de la prueba del olfato de Japón"),
+        new("haiku", "Briska Poeta", "«Cuenco vacío. / El otoño es muy largo. / ¿Hay más croquetas?»", Como: "Se gana escuchando los cuentos del maestro Baozi"),
+        new("samurai", "Briska Samurái", "Las siete virtudes del guerrero y una octava que ha añadido ella: la siesta. La katana es de madera, por si acaso.", Como: "Se gana leyendo la historia de Japón"),
+        new("shogun", "Briska Shogun", "Manda en todo Japón desde un cojín. Primera ley: nadie se levanta de la mesa dejando comida en el plato.", Como: "Se gana con el sello de Japón en el pasaporte"),
+    ];
     /// <summary>Las de cada país de «Briska por el mundo» (el id del país es el de MundoBriska.Pais).</summary>
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China };
-    public static IEnumerable<Briska> DelMundo => Mundo.Values.SelectMany(l => l);
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon };
+    /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
+    public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";
     /// <summary>La BriskaPedorra no existe para nadie hasta que Javi abra «¡Elsa, detrás!» (ni para los invitados, nunca).</summary>
     public static bool Visible(Briska b, bool puedeCuescos) => b.Id != Pedorra || puedeCuescos;
