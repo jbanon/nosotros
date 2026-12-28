@@ -4,7 +4,7 @@ Escribo a la luz de una hoguera, en un oasis, con arena en la libreta. Hay arena
 
 ## La caravana
 
-Briska pasó las cinco pruebas y la caravana salió, como había dicho la maestra. Salió cuando estuvo lista, que fue un rato largo después de que todos creyéramos que ya lo estaba.
+La maestra dijo que la caravana saldría cuando Briska pasara las cinco pruebas. Salió antes, con las pruebas a medias. Dice que el oído y la memoria se pasan mejor andando, y que ella nunca dijo dónde.
 
 Hemos andado dos noches. Los dromedarios van en fila, atados uno a otro, y no hacen ruido: pisan la arena como quien pisa una alfombra que no es suya. Yamila delante. Briska detrás de Yamila. Yo encima de Briska, apuntando.
 
@@ -24,13 +24,13 @@ En el oasis hay palmeras, un pozo y un silencio que se oye. Encendieron fuego. H
 
 Briska estornudó. Llevaba días sin estornudar y se alegró mucho de reencontrarse.
 
-Luego se tumbó boca arriba a mirar el cielo, que aquí no cabe. Yamila fue diciendo nombres, uno cada mucho rato, como quien reparte dátiles: Aldebarán. Altair. Rigel. Vega.
+Luego se tumbó boca arriba a mirar el cielo, que aquí no cabe. Fue repasando los nombres de la otra noche, para que la maestra viera que se los sabía: Aldebarán. Altair. Rigel. La de la errata.
 
-—¿Y esas las habéis puesto vosotros?
+—Betelgeuse —dijo Yamila.
 
-—Los nombres, sí. Las estrellas ya estaban.
+—Esa.
 
-Briska se quedó pensando. El primer día la maestra le había dicho que tenía dos estrellas en la cara, y no se le había olvidado.
+Luego Briska se quedó pensando. El primer día la maestra le había dicho que tenía dos estrellas en la cara, y no se le había olvidado.
 
 —Las mías no tienen nombre.
 

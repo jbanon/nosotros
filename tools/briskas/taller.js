@@ -1646,7 +1646,7 @@ const BRISKAS = {
       ${forma('M112,362 L308,362 L306,394 L114,394 Z', '#0f766e', { sombra: 'M100,382 L320,382 L320,400 L100,400 Z', opSombra: .2, borde: L4 })}
       <!-- la balanza en una pata, la otra pidiendo once croquetas -->
       ${miembro([[290, 292], [338, 312], [356, 348]], 40, 32, '#b45309', { lado: 1, opSombra: .16 })}
-      <g transform="translate(360,300)">
+      <g transform="translate(336,300) scale(.72)">
         <path d="M0,50 L0,-6" stroke="#151515" stroke-width="10" stroke-linecap="round"/><path d="M0,50 L0,-6" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
         <path d="M-44,-6 L44,-6" stroke="#151515" stroke-width="10" stroke-linecap="round"/><path d="M-44,-6 L44,-6" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
         <path d="M-44,-6 L-58,40 M-44,-6 L-30,40 M44,-6 L30,52 M44,-6 L58,52" stroke="#151515" stroke-width="3"/>
@@ -1677,7 +1677,7 @@ const BRISKAS = {
       <!-- el guante de cuero, en alto, y el halcón con su caperuza -->
       ${miembro([[290, 292], [342, 290], [364, 244]], 40, 34, '#f5f0e1', { lado: 1, opSombra: .13 })}
       ${forma('M338,262 L392,262 L388,214 L344,214 Z', '#7c4a1e', { sombra: 'M330,244 L400,244 L400,270 L330,270 Z', opSombra: .2, borde: L4 })}
-      <g transform="translate(366,214)">
+      <g transform="translate(354,220) scale(.82)">
         ${forma('M-22,0 C-30,-40 -18,-78 2,-86 C24,-78 32,-40 22,0 Z', '#8b5e34', { sombra: 'M-34,-90 L-6,-90 L-10,4 L-34,4 Z', opSombra: .22, luz: 'M16,-60 C22,-44 22,-24 18,-10', anchoLuz: 4, dentro: '<path d="M-10,-40 L10,-40 M-12,-24 L12,-24 M-10,-8 L10,-8" stroke="#f5e6c8" stroke-width="3"/>' })}
         <path d="M-16,-84 C-16,-110 18,-110 18,-84 C8,-76 -6,-76 -16,-84 Z" fill="#b91c1c" ${L4}/><path d="M0,-108 L0,-120" stroke="#151515" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-122" r="5" fill="#eab308" ${L4}/>
         <path d="M16,-92 L32,-86 L18,-80 Z" fill="#eab308" ${L4}/>
@@ -1704,7 +1704,7 @@ const BRISKAS = {
       ${forma('M116,372 L304,372 L300,408 L120,408 Z', '#eab308', { sombra: 'M100,392 L320,392 L320,412 L100,412 Z', opSombra: .2, borde: L4 })}
       <!-- el catalejo, mirando a ver si se ve la cena -->
       ${miembro([[290, 292], [340, 300], [362, 262]], 40, 32, '#fef3c7', { lado: 1, opSombra: .13 })}
-      <g transform="translate(366,250) rotate(-28)">
+      <g transform="translate(342,258) rotate(-28) scale(.68)">
         <rect x="-16" y="-14" width="56" height="28" rx="6" fill="#92400e" ${L}/><rect x="36" y="-18" width="50" height="36" rx="6" fill="#b45309" ${L}/><rect x="82" y="-22" width="14" height="44" rx="5" fill="#eab308" ${L4}/><rect x="-22" y="-12" width="10" height="24" rx="4" fill="#eab308" ${L4}/>
       </g>
       ${patita(362, 262, 20, -70)}
@@ -1755,11 +1755,11 @@ const BRISKAS = {
       <path d="M150,394 L146,428 M164,394 L164,432" stroke="#151515" stroke-width="9" stroke-linecap="round"/><path d="M150,394 L146,428 M164,394 L164,432" stroke="#eab308" stroke-width="4" stroke-linecap="round"/>
       <!-- el bastón con su farol, para ir la primera -->
       ${miembro([[290, 292], [338, 312], [354, 350]], 40, 32, '#0f6f78', { lado: 1, opSombra: .2 })}
-      <path d="M362,452 L362,170" stroke="#151515" stroke-width="14" stroke-linecap="round"/><path d="M362,452 L362,170" stroke="#92400e" stroke-width="8" stroke-linecap="round"/>
+      <g transform="translate(-18,0)"><path d="M362,452 L362,170" stroke="#151515" stroke-width="14" stroke-linecap="round"/><path d="M362,452 L362,170" stroke="#92400e" stroke-width="8" stroke-linecap="round"/>
       <path d="M362,172 C362,150 396,150 396,172 L396,186" fill="none" stroke="#151515" stroke-width="6" stroke-linecap="round"/>
       ${forma('M378,188 L414,188 L420,236 L372,236 Z', '#fde047', { sombra: 'M366,216 L424,216 L424,240 L366,240 Z', opSombra: .18, borde: L4, dentro: '<path d="M396,188 L396,236" stroke="#b45309" stroke-width="3"/>' })}
-      <path d="M374,188 L418,188 M370,238 L422,238" stroke="#151515" stroke-width="7" stroke-linecap="round"/>
-      ${patita(358, 352, 20, -70)}
+      <path d="M374,188 L418,188 M370,238 L422,238" stroke="#151515" stroke-width="7" stroke-linecap="round"/></g>
+      ${patita(344, 352, 20, -70)}
       ${miembro([[130, 292], [94, 320], [92, 358]], 40, 32, '#0f6f78', { opSombra: .2 })}
       ${patita(92, 364, 20, 30)}`,
     delante: `
