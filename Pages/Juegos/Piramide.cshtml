@@ -1,0 +1,33 @@
+@page
+@model Love.Pages.Juegos.PiramideModel
+@{
+    ViewData["Title"] = "Las trampas de la pirámide";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/piramide.css" asp-append-version="true" />
+}
+<div class="pi" id="pi" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value" data-hoy="@Love.Services.Reloj.Hoy.DayNumber">
+    <header class="pi-barra">
+        <a class="pi-btn" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div class="pi-marcador"><span><b id="pi-tiempo">0:00</b><small>tiempo</small></span><span><b id="pi-quedan">0</b><small>trampas</small></span></div>
+        <button type="button" class="pi-btn pi-ancho" id="pi-menu">Cámaras</button>
+    </header>
+
+    <div class="pi-mesa" id="pi-mesa"><div class="pi-tablero" id="pi-tablero" role="grid" aria-label="El suelo de la cámara"></div></div>
+
+    <footer class="pi-pie">
+        <div class="pi-modo" role="radiogroup" aria-label="Qué hace un toque">
+            <button type="button" role="radio" id="pi-pico" aria-checked="true">⛏️ Pisar</button>
+            <button type="button" role="radio" id="pi-bandera" aria-checked="false">🚩 Marcar</button>
+        </div>
+        <button type="button" class="pi-accion" id="pi-pista">💡 Pista</button>
+        <button type="button" class="pi-accion" id="pi-mudo" aria-pressed="true">🔊</button>
+    </footer>
+
+    <p class="pi-aviso" id="pi-aviso" role="status" hidden></p>
+    <div class="pi-velo" id="pi-velo" hidden><div class="pi-cartel" id="pi-cartel" role="dialog" aria-modal="true"></div></div>
+</div>
+@section Scripts {
+    <script src="/js/mundo/piramide-motor.js" asp-append-version="true"></script>
+    <script src="/js/mundo/piramide.js" asp-append-version="true"></script>
+}

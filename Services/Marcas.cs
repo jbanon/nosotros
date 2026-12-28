@@ -53,6 +53,9 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         new(Solitario.Juego3, "Solitario robando 3", "🥐", "seg", null, "/Juegos/Solitario"),
         new(SerpienteIndia.Juego, "Serpiente golosa (India)", "🐍", "pts", "pasar 5 pantallas de una sentada", "/Mundo/India/Serpiente"),   // ídem, hasta que abre India
         new(AlfombraArabia.Juego, "Alfombra voladora", "🧞", "pts", "volar 500 metros de un tirón", "/Juegos/Alfombra"),   // no se enseña hasta su parada (DePaisCerrado)
+        new(PiramideEgipto.Juego1, "Pirámide: antecámara", "🏺", "seg", "salir de una cámara sin tropiezos", "/Juegos/Piramide"),   // no se enseñan hasta su parada (DePaisCerrado)
+        new(PiramideEgipto.Juego2, "Pirámide: gran galería", "🏺", "seg", null, "/Juegos/Piramide"),
+        new(PiramideEgipto.Juego3, "Pirámide: cámara del tesoro", "🏺", "seg", null, "/Juegos/Piramide"),
         new("ruta", "La Ruta de Briska", "🐾", "victorias", "ganar una partida", "/Juegos/Ruta"),
         new("puzzle16", "Puzzle de 16", "🧩", "seg", null, "/Juegos/Puzzle"),
         new("puzzle36", "Puzzle de 36", "🧩", "seg", "terminar un puzzle de 36", "/Juegos/Puzzle"),
@@ -167,7 +170,7 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
     }
 
     /// <summary>¿Es de un país de «Briska por el mundo» que aún no ha abierto? (su juego o una de sus Briskas)</summary>
-    public static bool DePaisCerrado(string juego) => (juego == AlfombraArabia.Juego && !AlfombraArabia.YaAbierto) || MundoBriska.Paises.Any(p => !p.YaAbierto &&
+    public static bool DePaisCerrado(string juego) => (juego == AlfombraArabia.Juego && !AlfombraArabia.YaAbierto) || (PiramideEgipto.EsSuyo(juego) && !PiramideEgipto.YaAbierto) || MundoBriska.Paises.Any(p => !p.YaAbierto &&
         ((p == MundoBriska.Japon && juego == CruzaJapon.Juego) || (p == MundoBriska.India && juego == SerpienteIndia.Juego) || (juego.StartsWith("briska:") && p.Briskas.Any(b => b.Id == juego[7..]))));
 
     public async Task Anunciar(int u, string juego, int valor)

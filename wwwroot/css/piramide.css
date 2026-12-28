@@ -1,0 +1,43 @@
+/* «Las trampas de la pirámide» (parada Egipto): piedra arenisca, antorchas y un suelo de losas. */
+.pi { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none;
+  background: radial-gradient(60% 40% at 0% 8%, rgba(255, 170, 60, .28), transparent 70%), radial-gradient(60% 40% at 100% 8%, rgba(255, 170, 60, .28), transparent 70%), linear-gradient(#6b4a2a, #2c1c10); color: #fbeccb; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+.pi-barra { flex: none; display: flex; align-items: center; gap: 8px; width: 100%; max-width: 560px; margin: 0 auto; padding: 8px 10px 4px; box-sizing: border-box; }
+.pi-btn { flex: none; display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0; border-radius: 20px; border: 1px solid rgba(251, 236, 203, .4); background: rgba(0, 0, 0, .25); color: inherit; font: 800 1.3rem/1 'Nunito', system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.pi-ancho { padding: 0 14px; font-size: .88rem; }
+.pi-marcador { flex: 1; display: flex; justify-content: center; gap: 24px; }
+.pi-marcador span { display: flex; flex-direction: column; align-items: center; line-height: 1.05; }
+.pi-marcador b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.pi-marcador small { font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.pi-mesa { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.pi-tablero { display: grid; gap: 2px; padding: 6px; border-radius: 12px; background: #1d1108; box-shadow: 0 0 0 2px #c9a227, 0 10px 30px rgba(0, 0, 0, .5); }
+.pi-losa { width: var(--l); height: var(--l); padding: 0; border: none; border-radius: 4px; display: grid; place-items: center; font: 900 calc(var(--l) * .56)/1 'Nunito', system-ui, sans-serif; color: #2a1a0c; cursor: pointer;
+  background: linear-gradient(160deg, #e0b26a, #b9854a); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .25), inset 0 2px 0 rgba(255, 255, 255, .3); }
+.pi-losa.abierta { background: #f4e2b6; box-shadow: none; cursor: default; }
+.pi-losa.n1 { color: #1f5fbf; } .pi-losa.n2 { color: #1f7a3a; } .pi-losa.n3 { color: #c0271f; } .pi-losa.n4 { color: #5b2a86; } .pi-losa.n5, .pi-losa.n6, .pi-losa.n7, .pi-losa.n8 { color: #7a3d0c; }
+.pi-losa.marcada::after { content: '🚩'; font-size: calc(var(--l) * .55); }
+.pi-losa.trampa { background: #2a0f0a; box-shadow: none; } .pi-losa.trampa::after { content: '🐍'; font-size: calc(var(--l) * .62); }
+.pi-losa.falsa::after { content: '✖'; color: #c0271f; }
+.pi-losa.tesoro::after { content: '🏺'; font-size: calc(var(--l) * .6); }
+.pi-losa.pista { box-shadow: 0 0 0 3px #4be3ff, 0 0 12px 3px rgba(75, 227, 255, .8); position: relative; z-index: 1; animation: pi-late .6s ease-in-out infinite alternate; }
+@keyframes pi-late { to { filter: brightness(1.25); } }
+.pi-losa.sale { animation: pi-sale .2s ease-out; }
+@keyframes pi-sale { from { transform: scale(.7); } }
+.pi-pie { flex: none; display: flex; justify-content: center; gap: 8px; padding: 6px 8px 10px; }
+.pi-modo { display: flex; border: 1.5px solid rgba(251, 236, 203, .45); border-radius: 24px; overflow: hidden; }
+.pi-modo button, .pi-accion { min-height: 44px; padding: 0 14px; border: none; background: rgba(0, 0, 0, .25); color: inherit; font: 800 .9rem 'Nunito', system-ui, sans-serif; cursor: pointer; }
+.pi-modo button[aria-checked="true"] { background: #e0a93b; color: #2a1a05; }
+.pi-accion { border-radius: 24px; border: 1.5px solid rgba(251, 236, 203, .3); }
+.pi-accion:disabled { opacity: .4; }
+.pi-aviso { position: absolute; left: 50%; bottom: calc(70px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: 88%; margin: 0; padding: 9px 14px; border-radius: 14px; background: #fbeccb; color: #2a1a0c; font-size: .86rem; font-weight: 800; text-align: center; z-index: 5; box-shadow: 0 6px 18px rgba(0, 0, 0, .4); pointer-events: none; }
+.pi-aviso[hidden], .pi-velo[hidden] { display: none; }
+.pi-velo { position: absolute; inset: 0; z-index: 10; display: flex; padding: 16px; overflow-y: auto; touch-action: pan-y; background: rgba(20, 10, 4, .55); }
+.pi-cartel { margin: auto; width: min(100%, 330px); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 16px 18px 18px; text-align: center; background: #fbeed0; color: #2a1a0c; border-radius: 18px; border-top: 10px solid #1c6f8c; box-shadow: 0 18px 40px rgba(0, 0, 0, .5); }
+.pi-cartel p { margin: 0; font-size: .88rem; line-height: 1.35; }
+.pi-cartel h2 { margin: 0; font: 600 1.8rem/1.05 'Cormorant Garamond', Georgia, serif; }
+.pi-sobre { font-size: .68rem !important; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #8a5210; }
+.pi-camara { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 14px; border: 1.5px solid #c9a466; background: transparent; color: inherit; font: 800 .92rem 'Nunito', system-ui, sans-serif; text-align: left; cursor: pointer; }
+.pi-camara small { display: block; font-weight: 600; font-size: .72rem; opacity: .7; }
+.pi-camara em { font-style: normal; font-size: .76rem; color: #1c6f8c; white-space: nowrap; }
+.pi-boton { width: 100%; min-height: 46px; border: none; border-radius: 24px; background: #1c6f8c; color: #fff; font: 800 1rem 'Nunito', system-ui, sans-serif; cursor: pointer; }
+.pi-enlace { background: none; border: none; padding: 4px; color: #175a72; font: 800 .86rem 'Nunito', system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
+.pi-cifra b { display: block; font-size: 2.2rem; font-variant-numeric: tabular-nums; color: #1c6f8c; }

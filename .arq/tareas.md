@@ -82,6 +82,8 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+
+- 2026-12-28 · Sonnet: **Las trampas de la pirámide** (`/Juegos/Piramide`, Egipto, 21-1): buscaminas en tres cámaras, sin adivinar, con la del día, banderín dejando el dedo, pista, récords por cámara y `window.Piramide`. Cerrada hasta el 21-1 16:00 salvo admin. Sin probar en un móvil real ni el sonido.
 - 2026-12-28 · Briska por el mundo: despedida de India («De cómo nos sellaron a la primera»: Moti sabe dónde está el sello y acierta porque recuerda cuándo estornuda Briska) (Fable).
 - 2026-12-28 · Briska por el mundo: cuentos, historia y murdokus de India integrados (textos y casos de Atlas, revisados): páginas `/Mundo/India/Cuentos`, `Historia` y `Murdokus` con los textos de Moti, lecturas registradas y apartados abiertos (Fable).
 - 2026-12-28 · Sonnet: **Alfombra voladora** (`/Juegos/Alfombra`, Arabia, 14-1): dedo apoyado sube; semilla, récords, reto 500 m, `window.Alfombra` para el duelo. Cerrada hasta el 14-1 16:00 salvo admin; Fable la integra en la parada. Sin probar en un móvil real ni el sonido. El Solitario ya no dice «París».

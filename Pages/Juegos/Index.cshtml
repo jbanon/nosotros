@@ -202,6 +202,13 @@ else if (ResumenAnual.Puede(User) && Reloj.Hoy > ResumenAnual.PortadaHasta)
     <span><b>Alfombra voladora</b><small>Briska sobre las dunas: el dedo apoyado sube, al soltarlo baja@(Love.Services.AlfombraArabia.YaAbierto ? "" : " · solo la ves tú hasta el 14-1")</small></span>
 </a>
 }
+@if (Love.Services.PiramideEgipto.Abierto(User))
+{
+<a class="jg-regalo" href="/Juegos/Piramide">
+    <span class="jg-regalo-ico" aria-hidden="true">🏺</span>
+    <span><b>Las trampas de la pirámide</b><small>Tres cámaras y ni una pizca de suerte: todo se deduce@(Love.Services.PiramideEgipto.YaAbierto ? "" : " · solo la ves tú hasta el 21-1")</small></span>
+</a>
+}
 <a class="jg-regalo" href="/Juegos/Solitario">
     <span class="jg-regalo-ico" aria-hidden="true">🃏</span>
     <span><b>Solitario del café</b><small>Un velador, un café y el de siempre. Con reparto del día</small></span>
