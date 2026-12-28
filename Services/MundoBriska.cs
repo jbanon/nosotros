@@ -229,6 +229,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(India.Despedida, "india/sello.md", "diario", "De cómo nos sellaron a la primera", "Diario de Bripulgosa · India, último día", "भारत", "Sellado", "/Mundo", "india"),
         new(Egipto.Llegada, "egipto/llegada.md", "diario", "De cómo llegamos a Egipto río arriba", "Diario de Bripulgosa · Egipto, día 1", "رحلة", "Leído", "/Mundo/Egipto", "egipto"),
         new(Arabia.Despedida, "arabia/sello.md", "diario", "De cómo nos sellaron bajo las estrellas", "Diario de Bripulgosa · Arabia, última noche", "بلاد العرب", "Sellado", "/Mundo", "arabia"),
+        new(Egipto.Despedida, "egipto/sello.md", "diario", "De cómo nos selló una gata sin mirar", "Diario de Bripulgosa · Egipto, último día", "مصر", "Sellado", "/Mundo", "egipto"),
         new(Japon.Despedida, "japon/sello.md", "diario", "De cómo el maestro encontró el sello", "Diario de Bripulgosa · Japón, último día", "日本", "Sellado", "/Mundo", "japon"),
         // Los cuentos del maestro Shi (la prueba del oído): los cuenta él, los apunta Bripulgosa y Briska interrumpe
         Cuento(China, "nian", "El monstruo de la última noche", "Por qué el Año Nuevo es rojo y hace tanto ruido"),
