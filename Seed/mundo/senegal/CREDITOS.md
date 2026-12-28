@@ -31,3 +31,20 @@ van en `tour.json` para enseñarlos junto a la lámina.
 Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios (salvo `piraguas.webp`, recortada por los lados a 1148×718 para que las piezas no salgan demasiado alargadas);
 en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle.
+
+## Música (`Seed/mundo/senegal/musica/`)
+
+| Fichero | Qué es | Origen | Autor | Intérprete | Licencia |
+|---|---|---|---|---|---|
+| `kora.m4a` | Kora, voz y calabaza (20 s) | <https://commons.wikimedia.org/wiki/File:The_calabash_and_the_kora.ogv> | Lizikus (vídeo, obra propia, 29-4-2019) | Dos músicos sin identificar; la ficha pone país «desconocido» | CC BY-SA 4.0 |
+| `yembe.m4a` | Patrón de acompañamiento de yembé (12 s) | <https://commons.wikimedia.org/wiki/File:Djembe_accompaniment.ogg> | Michi Henning (obra propia, 11-1-2012) | Michi Henning, yembé; muestra de enseñanza | CC0 1.0 |
+
+Descargadas de Wikimedia Commons por Atlas. Elegidas por Arq el 2026-12-28; Javier puede cambiarlas. Licencias leídas en la ficha
+de cada una en Commons (Fable, 2026-12-28). Nadie las ha oído: ni Atlas ni Fable pueden. Van enteras; cambios: solo el sonido del
+vídeo en el caso de la kora, silencio recortado, volumen igualado a −19 LUFS y conversión a AAC (80 kbps). La versión así cambiada
+de la kora se comparte con la misma licencia que su original (CC BY-SA 4.0). Solo se sirven dentro de la app, con sesión.
+
+Senegal **no lleva música de fondo** en la portada (Arq): no hay ninguna pieza libre lo bastante larga. Descartada a propósito la
+grabación del baile de las mujeres de Bagaya (Commons, CC BY-SA 4.0): su ficha la sitúa en la fiesta del Kumpo, figura de la
+mitología diola, y queda fuera por el criterio de lo religioso. Si Javier quiere más música, queda por preguntar la licencia de la
+colección Margit Cronmueller Smith (Universidad de Maine en Augusta), con grabaciones de kora hechas en Dakar.

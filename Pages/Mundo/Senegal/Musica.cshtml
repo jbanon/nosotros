@@ -1,0 +1,55 @@
+@page
+@model Love.Pages.Mundo.Senegal.MusicaModel
+@{
+    ViewData["Title"] = "La música del árbol · Senegal";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosSenegal" />
+<div class="mu mu-china mu-senegal ms">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Senegal" aria-label="Volver a Senegal">‹</a>
+        <span class="mu-sello" lang="wo" title="woy · canción">woy</span>
+        <div>
+            <p class="cq-ante">Senegal · Y además</p>
+            <h1>La música del árbol</h1>
+        </div>
+    </header>
+
+    <p class="ms-entra">Poquito, pero de verdad. De la música de Senegal casi no hay grabaciones que se puedan compartir libremente, y aquí no ponemos nada inventado ni hecho con máquina. Así que van dos trocitos: veinte segundos de kora, que es el arpa de los griots, y doce de yembé. Entre los dos no llegan a un minuto. Dale a uno y, cuando acabe, sigue el otro. En la portada de Senegal no suena música de fondo: mejor el silencio del árbol que veinte segundos dando vueltas.</p>
+
+    <section class="ms-ahora" id="ms-ahora" aria-live="polite">
+        <button type="button" class="ms-dale" id="ms-dale" aria-label="Tocar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ms-i-toca" d="M8 5.5v13l11-6.500z" /><path class="ms-i-para" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" /></svg>
+        </button>
+        <div class="ms-ahora-txt">
+            <small id="ms-instr">Elige una pieza</small>
+            <b id="ms-tit">La música del árbol</b>
+            <span id="ms-sub">Dos trocitos · medio minuto</span>
+        </div>
+        <div class="ms-barra" id="ms-barra" role="slider" tabindex="0" aria-label="Por dónde va" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="ms-va"></i></div>
+        <p class="ms-tiempo"><span id="ms-t">0:00</span><span id="ms-d">0:00</span></p>
+    </section>
+
+    <ol class="ms-lista" id="ms-lista" data-pais="Senegal" data-album="La música del árbol">
+        @foreach (var p in Model.Lista)
+        {
+            <li class="ms-pieza" data-id="@p.Id" data-src="/Mundo/Senegal/Musica?handler=Pieza&id=@p.Id&v=@Model.Version(p.Id)" data-tit="@p.Titulo" data-instr="@p.Instrumento">
+                <button type="button" class="ms-toca" aria-label="Tocar «@p.Titulo»">
+                    <span class="ms-txt"><small>@p.Instrumento · @p.Dura</small><b>@p.Titulo</b></span>
+                    <span class="ms-ondas" aria-hidden="true"><i></i><i></i><i></i></span>
+                </button>
+                <p class="ms-nota">@p.Nota</p>
+                <p class="ms-pulga"><img src="/img/briska/premios/bripulgosa.webp" alt="" width="30" height="34" loading="lazy" />@p.Pulga</p>
+                <p class="ms-credito">@p.Autor. Toca: @p.Interprete. <a href="@p.Fuente" target="_blank" rel="noopener">@p.Sitio</a>, <a href="@p.LicenciaUrl" target="_blank" rel="noopener">@p.Licencia</a>.</p>
+            </li>
+        }
+    </ol>
+    <p class="cq-nota">Grabaciones de Wikimedia Commons con licencia libre: cada una lleva debajo quién toca y en qué condiciones se comparte. Van enteras: son así de cortas. Aquí solo se les ha igualado el volumen. Si se apaga la pantalla, la música puede pararse: depende del móvil.</p>
+    <audio id="ms-audio" preload="none"></audio>
+</div>
+@section Scripts {
+    <script src="/js/mundo/musica.js" asp-append-version="true"></script>
+}

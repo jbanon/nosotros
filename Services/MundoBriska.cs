@@ -421,6 +421,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Extras =
         [
             new("tour", "balade", "balade · paseo", "Un paseo por Senegal", "Del puente de hierro del norte a los manglares del sur, con la maestra por las ramas.", "/Mundo/Senegal/Tour"),
+            new("musica", "woy", "woy · canción", "La música del árbol", "Poquito, pero de verdad: veinte segundos de kora y doce de tambor.", "/Mundo/Senegal/Musica"),
         ],
     };
 
