@@ -1,0 +1,72 @@
+@page
+@model Love.Pages.Mundo.Italia.HistoriaModel
+@{
+    ViewData["Title"] = "La prueba de la memoria · Italia";
+    var leidos = Model.Lista.Count(c => c.Leido);
+    var (pb, pimg, pmia) = Model.Mono;
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosItalia" />
+<div class="mu mu-china mu-italia mkc">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Italia" aria-label="Volver a Italia">‹</a>
+        <span class="mu-sello" lang="it" title="memoria · memoria">memoria</span>
+        <div>
+            <p class="cq-ante">Italia · Prueba de la memoria</p>
+            <h1>Italia, de memoria</h1>
+        </div>
+    </header>
+
+    @if (Model.Nueva)
+    {
+        <div class="pc-briska cu-nueva">@if (pimg != null) { <img src="@pimg" alt="" /> }<p><small>Briska nueva</small><b>@pb.Nombre</b><span>@pb.Frase</span></p></div>
+    }
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-lupa" aria-hidden="true"><use href="#mu-lupa" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">La maestra Lupa <span>se acuerda de todo · dice que estaba allí</span></p>
+            @if (Model.Superada)
+            {
+                <p>«Todo, bella. Dos mil años en dos capítulos. Yo me acuerdo de bastante más, pero la edad no se pregunta.»</p>
+            }
+            else
+            {
+                <p>«Historia, bella. En el primero, una ciudad que se quedó parada un día cualquiera, con el pan en el horno. En el segundo, un señor que lo dibujaba todo, hasta lo que aún no existía.»</p>
+                <p class="mu-acota">Briska ha preguntado si el pan sigue en el horno. La maestra dice que sí, y que es lo único que no piensa servirle.</p>
+            }
+        </div>
+    </section>
+
+    <p class="pc-cuenta"><b>@leidos de @Model.Lista.Count</b> capítulos leídos <span class="pc-barra"><i style="width:@(100 * leidos / Math.Max(1, Model.Lista.Count))%"></i></span></p>
+
+    <ol class="mkc-lista">
+        @for (var i = 0; i < Model.Lista.Count; i++)
+        {
+            var (l, min, leido) = Model.Lista[i];
+            <li class="mkc-caso @(leido ? "hecho" : "")">
+                <a class="mu-prueba-todo" href="/Mundo/Leer/@l.Id" aria-label="@l.Titulo"></a>
+                <span class="mkc-num">@(i + 1)</span>
+                <span class="mkc-txt">
+                    <small>@min min de lectura</small>
+                    <b>@l.Titulo</b>
+                    <span>@l.Sobre</span>
+                </span>
+                @if (leido) { <span class="mu-sello peq" lang="it" aria-hidden="true">memoria</span> } else { <span class="mkc-ir" aria-hidden="true">›</span> }
+            </li>
+        }
+    </ol>
+
+    <h2 class="mu-seccion"><span>Lo que hay en juego</span></h2>
+    <ul class="mu-briskas cq-premios">
+        <li class="@(pmia ? "mia" : "")">
+            <span class="mu-briska-marco">@if (pimg != null) { <img src="@pimg" alt="" loading="lazy" /> }</span>
+            <b>@pb.Nombre</b>
+            <span>@(pmia ? pb.Frase : $"Lee todos los capítulos hasta el final ({leidos} de {Model.Lista.Count})")</span>
+        </li>
+    </ul>
+    <p class="cq-nota">Mejor en orden: el último capítulo cierra la prueba. Las fotos llevan su autor y su licencia al pie.</p>
+</div>

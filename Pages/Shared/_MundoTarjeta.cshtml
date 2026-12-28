@@ -12,15 +12,31 @@
     var noruega = Love.Services.MundoBriska.Noruega.YaAbierto;
     var reinounido = Love.Services.MundoBriska.ReinoUnido.YaAbierto;
     var francia = Love.Services.MundoBriska.Francia.YaAbierto;
+    var italia = Love.Services.MundoBriska.Italia.YaAbierto;
     var nuevoMundo = false;
     if (int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var uidMundo))
     {
         var hechoMundo = await MundoB.Hecho(uidMundo);
         nuevoMundo = !hechoMundo.Contains(Love.Services.MundoBriska.Visto)
-            || (francia ? !hechoMundo.Contains(Love.Services.MundoBriska.Francia.Llegada) : reinounido ? !hechoMundo.Contains(Love.Services.MundoBriska.ReinoUnido.Llegada) : noruega ? !hechoMundo.Contains(Love.Services.MundoBriska.Noruega.Llegada) : laponia ? !hechoMundo.Contains(Love.Services.MundoBriska.Laponia.Llegada) : rusia ? !hechoMundo.Contains(Love.Services.MundoBriska.Rusia.Llegada) : egipto ? !hechoMundo.Contains(Love.Services.MundoBriska.Egipto.Llegada) : arabia ? !hechoMundo.Contains(Love.Services.MundoBriska.Arabia.Llegada) : india ? !hechoMundo.Contains(Love.Services.MundoBriska.India.Llegada) : japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
+            || (italia ? !hechoMundo.Contains(Love.Services.MundoBriska.Italia.Llegada) : francia ? !hechoMundo.Contains(Love.Services.MundoBriska.Francia.Llegada) : reinounido ? !hechoMundo.Contains(Love.Services.MundoBriska.ReinoUnido.Llegada) : noruega ? !hechoMundo.Contains(Love.Services.MundoBriska.Noruega.Llegada) : laponia ? !hechoMundo.Contains(Love.Services.MundoBriska.Laponia.Llegada) : rusia ? !hechoMundo.Contains(Love.Services.MundoBriska.Rusia.Llegada) : egipto ? !hechoMundo.Contains(Love.Services.MundoBriska.Egipto.Llegada) : arabia ? !hechoMundo.Contains(Love.Services.MundoBriska.Arabia.Llegada) : india ? !hechoMundo.Contains(Love.Services.MundoBriska.India.Llegada) : japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
     }
 }
-@if (francia)
+@if (italia)
+{
+<a class="mu-tarjeta mu-tarjeta-italia" href="/Mundo">
+    <span class="mu-tarjeta-arte" aria-hidden="true">
+    <svg class="mu-tarjeta-farol mu-tarjeta-cupula" viewBox="0 0 48 38" aria-hidden="true"><path d="M4 8c12-7 28-7 40 0L24 36z" fill="#f4c95d" stroke="#8a4f14" stroke-width="1.500" stroke-linejoin="round" /><path d="M4 8c12-7 28-7 40 0l-3 5c-10-5-24-5-34 0z" fill="#d98b3a" stroke="#8a4f14" stroke-width="1.500" stroke-linejoin="round" /><circle cx="18" cy="16" r="3.400" fill="#c4332f" /><circle cx="29" cy="17" r="3.400" fill="#c4332f" /><circle cx="23" cy="26" r="3" fill="#c4332f" /><path d="M23 13l2 3M33 12l-1 3M19 23l2 1" stroke="#2f7d4f" stroke-width="1.600" stroke-linecap="round" /></svg>
+    <span class="mu-tarjeta-hanzi" lang="it" aria-hidden="true">Italia</span>
+    </span>
+    <span class="mu-tarjeta-txt">
+        <small>Briska por el mundo@(nuevoMundo ? " · ¡nuevo!" : "")</small>
+        <b>Undécima parada: Italia</b>
+        <span>@(nuevoMundo ? "Un coche amarillo cruza Roma sin frenar. Al final de la calle espera una loba con un cucharón." : "La maestra Lupa, una loba de Roma que no deja a nadie levantarse con hambre; cinco pruebas y un coche que no frena.")</span>
+    </span>
+    <span class="mu-tarjeta-ir" aria-hidden="true">›</span>
+</a>
+}
+else if (francia)
 {
 <a class="mu-tarjeta mu-tarjeta-francia" href="/Mundo">
     <span class="mu-tarjeta-arte" aria-hidden="true">

@@ -336,7 +336,28 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
-    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia];
+    /// <summary>La undécima parada. Solo existe para los demás a partir de <c>Abre</c>. El juego (un rally por Roma) lo hace Sonnet.</summary>
+    public static readonly Pais Italia = new("italia", "Italia", "Italia", "it", "/Mundo/Italia")
+    {
+        Parada = "Undécima parada", Icono = "mu-pizza", Maestro = "La maestra Lupa", Lon = 12.5, Lat = 41.9, Episodio = 11, RotuloAbajo = true,   // Roma
+        Abre = new DateTime(2027, 3, 4, 16, 0, 0),
+        Resumen = "La maestra Lupa, una loba de Roma que no deja a nadie levantarse con hambre; cinco pruebas, seis Briskas y un coche amarillo que no frena.",
+        Emoji = "🍕", SalaTexto = "Seis disfraces más. La gladiadora lleva espada de madera y bocadillo, por si la pelea se alarga.", BriskaSello = "loba",
+        Pruebas =
+        [
+            new("arcade", "gioco", "gioco · juego", "La prueba de los reflejos", "Cruzar Roma en un coche amarillo que no frena. Aquí el semáforo es una opinión.", "/Juegos/Rally", "Reflejos", "piloto") { Pronto = true },
+            new("puzzles", "immagine", "immagine · imagen", "La prueba de la paciencia", "Tres fotos de un país que se monta como la lasaña: capa por capa.", "/Mundo/Italia/Puzzles", "Paciencia", "gondolera") { Pronto = true },
+            new("murdokus", "indizio", "indizio · pista", "La prueba del olfato", "En el barrio ha pasado algo, y todos lo cuentan a la vez y a gritos.", "/Mundo/Italia/Murdokus", "Olfato", "heladera") { Pronto = true },
+            new("cuentos", "fiaba", "fiaba · cuento", "La prueba del oído", "Un muñeco de madera que no hace caso a nadie y, por fin, un cuento con una pulga.", "/Mundo/Italia/Cuentos", "Oído", "marioneta") { Pronto = true },
+            new("historia", "memoria", "memoria · memoria", "La prueba de la memoria", "Una ciudad que se quedó parada con el pan en el horno, y un señor que lo dibujaba todo.", "/Mundo/Italia/Historia", "Memoria", "gladiadora") { Pronto = true },
+        ],
+        Extras =
+        [
+            new("tour", "giro", "giro · paseo", "Un paseo por Italia", "De la nieve del norte al volcán del sur, con bocadillo.", "/Mundo/Italia/Tour") { Pronto = true },
+        ],
+    };
+
+    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia];
     /// <summary>
     /// Las que se enseñan en el mapa y en el pasaporte: las que ya puede abrir y, cerrada, solo la siguiente («próximamente»).
     /// De las de más allá no se dice ni el nombre: el destino es sorpresa.
@@ -369,6 +390,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(Noruega.Llegada, "noruega/llegada.md", "diario", "De cómo llegamos a Noruega y nos cobraron la entrada", "Diario de Bripulgosa · Noruega, día 1", "reise", "Leído", "/Mundo/Noruega", "noruega"),
         new(ReinoUnido.Llegada, "reinounido/llegada.md", "diario", "De cómo llegamos a Londres oliendo a pescado", "Diario de Bripulgosa · Reino Unido, día 1", "diary", "Leído", "/Mundo/ReinoUnido", "reinounido"),
         new(Francia.Llegada, "francia/llegada.md", "diario", "De cómo llegamos a París dentro de una cesta", "Diario de Bripulgosa · Francia, día 1", "journal", "Leído", "/Mundo/Francia", "francia"),
+        new(Italia.Llegada, "italia/llegada.md", "diario", "De cómo llegamos a Roma sin frenar", "Diario de Bripulgosa · Italia, día 1", "diario", "Leído", "/Mundo/Italia", "italia"),
         new(Francia.Despedida, "francia/sello.md", "diario", "De cómo nos sellaron con una trufa", "Diario de Bripulgosa · Francia, último día", "France", "Sellado", "/Mundo", "francia"),
         new(ReinoUnido.Despedida, "reinounido/sello.md", "diario", "De cómo nos sellaron a las cinco en punto", "Diario de Bripulgosa · Reino Unido, último día", "Britain", "Sellado", "/Mundo", "reinounido"),
         new(Noruega.Despedida, "noruega/sello.md", "diario", "De cómo nos sellaron con una pata mojada", "Diario de Bripulgosa · Noruega, último día", "Norge", "Sellado", "/Mundo", "noruega"),

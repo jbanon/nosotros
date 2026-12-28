@@ -2978,6 +2978,10 @@ button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0
 .mu-tarjeta-egipto .mu-tarjeta-cupula { align-self: center; width: 44px; height: 34px; margin: 0; animation: none; }
 .mu-tarjeta-egipto .mu-tarjeta-hanzi { writing-mode: horizontal-tb; direction: rtl; font-family: 'PincelAr', serif; font-size: 1.25rem; line-height: 1; color: #fff4dc; white-space: nowrap; }
 .mu-tarjeta-egipto .mu-tarjeta-txt small, .mu-tarjeta-egipto .mu-tarjeta-ir { color: #ffe2a0; }
+.mu-tarjeta-italia { background: radial-gradient(130% 150% at 0% 0%, #3f9a63 0%, #2a6e45 45%, #a53320 100%); box-shadow: 0 10px 24px rgba(20, 30, 60, .32), inset 0 0 0 1.5px #e0b653, inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-tarjeta-italia .mu-tarjeta-cupula { align-self: center; width: 44px; height: 35px; margin: 0; animation: none; }
+.mu-tarjeta-italia .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelFi', sans-serif; font-weight: 700; font-size: .66rem; letter-spacing: .04em; text-transform: uppercase; line-height: 1; color: #fff; white-space: nowrap; }
+.mu-tarjeta-italia .mu-tarjeta-txt small, .mu-tarjeta-italia .mu-tarjeta-ir { color: #ffe2a0; }
 .mu-tarjeta-francia { background: radial-gradient(130% 150% at 0% 0%, #4767b8 0%, #2f4b8f 45%, #96201d 100%); box-shadow: 0 10px 24px rgba(20, 30, 60, .32), inset 0 0 0 1.5px #e0b653, inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-tarjeta-francia .mu-tarjeta-cupula { align-self: center; width: 44px; height: 35px; margin: 0; animation: none; }
 .mu-tarjeta-francia .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelFi', sans-serif; font-weight: 700; font-size: .66rem; letter-spacing: .04em; text-transform: uppercase; line-height: 1; color: #fff; white-space: nowrap; }

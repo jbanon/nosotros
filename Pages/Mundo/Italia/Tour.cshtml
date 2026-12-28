@@ -1,0 +1,36 @@
+@page
+@model Love.Pages.Mundo.Italia.TourModel
+@{
+    ViewData["Title"] = "Un paseo por Italia";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosItalia" />
+<div class="mu mu-china mu-italia tr">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Italia" aria-label="Volver a Italia">‹</a>
+        <span class="mu-sello" lang="it" title="giro · paseo">giro</span>
+        <div>
+            <p class="cq-ante">Italia · De norte a sur</p>
+            <h1>Un paseo por Italia</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-lupa" aria-hidden="true"><use href="#mu-lupa" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">La maestra Lupa <span>guía con cesta · en su excursión nadie pasa hambre</span></p>
+            <p>«Antes de las pruebas, el país, bella. Son @Model.Laminas.Count paradas, de la nieve al volcán. Te he puesto bocadillo: de casa no se sale sin bocadillo.»</p>
+            <p class="mu-acota">Unos cinco minutos. Briska ha preguntado si el bocadillo es para ahora. La maestra ha dicho que para ahora hay otro.</p>
+        </div>
+    </section>
+
+    <partial name="_TourLaminas" model="Model" />
+
+    <footer class="tr-fin">
+        <p>«Y ya está, bella. Italia entera. ¿Has comido? No me mientas: te queda medio bocadillo.»</p>
+        <a class="mu-boton" href="/Mundo/Italia">Volver a Italia</a>
+    </footer>
+</div>

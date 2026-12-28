@@ -1,0 +1,48 @@
+@* Cabecera de Italia: Roma al atardecer. El anfiteatro de los arcos, con media pared caída; pinos de copa redonda; una
+   calle con el coche amarillo de Beppe, que no frena, y ropa tendida de una casa a otra. Dibujo propio (SVG). *@
+@{
+    var ci = System.Globalization.CultureInfo.InvariantCulture;
+    string N(double v) => v.ToString("0.#", ci);
+}
+<svg class="mu-paisaje" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Roma al atardecer: un anfiteatro de arcos con media pared caída, pinos de copa redonda, ropa tendida y un coche amarillo que pasa deprisa">
+    <defs>
+        <linearGradient id="mu-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-cielo-1)" /><stop offset=".8" stop-color="var(--mu-cielo-2)" /></linearGradient>
+    </defs>
+    <rect width="390" height="300" fill="url(#mu-cielo)" />
+    <circle cx="322" cy="118" r="30" fill="var(--mu-sol)" opacity=".9" />
+    <g fill="var(--mu-niebla)" opacity=".7"><path class="mu-nube" d="M40 60c0-10 14-14 20-6 6-10 22-8 24 4 10-2 14 12 4 14H44c-8 0-10-8-4-12z" /></g>
+    @* colinas al fondo *@
+    <path d="M0 196c50-30 110-34 170-14 60-26 140-26 220 6v40H0z" fill="var(--mu-monte)" opacity=".55" />
+    @* el anfiteatro: cuatro pisos de arcos y la pared de fuera a medio caer *@
+    <g transform="translate(28 0)">
+        <path d="M0 232V112h96l10 22h30l8 26h22v72z" fill="var(--mu-piedra)" stroke="var(--mu-madera)" stroke-width="1.400" stroke-linejoin="round" />
+        <path d="M0 142h106M0 172h144M0 202h166" stroke="var(--mu-madera)" stroke-width="1.400" opacity=".6" />
+        <g fill="var(--mu-monte)">
+            @for (var i = 0; i < 6; i++) { <path d="M@(6 + i * 16) 140v-12a5 5 0 0 1 10 0v12z" /> }
+            @for (var i = 0; i < 8; i++) { <path d="M@(6 + i * 16) 170v-12a5 5 0 0 1 10 0v12z" /> }
+            @for (var i = 0; i < 10; i++) { <path d="M@(6 + i * 16) 200v-12a5 5 0 0 1 10 0v12z" /> }
+            @for (var i = 0; i < 10; i++) { <path d="M@(6 + i * 16) 232v-14a5 5 0 0 1 10 0v14z" /> }
+        </g>
+    </g>
+    @* pinos de copa redonda *@
+    @foreach (var (x, h) in new[] { (228.0, 78.0), (262, 96), (372, 70) })
+    {
+        <g transform="translate(@(N(x)) 232)"><path d="M0 0v-@(N(h))" stroke="var(--mu-madera)" stroke-width="4" /><path d="M-26-@(N(h))c0-16 52-16 52 0 0 8-52 8-52 0z" fill="var(--mu-jade)" stroke="var(--mu-madera)" stroke-width="1.400" /></g>
+    }
+    @* las casas de la calle, con ropa tendida *@
+    <rect x="286" y="150" width="62" height="84" fill="var(--mu-tarjeta)" stroke="var(--mu-madera)" stroke-width="1.400" /><path d="M282 150h70l-6-12h-58z" fill="var(--mu-rojo)" stroke="var(--mu-madera)" stroke-width="1.400" stroke-linejoin="round" />
+    <g fill="var(--mu-luz)"><rect x="296" y="164" width="12" height="16" /><rect x="326" y="164" width="12" height="16" /><rect x="296" y="196" width="12" height="16" /></g><rect x="322" y="200" width="18" height="34" fill="var(--mu-jade)" stroke="var(--mu-madera)" stroke-width="1.400" />
+    <path d="M196 166q46 14 92 0" fill="none" stroke="var(--mu-madera)" stroke-width="1.200" />
+    <g class="mu-ropa" stroke="var(--mu-madera)" stroke-width="1"><path d="M212 171h12v16h-12z" fill="var(--mu-nieve)" /><path d="M232 174h10v20h-10z" fill="var(--mu-rojo)" /><path d="M250 174h14v12h-14z" fill="var(--mu-oro)" /><path d="M270 171h9v18h-9z" fill="var(--mu-nieve)" /></g>
+    @* la calle *@
+    <path d="M0 232h390v68H0z" fill="var(--mu-mar-2)" /><path d="M0 232h390" stroke="var(--mu-madera)" stroke-width="1.400" />
+    <g stroke="var(--mu-nieve)" stroke-opacity=".5" stroke-width="3" stroke-dasharray="18 16"><path d="M0 262h390" /></g>
+    <path d="M0 286c70-8 150-6 220 0s120 2 170-4v20H0z" fill="var(--mu-papel)" />
+    @* el coche amarillo de Beppe, con la maleta en el techo *@
+    <g class="mu-beppe" transform="translate(200 250)">
+        <path d="M-30 0c0-10 4-14 12-16l8-12h24l10 12c8 2 10 6 10 16z" fill="var(--mu-luz)" stroke="var(--mu-madera)" stroke-width="1.400" stroke-linejoin="round" />
+        <path d="M-8-25h8v9h-14zM4-25h8l7 9H4z" fill="var(--mu-nieve)" stroke="var(--mu-madera)" stroke-width="1" /><rect x="-10" y="-36" width="22" height="8" rx="2" fill="var(--mu-rojo)" stroke="var(--mu-madera)" stroke-width="1.200" />
+        <circle cx="-17" cy="1" r="6" fill="var(--mu-madera)" /><circle cx="19" cy="1" r="6" fill="var(--mu-madera)" /><circle cx="-17" cy="1" r="2" fill="var(--mu-nieve)" /><circle cx="19" cy="1" r="2" fill="var(--mu-nieve)" />
+        <path d="M-36-8h-12M-38-2h-16M-36 4h-10" stroke="var(--mu-nieve)" stroke-opacity=".7" stroke-width="1.600" stroke-linecap="round" />
+    </g>
+</svg>

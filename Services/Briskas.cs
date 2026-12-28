@@ -179,7 +179,18 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("trufera", "Briska Trufera", "Hocico rosa, orejas de cerdita y una trufa entre las patas. La ha encontrado ella sola. No se la ha comido. Está temblando.", Como: "Se gana con el sello de Francia en el pasaporte"),
     ];
 
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia };
+    /// <summary>Las de «Briska por el mundo · Italia»: cada una se gana con una prueba de la maestra Lupa.</summary>
+    public static readonly Briska[] Italia =
+    [
+        new("piloto", "Briska Piloto", "Casco, gafas de carreras y un volante en las patas. Toma las curvas con las orejas hacia atrás. El coche va detrás, intentando seguirla.", Como: "Se gana con la prueba de los reflejos de Italia"),
+        new("gondolera", "Briska Gondolera", "Sombrero de paja con cinta, camiseta de rayas y un remo larguísimo. Rema muy seria por el canal. Canta. Los vecinos han cerrado las ventanas.", Como: "Se gana montando los puzzles de la prueba de la paciencia de Italia"),
+        new("heladera", "Briska Heladera", "Gorrito, delantal y un cucurucho de tres bolas. Tiene veinte sabores y los ha probado todos, por responsabilidad. Quedan diecisiete.", Como: "Se gana resolviendo los casos de la prueba del olfato de Italia"),
+        new("marioneta", "Briska de Madera", "Gorro de pico, traje de papel de flores y una nariz de madera que no deja de crecer. Dice que ella no se ha comido nada. La nariz ya llega a la puerta.", Como: "Se gana escuchando los cuentos de la maestra Lupa"),
+        new("gladiadora", "Briska Gladiadora", "Casco con cresta, escudo y una espada de madera. Sale a la arena, saluda y se tumba panza arriba. El público pide que la rasquen.", Como: "Se gana leyendo la historia de Italia"),
+        new("loba", "Briska Loba", "Capucha gris de loba, delantal de cuadros y un cucharón. Aúlla «mangia» a la luna. La luna no tiene hambre, pero se lo come todo.", Como: "Se gana con el sello de Italia en el pasaporte"),
+    ];
+
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia };
     /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
     public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";
