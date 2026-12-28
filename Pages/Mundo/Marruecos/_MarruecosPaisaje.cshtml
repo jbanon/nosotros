@@ -1,0 +1,47 @@
+@* Cabecera de Marruecos: las azoteas de la medina de Fez a media tarde. Al fondo, el Atlas con nieve; en medio, casas
+   de adobe apiladas, un tejado de tejas verdes, una torre con su nido de cigüeña y la muralla con almenas; delante,
+   la azotea del taller, con la ropa tendida. Dibujo propio (SVG). *@
+<svg class="mu-paisaje" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Las azoteas de una medina: casas de adobe apiladas, un tejado verde, una muralla con almenas y, en lo alto de una torre, una cigüeña en su nido; al fondo, montañas nevadas">
+    <defs>
+        <linearGradient id="mu-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-cielo-1)" /><stop offset=".8" stop-color="var(--mu-cielo-2)" /></linearGradient>
+    </defs>
+    <rect width="390" height="300" fill="url(#mu-cielo)" />
+    <circle cx="306" cy="92" r="26" fill="var(--mu-sol)" opacity=".95" />
+    <g fill="var(--mu-niebla)" opacity=".8"><path class="mu-nube" d="M60 60c0-10 14-14 20-6 6-10 22-8 24 4 10-2 14 12 4 14H64c-8 0-10-8-4-12z" /></g>
+    @* el Atlas, con nieve *@
+    <path d="M0 176l40-34 30 22 44-46 40 40 36-26 50 38 40-30 40 26 30-18 40 28v40H0z" fill="var(--mu-monte)" />
+    <path d="M114 118l-16 17 10-3 8 6 6-6 9 4zM40 142l-12 10 9-2 6 5 5-6zM240 168l14-11 12 9-9-1-6 5-5-4z" fill="var(--mu-nieve)" />
+    @* las casas del fondo *@
+    <g stroke="var(--mu-madera)" stroke-width="1.200" stroke-linejoin="round">
+        <path d="M0 176h46v70H0z" fill="var(--mu-muro-2)" /><path d="M46 160h52v86H46z" fill="var(--mu-muro)" /><path d="M98 182h40v64H98z" fill="var(--mu-cal)" /><path d="M138 168h44v78h-44z" fill="var(--mu-muro-2)" />
+        <path d="M182 186h50v60h-50z" fill="var(--mu-muro)" /><path d="M232 170h40v76h-40z" fill="var(--mu-cal)" /><path d="M330 178h60v68h-60z" fill="var(--mu-muro)" />
+        <g fill="var(--mu-madera)" stroke="none" opacity=".75"><path d="M58 176h7v10h-7zM78 176h7v10h-7zM108 198h6v9h-6zM150 184h6v9h-6zM166 208h6v9h-6zM196 202h7v10h-7zM244 188h6v9h-6zM344 196h7v10h-7zM366 196h7v10h-7z" /></g>
+    </g>
+    @* el tejado de tejas verdes *@
+    <g stroke="var(--mu-madera)" stroke-width="1.300" stroke-linejoin="round"><path d="M190 186l26-30 26 30z" fill="var(--mu-jade)" /><path d="M203 171h26M197 178.500h38" stroke-width="1" opacity=".5" /><circle cx="216" cy="153" r="3" fill="var(--mu-oro)" /></g>
+    @* la torre, con el nido y la cigüeña *@
+    <g stroke="var(--mu-madera)" stroke-width="1.300" stroke-linejoin="round">
+        <path d="M276 132h40v114h-40z" fill="var(--mu-muro)" /><path d="M272 124h8v8h-8zM286 124h8v8h-8zM300 124h8v8h-8zM312 124h8v8h-8z" fill="var(--mu-muro)" />
+        <path d="M284 150h24v8h-24z" fill="var(--mu-azul)" /><path d="M290 170c0-8 12-8 12 0v16h-12z" fill="var(--mu-madera)" stroke="none" opacity=".75" />
+        <path d="M278 124c4 6 30 6 36 0-2 8-34 8-36 0z" fill="#8a6a3a" /><path d="M274 122l8 4M318 122l-8 4M284 126l-4-6M308 126l4-6" stroke="#8a6a3a" stroke-width="1.600" stroke-linecap="round" />
+    </g>
+    <g class="mu-cig" transform="translate(296 122)">
+        <path d="M-1 0v-12M3 0v-12" stroke="#d8452e" stroke-width="1.600" stroke-linecap="round" />
+        <path d="M-9-18c0-6 6-9 12-8s10 5 9 10-7 6-13 5-8-3-8-7z" fill="#fffdf6" stroke="var(--mu-madera)" stroke-width="1.200" /><path d="M2-25c6 0 10 3 12 8-4 3-9 2-13-2z" fill="#2b2b33" />
+        <path d="M-7-20c-3-5-4-10-3-15 1-3 5-3 6 0 0 5-1 8 1 12z" fill="#fffdf6" stroke="var(--mu-madera)" stroke-width="1.200" /><path d="M-9-34l-12 5 12-1z" fill="#e2502f" stroke="var(--mu-madera)" stroke-width=".8" /><circle cx="-6.500" cy="-34" r=".9" fill="var(--mu-madera)" />
+    </g>
+    @* la muralla, con sus almenas *@
+    <path d="M0 246v-22h10v-8h10v8h12v-8h10v8h12v-8h10v8h12v-8h10v8h12v-8h10v8h12v-8h10v8h12v-8h10v8h12v-8h10v8h12v-8h10v8h12v-8h10v8h12v-8h10v8h12v-8h10v8h12v-8h10v8h12v-8h10v8h12v-8h10v8h10v22z" fill="var(--mu-muro-2)" stroke="var(--mu-madera)" stroke-width="1.300" stroke-linejoin="round" />
+    <path d="M150 246v-14c0-12 20-12 20 0v14z" fill="var(--mu-madera)" opacity=".7" />
+    @* la azotea del taller, con la ropa tendida y unos azulejos puestos a secar *@
+    <path d="M0 246h390v54H0z" fill="var(--mu-cal)" /><path d="M0 246h390" stroke="var(--mu-madera)" stroke-width="1.400" />
+    <path d="M22 270V222M132 270V222" stroke="var(--mu-madera)" stroke-width="2.400" stroke-linecap="round" /><path d="M22 226q55 12 110 0" fill="none" stroke="var(--mu-madera)" stroke-width="1.200" />
+    <g class="mu-ropa-m" stroke="var(--mu-madera)" stroke-width="1.100" stroke-linejoin="round"><path d="M36 230l16 2v20l-16-2z" fill="var(--mu-rojo)" /><path d="M60 233l18 1v24l-18-1z" fill="var(--mu-nieve)" /><path d="M88 234l14-1v16l-14 1z" fill="var(--mu-azul)" /><path d="M108 232l12-2v22l-12 2z" fill="var(--mu-oro)" /></g>
+    <g stroke="var(--mu-madera)" stroke-width="1" stroke-linejoin="round">
+        @foreach (var (x, c) in new[] { (236, "var(--mu-azul)"), (258, "var(--mu-jade)"), (280, "var(--mu-oro)"), (302, "var(--mu-azul)"), (324, "var(--mu-rojo)"), (346, "var(--mu-jade)") })
+        {
+            <g transform="translate(@x 264)"><rect x="-7" y="-7" width="14" height="14" fill="@c" /><rect x="-7" y="-7" width="14" height="14" fill="@c" transform="rotate(45)" /><rect x="-3.500" y="-3.500" width="7" height="7" fill="var(--mu-nieve)" transform="rotate(45)" /></g>
+        }
+    </g>
+    <path d="M0 288c70-8 150-6 220 0s120 2 170-4v18H0z" fill="var(--mu-papel)" />
+</svg>

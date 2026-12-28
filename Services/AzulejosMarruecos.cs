@@ -6,19 +6,21 @@ namespace Love.Services;
 /// <summary>
 /// «Los azulejos de Briska», el juego de la parada de Marruecos (Briska por el mundo). Corre en el móvil
 /// (js/mundo/azulejos*.js); aquí se guarda lo que lleva cada uno (Config) y el récord va a Marcas. Hasta que abre su parada
-/// solo lo ve el administrador: el destino es sorpresa. Cuando exista el país, se le da la prueba, el sello y las Briskas.
+/// solo lo ve el administrador: el destino es sorpresa. Es la prueba del juego de Marruecos: se supera recogiendo las tres mesas en
+/// una partida o, para que nadie se quede fuera, al acabar cinco partidas; entonces da la marca y la Briska Azulejera.
 /// </summary>
-public class AzulejosMarruecos(ConfigService cfg, Marcas marcas)
+public class AzulejosMarruecos(ConfigService cfg, Marcas marcas, MundoBriska mundo, Briskas briskas)
 {
     public const string Juego = "azulejos";
-    public const int Tableros = 3, ParejasMax = 88;
-    public static readonly DateTime Abre = new(2027, 3, 18, 16, 0, 0);
-    public static bool YaAbierto => Reloj.Ahora >= Abre;
-    public static bool Abierto(ClaimsPrincipal u) => YaAbierto || u.EsAdmin();
+    public const int Tableros = 3, ParejasMax = 88, PartidasPrueba = 5;
+    static MundoBriska.Pais Pais => MundoBriska.Marruecos;
+    public static bool YaAbierto => Pais.YaAbierto;
+    public static bool Abierto(ClaimsPrincipal u) => Pais.Abierto(u);
 
     /// <summary>Lo que lleva: mejor puntuación, parejas de todas las partidas, tableros del mejor día y partidas.</summary>
     public class Ficha { public int P { get; set; } public int J { get; set; } public int T { get; set; } public int N { get; set; } }
-    public record Resultado(int Puntos, bool Record, int Mejor, bool Superada, object? Dado);
+    public record Premio(string Nombre, string Frase, string? Img);
+    public record Resultado(int Puntos, bool Record, int Mejor, bool Superada, List<Premio> Briskas, object? Dado);
 
     static string Clave(int u) => $"azulejos:{u}";
 
@@ -39,6 +41,19 @@ public class AzulejosMarruecos(ConfigService cfg, Marcas marcas)
         f.N++; f.J += parejas; f.T = Math.Max(f.T, tableros); f.P = Math.Max(f.P, puntos);
         await cfg.Set(Clave(u), JsonSerializer.Serialize(f));
         var (record, mejor, dado) = await marcas.Apuntar(u, Juego, puntos, tableros == Tableros);
-        return new(puntos, record, mejor, f.T == Tableros, dado);
+        var prueba = f.T >= Tableros || f.N >= PartidasPrueba;
+        var nuevas = new List<Premio>();
+        if (prueba)
+        {
+            await mundo.Marcar(u, Pais.Marca("arcade"));
+            var id = Pais.Prueba("arcade").Premio!;
+            if (await briskas.Desbloquear(u, id))
+            {
+                var b = Pais.Briska(id);
+                nuevas.Add(new(b.Nombre, b.Frase, briskas.Imagen(b)));
+                await marcas.Anunciar(u, "briska:" + id, 0);
+            }
+        }
+        return new(puntos, record, mejor, f.T >= Tableros, nuevas, dado);
     }
 }

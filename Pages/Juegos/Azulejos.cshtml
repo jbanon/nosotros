@@ -11,7 +11,8 @@
 }
 <div class="az" id="az" data-mejor="@f.P" data-superado="@(superado ? 1 : 0)" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
     <header class="az-cab">
-        <a class="az-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        @{ var deMundo = Request.Query["de"] == "mundo"; }
+        <a class="az-volver" href="@(deMundo ? "/Mundo/Marruecos" : "/Juegos")" aria-label="@(deMundo ? "Volver a Marruecos" : "Volver a Juegos")">‹</a>
         <div><p class="az-ante">Briska por el mundo</p><h1>Los azulejos de Briska</h1></div>
     </header>
     <p class="az-entrada">En el zoco, un mercader ha dejado sus azulejos amontonados y paga por recogerlos por parejas. No ha mencionado que la gata viene incluida.</p>

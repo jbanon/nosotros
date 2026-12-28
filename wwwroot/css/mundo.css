@@ -1095,3 +1095,41 @@ html:has(.mu-grecia) body {
   .mu-grecia .mu-sellos .sellado { color: #8fc0f2; border-color: #8fc0f2; }
 }
 @media (prefers-color-scheme: dark) { .mu-grecia .murdoku-pistas li::marker, .mu-grecia .murdoku-remate, .mu-grecia .mgrid td.x, .mu-grecia .adv-msg.mal { color: #8fc0f2; } }
+
+/* ================= Marruecos (decimotercera parada) =================
+   .mu-marruecos cambia la paleta: terracota de muralla, verde de teja, azul de Fez y azafrán sobre papel de cal,
+   con un fondo de estrellas de ocho puntas. Los sellos van en árabe, como en Arabia y Egipto ('PincelAr'). */
+html:has(.mu-marruecos) {
+  --mu-papel: #f8efe0; --mu-papel-2: #efe0c8; --mu-tarjeta: #fffaf0; --mu-tinta: #2a1f1a; --mu-suave: #6a5a50; --mu-linea: #e2cfb0;
+  --mu-rojo: #a8432a; --mu-rojo-osc: #7e2f1c; --mu-sobre-rojo: #fff6ec;
+  --mu-oro: #c4841d; --mu-oro-texto: #7a4e08; --mu-jade: #1f7a5a; --mu-jade-texto: #14573f; --mu-azul: #1f5f9e;
+  --mu-madera: #3a2418; --mu-sombra: 0 10px 26px rgba(70, 40, 20, .14);
+  --mu-cielo-1: #7fbfe6; --mu-cielo-2: #fbe3b8; --mu-niebla: #fff3dc; --mu-monte: #a88a86; --mu-sol: #f6b53c;
+  --mu-nieve: #fffaf0; --mu-muro: #dba878; --mu-muro-2: #c98a5c; --mu-cal: #f6ead6;
+}
+@media (prefers-color-scheme: dark) {
+  html:has(.mu-marruecos) {
+    --mu-papel: #17110e; --mu-papel-2: #201814; --mu-tarjeta: #2a201a; --mu-tinta: #f3e8d8; --mu-suave: #b8a898; --mu-linea: #45362c;
+    --mu-rojo: #e08a6a; --mu-rojo-osc: #a8502f; --mu-sobre-rojo: #1c0d07;
+    --mu-oro: #e0aa4a; --mu-oro-texto: #ecc272; --mu-jade: #2f8a68; --mu-jade-texto: #8fd4b4; --mu-azul: #4f86c4;
+    --mu-madera: #0e0a08; --mu-sombra: 0 10px 26px rgba(0, 0, 0, .5);
+    --mu-cielo-1: #141a3c; --mu-cielo-2: #8a4a3a; --mu-niebla: #5a4638; --mu-monte: #3a2c30; --mu-sol: #f0c890;
+    --mu-nieve: #eadfcd; --mu-muro: #8a5c40; --mu-muro-2: #6e452e; --mu-cal: #a89880;
+  }
+}
+html:has(.mu-marruecos) body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg fill='none' stroke='%23a8432a' stroke-opacity='.07' stroke-width='1.300'%3E%3Crect x='13' y='13' width='18' height='18'/%3E%3Crect x='13' y='13' width='18' height='18' transform='rotate(45 22 22)'/%3E%3C/g%3E%3C/svg%3E");
+}
+.mu-marruecos .mu-rotulo { top: 56px; left: 16px; right: auto; }
+.mu-marruecos .mu-rotulo .mu-hanzi { font-size: 2.9rem; line-height: 1; color: var(--mu-rojo-osc); text-shadow: 0 2px 0 var(--mu-nieve), 0 0 14px color-mix(in srgb, var(--mu-nieve) 80%, transparent); }
+@media (prefers-color-scheme: dark) { .mu-marruecos .mu-rotulo .mu-hanzi { color: var(--mu-nieve); text-shadow: 0 2px 0 #0e0a08, 0 0 14px rgba(14, 10, 8, .8); } }
+/* La greca: una fila de estrellas de ocho puntas, azul y verde, sobre cal */
+.mu-marruecos .mu-greca { background: #fffaf0
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='14'%3E%3Cg stroke='%233a2418' stroke-width='.7'%3E%3Cg fill='%231f5f9e'%3E%3Crect x='4' y='3' width='8' height='8'/%3E%3Crect x='4' y='3' width='8' height='8' transform='rotate(45 8 7)'/%3E%3C/g%3E%3Cg fill='%231f7a5a'%3E%3Crect x='20' y='3' width='8' height='8'/%3E%3Crect x='20' y='3' width='8' height='8' transform='rotate(45 24 7)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat-x 0 0 / 32px 14px; }
+.mu-laqlaq { width: 96px; height: 96px; margin-top: -6px; }
+.mu-ropa-m { transform-origin: 77px 228px; animation: mu-ropa 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .mu-ropa-m { animation: none; } }
+/* En el mapa: la tarjeta de Marruecos, terracota con verde teja */
+.mu-parada-marruecos { background: radial-gradient(130% 150% at 0% 0%, #c9623c 0%, #a8432a 48%, #14573f 100%); box-shadow: 0 10px 24px rgba(60, 30, 20, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-parada-marruecos .mu-parada-arte [lang="ar"].mu-hanzi { font-size: 1.3rem; }
+.mu-parada-arte .mu-zellige { position: absolute; left: 50%; top: 3px; width: 44px; height: 36px; translate: -50% 0; }

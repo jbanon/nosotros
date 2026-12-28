@@ -150,7 +150,7 @@
   async function acaba() {
     fase = 'final';
     const partida = st, n = st.puntos, todo = st.estado === 'ganada';
-    const cab = `<p class="az-sobre">${todo ? '¡Las tres mesas!' : 'Hasta aquí'}</p><h2><span data-cuenta>${n}</span> puntos</h2>${K.escena('marruecos', todo ? 'feliz' : 'dormida', K.uno(todo ? ['El mercader le ofrece cuarenta camellos por ti. Briska se lo está pensando.', 'Ni un azulejo suelto. La gata está indignada.'] : ['Briska se ha dormido encima de los que quedaban.', 'La gata dice que así está mejor la mesa.']))}<p>${st.parejas} parejas · ${st.superados} de ${M.TABLEROS.length} tableros</p>`;
+    const cab = `<p class="az-sobre">${todo ? '¡Las tres mesas!' : 'Hasta aquí'}</p><h2><span data-cuenta>${n}</span> puntos</h2>${K.escena('marruecos', todo ? 'feliz' : 'dormida', K.uno(todo ? ['El mercader quiere contratarte. Briska pregunta si pagan en croquetas.', 'Ni un azulejo suelto. La gata está indignada.'] : ['Briska se ha dormido encima de los que quedaban.', 'La gata dice que así está mejor la mesa.']))}<p>${st.parejas} parejas · ${st.superados} de ${M.TABLEROS.length} tableros</p>`;
     const pie = boton('otra', 'Otra partida') + boton('sal', 'Salir', true);
     guia.quita(); K.callaGlobo(marco); muestra(cab + '<p>Apuntando…</p>' + pie); K.cuenta(cartel.querySelector('[data-cuenta]'), n);
     if (todo) K.confeti(marco, 60, ['#1f5f9e', '#1f7a5a', '#c4841d', '#b3362a']);
@@ -162,8 +162,10 @@
     if (todo && !superado) lineas.push('Reto de los azulejos, <b>superado</b>.'); else if (!superado && !todo) lineas.push('El reto es recoger las tres mesas.');
     const fiesta = r.record || (todo && !superado);
     superado = superado || todo; mejor = Math.max(mejor, n);
-    muestra(cab + `<p>${lineas.join(' ')}</p>` + pie);
-    if (fiesta) K.confeti(marco, 40);
+    const premio = (r.briskas || []).map(b => `<p class="az-premio">${b.img ? `<img src="${b.img}" alt="">` : ''}<b>¡${b.nombre}!</b><br>${b.frase}</p>`).join('');
+    if (premio) lineas.push('Prueba del maestro, <b>superada</b>.');
+    muestra(cab + premio + `<p>${lineas.join(' ')}</p>` + pie);
+    if (fiesta || premio) K.confeti(marco, 40);
     if (r.dado) setTimeout(() => window.dadoBriska?.(r.dado), 1200);
   }
 

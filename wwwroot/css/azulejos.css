@@ -65,3 +65,7 @@
 @keyframes az-sube { to { transform: translate(-50%, -34px); opacity: 0; } }
 @media (prefers-color-scheme: dark) { .az-ficha { background: #e9ddc2; } .az-ficha.presa { background: #a89d86; } .az-ficha.marcada { background: #fff3a8; } }
 @media (prefers-reduced-motion: reduce) { .az-ficha, .az-gata svg { animation: none; } }
+
+/* La Briska que da la prueba de Marruecos, en el cartel final */
+.az-premio { margin: 8px 0; font-size: .92rem; line-height: 1.3; }
+.az-premio img { width: 72px; height: auto; display: block; margin: 0 auto 4px; }

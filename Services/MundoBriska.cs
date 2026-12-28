@@ -380,7 +380,28 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
-    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia];
+    /// <summary>La decimotercera parada. Solo existe para los demás a partir de <c>Abre</c>. El juego (los azulejos) lo hace Sonnet.</summary>
+    public static readonly Pais Marruecos = new("marruecos", "Marruecos", "المغرب", "ar", "/Mundo/Marruecos")
+    {
+        Parada = "Decimotercera parada", Icono = "mu-zellige", Maestro = "El maestro Laqlaq", Lon = -5.0, Lat = 34.0, Episodio = 13, RotuloAbajo = true,   // Fez
+        Abre = new DateTime(2027, 3, 18, 16, 0, 0),
+        Resumen = "El maestro Laqlaq, una cigüeña de Fez que lo ve todo desde su azotea; cinco pruebas, seis Briskas y nueve mil callejones para perderse.",
+        Emoji = "🫖", SalaTexto = "Seis disfraces más. La del té lo sirve desde tan alto que todavía no ha llegado al vaso.", BriskaSello = "ciguena",
+        Pruebas =
+        [
+            new("arcade", "لعب", "laʿib · juego", "La prueba de la vista", "Un mercader ha dejado sus azulejos amontonados y hay que recogerlos por parejas. Encima duerme una gata.", "/Juegos/Azulejos?de=mundo", "Vista", "azulejera"),
+            new("puzzles", "صورة", "ṣūra · imagen", "La prueba de la paciencia", "Tres fotos en trozos, en un país donde hasta los suelos se hacen a trocitos.", "/Mundo/Marruecos/Puzzles", "Paciencia", "tintorera") { Pronto = true },
+            new("murdokus", "لغز", "lughz · enigma", "La prueba del olfato", "En la medina ha pasado algo, y allí todo huele a todo. Esta vez la nariz no basta.", "/Mundo/Marruecos/Murdokus", "Olfato", "hierbabuena") { Pronto = true },
+            new("cuentos", "حكاية", "ḥikāya · cuento", "La prueba del oído", "Los cuentos que se cuentan en la plaza cuando cae la tarde, con la gente en corro.", "/Mundo/Marruecos/Cuentos", "Oído", "cuentista") { Pronto = true },
+            new("historia", "ذاكرة", "dhākira · memoria", "La prueba de la memoria", "Un chico que salió de casa y tardó treinta años en volver, y una escuela que lleva más de mil abierta.", "/Mundo/Marruecos/Historia", "Memoria", "viajera") { Pronto = true },
+        ],
+        Extras =
+        [
+            new("tour", "سفر", "safar · viaje", "Un paseo por Marruecos", "De la ciudad azul del norte a las dunas del sur, con el maestro por arriba.", "/Mundo/Marruecos/Tour") { Pronto = true },
+        ],
+    };
+
+    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia, Marruecos];
     /// <summary>
     /// Las que se enseñan en el mapa y en el pasaporte: las que ya puede abrir y, cerrada, solo la siguiente («próximamente»).
     /// De las de más allá no se dice ni el nombre: el destino es sorpresa.
@@ -415,6 +436,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(Francia.Llegada, "francia/llegada.md", "diario", "De cómo llegamos a París dentro de una cesta", "Diario de Bripulgosa · Francia, día 1", "journal", "Leído", "/Mundo/Francia", "francia"),
         new(Italia.Llegada, "italia/llegada.md", "diario", "De cómo llegamos a Roma sin frenar", "Diario de Bripulgosa · Italia, día 1", "diario", "Leído", "/Mundo/Italia", "italia"),
         new(Grecia.Llegada, "grecia/llegada.md", "diario", "De cómo llegamos a Grecia en un barco de noche", "Diario de Bripulgosa · Grecia, día 1", "ΤΕΤΡΑΔΙΟ", "Leído", "/Mundo/Grecia", "grecia"),
+        new(Marruecos.Llegada, "marruecos/llegada.md", "diario", "De cómo llegamos a Marruecos y nos perdimos enseguida", "Diario de Bripulgosa · Marruecos, día 1", "رحلة", "Leído", "/Mundo/Marruecos", "marruecos"),
         new(Grecia.Despedida, "grecia/sello.md", "diario", "De cómo nos sellaron despacio", "Diario de Bripulgosa · Grecia, último día", "ΕΛΛΑΔΑ", "Sellado", "/Mundo", "grecia"),
         new(Italia.Despedida, "italia/sello.md", "diario", "De cómo nos sellaron con tomate", "Diario de Bripulgosa · Italia, último día", "Italia", "Sellado", "/Mundo", "italia"),
         new(Francia.Despedida, "francia/sello.md", "diario", "De cómo nos sellaron con una trufa", "Diario de Bripulgosa · Francia, último día", "France", "Sellado", "/Mundo", "francia"),

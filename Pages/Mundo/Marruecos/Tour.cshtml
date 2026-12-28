@@ -1,0 +1,36 @@
+@page
+@model Love.Pages.Mundo.Marruecos.TourModel
+@{
+    ViewData["Title"] = "Un paseo por Marruecos";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosMarruecos" />
+<div class="mu mu-china mu-marruecos tr">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Marruecos" aria-label="Volver a Marruecos">‹</a>
+        <span class="mu-sello" lang="ar" title="safar · viaje">سفر</span>
+        <div>
+            <p class="cq-ante">Marruecos · De norte a sur</p>
+            <h1>Un paseo por Marruecos</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-laqlaq" aria-hidden="true"><use href="#mu-laqlaq" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">El maestro Laqlaq <span>guía por arriba · él vuela y los demás van andando</span></p>
+            <p>«Antes de las pruebas, el país. Son @Model.Laminas.Count paradas, de norte a sur. Yo voy por arriba. Os espero en cada una.»</p>
+            <p class="mu-acota">Unos cinco minutos. Briska ha preguntado si ella también puede ir por arriba. El maestro la ha mirado de arriba abajo, que es como él lo mira todo.</p>
+        </div>
+    </section>
+
+    <partial name="_TourLaminas" model="Model" />
+
+    <footer class="tr-fin">
+        <p>«Y ya está. Marruecos entero. Por arriba se tarda menos, pero se ve lo mismo.»</p>
+        <a class="mu-boton" href="/Mundo/Marruecos">Volver a Marruecos</a>
+    </footer>
+</div>
