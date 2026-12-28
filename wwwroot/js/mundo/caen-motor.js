@@ -36,7 +36,7 @@
   /** Segundos que tarda en bajar una fila sola. */
   const caida = nivel => Math.max(.12, .9 * Math.pow(.86, nivel - 1));
   /** Segundos que aguanta la estufa llena sin leña. */
-  const aguante = nivel => Math.max(22, 40 - (nivel - 1) * 3);
+  const aguante = nivel => Math.max(17, 30 - (nivel - 1) * 2.5);
 
   function entra(st) {
     const k = st.siguiente; st.siguiente = saca(st);

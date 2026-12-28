@@ -1,0 +1,54 @@
+@page
+@model Love.Pages.Juegos.DrakkarModel
+@{
+    ViewData["Title"] = "El drakkar de Briska";
+    var f = Model.Ficha;
+    const int Prueba = Love.Services.DrakkarNoruega.OlaPrueba;
+}
+@section Head {
+    <link rel="stylesheet" href="/css/drakkar.css" asp-append-version="true" />
+}
+<div class="dr" id="dr" data-mejor="@f.O" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
+    <header class="dr-cab">
+        <a class="dr-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div><p class="dr-ante">Briska por el mundo</p><h1>El drakkar de Briska</h1></div>
+    </header>
+    <p class="dr-entrada">Bajo la aurora, el fiordo está lleno de témpanos y algo largo se mueve debajo. Briska lleva un barco con cabeza de dragón, dos hachas que siempre vuelven y muchísimo interés por el bacalao.</p>
+    <ul class="dr-cifras">
+        <li><b>@f.O</b><span>tu mar más lejano</span></li>
+        <li><b>@f.P</b><span>puntos de récord</span></li>
+        <li><b>@f.B</b><span>barriles rescatados</span></li>
+    </ul>
+    <button type="button" class="dr-boton" id="dr-jugar">@(f.N == 0 ? "Zarpar" : "Otra travesía")</button>
+    <p class="dr-liston">@(f.O >= Prueba ? "Reto superado. Ahora, a por el récord de la casa." : $"El reto: llegar al mar {Prueba} de una travesía.")</p>
+    <h2>Cómo se juega</h2>
+    <ul class="dr-reglas">
+        <li><b>Arrastra</b> el dedo por el mar: el barco apunta hacia donde tires, y si tiras lejos, rema.</li>
+        <li>El botón del <b>hacha</b> la lanza. Vuelve sola: hay dos, y mientras vuelan no hay más.</li>
+        <li>Si un mismo lanzamiento da a varias cosas, <b>cada golpe vale más</b>.</li>
+        <li>Los témpanos grandes piden dos golpes. A veces sueltan un <b>barril de bacalao</b>: pasa por encima. Cada cinco, una vida.</li>
+        <li>La <b>serpiente</b> te persigue. Solo se le puede dar (y solo muerde) cuando asoma.</li>
+    </ul>
+    <p class="dr-nota">En el ordenador: flechas para girar y remar, espacio para el hacha y P para la pausa.</p>
+</div>
+
+<div class="dr-pantalla" id="dr-pantalla" hidden>
+    <div class="dr-hud">
+        <button type="button" class="dr-mini" id="dr-salir" aria-label="Salir">✕</button>
+        <div class="dr-num"><b id="dr-puntos">0</b><span>puntos</span></div>
+        <div class="dr-num"><b id="dr-ola">1</b><span>mar</span></div>
+        <div class="dr-num"><b id="dr-vidas">3</b><span>vidas</span></div>
+        <button type="button" class="dr-mini" id="dr-pausa" aria-label="Pausa">❚❚</button>
+        <button type="button" class="dr-mini" id="dr-mudo" aria-label="Sonido">♪</button>
+    </div>
+    <div class="dr-marco" id="dr-marco">
+        <canvas id="dr-canvas"></canvas>
+        <div class="dr-cartel" id="dr-cartel" hidden></div>
+    </div>
+    <button type="button" class="dr-hacha" id="dr-hacha">🪓 ¡Hacha!</button>
+</div>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script src="/js/mundo/drakkar-motor.js" asp-append-version="true"></script>
+    <script src="/js/mundo/drakkar.js" asp-append-version="true"></script>
+}
