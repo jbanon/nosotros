@@ -131,14 +131,11 @@
     for (let i = 0; i < st.n; i++) if (st.marca[i] && !st.trampa[i]) return { quita: i };
     // los banderines buenos cuentan como sabidos; lo deducido que ya tiene banderín no es noticia
     const s = { ...st, sabida: st.marca };
-    for (let vuelta = 0; vuelta < st.n; vuelta++) {
-      const d = deduce(s);
-      const libre = d.libres.find(j => !st.marca[j]);
-      if (libre !== undefined) return { abre: libre };
-      const t = d.trampas.find(j => !st.marca[j]);
-      return t !== undefined ? { marca: t } : null;
-    }
-    return null;
+    const d = deduce(s);
+    const libre = d.libres.find(j => !st.marca[j]);
+    if (libre !== undefined) return { abre: libre };
+    const t = d.trampas.find(j => !st.marca[j]);
+    return t !== undefined ? { marca: t } : null;
   }
 
   const api = { NIVELES, vecinas, crear, abre, marca, levanta, pista, deduce, resoluble, ganada, marcas };

@@ -1,0 +1,61 @@
+@page
+@model Love.Pages.Juegos.LeneraModel
+@{
+    ViewData["Title"] = "La leñera de Briska";
+    var f = Model.Ficha;
+    const int Prueba = Love.Services.LeneraRusia.FilasPrueba;
+}
+@section Head {
+    <link rel="stylesheet" href="/css/lenera.css" asp-append-version="true" />
+}
+<div class="le" id="le" data-mejor="@f.F" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
+    <header class="le-cab">
+        <a class="le-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div><p class="le-ante">Briska por el mundo</p><h1>La leñera de Briska</h1></div>
+    </header>
+    <p class="le-entrada">Fuera nieva, la estufa tiene hambre y los tarugos caen del altillo de cuatro en cuatro. Colócalos: cada fila entera va a la estufa. Si la pila llega al techo, Briska se queda sin sitio.</p>
+    <ul class="le-cifras">
+        <li><b>@f.F</b><span>filas en tu mejor partida</span></li>
+        <li><b>@f.P</b><span>puntos de récord</span></li>
+        <li><b>@f.T</b><span>filas quemadas en total</span></li>
+    </ul>
+    <button type="button" class="le-boton" id="le-jugar">@(f.N == 0 ? "Jugar" : "Otra partida")</button>
+    <p class="le-liston">@(f.F >= Prueba ? "Reto superado. Ahora, a por el récord de la casa." : $"El reto: quemar {Prueba} filas en una partida.")</p>
+    <h2>Cómo se juega</h2>
+    <ul class="le-reglas">
+        <li><b>Un toque</b> en la leñera gira el tarugo.</li>
+        <li><b>Arrastra</b> de lado para moverlo y despacio hacia abajo para bajarlo.</li>
+        <li><b>Un latigazo hacia abajo</b> lo suelta hasta el fondo.</li>
+        <li>También están los botones de abajo.</li>
+        <li>Cuatro filas de golpe valen mucho más que una. Cada diez filas, caen más deprisa.</li>
+    </ul>
+    <p class="le-nota">En el ordenador: flechas, espacio para soltar y P para la pausa.</p>
+</div>
+
+<div class="le-pantalla" id="le-pantalla" hidden>
+    <div class="le-hud">
+        <button type="button" class="le-mini" id="le-salir" aria-label="Salir">✕</button>
+        <div class="le-num"><b id="le-puntos">0</b><span>puntos</span></div>
+        <div class="le-num"><b id="le-filas">0</b><span>filas</span></div>
+        <div class="le-num"><b id="le-nivel">1</b><span>nivel</span></div>
+        <div class="le-num"><canvas id="le-sigue" width="80" height="44" aria-label="El tarugo que viene"></canvas><span>después</span></div>
+        <button type="button" class="le-mini" id="le-pausa" aria-label="Pausa">❚❚</button>
+        <button type="button" class="le-mini" id="le-mudo" aria-label="Sonido">♪</button>
+    </div>
+    <div class="le-marco" id="le-marco">
+        <canvas id="le-canvas"></canvas>
+        <div class="le-cartel" id="le-cartel" hidden></div>
+    </div>
+    <div class="le-mandos">
+        <button type="button" data-m="izq" aria-label="Izquierda">◀</button>
+        <button type="button" data-m="gira" aria-label="Girar">↻</button>
+        <button type="button" data-m="baja" aria-label="Bajar">▼</button>
+        <button type="button" data-m="suelta" aria-label="Soltar hasta el fondo">⤓</button>
+        <button type="button" data-m="der" aria-label="Derecha">▶</button>
+    </div>
+</div>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script src="/js/mundo/caen-motor.js" asp-append-version="true"></script>
+    <script src="/js/mundo/caen.js" asp-append-version="true"></script>
+}

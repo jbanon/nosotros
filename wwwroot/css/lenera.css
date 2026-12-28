@@ -1,0 +1,44 @@
+/* «La leñera de Briska» (parada Rusia): la isba de noche, con la estufa y la nieve. */
+.le { max-width: 520px; margin: 0 auto; padding-top: 8px; }
+.le-cab { display: flex; align-items: center; gap: 12px; }
+.le-cab > div { min-width: 0; }
+.le-volver { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #8a1f17; color: #fff; font: 800 1.4rem/1 'Nunito', system-ui, sans-serif; text-decoration: none; }
+.le-ante { margin: 0; font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #9a3a12; }
+.le h1 { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2rem; font-weight: 600; line-height: 1.05; }
+.le h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.4rem; margin: 22px 0 6px; }
+.le-entrada { line-height: 1.45; }
+.le-cifras { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0; margin: 14px 0; }
+.le-cifras li { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 10px 4px; border-radius: 14px; background: rgba(176, 57, 43, .14); border: 1px solid rgba(176, 57, 43, .35); }
+.le-cifras b { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.le-cifras span { font-size: .7rem; line-height: 1.2; opacity: .8; }
+.le-boton { width: 100%; min-height: 48px; border: none; border-radius: 26px; background: linear-gradient(#b0392b, #8a1f17); color: #fff; font: 800 1.05rem 'Nunito', system-ui, sans-serif; cursor: pointer; }
+.le-liston, .le-nota { text-align: center; font-size: .84rem; opacity: .8; }
+.le-reglas { padding-left: 18px; line-height: 1.45; }
+@media (prefers-color-scheme: dark) { .le-ante { color: #f0b15e; } }
+
+.le-pantalla { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; gap: 6px; padding: calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom)); background: linear-gradient(#1f3350, #0e1a2c); color: #fdf0d8;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+.le-pantalla[hidden], .le-cartel[hidden] { display: none; }
+.le-hud { flex: none; display: flex; align-items: center; gap: 6px; width: 100%; max-width: 460px; margin: 0 auto; }
+.le-num { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; line-height: 1.05; }
+.le-num b { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.le-num span { font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.le-mini { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(253, 240, 216, .4); background: transparent; color: inherit; font-weight: 800; cursor: pointer; }
+.le-mini svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.le-mini .tacha, .le-mini.callado .ondas { display: none; } .le-mini.callado .tacha { display: inline; }
+.le-marco { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.le-marco canvas { display: block; border-radius: 14px; box-shadow: 0 0 0 2px #e2a020, 0 10px 30px rgba(0, 0, 0, .5); touch-action: none; }
+.le-cartel { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(92%, 330px); max-height: 100%; overflow-y: auto; box-sizing: border-box; touch-action: pan-y; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px; text-align: center; border-radius: 18px; background: #fdf3df; color: #2a1a10; box-shadow: 0 0 0 2px #9a3a12, 0 18px 40px rgba(0, 0, 0, .5); }
+.le-cartel p { margin: 0; font-size: .9rem; line-height: 1.35; }
+.le-cartel h2 { margin: 0; font: 600 1.9rem/1.05 'Cormorant Garamond', Georgia, serif; }
+.le-sobre { font-size: .68rem !important; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #9a4a10; }
+.le-cartel .le-boton { flex: none; }
+.le-otro { flex: none; background: none; border: none; padding: 4px; color: #8a1f17; font: 800 .9rem 'Nunito', system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
+
+.le-num canvas { width: 40px; height: 22px; }
+.le-mini.callado { opacity: .4; text-decoration: line-through; }
+.le-marco { touch-action: none; }
+.le-mandos { flex: none; display: flex; gap: 6px; width: 100%; max-width: 460px; margin: 0 auto; }
+.le-mandos button { flex: 1; min-width: 0; height: 52px; border-radius: 14px; border: 1px solid rgba(253, 240, 216, .35); background: rgba(253, 240, 216, .1); color: inherit; font-size: 1.3rem; touch-action: none; cursor: pointer; }
+.le-mandos button:active { background: rgba(253, 240, 216, .3); }
+html.le-jugando { overflow: hidden; }
