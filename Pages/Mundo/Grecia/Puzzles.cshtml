@@ -46,7 +46,7 @@
             var h = Model.Progreso.GetValueOrDefault(p.Id);
             <li>
                 <button type="button" class="pc-carta @(h != null ? "hecho" : "") @(h?.N >= Love.Services.PuzzlesMundo.Maestro ? "maestro" : "")" data-puzzle="@p.Id">
-                    <span class="pc-foto"><img src="@p.Mini" alt="" width="480" height="@(480 * p.H / p.W)" loading="lazy" />@if (h != null) { <span class="mu-sello peq" lang="el" aria-hidden="true">immagine</span> }</span>
+                    <span class="pc-foto"><img src="@p.Mini" alt="" width="480" height="@(480 * p.H / p.W)" loading="lazy" />@if (h != null) { <span class="mu-sello peq" lang="el" aria-hidden="true">ΕΙΚΟΝΑ</span> }</span>
                     <b>@p.Titulo</b>
                     <small>@p.Lugar</small>
                     @if (h != null) { <span class="pc-estado">@h.N piezas · @Tiempo(h.S)</span> } else { <span class="pc-estado ir">Tocar para montarlo</span> }

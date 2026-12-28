@@ -55,7 +55,7 @@
                         <b>@f.Caso.Titulo</b>
                         <span>@(f.Hecho ? "Caso resuelto. Se puede volver a leer." : f.Abierto ? $"Con {Lista(f.Caso.Protagonistas)}" : "Antes, el caso anterior")</span>
                     </span>
-                    @if (f.Hecho) { <span class="mu-sello peq" lang="el" aria-hidden="true">indizio</span> }
+                    @if (f.Hecho) { <span class="mu-sello peq" lang="el" aria-hidden="true">ΙΧΝΟΣ</span> }
                     else if (!f.Abierto) { <svg class="mkc-candado" aria-hidden="true"><use href="#mu-candado" /></svg> }
                     else { <span class="mkc-ir" aria-hidden="true">›</span> }
                 </li>
