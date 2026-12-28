@@ -34,10 +34,11 @@ function objetivo(e, B) {
   for (const k of [0, 1]) for (const f of [0, 1]) {
     const n = e.tolva[f][k]; if (!n) continue;
     const hueco = f ? 9 : AJ.cap - e.tolva[1][k] - cayendo(e, k); if (hueco <= 0) continue;
-    const r = ruta(e, k ? 5 : 0, AJ.planta[f], B); if (!r) continue;
+    // la tolva de abajo se abre desde su planta o desde el apeadero: la que pille antes
+    const s = [[k ? 5 : 0, AJ.planta[f]], ...(f ? [[k ? 4 : 1, 4]] : [])].map(([x, h]) => ({ x, h, r: ruta(e, x, h, B) })).filter(q => q.r).sort((a, b) => a.r.tics - b.r.tics)[0]; if (!s) continue; const r = s.r;
     const arriba = e.tolva[0][k] + e.rampa[k].length; let urg = 0;
     if (arriba >= AJ.cap) urg = f === 0 || e.tolva[1][k] >= AJ.cap ? 30 : 0;
-    c.push({ k, f, r, v: urg + Math.min(n, hueco) * 3 + f - r.tics });
+    c.push({ k, f, r, x: s.x, h: s.h, v: urg + Math.min(n, hueco) * 3 + f - r.tics });
   }
   return c.sort((a, b) => b.v - a.v)[0];
 }
@@ -47,7 +48,7 @@ function partida(semilla, ms, despiste, modo, maxMin = 20) {
     const mt = M.msTic(e); cred = Math.min(2, cred + mt / ms); if (ido > 0) ido -= mt; else if (rnd() < despiste * mt / 1000) ido = 900;
     let B = ido > 0 ? 0 : Math.floor(cred); const o = B > 0 ? objetivo(e, B) : null;
     if (o) for (const d of o.r.primeros) { if (B < 1) break; M.mover(e, d); B--; cred--; }
-    while (o && B > 0 && e.r.x === (o.k ? 5 : 0) && e.r.h === AJ.planta[o.f] && e.tolva[o.f][o.k] && (o.f || e.tolva[1][o.k] + cayendo(e, o.k) < AJ.cap)) { M.soltar(e); B--; cred--; }
+    while (o && B > 0 && e.r.x === o.x && e.r.h === o.h && e.tolva[o.f][o.k] && (o.f || e.tolva[1][o.k] + cayendo(e, o.k) < AJ.cap)) { M.soltar(e); B--; cred--; }
     // sin plan y dentro de una cabina: se baja en el primer sitio que haya
     if (B > 0 && !o && M.enAscensor(e.r) >= 0) { const h = M.alturaR(e), d = e.r.x === 2 ? [1, 'izq'] : [4, 'der']; if (M.haySitio(d[0], h)) { M.mover(e, d[1]); cred--; } }
     M.tic(e); t += mt; for (const v of e.ev) if (v.startsWith('fallo')) fallos.push([v.slice(6), t / 60000, e.puntos]);

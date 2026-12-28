@@ -19,6 +19,10 @@ va('apeaderos de abajo: se baja, se espera y se vuelve por el que sube', () => {
   const e = fijo(nuevo({ x: 1, h: 3 }), IMPAR); M.mover(e, 'der'); viaja(e, 2); A.deepEqual(sitio(e), [2, 4]); A.equal(M.mover(e, 'izq'), 'sale'); A.deepEqual(sitio(e), [1, 4]); A.equal(M.mover(e, 'izq'), 'bloq'); viaja(e, 12); A.equal(e.vidas, 3);
   M.mover(e, 'der'); M.mover(e, 'der'); A.deepEqual(sitio(e), [3, 4]); A.equal(M.mover(e, 'der'), 'sale'); A.deepEqual(sitio(e), [4, 4]); M.mover(e, 'izq'); viaja(e, 2); A.equal(M.mover(e, 'der'), 'sale'); A.deepEqual(sitio(e), [4, 3]);
 });
+va('la palanca de los apeaderos de abajo abre la tolva de abajo de su lado, a 2 puntos', () => {
+  for (const [x, k] of [[1, 0], [4, 1]]) { const e = nuevo({ x, h: 4 }); e.tolva = [[2, 2], [1, 1]]; A.equal(M.soltar(e), 'suelta'); A.equal(e.puntos, 2); A.equal(e.tolva[1][k], 0); A.equal(e.tolva[1][1 - k], 1); A.deepEqual(e.tolva[0], [2, 2]); M.tic(e); A.equal(e.cubos[k], 1); A.equal(M.soltar(e), 'vacio'); }
+  for (const [x, h] of [[1, 2], [1, 3], [4, 2], [4, 3], [4, 1]]) A.equal(M.soltar(nuevo({ x, h })), 'bloq');
+});
 va('apeadero de arriba, a la derecha; a la izquierda no hay', () => { const e = fijo(nuevo({ x: 4, h: 2 }), PAR); M.mover(e, 'izq'); viaja(e, 2); A.deepEqual(sitio(e), [3, 1]); A.equal(M.mover(e, 'der'), 'sale'); M.mover(e, 'izq'); M.mover(e, 'izq'); A.deepEqual(sitio(e), [2, 1]); A.equal(M.mover(e, 'izq'), 'bloq'); });
 va('hasta el fondo, calambre; hasta el techo, aplastada', () => {
   let e = fijo(nuevo({ x: 1, h: 3 }), IMPAR); M.mover(e, 'der'); viaja(e, 3); A.equal(e.vidas, 3); viaja(e, 1); A.equal(e.fallo.tipo, 'calambre');

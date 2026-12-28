@@ -1,7 +1,7 @@
 // Cacas al cubo: arcade de pantalla única al estilo de las maquinitas LCD de los 80 (Javier, 2026-12-27). Dibujos, casa y nombres propios.
 // Briska, en la azotea, hace caca hacia dos RAMPAS, una por lado, que la llevan a la TOLVA de arriba; con la palanca cae a la de abajo, y de
 // esa al CAMIÓN. Cada tolva aguanta 3: con la 4.ª se desborda (fallo). En medio, dos ASCENSORES pegados que no paran: el izquierdo baja y el
-// derecho sube. Por abajo hay dos APEADEROS (y uno arriba a la derecha) donde bajarse a esperar. Entrar al hueco sin cabina es caerse; seguir
+// derecho sube. Por abajo hay dos APEADEROS, con otra palanca para la tolva de abajo, y uno arriba a la derecha, solo para esperar. Entrar al hueco sin cabina es caerse; seguir
 // en el que baja hasta el fondo, un calambrazo; seguir en el que sube hasta el techo, aplastarse. 3 fallos y se acaba.
 // Todo va «a golpe de tic» (en los pares, los ascensores; en los impares, las rampas) y Raquel, al instante, una casilla por toque.
 // El motor es puro (window.cacasMotor) y lo usa también el simulador (tools/cacas); la interfaz solo si hay #ccb-canvas.
@@ -24,7 +24,7 @@
     inicio: { x: 1, h: 3 },
   };
   // Casillas: x 0 palanca izquierda · 1 pasillo izquierdo · 2 ascensor que baja · 3 ascensor que sube · 4 pasillo derecho · 5 palanca derecha.
-  // Alturas: 2 y 3, las plantas; 4, los apeaderos de abajo (x 1 y 4); 1, el de arriba a la derecha (x 4)
+  // Alturas: 2 y 3, las plantas; 4, los apeaderos de abajo, también con palanca (x 1 y 4); 1, el de arriba a la derecha (x 4)
   const SITIOS = [[0, 2], [1, 2], [4, 2], [5, 2], [0, 3], [1, 3], [4, 3], [5, 3], [1, 4], [4, 4], [4, 1]];
   const haySitio = (x, h) => SITIOS.some(s => s[0] === x && s[1] === h);
 
@@ -60,8 +60,9 @@
   const enAscensor = r => r.x === 2 ? 0 : r.x === 3 ? 1 : -1;
   /** Altura a la que está Raquel (la de su cabina o la de su sitio). */
   const alturaR = e => { const l = enAscensor(e.r); return l < 0 ? e.r.h : altura(l, e.asc[l][e.r.cab]); };
-  /** Tolva cuya palanca tiene a mano: { f, k }, o null. */
-  const palanca = r => (r.x === 0 || r.x === 5) ? { f: AJ.planta.indexOf(r.h), k: r.x ? 1 : 0 } : null;
+  const enApeadero = (x, h) => h === 4 && (x === 1 || x === 4);
+  /** Tolva cuya palanca tiene a mano: { f, k, ap: desde el apeadero }, o null. La de los apeaderos abre, por un cable, la tolva de abajo. */
+  const palanca = r => r.x === 0 || r.x === 5 ? { f: AJ.planta.indexOf(r.h), k: r.x ? 1 : 0, ap: false } : enApeadero(r.x, r.h) ? { f: 1, k: r.x === 4 ? 1 : 0, ap: true } : null;
 
   function suma(e, p) {
     const antes = Math.floor(e.puntos / AJ.premio); e.puntos += e.doble ? p * 2 : p;
@@ -260,15 +261,17 @@
     const x = xT(k), y = base(f), h = altoT(), w = 21; c.save(); c.globalAlpha = .94;
     trazo(c, [[x - w - 5, y - h - 5], [x - w, y - h + 3], [x - w, y - 13], [x - 8, y - 2]], 4.5); trazo(c, [[x + w + 5, y - h - 5], [x + w, y - h + 3], [x + w, y - 13], [x + 8, y - 2]], 4.5); c.restore();
   }
-  function palancaDib(c, f, k, abajo, a = .94) {
-    const x = xT(k) - lado(k) * 23, y = base(f) - altoT() * .42, d = -lado(k); c.save(); c.globalAlpha = a; trazo(c, [[x, y], [x + d * 13, y + (abajo ? 9 : -11)]], 3.6); c.fillStyle = TINTA; c.beginPath(); c.arc(x + d * 14, y + (abajo ? 10 : -12), 4.4, 0, 7); c.fill(); c.restore();
+  const ejeAp = k => [X[k ? 4 : 1] + lado(k) * 35, Y(4) - 12 - altoT() * .42];   // eje de la palanca del apeadero: a la misma distancia de Raquel que las otras
+  function palancaDib(c, f, k, abajo, a = .94, ap = false) {
+    const [x, y] = ap ? ejeAp(k) : [xT(k) - lado(k) * 23, base(f) - altoT() * .42], d = -lado(k); c.save(); c.globalAlpha = a; trazo(c, [[x, y], [x + d * 13, y + (abajo ? 9 : -11)]], 3.6); c.fillStyle = TINTA; c.beginPath(); c.arc(x + d * 14, y + (abajo ? 10 : -12), 4.4, 0, 7); c.fill(); c.restore();
   }
   function compuerta(c, f, k, abierta, a = .94) { const x = xT(k), y = base(f), d = -lado(k); c.save(); c.globalAlpha = a; trazo(c, abierta ? [[x + d * 8, y], [x + d * 12, y + 11]] : [[x - 6, y + 1], [x + 6, y + 1]], 3.6); c.restore(); }
   // Dónde y cómo se ve a Raquel en cada casilla: como en las maquinitas, cada sitio tiene su dibujo fijo
   function dondeR(x, h, tira) {
     const s = alta() / 100, y = Y(h); if (x === 0 || x === 5) return [tira ? 'r-baja' : 'r-sube', X[x], y - 4, s, { esp: x === 0 }];
+    if (enApeadero(x, h)) return [tira ? 'r-baja' : 'r-sube', X[x], y - 4, s, { esp: x === 1 }];
     if (x === 2 || x === 3) return ['r-viaja', X[x], y - 4, s, { esp: x === 2 }];
-    return [h === 2 || h === 3 ? 'r-anda' : 'r-espera', X[x], y - 4, s, { esp: h === 2 || h === 3 ? x === 4 : x === 1 }];
+    return [h === 2 || h === 3 ? 'r-anda' : 'r-espera', X[x], y - 4, s, { esp: h !== 1 && x === 4 }];
   }
   function pintaFondo() {
     fondo = document.createElement('canvas'); fondo.width = cv.width; fondo.height = cv.height; const c = fondo.getContext('2d'); c.scale(dpr * esc, dpr * esc);
@@ -283,8 +286,8 @@
     caja2(156, TEJADO + 6, 88, S - TEJADO - 6, '#b8bfab'); trazo(c, [[200, TEJADO + 6], [200, S]], 1.5, li); for (const [x, d] of [[178.5, 1], [221.5, -1]]) { trazo(c, [[x, TEJADO + 6], [x, S]], 1.2, li); c.fillStyle = 'rgba(236,238,220,.75)'; for (const h of [.55, 1.55, 2.55, 3.55]) { const y = Y(h); c.beginPath(); c.moveTo(x - 9, y - d * 5); c.lineTo(x + 9, y - d * 5); c.lineTo(x, y + d * 7); c.fill(); } }
     caja2(156, S - 9, 88, 9, '#d8b65c'); for (let x = 156; x < 244; x += 16) { c.fillStyle = '#8d8a70'; c.beginPath(); c.moveTo(x, S); c.lineTo(x + 8, S); c.lineTo(x + 14, S - 9); c.lineTo(x + 6, S - 9); c.fill(); }
     caja2(0, S, 400, 12, '#a3a58c'); caja2(67, TEJADO - 1, 266, 7, '#a9785c');
-    // escaleras de mano y barra de los apeaderos (impresas)
-    for (const x of [108, 292]) { trazo(c, [[x - 6, Y(3) + 6], [x - 6, S]], 2, '#94967c'); trazo(c, [[x + 6, Y(3) + 6], [x + 6, S]], 2, '#94967c'); for (let y = Y(3) + 14; y < S; y += 11) trazo(c, [[x - 6, y], [x + 6, y]], 1.6, '#94967c'); }
+    // escaleras de mano (hasta el techo de los camiones) y rótulo de los apeaderos (impresas)
+    for (const x of [82, 318]) { trazo(c, [[x - 6, Y(3) + 6], [x - 6, S - 54]], 2, '#94967c'); trazo(c, [[x + 6, Y(3) + 6], [x + 6, S - 54]], 2, '#94967c'); for (let y = Y(3) + 14; y < S - 54; y += 11) trazo(c, [[x - 6, y], [x + 6, y]], 1.6, '#94967c'); }
     c.font = '900 6.8px "Nunito",system-ui,sans-serif'; c.textAlign = 'center'; c.fillStyle = 'rgba(80,82,62,.8)'; for (const k of [0, 1]) c.fillText('APEADERO', X[k ? 4 : 1], Y(4) + 17); c.fillText('APEADERO', X[4], Y(1) + 17);
     // Lo fijo en negro: tejado, suelos, apeaderos, rampas y tolvas
     const suelo = (a, b, y) => { c.fillStyle = TINTA; c.globalAlpha = .94; c.fillRect(a, y, b - a, 3); c.fillRect(a, y + 5, b - a, 1.6); c.globalAlpha = 1; };
@@ -295,8 +298,13 @@
       for (const [x, y] of p) pon('caca', x, y, .5, { tenue: .055 }, c); pon('camion', k ? 398 : 2, S, .98, { esp: !!k }, c); pon('plof', k ? 317 : 83, S - 52, .8, { tenue: .05 }, c);
       for (const n of ['quieta', 'aprieta']) pon(n, 200 + lado(k) * 87, TEJADO - 1, .8, { esp: !!k, tenue: .035 }, c);
     }
+    // el cable que va de la tolva de abajo a la palanca del apeadero, por una polea en la esquina de la casa
+    for (const k of [0, 1]) {
+      const [x, y] = ejeAp(k), q = xT(k) - lado(k) * 33, yp = base(1) + 28; trazo(c, [[xT(k) - lado(k) * 9, base(1) + 2], [q, yp], [x, y]], 1.6); caja(c, x - 4, y - 5, 8, 10, 2, TINTA);
+      c.fillStyle = TINTA; c.beginPath(); c.arc(q, yp, 4.6, 0, 7); c.fill(); c.fillStyle = '#cdd4bb'; c.beginPath(); c.arc(q, yp, 1.7, 0, 7); c.fill(); for (const a of [0, 1]) palancaDib(c, 1, k, a, .06, true);
+    }
     // todos los sitios donde puede verse a Raquel y a las cabinas, apagados
-    for (const [x, h] of SITIOS) for (const t of x === 0 || x === 5 ? [0, 1] : [0]) { const [n, a, b, s, o] = dondeR(x, h, t); pon(n, a, b, s, { ...o, tenue: .032 }, c); }
+    for (const [x, h] of SITIOS) for (const t of x === 0 || x === 5 || enApeadero(x, h) ? [0, 1] : [0]) { const [n, a, b, s, o] = dondeR(x, h, t); pon(n, a, b, s, { ...o, tenue: .032 }, c); }
     for (const x of [2, 3]) for (let h = 0; h < 5; h++) { if (h) { const [n, a, b, s, o] = dondeR(x, h); pon(n, a, b, s, { ...o, tenue: .032 }, c); } pon(x === 2 ? 'baja' : 'sube', X[x], Y(h) - 4, 1, { tenue: .09 }, c); }
     pon('r-ko', X[3], TEJADO + 29, .86, { tenue: .04, alto: .3 }, c); pon('r-ko', 158, S - 22, alta() / 116, { giro: 90, tenue: .04 }, c);
     c.restore(); caja(c, .75, .75, 398.5, V - 1.5, 7, null, 'rgba(40,44,34,.35)', 1.5);
@@ -326,7 +334,7 @@
     for (const f of [0, 1]) for (const k of [0, 1]) {
       const n = e.tolva[f][k], tira = r.tira > 0 && mano?.f === f && mano.k === k, llena = n === AJ.cap && (f ? e.tolva[0][k] > 0 : e.rampa[k].length > 0), roto = golpe?.tipo === 'desborda' && golpe.f === f && golpe.k === k;
       for (let i = 0; i < n; i++) if (!llena || luz || golpe) pon('caca', xT(k), ySlot(f, i), hueco() / 40);
-      palancaDib(g, f, k, tira); compuerta(g, f, k, tira); if (roto && luz) for (const d of [-1, 1]) pon('caca', xT(k) + d * (d === lado(k) ? 16 : 30), base(f) - altoT() - 2 + (d === lado(k) ? -9 : 12), .42);
+      palancaDib(g, f, k, tira && !mano.ap); if (f) palancaDib(g, f, k, tira && mano.ap, .94, true); compuerta(g, f, k, tira); if (roto && luz) for (const d of [-1, 1]) pon('caca', xT(k) + d * (d === lado(k) ? 16 : 30), base(f) - altoT() - 2 + (d === lado(k) ? -9 : 12), .42);
     }
     const caer = [[0, 0], [0, 0]]; for (const c of e.caen) { const i = caer[c.f][c.k]++; pon('caca', xT(c.k) + i * 3, yCae(c.f) + i * 7, .5); }
     for (const k of [0, 1]) { if (ahora < destello[k]) letra(g, '+' + cuesta[k], k ? 390 - 58 : 68, S - 72, 17); if (golpe?.tipo === 'desborda' && golpe.k === k && luz) { pon('plof', k ? 317 : 83, S - 52, .8); letra(g, '¡PLOF!', k ? 331 : 69, S - 96, 17, 'center', .94, 5); } }

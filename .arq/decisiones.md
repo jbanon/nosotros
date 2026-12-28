@@ -1053,7 +1053,8 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   cagando**: la mecánica, lo más fiel posible. A la tercera (2026-12-27) precisó: «ese no es el escenario, faltan dos apeaderos abajo» y «la
   estética, similar a la original». **Parecido en estilo y disposición, no réplica**: dibujos, casa y consola propios, sin nombre ni logotipo.
 - **Escenario**: seis casillas de ancho: palanca, pasillo, ascensor que **baja**, ascensor que **sube** (pegados, sin rellano en medio), pasillo,
-  palanca. Dos plantas con palancas; debajo, **dos apeaderos** (uno por lado, solo para esperar) y otro arriba a la derecha. Cinco alturas.
+  palanca. Dos plantas con palancas; debajo, **dos apeaderos** (uno por lado) y otro arriba a la derecha, solo para esperar. Cinco
+  alturas. Los dos de abajo tienen **palanca** (Javier, 2026-12-28): abre por un cable la tolva de abajo de su lado, además de la de la planta.
 - **Reglas**: rampa → tolva de arriba → tolva de abajo → camión, a cada lado. **Una caca por toque** (1 punto arriba, 2 al camión). Cada tolva
   aguanta 3; la 4.ª desborda. Fallos: desbordar, hueco sin cabina, calambre en el fondo, aplastarse en el techo. 3 y fin. Cada 300 puntos se
   borran los fallos o, sin fallos, puntos dobles **hasta el siguiente fallo**.
