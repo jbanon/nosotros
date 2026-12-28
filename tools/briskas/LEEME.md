@@ -43,3 +43,8 @@ hileras de perlas), `bota()` (calzado de tela con suela) y, en `sentada()`, `col
 ## Hornada 3 del dado (2026-12-28)
 `bombera`, `jardinera`, `dj`, `detective`, `surfista`, `ninja`, `abuelita`, `doctora`, `vaquera`, `maga`, `cartera` y `pintora`, al final de
 `BRISKAS`. Para las gafas, los ojos caen en (221,101) y (295,98) del lienzo. Si Chromium sin ventana falla alguna al renderizar, repetir.
+
+## Briskas de Japón (2026-12-28, «Briska por el mundo»)
+`karateka`, `sumo`, `maiko`, `kabuki`, `haiku`, `samurai` y `shogun`, al final de `BRISKAS`; van en `Briskas.Japon`. La sombrilla de la
+maiko y la nuca del casco del samurái van en `pelo` (detrás de la cabeza). Las rayas de la kabuki se pintan sobre la cara: rojo sobre un
+filo claro, lejos de los ojos. Si una no sale en Chromium sin ventana, subir `--virtual-time-budget` (la maiko pide más de 8 s).
