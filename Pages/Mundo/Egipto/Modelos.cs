@@ -1,3 +1,4 @@
+using Love.Pages.Adviento;
 using Love.Services;
 
 namespace Love.Pages.Mundo.Egipto;
@@ -7,6 +8,37 @@ namespace Love.Pages.Mundo.Egipto;
 
 [SoloAbierto("egipto")]
 public class IndexModel(MundoBriska mundo, Briskas briskas, Marcas marcas, IWebHostEnvironment env) : PaisModel(mundo, briskas, marcas, env)
+{
+    public override MundoBriska.Pais Pais => MundoBriska.Egipto;
+}
+
+[SoloAbierto("egipto")]
+public class TourModel(IWebHostEnvironment env) : Mundo.TourModel(env)
+{
+    public override MundoBriska.Pais Pais => MundoBriska.Egipto;
+}
+
+[SoloAbierto("egipto")]
+public class PuzzlesModel(PuzzlesMundo puzzles, Briskas briskas, Marcas marcas) : Mundo.PuzzlesModel(puzzles, briskas, marcas)
+{
+    public override MundoBriska.Pais Pais => MundoBriska.Egipto;
+}
+
+[SoloAbierto("egipto")]
+public class CuentosModel(MundoBriska mundo, Briskas briskas) : Mundo.CuentosModel(mundo, briskas)
+{
+    public override MundoBriska.Pais Pais => MundoBriska.Egipto;
+}
+
+[SoloAbierto("egipto")]
+public class HistoriaModel(MundoBriska mundo, Briskas briskas) : Mundo.HistoriaModel(mundo, briskas)
+{
+    public override MundoBriska.Pais Pais => MundoBriska.Egipto;
+}
+
+[SoloAbierto("egipto")]
+public class MurdokusModel(MurdokusCasa casa, AdvientoService adv, ConfigService cfg, Marcas marcas, MundoBriska mundo, Briskas briskas)
+    : Mundo.MurdokusModel(casa, adv, cfg, marcas, mundo, briskas)
 {
     public override MundoBriska.Pais Pais => MundoBriska.Egipto;
 }

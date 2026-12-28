@@ -31,6 +31,13 @@ public abstract class TourModel(IWebHostEnvironment env) : PageModel
     public List<Lamina> Laminas { get; private set; } = [];
     public string Imagen(Lamina l) => $"/img/mundo/{Pais.Id}/tour/{l.Id}.webp";
 
-    public void OnGet() => Laminas = _todas.GetOrAdd(Pais.Id, _ =>
-        JsonSerializer.Deserialize<Fichero>(System.IO.File.ReadAllText(Path.Combine(Pais.Carpeta(env), "tour.json")), new JsonSerializerOptions(JsonSerializerDefaults.Web))?.Laminas ?? []);
+    /// <summary>Si el país aún no tiene paseo (falta su tour.json), la página no existe.</summary>
+    public Microsoft.AspNetCore.Mvc.IActionResult OnGet()
+    {
+        var fichero = Path.Combine(Pais.Carpeta(env), "tour.json");
+        if (!_todas.ContainsKey(Pais.Id) && !System.IO.File.Exists(fichero)) return NotFound();
+        Laminas = _todas.GetOrAdd(Pais.Id, _ =>
+            JsonSerializer.Deserialize<Fichero>(System.IO.File.ReadAllText(fichero), new JsonSerializerOptions(JsonSerializerDefaults.Web))?.Laminas ?? []);
+        return Page();
+    }
 }

@@ -1,0 +1,36 @@
+@page
+@model Love.Pages.Mundo.Egipto.TourModel
+@{
+    ViewData["Title"] = "Un paseo por Egipto";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosEgipto" />
+<div class="mu mu-china mu-egipto tr">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Egipto" aria-label="Volver a Egipto">‹</a>
+        <span class="mu-sello" lang="ar" dir="rtl" title="safar · viaje">سفر</span>
+        <div>
+            <p class="cq-ante">Egipto · Río arriba</p>
+            <h1>Un paseo por Egipto</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-nefer" aria-hidden="true"><use href="#mu-nefer" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">La maestra Nefer <span>guía oficial · va delante y no se vuelve a mirar si la sigues</span></p>
+            <p>«Antes de las pruebas, el país. Son @Model.Laminas.Count paradas, río arriba. Yo voy por lo alto de los muros. Tú, perro, por donde puedas.»</p>
+            <p class="mu-acota">Unos cinco minutos. Briska ha preguntado si la maestra espera. La maestra ya estaba en la tercera parada.</p>
+        </div>
+    </section>
+
+    <partial name="_TourLaminas" model="Model" />
+
+    <footer class="tr-fin">
+        <p>«Ya está. Lo has visto todo, o eso dices. Yo lo he visto todo y no digo nada.»</p>
+        <a class="mu-boton" href="/Mundo/Egipto">Volver a Egipto</a>
+    </footer>
+</div>
