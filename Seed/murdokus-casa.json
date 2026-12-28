@@ -3983,6 +3983,138 @@
         0
       ],
       "explicacion": "Ni Hakim ni Briska estaban junto al telar: estaba Sami. Si Sami estaba junto al telar, no estaba en la fuente, y de su pareja vale la otra cosa: se manchó de lana roja. A Hakim le quedan la fuente o la calle de los calderos. Supón que estaba en la fuente: de su pareja valdría entonces el agua, y a Briska le quedarían los calderos y el hollín. Pero Briska no se manchó de hollín. No puede ser: Hakim estaba en la calle de los calderos, y entonces no se manchó de agua; la lana ya es de Sami, así que se manchó de hollín. A Briska le quedan la fuente y el agua. Culpable: el aprendiz Sami. Lleva un año cortando estrellas de azulejo y ninguna le sale todavía con las ocho puntas iguales. Esta mañana llegó antes que nadie, vio el telar solo y la estrella de Jadiya, perfecta, hecha con hilo, y quiso saber cómo se hace un nudo. Solo uno. Cogió la primera lana que encontró, que era roja, lo ató como pudo y se fue corriendo, con una hebra colgando de la manga. El maestro vio la hebra desde arriba antes que el nudo. Hakim estaba en la calle de los calderos, esperando a que le arreglaran la tetera del carro, y se apoyó en lo que no debía. Briska estaba en la fuente. Dice que solo había pasado una vez. Estaba mojada hasta el collar. Jadiya no ha deshecho el nudo. Ha llamado a Sami, lo ha sentado a su lado y le ha hecho hacer cien, despacio, uno debajo de otro, en un trapo viejo. Al número cien le ha salido derecho. Dice Jadiya que el rojo se queda en la alfombra: que dentro de cuarenta años alguien lo encontrará y se preguntará quién fue. El maestro no está de acuerdo. Ha castañeteado una vez, ha cambiado de pata y se ha vuelto a subir."
+    },
+    {
+      "id": "piragua-a-medio-pintar",
+      "titulo": "La piragua a medio pintar",
+      "dificultad": "fácil",
+      "coleccion": "senegal",
+      "protagonistas": [
+        "Briska",
+        "la maestra Golo"
+      ],
+      "caso": "Una vez al año, Modou repinta su piragua: el amarillo, la franja roja y la franja azul. Esta mañana llevaba media franja azul cuando lo llamaron a comer. Dejó el bote y la brocha en la arena y se fue. Al volver, la franja estaba terminada. De proa a popa, sin dejarse un trozo. Lo único es que la segunda mitad es verde. Un verde muy bonito, pero verde, y con alguna gota por donde no era. Modou se ha quedado mirándola con los brazos caídos. La maestra Golo, que desde su rama lo ve todo, lleva un rato riéndose tanto que no puede decir quién ha sido, y además dice que no piensa: que la tragona tiene nariz y que la use. Mientras Modou comía había tres por allí: Briska, el hijo pequeño de Modou y la abuela. Cada uno estaba en un sitio y cada uno se manchó de algo. Quien estaba junto a la piragua, terminó la franja.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El hijo pequeño de Modou",
+            "La abuela"
+          ],
+          "cortos": [
+            "Briska",
+            "Pequeño",
+            "Abuela"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto a la piragua",
+            "En la cocina",
+            "Debajo del baobab"
+          ],
+          "cortos": [
+            "Piragua",
+            "Cocina",
+            "Baobab"
+          ]
+        },
+        {
+          "nombre": "¿De qué se manchó?",
+          "items": [
+            "Pintura verde",
+            "Harina de mijo",
+            "Tierra roja"
+          ],
+          "cortos": [
+            "Pintura",
+            "Harina",
+            "Tierra"
+          ]
+        }
+      ],
+      "pistas": [
+        "Del hijo pequeño, una cosa o la otra, pero no las dos: o estaba en la cocina, o se manchó de pintura verde.",
+        "Briska no se manchó de harina de mijo. Si hubiera estado cerca de la harina, se sabría: no quedaría harina.",
+        "La abuela no estaba junto a la piragua. Dice que ella a la arena no baja, que luego hay que subir.",
+        "Briska tampoco estaba junto a la piragua. El olor de la pintura le hace estornudar seis veces seguidas, y se habría oído.",
+        "Debajo del baobab no había harina de mijo. Allí la maestra no deja entrar nada que se pueda confundir con una semilla."
+      ],
+      "remate": "Media franja azul y media verde. ¿Quién estaba junto a la piragua?",
+      "solucion": [
+        1,
+        0,
+        0
+      ],
+      "explicacion": "Ni la abuela ni Briska estaban junto a la piragua: estaba el hijo pequeño. Si estaba junto a la piragua, no estaba en la cocina, y de su pareja vale la otra cosa: se manchó de pintura verde. Briska no se manchó de harina, y la pintura ya tiene dueño: se manchó de tierra roja. La harina es de la abuela. Debajo del baobab no había harina, así que la abuela no estaba allí: estaba en la cocina. A Briska le queda el baobab. Culpable: el hijo pequeño de Modou. Vio a su padre irse con la franja a medias y pensó que le iba a dar una alegría. Cogió la brocha y siguió. A los tres palmos vio que el azul no le iba a llegar. No se asustó: al lado estaba el bote de amarillo, casi lleno, y los juntó para que cundiera. Salió verde. Le pareció que se parecía bastante. Terminó la franja entera, muy recto, con la lengua fuera, y luego se lavó las manos en el río, pero no las orejas, que es donde Briska ha encontrado el verde. La abuela estaba en la cocina moliendo mijo y tenía harina hasta en las cejas. Briska estaba debajo del baobab, tumbada en su sitio del tablero, que ya tiene su forma, rebozada en tierra roja. Modou ha mirado la franja mucho rato. Luego ha dicho que así la va a reconocer desde más lejos, que ninguna otra piragua del río tiene una franja de dos colores, y que el año que viene ya veremos. La maestra ha bajado a verla de cerca. Dice que le falta un mono pintado en la proa. El pequeño ha preguntado si queda verde."
+    },
+    {
+      "id": "tambor-que-no-sono",
+      "titulo": "El tambor que no sonó",
+      "dificultad": "difícil",
+      "coleccion": "senegal",
+      "protagonistas": [
+        "Briska",
+        "la maestra Golo"
+      ],
+      "caso": "Esta noche hay fiesta en el pueblo, y la fiesta empieza cuando suena el tambor grande. Lo toca Pape, el tamborero, que lleva toda la semana tensándole la piel. Al caer el sol se ha puesto delante, ha levantado las manos, todo el mundo se ha callado, y ha dado el primer golpe. Ha sonado «pof». Ha dado otro. «Pof.» Como quien le pega a un saco. Pape ha mirado el tambor por arriba, por los lados y por debajo, que es por donde está abierto, y ha dicho que ahí dentro había algo. La maestra Golo se ha tapado la boca con las dos manos, que en ella es mala señal: sabe lo que es y no lo va a decir. Por la tarde, mientras Pape dormía la siesta, había tres cerca: Briska, Modou y la cabra de la abuela. Cada uno estaba en un sitio y cada uno llevaba algo encima. Quien estaba junto al tambor, lo dejó mudo.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "Modou",
+            "La cabra de la abuela"
+          ],
+          "cortos": [
+            "Briska",
+            "Modou",
+            "Cabra"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto al tambor",
+            "En el huerto",
+            "En la piragua"
+          ],
+          "cortos": [
+            "Tambor",
+            "Huerto",
+            "Piragua"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba encima?",
+          "items": [
+            "Escamas de pescado",
+            "Barro",
+            "Pintura amarilla"
+          ],
+          "cortos": [
+            "Escamas",
+            "Barro",
+            "Pintura"
+          ]
+        }
+      ],
+      "pistas": [
+        "La cabra no estaba en la piragua. Las cabras de aquí se suben a casi todo, pero al agua no.",
+        "En la piragua no había barro. Modou la tiene más limpia que su casa, y lo dice él.",
+        "De Modou, una cosa o la otra, pero no las dos: o estaba en el huerto, o llevaba pintura amarilla.",
+        "La cabra no llevaba escamas de pescado. El pescado le da asco, y lo demuestra.",
+        "De Briska, también una cosa o la otra, pero no las dos: o estaba junto al tambor, o llevaba barro."
+      ],
+      "remate": "Un tambor que hace «pof» y un pueblo entero esperando. ¿Quién estaba junto al tambor?",
+      "solucion": [
+        0,
+        0,
+        0
+      ],
+      "explicacion": "Empieza por Briska. Supón que no estaba junto al tambor: de su pareja valdría entonces el barro. La cabra no llevaba escamas, y el barro ya sería de Briska, así que la cabra llevaría pintura, y Modou, escamas. Si Modou no llevaba pintura, de su pareja vale la otra cosa: estaba en el huerto. A Briska, que no estaba junto al tambor, solo le quedaría la piragua. Pero Briska llevaría barro, y en la piragua no había barro. No puede ser. Briska estaba junto al tambor, y entonces no llevaba barro. La cabra no estaba en la piragua, y el tambor ya está ocupado: estaba en el huerto. Modou, en la piragua. Si Modou no estaba en el huerto, llevaba pintura amarilla. La cabra no llevaba escamas: llevaba barro. Las escamas son de Briska. Culpable: Briska. A mediodía, la abuela le puso delante el trozo de pescado más grande, como todos los días. Briska no tenía hambre, que es algo que apunto con fecha porque no había pasado nunca. Pero tampoco quiso dejarlo en la fuente, donde podía cogerlo cualquiera. Buscó un sitio seguro. El tambor estaba tumbado a la sombra, con la boca de abajo hacia ella, oscuro y hondo. Metió el pescado. Luego le pareció que se veía y lo tapó con su estera. Luego, por si acaso, metió también un hueso que tenía guardado desde el martes. Modou estaba en la piragua, repasando el amarillo. La cabra estaba en el huerto, que acababan de regar, comiéndose lo que no debía, con barro hasta la barba. Pape ha metido el brazo y ha ido sacando: una estera, un pescado, un hueso. El pueblo entero ha mirado a Briska. Briska ha mirado al tambor, como si la hubiera traicionado. La maestra Golo se ha caído de la rama de la risa. Cuando ha podido hablar, ha dicho que guardar está bien, pero que un tambor es para que salga el ruido y no para que entre la comida. El pescado se lo ha comido la cabra de un vecino, que no le tiene asco. Y el tambor, vacío, ha sonado tan fuerte que se ha oído desde el otro lado del río."
     }
   ]
 }

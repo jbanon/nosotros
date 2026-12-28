@@ -521,4 +521,20 @@ CASOS = {
         lambda ab, ac, bc: ab[2] != 0,
         lambda ab, ac, bc: ab[0] != 0,
     ],
+    # Briska0 pequeño1 abuela2 · piragua0 cocina1 baobab2 · pintura0 harina1 tierra2
+    "piragua-a-medio-pintar": [
+        lambda ab, ac, bc: (ab[1] == 1) != (ac[1] == 0),
+        lambda ab, ac, bc: ac[0] != 1,
+        lambda ab, ac, bc: ab[2] != 0,
+        lambda ab, ac, bc: ab[0] != 0,
+        lambda ab, ac, bc: bc[2] != 1,
+    ],
+    # Briska0 Modou1 cabra2 · tambor0 huerto1 piragua2 · escamas0 barro1 pintura2
+    "tambor-que-no-sono": [
+        lambda ab, ac, bc: ab[2] != 2,
+        lambda ab, ac, bc: bc[2] != 1,
+        lambda ab, ac, bc: (ab[1] == 1) != (ac[1] == 2),
+        lambda ab, ac, bc: ac[2] != 0,
+        lambda ab, ac, bc: (ab[0] == 0) != (ac[0] == 1),
+    ],
 }
