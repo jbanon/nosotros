@@ -1,0 +1,22 @@
+{
+  "puzzles": [
+    {
+      "id": "aurora", "titulo": "Los fuegos del zorro", "lugar": "Aurora boreal sobre el monte Saana, Kilpisjärvi", "w": 1280, "h": 720,
+      "dato": "En finés la aurora se llama «revontulet», que quiere decir «fuegos del zorro». Ese verde está muy arriba: a unos cien kilómetros, diez veces más alto de lo que vuela un avión. En Kilpisjärvi, si el cielo está oscuro y despejado, sale unas tres noches de cada cuatro. En verano también está ahí, pero no se ve, porque no hay noche. El color lo pone el aire: el verde es del oxígeno. Y no hace ruido, o casi nadie se lo ha oído.",
+      "pulga": "Briska ha preguntado quién la enciende. La maestra ha masticado bastante y ha dicho que hay dos versiones y que las dos están en este viaje. Luego se ha callado. Es su manera de hacer publicidad.",
+      "autor": "WikiLucas00", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Saana_fell.jpg"
+    },
+    {
+      "id": "reno", "titulo": "Uno sí, otro no", "lugar": "Reno en el bosque nevado de Riisitunturi, en marzo", "w": 1280, "h": 853,
+      "dato": "A este le falta un cuerno, y no se lo ha roto: los renos tiran la cuerna de uno en uno, y a veces pasan días con un lado sí y otro no. El abrigo, en cambio, lo lleva entero. Cada pelo de reno está hueco por dentro, lleno de aire, y abriga tanto que la nieve que le cae en el lomo no se derrite. La nariz también tiene truco: por dentro es un laberinto que calienta el aire helado antes de que llegue a los pulmones. Así aguanta cuarenta bajo cero sin tiritar.",
+      "pulga": "«Señora», ha dicho la maestra en cuanto ha visto la foto. «Y despeinada.» Briska dice que con un cuerno solo se debe de andar torcido. Lo ha probado con un palo en la cabeza. Se anda torcido.",
+      "autor": "Nathan Lemon", "licencia": "CC0", "fuente": "https://commons.wikimedia.org/wiki/File:Riisitunturi_National_Park,_Finland_(Unsplash).jpg"
+    },
+    {
+      "id": "cabana", "titulo": "La bandera del sol y la luna", "lugar": "Granja de renos en Inari", "w": 1280, "h": 853,
+      "dato": "Esta casa está en Inari, el pueblo de un lago enorme con más de tres mil islas. La bandera es la de los sami, el pueblo de los renos, que vive en el norte de cuatro países. Tiene un círculo partido en dos: la mitad roja es el sol y la azul es la luna. En Inari está el parlamento de los sami de Finlandia, y es el único municipio del país con cuatro lenguas oficiales: el finés y tres lenguas sami distintas. En la puerta, colgada, una cuerna. Aquí hace de timbre, de perchero y de adorno.",
+      "pulga": "Briska ha olido la cuerna de la puerta un buen rato. Pregunta de quién era. La maestra ha dicho que de un señor que ya tiene otra. A Briska le ha parecido un desorden dejarse las cosas por ahí.",
+      "autor": "Manfred Werner (Tsui)", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Reindeer_farm,_Inari,_Suomi_-_Finland_2013-03-10_a.jpg"
+    }
+  ]
+}

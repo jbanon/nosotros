@@ -1,0 +1,58 @@
+{
+  "laminas": [
+    {
+      "id": "tykky", "titulo": "Los que esperan el autobús", "lugar": "Riisitunturi, Posio, a un paso del círculo polar", "w": 1280, "h": 873,
+      "texto": "Empezamos casi en la raya. El círculo polar ártico es una línea que no se ve y que da la vuelta al mundo: de ella para arriba, hay al menos un día al año en que el sol no se pone y al menos otro en que no sale. Este monte queda justo debajo, y lo que ves no son muñecos: son abetos. La niebla helada se les pega semana tras semana, encima cae la nieve, y un árbol grande llega a cargar más de mil kilos. En finés esa carga tiene nombre propio: «tykky». Aquí los abetos crecen estrechos, como velas, para aguantarla sin partirse.",
+      "pulga": "Son los del autobús. Briska los ha reconocido y esta vez no les ha ladrado: los ha saludado. La maestra dice que en mayo se quitan el abrigo de golpe y que conviene no estar debajo.",
+      "autor": "Ninara", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Riisitunturi_National_Park,_Lapland_(50983360076).jpg"
+    },
+    {
+      "id": "refugio", "titulo": "La puerta que no se cierra", "lugar": "Refugio abierto de Riisitunturi", "w": 1280, "h": 853,
+      "texto": "En los montes de Finlandia hay cientos de cabañas como esta, y ninguna tiene llave. Se llaman «autiotupa», y son de todos: quien llega cansado, entra. Dentro hay una estufa, unas literas de tablas, un hacha y un cuaderno donde cada uno apunta quién es y adónde va. Las normas son pocas y nadie las vigila. La primera: el último que llega es el que más derecho tiene a quedarse, porque es el que viene con más frío. La segunda: antes de irte, dejas la leña cortada y las astillas preparadas para el siguiente, que no sabes quién es.",
+      "pulga": "Briska ha preguntado quién es el siguiente. Nadie lo sabe: esa es la gracia. Ha dejado junto a la estufa un palo suyo, de los buenos. La maestra lo ha mirado, ha masticado un rato y ha dicho que cuenta como leña.",
+      "autor": "Tobias Domhan", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Open_Wilderness_Hut_in_the_Riisitunturi_national_park,_Riisitunturi_national_park.jpg"
+    },
+    {
+      "id": "sol", "titulo": "La noche que no llega", "lugar": "Oratunturi, Sodankylä, a medianoche en junio", "w": 1280, "h": 659,
+      "texto": "Esta foto está hecha a las doce de la noche. En verano, al norte del círculo polar, el sol baja hasta rozar los montes, se lo piensa y vuelve a subir. En Utsjoki, el pueblo más al norte de Finlandia, no se pone durante más de dos meses: de mediados de mayo a finales de julio. Los pájaros cantan a las tres de la madrugada y los niños juegan fuera sin que nadie sepa qué hora es. El invierno lo cobra: allí mismo, el sol pasa más de mes y medio sin asomar. Esa noche larga se llama «kaamos», y no es negra del todo. Es azul.",
+      "pulga": "Briska quiere saber cuándo se cena si no se hace de noche. La maestra ha rumiado la pregunta entera y ha dicho que cuando hay hambre. A Briska le ha parecido el mejor país del mundo.",
+      "autor": "Simo Räsänen (Ximonic)", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Oratunturi_central_summit_from_the_west_in_midnight,_Sodankyl%C3%A4,_Lapland,_Finland,_2019_June.jpg"
+    },
+    {
+      "id": "avanto", "titulo": "Al agua", "lugar": "Agujero en el hielo, Pallastunturi, Muonio", "w": 1280, "h": 853,
+      "texto": "Ese agujero no es para pescar. Es para bañarse. En Finlandia viven cinco millones y medio de personas y hay unos tres millones de saunas: en las casas, en los pisos, a la orilla de los lagos. «Sauna» es una palabra finlandesa, de las pocas que ha dado la vuelta al mundo. Dentro, una estufa calienta un montón de piedras, se les echa agua con un cazo y sube un vapor que tiene nombre propio: «löyly». Y cuando ya no se aguanta el calor, se sale, se baja por esa escalerilla y se entra en el agua, que está casi a cero grados. Luego, otra vez adentro. Dicen que así se duerme muy bien.",
+      "pulga": "Briska ha metido una pata y la ha sacado a la misma velocidad. Dice que ella ya viene bañada de casa. La maestra opina que el agua está buena. La maestra lleva puesto un abrigo que no se puede quitar.",
+      "autor": "Simo Räsänen (Ximonic)", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Hole_in_the_ice_on_Vatioja_in_Muonio,_Finland,_2019_January.jpg"
+    },
+    {
+      "id": "huskies", "titulo": "Los que tiran", "lugar": "Perros de trineo en Finlandia, en marzo", "w": 1280, "h": 853,
+      "texto": "Aquí el trineo de toda la vida lo ha arrastrado el reno. Los perros llegaron después, con los viajeros, y se quedaron. Son huskies, y vienen de muy lejos: los criaron hace siglos los chukchis, un pueblo de la otra punta de Siberia, para tirar de trineos ligeros durante días. Tienen dos capas de pelo, duermen fuera hechos una rosca, con la cola tapándoles el hocico, y el frío les sienta bien: con diez bajo cero están en su mejor momento. Antes de salir aúllan todos a la vez. En cuanto el trineo arranca, se callan y solo se oye la nieve.",
+      "pulga": "Briska se ha quedado mirándolos con la boca abierta. Ha preguntado si se cobra. Luego, si se puede ir sentada. La maestra ha dicho que esos tiran y que ella guía: que no mezcle oficios.",
+      "autor": "Markus Trienke", "licencia": "CC BY-SA 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Off_we_go%21_(16924925895).jpg"
+    },
+    {
+      "id": "kota", "titulo": "La casa que se lleva puesta", "lugar": "Una kota en la nieve", "w": 960, "h": 1440,
+      "texto": "Esa tienda se llama «kota» en finés y «lávvu» en la lengua de los sami, el pueblo de los renos, que es quien la inventó. Son unos palos largos apoyados unos en otros y una cubierta alrededor: antes, pieles de reno; luego, lona. En medio, el fuego; arriba, un hueco por donde sale el humo y entran las estrellas. Se monta en un rato y se desmonta en otro, que es lo que hace falta cuando tu rebaño cambia de pastos con las estaciones y tú vas detrás. Hoy los pastores duermen en cabañas, pero casi todos tienen una kota cerca.",
+      "pulga": "La maestra ha mirado al perro negro de la foto, luego a Briska, luego al perro. «Ese vino en otoño», ha dicho. Briska ha contestado que ella también sabe tumbarse así. Y se ha tumbado. Es verdad que sabe.",
+      "autor": "Markus Trienke", "licencia": "CC BY-SA 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Mustis_and_Floora_in_front_of_the_kota_(16718615590).jpg"
+    },
+    {
+      "id": "rebano", "titulo": "Todos tienen dueño", "lugar": "Renos en la nieve, Laponia finlandesa, en marzo", "w": 1280, "h": 854,
+      "texto": "En el norte de Finlandia hay unos doscientos mil renos: más que personas en toda Laponia. Andan sueltos por montes y bosques, pero ninguno es salvaje: cada uno tiene dueño. Se sabe por las orejas. Cada familia tiene su marca, hecha de pequeños cortes, y hay miles de marcas distintas, todas apuntadas en un registro. Un par de veces al año se junta a los renos en un cercado, y cada dueño aparta los suyos mirándoles las orejas. El reno, mientras, va a lo suyo: con esas pezuñas anchas no se hunde, y con ellas escarba la nieve hasta el liquen. En invierno hasta los ojos se le vuelven azules, para ver mejor en lo oscuro.",
+      "pulga": "La maestra los ha contado sin mover la cabeza. Briska ha contado «muchos», que también es un número. Le he mirado las orejas a Briska por si acaso. Enteras, las dos. No es de nadie, o es de todos.",
+      "autor": "Carsten Frenzl", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Polarlicht-Reise_2013_-_Tag05_-_Halti-Safari_-_034.jpg"
+    },
+    {
+      "id": "carretera", "titulo": "Preferencia de paso", "lugar": "Carretera de Kilpisjärvi, Enontekiö, en junio", "w": 1280, "h": 960,
+      "texto": "En Laponia el reno tiene preferencia, y lo sabe. En verano sube a las carreteras porque corre el aire y hay menos mosquitos, y se queda en medio todo el rato que quiere. Fíjate en los cuernos: están forrados de una piel suave, como terciopelo. Es que están creciendo. Al reno la cuerna se le cae cada año y cada año le sale otra entera, a un ritmo que en verano llega a dos centímetros al día. Y es el único ciervo del mundo en el que la llevan también las hembras. Ellos la tiran al empezar el invierno; ellas la guardan hasta la primavera.",
+      "pulga": "«Eso ya lo he dicho yo», ha dicho la maestra. Lo ha dicho once veces desde que llegamos. Las llevo apuntadas. Briska pregunta si a ella le podría salir una, pequeña, para las fiestas.",
+      "autor": "Nojjohnson", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Enontekiofinlandreindeer.jpg"
+    },
+    {
+      "id": "abedules", "titulo": "Donde se acaban los árboles", "lugar": "Abedules de montaña al pie del Saana, Kilpisjärvi", "w": 1280, "h": 867,
+      "texto": "Final del paseo, arriba del todo. Este rincón de Finlandia se llama «el Brazo», porque en el mapa el país parece levantar uno. Detrás, el monte Saana, de 1.029 metros. Y delante, los últimos árboles: abedules de montaña, bajos, retorcidos, con varios troncos cada uno, como si se agacharan. En casi todo el mundo los árboles que más alto suben son los pinos y los abetos. Aquí no: aquí el que aguanta hasta el final es el abedul. Más arriba ya solo hay piedra, musgo y liquen. Y a unos kilómetros, un mojón donde se tocan tres países: Finlandia, Suecia y Noruega.",
+      "pulga": "Briska quiere ir al mojón para estar en tres países a la vez, una pata en cada uno. Le sobra una. La maestra ha dicho que para los renos ahí no hay ninguna raya, y que por algo será.",
+      "autor": "kallerna", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Betula_pubescens_subsp._tortuosa_Saana.jpg"
+    }
+  ]
+}
