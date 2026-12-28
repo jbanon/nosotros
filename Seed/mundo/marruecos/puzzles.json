@@ -1,0 +1,22 @@
+{
+  "puzzles": [
+    {
+      "id": "babuchas", "titulo": "Zapatos sin talón", "lugar": "Babuchas en un zoco de Marrakech", "w": 1280, "h": 917,
+      "dato": "La babucha es el zapato de Marruecos: de cuero blando, sin cordones y con el talón doblado hacia dentro, para ponérsela y quitársela sin agacharse, porque en las casas se entra descalzo. Las de punta son las de ciudad; las redondas, las del campo y la montaña. Durante siglos las de los hombres fueron amarillas, y todavía es el color de los días de fiesta. El cuero viene de las cubas de Fez. Un artesano corta la suela, cose la pala a mano y hace cuatro o cinco pares al día, uno detrás de otro, sentado en una tienda donde solo cabe él. En el zoco se cuelgan así, apretadas, como escamas.",
+      "pulga": "Briska ha metido el hocico en una amarilla. Dice que huele a Fez, pero menos. Ha preguntado dónde está la otra, porque van de dos en dos y ella solo veía sueltas. Están todas. Lo que pasa es que el señor de la tienda sabe cuál va con cuál y nosotras no. El maestro diría que cada una tiene su sitio.",
+      "autor": "I. Barrios y J. Ligero", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Babuchas_02_--_2014_--_Marrakech,_Marruecos.jpg"
+    },
+    {
+      "id": "aitbenhaddu", "titulo": "Torres de tierra", "lugar": "Ait Ben Haddu", "w": 1280, "h": 1228,
+      "dato": "Las torres de este pueblo tienen dibujos en lo alto: rombos, espigas, escalones. No están pintados. Se hacen al construir, dejando huecos entre los ladrillos de barro, y cada familia tenía los suyos. Las paredes de abajo miden casi un metro de grueso, y por eso el calor del día tarda tanto en atravesarlas que llega dentro cuando ya es de noche y hace falta. Las ventanas son pequeñas, para que no entre el sol. Los techos se hacen con troncos de palmera y cañas, y encima, más barro. Aquí se han rodado muchas películas: cuando en el cine sale una ciudad antigua del desierto, muchas veces es esta.",
+      "pulga": "Briska ha preguntado si se puede lamer una pared de barro. Poder, se puede. Dice que sabe a paseo después de la lluvia. He contado las torres y me han salido distintas cada vez, porque desde cada sitio se tapan unas a otras. He apuntado «muchas». Para el archivo no es un número, pero es la verdad.",
+      "autor": "Holger Uwe Schmitt", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:%22Hervorragendes_Beispiel_marokkanischer_Lehmbauarchitektur%22._05.jpg"
+    },
+    {
+      "id": "dromedarios", "titulo": "Los barcos del desierto", "lugar": "Dromedarios en Erg Chebbi", "w": 1146, "h": 716,
+      "dato": "Los de una joroba se llaman dromedarios. En la joroba no llevan agua: llevan grasa, que es su despensa para cuando no hay comida. Pueden pasar más de una semana sin beber, y cuando por fin encuentran agua se beben cien litros en diez minutos. Tienen dos filas de pestañas, para la arena, y pueden cerrar los agujeros de la nariz como quien cierra una puerta. Los pies son anchos y blandos, y se abren al pisar para no hundirse. Durante más de mil años cruzaron el Sáhara en caravanas de miles, cargados de sal. Andan moviendo a la vez las dos patas del mismo lado, y por eso se balancean como un barco.",
+      "pulga": "Briska ha querido saludar a uno. El dromedario ha bajado la cabeza desde muy arriba, la ha olido y ha hecho un ruido que no sé escribir. Briska ha retrocedido tres pasos. Dice que no era miedo, que era respeto. Yo he mirado bien y no le he visto pulgas. Con ese calor, lo entiendo.",
+      "autor": "Holger Uwe Schmitt", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:%22Ein_beeindruckender_Teil_der_Sahara%22._05.jpg"
+    }
+  ]
+}

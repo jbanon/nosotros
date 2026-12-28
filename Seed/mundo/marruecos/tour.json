@@ -1,0 +1,58 @@
+{
+  "laminas": [
+    {
+      "id": "chefchaouen", "titulo": "La ciudad azul", "lugar": "Chefchaouen, montañas del Rif", "w": 1280, "h": 853,
+      "texto": "En las montañas del norte hay una ciudad pintada de azul. Las paredes, las puertas, las escaleras, las macetas y hasta el suelo. Se fundó en 1471, y durante siglos fue blanca, como las demás. Nadie se pone de acuerdo en por qué se volvió azul. Unos dicen que el azul espanta a los mosquitos. Otros, que da fresco en verano. Otros, que lo trajeron unas familias que llegaron de lejos hace unos cien años. Lo seguro es que no se pinta sola: cada primavera los vecinos mezclan cal con polvo azul y repasan su trozo de calle. Si uno se retrasa, se le nota.",
+      "pulga": "Briska ha entrado por una calle azul, ha girado por otra calle azul y ha salido a una plaza azul. Ha querido volver por donde había venido. Había cuatro calles. Todas azules. Dice que la nariz no le sirve, porque aquí todo huele a cal recién puesta. La ha encontrado un gato, que la ha mirado sin moverse. También era un poco azul.",
+      "autor": "Fbrandao.1963", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:2018_01_(Blue)_-_Chaouen.jpg"
+    },
+    {
+      "id": "fez", "titulo": "Las cubas de colores", "lugar": "Curtidurías de Chouara, Fez", "w": 960, "h": 1473,
+      "texto": "En Fez se hace cuero de la misma manera desde hace casi mil años. En medio de la ciudad vieja hay un patio lleno de cubas de piedra, redondas, como una caja de acuarelas gigante. En las blancas se ablandan las pieles durante días. En las de colores se tiñen: el rojo sale de la amapola, el azul del añil, el naranja de la henna, el amarillo del azafrán. Los curtidores se meten dentro, hasta las rodillas, y pisan las pieles como quien pisa uvas. Luego las tienden a secar en las azoteas. Con ese cuero se hacen bolsos, cinturones y babuchas. Huele muy fuerte: a los visitantes les dan una ramita de hierbabuena para ponérsela debajo de la nariz.",
+      "pulga": "A mí me han dado una hoja de hierbabuena. Es más grande que yo: me he metido debajo. A Briska le han ofrecido una rama y ha dicho que no, gracias, que quería olerlo todo. Lo ha olido todo. Lleva media hora sentada, con los ojos muy abiertos, sin decir nada. Creo que se le ha llenado la nariz.",
+      "autor": "Holger Uwe Schmitt", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:%22Eine_Touristenattraktion_trotz_des_starken_Geruchs%22._03.jpg"
+    },
+    {
+      "id": "volubilis", "titulo": "La ciudad romana", "lugar": "Volubilis, cerca de Mequinez", "w": 1280, "h": 853,
+      "texto": "Hace casi dos mil años, el Imperio romano llegaba hasta aquí, y esta era una de sus últimas ciudades hacia el sur. Se llamaba Volubilis y vivía del aceite: se han encontrado más de cincuenta prensas de aceitunas. Llegó a tener veinte mil vecinos, con su arco, sus baños y su calle mayor. Lo mejor está en el suelo: los ricos cubrían el piso de sus casas con mosaicos, dibujos hechos con miles de piedrecitas de colores. Hay delfines, hay un acróbata montado al revés en un burro. Siguen donde los pusieron, al aire libre, bajo la lluvia y el sol. En lo alto de las columnas que quedan en pie hacen el nido las cigüeñas.",
+      "pulga": "Otro arco romano. Los romanos dejaban un arco allá donde iban, como quien deja el paraguas. Briska ha pisado un delfín de dos mil años, con mucho cuidado, y ha preguntado por qué ponían los cuadros en el suelo. Para verlos sin levantar la cabeza, supongo. Arriba, en una columna, una cigüeña nos ha mirado pasar. Ha hecho «laq-laq-laq». No sé si era el maestro. Aquí se parecen mucho.",
+      "autor": "Angela Schoettler", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Marokko-2012-04-0147.jpg"
+    },
+    {
+      "id": "rabat", "titulo": "La torre a medias", "lugar": "Torre Hassan, Rabat", "w": 960, "h": 1279,
+      "texto": "En 1195, un sultán quiso levantar en Rabat la mezquita más grande del mundo, con la torre más alta. Empezaron con prisa. Cuatro años después el sultán murió, y las obras se pararon tal como estaban. La torre se quedó en cuarenta y cuatro metros, más o menos la mitad de lo pensado. Alrededor se ven las columnas que iban a sostener el techo: unas doscientas, cortadas a distintas alturas, como un bosque talado. Por dentro la torre no tiene escaleras, sino rampas, anchas, para poder subir a caballo. Tiene dos hermanas, hechas por la misma gente y en los mismos años: una está en Marrakech y la otra en Sevilla, donde la llaman la Giralda.",
+      "pulga": "Briska dice que una torre a medias la entiende muy bien: ella también empieza muchas cosas. Le he contado lo de la rampa para caballos y ha querido subir corriendo. Está cerrada. Luego le he dicho que hay una torre igual en Sevilla y se ha puesto muy contenta, sin saber del todo por qué. Será que Sevilla le suena a casa.",
+      "autor": "Petar Milošević", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Hassan_Tower,_Rabat_(%D8%B5%D9%88%D9%85%D8%B9%D8%A9_%D8%AD%D8%B3%D8%A7%D9%86).jpg"
+    },
+    {
+      "id": "marrakech", "titulo": "La plaza que se monta cada tarde", "lugar": "Plaza de Yamaa el Fna, Marrakech", "w": 1280, "h": 851,
+      "texto": "Por la mañana esta plaza está casi vacía: unos carros de zumo de naranja y poco más. A media tarde empiezan a llegar hombres empujando carretillas con hierros, tablas, bombonas y cazuelas. En una hora montan cien cocinas, con sus bancos y sus luces. Y entre las cocinas se ponen los músicos, los acróbatas y, lo más raro de todo, los contadores de cuentos: se sientan en el suelo, la gente hace corro alrededor, y cuentan historias que nadie ha escrito nunca. A medianoche lo desmontan todo, y la plaza amanece vacía otra vez. Lleva así casi mil años. La torre del fondo es la hermana de la de Rabat.",
+      "pulga": "Cien cocinas. Briska las ha contado con la nariz y dice que son ciento dos. Aquí sí le funciona, pero demasiado: olía a cordero por la derecha, a caracoles por la izquierda y a buñuelos por todas partes, y ha dado tres vueltas sobre sí misma. Yo me he quedado en el corro de un contador de cuentos. No he entendido una palabra. Lo he apuntado todo igual.",
+      "autor": "Luc Viatour", "licencia": "CC BY-SA 2.5", "fuente": "https://commons.wikimedia.org/wiki/File:Maroc_Marrakech_Jemaa-el-Fna_Luc_Viatour.JPG"
+    },
+    {
+      "id": "atlas", "titulo": "La muralla de nieve", "lugar": "Macizo del Tubkal, Alto Atlas", "w": 1280, "h": 853,
+      "texto": "Marruecos tiene una cordillera que lo cruza de punta a punta: el Atlas. Es como una muralla. A un lado quedan el mar, la lluvia y los campos verdes. Al otro, el desierto. La cumbre más alta es el Tubkal, de 4167 metros, la mayor de todo el norte de África; en invierno tiene tanta nieve que se ve desde Marrakech, a sesenta kilómetros, detrás de las palmeras. En estos valles viven los amazig, la gente más antigua del país, que tiene su propia lengua y su propio alfabeto. Cultivan en escalones cortados en la ladera: nogales, cerezos y almendros, que en febrero se llenan de flores blancas.",
+      "pulga": "Nieve en África. Briska no se lo creía, y eso que ha visto la de Laponia. Ha preguntado si es la misma. Es agua igual, pero queda más lejos de todo. El taxi ha subido tantas curvas que he perdido la cuenta en la cuarenta. Desde arriba se veía por un lado todo verde y por el otro todo marrón. Briska ha mirado a los dos lados muchas veces, como en un partido.",
+      "autor": "Toni Wöhrl", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Spring_blossom_Toubkal_National_Park.jpg"
+    },
+    {
+      "id": "aitbenhaddu", "titulo": "El pueblo de barro", "lugar": "Ait Ben Haddu, valle del Unila", "w": 1280, "h": 789,
+      "texto": "Este pueblo está hecho de tierra. Las paredes son de adobe: barro mezclado con paja, puesto a secar al sol. Con eso levantaron casas de varios pisos, torres con dibujos y una muralla alrededor. Estaba en el camino de las caravanas que cruzaban el desierto con sal, oro y dátiles, y aquí paraban a descansar antes de pasar las montañas. El barro tiene una ventaja y una pega. La ventaja es que dentro se está fresco en verano y templado en invierno. La pega es que la lluvia se lo va llevando, y cada año hay que repasar las paredes con barro nuevo. Dentro siguen viviendo unas pocas familias. Las demás se mudaron al otro lado del río.",
+      "pulga": "Un pueblo que hay que volver a hacer un poco cada año. Briska dice que eso es como bañarla a ella. En lo alto del todo hay un granero, donde el pueblo entero guardaba el trigo. He subido en Briska y ella ha subido con la lengua fuera. Desde arriba no se veía ni un coche. Luego ha pasado uno, por el otro lado del río, muy pequeño.",
+      "autor": "Holger Uwe Schmitt", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:%22Hervorragendes_Beispiel_marokkanischer_Lehmbauarchitektur%22._11.jpg"
+    },
+    {
+      "id": "arganes", "titulo": "Las cabras del árbol", "lugar": "Arganes, camino de Esauira", "w": 960, "h": 1041,
+      "texto": "El argán es un árbol bajo, retorcido y lleno de espinas, que solo crece en un rincón del suroeste de Marruecos y en ningún otro sitio del mundo. Aguanta meses sin agua y puede vivir doscientos años. Da un fruto parecido a una aceituna, y a las cabras les gusta tanto que han aprendido a subirse a las ramas, hasta ocho o diez metros, y se quedan allí arriba, de pie, comiendo. Del hueso de ese fruto sale un aceite muy apreciado. Abrir los huesos es difícil: lo hacen las mujeres de los pueblos, a mano, golpe a golpe, entre dos piedras. Algunos pastores, hay que decirlo, suben a las cabras ellos mismos cuando ven venir a alguien con una cámara.",
+      "pulga": "Cabras en un árbol. Briska ha frenado el taxi con un ladrido. Las ha mirado mucho rato, una por una. Luego ha mirado el árbol. Luego se ha mirado las patas. Ha intentado subir. Ha llegado hasta donde llega un labrador, que es el suelo. Una cabra la ha mirado desde arriba, masticando. No ha dicho nada, pero se le ha entendido todo.",
+      "autor": "Holger Uwe Schmitt", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:%22Baumziegen%22_in_Marokko._03.jpg"
+    },
+    {
+      "id": "dunas", "titulo": "El mar de arena", "lugar": "Erg Chebbi, Merzuga", "w": 1280, "h": 853,
+      "texto": "Al final de la carretera empieza el Sáhara, el desierto más grande del mundo. Casi todo él es piedra y llanura; la arena es solo una parte. Pero aquí, de pronto, hay un mar de dunas de casi treinta kilómetros de largo, y algunas pasan de los ciento cincuenta metros. No están quietas: el viento las empuja, y cada mañana han cambiado un poco de forma. A veces, cuando la arena resbala, la duna hace un ruido grave, como un zumbido. De día el suelo quema. De noche hace frío de abrigo, y se ven tantas estrellas que cuesta encontrar las de siempre.",
+      "pulga": "Briska ha subido una duna corriendo. Por cada dos pasos hacia arriba, bajaba uno. Ha llegado. Ha mirado alrededor. Ha preguntado dónde estaba el mar, porque para tanta playa tenía que haber uno. Luego ha bajado rodando, sin querer, y dice que ha sido queriendo. Tengo arena en el cuaderno. Me temo que es para siempre.",
+      "autor": "Holger Uwe Schmitt", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:%22Ein_beeindruckender_Teil_der_Sahara%22._14.jpg"
+    }
+  ]
+}
