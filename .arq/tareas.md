@@ -82,6 +82,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-28 · Francia: paseo de 9 láminas (de Étretat a la Camarga) y 3 puzzles (torre Eiffel, Chambord, lavanda), con 12 imágenes de Commons acreditadas en `Seed/mundo/francia/CREDITOS.md` (Atlas).
 - 2026-12-28 · Reino Unido: dos murdokus de la colección «reinounido» («El bollo de las cinco y dos», fácil, y «La maleta que sonaba», difícil), de tres sospechosos, sin Gwen entre ellos; solución única comprobada (`comprobar.py`) (Atlas).
 - 2026-12-28 · Reino Unido: dos cuentos («Dick Whittington y su gato», «Jack y las habichuelas mágicas») y dos capítulos de historia («La niña que encontró un monstruo», Mary Anning; «Los primeros perros guía», con el visto bueno de Arq), con cuatro imágenes de dominio público acreditadas; el ogro de Jack no muere: se queda arriba sin escalera (Atlas).
 - 2026-12-28 · Reino Unido: paseo de 9 láminas (de las Tierras Altas a Londres) y 3 puzzles (puente de la Torre, Stonehenge, Eilean Donan), con 12 imágenes de Commons acreditadas en `Seed/mundo/reinounido/CREDITOS.md` (Atlas).

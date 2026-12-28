@@ -1,0 +1,22 @@
+{
+  "puzzles": [
+    {
+      "id": "eiffel", "titulo": "La torre que era para veinte años", "lugar": "Torre Eiffel, París", "w": 960, "h": 1777,
+      "dato": "La hicieron para una feria, la Exposición de 1889, en dos años y dos meses. Son dieciocho mil piezas de hierro, unidas por dos millones y medio de remaches, como un mecano gigante. Mide 330 metros y durante cuarenta años fue lo más alto que había construido nadie. A muchos les pareció horrible, y además el permiso era solo para veinte años: luego había que desmontarla. La salvó la radio: resultó ser la mejor antena de Francia. Se pinta entera cada siete años, a brocha, con sesenta toneladas de pintura. Y en verano, con el calor, el hierro se estira y la torre crece unos quince centímetros.",
+      "pulga": "Briska quiere saber si en invierno encoge y, en ese caso, cuánto mide de verdad. He dicho que 330. Ha preguntado en qué mes. La maestra ha olido desde abajo y ha dicho «pintura». Hace años que la pintaron y lo huele. No sé si admirarla o cambiarme de mesa.",
+      "autor": "Benh Lieu Song", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg"
+    },
+    {
+      "id": "chambord", "titulo": "El castillo de las dos escaleras", "lugar": "Castillo de Chambord, valle del Loira", "w": 1280, "h": 513,
+      "dato": "Un rey, Francisco I, lo mandó empezar en 1519 para tener dónde dormir cuando iba de caza. Le salió un poco grande: 426 habitaciones, 282 chimeneas y 77 escaleras. El tejado parece una ciudad en miniatura, con torres, torrecillas y chimeneas que no se repiten. En el centro hay una escalera famosa: son dos escaleras de caracol enroscadas una dentro de otra. Si una persona sube por una y otra por la otra, se ven por las ventanas pero no se cruzan nunca. Dicen que la idea fue de Leonardo da Vinci, que vivió sus últimos años cerca de aquí. El rey durmió en su castillo, en total, unas setenta noches.",
+      "pulga": "Cuatrocientas veintiséis habitaciones para setenta noches. La maestra ha dicho «bof», y esta vez estoy con ella. Briska ha propuesto subir ella por una escalera y yo por la otra. Le he recordado que yo voy encima de ella. Lo ha pensado un rato y dice que entonces ya nos hemos cruzado.",
+      "autor": "Benh Lieu Song", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Chambord_Castle_Northwest_facade.jpg"
+    },
+    {
+      "id": "lavanda", "titulo": "El campo que huele desde lejos", "lugar": "Campos de lavanda, Provenza", "w": 1280, "h": 960,
+      "dato": "En Provenza, al sur, los campos se ponen de este color entre mediados de junio y principios de agosto. Es lavanda. Su nombre viene de «lavar»: los romanos ya la echaban al agua del baño. Se planta en filas redondeadas, como lomos, y se siega en pleno verano. Luego se destila con vapor para sacarle el aceite, que es lo que huele: hacen falta más de cien kilos de flores para llenar una botella de un litro. Entre las filas trabajan millones de abejas, y la miel sale con ese sabor. En las casas se mete en saquitos, en los armarios, porque a las polillas no les gusta nada.",
+      "pulga": "Briska ha estornudado once veces seguidas. La maestra se ha quedado en el borde del campo, quieta, con los ojos cerrados y la nariz arriba, mucho rato. No ha dicho «bof». No ha dicho «pas mal». No ha dicho nada. Dice Briska que eso, en ella, es aplaudir.",
+      "autor": "Dmytro Ivashchenko", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:France_Provence_lavender_fields.jpg"
+    }
+  ]
+}

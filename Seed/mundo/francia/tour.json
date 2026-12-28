@@ -1,0 +1,58 @@
+{
+  "laminas": [
+    {
+      "id": "etretat", "titulo": "El elefante que bebe", "lugar": "Acantilados de Étretat, Normandía", "w": 1280, "h": 636,
+      "texto": "Al otro lado del mar la historia sigue: esta es la misma tiza blanca que dejamos en Dover, que pasa por debajo del agua y vuelve a asomar aquí. El mar la ha ido mordiendo hasta hacerle un arco y dejar suelta una aguja de más de cincuenta metros. Un escritor de aquí dijo que el arco parecía un elefante metiendo la trompa en el agua, y ya nadie lo ve de otra manera. Un pintor, Monet, lo pintó decenas de veces: por la mañana, por la tarde, con niebla, con tormenta. Decía que nunca era el mismo.",
+      "pulga": "La maestra ha olido el aire un rato largo y ha dicho «tiza». Luego «algas». Luego «un señor que ha comido mejillones, a doscientos metros». Briska ha mirado al elefante y ha preguntado cuándo acaba de beber. Lleva así unos cuantos miles de años. Tiene mucha sed.",
+      "autor": "W. Bulach", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:00_3010_Aiguille_und_Porte_d%E2%80%99Aval_bei_%C3%89tretat,_Frankreich.jpg"
+    },
+    {
+      "id": "louvre", "titulo": "El palacio de los treinta y cinco mil cuadros", "lugar": "Museo del Louvre, París", "w": 1280, "h": 538,
+      "texto": "Primero fue un castillo con foso, hace más de ochocientos años. Luego, el palacio de los reyes. Desde 1793 es un museo, y hoy es el más visitado del mundo: enseña unas treinta y cinco mil obras, y guarda diez veces más en los almacenes. Si miraras cada una medio minuto, sin comer ni dormir, tardarías doce días. La pirámide de cristal de la entrada es de 1989 y al principio no le gustaba a casi nadie. La obra más famosa es un retrato pequeño, de 77 por 53 centímetros: la Gioconda. En 1911 la robaron. Tardó dos años en aparecer, y la gente hacía cola para mirar el hueco en la pared.",
+      "pulga": "Colas para ver un hueco. La maestra ha dicho «bof». Briska dice que ella también ha mirado mucho rato un plato vacío y que lo entiende. Yo he preguntado si dejan entrar pulgas. No lo pone en ningún cartel, y lo que no está prohibido lo apunto como permitido.",
+      "autor": "Benh Lieu Song", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Louvre_Museum_Wikimedia_Commons.jpg"
+    },
+    {
+      "id": "pan", "titulo": "La barra que tiene ley", "lugar": "Baguettes recién hechas", "w": 960, "h": 1443,
+      "texto": "Esto es una baguette, que quiere decir «varita». Mide unos sesenta y cinco centímetros, pesa un cuarto de kilo y en Francia es un asunto muy serio. Tan serio que hay una ley, de 1993: la baguette «de tradición» solo puede llevar harina, agua, sal y levadura. Nada más, y se hace en la misma panadería donde se vende. Se hornean miles de millones al año. Como al día siguiente está dura, se compra a diario, y muchos se comen la punta por el camino. Cada año París elige su mejor baguette, y el panadero que gana le sirve el pan al presidente durante un año entero.",
+      "pulga": "La punta por el camino. Briska ha preguntado si eso es obligatorio o solo costumbre. La maestra ha olido las tres barras de la foto, una por una, sin tocarlas, y ha dicho «pas mal». Dicen que viniendo de ella es una medalla. No se ha comido ni una miga. No lo entiendo, pero lo he visto.",
+      "autor": "jules / stonesoup", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Baguettes_-_stonesoup.jpg"
+    },
+    {
+      "id": "carnac", "titulo": "Tres mil piedras en fila", "lugar": "Alineamientos de Carnac, Bretaña", "w": 1280, "h": 960,
+      "texto": "En Bretaña, en la punta de Francia que mira al océano, hay casi tres mil piedras de pie, puestas en filas, a lo largo de cuatro kilómetros. Las más grandes miden cuatro metros. Las plantaron hace unos seis mil quinientos años: son dos mil años más viejas que Stonehenge y que las pirámides de Egipto. Quienes lo hicieron no tenían rueda, ni metal, ni escritura, así que no dejaron dicho para qué. La leyenda cuenta que son un ejército romano entero, convertido en piedra cuando iba marchando. Por eso están tan bien formados.",
+      "pulga": "Briska ha dicho que a la maestra Gwen le habría encantado: tres mil en fila y ninguno se sale. La maestra de aquí ha olido una piedra y ha dicho «liquen». Luego otra: «liquen». Va por la número once. Le quedan dos mil novecientas y no parece tener prisa.",
+      "autor": "Snjeschok", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Carnac_megalith_alignment_1.jpg"
+    },
+    {
+      "id": "duna", "titulo": "La montaña que anda", "lugar": "Duna de Pilat, costa del Atlántico", "w": 1280, "h": 853,
+      "texto": "La duna más alta de Europa. Mide más de cien metros de alto, casi tres kilómetros de largo y tiene de un lado el océano y del otro un bosque de pinos. Y no se está quieta. El viento del mar empuja la arena hacia dentro, y la duna avanza entre uno y cinco metros cada año, comiéndose el bosque: hay pinos enterrados hasta la copa. Ya se ha tragado caminos, una casa y un trozo de carretera. Para subirla ponen una escalera en verano. En otoño la quitan y hay que trepar por la arena: dos pasos para arriba y uno para abajo.",
+      "pulga": "Briska ha subido corriendo. La maestra ha subido despacio, con sus cuatro pezuñas, hundiéndose hasta la barriga, sin quejarse. Arriba ha olido hacia el mar y ha dicho «ostras». Yo creía que era un taco. Eran ostras: las crían ahí abajo, en la bahía. Tiene una nariz que da miedo.",
+      "autor": "Camlamb", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Dune_du_Pilat_2.jpg"
+    },
+    {
+      "id": "carcasona", "titulo": "La ciudad de las cincuenta y dos torres", "lugar": "Ciudad amurallada de Carcasona", "w": 1280, "h": 755,
+      "texto": "Una ciudad entera metida dentro de dos murallas, una dentro de otra, con tres kilómetros de muro y cincuenta y dos torres. Hace ciento setenta años estaba medio caída y la iban a derribar; un arquitecto se empeñó en salvarla y tardaron medio siglo en arreglarla. Tiene una leyenda. La ciudad llevaba años sitiada y solo quedaban un cerdo y un saco de trigo. Entonces la señora del castillo, la dama Carcas, hizo que el cerdo se comiera el trigo y lo tiró por la muralla. Los de fuera pensaron: si les sobra para cebar cerdos, no se rendirán nunca. Y se fueron.",
+      "pulga": "La maestra ha escuchado la leyenda entera sin mover una oreja. Al acabar ha dicho, despacio, que la idea fue de la señora, pero que el trabajo lo hizo el cerdo. Es la frase más larga que le he oído. Briska ha preguntado si al cerdo le pasó algo. La maestra ha dicho que en su versión, no.",
+      "autor": "Chensiyuan", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:1_carcassonne_aerial_2016.jpg"
+    },
+    {
+      "id": "millau", "titulo": "El puente por encima de las nubes", "lugar": "Viaducto de Millau", "w": 1280, "h": 852,
+      "texto": "El puente más alto del mundo. La punta de sus mástiles está a 343 metros del suelo: más arriba que la torre Eiffel. Los coches pasan a 270 metros por encima de un río, y hay mañanas en que la niebla llena el valle y el puente queda flotando sobre las nubes, con los coches cruzando por el cielo. Mide dos kilómetros y medio y se apoya en solo siete pilares. Lo abrieron en 2004. Lo montaron en tierra, a los dos lados del valle, y lo fueron empujando poco a poco por encima de los pilares hasta que las dos mitades se tocaron en el centro. Encajaron.",
+      "pulga": "Briska ha mirado hacia abajo desde el mirador y luego ha mirado hacia otra parte. La maestra no ha mirado: ha olido. Dice que a esa altura el aire no huele a nada y que eso la pone nerviosa. Yo he apuntado que encajó. A mí no me encaja ni el capuchón del lápiz.",
+      "autor": "Stefan Krause", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Creissels_et_Viaduct_de_Millau.jpg"
+    },
+    {
+      "id": "puente", "titulo": "El río que cruzaba un río", "lugar": "Pont du Gard", "w": 1280, "h": 494,
+      "texto": "Esto no es un puente para personas. Es un puente para agua. Lo levantaron los romanos hace casi dos mil años, para llevar el agua de unas fuentes hasta una ciudad que estaba a cincuenta kilómetros. El agua iba por un canal en lo más alto, tapado con losas, y bajaba sola, sin bombas: en esos cincuenta kilómetros el canal desciende menos de veinte metros. Eso es medir muy fino. El puente tiene tres pisos de arcos, casi cincuenta metros de alto, y sus piedras, algunas de seis toneladas, están puestas una sobre otra sin nada que las pegue. Lleva así veinte siglos.",
+      "pulga": "Briska ha preguntado para qué quería tanta agua una ciudad. Para fuentes, para baños y para las letrinas, que ya las tenían con agua corriente. La maestra ha olido la piedra y ha dicho «romanos». He preguntado si de verdad huele a romanos. Me ha mirado. No he vuelto a preguntar.",
+      "autor": "Benh Lieu Song", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Pont_du_Gard_BLS.jpg"
+    },
+    {
+      "id": "camarga", "titulo": "Los caballos que nacen oscuros", "lugar": "Caballos de la Camarga", "w": 1280, "h": 851,
+      "texto": "Donde el río Ródano llega al mar se deshace en un laberinto de charcas, juncos y sal: la Camarga. Aquí viven en libertad estos caballos, que son de una raza de las más antiguas de Europa. De mayores son blancos. Pero nacen negros o marrones, y se van aclarando poco a poco: tardan unos cuatro años en quedarse así. Tienen los cascos anchos, para no hundirse en el barro. Los montan los vaqueros de la zona para guiar a unos toros negros que también andan sueltos. Y encima de todos pasan los flamencos, que aquí crían por miles y que son rosas por lo que comen.",
+      "pulga": "Briska nació negra y sigue negra. Lo ha comentado con cierta preocupación, por si se le pasa el plazo. La maestra dice que ella nació rosa y sigue rosa, y que no hay que darle más vueltas, pequeña. Luego ha olido el barro y ha dicho «sal». Aquí ha acertado hasta yo.",
+      "autor": "Jeremy Atkinson", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Camargue_horses.jpg"
+    }
+  ]
+}
