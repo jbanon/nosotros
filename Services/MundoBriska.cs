@@ -225,8 +225,11 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Cuento(Japon, "momotaro", "El niño del melocotón", "Momotarō, tres bolitas de mijo y un perro que se apuntó el primero"),
         Cuento(Japon, "kaguya", "La princesa de la luna", "El cuento más antiguo de Japón: una caña que brilla, cinco pretendientes y un monte que echa humo"),
 
+        Cuento(Japon, "urashima", "El pescador que llegó tarde", "Urashima Tarō, una tortuga agradecida y una caja que no había que abrir"),
+
         Historia(Japon, "samurais", "Los que sirven", "Los samuráis, el shōgun y un viento que llegó dos veces a tiempo"),
         Historia(Japon, "cerrado", "El país cerrado con llave", "Dos siglos y medio de paz, una isla con forma de abanico y cuatro barcos negros"),
+        Historia(Japon, "flotante", "El mundo flotante", "Estampas al precio de un cuenco de fideos, una ola con garras y un viejo loco por el dibujo"),
 
         // India (textos de Atlas): dos cuentos y dos capítulos de la maestra Moti
         Cuento(India, "mono", "El mono y el cocodrilo", "Un cuento de hace dos mil años, un río muy ancho y un corazón guardado en una rama"),

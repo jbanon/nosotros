@@ -28,7 +28,7 @@ Ningún japonés podía salir del país. El que saliera y volviera, pena de muer
 
 No se podían construir barcos grandes, de los que cruzan el océano.
 
-Los españoles, fuera. Los portugueses, fuera, en 1639.
+A los españoles ya los habían echado en 1624. A los portugueses, en 1639.
 
 Y así se quedó Japón más de doscientos años.
 
