@@ -190,14 +190,14 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Pruebas =
         [
             new("arcade", "لعب", "laʿib · juego", "La prueba de los reflejos", "Las trampas de la pirámide: tres cámaras, un suelo con sorpresas y ni una pizca de suerte. Todo se deduce.", "/Juegos/Piramide", "Reflejos", "momia"),
-            new("puzzles", "صورة", "ṣūra · imagen", "La prueba de la paciencia", "Tres fotos de un país que lleva cinco mil años sin prisa.", "/Mundo/Egipto/Puzzles", "Paciencia", "escriba") { Pronto = true },
+            new("puzzles", "صورة", "ṣūra · imagen", "La prueba de la paciencia", "Las pirámides, un templo que se mudó de sitio y un gato de hace tres mil años. Rotos en trozos. Ella no ha sido.", "/Mundo/Egipto/Puzzles", "Paciencia", "escriba"),
             new("murdokus", "لغز", "lughz · enigma", "La prueba del olfato", "En El Cairo siempre falta algo de algún puesto. Y siempre hay una gata que lo ha visto.", "/Mundo/Egipto/Murdokus", "Olfato", "arqueologa") { Pronto = true },
             new("cuentos", "حكاية", "ḥikāya · cuento", "La prueba del oído", "Cuentos de un país viejísimo, contados desde una azotea.", "/Mundo/Egipto/Cuentos", "Oído", "barquera") { Pronto = true },
             new("historia", "ذاكرة", "dhākira · memoria", "La prueba de la memoria", "Cómo se levanta una pirámide y cómo se aprende a leer lo que nadie sabía leer.", "/Mundo/Egipto/Historia", "Memoria", "arquitecta") { Pronto = true },
         ],
         Extras =
         [
-            new("tour", "سفر", "safar · viaje", "Un paseo por Egipto", "Nilo arriba, con la maestra Nefer delante. No espera a nadie.", null),
+            new("tour", "سفر", "safar · viaje", "Un paseo por Egipto", "Nilo arriba, con la maestra Nefer delante. No espera a nadie.", "/Mundo/Egipto/Tour"),
         ],
     };
 
