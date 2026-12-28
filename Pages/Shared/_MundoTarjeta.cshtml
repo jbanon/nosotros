@@ -1,17 +1,41 @@
 @* Tarjeta de «Briska por el mundo», permanente en la portada de todos (Javier, 2026-12-27): Para ti, la de los niños y Juegos.
-   Anuncia la última parada abierta: China y, desde el 31-12 a las 16:00, Japón (antes no dice nada: es sorpresa, también para el
-   administrador). Lleva el aviso «nuevo» mientras no se haya entrado nunca o no se haya leído la llegada a Japón. Estilos en app.css. *@
+   Anuncia la última parada abierta: China; desde el 31-12 a las 16:00, Japón; desde el 7-1, India (antes no dice nada: es sorpresa,
+   también para el administrador). Lleva el aviso «nuevo» mientras no se haya entrado nunca o no se haya leído la llegada a Japón. Estilos en app.css. *@
 @inject Love.Services.MundoBriska MundoB
 @{
     var japon = Love.Services.MundoBriska.Japon.YaAbierto;
+    var india = Love.Services.MundoBriska.India.YaAbierto;
     var nuevoMundo = false;
     if (int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var uidMundo))
     {
         var hechoMundo = await MundoB.Hecho(uidMundo);
-        nuevoMundo = !hechoMundo.Contains(Love.Services.MundoBriska.Visto) || (japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
+        nuevoMundo = !hechoMundo.Contains(Love.Services.MundoBriska.Visto)
+            || (india ? !hechoMundo.Contains(Love.Services.MundoBriska.India.Llegada) : japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
     }
 }
-@if (japon)
+@if (india)
+{
+<a class="mu-tarjeta mu-tarjeta-india" href="/Mundo">
+    <span class="mu-tarjeta-arte" aria-hidden="true">
+    <svg class="mu-tarjeta-farol mu-tarjeta-cupula" viewBox="0 0 48 44" aria-hidden="true">
+        <g fill="#fff4dc" stroke="#6b2a1a" stroke-width="1.3" stroke-linejoin="round">
+            <path d="M24 2v5" fill="none" stroke-linecap="round" /><circle cx="24" cy="8" r="1.800" />
+            <path d="M24 10c-9 4-13 9-13 15 0 3 1.500 5 3 6h20c1.500-1 3-3 3-6 0-6-4-11-13-15z" />
+            <path d="M9 31h30v4H9z" /><path d="M11 35h26v8H11z" />
+            <path d="M20 43v-4.500c0-2 1.800-3.500 4-3.500s4 1.500 4 3.500V43z" fill="#e0a21a" />
+        </g>
+    </svg>
+    <span class="mu-tarjeta-hanzi" lang="hi" aria-hidden="true">भारत</span>
+    </span>
+    <span class="mu-tarjeta-txt">
+        <small>Briska por el mundo@(nuevoMundo ? " · ¡nuevo!" : "")</small>
+        <b>Tercera parada: India</b>
+        <span>@(nuevoMundo ? "La caja de farolillos ha salido por urgente. Con perra dentro." : "La maestra Moti, las cinco pruebas y una cobra muy golosa.")</span>
+    </span>
+    <span class="mu-tarjeta-ir" aria-hidden="true">›</span>
+</a>
+}
+else if (japon)
 {
 <a class="mu-tarjeta mu-tarjeta-japon" href="/Mundo">
     <svg class="mu-tarjeta-farol mu-tarjeta-torii" viewBox="0 0 48 48" aria-hidden="true">

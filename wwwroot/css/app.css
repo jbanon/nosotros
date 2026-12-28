@@ -2941,6 +2941,7 @@ button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0
 @font-face { font-family: 'Pincel'; src: url('/fonts/mashanzheng-mundo.woff2') format('woff2'); font-display: swap; }
 /* Kanji de pincel para Japón (Yuji Syuku, OFL, recortada; ver Seed/mundo/CREDITOS.md) */
 @font-face { font-family: 'PincelJa'; src: url('/fonts/yujisyuku-mundo.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'PincelHi'; src: url('/fonts/yatraone-mundo.woff2') format('woff2'); font-display: swap; }   /* India: Yatra One recortada */
 /* Tarjeta de China en las portadas (Para ti, niños y Juegos): laca roja con filete de oro; colores fijos, igual en claro y en oscuro */
 .mu-tarjeta { position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 15px 12px 15px 14px; border-radius: 18px; overflow: hidden; color: #fff4dc; text-decoration: none;
   background: radial-gradient(130% 150% at 0% 0%, #cf3a2d 0%, #b3261e 45%, #8c1c16 100%); box-shadow: 0 10px 24px rgba(140, 28, 22, .3), inset 0 0 0 1.5px #c9a227, inset 0 0 0 5px rgba(0, 0, 0, .1); }
@@ -2959,6 +2960,12 @@ button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0
 .mu-tarjeta-japon .mu-tarjeta-torii { align-self: center; width: 40px; height: 40px; margin: 0; animation: none; }
 .mu-tarjeta-japon .mu-tarjeta-hanzi { font-family: 'PincelJa', 'Pincel', serif; color: #f4efe2; }
 .mu-tarjeta-japon .mu-tarjeta-txt small, .mu-tarjeta-japon .mu-tarjeta-ir { color: #f6b9c8; }
+/* Y cuando es India: azafrán y rosa, cúpula quieta y la palabra en devanagari debajo, en horizontal */
+.mu-tarjeta-india { background: radial-gradient(130% 150% at 0% 0%, #e8862a 0%, #c9541a 45%, #8f2f4a 100%); box-shadow: 0 10px 24px rgba(143, 47, 74, .3), inset 0 0 0 1.5px #f0c765, inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-tarjeta-arte { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.mu-tarjeta-india .mu-tarjeta-cupula { align-self: center; width: 40px; height: 37px; margin: 0; animation: none; }
+.mu-tarjeta-india .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelHi', sans-serif; font-size: 1.3rem; color: #fff4dc; }
+.mu-tarjeta-india .mu-tarjeta-txt small, .mu-tarjeta-india .mu-tarjeta-ir { color: #ffe2a0; }
 
 /* ===== Nuestro 2026: tarjeta de las portadas (31-12 a 15-01). La página, en css/resumen.css ===== */
 .rs-tarjeta { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; margin: 0 0 14px; padding: 14px 14px 14px 16px; border-radius: 18px; color: #1e2b10; background: #d9ec9f; text-decoration: none; box-shadow: 0 10px 24px rgba(70, 95, 20, .22); }

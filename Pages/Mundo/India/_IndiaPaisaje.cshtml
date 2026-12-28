@@ -1,0 +1,81 @@
+@* Cabecera de India: un palacio de mármol con su cúpula al amanecer, el estanque delante, palmeras, cometas en el cielo y
+   guirnaldas de caléndulas colgadas, como en las fiestas. Dibujo propio (SVG). *@
+@{
+    var ci = System.Globalization.CultureInfo.InvariantCulture;
+    string N(double v) => v.ToString("0.#", ci);
+    // Guirnaldas: tres ondas de flores que cuelgan del borde de arriba
+    var flores = new List<(double X, double Y, double R, bool Oro)>();
+    for (var g = 0; g < 3; g++)
+        for (var i = 0; i <= 12; i++)
+        {
+            var u = i / 12.0; var x = -6 + g * 134 + u * 134; var y = 4 + Math.Sin(u * Math.PI) * (30 + g % 2 * 8);
+            flores.Add((x, y, 5.2 - (i % 3) * .5, (i + g) % 2 == 0));
+        }
+    var cometas = new (double X, double Y, double G, string C)[] { (64, 96, -18, "var(--mu-rojo)"), (262, 104, 14, "var(--mu-jade)"), (352, 128, 24, "var(--mu-flor)"), (36, 142, -8, "var(--mu-azul)") };
+}
+<svg class="mu-paisaje" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Un palacio de mármol con cúpula al amanecer, un estanque, palmeras, cometas y guirnaldas de flores naranjas">
+    <defs>
+        <linearGradient id="mu-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-cielo-1)" /><stop offset=".7" stop-color="var(--mu-cielo-2)" /><stop offset="1" stop-color="var(--mu-papel)" /></linearGradient>
+        <linearGradient id="mu-niebla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-niebla)" stop-opacity="0" /><stop offset=".55" stop-color="var(--mu-niebla)" stop-opacity=".9" /><stop offset="1" stop-color="var(--mu-niebla)" stop-opacity="0" /></linearGradient>
+        <linearGradient id="mu-agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-niebla)" stop-opacity=".2" /><stop offset=".5" stop-color="var(--mu-papel)" stop-opacity=".9" /><stop offset="1" stop-color="var(--mu-papel)" /></linearGradient>
+        <linearGradient id="mu-marmol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--mu-nieve)" /><stop offset=".6" stop-color="var(--mu-nieve)" /><stop offset="1" stop-color="var(--mu-niebla)" /></linearGradient>
+        <radialGradient id="mu-halo"><stop offset=".5" stop-color="var(--mu-sol)" stop-opacity=".3" /><stop offset="1" stop-color="var(--mu-sol)" stop-opacity="0" /></radialGradient>
+    </defs>
+    <rect width="390" height="300" fill="url(#mu-cielo)" />
+    <circle cx="195" cy="150" r="118" fill="url(#mu-halo)" />
+    <circle cx="195" cy="150" r="58" fill="var(--mu-sol)" />
+    @* cometas *@
+    @foreach (var c in cometas)
+    {
+        <g class="mu-cometa" transform="translate(@N(c.X) @N(c.Y)) rotate(@N(c.G))">
+            <path d="M0-9L7 0 0 11-7 0z" fill="@c.C" stroke="var(--mu-monte)" stroke-width=".8" stroke-linejoin="round" />
+            <path d="M0-9V11M-7 0H7" stroke="var(--mu-monte)" stroke-width=".6" opacity=".5" />
+            <path d="M0 11c3 6-3 10 1 17" fill="none" stroke="var(--mu-monte)" stroke-width=".8" stroke-linecap="round" opacity=".7" />
+        </g>
+    }
+    <rect class="mu-bruma b1" x="-60" y="190" width="510" height="56" fill="url(#mu-niebla)" />
+    @* el palacio: basamento, cuatro torres con templete y la cúpula *@
+    <g fill="url(#mu-marmol)" stroke="var(--mu-monte)" stroke-width="1.2" stroke-linejoin="round">
+        @foreach (var x in new[] { 74.0, 316.0 })
+        {
+            <path d="M@(N(x - 5)) 250V140h10v110z" />
+            <path d="M@(N(x - 8)) 140h16M@(N(x - 8)) 176h16M@(N(x - 8)) 212h16" fill="none" />
+            <path d="M@(N(x - 7)) 140v-10h14v10zM@(N(x - 8)) 130c0-9 16-9 16 0z" />
+            <path d="M@(N(x)) 123v-6" fill="none" stroke-linecap="round" />
+        }
+        <path d="M112 250v-66h166v66z" />
+        <path d="M150 250v-84h90v84z" />
+        @* cúpulas pequeñas *@
+        <path d="M122 184v-10h26v10zM120 174c0-15 30-15 30 0z" /><path d="M242 184v-10h26v10zM240 174c0-15 30-15 30 0z" />
+        @* la cúpula grande, de cebolla *@
+        <path d="M168 166v-12h54v12z" />
+        <path d="M195 82c-22 12-34 28-34 46 0 11 4 20 9 26h50c5-6 9-15 9-26 0-18-12-34-34-46z" />
+        <path d="M195 82v-14" fill="none" stroke-linecap="round" /><circle cx="195" cy="66" r="2.600" />
+        <path d="M135 174v-6M255 174v-6" fill="none" stroke-linecap="round" />
+    </g>
+    @* arcos: el grande del centro y dos a cada lado *@
+    <g fill="var(--mu-monte)" opacity=".8">
+        <path d="M178 250v-44c0-13 8-22 17-28 9 6 17 15 17 28v44z" />
+        <path d="M122 250v-26c0-7 4-12 8-15 4 3 8 8 8 15v26zM252 250v-26c0-7 4-12 8-15 4 3 8 8 8 15v26z" opacity=".75" />
+        <path d="M124 208v-8c0-4 3-7 6-9 3 2 6 5 6 9v8zM254 208v-8c0-4 3-7 6-9 3 2 6 5 6 9v8zM156 208v-10c0-4 3-8 6-10 3 2 6 6 6 10v10zM222 208v-10c0-4 3-8 6-10 3 2 6 6 6 10v10z" opacity=".55" />
+    </g>
+    <path d="M60 250h270v6H60z" fill="var(--mu-nieve)" stroke="var(--mu-monte)" stroke-width="1.2" />
+    @* palmeras a los lados *@
+    <g fill="none" stroke="var(--mu-monte)" stroke-linecap="round">
+        <path d="M28 262c2-28 0-52-4-74" stroke-width="3.400" />
+        <path d="M24 188c-12-8-22-6-28 2M24 188c-8-12-18-16-26-12M24 188c2-14 10-20 20-20M24 188c12-6 22-2 28 6M24 188c10 2 16 10 16 20" stroke-width="2.600" />
+        <path d="M364 262c-2-24 0-44 4-62" stroke-width="3.400" />
+        <path d="M368 200c12-8 22-6 28 2M368 200c8-12 18-16 26-12M368 200c-2-14-10-20-20-20M368 200c-12-6-22-2-28 6M368 200c-10 2-16 10-16 20" stroke-width="2.600" />
+    </g>
+    @* el estanque, con el reflejo roto en rayas *@
+    <rect x="0" y="256" width="390" height="44" fill="url(#mu-agua)" />
+    <g stroke="var(--mu-sol)" stroke-linecap="round" opacity=".35"><path d="M176 264h38M168 272h54M182 280h26M174 288h42" stroke-width="2" /></g>
+    <g stroke="var(--mu-monte)" stroke-width="1.200" stroke-linecap="round" opacity=".22"><path d="M40 270h44M290 276h52M96 286h30M250 290h36" /></g>
+    @* guirnaldas de caléndulas *@
+    <g class="mu-guirnalda">
+        @foreach (var f in flores)
+        {
+            <circle cx="@N(f.X)" cy="@N(f.Y)" r="@N(f.R)" fill="@(f.Oro ? "var(--mu-oro)" : "var(--mu-flor)")" stroke="var(--mu-rojo-osc)" stroke-width=".6" />
+        }
+    </g>
+</svg>

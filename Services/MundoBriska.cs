@@ -124,8 +124,46 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
+    /// <summary>
+    /// India (Javier, 2026-12-28): se abre el jueves 7-1-2027 a las 16:00. La maestra Moti es una elefanta que no olvida nada.
+    /// Primera «parada estándar» (ver .arq/borradores/ruta-mundo.md): más pequeña que China y Japón, con un paseo por el país.
+    /// </summary>
+    public static readonly Pais India = new("india", "India", "भारत", "hi", "/Mundo/India")
+    {
+        Parada = "Tercera parada", Icono = "mu-cupula", Maestro = "La maestra Moti", Lon = 77.2, Lat = 28.6, Episodio = 3,
+        Abre = new DateTime(2027, 1, 7, 16, 0, 0),
+        Resumen = "La maestra Moti, una elefanta que se acuerda de todo; cinco pruebas, siete Briskas y una cobra muy golosa.",
+        Emoji = "🐘", SalaTexto = "Siete disfraces más. El de yogui lo traía ensayado de casa.", BriskaSello = "maharani",
+        Pruebas =
+        [
+            new("arcade", "खेल", "khel · juego", "La prueba de los reflejos", "Serpiente golosa: una cobra con hambre, un bazar lleno de dulces y ningún freno.", "/Mundo/India/Serpiente", "Reflejos", "yogui") { Pronto = true },
+            new("puzzles", "चित्र", "chitra · imagen", "La prueba de la paciencia", "Un palacio de mármol, otro con casi mil ventanas y un pozo con más escaleras que agua.", "/Mundo/India/Puzzles", "Paciencia", "holi") { Pronto = true },
+            new("murdokus", "खोज", "khoj · búsqueda", "La prueba del olfato", "Faltan dulces de la boda. Y hay migas en más de un bigote.", "/Mundo/India/Murdokus", "Olfato", "kathakali") { Pronto = true },
+            new("cuentos", "कथा", "kathā · cuento", "La prueba del oído", "Cuentos de hace dos mil años, con animales que hablan y casi siempre tienen razón.", "/Mundo/India/Cuentos", "Oído", "bollywood") { Pronto = true },
+            new("historia", "याद", "yād · memoria", "La prueba de la memoria", "De dónde salió el cero y quién levantó el edificio más bonito del mundo. La maestra no regala nada.", "/Mundo/India/Historia", "Memoria", "criquet") { Pronto = true },
+        ],
+        Extras =
+        [
+            new("tour", "सैर", "sair · paseo", "Un paseo por India", "De las montañas al mar, con la maestra Moti delante abriendo paso."),
+        ],
+    };
+
     /// <summary>Las paradas, en el orden del viaje. Las que tienen fecha no existen para nadie (salvo el administrador) hasta que llega: ver <see cref="Pais.Abierto"/>.</summary>
-    public static readonly Pais[] Paises = [China, Japon];
+    public static readonly Pais[] Paises = [China, Japon, India];
+    /// <summary>
+    /// Las que se enseñan en el mapa y en el pasaporte: las que ya puede abrir y, cerrada, solo la siguiente («próximamente»).
+    /// De las de más allá no se dice ni el nombre: el destino es sorpresa.
+    /// </summary>
+    public static IEnumerable<Pais> Visibles(System.Security.Claims.ClaimsPrincipal u)
+    {
+        var anunciada = false;
+        foreach (var p in Paises)
+        {
+            if (p.Abierto(u)) { yield return p; continue; }
+            if (anunciada) yield break;
+            anunciada = true; yield return p;
+        }
+    }
     public static Pais? PaisDe(string? id) => Paises.FirstOrDefault(p => p.Id == id);
 
     public static readonly Lectura[] Lecturas =
@@ -134,6 +172,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(China.Llegada, "china/llegada.md", "diario", "De cómo llegamos a China sin billete", "Diario de Bripulgosa · China, día 1", "到", "Hemos llegado", "/Mundo/China", "china"),
         new(China.Despedida, "china/sello.md", "diario", "De cómo nos sellaron el pasaporte", "Diario de Bripulgosa · China, último día", "中国", "Sellado", "/Mundo", "china"),
         new(Japon.Llegada, "japon/llegada.md", "diario", "De cómo llegamos a Japón en la misma caja", "Diario de Bripulgosa · Japón, día 1", "着", "Hemos llegado", "/Mundo/Japon", "japon"),
+        new(India.Llegada, "india/llegada.md", "diario", "De cómo llegamos a India por urgente", "Diario de Bripulgosa · India, día 1", "यात्रा", "Hemos llegado", "/Mundo/India", "india"),
         new(Japon.Despedida, "japon/sello.md", "diario", "De cómo el maestro encontró el sello", "Diario de Bripulgosa · Japón, último día", "日本", "Sellado", "/Mundo", "japon"),
         // Los cuentos del maestro Shi (la prueba del oído): los cuenta él, los apunta Bripulgosa y Briska interrumpe
         Cuento(China, "nian", "El monstruo de la última noche", "Por qué el Año Nuevo es rojo y hace tanto ruido"),

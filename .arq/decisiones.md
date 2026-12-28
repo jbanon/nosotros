@@ -1246,6 +1246,13 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   `wwwroot/js/mundo/croquetas-motor.js`, pantallas en `Seed/mundo/china/croquetas.json` y bot en `tools/mundo/croquetas-sim.js` (pasarlo
   al tocar pantallas o ajustes: el bot fino debe ganar siempre). Todo dibujado en canvas, sin imágenes de fuera. Récord «croquetas» en Marcas
   (suma de puntos); lo apunta el servidor, que también cuenta las estrellas.
+- **India, tercera parada** (Javier vía Arq, 2026-12-28). **Se abre el jueves 7-1-2027 a las 16:00.** Maestra: **Moti, una elefanta** que
+  no olvida nada (figura del país, no religiosa). Juego: «Serpiente golosa» (mecánica de la serpiente que crece; la cobra es libre y
+  protagonista, **sin encantador**: está prohibido en India desde 1972 y es un tópico). Briskas: Yogui y Chai (juego), Holi (puzzles),
+  Kathakali (murdokus), Bollywood (cuentos), Críquet (historia) y Maharaní (sello). Nada religioso en cuentos ni historia. Sellos en
+  devanagari, en horizontal (son palabras: खेल, चित्र, खोज, कथा, याद, सैर, यात्रा). La caja de farolillos de Japón viaja llena a una boda en Jaipur.
+- **Solo se anuncia la siguiente parada** (Fable, 2026-12-28): con 25 paradas en `MundoBriska.Paises`, el mapa y el pasaporte enseñan las
+  abiertas y, cerrada, solo la primera que falta (`MundoBriska.Visibles`); de las demás no se dice ni el nombre.
 - **Japón, segunda parada** (Javier, 2026-12-28). **Se abre el 31-12-2026 a las 16:00, hora de Madrid, en el servidor**
 - **«Cruza, Briska» (juego de Japón)** (Javier, 2026-12-28; cifras de Fable). Mecánica del género de cruzar carriles sin fin; nombre, dibujo (visto desde arriba, tinta plana) y escenarios nuestros. No hay pantallas: la prueba es **40 filas en una carrera** (el bot torpe lo logra una de cada tres veces; el fino, casi siempre) y Sumo, 40 croquetas sumando carreras. Las primeras 50 filas van más lentas. El servidor rechaza carreras imposibles (más filas de las que da tiempo a saltar). El motor sale entero de la semilla: es la base del duelo en vivo que hará Opus.
   (`Pais.Abre`); antes sale en el mapa como «próximamente» y sus páginas y lecturas devuelven al mapa (`[SoloAbierto]`), salvo al

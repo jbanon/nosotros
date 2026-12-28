@@ -8,7 +8,8 @@
     string N(double v) => v.ToString("0.#", ci);
     var cn = Love.Services.MundoBriska.China; var cnSellada = Model.Sellado(cn);
     var casa = En(-3.7, 40.4); var china = En(cn.Lon, cn.Lat);
-    var otros = Love.Services.MundoBriska.Paises.Skip(1).ToList();
+    var visibles = Love.Services.MundoBriska.Visibles(User).ToList();   // las abiertas y, cerrada, solo la siguiente
+    var otros = visibles.Skip(1).ToList();
 }
 @section Head {
     <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
@@ -64,7 +65,7 @@
         <figcaption>9.200 kilómetros en línea recta. Briska los hizo dormida.</figcaption>
     </figure>
 
-    @foreach (var p in Love.Services.MundoBriska.Paises)
+    @foreach (var p in visibles)
     {
     if (!p.Abierto(User))
     {
@@ -108,12 +109,12 @@
             <div><dt>Equipaje</dt><dd>Una pulga que no consta</dd></div>
         </dl>
         <ul class="mu-sellos">
-            @foreach (var p in Love.Services.MundoBriska.Paises)
+            @foreach (var p in visibles)
             {
             if (!p.Abierto(User)) { <li class="vacio pronto"><span lang="@p.Lengua">@p.Sello</span><small>@p.Nombre<br />próximamente</small></li> continue; }
             <li class="@(Model.Sellado(p) ? "sellado" : "en-curso")"><span lang="@p.Lengua">@p.Sello</span><small>@p.Nombre<br />@(Model.Sellado(p) ? (p.Nombre.EndsWith('a') ? "superada" : "superado") : Model.Llegada(p) ? "en ello" : "por empezar")</small></li>
             }
-            @for (var i = Love.Services.MundoBriska.Paises.Length; i < Love.Pages.Mundo.IndexModel.Sellos; i++) { <li class="vacio"><span>?</span><small>destino<br />secreto</small></li> }
+            @for (var i = visibles.Count; i < Love.Pages.Mundo.IndexModel.Sellos; i++) { <li class="vacio"><span>?</span><small>destino<br />secreto</small></li> }
         </ul>
         <p class="mu-pas-nota">@(cnSellada ? "Primer sello. La Hermandad está deliberando el siguiente destino: se ha oído la palabra «empanadilla» y a alguien roncar." : "Cada país, un sello. Y no hace falta acabar uno para empezar el siguiente: Briska tampoco acaba un hueso antes de empezar otro.")</p>
     </section>

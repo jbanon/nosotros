@@ -584,6 +584,54 @@ html:has(.mu-japon) body {
 .mu-parada-arte [lang="ja"].mu-hanzi { font-size: 2.2rem; }
 .mu-sellos .pronto span { font-size: 1.6rem; opacity: .6; }
 
+/* ================= India (tercera parada) =================
+   .mu-india cambia la paleta: azafrán, verde pavo real, índigo y rosa de Jaipur sobre papel cálido, con una celosía (jaali) de fondo.
+   Los sellos van en devanagari (Yatra One recortada, 'PincelHi'): son palabras, no un signo, así que van más pequeños y en horizontal. */
+html:has(.mu-india) {
+  --mu-papel: #fbf3e4; --mu-papel-2: #f3e6cf; --mu-tarjeta: #fffaf0; --mu-tinta: #2b1b2e; --mu-suave: #6b5560; --mu-linea: #e6d3b8;
+  --mu-rojo: #c4500f; --mu-rojo-osc: #96390a; --mu-sobre-rojo: #fff6e6;
+  --mu-oro: #e0a21a; --mu-oro-texto: #8a5e06; --mu-jade: #17786c; --mu-jade-texto: #12635a; --mu-azul: #2f3f9a;
+  --mu-madera: #5a2d45; --mu-sombra: 0 10px 26px rgba(70, 30, 20, .14);
+  --mu-cielo-1: #f7b267; --mu-cielo-2: #fbdcb4; --mu-niebla: #fdebd3; --mu-monte: #5a2d45; --mu-sol: #e4572e;
+  --mu-nieve: #fffaf2; --mu-flor: #f08a1c;
+}
+@media (prefers-color-scheme: dark) {
+  html:has(.mu-india) {
+    --mu-papel: #1a1220; --mu-papel-2: #221829; --mu-tarjeta: #2a1e33; --mu-tinta: #f7eee6; --mu-suave: #c2aebb; --mu-linea: #4a3854;
+    --mu-rojo: #e2702a; --mu-rojo-osc: #a9480f; --mu-sobre-rojo: #fff3e0;
+    --mu-oro: #ecb63a; --mu-oro-texto: #f0c765; --mu-jade: #3fb3a3; --mu-jade-texto: #7fd6c8; --mu-azul: #a3b0f2;
+    --mu-madera: #6d4a66; --mu-sombra: 0 10px 26px rgba(0, 0, 0, .5);
+    --mu-cielo-1: #2a1740; --mu-cielo-2: #7a3550; --mu-niebla: #b0566a; --mu-monte: #120a1a; --mu-sol: #f0703a;
+    --mu-nieve: #e9d9d6; --mu-flor: #e58a1f;
+  }
+}
+/* Celosía de estrellas, muy tenue, en vez de la de China */
+html:has(.mu-india) body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='none' stroke='%23c4500f' stroke-opacity='.11' stroke-width='1.2'%3E%3Cpath d='M20 4l5 11 11 5-11 5-5 11-5-11-11-5 11-5z'/%3E%3Ccircle cx='20' cy='20' r='4'/%3E%3Cpath d='M0 0l6 6M40 0l-6 6M0 40l6-6M40 40l-6-6'/%3E%3C/g%3E%3C/svg%3E");
+}
+[lang="hi"].mu-hanzi, [lang="hi"].mu-sello, [lang="hi"].mu-sellazo, .mu-sellos span[lang="hi"] { font-family: 'PincelHi', 'Kohinoor Devanagari', 'Noto Sans Devanagari', sans-serif !important; }
+.mu-sello[lang="hi"] { font-size: .98rem; padding-top: 2px; }
+.mu-sello.peq[lang="hi"] { font-size: .66rem; } .mu-sello.grande[lang="hi"] { font-size: 1.45rem; }
+.mu-sellazo[lang="hi"] { font-size: 1.6rem; padding-top: 3px; }
+.mu-sellos span[lang="hi"] { font-size: 1.45rem !important; }
+/* El rótulo de la portada, en horizontal: el devanagari no se escribe de arriba abajo */
+.mu-india .mu-rotulo .mu-hanzi, .mu-parada-arte [lang="hi"].mu-hanzi { writing-mode: horizontal-tb; }
+.mu-india .mu-rotulo { top: 56px; right: 14px; }
+.mu-india .mu-rotulo .mu-hanzi { font-size: 2.2rem; color: var(--mu-nieve); -webkit-text-stroke: 1px var(--mu-monte); paint-order: stroke fill; text-shadow: 0 2px 0 var(--mu-monte), 0 0 16px color-mix(in srgb, var(--mu-monte) 60%, transparent); }
+/* La greca: una fila de arquitos sobre verde pavo real */
+.mu-india .mu-greca { background: var(--mu-jade)
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14'%3E%3Cpath d='M2 14V8c0-3 3-5 8-7 5 2 8 4 8 7v6' fill='none' stroke='%23fbf3e4' stroke-opacity='.8' stroke-width='1.3'/%3E%3Ccircle cx='10' cy='10' r='1.4' fill='%23e0a21a'/%3E%3C/svg%3E") repeat-x 0 0 / 20px 14px; }
+.mu-moti { width: 88px; height: 88px; margin-top: -5px; }
+.mu-cometa { transform-box: fill-box; transform-origin: 50% 0; animation: mu-cometa 6s ease-in-out infinite; }
+.mu-cometa:nth-of-type(2n) { animation-duration: 7.5s; animation-delay: -2s; }
+@keyframes mu-cometa { 0%, 100% { translate: 0 0; } 50% { translate: 6px -7px; } }
+@media (prefers-reduced-motion: reduce) { .mu-cometa { animation: none; } }
+/* En el mapa: la tarjeta de India, azafrán y rosa */
+.mu-parada-india { background: radial-gradient(130% 150% at 0% 0%, #e8862a 0%, #c9541a 45%, #8f2f4a 100%); box-shadow: 0 10px 24px rgba(143, 47, 74, .3), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-parada-arte .mu-cupula { position: absolute; left: 50%; top: 0; width: 40px; height: 37px; translate: -50% 0; }
+.mu-parada-arte [lang="hi"].mu-hanzi { font-size: 1.5rem; margin: 40px 0 0; }
+.mu-parada.pronto .mu-cupula { opacity: .55; filter: grayscale(.6); }
+
 /* «Cruza, Briska» (Japón): ficha de la página y pantalla de juego en añil (lo demás lo hereda de .cq) */
 .cq .cq-cab > div { min-width: 0; } .cq .cq-ante { white-space: normal; }   /* a 320 la cabecera no ensancha la página */
 .cz-ficha { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 4px 0 24px; padding: 16px 14px 14px; background: var(--mu-tarjeta); border: 1px solid var(--mu-linea); border-radius: 16px; }

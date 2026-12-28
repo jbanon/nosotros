@@ -90,8 +90,19 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("samurai", "Briska Samurái", "Las siete virtudes del guerrero y una octava que ha añadido ella: la siesta. La katana es de madera, por si acaso.", Como: "Se gana leyendo la historia de Japón"),
         new("shogun", "Briska Shogun", "Manda en todo Japón desde un cojín. Primera ley: nadie se levanta de la mesa dejando comida en el plato.", Como: "Se gana con el sello de Japón en el pasaporte"),
     ];
+    /// <summary>Las de «Briska por el mundo · India» (Javier, 2026-12-28): cada una se gana con una prueba de la maestra Moti.</summary>
+    public static readonly Briska[] India =
+    [
+        new("yogui", "Briska Yogui", "Hace la postura del perro boca abajo mejor que nadie. Lleva toda la vida ensayándola.", Como: "Se gana superando la prueba de los reflejos de India, «Serpiente golosa»"),
+        new("chai", "Briska del Chai", "Sirve el té desde muy alto, como en los puestos de la calle. Acierta en el vaso una de cada tres.", Como: "Se gana reuniendo dulces en «Serpiente golosa» (India)"),
+        new("holi", "Briska de Holi", "Salió a la fiesta de los colores de negro y volvió de todos los demás. Dice que el rosa le favorece.", Como: "Se gana montando los puzzles de la prueba de la paciencia de India"),
+        new("kathakali", "Briska Kathakali", "Cara verde, falda enorme y dos horas de maquillaje para contar un cuento sin decir ni guau.", Como: "Se gana resolviendo los casos de la prueba del olfato de India"),
+        new("bollywood", "Briska de Bollywood", "En su película hay seis canciones, tres bodas y un baile con cuarenta figurantes. Todos son ella.", Como: "Se gana escuchando los cuentos de la maestra Moti"),
+        new("criquet", "Briska de Críquet", "Batea, corre y lanza. Lo que no hace es devolver la pelota: la pelota es suya.", Como: "Se gana leyendo la historia de India"),
+        new("maharani", "Briska Maharaní", "Collar de perlas, un rubí del tamaño de una croqueta y un trono con cojín. Ha mandado abanicar el cuenco.", Como: "Se gana con el sello de India en el pasaporte"),
+    ];
     /// <summary>Las de cada país de «Briska por el mundo» (el id del país es el de MundoBriska.Pais).</summary>
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon };
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India };
     /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
     public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";
