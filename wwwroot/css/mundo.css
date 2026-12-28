@@ -582,6 +582,7 @@ html:has(.mu-japon) body {
 .mu-sellos .pronto span { font-size: 1.6rem; opacity: .6; }
 
 /* «Cruza, Briska» (Japón): ficha de la página y pantalla de juego en añil (lo demás lo hereda de .cq) */
+.cz .cq-cab > div { min-width: 0; } .cz .cq-ante { white-space: normal; }   /* a 320 la cabecera no ensancha la página */
 .cz-ficha { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 4px 0 24px; padding: 16px 14px 14px; background: var(--mu-tarjeta); border: 1px solid var(--mu-linea); border-radius: 16px; }
 .cz-cifras { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
 .cz-cifras li { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
