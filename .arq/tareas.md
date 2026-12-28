@@ -93,6 +93,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 - 2026-12-28 · Marruecos: cuentos (el erizo y el chacal; Hdidán y la ogresa) e historia (Ibn Battuta y la escuela de Al Qarawiyyin), con 5 imágenes de Commons acreditadas (Atlas).
 - 2026-12-28 · Marruecos: dos murdokus de la colección `marruecos` (`te-sin-hierbabuena`, fácil, y `nudo-de-mas`, difícil), comprobados con `comprobar.py` (Atlas).
 - 2026-12-28 · Senegal: paseo de 9 láminas (`tour.json`) y 3 puzzles (`puzzles.json`) con fotos de Commons acreditadas en `Seed/mundo/senegal/CREDITOS.md` (Atlas).
+- 2026-12-28 · Senegal: cuentos (Leuk y Buki; el árbol plantado del revés) e historia (los griots y Sunyata; el baobab), con 6 imágenes de Commons acreditadas (Atlas).
 - 2026-12-28 · Francia: dos murdokus de la colección «francia» («La barra sin punta», fácil, y «El cuadro que miraba de lado», difícil), de tres sospechosos, sin Colette entre ellos; solución única comprobada (`comprobar.py`) (Atlas).
 - 2026-12-28 · Francia: dos cuentos de Perrault («El gato con botas», «Pulgarcito», suavizados: el ogro acaba en una bota y el otro, descalzo y a sopa) y dos capítulos de historia («Los que pintaban a oscuras», Lascaux; «El invento de los seis puntos», Louis Braille, con el visto bueno de Arq), con cuatro imágenes de Commons acreditadas (Atlas).
 - 2026-12-28 · Francia: las fotos de los puzzles de la torre Eiffel y de Chambord, recortadas a proporciones que el tablero admite (960×1440 y 820×512), a petición de Fable (Atlas).

@@ -563,6 +563,10 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Cuento(Marruecos, "hdidan", "Hdidán y la ogresa", "Siete hermanos, una casa de hierro y una ogresa con muy mal despertar"),
         Historia(Marruecos, "battuta", "El chico que no volvía por el mismo camino", "Ibn Battuta, de Tánger: un burro, veintinueve años, ciento veinte mil kilómetros y ningún cuaderno"),
         Historia(Marruecos, "fatima", "La escuela del tejado verde", "Fátima al Fihri y Al Qarawiyyin: dos hermanas, un corro en cada columna y una puerta con cuatro llaves"),
+        Cuento(Senegal, "leuk", "Leuk la liebre y Buki la hiena", "Una cuerda muy larga, un granero con un agujero y dos primos: la lista y la tragona"),
+        Cuento(Senegal, "alreves", "El árbol plantado del revés", "Por qué el baobab tiene las raíces arriba, contado de dos maneras, para elegir"),
+        Historia(Senegal, "griots", "La gente que se acuerda de todo", "Los griots, la kora de veintiuna cuerdas y Sunyata, el niño que no andaba y fundó un imperio"),
+        Historia(Senegal, "baobab", "El vecino más viejo del pueblo", "El baobab: mil años sin llevar la cuenta, agua en el tronco, pan de mono y una flor que dura una noche"),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen

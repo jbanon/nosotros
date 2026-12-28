@@ -32,6 +32,20 @@ Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de lado mayor (más una
 sin más cambios (salvo `piraguas.webp`, recortada por los lados a 1148×718 para que las piezas no salgan demasiado alargadas);
 en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle.
 
+## Historia (`senegal/historia/*.md`, imágenes en `img/mundo/senegal/historia/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `grabado.webp` | «Sambou, griot de Niantanso», grabado de «Voyage dans le Soudan occidental» (viaje de 1863-1866) | <https://commons.wikimedia.org/wiki/File:Griot_de_Niantanso-1872.jpg> | Eugène Mage (libro); imagen de la Biblioteca Pública de Nueva York | Dominio público |
+| `taller.webp` | Koras a medio hacer en un taller de fabricación, norte de Senegal (2024) | <https://commons.wikimedia.org/wiki/File:Fabrication_de_kora.jpg> | Graphps | CC BY 4.0 |
+| `cissokho.webp` | Jali Fily Cissokho, griot mandinga de Senegal, tocando la kora en el museo Pitt Rivers (2008) | <https://commons.wikimedia.org/wiki/File:Jali_Fily_Cissokho_-_Kora-Player.jpg> | kevinzim | CC BY 2.0 |
+| `viejo.webp` | Baobab en el pueblo de Ndiaganiao, Senegal | <https://commons.wikimedia.org/wiki/File:Baobab_ancestral_au_c%C5%93ur_de_Ndiaganiao.jpg> | CelmaKoumba | CC BY-SA 4.0 |
+| `fruto.webp` | Frutos maduros de baobab, uno abierto, con la pulpa seca | <https://commons.wikimedia.org/wiki/File:Baobab_fruit,_mature,_split_detail_with_dry_pulp_-_Adansonia_digitata.jpg> | T.K. Naliaka | CC BY-SA 4.0 |
+| `flor.webp` | Flor de baobab, parque Kruger, Sudáfrica (2016) | <https://commons.wikimedia.org/wiki/File:Baobab_(Adansonia_digitata)_flower_(32875100870).jpg> | Bernard Dupont | CC BY-SA 2.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-28 y reducidas a 1000 px de ancho como máximo, en WebP, sin más cambios.
+Los cuentos (Leuk la liebre y Buki la hiena; el baobab plantado del revés) son de la tradición oral, sin autor, y están contados de nuevo.
+
 ## Música (`Seed/mundo/senegal/musica/`)
 
 | Fichero | Qué es | Origen | Autor | Intérprete | Licencia |
