@@ -79,6 +79,7 @@ builder.Services.AddScoped<AlfombraArabia>();
 builder.Services.AddScoped<LeneraRusia>();
 builder.Services.AddScoped<DrakkarNoruega>();
 builder.Services.AddScoped<TrineoLaponia>();
+builder.Services.AddScoped<OlimpiadasGrecia>();
 builder.Services.AddScoped<PiramideEgipto>();
 builder.Services.AddScoped<SerpienteIndia>();
 builder.Services.AddScoped<Cuescos>();

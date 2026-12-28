@@ -1,0 +1,57 @@
+@page
+@model Love.Pages.Juegos.OlimpiadasModel
+@{
+    ViewData["Title"] = "Las Olimpiadas de Briska";
+    var f = Model.Ficha;
+    const int Prueba = Love.Services.OlimpiadasGrecia.PuntosPrueba;
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mimo.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/olimpiadas.css" asp-append-version="true" />
+}
+<div class="ol" id="ol" data-mejor="@f.P" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
+    <header class="ol-cab">
+        <a class="ol-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div><p class="ol-ante">Briska por el mundo</p><h1>Las Olimpiadas de Briska</h1></div>
+    </header>
+    <p class="ol-entrada">En Grecia inventaron esto de competir sudando, y Briska quiere medalla. Tres pruebas contra una cabra, una gata y una tortuga que se toma muy en serio lo suyo.</p>
+    <ul class="ol-cifras">
+        <li><b>@f.P</b><span>puntos de récord</span></li>
+        <li><b>@f.O</b><span>medallas de oro</span></li>
+        <li><b>@(f.A + f.B)</b><span>platas y bronces</span></li>
+    </ul>
+    <button type="button" class="ol-boton" id="ol-jugar">@(f.N == 0 ? "Competir" : "Otros juegos")</button>
+    <p class="ol-liston">@(f.P >= Prueba ? "Reto superado. Ahora, a por el récord de la casa." : $"El reto: {Prueba} puntos entre las tres pruebas.")</p>
+    <h2>Las pruebas</h2>
+    <ul class="ol-reglas">
+        <li><b>Carrera.</b> Una pata y otra, <b>a compás</b>: sigue el latido. Aporrear no sirve y repetir pata es tropiezo.</li>
+        <li><b>Salto.</b> Coge carrerilla y, antes de la raya, <b>mantén «Salta»</b> para subir el ángulo; suelta para volar.</li>
+        <li><b>Disco.</b> Toca para girar (cuanto más gire, más lejos) y vuelve a tocar cuando la flecha mire al campo.</li>
+    </ul>
+    <p class="ol-nota">En el ordenador: flechas para las patas, espacio para saltar o lanzar y P para la pausa.</p>
+</div>
+
+<div class="ol-pantalla" id="ol-pantalla" hidden>
+    <div class="ol-hud">
+        <button type="button" class="ol-mini" id="ol-salir" aria-label="Salir">✕</button>
+        <div class="ol-num"><b id="ol-cual">Carrera</b><span id="ol-intento">prueba 1 de 3</span></div>
+        <div class="ol-num"><b id="ol-puntos">0</b><span>puntos</span></div>
+        <button type="button" class="ol-mini" id="ol-pausa" aria-label="Pausa">❚❚</button>
+        <button type="button" class="ol-mini" id="ol-mudo" aria-label="Sonido">♪</button>
+    </div>
+    <div class="ol-marco" id="ol-marco">
+        <canvas id="ol-canvas"></canvas>
+        <div class="ol-cartel" id="ol-cartel" hidden></div>
+    </div>
+    <div class="ol-mandos">
+        <button type="button" class="ol-pata" data-pata="i">🐾<small>izquierda</small></button>
+        <button type="button" class="ol-accion" id="ol-accion" hidden>Salta</button>
+        <button type="button" class="ol-pata" data-pata="d">🐾<small>derecha</small></button>
+    </div>
+</div>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script src="/js/mundo/mimo.js" asp-append-version="true"></script>
+    <script src="/js/mundo/olimpiadas-motor.js" asp-append-version="true"></script>
+    <script src="/js/mundo/olimpiadas.js" asp-append-version="true"></script>
+}

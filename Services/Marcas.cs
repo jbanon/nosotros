@@ -52,6 +52,7 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         new(Solitario.Juego1, "Solitario del café", "🃏", "seg", "ganar una partida", "/Juegos/Solitario"),
         new(Solitario.Juego3, "Solitario robando 3", "🥐", "seg", null, "/Juegos/Solitario"),
         new(SerpienteIndia.Juego, "Serpiente golosa (India)", "🐍", "pts", "pasar 5 pantallas de una sentada", "/Mundo/India/Serpiente"),   // ídem, hasta que abre India
+        new(OlimpiadasGrecia.Juego, "Las Olimpiadas de Briska", "🏅", "pts", "sumar 2.000 puntos en las tres pruebas", "/Juegos/Olimpiadas"),   // no se enseña hasta su parada (DePaisCerrado)
         new(TrineoLaponia.Juego, "El trineo de Briska", "🛷", "pts", "bajar 1.000 metros sin que te alcance la bola", "/Juegos/Trineo"),   // no se enseña hasta su parada (DePaisCerrado)
         new(DrakkarNoruega.Juego, "El drakkar de Briska", "🛶", "pts", "llegar al cuarto mar en una travesía", "/Juegos/Drakkar"),   // no se enseña hasta su parada (DePaisCerrado)
         new(LeneraRusia.Juego, "La leñera de Briska", "🪵", "pts", "quemar 25 filas en una partida", "/Juegos/Lenera"),   // no se enseña hasta su parada (DePaisCerrado)
@@ -173,7 +174,7 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
     }
 
     /// <summary>¿Es de un país de «Briska por el mundo» que aún no ha abierto? (su juego o una de sus Briskas)</summary>
-    public static bool DePaisCerrado(string juego) => (juego == TrineoLaponia.Juego && !TrineoLaponia.YaAbierto) || (juego == DrakkarNoruega.Juego && !DrakkarNoruega.YaAbierto) || (juego == LeneraRusia.Juego && !LeneraRusia.YaAbierto) || (juego == AlfombraArabia.Juego && !AlfombraArabia.YaAbierto) || (PiramideEgipto.EsSuyo(juego) && !PiramideEgipto.YaAbierto) || MundoBriska.Paises.Any(p => !p.YaAbierto &&
+    public static bool DePaisCerrado(string juego) => (juego == OlimpiadasGrecia.Juego && !OlimpiadasGrecia.YaAbierto) || (juego == TrineoLaponia.Juego && !TrineoLaponia.YaAbierto) || (juego == DrakkarNoruega.Juego && !DrakkarNoruega.YaAbierto) || (juego == LeneraRusia.Juego && !LeneraRusia.YaAbierto) || (juego == AlfombraArabia.Juego && !AlfombraArabia.YaAbierto) || (PiramideEgipto.EsSuyo(juego) && !PiramideEgipto.YaAbierto) || MundoBriska.Paises.Any(p => !p.YaAbierto &&
         ((p == MundoBriska.Japon && juego == CruzaJapon.Juego) || (p == MundoBriska.India && juego == SerpienteIndia.Juego) || (juego.StartsWith("briska:") && p.Briskas.Any(b => b.Id == juego[7..]))));
 
     public async Task Anunciar(int u, string juego, int valor)
@@ -204,7 +205,7 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         var j = Buscar(juego);
         if (j != null) await puzzle.Ganar(u);   // cada partida terminada, una pieza del puzzle de la casa
         if (j == null || j.Formato is "puntos" || juego is "globos" or "arkanoid" or "comecocos") return (false, 0, null);
-        var max = juego switch { "secuencia" => 99, "bolas" => 60, "pingpongbot" => 10, "tablas" => 300, "ruta" => 9999, "cacas" => 9999, "croquetas" => 49999, "cruza" => 99999, "serpiente" => 999999, "alfombra" => 999999, "lenera" => 9999999, "drakkar" => 9999999, "trineo" => 9999999, "borron" => 99, "bumpy" => 999, _ => 24 * 3600 };
+        var max = juego switch { "secuencia" => 99, "bolas" => 60, "pingpongbot" => 10, "tablas" => 300, "ruta" => 9999, "cacas" => 9999, "croquetas" => 49999, "cruza" => 99999, "serpiente" => 999999, "alfombra" => 999999, "lenera" => 9999999, "drakkar" => 9999999, "trineo" => 9999999, "olimpiadas" => 3600, "borron" => 99, "bumpy" => 999, _ => 24 * 3600 };
         valor = Math.Clamp(valor, 0, max);
         var cuenta = j.Formato != "seg" || exito;   // en los de tiempo solo cuentan las ganadas
         exito = Exito(juego, valor, exito);
