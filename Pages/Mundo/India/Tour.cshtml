@@ -1,0 +1,36 @@
+@page
+@model Love.Pages.Mundo.India.TourModel
+@{
+    ViewData["Title"] = "Un paseo por India";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosIndia" />
+<div class="mu mu-china mu-india tr">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/India" aria-label="Volver a India">‹</a>
+        <span class="mu-sello" lang="hi" title="sair · paseo">सैर</span>
+        <div>
+            <p class="cq-ante">India · De las montañas al mar</p>
+            <h1>Un paseo por India</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-moti" aria-hidden="true"><use href="#mu-moti" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">La maestra Moti <span>guía oficial · va delante y no hay quien la adelante</span></p>
+            <p>«Antes de las pruebas, el país. Son @Model.Laminas.Count paradas y vamos cuesta abajo, que es como se entiende mejor: de las montañas al mar. Yo voy delante. Si te pierdes, sigue las huellas: son las grandes.»</p>
+            <p class="mu-acota">Unos cinco minutos, sin correr. Bripulgosa lo ha apuntado todo, incluso lo que no pasó.</p>
+        </div>
+    </section>
+
+    <partial name="_TourLaminas" model="Model" />
+
+    <footer class="tr-fin">
+        <p>«Y hasta aquí el paseo. Lo que has visto no se te va a olvidar. Y si se te olvida, me lo preguntas a mí.»</p>
+        <a class="mu-boton" href="/Mundo/India">Volver a India</a>
+    </footer>
+</div>

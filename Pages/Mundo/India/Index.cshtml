@@ -85,6 +85,19 @@
         <span class="mu-sello @(Model.Llegada ? "" : "hueco")" lang="hi" aria-hidden="true">यात्रा</span>
     </a>
 
+    @if (Model.Pais.Extras.FirstOrDefault(a => a.Id == "tour") is { Url: not null } paseo)
+    {
+    <a class="mu-paseo" href="@paseo.Url">
+        <img src="/img/mundo/india/tour/thar.webp" asp-append-version="true" alt="" width="1280" height="788" loading="lazy" />
+        <span class="mu-paseo-txt">
+            <span class="mu-sello peq" lang="hi" aria-hidden="true">@paseo.Sello</span>
+            <small>Antes de las pruebas · unos cinco minutos</small>
+            <b>@paseo.Titulo</b>
+            <span>@paseo.Texto</span>
+        </span>
+    </a>
+    }
+
     @if (Model.HayEpisodio)
     {
         <section class="mu-cine">
@@ -135,11 +148,11 @@
     </ul>
     <p class="mu-enlace"><a href="/Juegos/Salon#india">Verlas en el Salón de la Fama</a></p>
 
-    @if (Model.Pais.Extras.Length > 0)
+    @if (Model.Pais.Extras.Any(a => a.Id != "tour"))
     {
     <h2 class="mu-seccion"><span>Y además</span></h2>
     <ol class="mu-pruebas">
-        @foreach (var a in Model.Pais.Extras)
+        @foreach (var a in Model.Pais.Extras.Where(a => a.Id != "tour"))
         {
             <li class="mu-prueba @(a.Url == null ? "cerrada" : "")">
                 @if (a.Url != null) { <a class="mu-prueba-todo" href="@a.Url" aria-label="@a.Titulo"></a> }

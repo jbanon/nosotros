@@ -231,8 +231,11 @@
     if (!dedo || dedo.id !== e.pointerId) return;
     const dx = e.clientX - dedo.x, dy = e.clientY - dedo.y;
     if (Math.hypot(dx, dy) < 20) return;
-    mueve(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'der' : 'izq') : (dy > 0 ? 'aba' : 'arr'));
-    dedo.x = e.clientX; dedo.y = e.clientY;
+    const hor = Math.abs(dx) > Math.abs(dy);
+    // sin levantar el dedo, el giro siguiente tiene que ir claro por el otro eje: en diagonal no se cuelan giros que nadie pidió
+    if (dedo.eje != null && hor !== dedo.eje && Math.max(Math.abs(dx), Math.abs(dy)) < 1.3 * Math.min(Math.abs(dx), Math.abs(dy))) return;
+    mueve(hor ? (dx > 0 ? 'der' : 'izq') : (dy > 0 ? 'aba' : 'arr'));
+    dedo.x = e.clientX; dedo.y = e.clientY; dedo.eje = hor;
   });
   const suelta = e => { if (dedo && dedo.id === e.pointerId) dedo = null; };
   marco.addEventListener('pointerup', suelta); marco.addEventListener('pointercancel', suelta);
@@ -249,6 +252,8 @@
   const bMudo = $('sg-mudo'); bMudo.classList.toggle('callado', mudo);
   bMudo.addEventListener('click', () => { mudo = !mudo; localStorage.setItem('sg-mudo', mudo ? '1' : '0'); bMudo.classList.toggle('callado', mudo); audio(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pausa(true); });
+  // cerrar la app a media partida también cuenta (si no, quien pasa la prueba y cierra se queda sin ella)
+  window.addEventListener('pagehide', () => { if (fase !== 'fuera' && fase !== 'lista' && st && st.laddus > 0) envia(1); });
   window.addEventListener('resize', () => { if (fase !== 'fuera') medidas(); });
   $('sg-jugar').addEventListener('click', () => { audio(); abre(); });
 

@@ -1,0 +1,22 @@
+@* Las láminas de un paseo (Pages/Mundo/Tour.cs): foto, dónde es, lo que cuenta la maestra y la nota de Bripulgosa. La usa la
+   página del paseo de cada país. Estilos .tr-* en mundo.css. *@
+@model Love.Pages.Mundo.TourModel
+<ol class="tr-laminas">
+    @{ var n = 0; }
+    @foreach (var l in Model.Laminas)
+    {
+        n++;
+        <li class="tr-lamina" id="@l.Id">
+            <figure>
+                <img src="@Model.Imagen(l)" asp-append-version="true" alt="@l.Lugar" width="@l.W" height="@l.H" loading="@(n == 1 ? "eager" : "lazy")" decoding="async" />
+                <figcaption>Foto: @l.Autor · @if (l.LicenciaUrl != null) { <a href="@l.LicenciaUrl" target="_blank" rel="noopener">@l.Licencia</a> } else { @l.Licencia } · <a href="@l.Fuente" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
+            </figure>
+            <div class="tr-txt">
+                <p class="tr-num"><b>@n</b> de @Model.Laminas.Count · @l.Lugar</p>
+                <h2>@l.Titulo</h2>
+                <p>@l.Texto</p>
+                <p class="tr-pulga"><img src="/img/briska/premios/bripulgosa.webp" alt="Bripulgosa:" width="64" height="72" loading="lazy" /><span>@l.Pulga</span></p>
+            </div>
+        </li>
+    }
+</ol>

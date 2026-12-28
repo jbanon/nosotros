@@ -137,14 +137,14 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Pruebas =
         [
             new("arcade", "खेल", "khel · juego", "La prueba de los reflejos", "Serpiente golosa: una cobra con hambre, un bazar lleno de dulces y ningún freno.", "/Mundo/India/Serpiente", "Reflejos", "yogui"),
-            new("puzzles", "चित्र", "chitra · imagen", "La prueba de la paciencia", "Un palacio de mármol, otro con casi mil ventanas y un pozo con más escaleras que agua.", "/Mundo/India/Puzzles", "Paciencia", "holi") { Pronto = true },
+            new("puzzles", "चित्र", "chitra · imagen", "La prueba de la paciencia", "Un palacio de mármol, otro con casi mil ventanas y un pozo con más escaleras que agua.", "/Mundo/India/Puzzles", "Paciencia", "holi"),
             new("murdokus", "खोज", "khoj · búsqueda", "La prueba del olfato", "Faltan dulces de la boda. Y hay migas en más de un bigote.", "/Mundo/India/Murdokus", "Olfato", "kathakali") { Pronto = true },
             new("cuentos", "कथा", "kathā · cuento", "La prueba del oído", "Cuentos de hace dos mil años, con animales que hablan y casi siempre tienen razón.", "/Mundo/India/Cuentos", "Oído", "bollywood") { Pronto = true },
             new("historia", "याद", "yād · memoria", "La prueba de la memoria", "De dónde salió el cero y quién levantó el edificio más bonito del mundo. La maestra no regala nada.", "/Mundo/India/Historia", "Memoria", "criquet") { Pronto = true },
         ],
         Extras =
         [
-            new("tour", "सैर", "sair · paseo", "Un paseo por India", "De las montañas al mar, con la maestra Moti delante abriendo paso."),
+            new("tour", "सैर", "sair · paseo", "Un paseo por India", "De las montañas al mar, con la maestra Moti delante abriendo paso.", "/Mundo/India/Tour"),
         ],
     };
 
