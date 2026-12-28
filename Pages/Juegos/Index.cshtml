@@ -195,6 +195,13 @@ else if (ResumenAnual.Puede(User) && Reloj.Hoy > ResumenAnual.PortadaHasta)
 }
 @* Briska por el mundo · China, arriba del todo (Javier, 2026-12-27) *@
 <partial name="_MundoTarjeta" />
+@if (Love.Services.LemurMadagascar.Abierto(User))
+{
+<a class="jg-regalo" href="/Juegos/Lemur">
+    <span class="jg-regalo-ico" aria-hidden="true">🐒</span>
+    <span><b>El salto del lémur</b><small>Subir a saltos por un baobab, con Briska de paquete@(Love.Services.LemurMadagascar.YaAbierto ? "" : " · solo lo ves tú hasta el 13-5")</small></span>
+</a>
+}
 @if (Love.Services.HieloAntartida.Abierto(User))
 {
 <a class="jg-regalo" href="/Juegos/Hielo">

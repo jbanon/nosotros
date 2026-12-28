@@ -1,0 +1,55 @@
+@page
+@model Love.Pages.Juegos.LemurModel
+@{
+    ViewData["Title"] = "El salto del lémur";
+    var f = Model.Ficha;
+    const int Prueba = Love.Services.LemurMadagascar.MetrosPrueba;
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mimo.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/lemur.css" asp-append-version="true" />
+}
+<div class="lm" id="lm" data-mejor="@f.M" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
+    <header class="lm-cab">
+        <a class="lm-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div><p class="lm-ante">Briska por el mundo</p><h1>El salto del lémur</h1></div>
+    </header>
+    <p class="lm-entrada">Hay un mango en lo alto del baobab. Dicen que hay muchos. El lémur sube a saltos y no sabe parar; Briska va montada encima, que es lo que ella entiende por ayudar.</p>
+    <ul class="lm-cifras">
+        <li><b>@f.M</b><span>metros en tu mejor subida</span></li>
+        <li><b>@f.P</b><span>puntos de récord</span></li>
+        <li><b>@f.G</b><span>mangos comidos</span></li>
+    </ul>
+    <button type="button" class="lm-boton" id="lm-jugar">@(f.N == 0 ? "Subir" : "Otra subida")</button>
+    <p class="lm-liston">@(f.M >= Prueba ? "Reto superado. Ahora, a por el récord de la casa." : $"El reto: subir {Prueba} metros.")</p>
+    <h2>Cómo se juega</h2>
+    <ul class="lm-reglas">
+        <li>El lémur <b>rebota solo</b>. <b>Arrastra</b> el dedo para llevarlo de rama en rama.</li>
+        <li>Las <b>flores</b> lanzan alto, las <b>lianas</b> se mueven, las ramas <b>secas</b> sirven una vez y las <b>podridas</b> se parten.</li>
+        <li>Cada <b>cinco mangos</b>, <b>un toque</b> suelta un ladrido y el lémur sale disparado.</li>
+        <li>Las <b>abejas</b> te bajan los humos. Si te caes por abajo, se acabó.</li>
+    </ul>
+    <p class="lm-nota">En el ordenador: flechas, espacio para ladrar y P para la pausa.</p>
+</div>
+
+<div class="lm-pantalla" id="lm-pantalla" hidden>
+    <div class="lm-hud">
+        <button type="button" class="lm-mini" id="lm-salir" aria-label="Salir">✕</button>
+        <div class="lm-num"><b id="lm-metros">0</b><span>metros</span></div>
+        <div class="lm-num"><b id="lm-mangos">0</b><span>mangos</span></div>
+        <div class="lm-num"><b id="lm-puntos">0</b><span>puntos</span></div>
+        <button type="button" class="lm-mini" id="lm-pausa" aria-label="Pausa">❚❚</button>
+        <button type="button" class="lm-mini" id="lm-mudo" aria-label="Sonido">♪</button>
+    </div>
+    <div class="lm-marco" id="lm-marco">
+        <div class="lm-carga" id="lm-carga" aria-hidden="true"></div>
+        <canvas id="lm-canvas"></canvas>
+        <div class="lm-cartel" id="lm-cartel" hidden></div>
+    </div>
+</div>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script src="/js/mundo/mimo.js" asp-append-version="true"></script>
+    <script src="/js/mundo/lemur-motor.js" asp-append-version="true"></script>
+    <script src="/js/mundo/lemur.js" asp-append-version="true"></script>
+}
