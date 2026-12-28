@@ -346,14 +346,14 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Pruebas =
         [
             new("arcade", "gioco", "gioco · juego", "La prueba de los reflejos", "Cruzar Roma en un coche amarillo que no frena. Aquí el semáforo es una opinión.", "/Juegos/Rally", "Reflejos", "piloto") { Pronto = true },
-            new("puzzles", "immagine", "immagine · imagen", "La prueba de la paciencia", "Tres fotos de un país que se monta como la lasaña: capa por capa.", "/Mundo/Italia/Puzzles", "Paciencia", "gondolera") { Pronto = true },
+            new("puzzles", "immagine", "immagine · imagen", "La prueba de la paciencia", "Tres fotos de un país que se monta como la lasaña: capa por capa.", "/Mundo/Italia/Puzzles", "Paciencia", "gondolera"),
             new("murdokus", "indizio", "indizio · pista", "La prueba del olfato", "En el barrio ha pasado algo, y todos lo cuentan a la vez y a gritos.", "/Mundo/Italia/Murdokus", "Olfato", "heladera") { Pronto = true },
             new("cuentos", "fiaba", "fiaba · cuento", "La prueba del oído", "Un muñeco de madera que no hace caso a nadie y, por fin, un cuento con una pulga.", "/Mundo/Italia/Cuentos", "Oído", "marioneta") { Pronto = true },
             new("historia", "memoria", "memoria · memoria", "La prueba de la memoria", "Una ciudad que se quedó parada con el pan en el horno, y un señor que lo dibujaba todo.", "/Mundo/Italia/Historia", "Memoria", "gladiadora") { Pronto = true },
         ],
         Extras =
         [
-            new("tour", "giro", "giro · paseo", "Un paseo por Italia", "De la nieve del norte al volcán del sur, con bocadillo.", "/Mundo/Italia/Tour") { Pronto = true },
+            new("tour", "giro", "giro · paseo", "Un paseo por Italia", "De la nieve del norte al volcán del sur, con bocadillo.", "/Mundo/Italia/Tour"),
         ],
     };
 
