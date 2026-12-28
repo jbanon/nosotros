@@ -288,4 +288,51 @@ CASOS = {
         lambda ab, ac, bc: (ab[2] == 3) != (ac[2] == 3),   # el monje: o Samarcanda o té, no las dos
         lambda ab, ac, bc: ab[2] in (2, 3),          # el monje pasó de Dunhuang y Turfán
     ],
+    # Briska0 Kuro1 Baozi2 · bonsái0 porche1 estanque2 · tijeras0 arroz1 chapa2
+    "bonsai-podado": [
+        lambda ab, ac, bc: ab[1] == 2,
+        lambda ab, ac, bc: ab[2] != 1,
+        lambda ab, ac, bc: ac[0] != 0,
+        lambda ab, ac, bc: ac[1] != 0,
+        lambda ab, ac, bc: bc[2] != 1,
+    ],
+    # Tama0 Ponta1 Briska2 · cocina0 kotatsu1 jardín2 · dieta0 olido1 qué-mochi2
+    "ultimo-mochi": [
+        lambda ab, ac, bc: (ab[0] == 1) != (ac[0] == 1),
+        lambda ab, ac, bc: ab[2] != 1,
+        lambda ab, ac, bc: ac[2] != 0,
+        lambda ab, ac, bc: bc[0] != 2,
+        lambda ab, ac, bc: bc[0] != 1,
+    ],
+    # Kenji0 Hana1 Goro2 Briska3 · espejo0 puente1 pino2 almacén3 · ensayar0 coser1 siesta2 merendar3
+    "mascara-noh": [
+        lambda ab, ac, bc: (ac[1] == 1) != (ab[1] == 0),
+        lambda ab, ac, bc: ab[1] != 0,
+        lambda ab, ac, bc: bc[1] in (0, 2),
+        lambda ab, ac, bc: ac[0] in (0, 1),
+        lambda ab, ac, bc: ab[2] != 2,
+        lambda ab, ac, bc: bc[2] == 2,
+    ],
+    # Sagi0 Jun1 Yuki2 Baozi3 · puente0 farol1 té2 cascada3 · red0 cubo1 farolillo2 paraguas3
+    "carpa-estanque": [
+        lambda ab, ac, bc: ac[0] in (0, 3),
+        lambda ab, ac, bc: ab[1] in (1, 2),
+        lambda ab, ac, bc: ab[1] != 1,
+        lambda ab, ac, bc: (ab[3] == 2) != (ac[3] == 2),
+        lambda ab, ac, bc: (ab[2] == 0) != (ac[2] == 1),
+        lambda ab, ac, bc: ab[2] != 3,
+        lambda ab, ac, bc: bc[1] in (0, 2),
+        lambda ab, ac, bc: bc[3] in (0, 1),
+    ],
+    # Ryu0 Mika1 Ota2 Briska3 · pueblo0 vestuario1 tejado2 carro3 · antes0 ensayo1 comida2 tarde3
+    "katana-atrezo": [
+        lambda ab, ac, bc: (ab[0] == 1) != (ac[0] == 1),
+        lambda ab, ac, bc: (ab[1] == 3) != (ac[1] == 3),
+        lambda ab, ac, bc: ab[1] != 3,
+        lambda ab, ac, bc: ab[2] in (0, 3),
+        lambda ab, ac, bc: ac[2] != 2,
+        lambda ab, ac, bc: ab[3] in (2, 3),
+        lambda ab, ac, bc: bc[0] in (1, 2),
+        lambda ab, ac, bc: bc[3] != 0,
+    ],
 }

@@ -2136,6 +2136,361 @@
         3
       ],
       "explicacion": "Si el mercader Hu hubiera llegado a Samarcanda, no llevaría la porcelana, y el monje, que pasó de Turfán, se habría apartado en Kashgar y cargaría con el té. Pero la porcelana se apartó en Kashgar o en Samarcanda, y allí estarían el monje con su té y Hu sin porcelana: imposible. Así que Hu llevaba la porcelana y se apartó en Kashgar. El monje llegó entonces a Samarcanda y no llevaba el té. A la tejedora An le queda la seda, luego se apartó en Dunhuang, y al monje, el papel: sus libros. El té lo cargaba el camello Gruñón, que se apartó en Turfán. Culpable: el camello, que se comió el ladrillo creyendo que era pienso muy bien prensado. Estuvo tres noches sin pegar ojo, mirando las estrellas. Bripulgosa dice que nunca ha visto a nadie tan despierto ni tan arrepentido."
+    },
+    {
+      "id": "bonsai-podado",
+      "titulo": "El bonsái podado de más",
+      "dificultad": "fácil",
+      "coleccion": "japon",
+      "protagonistas": [
+        "Briska",
+        "el maestro Baozi"
+      ],
+      "caso": "El maestro Baozi está de intercambio en Japón y en la escuela le han confiado el bonsái: un pino de ochenta años que cabe en una maceta. Esta mañana tenía una copa preciosa. Esta tarde tiene tres hojas. Había tres en el jardín cuando sonaron las tijeras: Briska, el cuervo Kuro y el propio maestro, que jura que investigará «hasta las últimas consecuencias». Cada uno estaba en un sitio y cada uno tenía algo entre manos. Quien estaba junto al bonsái, lo podó.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El cuervo Kuro",
+            "El maestro Baozi"
+          ],
+          "cortos": [
+            "Briska",
+            "Kuro",
+            "Baozi"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto al bonsái",
+            "En el porche",
+            "En el estanque"
+          ],
+          "cortos": [
+            "Bonsái",
+            "Porche",
+            "Estanque"
+          ]
+        },
+        {
+          "nombre": "¿Qué tenía?",
+          "items": [
+            "Unas tijeras de podar",
+            "Una bola de arroz",
+            "Una chapa brillante"
+          ],
+          "cortos": [
+            "Tijeras",
+            "Arroz",
+            "Chapa"
+          ]
+        }
+      ],
+      "pistas": [
+        "El cuervo Kuro no se movió del estanque en toda la tarde: estaba mirando su reflejo, que le parece guapísimo.",
+        "El maestro Baozi no estaba en el porche: allí da el sol y se le recalienta el pelo negro.",
+        "Briska no tocó las tijeras. No tiene pulgares.",
+        "Kuro tampoco las tocó: les tiene respeto desde un mal corte de plumas.",
+        "En el estanque no había nada de comer. Las carpas se habrían enterado."
+      ],
+      "remate": "Ochenta años de paciencia y quedan tres hojas. ¿Quién estaba junto al bonsái?",
+      "solucion": [
+        2,
+        0,
+        0
+      ],
+      "explicacion": "Kuro estaba en el estanque y el maestro no estaba en el porche, así que el maestro estaba junto al bonsái y Briska, en el porche. Las tijeras no las tocaron ni Briska ni Kuro: las tenía el maestro. Y como en el estanque no había comida, Kuro tenía la chapa y Briska, la bola de arroz. Culpable: el maestro Baozi. Quería darle al pino forma de bollo al vapor, se le fue la mano igualando un lado, luego el otro, y luego otra vez el primero. Ha prometido regar el bonsái todos los días hasta que le vuelva a salir la copa. Calcula que serán unos quince años."
+    },
+    {
+      "id": "ultimo-mochi",
+      "titulo": "El último mochi",
+      "dificultad": "media",
+      "coleccion": "japon",
+      "protagonistas": [
+        "Briska",
+        "el maestro Baozi"
+      ],
+      "caso": "En Japón el mochi se hace a golpe de mazo, y el maestro Baozi había guardado el último, redondo y blandito, encima de la mesa de la cocina. Ya no está. Quedan un rastro de harina de arroz y tres sospechosos: la gata Tama, el tanuki Ponta y Briska. Cada uno estaba en un sitio y cada uno ha dicho una cosa. Quien estaba en la cocina, se lo zampó.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "La gata Tama",
+            "El tanuki Ponta",
+            "Briska"
+          ],
+          "cortos": [
+            "Tama",
+            "Ponta",
+            "Briska"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En la cocina",
+            "Debajo del kotatsu",
+            "En el jardín"
+          ],
+          "cortos": [
+            "Cocina",
+            "Kotatsu",
+            "Jardín"
+          ]
+        },
+        {
+          "nombre": "¿Qué dice?",
+          "items": [
+            "«Estoy a dieta»",
+            "«Yo solo lo he olido»",
+            "«¿Qué mochi?»"
+          ],
+          "cortos": [
+            "A dieta",
+            "Solo olido",
+            "¿Qué mochi?"
+          ]
+        }
+      ],
+      "pistas": [
+        "De la gata Tama se sabe una de estas dos cosas, pero no las dos: o estaba debajo del kotatsu, que es la mesa camilla de aquí, o dijo «yo solo lo he olido».",
+        "Briska no estaba debajo del kotatsu: no cabe sin levantar la mesa entera.",
+        "Briska no ha dicho «estoy a dieta» en su vida. No conoce la palabra.",
+        "Quien estaba en la cocina no preguntó «¿qué mochi?»: lo había tenido delante.",
+        "Tampoco dijo «yo solo lo he olido»: con la boca así de llena no le salían tantas palabras."
+      ],
+      "remate": "Un rastro de harina y una barriga más redonda que antes. ¿Quién estaba en la cocina?",
+      "solucion": [
+        1,
+        0,
+        0
+      ],
+      "explicacion": "En la cocina no se preguntó «¿qué mochi?» ni se dijo «solo lo he olido»: se dijo «estoy a dieta». Briska no dice eso, así que no estaba en la cocina; tampoco cabe bajo el kotatsu: estaba en el jardín. En la cocina quedan Tama o Ponta. Si hubiera sido Tama, no estaría bajo el kotatsu y tendría que haber dicho «solo lo he olido», que no es lo que se dijo allí. Así que Tama estaba bajo el kotatsu y preguntó «¿qué mochi?», Briska solo lo había olido y Ponta, en la cocina, está a dieta. Culpable: el tanuki Ponta. Dice que la dieta empieza mañana. El maestro Baozi, que también la empieza mañana desde hace años, lo ha comprendido enseguida y ha puesto a todos a hacer mochi nuevo."
+    },
+    {
+      "id": "mascara-noh",
+      "titulo": "La máscara de noh",
+      "dificultad": "media",
+      "coleccion": "japon",
+      "protagonistas": [
+        "Briska",
+        "el maestro Baozi"
+      ],
+      "caso": "Esta noche hay función de noh, el teatro más antiguo de Japón, y falta la máscara del demonio. Estaba en el cuarto del espejo, donde los actores se la ponen y se miran un buen rato antes de salir. El maestro Baozi ha reunido a los cuatro que andaban por el teatro: Kenji el actor, Hana la costurera, Goro el del tambor y Briska. Cada uno estaba en un sitio haciendo una cosa. Quien estaba en el cuarto del espejo tiene la máscara.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Kenji el actor",
+            "Hana la costurera",
+            "Goro el del tambor",
+            "Briska"
+          ],
+          "cortos": [
+            "Kenji",
+            "Hana",
+            "Goro",
+            "Briska"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En el cuarto del espejo",
+            "En el puente del escenario",
+            "Junto al pino pintado",
+            "En el almacén"
+          ],
+          "cortos": [
+            "Espejo",
+            "Puente",
+            "Pino",
+            "Almacén"
+          ]
+        },
+        {
+          "nombre": "¿Qué hacía?",
+          "items": [
+            "Ensayar",
+            "Coser",
+            "Dormir la siesta",
+            "Merendar"
+          ],
+          "cortos": [
+            "Ensayar",
+            "Coser",
+            "Siesta",
+            "Merendar"
+          ]
+        }
+      ],
+      "pistas": [
+        "De Hana se sabe una de estas dos cosas, pero no las dos: o estaba cosiendo, o estaba en el cuarto del espejo.",
+        "Hana no pisó el cuarto del espejo: le da repelús ver tantas máscaras a la espalda.",
+        "En el puente, por donde se sale a escena, ni se cose ni se merienda: allí solo se ensaya o se cae uno dormido.",
+        "Kenji estrena esta noche: o ensayaba o se estaba cosiendo un botón.",
+        "Goro no estaba junto al pino pintado del fondo: dice que ese pino le mira.",
+        "Junto al pino pintado alguien dormía la siesta: los ronquidos llegaban hasta la última fila."
+      ],
+      "remate": "Sin demonio no hay función. ¿Quién estaba en el cuarto del espejo?",
+      "solucion": [
+        2,
+        0,
+        3
+      ],
+      "explicacion": "Hana no estaba en el cuarto del espejo, así que estaba cosiendo. Kenji entonces ensayaba. Quedan la siesta y la merienda para Goro y Briska: la siesta era junto al pino, donde Goro no estaba, así que dormía Briska y merendaba Goro. En el puente solo se ensaya o se duerme, y el que dormía estaba junto al pino: en el puente ensayaba Kenji. Hana, que no entra en el cuarto del espejo, cosía en el almacén, y en el cuarto del espejo merendaba Goro. Culpable: Goro. Estaba usando la máscara de bandeja para los dango. Del revés, eso sí, por respeto. La función ha empezado a su hora y el demonio huele un poco a salsa dulce."
+    },
+    {
+      "id": "carpa-estanque",
+      "titulo": "La carpa que falta en el estanque",
+      "dificultad": "difícil",
+      "coleccion": "japon",
+      "protagonistas": [
+        "el maestro Baozi",
+        "Bripulgosa"
+      ],
+      "caso": "En el estanque del jardín había siete carpas de colores y hoy, al contarlas tres veces, salen seis. Falta la naranja, la que tiene una mancha blanca. Bripulgosa ha apuntado quién rondaba por allí: la garza Sagi, el monje Jun, Yuki la del té y el maestro Baozi, que asegura no saber pescar. Cada uno estaba en un sitio y llevaba una cosa. Una carpa viva solo se puede llevar en un cubo: quien lo tenía, se la llevó.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "La garza Sagi",
+            "El monje Jun",
+            "Yuki la del té",
+            "El maestro Baozi"
+          ],
+          "cortos": [
+            "Sagi",
+            "Jun",
+            "Yuki",
+            "Baozi"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En el puente rojo",
+            "Junto al farol de piedra",
+            "En la casa de té",
+            "En la cascada"
+          ],
+          "cortos": [
+            "Puente",
+            "Farol",
+            "Té",
+            "Cascada"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba?",
+          "items": [
+            "Una red",
+            "Un cubo",
+            "Un farolillo de papel",
+            "Un paraguas"
+          ],
+          "cortos": [
+            "Red",
+            "Cubo",
+            "Farolillo",
+            "Paraguas"
+          ]
+        }
+      ],
+      "pistas": [
+        "La garza Sagi llevaba una red o un paraguas. Con esas patas no puede con otra cosa.",
+        "El monje Jun estaba junto al farol de piedra o en la casa de té: son los sitios donde se puede estar callado.",
+        "El monje Jun no estaba junto al farol: allí hay mosquitos y él ha prometido no matar ninguno.",
+        "Del maestro Baozi se sabe una de estas dos cosas, pero no las dos: o estaba en la casa de té, o llevaba el farolillo.",
+        "De Yuki, lo mismo: o estaba en el puente rojo, o llevaba el cubo. Las dos cosas, no.",
+        "Yuki no se acercó a la cascada: salpica y lleva su mejor kimono.",
+        "Quien estaba junto al farol de piedra llevaba la red o el farolillo.",
+        "En la cascada alguien llevaba la red o el cubo: un papel o un paraguas no aguantan allí ni un minuto."
+      ],
+      "remate": "Seis carpas y un charco que sale del estanque. ¿Quién llevaba el cubo?",
+      "solucion": [
+        1,
+        2,
+        1
+      ],
+      "explicacion": "El monje no estaba junto al farol: estaba en la casa de té. Entonces Baozi no estaba allí y llevaba el farolillo. Yuki no podía estar en la cascada ni en la casa de té. Si hubiera estado junto al farol, no estaría en el puente y tendría que llevar el cubo, pero junto al farol solo había red o farolillo: así que Yuki estaba en el puente y no llevaba cubo. La garza tampoco: el cubo lo tenía el monje Jun. En la cascada, con red, estaba la garza; Yuki llevaba el paraguas y Baozi estaba junto al farol. Culpable: el monje Jun. La carpa tenía una aleta herida y se la llevó en el cubo a la casa de té, a curarla. Mañana vuelve al estanque. La garza, que solo estaba mirando, sigue mirando."
+    },
+    {
+      "id": "katana-atrezo",
+      "titulo": "La katana de atrezo",
+      "dificultad": "difícil",
+      "coleccion": "japon",
+      "protagonistas": [
+        "Briska",
+        "el maestro Baozi"
+      ],
+      "caso": "En el estudio de cine de samuráis de Kioto ruedan la gran pelea final y ha desaparecido la katana. No corta: es de bambú forrado de papel de plata, pero no hay otra. El maestro Baozi, que sale de extra haciendo de oso, investiga a cuatro: Ryu el actor, Mika la especialista vestida de ninja, el director Ota y Briska. Cada uno pasó por un sitio en un momento distinto del día. La katana desapareció a la hora de comer: quien pasó por su sitio a esa hora, la tiene.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Ryu el actor",
+            "Mika la ninja",
+            "El director Ota",
+            "Briska"
+          ],
+          "cortos": [
+            "Ryu",
+            "Mika",
+            "Ota",
+            "Briska"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En el pueblo de cartón",
+            "En el vestuario",
+            "En el tejado de mentira",
+            "En el carro de la comida"
+          ],
+          "cortos": [
+            "Pueblo",
+            "Vestuario",
+            "Tejado",
+            "Carro"
+          ]
+        },
+        {
+          "nombre": "¿Cuándo?",
+          "items": [
+            "Antes de rodar",
+            "En el ensayo",
+            "A la hora de comer",
+            "Al atardecer"
+          ],
+          "cortos": [
+            "Antes",
+            "Ensayo",
+            "Comida",
+            "Tarde"
+          ]
+        }
+      ],
+      "pistas": [
+        "De Ryu se sabe una de estas dos cosas, pero no las dos: o estaba en el vestuario, o fue durante el ensayo.",
+        "De Mika, otra así: o estaba en el carro de la comida, o fue al atardecer. Las dos, no.",
+        "Mika no se acercó al carro: una ninja no come delante de nadie.",
+        "El director Ota estuvo en el pueblo de cartón o en el carro de la comida: no sube escaleras ni se disfraza.",
+        "El director no estaba a la hora de comer en ninguna parte que se sepa: se la saltó.",
+        "Briska estuvo en el tejado de mentira o en el carro de la comida. Donde huele a algo o donde hay gatos.",
+        "Quien estuvo en el pueblo de cartón lo hizo en el ensayo o a la hora de comer.",
+        "Antes de rodar, el carro de la comida estaba cerrado con candado: nadie fue entonces."
+      ],
+      "remate": "La pelea final y el samurái con las manos vacías. ¿Quién andaba por allí a la hora de comer?",
+      "solucion": [
+        3,
+        3,
+        2
+      ],
+      "explicacion": "Mika no fue al carro, así que fue al atardecer. El director estaba en el pueblo o en el carro. Si hubiera estado en el carro, Briska estaría en el tejado y en el pueblo solo podría estar Ryu, que entonces, fuera del vestuario, habría ido en el ensayo; al director no le quedaría más hora que antes de rodar, con el carro cerrado. Imposible. Así que el director estuvo en el pueblo, y en el ensayo, porque no estuvo a la hora de comer. Ryu no fue en el ensayo, así que estaba en el vestuario. Mika estaba en el tejado y Briska, en el carro, que antes de rodar tenía candado: fue a la hora de comer, y Ryu, antes de rodar. Culpable: Briska. Un palo es un palo. Se la llevó para que se la tiraran, y como nadie se la tiraba, la enterró con un poco de arroz al lado, por si acaso. Han rodado la pelea con ella llena de tierra. El director dice que es la toma más realista de su carrera."
     }
   ]
 }
