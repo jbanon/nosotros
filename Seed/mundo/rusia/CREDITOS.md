@@ -29,3 +29,15 @@ a WebP, sin recortes ni más cambios. El autor y la licencia de cada foto van en
 
 Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle. 
+
+## Historia (`rusia/historia/*.md`, imágenes en `img/mundo/rusia/historia/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `sputnik.webp` | Réplica del Sputnik 1 (Museo Nacional del Aire y del Espacio, Washington) | <https://commons.wikimedia.org/wiki/File:Sputnik_asm.jpg> | NASA / NSSDC | Dominio público |
+| `laika.webp` | Sello de Rumanía con Laika, 1957 | <https://commons.wikimedia.org/wiki/File:Posta_Romana_-_1959_-_Laika_120_B.jpg> | Correos de Rumanía (Colectivul Dumitrana) | Dominio público |
+| `gagarin.webp` | Yuri Gagarin en Finlandia, 3-7-1961 (restaurada por Adam Cuerden) | <https://commons.wikimedia.org/wiki/File:Yuri_Gagarin_(1961)_-_Restoration.jpg> | Arto Jousi / Museo Finlandés de Fotografía | Dominio público |
+| `tereshkova.webp` | Valentina Tereshkova, 1969 | <https://commons.wikimedia.org/wiki/File:RIAN_archive_612748_Valentina_Tereshkova.jpg> | Alexander Mokletsov / archivo de RIA Novosti, imagen n.º 612748 | CC BY-SA 3.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-28 (al tamaño original las que no llegan a 1280 px; 960 px de ancho las verticales),
+pasadas a WebP, sin más cambios. «El tren más largo del mundo» reutiliza `tour/tren.webp` y `tour/via.webp`.

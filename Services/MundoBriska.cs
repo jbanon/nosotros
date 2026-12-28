@@ -307,6 +307,13 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
 
         Historia(Egipto, "piramide", "Cómo se levanta una pirámide", "Dos millones de piedras, el pueblo de los obreros, el diario de Merer y un truco con agua"),
         Historia(Egipto, "rosetta", "La piedra que hablaba tres veces", "Mil cuatrocientos años sin saber leer, un decreto aburridísimo y un francés que se desmayó"),
+
+        // Rusia (textos de Atlas): los cuentos de la cuarta, pegada a la estufa, y los dos capítulos de la pequeña
+        Cuento(Rusia, "nabo", "El nabo gigante y La manopla", "Dos cuentos de ir sumando: uno para sacar, otro para caber, y en los dos hay perro"),
+        Cuento(Rusia, "masha", "Masha y el oso", "Una niña, una cesta de empanadillas y un oso que no mira hacia atrás"),
+
+        Historia(Rusia, "transiberiano", "El tren más largo del mundo", "Veinticinco años de pico y pala, una ciudad que salió de un puente y raíles sobre un lago helado"),
+        Historia(Rusia, "espacio", "Los primeros que salieron", "Una bola que pita, una perra de la calle, un «¡vámonos!» y una gaviota"),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen
