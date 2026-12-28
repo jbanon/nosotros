@@ -53,6 +53,7 @@ builder.Services.AddScoped<ListaCompraService>();
 builder.Services.AddScoped<ZonaAuto>();
 builder.Services.AddSingleton<CrucigramaGenerador>();
 builder.Services.AddSingleton<DueloCifras>();
+builder.Services.AddSingleton<RetoVivo>();
 builder.Services.AddSingleton<PingPong>();
 builder.Services.AddSingleton<Flota>();
 builder.Services.AddSingleton<Jaque>();

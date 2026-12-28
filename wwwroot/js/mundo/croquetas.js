@@ -80,7 +80,7 @@
     [...hud.vidas.children].forEach((f, i) => f.classList.toggle('apagado', i >= st.vidas));
     // contrarreloj: el marcador cuenta hacia atrás lo que queda
     hud.tiempo.textContent = nivel.limite ? 'quedan ' + mmss(queda) : mmss(st.t); hud.tiempo.classList.toggle('tarde', nivel.limite ? queda <= 15 : st.t > nivel.par);
-    hud.puntos.textContent = st.puntos;
+    hud.puntos.textContent = (enReto ? base : 0) + st.puntos;
   }
 
   // ---------- efectos ----------
@@ -161,7 +161,7 @@
         eventos(); acum -= AJ.DT;
       }
       pintaHud();
-      if (st.estado !== 'jugando') final();
+      if (st.estado !== 'jugando') { if (enReto) sigueReto(); else final(); }
     }
     if (tiembla > 0) tiembla -= dt;
     for (const k of chispas) { k.t += dt; k.x += k.vx * dt; k.y += k.vy * dt; if (k.tipo === 'miga') k.vy += 500 * dt; else { k.vx *= .94; k.vy *= .94; } }
@@ -169,6 +169,24 @@
     for (const r of rotulos) r.t += dt;
     rotulos = rotulos.filter(r => r.t < (r.gordo ? 1.3 : .8));
     pinta();
+  }
+
+  // ---------- el reto en vivo (reto-vivo.js): oleadas sin fin, sin carteles ni premios ----------
+  let enReto = null, pideSalir = null, semillaReto = 0, oleada = 0, base = 0;
+  function monta(n) {
+    const antes = st, pasadasYa = n - 1;
+    nivel = M.oleada(n, semillaReto); nivel.nombre = 'Oleada ' + n; nivel.par = 999;
+    nivel.id = niveles[pasadasYa % niveles.length].id; oleada = n;
+    st = M.crear(nivel); hudAntes = '';
+    if (antes) { st.jug.x = antes.jug.x; st.jug.mira = antes.jug.mira; st.lento = antes.lento; }
+    st.jug.invul = 1.5; hud.nombre.textContent = nivel.nombre;
+    mando.pide = -1; medidas(); pintaHud();
+  }
+  function sigueReto() {
+    if (st.estado === 'ganada') {
+      base += st.puntos + 100 * oleada; const vidas = st.vidas; SON.ole(); monta(oleada + 1); st.vidas = vidas;
+      rotulos.push({ x: P.W / 2, y: 120, txt: `¡Oleada ${oleada}! +${100 * (oleada - 1)}`, t: 0, gordo: true });
+    } else { base += st.puntos; st.puntos = 0; fase = 'final'; SON.fin(); enReto(); }
   }
 
   // ---------- carteles ----------
@@ -198,10 +216,12 @@
   }
   function empieza() { cartel.hidden = true; fase = 'juego'; antes = performance.now(); SON.gong(); }
   function pausa(si) {
+    if (enReto) return;
     if (si && fase === 'juego') { fase = 'pausa'; mando.izq = mando.der = mando.arr = mando.aba = false; muestra(`<h2>Pausa</h2><p class="cq-frase">Las croquetas esperan. Flotando. Con muy mala cara.</p><button type="button" class="mu-boton" data-ir="sigue">Seguir</button><button type="button" class="cq-otro" data-ir="repite">Empezar de nuevo</button><button type="button" class="cq-otro" data-ir="salir">Salir</button>`); }
     else if (!si && fase === 'pausa') { cartel.hidden = true; fase = 'juego'; antes = performance.now(); }
   }
   function sal() {
+    if (enReto) return pideSalir?.();
     fase = 'fuera'; cancelAnimationFrame(raf); pantalla.hidden = true; cartel.hidden = true; document.body.classList.remove('cq-jugando');
     if (cambio) location.reload();
   }
@@ -309,13 +329,25 @@
   });
   window.addEventListener('keyup', e => { if (e.key === 'ArrowLeft' || e.key === 'a') mando.izq = false; else if (e.key === 'ArrowRight' || e.key === 'd') mando.der = false; else if (e.key === 'ArrowUp' || e.key === 'w') mando.arr = false; else if (e.key === 'ArrowDown' || e.key === 's') mando.aba = false; });
   $('cq-pausa').addEventListener('click', () => pausa(fase === 'juego'));
-  $('cq-salir').addEventListener('click', () => { if (fase === 'juego') pausa(true); else sal(); });
+  $('cq-salir').addEventListener('click', () => { if (fase === 'juego' && !enReto) pausa(true); else sal(); });
   const bMudo = $('cq-mudo');
   const pintaMudo = () => { bMudo.classList.toggle('callado', mudo); bMudo.setAttribute('aria-pressed', mudo); };
   bMudo.addEventListener('click', () => { mudo = !mudo; localStorage.setItem('cq-mudo', mudo ? '1' : '0'); pintaMudo(); audio(); });
   pintaMudo();
   document.addEventListener('visibilitychange', () => { if (document.hidden) pausa(true); });
   window.addEventListener('resize', () => { if (fase !== 'fuera') medidas(); });
+
+  window.RetoJuego = {
+    empezar: (semilla, alMorir) => {
+      abre(1); enReto = alMorir; semillaReto = semilla; base = 0; st = null; monta(1); cartel.hidden = true; fase = 'juego'; antes = performance.now(); acum = 0; SON.gong();
+    },
+    revive: () => { monta(oleada); mando.izq = mando.der = mando.arr = mando.aba = false; fase = 'juego'; antes = performance.now(); acum = 0; },
+    puntos: () => base + (st ? st.puntos : 0),
+    ralentizar: seg => { if (st && fase === 'juego') st.lento = seg; },
+    para: () => { fase = 'pausa'; },
+    pantalla: () => pantalla,
+    alSalir: f => { pideSalir = f; },
+  };
 
   for (const b of document.querySelectorAll('[data-pantalla]')) b.addEventListener('click', () => { if (+b.dataset.pantalla <= pasadas + 1) abre(+b.dataset.pantalla); });
 })();

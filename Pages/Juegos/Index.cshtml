@@ -20,10 +20,13 @@
 @inject Love.Services.Marcas Marcas
 @inject Love.Services.MarronesEntregas MrEntregas
 @inject Love.Services.Borron Borron
+@inject Love.Services.RetoVivo RetoVivo
 @{
     ViewData["Title"] = "Juegos";
     var yo = int.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
     var reto = Duelo.RetoPara(yo);
+    var retoVivo = RetoVivo.RetoPara(User, yo);
+    var hayRetoVivo = Love.Services.RetoVivo.Juegos.Any(j => Love.Services.RetoVivo.Puede(User, j));
     var lineaMia = await Linea.DeSemana(yo, LineaArte.Lunes(Reloj.Hoy));
     var lineaJugada = lineaMia?.Fin != null && !User.SinLimite();
     var historiaMia = await Historia.DeSemana(yo, Reloj.Lunes(Reloj.Hoy));
@@ -380,6 +383,16 @@ else if (ResumenAnual.Puede(User) && Reloj.Hoy > ResumenAnual.PortadaHasta)
         <p>@(jqEspera != null ? $"{jqEspera} te espera en el tablero. ¿Blancas o negras?" : "Una partida entre dos, cada uno en su móvil y con reloj: 3, 5, 5+2 o 10 minutos. Tablas, rendirse y revancha ⏱️")</p>
     </div>
 </a>
+@if (hayRetoVivo)
+{
+<a class="jg-tarjeta jg-duelo" href="/Juegos/Reto">
+    <div class="jg-vista" aria-hidden="true">💨</div>
+    <div class="jg-texto">
+        <h2>Reto en vivo @if (retoVivo != null) { <span class="jg-badge urge">¡reto!</span> }</h2>
+        <p>@(retoVivo != null ? $"{retoVivo} te está esperando. Ven a perder a las croquetas." : "De 2 a 4 a la vez: croquetas o carriles, contra el reloj y con pedos de Briska.")</p>
+    </div>
+</a>
+}
 <a class="jg-tarjeta jg-duelo" href="/Juegos/Duelo">
     <div class="jg-vista" aria-hidden="true">⚔️</div>
     <div class="jg-texto">

@@ -146,6 +146,13 @@
   /** Deja a Briska lenta durante «seg» segundos (para el duelo: el pedo de la rival). El juego la pinta verde mientras dura. */
   function ralentizar(st, seg) { st.lento = Math.max(st.lento, seg); st.ev.push({ k: 'lento' }); }
 
+  /** En el reto en vivo se vuelve a la última fila de suelo firme, con la ola lejos; puntos y croquetas se conservan. */
+  function revive(st) {
+    let r = st.jug.r; while (r > 0 && fila(st, r).tipo !== 'suelo') r--;
+    const f = fila(st, r), col = [4, 3, 5, 2, 6, 1, 7, 0, 8].find(c => !(f.rocas || []).includes(c)) ?? 4;
+    st.jug = { x: centro(col), r, salto: null, mira: 'arr' }; st.cola = null; st.estado = 'jugando'; st.causa = null; st.ola = r - AJ.OLA_ATRAS;
+  }
+
   // Empieza un salto, si se puede: ni fuera del campo, ni contra un estorbo, ni por debajo de la salida
   function saltar(st, dir) {
     const j = st.jug; j.mira = dir;
@@ -210,5 +217,5 @@
     return st;
   }
 
-  return { AJ, crear, clonar, paso, fila, cosas, tren, tronco, ralentizar, centro, columna };
+  return { AJ, crear, clonar, paso, fila, cosas, tren, tronco, ralentizar, revive, centro, columna };
 });

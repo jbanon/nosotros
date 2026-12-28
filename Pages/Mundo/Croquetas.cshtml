@@ -10,6 +10,8 @@
     <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
 }
 <partial name="_Simbolos" />
+<link rel="stylesheet" href="/css/reto-vivo.css" asp-append-version="true" />
+<form method="post" hidden></form>
 <div class="mu mu-china cq" id="cq" data-pasadas="@pasadas" data-prueba="@Love.Services.CroquetasChina.PantallasPrueba" data-briska="@(kungfu.Img ?? "/img/briska/premios/kungfu.webp")">
     <header class="cq-cab">
         <a class="mu-volver" href="/Mundo/China" aria-label="Volver a China">‹</a>
@@ -64,6 +66,7 @@
         }
     </ol>
 
+    <p><a class="rv-boton" style="text-align:center;line-height:52px;text-decoration:none" href="/Juegos/Reto?juego=croquetas">⚔️ Retar en vivo (2 a 4)</a></p>
     <h2 class="mu-seccion"><span>Lo que hay en juego</span></h2>
     <ul class="mu-briskas cq-premios">
         @foreach (var (b, img, mia) in Model.Premios)
@@ -120,4 +123,5 @@
     <script src="/js/mundo/croquetas-motor.js" asp-append-version="true"></script>
     <script src="/js/mundo/croquetas-pinta.js" asp-append-version="true"></script>
     <script src="/js/mundo/croquetas.js" asp-append-version="true"></script>
+    <script src="/js/reto-vivo.js" asp-append-version="true"></script>
 }

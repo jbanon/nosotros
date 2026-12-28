@@ -7,9 +7,11 @@
 }
 @section Head {
     <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/reto-vivo.css" asp-append-version="true" />
 }
 <partial name="_Simbolos" />
 <partial name="_SimbolosJapon" />
+<form method="post" hidden></form>
 <div class="mu mu-china mu-japon cq cz" id="cz" data-mejor="@f.M" data-croquetas="@f.C" data-prueba="@Prueba" data-sumo="@Sumo">
     <header class="cq-cab">
         <a class="mu-volver" href="/Mundo/Japon" aria-label="Volver a Japón">‹</a>
@@ -46,6 +48,7 @@
         <p class="cz-liston">@(Model.Superada ? "Prueba superada. Ahora, a por el récord de la casa." : $"La prueba: cruzar {Prueba} filas de una sentada.")</p>
     </div>
 
+    <p><a class="rv-boton" style="text-align:center;line-height:52px;text-decoration:none" href="/Juegos/Reto?juego=cruza">⚔️ Retar en vivo (2 a 4)</a></p>
     <h2 class="mu-seccion"><span>Lo que hay en juego</span></h2>
     <ul class="mu-briskas cq-premios">
         @foreach (var (b, img, mia) in Model.Premios)
@@ -90,4 +93,5 @@
     <script src="/js/mundo/cruza-motor.js" asp-append-version="true"></script>
     <script src="/js/mundo/cruza-pinta.js" asp-append-version="true"></script>
     <script src="/js/mundo/cruza.js" asp-append-version="true"></script>
+    <script src="/js/reto-vivo.js" asp-append-version="true"></script>
 }

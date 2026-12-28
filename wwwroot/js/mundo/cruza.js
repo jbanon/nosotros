@@ -42,6 +42,7 @@
   let st = null, fase = 'fuera';   // fuera | lista | juego | pausa | final
   let raf = 0, antes = 0, acum = 0, reloj = 0, tiembla = 0, cam = -4, altoU = 600, pide = null, avisado = {}, hitoPrueba = false, finT = 0;
   let salpica = [], rotulos = [];
+  let enReto = null, pideSalir = null;   // el reto en vivo (reto-vivo.js): sin carteles ni apuntar carreras
   const PIE = 4.4;   // filas que se ven por debajo de Briska
 
   function medidas() {
@@ -143,8 +144,8 @@
       acum += dt;
       while (acum >= AJ.DT && st.estado === 'jugando') { M.paso(st, { dir: pide }); pide = null; acum -= AJ.DT; eventos(); }
       campanas(); pintaHud();
-      if (st.estado === 'perdida') { fase = 'final'; finT = 0; }
-    } else if (fase === 'final') { finT += dt; if (finT > .9 && cartel.hidden) acaba(); }
+      if (st.estado === 'perdida') { fase = 'final'; finT = 0; enReto?.(); }
+    } else if (fase === 'final') { finT += dt; if (!enReto && finT > .9 && cartel.hidden) acaba(); }
     // la cámara sigue a Briska sin tirones, y nunca baja
     const j = st.jug, s = j.salto, jr = s ? s.r0 + (s.r1 - s.r0) * Math.min(1, s.t / s.dur) : j.r, meta = jr - PIE;
     if (meta - cam > 8) cam = meta; else cam += (Math.max(meta, cam - .02) - cam) * Math.min(1, dt * 7);
@@ -174,12 +175,14 @@
     cancelAnimationFrame(raf); antes = performance.now(); raf = requestAnimationFrame(cuadro);
   }
   async function sal() {
+    if (enReto) return pideSalir?.();
     const empezada = fase === 'juego' || fase === 'pausa' || fase === 'final';
     fase = 'fuera'; cancelAnimationFrame(raf); pantalla.hidden = true; cartel.hidden = true; document.body.classList.remove('cq-jugando');
     if (empezada && st.pasos > 1) await envia(1);   // salir a media carrera también cuenta: lo andado, andado está
     if (jugadas) location.reload();   // la ficha de la página, al día
   }
   function pausa(pon) {
+    if (enReto) return;   // en el reto el tiempo no para
     if (pon && fase === 'juego') { fase = 'pausa'; muestra(`<h2>Pausa</h2><p class="cq-meta">La ola también espera. Es una ola educada.</p><button type="button" class="mu-boton" data-va="sigue">Seguir</button><button type="button" class="cq-otro" data-va="sal">Salir</button>`); }
     else if (!pon && fase === 'pausa') { cartel.hidden = true; fase = 'juego'; antes = performance.now(); acum = 0; }
   }
@@ -255,6 +258,16 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) pausa(true); });
   window.addEventListener('resize', () => { if (fase !== 'fuera') medidas(); });
   $('cz-jugar').addEventListener('click', () => { audio(); abre(); });
+
+  window.RetoJuego = {
+    empezar: (semilla, alMorir) => { abre(semilla); enReto = alMorir; cartel.hidden = true; mejor = Math.max(mejor, PRUEBA); fase = 'juego'; antes = performance.now(); acum = 0; },
+    revive: () => { M.revive(st); salpica = []; fase = 'juego'; antes = performance.now(); acum = 0; },
+    puntos: () => (st ? st.puntos : 0),
+    ralentizar: seg => { if (st && fase === 'juego') st.lento = seg; },
+    para: () => { fase = 'fuera'; cancelAnimationFrame(raf); },
+    pantalla: () => pantalla,
+    alSalir: f => { pideSalir = f; },
+  };
 
   // Para el duelo (y para probar): partida con semilla, puntos en vivo y la lentitud verde desde fuera
   window.Cruza = {

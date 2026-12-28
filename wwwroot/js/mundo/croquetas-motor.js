@@ -124,16 +124,18 @@
   function paso(st, ent) {
     if (st.estado !== 'jugando') return st;
     const dt = AJ.DT, j = st.jug;
+    const lento = st.lento > 0 ? .45 : 1;   // el pedo del reto: Briska y sus palillos van lentos; las croquetas, no
+    if (st.lento > 0) st.lento -= dt;
     st.t += dt; st.ev.length = 0;
     // Briska
     const dir = (ent.der ? 1 : 0) - (ent.izq ? 1 : 0), ver = (ent.aba ? 1 : 0) - (ent.arr ? 1 : 0);
     let firme = false;
     if (j.esc) {                           // en la escalera solo se sube o se baja: ni andar ni tirar
-      j.y += ver * AJ.JUG.vs * dt;
+      j.y += ver * AJ.JUG.vs * lento * dt;
       if (j.y <= j.esc.y) { j.y = j.esc.y; j.esc = null; } else if (j.y >= j.esc.b) { j.y = j.esc.b; j.esc = null; }
     } else {
       if (dir) j.mira = dir;
-      j.x = Math.max(AJ.JUG.w / 2, Math.min(AJ.W - AJ.JUG.w / 2, j.x + dir * AJ.JUG.v * dt));
+      j.x = Math.max(AJ.JUG.w / 2, Math.min(AJ.W - AJ.JUG.w / 2, j.x + dir * AJ.JUG.v * lento * dt));
       firme = apoyada(st, j);
       if (!firme) {                        // se acabó el piso (o lo han roto): cae hasta lo que haya debajo. No hace daño
         let base = AJ.H;
@@ -153,7 +155,7 @@
     for (let i = st.palillos.length - 1; i >= 0; i--) {
       const p = st.palillos[i];
       if (p.clavado > 0) { p.clavado -= dt; if (p.clavado <= 0) st.palillos.splice(i, 1); continue; }
-      p.y -= AJ.PALILLO * dt;
+      p.y -= AJ.PALILLO * lento * dt;
       let tope = p.y <= 0 ? 0 : null, rota = null;
       for (const t of st.tablas) if (p.x >= t.x && p.x <= t.x + t.w && p.y <= t.y + t.h && t.y + t.h <= p.pie - AJ.JUG.h + 1) { if (tope === null || t.y + t.h > tope) { tope = t.y + t.h; rota = t; } }
       if (tope !== null) {
@@ -210,9 +212,27 @@
     return st;
   }
 
+  // ---------- oleadas sin fin (el reto en vivo) ----------
+  // La oleada n es la misma para todos los que jueguen con la misma semilla. Crecen: más y mayores; desde la 3.ª, tablas y lluvia.
+  function oleada(n, semilla) {
+    let z = ((semilla % 2147483646) + n * 7919) % 2147483646 + 1;
+    const r = () => (z = (z * 48271) % 2147483647) / 2147483647;
+    for (let i = 0; i < 3; i++) r();
+    const k = Math.min(n, 12), peso = 2 + Math.floor(k * .8), bolas = [], lluvia = [], plataformas = [];
+    let queda = peso, lado = r() < .5 ? -1 : 1;
+    while (queda > 0 && bolas.length < 4) {
+      const t = Math.min(3, queda >= 4 && r() < .5 ? 3 : queda >= 3 && r() < .6 ? 2 : queda >= 2 ? 1 : 0);
+      bolas.push({ t, x: lado < 0 ? 45 + r() * 80 : 235 + r() * 80, y: 130 + r() * 60, d: -lado }); lado = -lado; queda -= t + 1;
+    }
+    if (n >= 3 && r() < .6) plataformas.push({ x: 40 + r() * 190, y: 250 + r() * 40, w: 90, h: 12, rompe: r() < .5 });
+    if (n >= 3) for (let i = 0; i < Math.min(3, Math.floor((n - 1) / 2)); i++) lluvia.push({ a: 5 + i * 4, t: r() < .5 ? 0 : 1, x: 40 + r() * 280, d: r() < .5 ? -1 : 1 });
+    const tipos = ['doble', 'te', 'farol', 'gancho', 'petardo'];
+    return { n, bolas, lluvia, plataformas, escaleras: [], premios: { 3: tipos[Math.floor(r() * tipos.length)] } };
+  }
+
   // Estrellas: una por pasarla, otra por hacerlo dentro del tiempo y otra por no llevarse ni un croquetazo
   const estrellas = (nivel, seg, golpes) => 1 + (seg <= nivel.par ? 1 : 0) + (golpes === 0 ? 1 : 0);
   const puntosFinales = (nivel, st) => st.puntos + Math.max(0, Math.round((nivel.par * 2 - st.t) * 5)) + st.vidas * 100;
 
-  return { AJ, crear, clonar, paso, estrellas, puntosFinales, vBote, apoyada, escaleraA };
+  return { AJ, crear, clonar, paso, oleada, estrellas, puntosFinales, vBote, apoyada, escaleraA };
 });

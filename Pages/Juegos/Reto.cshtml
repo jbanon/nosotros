@@ -1,0 +1,41 @@
+@page
+@model Love.Pages.Juegos.RetoModel
+@{ ViewData["Title"] = "Reto en vivo"; }
+@section Head { <link rel="stylesheet" href="/css/reto-vivo.css" asp-append-version="true" /> }
+<div class="rv-sala" id="rv-sala">
+    <header class="rv-cab">
+        <a class="rv-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div><h1>Reto en vivo</h1><p>De 2 a 4, cada uno en su móvil, a la vez.@(Model.Victorias > 0 ? $" Llevas {Model.Victorias} ganado{(Model.Victorias == 1 ? "" : "s")}." : "")</p></div>
+    </header>
+    <p class="rv-aviso" id="rv-aviso" hidden></p>
+    <section id="rv-nuevo">
+        <h2>Montar un reto</h2>
+        <div class="rv-opciones" id="rv-juegos">
+            @foreach (var j in Model.Juegos)
+            {
+                <button type="button" data-juego="@j.Id" class="@(j.Id == Model.Elegido ? "puesta" : "")"><span aria-hidden="true">@j.Emoji</span> @j.Nombre</button>
+            }
+        </div>
+        <div class="rv-opciones rv-min" id="rv-min">
+            @foreach (var m in Love.Services.RetoVivo.Minutos)
+            {
+                <button type="button" data-min="@m" class="@(m == 2 ? "puesta" : "")">@m min</button>
+            }
+        </div>
+        <button type="button" class="rv-boton" id="rv-crear">Retar</button>
+        <div id="rv-abiertas"></div>
+    </section>
+    <section id="rv-espera" hidden>
+        <h2 id="rv-titulo"></h2>
+        <ul class="rv-gente" id="rv-gente"></ul>
+        <p class="rv-pista" id="rv-pista"></p>
+        <button type="button" class="rv-boton" id="rv-empezar">¡Empezar!</button>
+        <button type="button" class="rv-enlace" id="rv-salir">Salir del reto</button>
+    </section>
+    <ul class="rv-reglas">
+        <li>Gana quien más puntos haga cuando se acabe el tiempo. Si caes, vuelves a los 5 segundos con tus puntos.</li>
+        <li><b>💨 El pedo de Briska</b>: se carga cada 30 s (solo se guarda uno). Le cae a quien mejor vaya de los demás y lo deja lento 10 s. Y todos ven quién ha sido.</li>
+    </ul>
+    <form method="post">@* solo para el testigo antifalsificación *@</form>
+</div>
+@section Scripts { <script src="/js/reto-sala.js" asp-append-version="true"></script> }
