@@ -3323,6 +3323,138 @@
         0
       ],
       "explicacion": "Lars no estaba en la caseta: estaba junto al noray o en la lonja. Probemos la lonja. Entonces no estaba junto al noray, y de sus dos cosas tendría que valer la otra: se manchó de pintura. Pero entonces Gunnar no estaría en la lonja, que ya es de Lars, y de las dos cosas de Gunnar tendría que valer la otra: pintura también. Dos con la misma mancha: no puede ser. Así que Lars estaba junto al noray, y lo de la pintura es falso; tampoco eran escamas: se manchó de brea, que es lo que lleva el cabo. A Briska, que no estaba en la lonja, le queda la caseta, y a Gunnar, la lonja. Gunnar en la lonja no pudo mancharse de pintura: se manchó de escamas. La pintura roja es de Briska. Culpable: el niño Lars. No quería soltar nada. Quería aprender a hacer el nudo de los pescadores, el que se hace con una sola mano, y para aprender a hacerlo primero lo deshizo. Luego no supo volver a hacerlo. Luego lo llamaron de la lonja. Tiene las manos negras de brea y lo ha contado él solo, muy colorado, antes de que nadie acabara la cuenta. Ingrid no le ha reñido. Le ha puesto el cabo en la mano y lo ha tenido en el muelle hasta que el nudo le ha salido diez veces seguidas. A la undécima le ha dejado amarrar el bote. Gunnar estaba en la lonja, debajo de la mesa de limpiar, que para él es un restaurante. Y Briska se había sentado a descansar en la caseta, contra la pared recién pintada. Tiene media perra roja. Ingrid dice que no pasa nada, que hace juego con el pueblo."
+    },
+    {
+      "id": "scone-cinco",
+      "titulo": "El bollo de las cinco y dos",
+      "dificultad": "fácil",
+      "coleccion": "reinounido",
+      "protagonistas": [
+        "Briska",
+        "la maestra Gwen"
+      ],
+      "caso": "A las cinco en punto, Maggie puso en el mostrador una bandeja con seis bollos, cada uno con su nata y su mermelada. A las cinco y dos había cinco. En este país se puede perder un paraguas, un tren y hasta un rey, pero no un bollo a la hora del té. La maestra Gwen ha pedido perdón a todos los presentes y luego ha dicho que nadie sale de aquí hasta que se aclare. A esa hora había tres por el puesto: Briska, el cachorro Pip, que es el cuarto de la fila y el que anda del revés, y una paloma que entra todas las tardes por debajo de la persiana como si pagara alquiler. Cada uno estaba en un sitio y cada uno llevaba algo pegado. Quien estaba en el mostrador, se llevó el bollo.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El cachorro Pip",
+            "La paloma"
+          ],
+          "cortos": [
+            "Briska",
+            "Pip",
+            "Paloma"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En el mostrador",
+            "Debajo de la mesa",
+            "En la puerta"
+          ],
+          "cortos": [
+            "Mostrador",
+            "Mesa",
+            "Puerta"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba pegado?",
+          "items": [
+            "Nata",
+            "Mermelada",
+            "Harina"
+          ],
+          "cortos": [
+            "Nata",
+            "Mermelada",
+            "Harina"
+          ]
+        }
+      ],
+      "pistas": [
+        "Pip no estaba en el mostrador. No llega: lo ha intentado dos veces y las dos se ha caído sentado.",
+        "Pip no llevaba nata. La nata la sirve Maggie con cuchara y a él todavía no le toca.",
+        "Pip tampoco estaba debajo de la mesa. Debajo de la mesa hay que estar quieto, y Pip lleva dos semanas sin estarlo.",
+        "De la paloma se dicen dos cosas y solo una es verdad: que estaba en la puerta y que llevaba harina.",
+        "Debajo de la mesa no había harina. Lo ha comprobado la maestra en persona, con el hocico, y ha pedido perdón al suelo."
+      ],
+      "remate": "Seis bollos, cinco bollos y dos minutos. ¿Quién estaba en el mostrador?",
+      "solucion": [
+        2,
+        0,
+        2
+      ],
+      "explicacion": "Pip no estaba en el mostrador ni debajo de la mesa: estaba en la puerta. Ahora, la paloma. De sus dos cosas solo una es verdad, y en la puerta ya está Pip: así que lo verdadero es lo otro, llevaba harina. Pip no llevaba nata, y la harina es de la paloma: Pip llevaba mermelada. La nata, entonces, es de Briska. Debajo de la mesa no había harina, de modo que la paloma no estaba allí; tampoco en la puerta: estaba en el mostrador. Y Briska, debajo de la mesa. Culpable: la paloma. Entró por debajo de la persiana, andando, que es como entran las palomas en los sitios donde no las han invitado. Subió al mostrador de un salto, pisó el saco de harina, cogió el bollo de la esquina y se fue por donde había venido, dejando en el mostrador unas huellas blancas de tres dedos que no son de nadie más. La maestra ha salido a la acera y le ha dicho, sin levantar la voz, que había una bandeja, que en la bandeja había un orden y que ella no estaba en él. La paloma ha escuchado con la cabeza torcida y luego se ha comido una miga. Pip estaba en la puerta lamiendo un tarro de mermelada vacío que Maggie había dejado para tirar: tiene la cara roja y no ha mirado a nadie en ningún momento. Y Briska estaba debajo de la mesa, comiéndose su bollo, el suyo, el que le habían dado. Tiene nata en la nariz. Es la primera vez que desaparece comida estando ella cerca y no ha sido ella. Maggie ha partido el quinto bollo en dos para que salieran las cuentas."
+    },
+    {
+      "id": "maleta-anden",
+      "titulo": "La maleta que sonaba",
+      "dificultad": "difícil",
+      "coleccion": "reinounido",
+      "protagonistas": [
+        "Briska",
+        "la maestra Gwen"
+      ],
+      "caso": "Maggie fue a la estación a recoger una maleta marrón que le mandaba su prima, con delantales limpios. La dejó un momento en el banco del andén tres, al lado de otra maleta marrón, mientras iba a preguntar una cosa. Cuando abrió la suya en el puesto, dentro no había delantales. Había una gaita. Y en algún lugar de esta isla hay ahora un señor con falda de cuadros, delante de mucha gente, abriendo una maleta llena de delantales. Alguien movió las maletas en el banco. A esa hora había tres en el andén: Briska, el cachorro Pip y Alfie, el mozo de la estación, que lleva una carretilla y una gorra con visera. Cada uno estaba en un sitio y cada uno se manchó de algo. Quien estaba junto al banco, cambió las maletas.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El cachorro Pip",
+            "El mozo Alfie"
+          ],
+          "cortos": [
+            "Briska",
+            "Pip",
+            "Alfie"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto al banco",
+            "En el quiosco",
+            "En la báscula"
+          ],
+          "cortos": [
+            "Banco",
+            "Quiosco",
+            "Báscula"
+          ]
+        },
+        {
+          "nombre": "¿De qué se manchó?",
+          "items": [
+            "Hollín",
+            "Mermelada",
+            "Tinta"
+          ],
+          "cortos": [
+            "Hollín",
+            "Mermelada",
+            "Tinta"
+          ]
+        }
+      ],
+      "pistas": [
+        "Briska no se manchó de hollín. La maestra la ha repasado entera antes de salir y dice que iba presentable, querida, dentro de lo que cabe.",
+        "En la báscula no había mermelada. La báscula es de pesar equipajes y el jefe de estación no deja acercarle nada que se unte.",
+        "De Alfie, una cosa o la otra, pero no las dos: o estaba en el quiosco, o se manchó de mermelada.",
+        "De Pip, también una cosa o la otra, pero no las dos: o estaba en la báscula, o se manchó de tinta.",
+        "Briska no estaba en el quiosco. En el quiosco venden periódicos y caramelos de menta, y a ella no le interesa ninguna de las dos cosas."
+      ],
+      "remate": "Dos maletas iguales, una gaita y un señor con delantales. ¿Quién estaba junto al banco?",
+      "solucion": [
+        0,
+        0,
+        1
+      ],
+      "explicacion": "Briska no estaba en el quiosco: estaba junto al banco o en la báscula. Probemos la báscula. Allí no había mermelada, y Briska no llevaba hollín: llevaría tinta. Pero entonces Pip no estaría en la báscula, que ya es de Briska, y de sus dos cosas tendría que valer la otra: tinta también. Dos con la misma mancha: no puede ser. Así que Briska estaba junto al banco. Ahora Pip: si estuviera en el quiosco, no estaría en la báscula y llevaría tinta; a Alfie le tocaría la báscula y, al no estar en el quiosco, la mermelada. Pero en la báscula no había mermelada. Tampoco puede ser. Luego Pip estaba en la báscula, sin tinta y sin mermelada: con hollín. Alfie, en el quiosco, y por tanto sin mermelada: con tinta. La mermelada es de Briska. Culpable: Briska. No quería cambiar nada. Vio dos maletas en un banco, una derecha y otra torcida, y llevaba tres días oyendo a la maestra que las cosas se ponen en fila. Así que las puso en fila, con el hocico, con muchísimo cuidado. Quedaron perfectas. Quedaron también cada una en el sitio de la otra, y en las dos asas hay una huella de mermelada del té de las cinco. La maestra ha escuchado la confesión entera, ha pedido perdón a Maggie, a la estación y a Escocia en general, y luego ha dicho muy bajito que la fila estaba bien hecha. Alfie estaba en el quiosco haciendo el crucigrama, con los dedos negros de tinta, y no vio nada porque le faltaba una palabra de siete letras. Pip se había subido a la báscula y de ahí se había metido en el cubo del carbón: pesa un kilo más que ayer y no sabe por qué. La gaita ha vuelto en el tren de las seis. Los delantales han llegado planchados, con una nota que dice que el concierto fue distinto, pero que gustó."
     }
   ]
 }

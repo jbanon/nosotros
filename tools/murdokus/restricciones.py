@@ -441,4 +441,20 @@ CASOS = {
         lambda ab, ac, bc: ab[0] != 1,
         lambda ab, ac, bc: ab[1] != 2,
     ],
+    # Briska0 Pip1 paloma2 · mostrador0 mesa1 puerta2 · nata0 mermelada1 harina2
+    "scone-cinco": [
+        lambda ab, ac, bc: ab[1] != 0,
+        lambda ab, ac, bc: ac[1] != 0,
+        lambda ab, ac, bc: ab[1] != 1,
+        lambda ab, ac, bc: (ab[2] == 2) != (ac[2] == 2),
+        lambda ab, ac, bc: bc[1] != 2,
+    ],
+    # Briska0 Pip1 Alfie2 · banco0 quiosco1 báscula2 · hollín0 mermelada1 tinta2
+    "maleta-anden": [
+        lambda ab, ac, bc: ac[0] != 0,
+        lambda ab, ac, bc: bc[2] != 1,
+        lambda ab, ac, bc: (ab[2] == 1) != (ac[2] == 1),
+        lambda ab, ac, bc: (ab[1] == 2) != (ac[1] == 2),
+        lambda ab, ac, bc: ab[0] != 1,
+    ],
 }
