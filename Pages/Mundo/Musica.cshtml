@@ -35,7 +35,7 @@
     <ol class="ms-lista" id="ms-lista">
         @foreach (var p in Model.Lista)
         {
-            <li class="ms-pieza" data-id="@p.Id" data-src="/Mundo/Musica?handler=Pieza&id=@p.Id" data-tit="@p.Titulo" data-instr="@p.Instrumento">
+            <li class="ms-pieza" data-id="@p.Id" data-src="/Mundo/Musica?handler=Pieza&id=@p.Id&v=@Model.Version(p.Id)" data-tit="@p.Titulo" data-instr="@p.Instrumento">
                 <button type="button" class="ms-toca" aria-label="Tocar «@p.Titulo»">
                     <span class="ms-txt"><small>@p.Instrumento · @p.Dura</small><b>@p.Titulo</b></span>
                     <span class="ms-ondas" aria-hidden="true"><i></i><i></i><i></i></span>

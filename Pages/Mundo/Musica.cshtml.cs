@@ -22,6 +22,8 @@ public class MusicaModel(IWebHostEnvironment env) : PageModel
         new JsonSerializerOptions(JsonSerializerDefaults.Web)) ?? [];
 
     public void OnGet() => Lista = Leer();
+    /// <summary>Cambia cuando se vuelve a codificar la pieza: va en la dirección para que el móvil no siga con la guardada.</summary>
+    public string Version(string id) => System.IO.File.GetLastWriteTimeUtc(Path.Combine(Dir, "musica", id + ".m4a")).Ticks.ToString("x");
 
     /// <summary>El sonido de una pieza, con rangos (el móvil lo pide a trozos). Solo con sesión, como toda la app.</summary>
     public IActionResult OnGetPieza(string id)

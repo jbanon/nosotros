@@ -44,7 +44,7 @@ ciudad, tabla de arriba). El autor y la licencia van al pie de cada imagen. Los 
 | `yangguan.m4a` | 阳关三叠, «Tres veces el paso de Yang» (guqin) | <https://commons.wikimedia.org/wiki/File:Guqin-Yangguan_Sandie.ogg> | Tradicional (Qinxue Rumen, 1867) | Charlie Huang | CC BY-SA 3.0 (también GFDL) |
 | `liushui.m4a` | 流水, «Agua que corre» (guqin) | <https://commons.wikimedia.org/wiki/File:Liu_Shui.ogg> | Tradicional (Tianwen Ge Qinpu, 1876) | Charlie Huang | CC BY-SA 3.0 (también GFDL y CC BY 2.5) |
 
-Descargadas de Wikimedia Commons el 2026-12-27 y el 2026-12-28. Cambios: volumen igualado a −16 LUFS (las seis con el mismo criterio: ganancia fija en dos pasadas y un limitador de picos a −2,5 dB), fundido de entrada de 0,4 s y conversión a
+Descargadas de Wikimedia Commons el 2026-12-27 y el 2026-12-28. Cambios: volumen igualado a −19 LUFS con una ganancia fija por pieza (entre −0,7 y +4,5 dB, sin comprimir: cada una conserva su rango) y un limitador que solo toca los picos por encima de −2,5 dB, fundido de entrada de 0,4 s y conversión a
 AAC (80 kbps); enteras, sin cortes. Por la cláusula «compartir igual», estos ficheros quedan bajo la misma licencia que su original.
 Solo se sirven dentro de la app, con sesión; el autor, el intérprete, el origen y la licencia se enseñan debajo de cada pieza.
 
