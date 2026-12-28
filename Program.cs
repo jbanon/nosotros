@@ -78,6 +78,7 @@ builder.Services.AddScoped<Solitario>();
 builder.Services.AddScoped<AlfombraArabia>();
 builder.Services.AddScoped<LeneraRusia>();
 builder.Services.AddScoped<DrakkarNoruega>();
+builder.Services.AddScoped<TrineoLaponia>();
 builder.Services.AddScoped<PiramideEgipto>();
 builder.Services.AddScoped<SerpienteIndia>();
 builder.Services.AddScoped<Cuescos>();

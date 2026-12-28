@@ -195,6 +195,13 @@ else if (ResumenAnual.Puede(User) && Reloj.Hoy > ResumenAnual.PortadaHasta)
 }
 @* Briska por el mundo · China, arriba del todo (Javier, 2026-12-27) *@
 <partial name="_MundoTarjeta" />
+@if (Love.Services.TrineoLaponia.Abierto(User))
+{
+<a class="jg-regalo" href="/Juegos/Trineo">
+    <span class="jg-regalo-ico" aria-hidden="true">🛷</span>
+    <span><b>El trineo de Briska</b><small>Cuesta abajo, con una bola de nieve que engorda pisándole el rabo@(Love.Services.TrineoLaponia.YaAbierto ? "" : " · solo lo ves tú hasta el 4-2")</small></span>
+</a>
+}
 @if (Love.Services.DrakkarNoruega.Abierto(User))
 {
 <a class="jg-regalo" href="/Juegos/Drakkar">

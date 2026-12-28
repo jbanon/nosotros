@@ -1,0 +1,55 @@
+@page
+@model Love.Pages.Juegos.TrineoModel
+@{
+    ViewData["Title"] = "El trineo de Briska";
+    var f = Model.Ficha;
+    const int Prueba = Love.Services.TrineoLaponia.MetrosPrueba;
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mimo.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/trineo.css" asp-append-version="true" />
+}
+<div class="tn" id="tn" data-mejor="@f.M" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
+    <header class="tn-cab">
+        <a class="tn-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div><p class="tn-ante">Briska por el mundo</p><h1>El trineo de Briska</h1></div>
+    </header>
+    <p class="tn-entrada">Briska ha estornudado en lo alto del monte. De ese estornudo salió una bolita de nieve. La bolita ya no es bolita, viene detrás y engorda. El trineo es la única opción.</p>
+    <ul class="tn-cifras">
+        <li><b>@f.M</b><span>metros en tu mejor bajada</span></li>
+        <li><b>@f.P</b><span>puntos de récord</span></li>
+        <li><b>@f.R</b><span>regalos rescatados</span></li>
+    </ul>
+    <button type="button" class="tn-boton" id="tn-jugar">@(f.N == 0 ? "Bajar" : "Otra bajada")</button>
+    <p class="tn-liston">@(f.M >= Prueba ? "Reto superado. Ahora, a por el récord de la casa." : $"El reto: bajar {Prueba} metros.")</p>
+    <h2>Cómo se juega</h2>
+    <ul class="tn-reglas">
+        <li><b>Arrastra</b> el dedo: el trineo va hacia donde lo lleves. <b>Un toque</b> (con ese dedo o con otro) salta.</li>
+        <li>Rocas, troncos y renos se saltan. <b>Abetos y muñecos de nieve, no.</b></li>
+        <li>Cada golpe acerca la bola. Si te alcanza, se acabó.</li>
+        <li>Los <b>regalos</b> dan puntos y aligeran el trineo: la bola se queda atrás.</li>
+        <li>Las rampas dan un vuelo largo; en el hielo el trineo no obedece.</li>
+    </ul>
+    <p class="tn-nota">En el ordenador: flechas, espacio para saltar y P para la pausa.</p>
+</div>
+
+<div class="tn-pantalla" id="tn-pantalla" hidden>
+    <div class="tn-hud">
+        <button type="button" class="tn-mini" id="tn-salir" aria-label="Salir">✕</button>
+        <div class="tn-num"><b id="tn-metros">0</b><span>metros</span></div>
+        <div class="tn-num"><b id="tn-regalos">0</b><span>regalos</span></div>
+        <div class="tn-num"><b id="tn-puntos">0</b><span>puntos</span></div>
+        <button type="button" class="tn-mini" id="tn-pausa" aria-label="Pausa">❚❚</button>
+        <button type="button" class="tn-mini" id="tn-mudo" aria-label="Sonido">♪</button>
+    </div>
+    <div class="tn-marco" id="tn-marco">
+        <canvas id="tn-canvas"></canvas>
+        <div class="tn-cartel" id="tn-cartel" hidden></div>
+    </div>
+</div>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script src="/js/mundo/mimo.js" asp-append-version="true"></script>
+    <script src="/js/mundo/trineo-motor.js" asp-append-version="true"></script>
+    <script src="/js/mundo/trineo.js" asp-append-version="true"></script>
+}
