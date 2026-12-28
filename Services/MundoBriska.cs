@@ -380,6 +380,13 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
 
         Historia(Laponia, "sami", "Sápmi, el país sin rayas", "Los que estaban antes de las fronteras: ocho estaciones, nueve lenguas y decenas de palabras para la nieve"),
         Historia(Laponia, "aurora", "Qué es una aurora", "Un sol que sopla, una Tierra que es un imán y un noruego que encendió el cielo dentro de una caja"),
+
+        // Noruega (textos de Atlas): Gunnar cuenta a gritos; los cuentos, en el muelle, y la historia, desde lo alto del mástil
+        Cuento(Noruega, "cabritos", "Los tres cabritos Gruff", "Un puente, un trol que cobra por pasar y tres hermanos que se llaman igual"),
+        Cuento(Noruega, "comilon", "El que se midió con el trol comiendo", "Un queso, una olla de gachas y un concurso que no se debe repetir en casa"),
+
+        Historia(Noruega, "vikingos", "Los vikingos de verdad", "Sin cuernos y con peine: un barco que se doblaba, monedas de Bagdad y América quinientos años antes"),
+        Historia(Noruega, "bacalao", "El bacalao que dio la vuelta al mundo", "Un pez que camina, se cuelga y se embarca, un náufrago de Venecia y un guiso noruego con nombre español"),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen

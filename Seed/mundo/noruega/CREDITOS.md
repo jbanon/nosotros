@@ -30,6 +30,18 @@ a WebP, sin recortes ni más cambios. El autor y la licencia de cada foto van en
 Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle. 
 
+## Historia (`noruega/historia/*.md`, imágenes en `img/mundo/noruega/historia/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `casco.webp` | Casco de Gjermundbu (hacia 970), Museo de Historia Cultural de Oslo | <https://commons.wikimedia.org/wiki/File:Gjermundbuhjelmen_(1).jpg> | Petter Ulleland | CC BY-SA 4.0 |
+| `terranova.webp` | Casas vikingas reconstruidas en Terranova (Canadá), 2003 | <https://commons.wikimedia.org/wiki/File:Authentic_Viking_recreation.jpg> | Dylan Kereluk | CC BY 2.0 |
+| `klippfisk.webp` | Bacalao en salazón (klippfisk) de Kristiansund | <https://commons.wikimedia.org/wiki/File:Klippfisk.jpg> | Karl Ragnar Gjertsen | CC BY-SA 3.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-28 (la miniatura de 1280 px; 960 px de ancho las verticales), pasadas a WebP, sin más
+cambios. «El bacalao que dio la vuelta al mundo» reutiliza `tour/bryggen.webp`. Los cuentos (`noruega/cuentos/*.md`) no llevan
+imágenes: son versiones propias de dos cuentos populares recogidos por Asbjørnsen y Moe (dominio público).
+
 ## La música del puerto (`noruega/musica.json`, sonido en `noruega/musica/*.m4a`)
 
 | Fichero | Pieza | Origen | Autor de la obra | Intérprete | Licencia de la grabación |
