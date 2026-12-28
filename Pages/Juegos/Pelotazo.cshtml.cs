@@ -16,9 +16,11 @@ public class PelotazoModel(Marcas marcas, Love.Services.Marrones mr) : PageModel
     public record Pantalla(int N, string Id, string Emoji, string Nombre, int? Record, bool Abierta = true);
     public static readonly Pantalla[] Pantallas = [new(1, "pelotazo", "🌙", "Torres de medianoche", null), new(2, "pelotazo2", "🧨", "El fuerte de los petardos", null),
         new(3, "pelotazo3", "🎈", "La torre de cristal", null),
-        new(4, "pelotazo4", "🪨", "Torres en el aire", null)];
+        new(4, "pelotazo4", "🪨", "Torres en el aire", null),
+        new(5, "pelotazo5", "🏰", "La muralla vieja", null), new(6, "pelotazo6", "🎆", "La traca de fin de año", null),
+        new(7, "pelotazo7", "😴", "Tres balones y a dormir", null)];
     /// <summary>Puntos para 2 y 3 estrellas en cada pantalla (también en el js).</summary>
-    public static readonly int[][] Estrellas = [[60000, 80000], [48000, 58000], [46000, 55000], [50000, 62000]];
+    public static readonly int[][] Estrellas = [[60000, 80000], [48000, 58000], [46000, 55000], [50000, 62000], [50000, 62000], [52000, 64000], [34000, 40000]];
     /// <summary>Los rivales posibles (la familia); el tirador activo nunca sale de rival (el js lo cambia por Elsa).</summary>
     public static readonly string[] Rivales = ["javi", "raquel", "naia", "marcos", "miranda", "aroa", "elsa"];
     /// <summary>Tiradores: Elsa desde el principio; los demás se abren al superar una pantalla (tener récord en ella).

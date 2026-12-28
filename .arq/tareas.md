@@ -81,6 +81,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-28 · Caos familiar: pantallas 5 «La muralla vieja», 6 «La traca de fin de año» y 7 «Tres balones y a dormir» (de 4 a 7).
 - 2026-12-28 · Briska por el mundo: música de fondo en la portada de China, apagada por defecto, con botón en la cabecera y recordada en el móvil; se calla con el corto (Fable).
 - 2026-12-28 · Cacas al cubo: palanca en los dos apeaderos de abajo, que abre por un cable la tolva de abajo de su lado (2 puntos); la de la planta sigue. Pruebas, simulador y reglas al día (Opus).
 - 2026-12-28 · Briskabola 2-3, 2-5 y 2-7: giros altos más suaves. Puzzle de la torre de Noel, oculto hasta el 6 de enero.

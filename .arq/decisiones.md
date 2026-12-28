@@ -989,6 +989,8 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
     «Siete Noeles y una croqueta» no sale hasta el 6-ene-2027 (Javier, 2026-12-28; `PuzzleModel.Sale`).
 
 ## Caos familiar (Javier, 2026-12-11; antes «Elsa's chaos» y «¡Pelotazo!»)
+- **Siete pantallas** (Javier, 2026-12-28): propias, nada copiado del juego de tirachinas original; de él solo la progresión (piedra
+  grande, explosivos en cadena, pocos tiros que pensar). Cifras en `tools/tirachinas/LEEME.md`.
 - **Nombre visible: «Caos familiar»** (Javier, 2026-12-11). Ruta `/Juegos/Pelotazo` e ids «pelotazo»/«elsa-N» se quedan.
 - Juego de tirachinas con física, **propio**. Del género se copia la sensación de juego:
   - distancia larga lanzador-torre, con parábolas;

@@ -1,0 +1,44 @@
+{
+  "id": "pelotazo5",
+  "nombre": "La muralla vieja",
+  "ancho": [-2.5, 46],
+  "lanzador": { "x": 3.8, "y": 2.3, "tiron": 1.75, "vmax": 23 },
+  "monton": { "x": 1.25, "paso": -0.72 },
+  "proyectiles": ["basket", "futbol", "basket", "voley", "futbol", "basket"],
+  "estrellas": [50000, 62000],
+  "jefes": ["javi", "raquel"],
+  "textos": { "rotulo": "La piedra no se rompe así como así: busca los puntales" },
+  "suelo": [
+    [29.8, 0, 3.6, 1.6, 2.4, "roca"]
+  ],
+  "piezas": [
+    ["piedra", 22.6, 0, 0.55, 2.0],
+    ["piedra", 25.4, 0, 0.55, 2.0],
+    ["piedra", 24.0, 2.0, 3.6, 0.4],
+    ["madera", 23.0, 2.4, 0.24, 1.6],
+    ["madera", 25.0, 2.4, 0.24, 1.6],
+    ["piedra", 24.0, 4.0, 2.6, 0.35],
+    ["ladrillo", 24.0, 4.35, 0.8, 0.8],
+
+    ["ladrillo", 29.2, 1.6, 1.0, 0.8],
+    ["ladrillo", 30.4, 1.6, 1.0, 0.8],
+    ["ladrillo", 29.8, 2.4, 1.4, 0.8],
+
+    ["piedra", 35.6, 0, 0.6, 2.8],
+    ["piedra", 40.4, 0, 0.6, 2.8],
+    ["madera", 39.0, 0, 0.26, 2.8],
+    ["piedra", 38.0, 2.8, 5.8, 0.45],
+    ["madera", 36.6, 3.25, 0.24, 1.8],
+    ["madera", 39.4, 3.25, 0.24, 1.8],
+    ["piedra", 38.0, 5.05, 3.4, 0.35],
+    ["ladrillo", 36.8, 5.4, 0.7, 0.7],
+    ["ladrillo", 39.2, 5.4, 0.7, 0.7]
+  ],
+  "rivales": [
+    ["marcos", 24.0, 0],
+    ["naia", 24.0, 2.4],
+    ["miranda", 29.8, 3.2, "peque"],
+    ["javi", 37.3, 0],
+    ["raquel", 38.0, 3.25]
+  ]
+}

@@ -114,3 +114,9 @@ Pantalla 4, «Torres en el aire» (2026-12-12), con 6 balones y 2★ = 50.000, 3
 - el normal (±3°, 20 partidas) gana 12, con 5,2 tiros de media. Javi y Naia son los que más aguantan (`quedanAlPerder`).
 
 El bot normal dice ahora quién queda en pie cuando pierde (`quedanAlPerder`).
+
+Pantallas 5-7 (2026-12-28). Cifras del bot (±3°, 12 partidas, sin poderes):
+- 5 «La muralla vieja» (piedra; 6 balones, 50.000/62.000): voraz 3 tiros, normal 7 de 12.
+- 6 «La traca de fin de año» (petardos en dos cadenas; 6 balones, 52.000/64.000): voraz 2 tiros, normal 6 de 12.
+- 7 «Tres balones y a dormir» (3 balones, 34.000/40.000): un tiro no basta, voraz 2, normal 4 de 12. Con `jefes: []` salía
+  ganable de un tiro: Javi de jefe es lo que obliga a pensar el segundo.
