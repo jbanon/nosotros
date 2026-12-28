@@ -30,6 +30,19 @@ a WebP, sin recortes ni más cambios. El autor y la licencia de cada foto van en
 Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle. 
 
+## Historia (`laponia/historia/*.md`, imágenes en `img/mundo/laponia/historia/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `familia.webp` | Familia sami en Noruega hacia 1900 (fotocromo) | <https://commons.wikimedia.org/wiki/File:Saami_Family_1900.jpg> | Autor desconocido / Biblioteca del Congreso de EE. UU. (LC-DIG-ppmsc-06257) | Dominio público |
+| `cercado.webp` | Cercado para apartar renos en Kälväsvaara, Utajärvi (Finlandia), 2007 | <https://commons.wikimedia.org/wiki/File:Reindeer_fences.JPG> | SeppVei | Dominio público |
+| `terrella.webp` | La cámara de vacío de Kristian Birkeland con la «terrella», 1912 | <https://commons.wikimedia.org/wiki/File:Kristian_Birkeland_eksperimenterer_med_nordlys_i_et_vakuumkar,_1912_-_no-nb_digifoto_20160304_00234_bldsa_fPORTRETT_0032.jpg> | Autor desconocido / Biblioteca Nacional de Noruega | Dominio público |
+| `espacio.webp` | Aurora austral vista desde la Estación Espacial Internacional (ISS023-E-58455), 2010 | <https://commons.wikimedia.org/wiki/File:Aurora_Australis_From_ISS.JPG> | NASA, tripulación de la Expedición 23 | Dominio público |
+
+Descargadas de Wikimedia Commons el 2026-12-28 (la miniatura de 1280 px), pasadas a WebP, sin más cambios.
+Los cuentos (`laponia/cuentos/*.md`) no llevan imágenes: son versiones propias de un cuento popular nórdico («Por qué el oso
+tiene el rabo corto») y de creencias populares finlandesas y sami sobre la aurora.
+
 ## La música del baile (`laponia/musica.json`, sonido en `laponia/musica/*.m4a`)
 
 | Fichero | Pieza | Origen | Autor de la obra | Intérprete | Licencia de la grabación |

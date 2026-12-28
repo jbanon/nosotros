@@ -343,6 +343,13 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
 
         Historia(Rusia, "transiberiano", "El tren más largo del mundo", "Veinticinco años de pico y pala, una ciudad que salió de un puente y raíles sobre un lago helado"),
         Historia(Rusia, "espacio", "Los primeros que salieron", "Una bola que pita, una perra de la calle, un «¡vámonos!» y una gaviota"),
+
+        // Laponia (textos de Atlas): Aila cuenta en la puerta del cobertizo, rumiando, con pausas largas
+        Cuento(Laponia, "rabo", "Por qué el oso tiene el rabo corto", "Un zorro con hambre, un agujero en el hielo y un oso que aguanta toda la noche"),
+        Cuento(Laponia, "zorro", "Los fuegos del zorro", "Un zorro que corre por los montes, un rabo que saca chispas y una luz a la que no se le silba"),
+
+        Historia(Laponia, "sami", "Sápmi, el país sin rayas", "Los que estaban antes de las fronteras: ocho estaciones, nueve lenguas y decenas de palabras para la nieve"),
+        Historia(Laponia, "aurora", "Qué es una aurora", "Un sol que sopla, una Tierra que es un imán y un noruego que encendió el cielo dentro de una caja"),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen
