@@ -354,6 +354,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Extras =
         [
             new("tour", "giro", "giro · paseo", "Un paseo por Italia", "De la nieve del norte al volcán del sur, con bocadillo.", "/Mundo/Italia/Tour"),
+            new("musica", "suono", "suono · sonido", "La radio de la cocina", "Una canción que vendía billetes de tren y un baile que no deja parar.", "/Mundo/Italia/Musica"),
         ],
     };
 

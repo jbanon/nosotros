@@ -32,3 +32,21 @@ sin más cambios; en la app se trocean como puzzle. La atribución se enseña al
 
 Dos fotos están recortadas y es el único cambio: `tour/dolomitas.webp` (la parte izquierda del panorama, con las tres cimas, a 1280×960)
 y `puzzles/coliseo.webp` (40 px por cada lado, para que las piezas del puzzle se puedan coger en un móvil).
+
+## La radio de la cocina (`italia/musica.json`, sonido en `italia/musica/*.m4a`)
+
+| Fichero | Pieza | Origen | Autor de la obra | Intérprete | Licencia de la grabación |
+|---|---|---|---|---|---|
+| `funiculi.m4a` | «Funiculì, funiculà» | <https://commons.wikimedia.org/wiki/File:Funiculì_Funiculà_Daddi_3569e.ogg> | Luigi Denza (1846-1922), letra de Peppino Turco (1846-1903), dominio público | Francesco Daddi, tenor, con piano (disco de 1906) | Dominio público |
+| `danza.m4a` | «La danza» (tarantela napolitana) | <https://commons.wikimedia.org/wiki/File:La_Danza_-_Strolling_Strings_-_United_States_Air_Force_Band.mp3> | Gioachino Rossini (1792-1868), dominio público | Strolling Strings, Banda de la Fuerza Aérea de los Estados Unidos | Dominio público (obra del Gobierno de EE. UU.) |
+| `fondo.m4a` | «El invierno», II. Largo, de «Las cuatro estaciones» | <https://commons.wikimedia.org/wiki/File:11_-_Vivaldi_Winter_mvt_2_Largo_-_John_Harrison_violin.ogg> | Antonio Vivaldi (1678-1741), dominio público | John Harrison, violín, con un grupo de cámara, en directo en la Wichita State University | CC BY-SA 4.0 |
+
+Descargadas de Wikimedia Commons por Atlas. Elegidas por Arq el 2026-12-28 entre seis candidatas; Javier puede cambiarlas.
+Nadie las ha oído: ni Atlas ni Fable pueden. Cambios: silencio recortado al principio y al final, volumen igualado a −19 LUFS
+(loudnorm de ffmpeg en dos pasadas) y conversión a AAC (80 kbps). Van enteras, sin cortes. Solo se sirven dentro de la app,
+con sesión.
+
+`musica/fondo.m4a` (la música de fondo de la portada, apagada por defecto) es el movimiento entero, con fundido de entrada de
+1,5 s y de salida de 6 s, en bucle, a −28 LUFS. Es un directo: puede oírse la sala. La versión así cambiada se comparte con la
+misma licencia que su original (CC BY-SA 4.0).
+
