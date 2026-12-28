@@ -3051,6 +3051,146 @@
         2
       ],
       "explicacion": "Aliosha no estaba en el vagón restaurante, así que de sus dos cosas la verdadera es la otra: tenía un terrón de azúcar. Entonces Briska no tenía el terrón, y de las suyas vale la otra: estaba en el andén. A la abuela Nina, que tenía pipas o terrón, le quedan las pipas. En el vagón restaurante no estaban ni Aliosha, ni Borís, ni Briska: estaba Nina. Junto al samovar había pipas o un terrón; las pipas estaban con Nina en el restaurante, luego junto al samovar estaba el terrón, y con él, Aliosha. A Borís le queda la litera, y como en las literas no había empanadillas, tenía el periódico. La empanadilla, en el andén, con Briska. Culpable: el estudiante Aliosha. No fue por malicia. Vio un vaso de té solo junto al samovar, pensó que alguien se lo había dejado preparado, como hacía su abuela, le echó su terrón y se lo bebió despacio, muy agradecido, mirando por la ventanilla. Ha fregado el vaso y todo. Galina se ha puesto en jarras, lo ha mirado de arriba abajo y le ha servido otro, con dos terrones: dice que está muy flaco para estudiar tanto. Borís resolvía en su litera el problema de ajedrez del periódico. Nina merendaba en el restaurante, con sus pipas de postre. Y Briska bajó al andén y volvió con una empanadilla que no había comprado nadie. De eso no se ha abierto caso. Todavía."
+    },
+    {
+      "id": "cencerro-corral",
+      "titulo": "El cencerro que no suena",
+      "dificultad": "fácil",
+      "coleccion": "laponia",
+      "protagonistas": [
+        "Briska",
+        "la maestra Aila"
+      ],
+      "caso": "En el corral de la maestra Aila hay un clavo en la valla, y de ese clavo cuelga siempre un cencerro: el de la rena que va delante cuando se sube al monte. Esta mañana el clavo está solo. La maestra lo ha mirado, ha masticado un buen rato y ha dicho que un cencerro no se va andando, y que si se fuera, se le oiría. A primera hora había tres por el corral: Briska, Pikku, que es un reno de un año con mucha prisa por crecer, y el arrendajo, un pájaro gris que aquí se acerca a todo el que enciende un fuego. Cada uno estaba en un sitio y cada uno llevaba algo pegado al hocico, o al pico. Quien estaba junto a la valla, se lo llevó.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El reno Pikku",
+            "El arrendajo"
+          ],
+          "cortos": [
+            "Briska",
+            "Pikku",
+            "Arrendajo"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto a la valla",
+            "En el comedero",
+            "En el montón de leña"
+          ],
+          "cortos": [
+            "Valla",
+            "Comedero",
+            "Leña"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba pegado?",
+          "items": [
+            "Escarcha",
+            "Liquen",
+            "Corteza"
+          ],
+          "cortos": [
+            "Escarcha",
+            "Liquen",
+            "Corteza"
+          ]
+        }
+      ],
+      "pistas": [
+        "El arrendajo no estaba junto a la valla. No se posa en nada que tenga un clavo: dice Eero que es un pájaro con experiencia.",
+        "En el montón de leña no había escarcha. Eero lo tiene bajo techo y bien tapado, porque la leña helada no arde: llora.",
+        "En el montón de leña tampoco había liquen. Si lo hubiera, ya se lo habría comido alguien. Aquí el liquen no dura.",
+        "De Pikku se dicen dos cosas y solo una es verdad: que estaba junto a la valla y que llevaba liquen pegado al hocico.",
+        "El arrendajo no llevaba corteza. La corteza no se come, y él no carga con nada que no se coma."
+      ],
+      "remate": "Un clavo solo, una valla y un silencio que no es normal. ¿Quién estaba junto a la valla?",
+      "solucion": [
+        1,
+        0,
+        0
+      ],
+      "explicacion": "En el montón de leña no había escarcha ni liquen: quien estuvo allí llevaba corteza. El arrendajo no llevaba corteza, así que no estaba en la leña; tampoco junto a la valla: estaba en el comedero. A Pikku le quedan la valla o la leña. Si hubiera estado en la leña, llevaría corteza, y entonces de las dos cosas que se dicen de él no sería verdad ninguna. Tiene que ser verdad una: estaba junto a la valla, y entonces lo del liquen es falso. Llevaba escarcha. A Briska le queda la leña, con su corteza, y al arrendajo, el liquen. Culpable: el reno Pikku. Quería saber qué se siente yendo delante. Descolgó el cencerro con los dientes, metió la cabeza por la correa y luego no supo sacarla. Lleva toda la mañana quieto detrás del cobertizo, sin mover la cabeza, para que no suene: de tanto estarse quieto se le ha llenado el hocico de escarcha. La maestra lo ha encontrado enseguida y lo ha mirado masticando. «Delante se va cuando se sabe el camino», ha dicho. «Tú todavía te pierdes en el corral.» Luego le ha dejado llevarlo puesto hasta la valla, y allí Eero se lo ha quitado. El arrendajo robaba liquen del comedero, como todos los días. Y Briska roía un palo en la leña. Dice que lo estaba ordenando."
+    },
+    {
+      "id": "puerta-cabana",
+      "titulo": "La puerta abierta",
+      "dificultad": "difícil",
+      "coleccion": "laponia",
+      "protagonistas": [
+        "Briska",
+        "la maestra Aila"
+      ],
+      "caso": "Veintitrés bajo cero y la puerta de la cabaña de par en par. Cuando se han dado cuenta, dentro hacía el mismo frío que fuera, la estufa estaba dando calor a toda Laponia y el agua del cazo tenía una telilla de hielo. Aquí eso no es un despiste: es lo peor que se puede hacer en una casa, después de entrar con las botas puestas. La maestra Aila no puede pasar a mirar, porque la cuerna no le cabe por la puerta, así que investiga desde el umbral, que además es el lugar de los hechos. Esa tarde había cuatro por allí: Briska, la abuela Kaisa, que teje manoplas, el cartero Eero y el pescador Antti. Cada uno estaba en un sitio y cada uno llevaba algo. Quien estaba junto a la puerta, la dejó abierta.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "La abuela Kaisa",
+            "El cartero Eero",
+            "El pescador Antti"
+          ],
+          "cortos": [
+            "Briska",
+            "Kaisa",
+            "Eero",
+            "Antti"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto a la puerta",
+            "En la sauna",
+            "Junto a la estufa",
+            "En el lago helado"
+          ],
+          "cortos": [
+            "Puerta",
+            "Sauna",
+            "Estufa",
+            "Lago"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba?",
+          "items": [
+            "Una brazada de leña",
+            "Un cubo de agua",
+            "Un ovillo de lana",
+            "Un pez"
+          ],
+          "cortos": [
+            "Leña",
+            "Cubo",
+            "Ovillo",
+            "Pez"
+          ]
+        }
+      ],
+      "pistas": [
+        "En el lago helado había un ovillo de lana o había un pez. Algo de eso ha dejado marca en la nieve, junto al agujero.",
+        "Junto a la puerta no había ningún cubo de agua. Se habría derramado, y con este frío habría ahora mismo una pista de patinaje en la entrada.",
+        "De Briska, una cosa o la otra, pero no las dos: o estaba en el lago helado, o llevaba un ovillo de lana.",
+        "La abuela Kaisa no estaba en el lago helado. Dice que ella al lago baja en julio, y con rebeca.",
+        "Del pescador Antti, también una cosa o la otra, pero no las dos: o estaba en la sauna, o llevaba un pez.",
+        "El cartero Eero no estaba junto a la estufa. No se ha sentado junto a una estufa en horas de reparto en once años.",
+        "La abuela Kaisa estaba en la sauna o en el lago helado. Lo sabe todo el pueblo, porque lo ha ido contando."
+      ],
+      "remate": "Una puerta de par en par, una estufa trabajando para nadie y veintitrés bajo cero. ¿Quién estaba junto a la puerta?",
+      "solucion": [
+        2,
+        0,
+        0
+      ],
+      "explicacion": "La abuela Kaisa estaba en la sauna o en el lago, y en el lago no: estaba en la sauna. Entonces Antti no estaba en la sauna, y de sus dos cosas vale la otra: llevaba un pez. Ahora, Briska. Si hubiera estado en el lago, no llevaría el ovillo, y tampoco el pez, que es de Antti; pero en el lago había un ovillo o un pez. No puede ser. Así que Briska no estaba en el lago, y de sus dos cosas vale la otra: llevaba el ovillo. En el lago, entonces, estaba el pez, y con él, Antti. Quedan la puerta y la estufa para Briska y Eero, y Eero no estaba junto a la estufa: estaba junto a la puerta. Junto a la puerta no había cubo, y el ovillo y el pez ya tienen dueño: Eero llevaba la leña. El cubo, en la sauna, con Kaisa. Culpable: el cartero Eero. Venía con una brazada de leña hasta la barbilla, abrió la puerta con el codo, dejó la leña junto a la estufa y, como tenía las manos libres por primera vez en todo el día, se fue derecho a la moto a por el correo. La puerta se le olvidó. Once años sin dejarse una carta y se deja una puerta. Ha pedido perdón tres veces, ha cargado la estufa hasta arriba y ha dicho que no vuelve a pasar. La maestra, desde el umbral, ha masticado un rato y ha dicho que dentro de dos horas se podrá entrar, y que a ella le da igual, que no cabe. Kaisa llevaba un cubo de agua a la sauna. Antti pescaba en el lago y ha pescado uno. Y Briska estaba junto a la estufa, encima del ovillo de Kaisa, que lleva la tarde entera buscándolo. No lo ha robado: lo estaba calentando."
     }
   ]
 }

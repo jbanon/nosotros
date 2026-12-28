@@ -82,6 +82,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-28 · Laponia: dos murdokus de la colección «laponia» («El cencerro que no suena», fácil, y «La puerta abierta», difícil), con solución única comprobada (`comprobar.py`) (Atlas).
 - 2026-12-28 · Laponia: dos cuentos («Por qué el oso tiene el rabo corto», «Los fuegos del zorro», contados como folclore) y dos capítulos de historia («Sápmi, el país sin rayas» y «Qué es una aurora»), con cuatro imágenes acreditadas; el `Pronto` lo quita Fable al revisar (Atlas).
 - 2026-12-28 · Laponia: paseo de 9 láminas (del círculo polar al Brazo, de sur a norte) y 3 puzzles (aurora sobre el Saana, reno de un solo cuerno, granja de Inari con la bandera sami), con créditos en `Seed/mundo/laponia/CREDITOS.md`; candidatas de música para el corto, a Arq (Atlas).
 - 2026-12-28 · Rusia: dos murdokus de la colección «rusia» («Falta la pequeña», fácil, y «El té de la provodnitsa», difícil), con solución única comprobada (`comprobar.py`) (Atlas).

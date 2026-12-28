@@ -407,4 +407,22 @@ CASOS = {
         lambda ab, ac, bc: ab[3] != 2,
         lambda ab, ac, bc: ab[1] != 2,
     ],
+    # Briska0 Pikku1 arrendajo2 · valla0 comedero1 leña2 · escarcha0 liquen1 corteza2
+    "cencerro-corral": [
+        lambda ab, ac, bc: ab[2] != 0,
+        lambda ab, ac, bc: bc[2] != 0,
+        lambda ab, ac, bc: bc[2] != 1,
+        lambda ab, ac, bc: (ab[1] == 0) != (ac[1] == 1),
+        lambda ab, ac, bc: ac[2] != 2,
+    ],
+    # Briska0 Kaisa1 Eero2 Antti3 · puerta0 sauna1 estufa2 lago3 · leña0 cubo1 ovillo2 pez3
+    "puerta-cabana": [
+        lambda ab, ac, bc: bc[3] in (2, 3),
+        lambda ab, ac, bc: bc[0] != 1,
+        lambda ab, ac, bc: (ab[0] == 3) != (ac[0] == 2),
+        lambda ab, ac, bc: ab[1] != 3,
+        lambda ab, ac, bc: (ab[3] == 1) != (ac[3] == 3),
+        lambda ab, ac, bc: ab[2] != 2,
+        lambda ab, ac, bc: ab[1] in (1, 3),
+    ],
 }
