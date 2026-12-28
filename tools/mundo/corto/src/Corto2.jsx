@@ -85,7 +85,7 @@ const Maestro = () => {
         {f >= 130 && <Briska cual="viajera" x={900} y={1560} k={380} espejo brinco={Math.abs(Math.sin(f / 6)) * 22} />}
       </Camara>
       {f >= 60 && f < 122 && <Velocidad cx={540} cy={820} hueco={420} color="rgba(28,26,23,.75)" />}
-      <Rotulazo txt="Cinco pruebas, cachorra." y={1330} de={66} a={122} tam={112} color={C.crema} giro={-3} />
+      <Rotulazo txt="Cinco pruebas, cachorra." y={1320} de={66} a={122} tam={124} color={C.rojo} sombra="rgba(255,244,220,.96)" giro={-3} />
       <Bocadillo x={560} y={300} ancho={700} quien="Briska" txt="¿Alguna es de comer?" de={138} a={206} pico="der" tam={78} />
     </AbsoluteFill>
   );
@@ -237,8 +237,8 @@ const Momento = () => {
           <Img src={staticFile('bripulgosa.webp')} style={{position: 'absolute', left: 660, top: 1500 - salto * .96, width: 150, transform: `rotate(${12 + Math.sin(f / 3) * 6}deg)`}} />
         </Camara>
         {f >= 40 && <Velocidad cx={540} cy={820} hueco={clave(f, [40, 168], [620, 380])} opacidad={.75} />}
-        <Rotulazo txt="Cámara lenta" y={1500} de={46} a={150} tam={80} color={C.oro} giro={-3} />
-        <Rotulazo txt="(la pulga no ha entrenado nada)" y={1620} de={84} a={150} tam={50} color={C.crema} giro={-3} />
+        <Rotulazo txt="Cámara lenta" y={1440} de={46} a={150} tam={120} color={C.oro} giro={-3} />
+        <Rotulazo txt="(la pulga no ha entrenado nada)" y={1610} de={84} a={150} tam={68} color={C.crema} giro={-3} />
       </Fondo> : <Papel>
         <Camara zoom={clave(sello, [0, 26, 30, 130], [1.5, 1.5, 1, 1.12])} x={540} y={900} tiembla={sello >= 26 && sello < 40 ? 40 - (sello - 26) * 2.6 : 0}>
           {/* el pasaporte */}
