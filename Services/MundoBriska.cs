@@ -243,14 +243,14 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Pruebas =
         [
             new("arcade", "leikki", "leikki · juego", "La prueba de los reflejos", "El trineo de Briska: monte abajo, con una bola de nieve que engorda detrás. Frenar no es una opción.", "/Juegos/Trineo", "Reflejos", "musher"),
-            new("puzzles", "kuva", "kuva · imagen", "La prueba de la paciencia", "Tres fotos de un sitio donde el cielo se enciende solo.", "/Mundo/Laponia/Puzzles", "Paciencia", "aurora") { Pronto = true },
+            new("puzzles", "kuva", "kuva · imagen", "La prueba de la paciencia", "Tres fotos de un sitio donde el cielo se enciende solo.", "/Mundo/Laponia/Puzzles", "Paciencia", "aurora"),
             new("murdokus", "jälki", "jälki · huella", "La prueba del olfato", "En la nieve queda todo escrito. Solo hay que leerlo antes de que nieve encima.", "/Mundo/Laponia/Murdokus", "Olfato", "pastora") { Pronto = true },
             new("cuentos", "satu", "satu · cuento", "La prueba del oído", "Cuentos para una noche que dura semanas. Sin prisa.", "/Mundo/Laponia/Cuentos", "Oído", "sauna") { Pronto = true },
             new("historia", "muisto", "muisto · recuerdo", "La prueba de la memoria", "La gente de los renos y por qué se enciende el cielo.", "/Mundo/Laponia/Historia", "Memoria", "exploradora") { Pronto = true },
         ],
         Extras =
         [
-            new("tour", "retki", "retki · excursión", "Un paseo por Laponia", "Del círculo polar hacia arriba, pisando donde pisa la maestra.", null),
+            new("tour", "retki", "retki · excursión", "Un paseo por Laponia", "Del círculo polar hacia arriba, pisando donde pisa la maestra.", "/Mundo/Laponia/Tour"),
             new("musica", "ääni", "ääni · sonido", "La música del baile", "Un vals viejo y una jenkka, a violín solo, grabados en 1957.", "/Mundo/Laponia/Musica"),
         ],
     };
