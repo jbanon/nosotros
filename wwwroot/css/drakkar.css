@@ -46,3 +46,6 @@ html.dr-jugando { overflow: hidden; }
 
 /* La Briska que se gana con la prueba de Noruega */
 .dr-premio { margin: 10px 0; text-align: center; } .dr-premio img { display: block; margin: 0 auto 4px; width: 96px; height: auto; }
+/* con la Briska nueva el cartel no cabe: el botón principal se queda a la vista y lo demás se desplaza */
+.dr-cartel .dr-boton { position: sticky; bottom: 0; z-index: 1; box-shadow: 0 0 0 8px #fdf3df; }
+.dr-cartel .dr-premio img { width: 72px; }
