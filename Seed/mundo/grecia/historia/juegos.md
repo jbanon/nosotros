@@ -62,8 +62,6 @@ Quien salía antes de tiempo recibía un castigo de los jueces. Y quien hacía t
 
 Briska miró la raya de la salida y echó las patas un poco más atrás.
 
-![Corredores pintados en una vasija griega de hace unos dos mil quinientos años. Un ánfora así, llena de aceite, era el premio en los juegos de Atenas. | Foto de Matthias Kabel, CC BY 2.5](/img/mundo/grecia/historia/vasija.webp)
-
 ## Los que ganaron
 
 Solo podían competir hombres. Las mujeres casadas ni siquiera podían entrar a mirar. Pero había una trampa en la norma, y una princesa de Esparta la encontró. Se llamaba **Cinisca**. En la carrera de carros, el campeón no era quien conducía, sino el dueño de los caballos. Cinisca crio sus caballos, los entrenó y los mandó a Olimpia. Ganaron. Y dentro de cuatro años, otra vez. Fue la primera mujer campeona olímpica, sin haber pisado el estadio.
