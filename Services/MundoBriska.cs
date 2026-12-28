@@ -414,9 +414,9 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         [
             new("arcade", "fo", "fo · jugar", "La prueba de las cuentas", "El awalé: doce hoyos, cuarenta y ocho semillas y una regla que a Briska no le entra en la cabeza.", "/Juegos/Awale?de=mundo", "Cuentas", "semillera"),
             new("puzzles", "nataal", "nataal · imagen", "La prueba de la paciencia", "Tres fotos en trozos. Las piezas, como todo aquí, se reparten.", "/Mundo/Senegal/Puzzles", "Paciencia", "piraguera"),
-            new("murdokus", "énigme", "énigme · enigma", "La prueba del olfato", "En el pueblo ha pasado algo. Todo el mundo lo sabe y nadie lo dice el primero.", "/Mundo/Senegal/Murdokus", "Olfato", "tambor") { Pronto = true },
-            new("cuentos", "léeb", "léeb · cuento", "La prueba del oído", "Una liebre lista, una hiena tragona y un árbol que está plantado del revés.", "/Mundo/Senegal/Cuentos", "Oído", "hiena") { Pronto = true },
-            new("historia", "cosaan", "cosaan · historia", "La prueba de la memoria", "Gente cuyo oficio es acordarse de todo y cantarlo, y un árbol que lleva aquí más que nadie.", "/Mundo/Senegal/Historia", "Memoria", "griot") { Pronto = true },
+            new("murdokus", "énigme", "énigme · enigma", "La prueba del olfato", "En el pueblo ha pasado algo. Todo el mundo lo sabe y nadie lo dice el primero.", "/Mundo/Senegal/Murdokus", "Olfato", "tambor"),
+            new("cuentos", "léeb", "léeb · cuento", "La prueba del oído", "Una liebre lista, una hiena tragona y un árbol que está plantado del revés.", "/Mundo/Senegal/Cuentos", "Oído", "hiena"),
+            new("historia", "cosaan", "cosaan · historia", "La prueba de la memoria", "Gente cuyo oficio es acordarse de todo y cantarlo, y un árbol que lleva aquí más que nadie.", "/Mundo/Senegal/Historia", "Memoria", "griot"),
         ],
         Extras =
         [
