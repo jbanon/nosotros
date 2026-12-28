@@ -82,7 +82,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
-
+- 2026-12-28 · Briska por el mundo: **corto de Japón** (episodio 2, 87 s, `Seed/mundo/japon/episodio2.mp4`): la leyenda de la ola, la misma caja, el maestro Baozi, las cinco pruebas, el sello a la cuarta y el maestro rodando escaleras abajo. Música taiko + fiesta de santuario (freesound, CC0), **pendiente de que Javier la oiga**. Arreglos de India de la revisión de Sonnet («de la maestra Moti», frase de la Kathakali) (Fable).
 - **El drakkar de Briska** (Sonnet, 2026-12-28): la parada de Noruega (`/Juegos/Drakkar`, `js/mundo/drakkar*.js`, `tools/mundo/drakkar-sim.js`), cerrado hasta el 11-2; hachas que vuelven, serpiente que se sumerge; reto mar 4, récord `drakkar`. Falta móvil de verdad y que Fable lo meta en su parada. (La leñera: estufa algo más exigente.)
 - **La leñera de Briska** (Sonnet, 2026-12-28): los bloques que caen de Rusia (`/Juegos/Lenera`, `js/mundo/caen*.js`, `tools/mundo/caen-sim.js`), cerrada hasta el 28-1; reto 25 filas, récord `lenera`; con piezas, pozo (8×14), puntuación y estufa propios (Fable: no réplica del original). Falta probarla en un móvil de verdad y que Fable la meta en su parada.
 - 2026-12-28 · Sonnet: **Las trampas de la pirámide** (`/Juegos/Piramide`, Egipto, 21-1): buscaminas en tres cámaras, sin adivinar, con la del día, banderín dejando el dedo, pista, récords por cámara y `window.Piramide`. Cerrada hasta el 21-1 16:00 salvo admin. Sin probar en un móvil real ni el sonido.

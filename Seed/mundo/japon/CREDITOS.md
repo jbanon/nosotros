@@ -38,3 +38,14 @@ Descartada (Arq, 2026-12-28): «Koto Scale Improv» (David Hollowell, archive.or
 `musica/fondo.m4a` (la música de fondo de la portada de Japón) es «Kaze no Uta» (Robin Eve y Yuu Ishii, CC BY 3.0), entera, unos
 9 dB más baja que en la página de música (−28 LUFS): ganancia fija de −16,2 dB, fundido de entrada (3 s) y de salida (7 s) para el
 bucle y AAC a 64 kbps. Sin limitador ni ningún otro proceso. Su crédito completo está en «La música de la escalera», a un toque de la portada.
+
+## Corto «Episodio 2: Japón» (`episodio2.mp4`)
+
+- **Dibujos y guion**: propios (Remotion, `tools/mundo/corto/src/Corto3.jsx` y `japon.jsx`). La ola es un dibujo nuevo, no la estampa.
+- **Música**: dos grabaciones de campo de freesound.org, las dos **CC0 1.0** (dominio público), descargadas el 2026-12-28:
+  - «Taiko drummers short performance», grabada por *kyles* — https://freesound.org/people/kyles/sounds/629930/
+  - «Kitano jinja shrine matsuri» (la fiesta de un santuario: flautas, tambores y gente), grabada por *Ignat* —
+    https://freesound.org/people/Ignat/sounds/194844/
+  Cambios: seis cortes pegados (`tools/mundo/corto/musica3.sh`), ganancia fija por corte, limitador, fundido final y AAC. Los dos
+  autores salen en los créditos del vídeo. La segunda suena dentro de un santuario, pero es ambiente de fiesta, no un rito.
+  El corto solo se sirve dentro de la app, con sesión. Pendiente: que Javier la oiga (la música se elige oyendo).

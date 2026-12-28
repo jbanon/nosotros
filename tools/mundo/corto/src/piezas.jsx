@@ -160,7 +160,7 @@ export const Shi = ({x, y, k = 1, rizo = 0, boca = 0}) => {
 
 // ---------- sellos y texto ----------
 /** Sello rojo con un carácter a pincel. Cae con un golpe en el fotograma «de». */
-export const Sello = ({x, y, txt, lado = 220, de = 0, gira = -4, hueco = false, fuente}) => {
+export const Sello = ({x, y, txt, lado = 220, de = 0, gira = -4, hueco = false, fuente, letra = PINCEL}) => {
   const f = useCurrentFrame(), {fps} = useVideoConfig();
   const s = spring({frame: f - de, fps, config: {damping: 9, stiffness: 190, mass: .6}});
   if (f < de) return null;
@@ -171,7 +171,7 @@ export const Sello = ({x, y, txt, lado = 220, de = 0, gira = -4, hueco = false, 
       borderRadius: `${lado * .19}px ${lado * .15}px ${lado * .21}px ${lado * .13}px`,
       background: hueco ? 'transparent' : C.rojo, border: hueco ? `${lado * .04}px dashed ${C.rojo}` : 'none', color: hueco ? C.rojo : C.crema,
       boxShadow: hueco ? 'none' : `inset 0 0 0 ${lado * .045}px ${C.rojo}, inset 0 0 0 ${lado * .075}px rgba(255,244,220,.7)`,
-      fontFamily: PINCEL, fontSize: fuente || lado * (txt.length > 1 ? .4 : .62), lineHeight: 1, whiteSpace: 'nowrap',
+      fontFamily: letra, fontSize: fuente || lado * (txt.length > 1 ? .4 : .62), lineHeight: 1, whiteSpace: 'nowrap',
     }}>{txt}</div>
   );
 };

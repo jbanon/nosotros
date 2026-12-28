@@ -1,4 +1,4 @@
-# Corto «El pasaporte de las mil huellas · Episodio 1: China»
+# Cortos de «El pasaporte de las mil huellas» (episodio 1: China; episodio 2: Japón)
 
 Corto mudo de 1 min 26 s (1080 × 1920, 30 fps) hecho con [Remotion](https://www.remotion.dev): vídeo escrito en React y renderizado en
 esta máquina. El resultado va a `Seed/mundo/china/episodio1.mp4` (+ `episodio1.jpg`, el cartel) y se ve en `/Mundo/China`, con sesión.
@@ -29,3 +29,11 @@ En esta máquina no hay letras chinas ni emojis instalados: en el vídeo solo va
 
 Tambores de la Torre del Tambor de Pekín (dominio público) y una danza del león de Hong Kong (CC0), cortados a la medida de las
 escenas con `musica.sh`. Detalle y enlaces en `Seed/mundo/china/CREDITOS.md`.
+
+## Episodio 2: Japón
+
+Mismo molde y mismas piezas. `src/Corto3.jsx` son sus siete escenas y `src/japon.jsx` el recortable nuevo (el santuario, el maestro
+Baozi de cuerpo entero, la ola, la gente con paraguas, el bonsái y el melocotón). Composición `Episodio2`; resultado en
+`Seed/mundo/japon/episodio2.mp4` (+ `episodio2.jpg`). Los kanji salen de `public/pincelja.woff2` (el recorte de Yuji Syuku de la app:
+solo 史 日本 犬 着 絵 話 謎 遊 音). Música: `./musica3.sh carpeta` (taiko y la fiesta de un santuario, CC0; ver
+`Seed/mundo/japon/CREDITOS.md`).

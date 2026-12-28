@@ -40,7 +40,7 @@ const Leyenda = () => {
 };
 
 // ---------- 2 · La verdad ----------
-const CajaFaroles = ({x, y, k = 1}) => (
+export const CajaFaroles = ({x, y, k = 1}) => (
   <svg width={760 * k} height={520 * k} viewBox="0 0 380 260" style={{position: 'absolute', left: x - 380 * k, top: y - 520 * k, overflow: 'visible', filter: 'drop-shadow(0 16px 12px rgba(40,20,5,.35))'}}>
     <path d="M20 96 L360 96 L340 250 L40 250Z" fill="#c79a5b" stroke="#5a3418" strokeWidth="6" strokeLinejoin="round" />
     <path d="M20 96 L360 96 L352 128 L28 128Z" fill="#a87c42" stroke="#5a3418" strokeWidth="6" strokeLinejoin="round" />
@@ -92,19 +92,19 @@ const Maestro = () => {
 };
 
 // ---------- 4 · El entrenamiento ----------
-const Ficha = ({sello, titulo, de, color = C.rojo}) => {
+export const Ficha = ({sello, titulo, de, color = C.rojo, fuente = PINCEL}) => {
   const f = useCurrentFrame();
   if (f < de || f > de + 135) return null;
   const u = clave(f, [de, de + 6, de + 10], [1.8, .95, 1], Easing.out(Easing.quad));
   return (
     <div style={{position: 'absolute', left: 50, top: 120, display: 'flex', alignItems: 'center', gap: 26, transformOrigin: '0 0', transform: `scale(${u}) rotate(-3deg)`, opacity: Math.min(1, (f - de) / 3)}}>
-      <div style={{width: 170, height: 170, display: 'grid', placeItems: 'center', background: color, color: C.crema, fontFamily: PINCEL, fontSize: 112, lineHeight: 1, borderRadius: '30px 24px 34px 20px', boxShadow: `0 10px 0 ${C.tinta}, inset 0 0 0 8px ${color}, inset 0 0 0 13px rgba(255,244,220,.7)`}}>{sello}</div>
+      <div style={{width: 170, height: 170, display: 'grid', placeItems: 'center', background: color, color: C.crema, fontFamily: fuente, fontSize: 112, lineHeight: 1, borderRadius: '30px 24px 34px 20px', boxShadow: `0 10px 0 ${C.tinta}, inset 0 0 0 8px ${color}, inset 0 0 0 13px rgba(255,244,220,.7)`}}>{sello}</div>
       <div style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 112, lineHeight: 1, color: C.crema, WebkitTextStroke: `3px ${C.tinta}`, paintOrder: 'stroke fill', textShadow: `0 8px 0 ${C.tinta}`}}>{titulo}</div>
     </div>
   );
 };
-const Fondo = ({a, b, children}) => <AbsoluteFill style={{background: `linear-gradient(180deg, ${a}, ${b})`, overflow: 'hidden'}}>{children}</AbsoluteFill>;
-const Suelo = ({y = 1500, color = '#d9d2c2', linea = '#b9b09a'}) => <svg width="1080" height="1920" style={{position: 'absolute', inset: 0}}><rect y={y} width="1080" height={1920 - y} fill={color} /><rect y={y} width="1080" height="14" fill={linea} /></svg>;
+export const Fondo = ({a, b, children}) => <AbsoluteFill style={{background: `linear-gradient(180deg, ${a}, ${b})`, overflow: 'hidden'}}>{children}</AbsoluteFill>;
+export const Suelo = ({y = 1500, color = '#d9d2c2', linea = '#b9b09a'}) => <svg width="1080" height="1920" style={{position: 'absolute', inset: 0}}><rect y={y} width="1080" height={1920 - y} fill={color} /><rect y={y} width="1080" height="14" fill={linea} /></svg>;
 const Guerrero = ({x, y, k = 1}) => (
   <svg width={300 * k} height={560 * k} viewBox="0 0 150 280" style={{position: 'absolute', left: x - 150 * k, top: y - 560 * k, overflow: 'visible'}}>
     <path d="M40 276 L46 150 L30 150 L34 92 Q36 70 60 66 L90 66 Q114 70 116 92 L120 150 L104 150 L110 276Z" fill="#b08462" stroke="#5e4330" strokeWidth="5" strokeLinejoin="round" />
@@ -304,7 +304,7 @@ const Retrato = ({quien, nombre, x, y, de, giro}) => {
     </div>
   );
 };
-const Creditos = ({musica}) => {
+export const Creditos = ({musica, sello = '中国', fuente = PINCEL, titulo = 'Episodio 1: China', con = <>Con Briska, Bripulgosa<br />y el maestro Shi</>, gracias = 'Sin ellos, Briska seguiría en la caja.', sigue = 'La caja pone «Japón». Continuará.'}) => {
   const f = useCurrentFrame(), {fps} = useVideoConfig();
   const A = 120, B = 300;   // en A entra la familia; en B, el «continuará»
   const uno = 1 - tramo(f, A - 12, A), dos = tramo(f, A - 4, A + 8) * (1 - tramo(f, B - 12, B)), tres = tramo(f, B - 4, B + 8);
@@ -313,25 +313,25 @@ const Creditos = ({musica}) => {
       {f < A && <div style={{position: 'absolute', inset: 0, opacity: uno}}>
         {/* la mancha, recogida: ninguna gota llega al título */}
         <Mancha x={540} y={400} r={250} color={C.rojo} semilla={33} k={Math.min(1.06, salta(f, fps, 0))} gotas={.12} />
-        <div style={{position: 'absolute', left: 0, right: 0, top: 288, textAlign: 'center', fontFamily: PINCEL, fontSize: 200, lineHeight: 1, color: C.crema, opacity: tramo(f, 6, 16)}}>中国</div>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 288, textAlign: 'center', fontFamily: fuente, fontSize: 200, lineHeight: 1, color: C.crema, opacity: tramo(f, 6, 16)}}>{sello}</div>
         <div style={{position: 'absolute', left: 60, right: 60, top: 880, textAlign: 'center', opacity: tramo(f, 14, 28)}}>
           <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 34, letterSpacing: '.16em', textTransform: 'uppercase', color: C.jadeOsc}}>El pasaporte de las mil huellas</div>
-          <div style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 110, lineHeight: 1.02, color: C.tinta, marginTop: 10}}>Episodio 1: China</div>
-          <div style={{fontFamily: SERIF, fontWeight: 600, fontSize: 52, lineHeight: 1.25, color: C.suave, marginTop: 44}}>Con Briska, Bripulgosa<br />y el maestro Shi</div>
+          <div style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 110, lineHeight: 1.02, color: C.tinta, marginTop: 10}}>{titulo}</div>
+          <div style={{fontFamily: SERIF, fontWeight: 600, fontSize: 52, lineHeight: 1.25, color: C.suave, marginTop: 44}}>{con}</div>
           <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 30, lineHeight: 1.4, color: C.suave, marginTop: 60}}>{musica}</div>
         </div>
       </div>}
       {f >= A - 4 && f < B && <div style={{position: 'absolute', inset: 0, opacity: dos}}>
         <div style={{position: 'absolute', left: 0, right: 0, top: 56, textAlign: 'center', fontFamily: SANS, fontWeight: 800, fontSize: 36, letterSpacing: '.16em', textTransform: 'uppercase', color: C.jadeOsc}}>Y la familia que la ha guiado</div>
         {FAMILIA.map(([q, n], i) => <Retrato key={q} quien={q} nombre={n} x={HUECOS[i][0]} y={HUECOS[i][1]} de={A + 6 + i * 9} giro={[-3, 2.5, -2, 1.5, 3, 2, -2.5][i]} />)}
-        <div style={{position: 'absolute', left: 60, right: 60, top: 1590, textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 66, lineHeight: 1.1, color: C.tinta, opacity: tramo(f, A + 80, A + 92)}}>Sin ellos, Briska seguiría en la caja.</div>
+        <div style={{position: 'absolute', left: 60, right: 60, top: 1590, textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 66, lineHeight: 1.1, color: C.tinta, opacity: tramo(f, A + 80, A + 92)}}>{gracias}</div>
         <Img src={staticFile('bripulgosa.webp')} style={{position: 'absolute', left: 480, top: 1716, width: 120, opacity: tramo(f, A + 80, A + 92), transform: `rotate(${Math.sin(f / 7) * 5}deg)`}} />
       </div>}
       {f >= B - 4 && <div style={{position: 'absolute', inset: 0, opacity: tres}}>
         <Mancha x={540} y={520} r={230} color={C.rojo} semilla={33} gotas={.12} />
-        <div style={{position: 'absolute', left: 0, right: 0, top: 420, textAlign: 'center', fontFamily: PINCEL, fontSize: 180, lineHeight: 1, color: C.crema}}>中国</div>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 420, textAlign: 'center', fontFamily: fuente, fontSize: 180, lineHeight: 1, color: C.crema}}>{sello}</div>
         <Briska cual="viajera" x={540} y={1480} k={460} brinco={Math.abs(Math.sin(f / 8)) * 14} />
-        <Cartela txt="La caja pone «Japón». Continuará." de={B + 10} a={B + 200} y={1600} tam={60} />
+        <Cartela txt={sigue} de={B + 10} a={B + 200} y={1600} tam={60} />
       </div>}
     </Papel>
   );

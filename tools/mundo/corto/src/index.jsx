@@ -4,11 +4,17 @@ import {Composition, registerRoot, staticFile, continueRender, delayRender} from
 import {loadFont as cormorant} from '@remotion/google-fonts/CormorantGaramond';
 import {loadFont as nunito} from '@remotion/google-fonts/Nunito';
 import {Corto2, TOTAL2} from './Corto2.jsx';
+import {Corto3, TOTAL3} from './Corto3.jsx';
 
 cormorant('normal', {weights: ['600', '700'], subsets: ['latin']});
 cormorant('italic', {weights: ['600', '700'], subsets: ['latin']});
 nunito('normal', {weights: ['600', '700', '800'], subsets: ['latin']});
-const espera = delayRender('Letra a pincel');
-new FontFace('Pincel', `url(${staticFile('pincel.woff2')})`).load().then(f => { document.fonts.add(f); continueRender(espera); }).catch(() => continueRender(espera));
+for (const [nombre, fichero] of [['Pincel', 'pincel.woff2'], ['PincelJa', 'pincelja.woff2']]) {
+  const espera = delayRender('Letra a pincel: ' + nombre);
+  new FontFace(nombre, `url(${staticFile(fichero)})`).load().then(f => { document.fonts.add(f); continueRender(espera); }).catch(() => continueRender(espera));
+}
 
-registerRoot(() => <Composition id="Episodio1" component={Corto2} durationInFrames={TOTAL2} fps={30} width={1080} height={1920} />);
+registerRoot(() => <>
+  <Composition id="Episodio1" component={Corto2} durationInFrames={TOTAL2} fps={30} width={1080} height={1920} />
+  <Composition id="Episodio2" component={Corto3} durationInFrames={TOTAL3} fps={30} width={1080} height={1920} />
+</>);
