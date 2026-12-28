@@ -19,6 +19,6 @@ public class PiramideModel(PiramideEgipto piramide) : PageModel
         try { nivel = (int)(m["nivel"]?.GetValue<double>() ?? 0); seg = (int)(m["seg"]?.GetValue<double>() ?? 0); }
         catch (Exception e) when (e is InvalidOperationException or FormatException or OverflowException) { return BadRequest(); }
         var r = await piramide.Salida(int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!), nivel, seg);
-        return r == null ? BadRequest() : new JsonResult(new { record = r.Record, mejor = r.Mejor, dado = r.Dado });
+        return r == null ? BadRequest() : new JsonResult(new { record = r.Record, mejor = r.Mejor, briskas = r.Briskas.Select(b => new { nombre = b.Nombre, frase = b.Frase, img = b.Img }), dado = r.Dado });
     }
 }

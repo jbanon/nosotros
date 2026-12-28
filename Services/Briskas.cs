@@ -113,7 +113,18 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("caravana", "Briska de la Caravana", "Va la primera, con el pañuelo al viento y las estrellas de mapa. Si hay un oasis, lo huele a tres días de camino.", Como: "Se gana con el sello de Arabia en el pasaporte"),
     ];
 
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia };
+    /// <summary>Las de «Briska por el mundo · Egipto»: cada una se gana con una prueba de la maestra Nefer.</summary>
+    public static readonly Briska[] Egipto =
+    [
+        new("momia", "Briska Momia", "Se vendó ella sola y se le acabó la venda a medias. El rabo va por fuera: dice que así ventila.", Como: "Se gana saliendo de una cámara de «Las trampas de la pirámide» sin tropiezos ni pistas (Egipto)"),
+        new("escriba", "Briska Escriba", "Cálamo detrás de la oreja y papiro en las patas. Lo apunta todo, y todo lo que apunta es la lista de la compra.", Como: "Se gana montando los puzzles de la prueba de la paciencia de Egipto"),
+        new("arqueologa", "Briska Arqueóloga", "Brocha, lupa y sombrero. Excava con muchísimo cuidado. Lo que encuentra siempre es un hueso, y siempre es suyo.", Como: "Se gana resolviendo los casos de la prueba del olfato de Egipto"),
+        new("barquera", "Briska Barquera", "Lleva su faluca Nilo arriba con la vela blanca. Para en todas las orillas donde huele a comida, que son todas.", Como: "Se gana escuchando los cuentos de la maestra Nefer"),
+        new("arquitecta", "Briska Arquitecta", "Plomada, escuadra y un plano enorme. Su pirámide tiene una sola cámara: la despensa.", Como: "Se gana leyendo la historia de Egipto"),
+        new("faraona", "Briska Faraona", "Tocado de rayas, collar ancho y cara de mandar. Su primer decreto: la siesta es obligatoria. El segundo no lo ha firmado, se durmió.", Como: "Se gana con el sello de Egipto en el pasaporte"),
+    ];
+
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto };
     /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
     public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";

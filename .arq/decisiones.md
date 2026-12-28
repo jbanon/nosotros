@@ -1246,6 +1246,12 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   `wwwroot/js/mundo/croquetas-motor.js`, pantallas en `Seed/mundo/china/croquetas.json` y bot en `tools/mundo/croquetas-sim.js` (pasarlo
   al tocar pantallas o ajustes: el bot fino debe ganar siempre). Todo dibujado en canvas, sin imágenes de fuera. Récord «croquetas» en Marcas
   (suma de puntos); lo apunta el servidor, que también cuenta las estrellas.
+- **Egipto, quinta parada** (elegido por Fable y Atlas, 2026-12-28, con el criterio de Arq de «lo recomendado»). **Se abre el jueves
+  21-1-2027 a las 16:00.** Maestra: **Nefer, una gata** callejera de El Cairo que no mira a nadie y llama a Briska «el perro» (nada de
+  diosas). Juego: «Las trampas de la pirámide» (de Sonnet, en `/Juegos/Piramide`): salir de una cámara sin tropiezos ni pistas → Briska
+  Momia. Briskas: Momia, Escriba (puzzles), Arqueóloga (murdokus), Barquera (cuentos), Arquitecta (historia) y Faraona (sello). Sellos en
+  árabe, como en Arabia (مصر para el país). Templos y tumbas, como monumentos e historia, sin creencias. La caja llega con los dátiles
+  (menos de los que salieron) para el pastelero Hasán. Sin corto: no es parada especial.
 - **Arabia, cuarta parada** (Arq, 2026-12-28: «elegid lo recomendado, no esperéis a Javier»; elegido por Fable y Atlas). **Se abre el
   jueves 14-1-2027 a las 16:00.** Ámbito: la península y el mundo árabe clásico. Maestra: **Yamila, una dromedaria** sin prisa, que
   mastica antes de contestar y llama a Briska «pequeña noche» (animal del desierto, nada religioso). Juego: «Alfombra voladora» (de

@@ -48,3 +48,6 @@
 @keyframes pi-guia { to { box-shadow: 0 0 0 4px #fff3a8, 0 0 18px 6px #ffd65c; filter: brightness(1.25); } }
 @keyframes pi-clava { from { transform: scale(1.5) rotate(-14deg); } }
 .pi-mesa .mm-guia { top: 0; }
+
+/* La Briska que se gana al salir limpio de una cámara (la prueba de Egipto) */
+.pi-premio { display: block; margin: 0 0 10px; text-align: center; } .pi-premio img { display: block; margin: 0 auto 4px; width: 96px; height: auto; }

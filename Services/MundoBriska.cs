@@ -176,7 +176,32 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     };
 
     /// <summary>Las paradas, en el orden del viaje. Las que tienen fecha no existen para nadie (salvo el administrador) hasta que llega: ver <see cref="Pais.Abierto"/>.</summary>
-    public static readonly Pais[] Paises = [China, Japon, India, Arabia];
+    /// <summary>
+    /// Egipto (ruta de Javier, 2026-12-28): se abre el jueves 21-1-2027 a las 16:00. La maestra Nefer es una gata callejera de El Cairo
+    /// que no mira a nadie y lo sabe todo. Templos y tumbas, como monumentos e historia; nada de creencias. Los sellos, en árabe (la
+    /// lengua de hoy), con las mismas palabras que en Arabia.
+    /// </summary>
+    public static readonly Pais Egipto = new("egipto", "Egipto", "مصر", "ar", "/Mundo/Egipto")
+    {
+        Parada = "Quinta parada", Icono = "mu-piramide", Maestro = "La maestra Nefer", Lon = 31.2, Lat = 30.0, Episodio = 5,   // El Cairo
+        Abre = new DateTime(2027, 1, 21, 16, 0, 0),
+        Resumen = "La maestra Nefer, una gata que no mira a nadie; cinco pruebas, seis Briskas y una pirámide con el suelo lleno de trampas.",
+        Emoji = "🐈", SalaTexto = "Seis disfraces más. El de momia se lo puso sola y se le acabó la venda a medias.", BriskaSello = "faraona",
+        Pruebas =
+        [
+            new("arcade", "لعب", "laʿib · juego", "La prueba de los reflejos", "Las trampas de la pirámide: tres cámaras, un suelo con sorpresas y ni una pizca de suerte. Todo se deduce.", "/Juegos/Piramide", "Reflejos", "momia"),
+            new("puzzles", "صورة", "ṣūra · imagen", "La prueba de la paciencia", "Tres fotos de un país que lleva cinco mil años sin prisa.", "/Mundo/Egipto/Puzzles", "Paciencia", "escriba") { Pronto = true },
+            new("murdokus", "لغز", "lughz · enigma", "La prueba del olfato", "En El Cairo siempre falta algo de algún puesto. Y siempre hay una gata que lo ha visto.", "/Mundo/Egipto/Murdokus", "Olfato", "arqueologa") { Pronto = true },
+            new("cuentos", "حكاية", "ḥikāya · cuento", "La prueba del oído", "Cuentos de un país viejísimo, contados desde una azotea.", "/Mundo/Egipto/Cuentos", "Oído", "barquera") { Pronto = true },
+            new("historia", "ذاكرة", "dhākira · memoria", "La prueba de la memoria", "Cómo se levanta una pirámide y cómo se aprende a leer lo que nadie sabía leer.", "/Mundo/Egipto/Historia", "Memoria", "arquitecta") { Pronto = true },
+        ],
+        Extras =
+        [
+            new("tour", "سفر", "safar · viaje", "Un paseo por Egipto", "Nilo arriba, con la maestra Nefer delante. No espera a nadie.", null),
+        ],
+    };
+
+    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto];
     /// <summary>
     /// Las que se enseñan en el mapa y en el pasaporte: las que ya puede abrir y, cerrada, solo la siguiente («próximamente»).
     /// De las de más allá no se dice ni el nombre: el destino es sorpresa.
@@ -202,6 +227,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(India.Llegada, "india/llegada.md", "diario", "De cómo llegamos a India por urgente", "Diario de Bripulgosa · India, día 1", "यात्रा", "Hemos llegado", "/Mundo/India", "india"),
         new(Arabia.Llegada, "arabia/llegada.md", "diario", "De cómo llegamos a Arabia por mar", "Diario de Bripulgosa · Arabia, día 1", "رحلة", "Leído", "/Mundo/Arabia", "arabia"),
         new(India.Despedida, "india/sello.md", "diario", "De cómo nos sellaron a la primera", "Diario de Bripulgosa · India, último día", "भारत", "Sellado", "/Mundo", "india"),
+        new(Egipto.Llegada, "egipto/llegada.md", "diario", "De cómo llegamos a Egipto río arriba", "Diario de Bripulgosa · Egipto, día 1", "رحلة", "Leído", "/Mundo/Egipto", "egipto"),
         new(Arabia.Despedida, "arabia/sello.md", "diario", "De cómo nos sellaron bajo las estrellas", "Diario de Bripulgosa · Arabia, última noche", "بلاد العرب", "Sellado", "/Mundo", "arabia"),
         new(Japon.Despedida, "japon/sello.md", "diario", "De cómo el maestro encontró el sello", "Diario de Bripulgosa · Japón, último día", "日本", "Sellado", "/Mundo", "japon"),
         // Los cuentos del maestro Shi (la prueba del oído): los cuenta él, los apunta Bripulgosa y Briska interrumpe

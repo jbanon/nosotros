@@ -737,3 +737,42 @@ html:has(.mu-arabia) body {
 .mu-parada-arabia { background: radial-gradient(130% 150% at 0% 0%, #1a8f96 0%, #0f6f78 45%, #2a2a5a 100%); box-shadow: 0 10px 24px rgba(20, 50, 80, .3), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-arte .mu-palmera { position: absolute; left: 50%; top: 0; width: 40px; height: 37px; translate: -50% 0; }
 .mu-parada-arte [lang="ar"].mu-hanzi { font-size: 1.05rem; line-height: 1.05; margin: 40px 0 0; text-align: center; }
+
+/* ================= Egipto (quinta parada) =================
+   .mu-egipto cambia la paleta: lapislázuli, oro y piedra al sol sobre papel de arena, con un fondo de ondas (el río).
+   Los sellos van en árabe, como en Arabia ('PincelAr'). */
+html:has(.mu-egipto) {
+  --mu-papel: #f8eed6; --mu-papel-2: #efe0bd; --mu-tarjeta: #fffaec; --mu-tinta: #1f2233; --mu-suave: #625a52; --mu-linea: #e0cea4;
+  --mu-rojo: #1f3f8f; --mu-rojo-osc: #162e6b; --mu-sobre-rojo: #f3f6ff;
+  --mu-oro: #c8962a; --mu-oro-texto: #7d5a08; --mu-jade: #c08a4c; --mu-jade-texto: #84541c; --mu-azul: #1f6f78;
+  --mu-madera: #3d2a1c; --mu-sombra: 0 10px 26px rgba(60, 45, 20, .14);
+  --mu-cielo-1: #8fc7e2; --mu-cielo-2: #fbe2ae; --mu-niebla: #edd49c; --mu-monte: #55803c; --mu-sol: #f4a52c;
+  --mu-nieve: #fffaf0; --mu-flor: #f0cd84;
+}
+@media (prefers-color-scheme: dark) {
+  html:has(.mu-egipto) {
+    --mu-papel: #12141f; --mu-papel-2: #191c2b; --mu-tarjeta: #222638; --mu-tinta: #f4ecd8; --mu-suave: #b4b0bd; --mu-linea: #3a4058;
+    --mu-rojo: #5f86e0; --mu-rojo-osc: #3555a8; --mu-sobre-rojo: #0e1220;
+    --mu-oro: #e0b24a; --mu-oro-texto: #ecc66c; --mu-jade: #8a5c36; --mu-jade-texto: #e2ae7c; --mu-azul: #7fc4cc;
+    --mu-madera: #0b0d16; --mu-sombra: 0 10px 26px rgba(0, 0, 0, .5);
+    --mu-cielo-1: #1a2150; --mu-cielo-2: #a0605a; --mu-niebla: #6e5840; --mu-monte: #223a26; --mu-sol: #f0a850;
+    --mu-nieve: #efe6d2; --mu-flor: #c79a58;
+  }
+}
+html:has(.mu-egipto) body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cpath d='M0 12c6-7 18-7 24 0s18 7 24 0' fill='none' stroke='%231f3f8f' stroke-opacity='.09' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+.mu-egipto .mu-rotulo { top: 56px; right: 14px; }
+.mu-egipto .mu-rotulo .mu-hanzi { font-size: 3.6rem; line-height: 1; color: var(--mu-rojo-osc); text-shadow: 0 2px 0 var(--mu-nieve), 0 0 14px color-mix(in srgb, var(--mu-nieve) 80%, transparent); }
+@media (prefers-color-scheme: dark) { .mu-egipto .mu-rotulo .mu-hanzi { color: var(--mu-nieve); text-shadow: 0 2px 0 #0b0d16, 0 0 14px rgba(11, 13, 22, .8); } }
+/* La greca: una fila de triángulos (pirámides) sobre lapislázuli */
+.mu-egipto .mu-greca { background: var(--mu-rojo)
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14'%3E%3Cpath d='M3 11l7-8 7 8z' fill='%23c8962a' stroke='%23f8eed6' stroke-opacity='.8' stroke-width='1'/%3E%3C/svg%3E") repeat-x 0 0 / 20px 14px; }
+.mu-nefer { width: 88px; height: 88px; margin-top: -5px; }
+.mu-cola { transform-box: fill-box; transform-origin: 0% 100%; animation: mu-cola 3.4s ease-in-out infinite; }
+@keyframes mu-cola { 0%, 100% { rotate: 0deg; } 50% { rotate: 14deg; } }
+@media (prefers-reduced-motion: reduce) { .mu-cola { animation: none; } }
+/* En el mapa: la tarjeta de Egipto, lapislázuli con arena */
+.mu-parada-egipto { background: radial-gradient(130% 150% at 0% 0%, #3a62c4 0%, #1f3f8f 48%, #6a4a22 100%); box-shadow: 0 10px 24px rgba(20, 30, 80, .3), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-parada-egipto .mu-parada-arte [lang="ar"].mu-hanzi { font-size: 1.6rem; }
+.mu-parada-arte .mu-piramide { position: absolute; left: 50%; top: 2px; width: 44px; height: 34px; translate: -50% 0; }

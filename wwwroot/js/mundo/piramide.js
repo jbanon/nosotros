@@ -180,7 +180,7 @@
     nota('Apuntando…');
     const r = await manda({ nivel: st.nivel, seg: t });
     if (st !== partida || velo.hidden) return;
-    nota(!r ? 'Sin conexión: se apuntará la próxima vez que abras la pirámide.' : r.rechazada ? 'Esta no cuenta para los récords: no han salido las cuentas.' : r.record ? '<b>¡Récord tuyo!</b>' : 'Tu mejor tiempo: ' + mmss(r.mejor) + '.');
+    nota(!r ? 'Sin conexión: se apuntará la próxima vez que abras la pirámide.' : r.rechazada ? 'Esta no cuenta para los récords: no han salido las cuentas.' : (r.briskas || []).map(b => `<span class="pi-premio">${b.img ? `<img src="${b.img}" alt="" width="96" height="108">` : ''}<b>¡${b.nombre}!</b><br>${b.frase}</span>`).join('') + (r.record ? '<b>¡Récord tuyo!</b>' : 'Tu mejor tiempo: ' + mmss(r.mejor) + '.'));
     if (r?.dado) setTimeout(() => window.dadoBriska?.(r.dado), 1200);
   }
 

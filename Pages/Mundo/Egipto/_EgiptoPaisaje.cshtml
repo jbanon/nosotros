@@ -1,0 +1,47 @@
+@* Cabecera de Egipto: el sol saliendo detrás de las tres pirámides, la orilla con palmeras, el Nilo con una faluca de vela
+   blanca y, en primer plano, la silueta de una gata sentada de espaldas en un muro. Dibujo propio (SVG). *@
+@{
+    var ci = System.Globalization.CultureInfo.InvariantCulture;
+    string N(double v) => v.ToString("0.#", ci);
+}
+<svg class="mu-paisaje" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Tres pirámides al amanecer, palmeras en la orilla, un barco de vela en el Nilo y una gata sentada de espaldas en un muro">
+    <defs>
+        <linearGradient id="mu-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-cielo-1)" /><stop offset=".7" stop-color="var(--mu-cielo-2)" /></linearGradient>
+        <linearGradient id="mu-agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-rojo)" stop-opacity=".8" /><stop offset=".75" stop-color="var(--mu-papel)" stop-opacity=".9" /><stop offset="1" stop-color="var(--mu-papel)" /></linearGradient>
+        <radialGradient id="mu-halo"><stop offset=".4" stop-color="var(--mu-sol)" stop-opacity=".4" /><stop offset="1" stop-color="var(--mu-sol)" stop-opacity="0" /></radialGradient>
+    </defs>
+    <rect width="390" height="300" fill="url(#mu-cielo)" />
+    <circle cx="118" cy="150" r="96" fill="url(#mu-halo)" />
+    <circle cx="118" cy="150" r="36" fill="var(--mu-sol)" />
+    @* las tres pirámides: una cara al sol y otra en sombra *@
+    @foreach (var (x, b, h) in new[] { (300.0, 76.0, 66.0), (208.0, 112.0, 98.0), (96.0, 84.0, 72.0) })
+    {
+        <path d="M@(N(x - b)) 212L@(N(x)) @(N(212 - h))L@(N(x + b)) 212z" fill="var(--mu-flor)" />
+        <path d="M@(N(x)) @(N(212 - h))L@(N(x + b)) 212H@(N(x + b * .22))z" fill="var(--mu-jade)" />
+    }
+    @* la arena y la orilla verde *@
+    <path d="M0 206c60-8 130-10 200-4s130 6 190-2v100H0z" fill="var(--mu-niebla)" />
+    <path d="M0 236c70-10 140-10 210-2s120 6 180-4v70H0z" fill="var(--mu-monte)" opacity=".85" />
+    @foreach (var (px, py, k) in new[] { (36.0, 244.0, .95), (62.0, 248.0, .7), (250.0, 244.0, .8) })
+    {
+        <g transform="translate(@(N(px)) @(N(py))) scale(@(N(k)))">
+            <path d="M0 0c2-16 1-30-3-44" fill="none" stroke="var(--mu-madera)" stroke-width="4" stroke-linecap="round" />
+            <g fill="none" stroke="var(--mu-madera)" stroke-width="3.2" stroke-linecap="round">
+                <path d="M-3-44c-10-8-20-8-28-2M-3-44c-6-12-16-16-26-14M-3-44c2-12 10-18 20-18M-3-44c10-6 20-4 26 4M-3-44c8 0 16 6 18 14M-3-44c-8 2-14 8-16 16" />
+            </g>
+        </g>
+    }
+    @* el Nilo y la faluca *@
+    <path d="M0 256c40-6 80-6 120 0s90 6 130 0 90-6 140 0v44H0z" fill="url(#mu-agua)" />
+    <g class="mu-dhow" transform="translate(150 264)">
+        <path d="M-30 0c8 8 46 8 60 0l-6-4h-48z" fill="var(--mu-madera)" />
+        <path d="M-6-4V-52" stroke="var(--mu-madera)" stroke-width="2" />
+        <path d="M-14-56L26-12H-6z" fill="var(--mu-nieve)" stroke="var(--mu-madera)" stroke-width="1" stroke-linejoin="round" />
+    </g>
+    @* la gata, de espaldas, en el muro *@
+    <path d="M300 268v-18h90v18z" fill="var(--mu-madera)" />
+    <g transform="translate(344 250)" fill="var(--mu-madera)">
+        <path d="M-13 0c-3-12 0-24 6-28-3-4-3-9-1-12l-1-8 6 5c2-1 5-1 7 0l6-5-1 8c2 3 2 8-1 12 6 4 9 16 6 28z" />
+        <path class="mu-cola" d="M12-3c8 0 12-5 12-11s-5-8-8-5" fill="none" stroke="var(--mu-madera)" stroke-width="3.6" stroke-linecap="round" />
+    </g>
+</svg>
