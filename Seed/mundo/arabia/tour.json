@@ -1,0 +1,64 @@
+{
+  "laminas": [
+    {
+      "id": "camello", "titulo": "El barco del desierto", "lugar": "Desierto de Arabia Saudí", "w": 1280, "h": 854,
+      "texto": "Empezamos donde manda la maestra: en la arena. El dromedario, el camello de una sola joroba, se domesticó en Arabia hace unos tres mil años, y sin él aquí no habría habido ni caravanas ni comercio. Está hecho para esto: cierra los agujeros de la nariz cuando sopla la arena, tiene dos filas de pestañas y unos pies anchos, como raquetas, que no se hunden. Por eso lo llaman «el barco del desierto».",
+      "pulga": "Briska ha probado a cerrar la nariz. Le ha salido un estornudo. La maestra ha masticado un rato y ha dicho que eso se trae de nacimiento.",
+      "autor": "Agencia de Prensa Saudí (SPA)", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:%D8%B1%D8%A7%D8%B9_%D9%8A%D9%82%D9%88%D8%AF_%D8%AC%D9%85%D9%84%D9%87.jpg"
+    },
+    {
+      "id": "dunas", "titulo": "El Cuarto Vacío", "lugar": "Rub al-Jali, sur de Arabia", "w": 1280, "h": 960,
+      "texto": "Esto es el Rub al-Jali, «el Cuarto Vacío»: el mayor desierto de arena seguida del mundo. Ocupa unos 650.000 kilómetros cuadrados, más que España entera, repartidos entre Arabia Saudí, Omán, los Emiratos y Yemen. Hay dunas de 250 metros, tan altas como el rascacielos más alto de España. Y se mueven: el viento las empuja unos metros cada año. Aquí pueden pasar años sin que llueva, y en verano el suelo quema.",
+      "pulga": "Briska ha subido corriendo a la primera duna. Arriba ha descubierto que había otra. Lleva once y dice que ya casi.",
+      "autor": "Srk60", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:The_massive_sand_dunes_of_Rub_Al_Khali.jpg"
+    },
+    {
+      "id": "orix", "titulo": "El unicornio que volvió", "lugar": "Órix de Arabia, en una reserva de Jordania", "w": 1280, "h": 854,
+      "texto": "El órix de Arabia es blanco para devolver el sol y puede pasar semanas sin beber: le basta el agua de las plantas que come. Visto de lado, los dos cuernos parecen uno solo, y hay quien cree que de ahí salió la leyenda del unicornio. En 1972 no quedaba ninguno en libertad. Se salvó por los que vivían en zoológicos: se criaron, y desde 1982 se han ido soltando otra vez en Omán, Arabia y Jordania. Hoy vuelven a ser más de mil.",
+      "pulga": "Briska lo ha mirado de lado y ha contado un cuerno. Luego de frente: dos. Dice que uno es de quita y pon.",
+      "autor": "Charles J. Sharp", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Arabian_oryx_(Oryx_leucoryx)_Jordan.jpg"
+    },
+    {
+      "id": "wadirum", "titulo": "El valle de la Luna", "lugar": "Wadi Rum, Jordania", "w": 1280, "h": 858,
+      "texto": "Wadi Rum es un valle ancho de arena roja entre montañas de arenisca y granito que se levantan de golpe, como islas. La más alta de Jordania está aquí cerca y mide 1.854 metros. En las paredes hay miles de dibujos y letreros grabados por la gente que ha pasado por aquí desde hace doce mil años: cazadores, camellos, nombres. Lo llaman «el valle de la Luna», aunque en el cine lo han usado, sobre todo, para hacer de Marte.",
+      "pulga": "La maestra dice que ella de noche se guía por las estrellas y de día por estas rocas, que no se mueven. Briska se guía por el olor del todoterreno.",
+      "autor": "Berthold Werner", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Wadi_Rum_BW_16.JPG"
+    },
+    {
+      "id": "hegra", "titulo": "El castillo que no es un castillo", "lugar": "Hegra, Arabia Saudí, siglo I", "w": 1280, "h": 960,
+      "texto": "Lo llaman Qasr al-Farid, «el castillo solitario», pero no es un castillo: es una tumba, tallada en una sola roca de más de veinte metros de alto. La hicieron los nabateos, los mismos que labraron Petra, que se hicieron ricos cobrando a las caravanas de incienso. Empezaban a tallar por arriba y bajaban, y aquí se ve, porque no la terminaron: la parte de abajo está sin pulir. En Hegra hay más de cien como ella. Lleva dos mil años a medio hacer.",
+      "pulga": "Briska ha preguntado por qué no la acabaron. La maestra ha masticado y ha dicho que alguien se lo tomó con calma. Lo ha dicho con admiración.",
+      "autor": "Radosław Botev", "licencia": "CC BY 3.0 pl", "fuente": "https://commons.wikimedia.org/wiki/File:Qasr_al-Farid.jpg"
+    },
+    {
+      "id": "oasis", "titulo": "Los pies en el agua y la cabeza en el fuego", "lugar": "Oasis de Bidiyah, Omán", "w": 1280, "h": 854,
+      "texto": "Así dicen los árabes que vive la palmera datilera: con los pies en el agua y la cabeza en el fuego. Un oasis es eso, un sitio del desierto donde el agua queda cerca de la superficie. En Omán la reparten desde hace más de mil quinientos años por unas acequias que se llaman «aflaj» y que llevan a cada huerto su turno. Una palmera adulta puede dar cada año cerca de cien kilos de dátiles. Y a su sombra crecen los frutales, y a la sombra de los frutales, la huerta.",
+      "pulga": "Briska ha contado las palmeras y lo ha multiplicado por cien kilos. No le ha salido la cuenta, pero se ha quedado muy contenta con el resultado.",
+      "autor": "Mohammed Al Hajri", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Date_palm_oasis_in_Bidiyah_Oman_by_Mohammed_Al_Hajri.jpg"
+    },
+    {
+      "id": "halcon", "titulo": "Un cazador con pasaporte", "lugar": "Halcón sacre, Doha, Catar", "w": 910, "h": 1280,
+      "texto": "La cetrería, cazar con halcones, se practica en Arabia desde hace miles de años: era la manera de llevar carne a la tienda en el desierto. Este es un halcón sacre. Para llevarlo tranquilo se le pone una caperuza de cuero que le tapa los ojos, y se le quita en el momento de volar. Aquí los cuidan como a nadie. En Doha tienen un hospital solo para ellos, y en los Emiratos cada halcón tiene su pasaporte, con el que viaja en avión: en cabina, al lado de su dueño.",
+      "pulga": "Briska quiere que conste que ella no tiene pasaporte en ningún sitio, y yo tampoco, y que el pájaro sí. Consta. La maestra ha masticado más despacio, que es como se ríe.",
+      "autor": "Qatari (Flickr)", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Falco_cherrug_Qatar.jpg"
+    },
+    {
+      "id": "cafe", "titulo": "Un café que no se pide: se ofrece", "lugar": "Cafetera «dallah», Dubái", "w": 960, "h": 1280,
+      "texto": "El café se empezó a beber en Yemen, hace unos seiscientos años, y salía al mundo por el puerto de Moca. El de aquí es claro y dorado, muy poco tostado, y se hierve con cardamomo. Se sirve desde la «dallah», esa cafetera de pico largo, en una tacita sin asa que se llena solo hasta un tercio. Si quieres más, alargas la taza. Si no, la mueves un poco de lado a lado. Y siempre viene con dátiles.",
+      "pulga": "Briska ha movido la taza para decir que no quería más café y ha alargado el plato para decir que sí quería más dátiles. Se le ha entendido todo.",
+      "autor": "Slywire", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Arabic_coffee_with_dates.jpg"
+    },
+    {
+      "id": "zoco", "titulo": "El pasillo que huele a todo", "lugar": "Zoco de las especias, Dubái", "w": 1280, "h": 622,
+      "texto": "En un zoco cada cosa tiene su calle, y esta es la de las especias. Hay azafrán, canela, capullos de rosa secos, limones negros secados al sol y las mezclas que cada tendero hace a su manera. También unas piedrecitas amarillas que no se comen: son incienso, la resina de un árbol que crece en el sur de Arabia y en el Cuerno de África. Durante siglos valió casi tanto como el oro, y las caravanas cruzaban el desierto entero para venderlo.",
+      "pulga": "Briska ha estornudado en el puesto del azafrán. El tendero ha dicho el precio del estornudo. No hemos vuelto a pasar por delante.",
+      "autor": "Vedaant Jamaiyar", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Colourful_Spices_in_spice_souq_in_Deira,_Dubai.jpg"
+    },
+    {
+      "id": "dhow", "titulo": "Las barcas del monzón", "lugar": "Puerto de Mutrah, Mascate, Omán", "w": 1280, "h": 960,
+      "texto": "Y al final, el mar, por donde llegamos. Estos barcos de madera son «dhows», y llevan dos mil años uniendo Arabia con la India y con África. Los marinos aprendieron el truco del viento: el monzón sopla medio año hacia un lado y medio hacia el otro, así que se iba con uno y se volvía con el siguiente. De noche se guiaban por la altura de las estrellas, que medían con una tablilla y un cordel con nudos. En Omán todavía se construyen, a mano y sin planos.",
+      "pulga": "La maestra no ha querido subir: dice que ella es barco, pero de otro mar. Briska ha subido, se ha acordado del viaje y ha bajado más deprisa.",
+      "autor": "Edgar El", "licencia": "CC BY 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Dhows_im_Hafen_von_Muttrah_-_panoramio.jpg"
+    }
+  ]
+}
