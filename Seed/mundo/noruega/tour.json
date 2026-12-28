@@ -1,0 +1,58 @@
+{
+  "laminas": [
+    {
+      "id": "rorbuer", "titulo": "Las casas con zancos", "lugar": "Hamnøy, islas Lofoten", "w": 960, "h": 1371,
+      "texto": "Empezamos arriba del todo, en las Lofoten: una fila de islas que sale de la costa como una pared de montañas metida en el mar, bastante por encima del círculo polar. Esas casitas rojas se llaman «rorbuer», y son cabañas de pescadores. Media casa está en la roca y la otra media, sobre el agua, en zancos, para amarrar la barca debajo. Las primeras las mandó hacer un rey hacia el año 1120, porque los pescadores que venían cada invierno dormían debajo de sus barcas, puestas boca abajo. Y son rojas porque el rojo era la pintura más barata: tierra molida y aceite de hígado de bacalao.",
+      "pulga": "Gunnar dice que el pueblo es suyo. Entero. Que las casas las deja usar a cambio de una parte de la pesca, y que este año van con retraso. Briska ha preguntado si a ella también le toca pagar. «Tú eres grumete. Los grumetes pagan doble.»",
+      "autor": "Giladtop", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Hamn%C3%B8y_-_The_village_in_red.jpg"
+    },
+    {
+      "id": "secadero", "titulo": "El pez que se seca al aire", "lugar": "Secadero de bacalao en Nusfjord, Lofoten", "w": 1280, "h": 853,
+      "texto": "Cada invierno, de enero a abril, llegan a estas islas millones de bacalaos. Vienen nadando desde el mar de Barents, mil kilómetros, para poner aquí los huevos. A ese bacalao viajero lo llaman «skrei», que quiere decir algo así como «el caminante». Se pesca, se limpia, se atan dos por la cola y se cuelgan en estas vigas. Sin sal y sin humo: solo el viento y el frío, de febrero a junio. Pierde casi toda el agua y se queda duro como una tabla. Así aguanta años sin estropearse. Lo hacen igual desde hace más de mil años, y lo venden por medio mundo.",
+      "pulga": "¿Has visto la red? No es para que no se caiga el pescado. Es para Gunnar. Dice que es una falta de confianza y una vergüenza, y que la piensa denunciar. Mientras lo decía, miraba el tercer bacalao por la izquierda.",
+      "autor": "Simo Räsänen (Ximonic)", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Cod_fish_drying_in_Nusfjord,_Flakstad,_Nordland,_Norway,_2017_April.jpg"
+    },
+    {
+      "id": "frailecillos", "titulo": "Los del pico de colores", "lugar": "Frailecillos en un islote de Røst, en junio", "w": 1280, "h": 969,
+      "texto": "Estos son frailecillos, y en la punta de las Lofoten crían cientos de miles. Pero solo en verano: el resto del año lo pasan en alta mar, sin pisar tierra, y no vuelven a los acantilados hasta abril. El pico de colores también es de temporada: en otoño se les cae la parte de fuera y les queda uno pequeño y gris. Hacen el nido en una madriguera, ponen un solo huevo, y pueden llevar diez pececillos atravesados en el pico a la vez. Para cazarlos se crio aquí hace siglos un perro que trepa por las rocas y tiene seis dedos en cada pata.",
+      "pulga": "Briska se ha contado los dedos. Dos veces. Le salen los de siempre y se ha quedado preocupada. Gunnar opina que los frailecillos son gaviotas que se han disfrazado, y que diez peces en el pico es de mala educación. Él lleva uno. Pero más grande.",
+      "autor": "Bouke ten Cate", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Atlantic_puffin_(Fratercula_arctica).jpg"
+    },
+    {
+      "id": "correo", "titulo": "El barco que pasa todos los días", "lugar": "El «Trollfjord», barco de la ruta de la costa", "w": 1280, "h": 591,
+      "texto": "Noruega es larguísima y está llena de montañas: durante siglos, el camino entre un pueblo y otro fue el mar. Una carta al norte podía tardar semanas en verano y meses en invierno. En 1893 un capitán, Richard With, se atrevió a hacer la ruta también de noche y en invierno, entre islas y escollos, con horario fijo. La llamaron «Hurtigruten», la ruta rápida. Desde entonces sale un barco cada día, de Bergen hasta la frontera con Rusia, parando en treinta y cuatro puertos. Lleva gente, coches, pescado y el correo. La ida y la vuelta son doce días.",
+      "pulga": "En este vamos nosotras. Gunnar viaja en lo alto del mástil y no ha pagado billete: dice que él es el capitán. El capitán de verdad no ha dicho nada. Me parece que ya se conocen.",
+      "autor": "Peter Fiskerstrand", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:MS_%C2%ABTrollfjord%C2%BB.jpg"
+    },
+    {
+      "id": "fiordo", "titulo": "Un valle lleno de mar", "lugar": "Geiranger, al fondo del fiordo", "w": 960, "h": 1280,
+      "texto": "«Fiordo» es una palabra noruega, y esto es uno. Hace miles de años, aquí había un río de hielo de más de un kilómetro de grosor que bajaba despacio hacia el mar, rascando la roca. Cuando el hielo se derritió, dejó un valle hondísimo, de paredes rectas, y el mar entró a llenarlo. Por eso el agua de un fiordo es salada, aunque parezca un lago, y por eso ese barco enorme ha podido llegar hasta aquí, a cien kilómetros de mar abierto. Noruega tiene más de mil fiordos. Si estirases toda su costa, con sus entradas y sus islas, daría dos vueltas y media a la Tierra.",
+      "pulga": "Briska ha probado el agua para comprobarlo. Salada. Ha puesto la cara de las cosas saladas. Gunnar le ha dicho que eso se pregunta antes, y que la consulta son dos sardinas.",
+      "autor": "P. Hughes", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Geiranger_-_Norway.jpg"
+    },
+    {
+      "id": "flam", "titulo": "El tren que baja de la montaña", "lugar": "Cascada de Kjosfossen, en el tren de Flåm", "w": 960, "h": 1280,
+      "texto": "Para ver esta cascada hay que ir en tren, y el tren para delante a propósito, cinco minutos, para que baje todo el mundo a mojarse. Es la línea de Flåm: veinte kilómetros que bajan de la montaña, a 867 metros, hasta la orilla de un fiordo, al nivel del mar. Es una de las vías de tren normales más empinadas del mundo. Tardaron casi veinte años en hacerla. Tiene veinte túneles, y dieciocho se abrieron a mano, a pico y barreno: cada metro de túnel podía costar un mes de trabajo. Uno de ellos da media vuelta por dentro de la montaña, como una horquilla.",
+      "pulga": "Gunnar no ha querido subir al tren. Dice que un capitán no viaja en nada que no flote. Ha ido volando al lado, gritando por la ventanilla que íbamos despacio. Briska ha sacado la cabeza y ha vuelto con las orejas del revés.",
+      "autor": "Joseolgon", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Fl%C3%A5msbana_(59).jpg"
+    },
+    {
+      "id": "bryggen", "titulo": "El muelle torcido", "lugar": "Bryggen, el muelle viejo de Bergen", "w": 1280, "h": 960,
+      "texto": "Esto es Bergen, y estas casas de madera llevan aquí, de una forma o de otra, desde hace novecientos años. Se han quemado muchas veces y siempre las han vuelto a levantar igual, sobre los mismos cimientos: por eso están un poco torcidas. Durante cuatrocientos años fueron almacenes de unos mercaderes alemanes que venían a por una sola cosa: el bacalao seco del norte. Lo cambiaban por trigo, que aquí no se da, y lo revendían por toda Europa. De ese pescado vivió la ciudad. Otra cosa: en Bergen llueve más de doscientos días al año. Hoy hace sol. Es casi noticia.",
+      "pulga": "Briska dice que el muelle huele a pescado de hace cuatrocientos años. Yo no lo noto. Gunnar sí, y está emocionado. Dice que aquí vivió un antepasado suyo que comía de los almacenes y murió gordo y respetado.",
+      "autor": "G. Lanting", "licencia": "CC BY 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Bryggen_in_Bergen.jpg"
+    },
+    {
+      "id": "roca", "titulo": "La mesa sin barandilla", "lugar": "Preikestolen, sobre el Lysefjord", "w": 1280, "h": 851,
+      "texto": "Una roca plana, cuadrada, poco mayor que una pista de baloncesto, y debajo, nada: 604 metros de pared lisa hasta el agua del fiordo. La cortó el hielo hace unos diez mil años: el agua se metía en las grietas, se helaba, empujaba, y un día se fue un trozo de montaña entero y quedó esta esquina. Los de aquí la llamaban «el diente del cepillo de carpintero», por la forma. Se llega andando, dos horas de subida. Y arriba no hay barandilla, ni una. Dicen que para qué, que ya se ve dónde se acaba.",
+      "pulga": "Briska se ha acercado al borde tumbada, arrastrándose, y ha asomado solo la nariz. Luego ha vuelto hacia atrás sin darse la vuelta. Gunnar se ha tirado al vacío gritando, ha planeado un rato y ha vuelto diciendo que no es para tanto.",
+      "autor": "Pierre Bouillot", "licencia": "CC0", "fuente": "https://commons.wikimedia.org/wiki/File:Preikestolen_(Unsplash).jpg"
+    },
+    {
+      "id": "gokstad", "titulo": "El barco que se doblaba", "lugar": "Barco de Gokstad, Museo de los Barcos Vikingos, Oslo", "w": 960, "h": 1280,
+      "texto": "Acabamos en Oslo, la capital, delante de un barco de hace más de mil cien años. Lo construyeron hacia el año 890, de roble, con las tablas montadas unas sobre otras como las tejas. Mide veintitrés metros, llevaba una vela cuadrada y treinta y dos remos, y era tan flexible que se doblaba con las olas en vez de partirse. Lo encontraron en 1880 dentro de un montículo de tierra, donde lo habían enterrado con su dueño. Algunos dudaban de que un barco así pudiera cruzar un océano. En 1893 hicieron uno igual, y cruzó el Atlántico en cuatro semanas.",
+      "pulga": "Gunnar dice que en la proa falta una gaviota y que con una gaviota habrían tardado tres. Briska pregunta dónde dormían los perros. No consta que hubiera perros. Lo ha apuntado ella misma, con la pata, como queja.",
+      "autor": "Karamell", "licencia": "CC BY-SA 2.5", "fuente": "https://commons.wikimedia.org/wiki/File:Gokstadskipet1.jpg"
+    }
+  ]
+}

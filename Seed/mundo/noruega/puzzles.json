@@ -1,0 +1,22 @@
+{
+  "puzzles": [
+    {
+      "id": "lofoten", "titulo": "Montañas de pie en el mar", "lugar": "Reine, islas Lofoten", "w": 1280, "h": 960,
+      "dato": "Reine es un pueblo de pescadores de trescientos vecinos, y las montañas le salen directamente del agua, sin playa ni aviso, hasta casi mil metros. Aquí en verano el sol no se pone durante mes y medio. Y un poco más allá, en la punta de las islas, está una de las corrientes más fuertes del mundo: el mar entra y sale con la marea por un paso estrecho y hace remolinos. Se llama Moskstraumen. De ella sale la palabra «maelstrom», que es como se llama a un remolino gigante en muchos idiomas.",
+      "pulga": "Gunnar dice que el remolino lo hizo un tío suyo dando vueltas detrás de un arenque. Briska se lo ha creído. Yo he apuntado «pendiente de comprobar», que es mi manera educada de decir que no.",
+      "autor": "Ralf Hüsges", "licencia": "CC BY 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Lofoten_-_Fischerdorf_Reine.jpg"
+    },
+    {
+      "id": "fiordo", "titulo": "La curva de las águilas", "lugar": "Fiordo de Geiranger desde Ørnesvingen", "w": 1280, "h": 719,
+      "dato": "El fiordo de Geiranger mide quince kilómetros y sus paredes pasan de los mil metros. Mira bien las laderas: en algunas repisas, a media pared, hubo granjas hasta hace cien años. Se subía por una escalera de mano, y cuentan que a los niños pequeños los ataban con una cuerda para que no se cayeran al jugar. En este fiordo hay una cascada con siete chorros, las Siete Hermanas, y justo enfrente otra, sola, a la que llaman el Pretendiente. Dice el cuento que les pidió matrimonio a las siete, una por una. Le dijeron que no las siete.",
+      "pulga": "Briska quiere saber si al perro de la granja también lo ataban. Gunnar dice que al perro no, que a quien había que atar era a las gallinas. Luego ha preguntado si quedan gallinas. No quedan.",
+      "autor": "Simo Räsänen (Ximonic)", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Geirangerfjord_from_%C3%98rnesvingen,_2013_June.jpg"
+    },
+    {
+      "id": "oseberg", "titulo": "La proa que se enrosca", "lugar": "Barco de Oseberg, Museo de los Barcos Vikingos, Oslo", "w": 960, "h": 1449,
+      "dato": "En 1903 un granjero cavó en un montículo de su finca y dio con un trozo de madera tallada. Al año siguiente salió entero: un barco vikingo de roble, construido hacia el año 820. Lo habían enterrado catorce años después, y la arcilla azul que lo cubría lo guardó casi intacto durante mil años. La proa acaba en una espiral, como una serpiente enroscada, y está tallada de arriba abajo con animales que se agarran unos a otros. Dentro iban un carro, cuatro trineos, camas, telares y hasta un cubo con manzanas silvestres. Es el barco vikingo mejor conservado del mundo.",
+      "pulga": "Mil años y las manzanas seguían en el cubo. Briska dice que eso es que no estaban buenas. Gunnar dice que eso es que no había gaviotas, y que ese fue el fallo de los vikingos.",
+      "autor": "Balou46", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:NO-vikingskiphuset-oseberg-01.jpg"
+    }
+  ]
+}
