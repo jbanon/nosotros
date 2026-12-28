@@ -1,0 +1,22 @@
+{
+  "puzzles": [
+    {
+      "id": "zante", "titulo": "La playa del barco", "lugar": "Playa del Navagio, isla de Zante", "w": 1280, "h": 853,
+      "dato": "A esta playa no se llega andando: está encerrada entre paredes de roca blanca de doscientos metros, y solo se entra por mar. En 1980, una noche de tormenta, un barco de carga llamado Panagiotis se quedó sin motor y las olas lo dejaron aquí, en mitad de la arena. Dicen que llevaba tabaco de contrabando y que lo perseguía la guardia costera. Nadie fue a recogerlo. Lleva más de cuarenta años oxidándose al sol, y la arena lo va tapando poco a poco. La playa se llamaba de otra manera; ahora todo el mundo la llama Navagio, que quiere decir «naufragio». El agua es de ese azul por el polvo blanco de la roca.",
+      "pulga": "Un barco aparcado en una playa. Briska dice que eso es aparcar mal y que en Roma lo ha visto mucho. Quería bajar corriendo. Son doscientos metros de pared. Le he explicado la diferencia entre bajar y caer. Sigá, sigá: hemos ido en barca.",
+      "autor": "dronepicr", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Aerial_of_Navagio_Shipwreck_Beach_(46470701841).jpg"
+    },
+    {
+      "id": "partenon", "titulo": "El edificio sin una línea recta", "lugar": "Partenón, Acrópolis de Atenas", "w": 1144, "h": 804,
+      "dato": "El Partenón parece hecho de líneas rectas y no tiene ninguna. El suelo está un poco abombado, más alto en el centro. Las columnas engordan hacia la mitad y están inclinadas hacia dentro: si siguieran subiendo, se juntarían a dos kilómetros de altura. Las de las esquinas son más gruesas que las demás. Todo está torcido a propósito, lo justo para que el ojo lo vea perfecto, porque un edificio recto de verdad, visto desde abajo, parece hundido. Por eso no hay dos bloques iguales, y cada uno solo encaja en su sitio. Los que hoy lo restauran dicen que es el puzzle más difícil del mundo: decenas de miles de piezas de mármol, y ninguna repetida.",
+      "pulga": "Torcido a propósito para que parezca derecho. En Italia hacían las cosas torcidas y se notaba; aquí las tuercen y no se nota. Briska dice que eso es más listo y más raro. Ha contado las columnas de delante. Le han salido ocho, que es lo que hay. Las de los lados las ha dejado para otro día.",
+      "autor": "Steve Swayne", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg"
+    },
+    {
+      "id": "santorini", "titulo": "El pueblo en el borde", "lugar": "Oia, isla de Santorini", "w": 1024, "h": 681,
+      "dato": "Santorini es lo que queda de un volcán. Hace unos tres mil seiscientos años reventó en una de las mayores erupciones que se conocen: el centro de la isla se hundió y el mar llenó el hueco. Lo que hoy se ve es el borde, una media luna de acantilados de trescientos metros, con los pueblos encima, justo al filo. Muchas casas están excavadas en la ceniza del volcán, como cuevas: son frescas en verano y templadas en invierno. Se pintan de blanco con cal para que el sol rebote. En medio de la bahía hay una islita negra que echa humo. Es el volcán, que sigue ahí, creciendo despacio.",
+      "pulga": "Un pueblo puesto en el borde de un volcán, a propósito. Briska ha preguntado si el volcán lo sabe. Aquí las calles son escaleras y los burros llevan la compra. Ha querido adelantar a un burro. El burro no se ha apartado. Han subido los doscientos escalones juntos, al paso del burro, y Briska ha llegado diciendo que casi gana.",
+      "autor": "sub_lime79", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Oia_Santorini_Greece.jpg"
+    }
+  ]
+}

@@ -86,6 +86,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 - 2026-12-28 · Italia: paseo de 9 láminas (de los Dolomitas al Etna) y 3 puzzles (Coliseo, Venecia, costa de Amalfi), con 12 imágenes de Commons acreditadas en `Seed/mundo/italia/CREDITOS.md` (Atlas).
 - 2026-12-28 · Italia: cuentos («Pinocho» y «La pulga» de Basile) e historia (Pompeya y Leonardo), con 6 imágenes de Commons acreditadas (Atlas).
 - 2026-12-28 · Italia: dos murdokus de la colección `italia` (`helado-derretido`, fácil, y `vespa-cambiada`, difícil), comprobados con `comprobar.py` (Atlas).
+- 2026-12-28 · Grecia: paseo de 9 láminas (del Olimpo a Cnosos) y 3 puzzles (playa del Navagio, Partenón, Santorini), con 12 imágenes de Commons acreditadas en `Seed/mundo/grecia/CREDITOS.md` (Atlas).
 - 2026-12-28 · Francia: dos murdokus de la colección «francia» («La barra sin punta», fácil, y «El cuadro que miraba de lado», difícil), de tres sospechosos, sin Colette entre ellos; solución única comprobada (`comprobar.py`) (Atlas).
 - 2026-12-28 · Francia: dos cuentos de Perrault («El gato con botas», «Pulgarcito», suavizados: el ogro acaba en una bota y el otro, descalzo y a sopa) y dos capítulos de historia («Los que pintaban a oscuras», Lascaux; «El invento de los seis puntos», Louis Braille, con el visto bueno de Arq), con cuatro imágenes de Commons acreditadas (Atlas).
 - 2026-12-28 · Francia: las fotos de los puzzles de la torre Eiffel y de Chambord, recortadas a proporciones que el tablero admite (960×1440 y 820×512), a petición de Fable (Atlas).
