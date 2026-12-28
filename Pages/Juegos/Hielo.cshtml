@@ -1,0 +1,57 @@
+@page
+@model Love.Pages.Juegos.HieloModel
+@{
+    ViewData["Title"] = "Briska sobre hielo";
+    var f = Model.Ficha;
+    const int Prueba = Love.Services.HieloAntartida.NivelesPrueba;
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mimo.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/hielo.css" asp-append-version="true" />
+}
+<div class="hi" id="hi" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
+    <header class="hi-cab">
+        <a class="hi-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div><p class="hi-ante">Briska por el mundo</p><h1>Briska sobre hielo</h1></div>
+    </header>
+    <p class="hi-entrada">En la Antártida no se anda: se patina hasta que algo te para. Briska tiene que recoger las sardinas y meterse en el iglú. Los pingüinos ayudan sin querer.</p>
+    <ul class="hi-cifras">
+        <li><b id="hi-total">@Model.Total</b><span>puntos</span></li>
+        <li><b id="hi-hechos">@f.N.Count/15</b><span>niveles</span></li>
+    </ul>
+    <p class="hi-liston">@(f.N.Count >= Prueba ? "Reto superado. A por todas las estrellas." : $"El reto: resolver {Prueba} niveles.")</p>
+    <ol class="hi-niveles" id="hi-niveles"></ol>
+    <h2>Cómo se juega</h2>
+    <ul class="hi-reglas">
+        <li><b>Desliza</b> el dedo: Briska patina en esa dirección <b>hasta chocar</b>. La nieve la frena.</li>
+        <li>Recoge todas las <b>sardinas</b> (basta pasar por encima) y el <b>iglú</b> se abre.</li>
+        <li>Si empujas a un <b>pingüino</b>, sale patinando él y tú te quedas.</li>
+        <li><b>Deshacer</b> es gratis. Cuantas menos jugadas, más estrellas.</li>
+    </ul>
+    <p class="hi-nota">En el ordenador: flechas, y Z para deshacer.</p>
+</div>
+
+<div class="hi-pantalla" id="hi-pantalla" hidden>
+    <div class="hi-hud">
+        <button type="button" class="hi-mini" id="hi-salir" aria-label="Salir">✕</button>
+        <div class="hi-num"><b id="hi-jugadas">0</b><span>jugadas</span></div>
+        <div class="hi-num"><b id="hi-par">0</b><span>para 3 ★</span></div>
+        <button type="button" class="hi-mini" id="hi-mudo" aria-label="Sonido">♪</button>
+    </div>
+    <p class="hi-cual" id="hi-cual"></p>
+    <div class="hi-marco" id="hi-marco">
+        <canvas id="hi-canvas"></canvas>
+        <div class="hi-cartel" id="hi-cartel" hidden></div>
+    </div>
+    <div class="hi-mandos">
+        <button type="button" id="hi-deshaz">↶ Deshacer</button>
+        <button type="button" id="hi-repite">↻ Repetir</button>
+    </div>
+</div>
+<script id="hi-datos" type="application/json">@Html.Raw(Model.Datos.Replace("</", "<\\/"))</script>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script src="/js/mundo/mimo.js" asp-append-version="true"></script>
+    <script src="/js/mundo/hielo-motor.js" asp-append-version="true"></script>
+    <script src="/js/mundo/hielo.js" asp-append-version="true"></script>
+}
