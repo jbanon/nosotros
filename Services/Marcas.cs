@@ -162,8 +162,13 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         Dia(f); await Escribir($"marcas:{u}", f);
     }
 
+    /// <summary>¿Es de un país de «Briska por el mundo» que aún no ha abierto? (su juego o una de sus Briskas)</summary>
+    static bool DePaisCerrado(string juego) => MundoBriska.Paises.Any(p => !p.YaAbierto &&
+        ((p == MundoBriska.Japon && juego == CruzaJapon.Juego) || (juego.StartsWith("briska:") && p.Briskas.Any(b => b.Id == juego[7..]))));
+
     public async Task Anunciar(int u, string juego, int valor)
     {
+        if (DePaisCerrado(juego)) return;   // quien entra antes de hora (el administrador) no da la noticia: es sorpresa
         var l = await Noticias();
         l.Insert(0, new Noticia(u, juego, valor, Reloj.Ahora.ToString("yyyy-MM-dd HH:mm")));
         await Escribir("marcas:noticias", l.Take(15).ToList());
