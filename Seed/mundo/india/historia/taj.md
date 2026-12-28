@@ -74,7 +74,7 @@ Y esa es la única cosa que rompe la simetría. La tumba de ella está en el cen
 
 —Una cosa más —dijo Moti—. No es siempre del mismo color. Al amanecer es rosa. A mediodía, blanco del todo. Al atardecer, dorado. Y con luna llena, azulado.
 
-—Como yo —dijo Briska—. Yo en Holi fui de cuatro colores.
+—Como yo —dijo Briska—. Yo en Holi fui de tres colores.
 
 —Tú sigues siendo de dos. Detrás de la oreja izquierda te queda verde.
 

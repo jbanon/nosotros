@@ -138,9 +138,9 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         [
             new("arcade", "खेल", "khel · juego", "La prueba de los reflejos", "Serpiente golosa: una cobra con hambre, un bazar lleno de dulces y ningún freno.", "/Mundo/India/Serpiente", "Reflejos", "yogui"),
             new("puzzles", "चित्र", "chitra · imagen", "La prueba de la paciencia", "Un palacio de mármol, otro con casi mil ventanas y un pozo con más escaleras que agua.", "/Mundo/India/Puzzles", "Paciencia", "holi"),
-            new("murdokus", "खोज", "khoj · búsqueda", "La prueba del olfato", "Faltan dulces de la boda. Y hay migas en más de un bigote.", "/Mundo/India/Murdokus", "Olfato", "kathakali") { Pronto = true },
-            new("cuentos", "कथा", "kathā · cuento", "La prueba del oído", "Cuentos de hace dos mil años, con animales que hablan y casi siempre tienen razón.", "/Mundo/India/Cuentos", "Oído", "bollywood") { Pronto = true },
-            new("historia", "याद", "yād · memoria", "La prueba de la memoria", "De dónde salió el cero y quién levantó el edificio más bonito del mundo. La maestra no regala nada.", "/Mundo/India/Historia", "Memoria", "criquet") { Pronto = true },
+            new("murdokus", "खोज", "khoj · búsqueda", "La prueba del olfato", "Faltan dulces de la boda. Y hay migas en más de un bigote.", "/Mundo/India/Murdokus", "Olfato", "kathakali"),
+            new("cuentos", "कथा", "kathā · cuento", "La prueba del oído", "Cuentos de hace dos mil años, con animales que hablan y casi siempre tienen razón.", "/Mundo/India/Cuentos", "Oído", "bollywood"),
+            new("historia", "याद", "yād · memoria", "La prueba de la memoria", "De dónde salió el cero y quién levantó el edificio más bonito del mundo. La maestra no regala nada.", "/Mundo/India/Historia", "Memoria", "criquet"),
         ],
         Extras =
         [
@@ -191,6 +191,12 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Historia(China, "tang", "Cuando los funcionarios eran poetas", "La China de los Tang, Li Bai y Du Fu"),
         Historia(China, "zhenghe", "Los barcos del tesoro", "El almirante Zheng He y una jirafa que pasó por otra cosa"),
         Historia(China, "ciudad", "La casa del maestro Shi", "La Ciudad Prohibida, de Yongle al último emperador"),
+
+        // India (textos de Atlas): dos cuentos y dos capítulos de la maestra Moti
+        Cuento(India, "mono", "El mono y el cocodrilo", "Un cuento de hace dos mil años, un río muy ancho y un corazón guardado en una rama"),
+        Cuento(India, "birbal", "Las ocurrencias de Birbal", "Un emperador, noventa y cinco mil cuervos y un arroz que no se hacía"),
+        Historia(India, "cero", "El número que no es nada", "De cómo la India le puso reglas al cero y medio mundo tardó en fiarse"),
+        Historia(India, "taj", "El edificio que se hizo para mirarlo", "Los mogoles, Shah Jahan y veinte años de mármol blanco"),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen
