@@ -113,8 +113,8 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Pruebas =
         [
             new("arcade", "遊", "asobu · jugar", "La prueba de los reflejos", "Cruza, Briska: calles, vías y ríos de carpas, salto a salto y sin pararse a oler.", "/Mundo/Japon/Cruza", "Reflejos", "karateka") { Pronto = true },
-            new("puzzles", "絵", "e · estampa", "La prueba de la paciencia", "La gran ola, el monte Fuji, un castillo blanco… pieza a pieza.", "/Mundo/Japon/Puzzles", "Paciencia", "maiko") { Pronto = true },
-            new("murdokus", "謎", "nazo · misterio", "La prueba del olfato", "Alguien ha podado el bonsái de más. Tenía ciento veinte años y ahora tiene flequillo.", "/Mundo/Japon/Murdokus", "Olfato", "kabuki") { Pronto = true },
+            new("puzzles", "絵", "e · estampa", "La prueba de la paciencia", "La gran ola, el monte Fuji, un castillo blanco… pieza a pieza.", "/Mundo/Japon/Puzzles", "Paciencia", "maiko"),
+            new("murdokus", "謎", "nazo · misterio", "La prueba del olfato", "Alguien ha podado el bonsái de más. Tenía ochenta años y ahora tiene flequillo.", "/Mundo/Japon/Murdokus", "Olfato", "kabuki"),
             new("cuentos", "話", "hanashi · cuento", "La prueba del oído", "Un niño que salió de un melocotón, una princesa de la luna y un pescador que llegó tarde.", "/Mundo/Japon/Cuentos", "Oído", "haiku") { Pronto = true },
             new("historia", "史", "shi · historia", "La prueba de la memoria", "Reinas, samuráis, un país cerrado con llave y unas estampas que dieron la vuelta al mundo.", "/Mundo/Japon/Historia", "Memoria", "samurai") { Pronto = true },
         ],
