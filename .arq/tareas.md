@@ -82,6 +82,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-28 (Sonnet): «Rally a lo loco» (Italia), primer paso: un circuito de prueba en Roma en `/Juegos/Rally`, solo admin hasta el 4-3, para que Javier pruebe el volante en el móvil. Falta: campeonato de 7 circuitos, taller, jefe, prueba de Italia y reto en vivo.
 - 2026-12-28 · Francia: dos murdokus de la colección «francia» («La barra sin punta», fácil, y «El cuadro que miraba de lado», difícil), de tres sospechosos, sin Colette entre ellos; solución única comprobada (`comprobar.py`) (Atlas).
 - 2026-12-28 · Francia: dos cuentos de Perrault («El gato con botas», «Pulgarcito», suavizados: el ogro acaba en una bota y el otro, descalzo y a sopa) y dos capítulos de historia («Los que pintaban a oscuras», Lascaux; «El invento de los seis puntos», Louis Braille, con el visto bueno de Arq), con cuatro imágenes de Commons acreditadas (Atlas).
 - 2026-12-28 · Francia: las fotos de los puzzles de la torre Eiffel y de Chambord, recortadas a proporciones que el tablero admite (960×1440 y 820×512), a petición de Fable (Atlas).

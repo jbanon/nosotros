@@ -198,6 +198,13 @@ else if (ResumenAnual.Puede(User) && Reloj.Hoy > ResumenAnual.PortadaHasta)
 }
 @* Briska por el mundo · China, arriba del todo (Javier, 2026-12-27) *@
 <partial name="_MundoTarjeta" />
+@if (Love.Pages.Juegos.RallyModel.Abierto(User))
+{
+<a class="jg-regalo" href="/Juegos/Rally">
+    <span class="jg-regalo-ico" aria-hidden="true">🏎️</span>
+    <span><b>Rally a lo loco</b><small>Cuatro cochecitos por Roma · circuito de pruebas, solo lo ves tú hasta el 4-3</small></span>
+</a>
+}
 @if (Love.Services.CangurosAustralia.Abierto(User))
 {
 <a class="jg-regalo" href="/Juegos/Canguros">

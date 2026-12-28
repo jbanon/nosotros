@@ -1,0 +1,52 @@
+@page
+@model Love.Pages.Juegos.RallyModel
+@{ ViewData["Title"] = "Rally a lo loco"; }
+@section Head {
+    <link rel="stylesheet" href="/css/mimo.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/rally.css" asp-append-version="true" />
+}
+<div class="ry" id="ry">
+    <header class="ry-cab">
+        <a class="ry-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div><p class="ry-ante">Italia · circuito de pruebas</p><h1>Rally a lo loco</h1></div>
+    </header>
+    <p>Cuatro cochecitos por las calles de Roma, tres vueltas y muy poca educación vial. El tuyo es el amarillo de Beppe.</p>
+    <fieldset class="ry-camara" id="ry-camara">
+        <legend>Cámara</legend>
+        <button type="button" data-c="gira">Gira con la calle</button>
+        <button type="button" data-c="fija">Fija, norte arriba</button>
+    </fieldset>
+    <button type="button" class="ry-boton" id="ry-jugar">¡A correr!</button>
+    <ul class="ry-reglas">
+        <li>Acelera solo. <b>Desliza el pulgar izquierdo</b> de lado para girar: cuanto más, más gira.</li>
+        <li><b>Croqueta</b>: al de delante. <b>Caca</b>: se queda en el suelo para el de detrás. <b>Pedo</b>: una nube que frena; se recarga sola.</li>
+        <li>Las monedas son dinero; las cajas, munición y arreglo. Si te revientan, tres segundos de taller y a seguir.</li>
+    </ul>
+</div>
+
+<div class="ry-pantalla" id="ry-pantalla" hidden>
+    <canvas id="ry-canvas"></canvas>
+    <div class="ry-hud">
+        <button type="button" class="ry-mini" id="ry-salir" aria-label="Salir">✕</button>
+        <div class="ry-num"><b id="ry-puesto">4º</b><span>puesto</span></div>
+        <div class="ry-num"><b id="ry-vuelta">1/3</b><span>vuelta</span></div>
+        <div class="ry-num"><b id="ry-dinero">0</b><span>euros</span></div>
+        <div class="ry-vida" aria-label="Chapa"><i id="ry-vida"></i><span>chapa</span></div>
+        <button type="button" class="ry-mini" id="ry-mudo" aria-label="Sonido">♪</button>
+    </div>
+    <div class="ry-dice" id="ry-dice" hidden></div>
+    <div class="ry-volante" id="ry-volante"><div class="ry-riel"><i id="ry-pomo"></i></div><span>◀ gira ▶</span></div>
+    <div class="ry-mandos">
+        <button type="button" class="ry-b pedo" data-m="pedo">💨<small id="ry-n-pedo"></small></button>
+        <button type="button" class="ry-b caca" data-m="caca">💩<small id="ry-n-caca"></small></button>
+        <button type="button" class="ry-b freno" data-m="freno">Freno</button>
+        <button type="button" class="ry-b croq" data-m="croqueta">🥟<small id="ry-n-croq"></small></button>
+    </div>
+    <div class="ry-cartel" id="ry-cartel" hidden></div>
+</div>
+<script type="application/json" id="ry-datos">@Html.Raw(Model.Datos)</script>
+@section Scripts {
+    <script src="/js/mundo/mimo.js" asp-append-version="true"></script>
+    <script src="/js/mundo/rally-motor.js" asp-append-version="true"></script>
+    <script src="/js/mundo/rally.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,32 @@
+/* «Rally a lo loco» (parada Italia): la portada y la pantalla de carrera. */
+.ry { max-width: 520px; margin: 0 auto; }
+.ry-cab { display: flex; gap: 12px; align-items: center; } .ry-cab h1 { margin: 0; } .ry-ante { margin: 0; font-weight: 800; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: #c8452c; }
+.ry-volver { font-size: 2rem; text-decoration: none; padding: 0 8px; }
+.ry-camara { border: 0; padding: 0; margin: 12px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .ry-camara legend { font-weight: 800; margin-bottom: 4px; }
+.ry-camara button { min-height: 52px; border-radius: 14px; border: 2px solid rgba(127, 127, 127, .35); background: transparent; color: inherit; font: 800 .9rem 'Nunito', system-ui, sans-serif; }
+.ry-camara button.puesta { border-color: #c8452c; background: rgba(200, 69, 44, .16); }
+.ry-boton { display: block; width: 100%; min-height: 54px; margin: 10px 0; border: 0; border-radius: 27px; background: #c8452c; color: #fff; font: 900 1.1rem 'Nunito', system-ui, sans-serif; cursor: pointer; }
+.ry-otro { display: block; margin: 4px auto; min-height: 40px; border: 0; background: none; color: #7a2a1a; text-decoration: underline; font: 800 .9rem 'Nunito', system-ui, sans-serif; cursor: pointer; }
+
+html.ry-jugando { overflow: hidden; }
+.ry-pantalla { position: fixed; inset: 0; z-index: 1000; background: #2b2a28; color: #fff; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; font-family: 'Nunito', system-ui, sans-serif; }
+.ry-pantalla[hidden], .ry-cartel[hidden], .ry-dice[hidden] { display: none; }
+.ry-pantalla canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ry-hud { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: max(6px, env(safe-area-inset-top)) 8px 6px; background: linear-gradient(rgba(0, 0, 0, .65), rgba(0, 0, 0, 0)); }
+.ry-mini { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .4); background: rgba(0, 0, 0, .35); color: #fff; font-weight: 900; } .ry-mini.callado { opacity: .4; }
+.ry-num { text-align: center; line-height: 1.05; } .ry-num b { font-size: 1.15rem; display: block; } .ry-num span, .ry-vida span { font-size: .6rem; text-transform: uppercase; opacity: .8; }
+.ry-vida { width: 56px; text-align: center; } .ry-vida i { display: block; height: 9px; border-radius: 5px; background: #5fd068; box-shadow: 0 0 0 2px rgba(255, 255, 255, .35); }
+.ry-dice { position: absolute; left: 10px; right: 10px; top: 64px; display: flex; align-items: center; gap: 8px; margin: 0 auto; max-width: 420px; padding: 6px 10px; border-radius: 14px; background: rgba(255, 247, 230, .95); color: #2a1a10; font-weight: 800; font-size: .84rem; pointer-events: none; }
+.ry-dice img { width: 40px; height: 40px; border-radius: 50%; flex: none; object-fit: cover; }
+.ry-volante { position: absolute; left: 0; bottom: 0; width: 52%; height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; padding-bottom: max(22px, env(safe-area-inset-bottom)); box-sizing: border-box; }
+.ry-riel { position: relative; width: 82%; max-width: 190px; height: 56px; border-radius: 28px; background: rgba(0, 0, 0, .38); border: 2px solid rgba(255, 255, 255, .35); }
+.ry-riel i { position: absolute; top: 4px; left: calc(50% - 24px); width: 48px; height: 48px; border-radius: 50%; background: #f2c230; border: 3px solid #fff; box-sizing: border-box; }
+.ry-volante span { font-size: .7rem; font-weight: 800; opacity: .75; }
+.ry-mandos { position: absolute; right: 6px; bottom: max(12px, env(safe-area-inset-bottom)); width: 45%; max-width: 190px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ry-b { height: 66px; border-radius: 18px; border: 2px solid rgba(255, 255, 255, .45); background: rgba(0, 0, 0, .42); color: #fff; font: 900 1.35rem 'Nunito', system-ui, sans-serif; line-height: 1; touch-action: none; }
+.ry-b small { display: block; font-size: .72rem; } .ry-b.freno { font-size: .9rem; } .ry-b.croq { background: rgba(200, 69, 44, .85); } .ry-b.pulsado { transform: scale(.94); filter: brightness(1.4); } .ry-b.vacio { opacity: .4; }
+.ry-cartel { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(92%, 340px); max-height: 94%; overflow-y: auto; box-sizing: border-box; touch-action: pan-y; padding: 16px; text-align: center; border-radius: 20px; background: #fdf3df; color: #2a1a10; box-shadow: 0 18px 40px rgba(0, 0, 0, .55); z-index: 5; }
+.ry-cartel h2 { margin: 2px 0 8px; } .ry-cartel ol { list-style: none; padding: 0; margin: 8px 0; text-align: left; }
+.ry-cartel li { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 10px; margin: 4px 0; background: rgba(122, 42, 26, .08); font-weight: 800; } .ry-cartel li.yo { background: #ffe08a; }
+.ry-cartel li img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; } .ry-cartel li span { flex: 1; }
+.ry-cartel .ry-boton { position: sticky; bottom: 0; }
