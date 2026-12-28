@@ -1,0 +1,64 @@
+@page
+@model Love.Pages.Juegos.CafeModel
+@{
+    ViewData["Title"] = "La ceremonia del café";
+    var f = Model.Ficha;
+    const int Prueba = Love.Services.CafeEtiopia.DiasPrueba;
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mimo.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/cafe.css" asp-append-version="true" />
+}
+<div class="cf" id="cf" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
+    <header class="cf-cab">
+        <a class="cf-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div><p class="cf-ante">Briska por el mundo</p><h1>La ceremonia del café</h1></div>
+    </header>
+    <p class="cf-entrada">En Etiopía el café no se toma: se celebra. Se tuesta delante de las visitas, se muele a mano y se sirve tres veces. Briska ayuda con las palomitas. Ayuda a que no sobren.</p>
+    <ul class="cf-cifras">
+        <li><b id="cf-total">@f.D.Values.Sum()</b><span>puntos</span></li>
+        <li><b id="cf-hechos">@f.D.Count/8</b><span>días</span></li>
+    </ul>
+    <p class="cf-liston">@(f.D.Count >= Prueba ? "Reto superado. A por todas las bendiciones." : $"El reto: superar {Prueba} días.")</p>
+    <ol class="cf-niveles" id="cf-niveles"></ol>
+    <h2>Cómo se juega</h2>
+    <ul class="cf-reglas">
+        <li>Toca la <b>sartén</b> para tostar y vuelve a tocarla cuando el grano esté <b>dorado</b>. Si humea, a la basura.</li>
+        <li><b>Muele</b> a golpes en el mortero y tócalo una vez más para pasarlo a la <b>jebena</b>.</li>
+        <li>Cuando hierva, <b>toca a quien espera</b>. Si la dejas, rebosa.</li>
+        <li>Del mismo café salen tres rondas: <b>abol</b>, <b>tona</b> y <b>bereka</b> (echa agua tocando la jebena). Quien toma las tres da la bendición: +40.</li>
+        <li>Quien pida <b>palomitas</b>, antes que el café. Y si Briska se acerca al cuenco, tócala.</li>
+    </ul>
+</div>
+
+<div class="cf-pantalla" id="cf-pantalla" hidden>
+    <div class="cf-hud">
+        <button type="button" class="cf-mini" id="cf-salir" aria-label="Salir">✕</button>
+        <div class="cf-num"><b id="cf-puntos">0</b><span id="cf-meta">meta</span></div>
+        <div class="cf-num"><b id="cf-quedan">0</b><span>por atender</span></div>
+        <button type="button" class="cf-mini" id="cf-pausa" aria-label="Pausa">❚❚</button>
+        <button type="button" class="cf-mini" id="cf-mudo" aria-label="Sonido">♪</button>
+    </div>
+    <p class="cf-cual" id="cf-cual"></p>
+    <div class="cf-marco" id="cf-marco">
+        <div class="cf-sala" id="cf-sala">
+            <div class="cf-invitados" id="cf-invitados"></div>
+            <p class="cf-dice" id="cf-dice" aria-live="polite"></p>
+            <div class="cf-puestos">
+        <button type="button" class="cf-puesto" data-id="sarten"><span class="cf-dibujo" data-d="sarten"></span><b>Sartén</b><small data-t="sarten"></small><i class="cf-barra"><u></u></i></button>
+        <button type="button" class="cf-puesto" data-id="mortero"><span class="cf-dibujo" data-d="mortero"></span><b>Mortero</b><small data-t="mortero"></small><i class="cf-barra"><u></u></i></button>
+        <button type="button" class="cf-puesto" data-id="jebena"><span class="cf-dibujo" data-d="jebena"></span><b>Jebena</b><small data-t="jebena"></small><i class="cf-barra"><u></u></i></button>
+        <button type="button" class="cf-puesto" data-id="palomitas"><span class="cf-dibujo" data-d="palomitas"></span><b>Palomitas</b><small data-t="palomitas"></small><i class="cf-barra"><u></u></i></button>
+            </div>
+            <button type="button" class="cf-briska" data-id="briska" id="cf-briska" hidden></button>
+        </div>
+        <div class="cf-cartel" id="cf-cartel" hidden></div>
+    </div>
+</div>
+<script id="cf-datos" type="application/json">@Html.Raw(Model.Datos.Replace("</", "<\\/"))</script>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script src="/js/mundo/mimo.js" asp-append-version="true"></script>
+    <script src="/js/mundo/cafe-motor.js" asp-append-version="true"></script>
+    <script src="/js/mundo/cafe.js" asp-append-version="true"></script>
+}

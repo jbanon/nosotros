@@ -90,6 +90,7 @@ builder.Services.AddScoped<SafariSudafrica>();
 builder.Services.AddScoped<CarreraKenia>();
 builder.Services.AddScoped<CachorrosLondres>();
 builder.Services.AddScoped<SambaBrasil>();
+builder.Services.AddScoped<CafeEtiopia>();
 builder.Services.AddScoped<PiramideEgipto>();
 builder.Services.AddScoped<SerpienteIndia>();
 builder.Services.AddScoped<Cuescos>();
