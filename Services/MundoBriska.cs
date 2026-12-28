@@ -449,6 +449,11 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Cuento(ReinoUnido, "habichuelas", "Jack y las habichuelas mágicas", "Una vaca por cinco habichuelas, una mata hasta las nubes y un ogro que rima mal"),
         Historia(ReinoUnido, "anning", "La niña que encontró un monstruo", "Mary Anning, un acantilado que se cae a trozos y un pez lagarto de cinco metros"),
         Historia(ReinoUnido, "guias", "Los primeros perros guía", "Un médico, un artículo, una carta, una calle de Nueva York y cuatro perras en un garaje"),
+        // Francia (textos de Atlas): Colette cuenta desde el banco del fondo del café, con sus siete montones de cartas
+        Cuento(Francia, "gato", "El gato con botas", "Un molino, un burro y un gato; un marqués que no existe y un ogro que cabe en una bota"),
+        Cuento(Francia, "pulgarcito", "Pulgarcito", "Piedrecitas blancas, unas migas mal pensadas y las botas de siete leguas (no sale ninguna pulga)"),
+        Historia(Francia, "lascaux", "Los que pintaban a oscuras", "Cuatro chicos, un perro que se llamaba Robot y seiscientos animales de hace diecisiete mil años"),
+        Historia(Francia, "braille", "El invento de los seis puntos", "Louis Braille, un taller, un capitán con doce puntos y un chico de quince años que lo arregló"),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen

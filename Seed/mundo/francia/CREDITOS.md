@@ -33,6 +33,19 @@ sin más cambios; en la app se trocean como puzzle. La atribución se enseña al
 `eiffel.webp` y `chambord.webp` están recortadas (la torre, por arriba y por abajo; el castillo, por los lados) para que
 las piezas del puzzle se puedan coger en un móvil. Es el único cambio hecho a las fotos.
 
+## Historia (`francia/historia/*.md`, imágenes en `img/mundo/francia/historia/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `toros.webp` | Sala de los Toros en Lascaux II, la copia visitable de la cueva (2008) | <https://commons.wikimedia.org/wiki/File:Lascaux_II.jpg> | Jack Versloot | CC BY 2.0 |
+| `lampara.webp` | Lámpara de grasa de Lascaux, arenisca (Museo Nacional de Prehistoria, Les Eyzies) | <https://commons.wikimedia.org/wiki/File:Lampe_a_graisse_-_Lascaux.jpg> | Sémhur | CC BY-SA 4.0 |
+| `alfabeto.webp` | Alfabeto braille, grabado al aguafuerte (2005) | <https://commons.wikimedia.org/wiki/File:Braille-gravure.png> | Matthieu Sicot | CC BY-SA 4.0 |
+| `pauta.webp` | Pauta de escritura de Louis Braille (2024) | <https://commons.wikimedia.org/wiki/File:Louis_Braille%27s_slate.jpg> | Esymington | CC BY 4.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-28, reducidas a 1000 px de ancho como máximo y pasadas a WebP, sin más cambios.
+Los cuentos (`francia/cuentos/*.md`) no llevan imágenes: son versiones propias de «Le Maître chat ou le Chat botté» y
+«Le Petit Poucet», de Charles Perrault (1697; dominio público).
+
 ## La música del café (`francia/musica.json`, sonido en `francia/musica/*.m4a`)
 
 | Fichero | Pieza | Origen | Autor de la obra | Intérprete | Licencia de la grabación |

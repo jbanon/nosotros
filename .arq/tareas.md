@@ -82,6 +82,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-28 · Francia: dos cuentos de Perrault («El gato con botas», «Pulgarcito», suavizados: el ogro acaba en una bota y el otro, descalzo y a sopa) y dos capítulos de historia («Los que pintaban a oscuras», Lascaux; «El invento de los seis puntos», Louis Braille, con el visto bueno de Arq), con cuatro imágenes de Commons acreditadas (Atlas).
 - 2026-12-28 · Francia: las fotos de los puzzles de la torre Eiffel y de Chambord, recortadas a proporciones que el tablero admite (960×1440 y 820×512), a petición de Fable (Atlas).
 - 2026-12-28 · Francia: paseo de 9 láminas (de Étretat a la Camarga) y 3 puzzles (torre Eiffel, Chambord, lavanda), con 12 imágenes de Commons acreditadas en `Seed/mundo/francia/CREDITOS.md` (Atlas).
 - 2026-12-28 · Reino Unido: dos murdokus de la colección «reinounido» («El bollo de las cinco y dos», fácil, y «La maleta que sonaba», difícil), de tres sospechosos, sin Gwen entre ellos; solución única comprobada (`comprobar.py`) (Atlas).
