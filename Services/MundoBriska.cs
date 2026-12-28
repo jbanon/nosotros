@@ -45,8 +45,8 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         public bool Abierto(System.Security.Claims.ClaimsPrincipal u) => YaAbierto || u.EsAdmin();
         // Solo en desarrollo: MUNDO_ABIERTO=1 abre lo que aún no ha llegado, para probarlo sin ser administrador
         static readonly bool AbiertoEnPruebas = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development" && Environment.GetEnvironmentVariable("MUNDO_ABIERTO") == "1";
-        /// <summary>«del maestro Shi».</summary>
-        public string DelMaestro => "d" + char.ToLowerInvariant(Maestro[0]) + Maestro[1..];
+        /// <summary>«del maestro Shi», «de la maestra Moti».</summary>
+        public string DelMaestro => Maestro.StartsWith("El ") ? "del " + Maestro[3..] : "de " + char.ToLowerInvariant(Maestro[0]) + Maestro[1..];
         /// <summary>Dónde cae en el mapa.</summary>
         public required double Lon { get; init; }
         public required double Lat { get; init; }

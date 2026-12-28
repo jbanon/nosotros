@@ -96,7 +96,7 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("yogui", "Briska Yogui", "Hace la postura del perro boca abajo mejor que nadie. Lleva toda la vida ensayándola.", Como: "Se gana pasando 5 pantallas de una sentada en «Serpiente golosa» (India)"),
         new("chai", "Briska del Chai", "Sirve el té desde muy alto, como en los puestos de la calle. Acierta en el vaso una de cada tres.", Como: "Se gana reuniendo 150 dulces en «Serpiente golosa» (India)"),
         new("holi", "Briska de Holi", "Salió a la fiesta de los colores de negro y volvió de todos los demás. Dice que el rosa le favorece.", Como: "Se gana montando los puzzles de la prueba de la paciencia de India"),
-        new("kathakali", "Briska Kathakali", "Cara verde, falda enorme y dos horas de maquillaje para contar un cuento sin decir ni guau.", Como: "Se gana resolviendo los casos de la prueba del olfato de India"),
+        new("kathakali", "Briska Kathakali", "Corona enorme, falda enorme y dos horas de maquillaje para contar un cuento entero sin decir ni guau.", Como: "Se gana resolviendo los casos de la prueba del olfato de India"),
         new("bollywood", "Briska de Bollywood", "En su película hay seis canciones, tres bodas y un baile con cuarenta figurantes. Todos son ella.", Como: "Se gana escuchando los cuentos de la maestra Moti"),
         new("criquet", "Briska de Críquet", "Batea, corre y lanza. Lo que no hace es devolver la pelota: la pelota es suya.", Como: "Se gana leyendo la historia de India"),
         new("maharani", "Briska Maharaní", "Collar de perlas, un rubí del tamaño de una croqueta y un trono con cojín. Ha mandado abanicar el cuenco.", Como: "Se gana con el sello de India en el pasaporte"),
