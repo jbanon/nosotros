@@ -1,0 +1,59 @@
+@page
+@model Love.Pages.Juegos.CangurosModel
+@{
+    ViewData["Title"] = "La batalla de los canguros";
+    var f = Model.Ficha;
+    const int Prueba = Love.Services.CangurosAustralia.BatallasPrueba;
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mimo.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/canguros.css" asp-append-version="true" />
+}
+<div class="cg" id="cg" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
+    <header class="cg-cab">
+        <a class="cg-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div><p class="cg-ante">Briska por el mundo</p><h1>La batalla de los canguros</h1></div>
+    </header>
+    <p class="cg-entrada">En el desierto rojo, unos canguros han declarado la guerra de globos de agua. Briska no la empezó. Bueno. Briska mojó primero, pero fue sin querer.</p>
+    <ul class="cg-cifras">
+        <li><b id="cg-total">@f.B.Values.Sum()</b><span>puntos</span></li>
+        <li><b id="cg-hechos">@f.B.Count/8</b><span>batallas</span></li>
+    </ul>
+    <p class="cg-liston">@(f.B.Count >= Prueba ? "Reto superado. A por toda la manada." : $"El reto: ganar {Prueba} batallas.")</p>
+    <ol class="cg-niveles" id="cg-niveles"></ol>
+    <h2>Cómo se juega</h2>
+    <ul class="cg-reglas">
+        <li><b>Arrastra hacia atrás</b>, como un tirachinas, y suelta. Cuanto más estires, más lejos.</li>
+        <li>Mira la <b>flecha del viento</b>: cambia en cada turno.</li>
+        <li>Se turnan: tú y un canguro. Gana quien deje al otro <b>empapado</b>. El agua se come la arena.</li>
+        <li><b>Globo</b> sin límite, <b>sandía</b> (grande, dos) y <b>bumerán</b> (va, frena y vuelve: tres).</li>
+    </ul>
+</div>
+
+<div class="cg-pantalla" id="cg-pantalla" hidden>
+    <div class="cg-hud">
+        <button type="button" class="cg-mini" id="cg-salir" aria-label="Salir">✕</button>
+        <div class="cg-num"><b id="cg-seco">100%</b><span>seca</span></div>
+        <div class="cg-num"><b id="cg-viento">0</b><span>viento</span></div>
+        <div class="cg-num"><b id="cg-tiros">0</b><span>tiros</span></div>
+        <button type="button" class="cg-mini" id="cg-mudo" aria-label="Sonido">♪</button>
+    </div>
+    <p class="cg-cual" id="cg-cual"></p>
+    <div class="cg-marco" id="cg-marco">
+        <canvas id="cg-canvas"></canvas>
+        <div class="cg-cartel" id="cg-cartel" hidden></div>
+    </div>
+    <p class="cg-dice" id="cg-dice" aria-live="polite"></p>
+    <div class="cg-armas" id="cg-armas">
+        <button type="button" data-a="globo">Globo <b></b></button>
+        <button type="button" data-a="sandia">Sandía <b></b></button>
+        <button type="button" data-a="boomerang">Bumerán <b></b></button>
+    </div>
+</div>
+<script id="cg-datos" type="application/json">@Html.Raw(Model.Datos.Replace("</", "<\\/"))</script>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script src="/js/mundo/mimo.js" asp-append-version="true"></script>
+    <script src="/js/mundo/canguros-motor.js" asp-append-version="true"></script>
+    <script src="/js/mundo/canguros.js" asp-append-version="true"></script>
+}

@@ -195,6 +195,13 @@ else if (ResumenAnual.Puede(User) && Reloj.Hoy > ResumenAnual.PortadaHasta)
 }
 @* Briska por el mundo · China, arriba del todo (Javier, 2026-12-27) *@
 <partial name="_MundoTarjeta" />
+@if (Love.Services.CangurosAustralia.Abierto(User))
+{
+<a class="jg-regalo" href="/Juegos/Canguros">
+    <span class="jg-regalo-ico" aria-hidden="true">🦘</span>
+    <span><b>La batalla de los canguros</b><small>Guerra de globos de agua por turnos en el desierto@(Love.Services.CangurosAustralia.YaAbierto ? "" : " · solo lo ves tú hasta el 6-5")</small></span>
+</a>
+}
 @if (Love.Services.PinballCarretera.Abierto(User))
 {
 <a class="jg-regalo" href="/Juegos/Pinball">
