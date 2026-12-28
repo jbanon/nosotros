@@ -191,7 +191,7 @@
     d.grupo.forEach(e => e.classList.remove('vuela'));
     if (ev.type === 'pointercancel') return pinta();
     if (!d.arrastra) {
-      const m = M.destino(st, d.de, d.n);
+      const m = d.de[0] !== 'b' && M.destino(st, d.de, d.n);   // de una base solo se baja arrastrando: un toque sin querer no la deshace
       if (!m || !juega(m)) meneo(d.grupo[0]);
       return;
     }
@@ -281,7 +281,7 @@
     const r = await manda(res);
     setTimeout(() => {
       if (velo.hidden || !acabada) return;
-      muestra(cab + `<p class="so-nota">${!r ? 'No se ha podido apuntar. Se apuntará la próxima vez que abras el solitario.' : r.record ? '<b>¡Récord tuyo!</b>' : 'Tu mejor tiempo: ' + mmss(r.mejor) + '.'}</p>` + botones);
+      muestra(cab + `<p class="so-nota">${r?.rechazada ? 'Esta no cuenta para los récords: no le han salido las cuentas al café.' : !r ? 'No se ha podido apuntar. Se apuntará la próxima vez que abras el solitario.' : r.record ? '<b>¡Récord tuyo!</b>' : 'Tu mejor tiempo: ' + mmss(r.mejor) + '.'}</p>` + botones);
       if (r?.dado) setTimeout(() => window.dadoBriska?.(r.dado), 1200);
     }, 950);
   }
@@ -290,7 +290,7 @@
     try {
       const x = await fetch('/Juegos/Solitario?handler=Ganada', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token() }, body: JSON.stringify(res) });
       if (x.ok) { guarda('so-pendiente' + yo, null); return await x.json(); }
-      if (x.status < 500) { guarda('so-pendiente' + yo, null); return null; }
+      if (x.status < 500) { guarda('so-pendiente' + yo, null); return { rechazada: true }; }
     } catch { /* sin red */ }
     guarda('so-pendiente' + yo, res); return null;
   }
@@ -323,5 +323,5 @@
     menu();
   }
   const pendiente = lee('so-pendiente' + yo);
-  if (pendiente) manda(pendiente).then(r => { if (r) di('La partida que ganaste sin conexión ya está apuntada.', 4000); });
+  if (pendiente) manda(pendiente).then(r => { if (r && !r.rechazada) di('La partida que ganaste sin conexión ya está apuntada.', 4000); });
 })();
