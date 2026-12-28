@@ -214,13 +214,14 @@
     muestra(cab + '<p>Apuntando…</p>' + botones); K.cuenta(cartel.querySelector('[data-cuenta]'), n);
     const r = await envia(3);
     if (st !== partida || fase !== 'final') return;
-    if (!r || r.rechazada) return muestra(cab + `<p>${r ? 'Esta bajada no cuenta: a Joulupukki no le salen las cuentas.' : 'Sin conexión: se apuntará la próxima vez que abras el trineo.'}</p>` + botones);
+    if (!r || r.rechazada) return muestra(cab + `<p>${r ? 'Esta bajada no cuenta: a la maestra no le salen las cuentas.' : 'Sin conexión: se apuntará la próxima vez que abras el trineo.'}</p>` + botones);
     const lineas = [r.record ? '<b>¡Récord tuyo!</b>' : r.mejor ? `Tu récord: ${r.mejor} puntos.` : ''];
     if (n >= PRUEBA && mejor < PRUEBA) lineas.push('Reto del trineo, <b>superado</b>.'); else if (Math.max(mejor, n) < PRUEBA) lineas.push(`El reto son ${PRUEBA} metros.`);
     const fiesta = r.record || (n >= PRUEBA && mejor < PRUEBA);
     mejor = Math.max(mejor, n);
-    muestra(cab + `<p>${lineas.join(' ')}</p>` + botones);
-    if (fiesta) { K.confeti(marco, 50); SON.reto(); }
+    const premios = (r.briskas || []).map(b => `<p class="tn-premio">${b.img ? `<img src="${b.img}" alt="" width="96" height="108">` : ''}<b>¡${b.nombre}!</b><br>${b.frase}</p>`).join('');
+    muestra(cab + premios + `<p>${lineas.join(' ')}</p>` + botones);
+    if (fiesta || premios) { K.confeti(marco, 50); SON.reto(); }
     if (r.dado) setTimeout(() => window.dadoBriska?.(r.dado), 1200);
   }
   cartel.addEventListener('click', e => {

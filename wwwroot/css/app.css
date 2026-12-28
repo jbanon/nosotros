@@ -2941,6 +2941,7 @@ button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0
 @font-face { font-family: 'Pincel'; src: url('/fonts/mashanzheng-mundo.woff2') format('woff2'); font-display: swap; }
 /* Kanji de pincel para Japón (Yuji Syuku, OFL, recortada; ver Seed/mundo/CREDITOS.md) */
 @font-face { font-family: 'PincelJa'; src: url('/fonts/yujisyuku-mundo.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'PincelFi'; src: url('/fonts/josefin-mundo.woff2') format('woff2'); font-weight: 700; font-display: swap; }   /* Laponia: Josefin Sans 700 recortada */
 @font-face { font-family: 'PincelRu'; src: url('/fonts/ruslan-mundo.woff2') format('woff2'); font-display: swap; }   /* Rusia: Ruslan Display recortada */
 @font-face { font-family: 'PincelAr'; src: url('/fonts/arefruqaa-mundo.woff2') format('woff2'); font-display: swap; }   /* Arabia: Aref Ruqaa recortada */
 @font-face { font-family: 'PincelHi'; src: url('/fonts/yatraone-mundo.woff2') format('woff2'); font-display: swap; }   /* India: Yatra One recortada */
@@ -2977,6 +2978,10 @@ button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0
 .mu-tarjeta-egipto .mu-tarjeta-cupula { align-self: center; width: 44px; height: 34px; margin: 0; animation: none; }
 .mu-tarjeta-egipto .mu-tarjeta-hanzi { writing-mode: horizontal-tb; direction: rtl; font-family: 'PincelAr', serif; font-size: 1.25rem; line-height: 1; color: #fff4dc; white-space: nowrap; }
 .mu-tarjeta-egipto .mu-tarjeta-txt small, .mu-tarjeta-egipto .mu-tarjeta-ir { color: #ffe2a0; }
+.mu-tarjeta-laponia { background: radial-gradient(120% 140% at 100% 0%, #2fae84 0%, #1c3f7a 46%, #101c40 100%); box-shadow: 0 10px 24px rgba(16, 28, 64, .32), inset 0 0 0 1.5px #e0b354, inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-tarjeta-laponia .mu-tarjeta-cupula { align-self: center; width: 40px; height: 34px; margin: 0; animation: none; }
+.mu-tarjeta-laponia .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelFi', sans-serif; font-weight: 700; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; line-height: 1; color: #fff; white-space: nowrap; }
+.mu-tarjeta-laponia .mu-tarjeta-txt small, .mu-tarjeta-laponia .mu-tarjeta-ir { color: #b8f0d6; }
 .mu-tarjeta-rusia { background: radial-gradient(130% 150% at 0% 0%, #d2443a 0%, #a8241c 48%, #1f2a55 100%); box-shadow: 0 10px 24px rgba(80, 20, 20, .3), inset 0 0 0 1.5px #e3b04a, inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-tarjeta-rusia .mu-tarjeta-cupula { align-self: center; width: 30px; height: 40px; margin: 0; animation: none; }
 .mu-tarjeta-rusia .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelRu', serif; font-size: .7rem; line-height: 1; color: #fff4dc; white-space: nowrap; }

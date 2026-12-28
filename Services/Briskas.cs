@@ -135,7 +135,18 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("matrioshka", "Briska Matrioshka", "Dentro de esta Briska hay otra Briska, y dentro otra, y dentro otra. La más pequeña es la que ladra más fuerte.", Como: "Se gana con el sello de Rusia en el pasaporte"),
     ];
 
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia };
+    /// <summary>Las de «Briska por el mundo · Laponia»: cada una se gana con una prueba de la maestra Aila.</summary>
+    public static readonly Briska[] Laponia =
+    [
+        new("musher", "Briska Musher", "Gorro con pompón, gafas de ventisca y las riendas en la boca. Dirige el trineo. El trineo no lo sabe.", Como: "Se gana bajando 1.000 metros en una bajada de «El trineo de Briska», o 3.000 entre todas (Laponia)"),
+        new("aurora", "Briska Aurora", "Capa verde que cambia sola y estrellas en las orejas. Se enciende de noche, sin avisar. De día no hay quien la encuentre.", Como: "Se gana montando los puzzles de la prueba de la paciencia de Laponia"),
+        new("pastora", "Briska Pastora", "Cencerro al cuello y cayado en la pata. Le han encargado doscientos renos. Lleva contados tres, y uno era un arbusto.", Como: "Se gana resolviendo los casos de la prueba del olfato de Laponia"),
+        new("sauna", "Briska de Sauna", "Toalla en la cabeza, cubo de madera y un ramo de abedul. Aguanta ochenta grados. Lo del agujero en el hielo lo está pensando.", Como: "Se gana escuchando los cuentos de la maestra Aila"),
+        new("exploradora", "Briska Exploradora", "Capucha de pelo, raquetas de nieve y una brújula que marca la nevera. Ha llegado al norte. Pregunta qué hay de cena en el norte.", Como: "Se gana leyendo la historia de Laponia"),
+        new("rena", "Briska Rena", "Cuernos puestos y cascabeles. Le han explicado que en invierno solo los llevan ellas. Dice que ya lo sabía, que por eso.", Como: "Se gana con el sello de Laponia en el pasaporte"),
+    ];
+
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia };
     /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
     public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";

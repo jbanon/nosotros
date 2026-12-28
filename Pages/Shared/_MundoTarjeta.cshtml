@@ -1,5 +1,5 @@
 @* Tarjeta de «Briska por el mundo», permanente en la portada de todos (Javier, 2026-12-27): Para ti, la de los niños y Juegos.
-   Anuncia la última parada abierta: China; desde el 31-12 a las 16:00, Japón; desde el 7-1, India; desde el 14-1, Arabia; desde el 21-1, Egipto; desde el 28-1, Rusia (antes no dice nada: es sorpresa,
+   Anuncia la última parada abierta: China; desde el 31-12 a las 16:00, Japón; desde el 7-1, India; desde el 14-1, Arabia; desde el 21-1, Egipto; desde el 28-1, Rusia; desde el 4-2, Laponia (antes no dice nada: es sorpresa,
    también para el administrador). Lleva el aviso «nuevo» mientras no se haya entrado nunca o no se haya leído la llegada a Japón. Estilos en app.css. *@
 @inject Love.Services.MundoBriska MundoB
 @{
@@ -8,15 +8,31 @@
     var arabia = Love.Services.MundoBriska.Arabia.YaAbierto;
     var egipto = Love.Services.MundoBriska.Egipto.YaAbierto;
     var rusia = Love.Services.MundoBriska.Rusia.YaAbierto;
+    var laponia = Love.Services.MundoBriska.Laponia.YaAbierto;
     var nuevoMundo = false;
     if (int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var uidMundo))
     {
         var hechoMundo = await MundoB.Hecho(uidMundo);
         nuevoMundo = !hechoMundo.Contains(Love.Services.MundoBriska.Visto)
-            || (rusia ? !hechoMundo.Contains(Love.Services.MundoBriska.Rusia.Llegada) : egipto ? !hechoMundo.Contains(Love.Services.MundoBriska.Egipto.Llegada) : arabia ? !hechoMundo.Contains(Love.Services.MundoBriska.Arabia.Llegada) : india ? !hechoMundo.Contains(Love.Services.MundoBriska.India.Llegada) : japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
+            || (laponia ? !hechoMundo.Contains(Love.Services.MundoBriska.Laponia.Llegada) : rusia ? !hechoMundo.Contains(Love.Services.MundoBriska.Rusia.Llegada) : egipto ? !hechoMundo.Contains(Love.Services.MundoBriska.Egipto.Llegada) : arabia ? !hechoMundo.Contains(Love.Services.MundoBriska.Arabia.Llegada) : india ? !hechoMundo.Contains(Love.Services.MundoBriska.India.Llegada) : japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
     }
 }
-@if (rusia)
+@if (laponia)
+{
+<a class="mu-tarjeta mu-tarjeta-laponia" href="/Mundo">
+    <span class="mu-tarjeta-arte" aria-hidden="true">
+    <svg class="mu-tarjeta-farol mu-tarjeta-cupula" viewBox="0 0 48 40" aria-hidden="true"><g fill="none" stroke="#fff4dc" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16C15 11 11 8 5 6M14 10.500c-.500-4 .500-7 2.500-9.500M9.500 8C6.500 8 4 9.500 2 12M30 16c3-5 7-8 13-10M34 10.500c.500-4-.500-7-2.500-9.500M38.500 8c3 0 5.500 1.500 7.500 4" /></g><path d="M24 14c6 0 10 4.500 10 10 0 4-1.500 6-2.500 9-1 3.500-4 5.500-7.500 5.500s-6.500-2-7.500-5.500c-1-3-2.500-5-2.500-9 0-5.500 4-10 10-10z" fill="#fff4dc" /><path d="M14.500 20c-4-1.500-7-.500-9 2 2.500 2.500 5.500 3 9 1.500zM33.500 20c4-1.500 7-.500 9 2-2.500 2.500-5.500 3-9 1.500z" fill="#fff4dc" /><path d="M20.500 30c1-1.500 6-1.500 7 0 0 2-1.500 3-3.500 3s-3.500-1-3.500-3z" fill="#14244c" /><path d="M19.500 23h.1M28.500 23h.1" stroke="#14244c" stroke-width="2.200" stroke-linecap="round" /></svg>
+    <span class="mu-tarjeta-hanzi" lang="fi" aria-hidden="true">Lappi</span>
+    </span>
+    <span class="mu-tarjeta-txt">
+        <small>Briska por el mundo@(nuevoMundo ? " · ¡nuevo!" : "")</small>
+        <b>Séptima parada: Laponia</b>
+        <span>@(nuevoMundo ? "Una caja de juguetes viaja al norte. Dentro va un oso que toca el tambor. Y algo más." : "La maestra Aila, una rena con cuernos de invierno; cinco pruebas y un cielo que se enciende solo.")</span>
+    </span>
+    <span class="mu-tarjeta-ir" aria-hidden="true">›</span>
+</a>
+}
+else if (rusia)
 {
 <a class="mu-tarjeta mu-tarjeta-rusia" href="/Mundo">
     <span class="mu-tarjeta-arte" aria-hidden="true">

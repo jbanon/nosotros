@@ -824,3 +824,48 @@ html:has(.mu-rusia) body {
 .mu-parada-rusia { background: radial-gradient(130% 150% at 0% 0%, #d2443a 0%, #a8241c 48%, #1f2a55 100%); box-shadow: 0 10px 24px rgba(80, 20, 20, .3), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-arte .mu-matrioshka { position: absolute; left: 50%; top: 0; width: 30px; height: 40px; translate: -50% 0; }
 .mu-parada-arte [lang="ru"].mu-hanzi { font-size: .82rem; line-height: 1.05; margin: 44px 0 0; text-align: center; writing-mode: horizontal-tb; }
+
+/* ================= Laponia (séptima parada) =================
+   .mu-laponia cambia la paleta: azul de la hora azul, verde de aurora y rojo de arándano sobre nieve.
+   Los sellos van en finés (Josefin Sans recortada, 'PincelFi'), en horizontal. */
+html:has(.mu-laponia) {
+  --mu-papel: #f3f6fb; --mu-papel-2: #e4ebf5; --mu-tarjeta: #ffffff; --mu-tinta: #17233a; --mu-suave: #556481; --mu-linea: #d2dcec;
+  --mu-rojo: #a8243a; --mu-rojo-osc: #7e1529; --mu-sobre-rojo: #fff5f6;
+  --mu-oro: #c9962a; --mu-oro-texto: #80590a; --mu-jade: #12805c; --mu-jade-texto: #0e6649; --mu-azul: #2b4f9e;
+  --mu-madera: #3c2a22; --mu-sombra: 0 10px 26px rgba(26, 46, 92, .13);
+  --mu-cielo-1: #27407c; --mu-cielo-2: #f0c9d2; --mu-niebla: #c9d6ea; --mu-monte: #5f76a8; --mu-sol: #f6d58a;
+  --mu-nieve: #ffffff; --mu-abeto: #1f4a44; --mu-aurora: #46e0a0; --mu-aurora-2: #a070f0; --mu-luz: #f9c860;
+}
+@media (prefers-color-scheme: dark) {
+  html:has(.mu-laponia) {
+    --mu-papel: #0d1320; --mu-papel-2: #141b2c; --mu-tarjeta: #1d2639; --mu-tinta: #eaf0fa; --mu-suave: #a6b3cc; --mu-linea: #33405c;
+    --mu-rojo: #e0607a; --mu-rojo-osc: #a83350; --mu-sobre-rojo: #1c0a10;
+    --mu-oro: #e0b354; --mu-oro-texto: #ecc874; --mu-jade: #45c090; --mu-jade-texto: #86dcb8; --mu-azul: #9db6f2;
+    --mu-madera: #241a16; --mu-sombra: 0 10px 26px rgba(0, 0, 0, .5);
+    --mu-cielo-1: #070c1e; --mu-cielo-2: #233462; --mu-niebla: #4a5a7c; --mu-monte: #1b2848; --mu-sol: #f0d9a0;
+    --mu-nieve: #d6e0f0; --mu-abeto: #0e2a28; --mu-aurora: #5cf0b0; --mu-aurora-2: #b488ff; --mu-luz: #f9c860;
+  }
+}
+html:has(.mu-laponia) body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%232b4f9e' fill-opacity='.1'%3E%3Cpath d='M14 6l1.600 4.400L20 12l-4.400 1.600L14 18l-1.600-4.400L8 12l4.400-1.600zM46 38l1.300 3.700L51 43l-3.700 1.300L46 48l-1.300-3.700L41 43l3.700-1.300z'/%3E%3Ccircle cx='50' cy='12' r='1.200'/%3E%3Ccircle cx='16' cy='48' r='1.200'/%3E%3C/g%3E%3C/svg%3E");
+}
+[lang="fi"].mu-hanzi, [lang="fi"].mu-sello, [lang="fi"].mu-sellazo, .mu-sellos span[lang="fi"] { font-family: 'PincelFi', 'Nunito', system-ui, sans-serif !important; font-weight: 700; writing-mode: horizontal-tb; letter-spacing: .02em; text-transform: uppercase; }
+.mu-sello[lang="fi"] { font-size: .66rem; letter-spacing: 0; padding-top: .18em; }
+.mu-sello.peq[lang="fi"] { font-size: .5rem; } .mu-sello.grande[lang="fi"] { font-size: 1.15rem; }
+.mu-sellazo[lang="fi"] { font-size: 1.15rem; white-space: nowrap; }
+.mu-sellos span[lang="fi"] { font-size: .9rem !important; }
+.mu-laponia .mu-rotulo { top: 56px; right: 16px; }
+.mu-laponia .mu-rotulo .mu-hanzi { font-size: 2.1rem; letter-spacing: .08em; color: #fff; text-shadow: 0 2px 0 #14244c, 0 0 14px rgba(20, 36, 76, .7); }
+/* La greca: cenefa de punto, rombos de nieve sobre arándano */
+.mu-laponia .mu-greca { background: var(--mu-rojo)
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14'%3E%3Cpath d='M12 2l5 5-5 5-5-5z' fill='none' stroke='%23ffffff' stroke-width='1.600'/%3E%3Cpath d='M0 7h3M21 7h3' stroke='%23ffffff' stroke-width='1.600'/%3E%3Ccircle cx='12' cy='7' r='1.200' fill='%23f6d58a'/%3E%3C/svg%3E") repeat-x 0 0 / 24px 14px; }
+.mu-aila { width: 90px; height: 90px; margin-top: -8px; }
+.mu-estrella { animation: mu-titila 4s ease-in-out infinite; } .mu-estrella:nth-of-type(3n) { animation-delay: -1.3s; } .mu-estrella:nth-of-type(3n+1) { animation-delay: -2.6s; }
+@keyframes mu-titila { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.mu-aurora-g { animation: mu-aurora 9s ease-in-out infinite alternate; transform-origin: 50% 40%; }
+@keyframes mu-aurora { from { transform: translateX(-10px) scaleY(.92); opacity: .75; } to { transform: translateX(10px) scaleY(1.08); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mu-estrella, .mu-aurora-g { animation: none; } }
+/* En el mapa: la tarjeta de Laponia, noche azul con aurora */
+.mu-parada-laponia { background: radial-gradient(120% 140% at 100% 0%, #2fae84 0%, #1c3f7a 46%, #101c40 100%); box-shadow: 0 10px 24px rgba(16, 28, 64, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-parada-arte .mu-reno { position: absolute; left: 50%; top: 0; width: 44px; height: 40px; translate: -50% 0; }
+.mu-parada-arte [lang="fi"].mu-hanzi { font-size: .95rem; line-height: 1.05; margin: 46px 0 0; text-align: center; writing-mode: horizontal-tb; color: #fff; }

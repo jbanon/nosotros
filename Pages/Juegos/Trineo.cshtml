@@ -11,8 +11,8 @@
 }
 <div class="tn" id="tn" data-mejor="@f.M" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
     <header class="tn-cab">
-        <a class="tn-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
-        <div><p class="tn-ante">Briska por el mundo</p><h1>El trineo de Briska</h1></div>
+        <a class="tn-volver" href="@(Request.Query["de"] == "juegos" ? "/Juegos" : "/Mundo/Laponia")" aria-label="Volver">‹</a>
+        <div><p class="tn-ante">Laponia · Prueba de los reflejos</p><h1>El trineo de Briska</h1></div>
     </header>
     <p class="tn-entrada">Briska ha estornudado en lo alto del monte. De ese estornudo salió una bolita de nieve. La bolita ya no es bolita, viene detrás y engorda. El trineo es la única opción.</p>
     <ul class="tn-cifras">
@@ -21,7 +21,7 @@
         <li><b>@f.R</b><span>regalos rescatados</span></li>
     </ul>
     <button type="button" class="tn-boton" id="tn-jugar">@(f.N == 0 ? "Bajar" : "Otra bajada")</button>
-    <p class="tn-liston">@(f.M >= Prueba ? "Reto superado. Ahora, a por el récord de la casa." : $"El reto: bajar {Prueba} metros.")</p>
+    <p class="tn-liston">@(f.M >= Prueba ? "Reto superado. Ahora, a por el récord de la casa." : Love.Services.TrineoLaponia.Superada(f) ? $"Prueba superada. El reto sigue ahí: {Prueba} metros en una bajada." : $"El reto: bajar {Prueba} metros. Para la prueba también valen {Love.Services.TrineoLaponia.MetrosTotal} entre todas: llevas {f.T}.")</p>
     <h2>Cómo se juega</h2>
     <ul class="tn-reglas">
         <li><b>Arrastra</b> el dedo: el trineo va hacia donde lo lleves. <b>Un toque</b> (con ese dedo o con otro) salta.</li>

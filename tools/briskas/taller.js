@@ -1900,6 +1900,142 @@ const BRISKAS = {
   },
 
   // ---------- Briska por el mundo · Rusia (2026-12-28): las seis de las maestras Matriona
+  // ---------- Laponia ----------
+  musher: {
+    color: `#0f766e`,
+    arriba: 90,
+    detras: `
+      ${piernas('#1e3a5f', { opSombra: .2 })}
+      ${piesPerro(452, 22)}
+      <!-- anorak rojo con cremallera -->
+      ${forma(TORSO, '#dc2626', { sombra: TORSO_SOMBRA, opSombra: .18, luz: TORSO_LUZ, anchoLuz: 10, dentro: '<path d="M210,244 L210,420" stroke="#450a0a" stroke-width="5" stroke-dasharray="8 6"/><path d="M110,372 L320,372" stroke="#fef3c7" stroke-width="12"/>' })}
+      <!-- las riendas, de pata a pata -->
+      <path d="M104,362 C150,410 270,410 314,358" fill="none" stroke="#151515" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M104,362 C150,410 270,410 314,358" fill="none" stroke="#a16207" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      ${miembro([[290, 292], [326, 320], [316, 352]], 40, 32, '#dc2626', { lado: 1, opSombra: .18 })}
+      ${patita(312, 356, 20, -20)}
+      ${miembro([[130, 292], [98, 322], [100, 356]], 40, 32, '#dc2626', { opSombra: .18 })}
+      ${patita(100, 360, 20, 20)}
+      <!-- bufanda -->
+      ${forma('M140,244 C180,262 250,262 290,244 L296,268 C250,288 180,288 134,268 Z', '#0f766e', { opSombra: .15 })}`,
+    delante: `
+      <!-- gorro de lana con pompón y gafas de ventisca -->
+      ${forma('M132,40 C130,-30 180,-44 230,-44 C280,-44 330,-30 328,40 Z', '#0f766e', { sombra: 'M120,-44 L186,-44 C160,-20 156,10 158,44 L120,44 Z', opSombra: .2, luz: 'M300,-24 C314,-8 318,10 318,26', anchoLuz: 6 })}
+      ${forma('M126,18 C160,2 300,2 334,18 L334,58 C300,46 160,46 126,58 Z', '#f8fafc', { sombra: 'M120,44 L340,44 L340,62 L120,62 Z', opSombra: .2 })}
+      <path d="M150,-8 L310,-8 M160,-26 L300,-26" stroke="#5eead4" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round"/>
+      <circle cx="230" cy="-56" r="28" fill="#f8fafc" ${L4}/><path d="M214,-64 L220,-52 M236,-70 L236,-56 M246,-50 L252,-60" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+      <rect x="158" y="16" width="64" height="38" rx="16" fill="#fbbf24" ${L4}/><rect x="238" y="16" width="64" height="38" rx="16" fill="#fbbf24" ${L4}/>
+      <path d="M222,34 L238,34" stroke="#151515" stroke-width="8"/><path d="M172,26 L186,44 M252,26 L266,44" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-opacity=".8"/>`,
+  },
+  aurora: {
+    color: `#10b981`,
+    arriba: 50,
+    detras: `
+      <!-- la capa: verde que cambia solo -->
+      ${forma('M130,250 C60,290 30,380 44,446 L376,446 C390,380 360,290 290,250 Z', '#10b981', { sombra: 'M20,250 L130,250 C90,320 90,400 130,446 L20,446 Z', opSombra: .2, dentro: '<path d="M60,330 C110,300 150,360 200,330 C250,300 300,360 370,320" fill="none" stroke="#a7f3d0" stroke-width="14" stroke-linecap="round" stroke-opacity=".8"/><path d="M50,390 C110,360 150,420 210,390 C270,360 310,420 372,384" fill="none" stroke="#c084fc" stroke-width="12" stroke-linecap="round" stroke-opacity=".75"/>' })}
+      ${piernas('#1e1b4b', { opSombra: .2 })}
+      ${piesPerro(452, 22)}
+      <!-- cuerpo de noche con estrellas -->
+      ${forma(TORSO, '#1e1b4b', { sombra: TORSO_SOMBRA, opSombra: .18, luz: TORSO_LUZ, anchoLuz: 10, dentro: '<path d="M110,340 C150,310 180,370 220,340 C260,310 280,360 320,336" fill="none" stroke="#34d399" stroke-width="12" stroke-linecap="round"/>' })}
+      ${estrella(160, 300, 12)}${estrella(262, 292, 9)}${estrella(238, 388, 10)}${estrella(170, 384, 7)}
+      ${miembro([[290, 292], [326, 320], [316, 352]], 40, 32, '#1e1b4b', { lado: 1, opSombra: .18 })}
+      ${patita(312, 356, 20, -20)}
+      ${miembro([[130, 292], [98, 322], [100, 356]], 40, 32, '#1e1b4b', { opSombra: .18 })}
+      ${patita(100, 360, 20, 20)}
+      <circle cx="210" cy="256" r="14" fill="#fde047" ${L4}/>`,
+    delante: `
+      <!-- diadema y estrellas en las orejas -->
+      ${forma('M130,56 C160,24 300,24 330,56 L326,76 C296,48 164,48 134,76 Z', '#10b981', { opSombra: .15 })}
+      ${estrella(230, 22, 26)}${estrella(122, 120, 18)}${estrella(338, 120, 18)}`,
+  },
+  pastora: {
+    color: `#57534e`,
+    arriba: 60,
+    detras: `
+      ${piernas('#44403c', { opSombra: .2 })}
+      ${piesPerro(452, 22)}
+      <!-- el cayado -->
+      <path d="M330,440 L340,150 C342,104 396,104 392,150" fill="none" stroke="#151515" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M330,440 L340,150 C342,104 396,104 392,150" fill="none" stroke="#a16207" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- poncho de lana gris -->
+      ${forma('M124,256 C160,236 260,236 296,256 C340,320 344,380 330,420 L90,420 C76,380 80,320 124,256 Z', '#78716c', { sombra: TORSO_SOMBRA, opSombra: .2, luz: TORSO_LUZ, anchoLuz: 10, dentro: '<path d="M80,392 L340,392" stroke="#fef3c7" stroke-width="10" stroke-dasharray="16 10"/><path d="M84,366 L338,366" stroke="#44403c" stroke-width="6"/>' })}
+      ${miembro([[296, 296], [330, 322], [332, 348]], 40, 32, '#78716c', { lado: 1, opSombra: .18 })}
+      ${patita(334, 352, 20, -10)}
+      <!-- el cencerro -->
+      <path d="M150,250 C180,270 240,270 270,250" fill="none" stroke="#7c2d12" stroke-width="12" stroke-linecap="round"/>
+      <path d="M190,268 L230,268 L242,318 L178,318 Z" fill="#eab308" ${L4}/><circle cx="210" cy="322" r="9" fill="#151515"/><path d="M226,278 L232,306" stroke="#fef9c3" stroke-width="5" stroke-linecap="round"/>`,
+    delante: `
+      <!-- gorro de lana con orejeras -->
+      ${forma('M132,40 C130,-30 180,-44 230,-44 C280,-44 330,-30 328,40 Z', '#57534e', { sombra: 'M120,-44 L186,-44 C160,-20 156,10 158,44 L120,44 Z', opSombra: .2, luz: 'M300,-24 C314,-8 318,10 318,26', anchoLuz: 6 })}
+      ${forma('M126,18 C160,2 300,2 334,18 L334,58 C300,46 160,46 126,58 Z', '#fef3c7', { sombra: 'M120,44 L340,44 L340,62 L120,62 Z', opSombra: .2 })}
+      <path d="M134,56 C120,100 120,150 132,196 L160,186 C152,140 154,96 160,58 Z" fill="#57534e" ${L4}/><path d="M326,56 C340,100 340,150 328,196 L300,186 C308,140 306,96 300,58 Z" fill="#57534e" ${L4}/>
+      <path d="M150,26 L310,26" stroke="#b91c1c" stroke-width="6" stroke-dasharray="10 10"/>`,
+  },
+  sauna: {
+    color: `#f8fafc`,
+    arriba: 70,
+    detras: `
+      ${piesPerro(452, 22)}
+      <!-- la toalla, bien cruzada -->
+      ${forma('M116,270 C150,254 270,254 304,270 C322,330 320,400 304,440 L116,440 C100,400 98,330 116,270 Z', '#f8fafc', { sombra: TORSO_SOMBRA, opSombra: .14, dentro: '<path d="M100,412 L320,412 M100,426 L320,426" stroke="#38bdf8" stroke-width="6"/><path d="M150,262 L250,440" stroke="#cbd5e1" stroke-width="5"/>' })}
+      <!-- el ramo de abedul -->
+      <path d="M318,352 L346,250" fill="none" stroke="#151515" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M318,352 L346,250" fill="none" stroke="#a16207" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <g ${L4} fill="#22c55e"><ellipse cx="346" cy="214" rx="20" ry="34" transform="rotate(14 346 214)"/><ellipse cx="318" cy="208" rx="18" ry="32" transform="rotate(-18 318 208)"/><ellipse cx="376" cy="222" rx="18" ry="30" transform="rotate(38 376 222)"/><ellipse cx="350" cy="186" rx="16" ry="28" fill="#4ade80"/></g>
+      ${miembro([[290, 296], [326, 322], [318, 350]], 36, 30, '#2b2b2e', { lado: 1, opSombra: .1 })}
+      ${patita(316, 354, 20, -20)}
+      <!-- el cubo de madera -->
+      <path d="M52,330 C52,290 124,290 124,330" fill="none" stroke="#151515" stroke-width="8"/>
+      <path d="M48,330 L128,330 L118,410 L58,410 Z" fill="#d6a15c" ${L4}/><path d="M68,332 L72,408 M88,332 L88,408 M108,332 L104,408" stroke="#92400e" stroke-width="3"/><path d="M52,352 L124,352 M56,392 L120,392" stroke="#57534e" stroke-width="6"/>
+      ${miembro([[130, 296], [102, 318], [96, 340]], 36, 30, '#2b2b2e', { opSombra: .1 })}
+      ${patita(92, 338, 20, 20)}`,
+    delante: `
+      <!-- turbante de toalla -->
+      ${forma('M124,62 C104,-6 160,-58 240,-62 C312,-64 356,-10 336,62 C300,34 160,34 124,62 Z', '#f8fafc', { sombra: 'M100,-62 L176,-62 C140,-20 132,20 136,66 L100,66 Z', opSombra: .14, dentro: '<path d="M150,30 C190,-30 250,-50 300,-40" fill="none" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/><path d="M190,36 C230,-10 280,-20 326,0" fill="none" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>' })}
+      <path d="M240,-62 C262,-92 300,-86 296,-56 C286,-46 262,-48 240,-62 Z" fill="#f8fafc" ${L4}/>
+      <path d="M134,54 C170,34 290,34 326,54" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>`,
+  },
+  exploradora: {
+    color: `#ea580c`,
+    arriba: 50,
+    detras: `
+      <!-- raquetas de nieve -->
+      <g ${L4} fill="#d6a15c"><ellipse cx="150" cy="448" rx="46" ry="14"/><ellipse cx="270" cy="448" rx="46" ry="14"/></g>
+      <path d="M116,448 L184,448 M132,440 L132,456 M150,436 L150,460 M168,440 L168,456 M236,448 L304,448 M252,440 L252,456 M270,436 L270,460 M288,440 L288,456" stroke="#7c4a1e" stroke-width="3"/>
+      ${piernas('#44403c', { opSombra: .2 })}
+      ${piesPerro(444, 20)}
+      <!-- anorak naranja -->
+      ${forma(TORSO, '#ea580c', { sombra: TORSO_SOMBRA, opSombra: .18, luz: TORSO_LUZ, anchoLuz: 10, dentro: '<path d="M210,244 L210,420" stroke="#7c2d12" stroke-width="5"/><rect x="234" y="340" width="52" height="40" rx="6" fill="#c2410c" stroke="#151515" stroke-width="4"/><path d="M234,354 L286,354" stroke="#151515" stroke-width="4"/>' })}
+      ${miembro([[290, 292], [326, 320], [316, 352]], 40, 32, '#ea580c', { lado: 1, opSombra: .18 })}
+      ${patita(312, 356, 20, -20)}
+      ${miembro([[130, 292], [98, 322], [100, 356]], 40, 32, '#ea580c', { opSombra: .18 })}
+      ${patita(100, 360, 20, 20)}
+      <!-- la brújula -->
+      <circle cx="96" cy="350" r="30" fill="#fde68a" ${L4}/><circle cx="96" cy="350" r="21" fill="#f8fafc" ${L4}/><path d="M96,334 L104,350 L96,366 L88,350 Z" fill="#dc2626"/><path d="M96,366 L104,350 L88,350 Z" fill="#334155"/>`,
+    delante: `
+      <!-- capucha con el borde de pelo -->
+      ${forma('M112,176 C92,40 168,-24 230,-24 C292,-24 368,40 348,176 C336,96 292,44 230,44 C168,44 124,96 112,176 Z', '#ea580c', { sombra: 'M100,-24 L176,-24 C140,30 126,100 124,180 L100,180 Z', opSombra: .2, luz: 'M316,40 C334,70 340,100 340,130', anchoLuz: 6 })}
+      ${borrego([[118, 190], [116, 130], [134, 80], [176, 50], [230, 40], [284, 50], [326, 80], [344, 130], [342, 190]], 17, 15, '#fef3c7')}`,
+  },
+  rena: {
+    color: `#92400e`,
+    arriba: 130,
+    detras: `
+      ${piernas('#92400e', { opSombra: .2 })}
+      ${piesPerro(452, 22)}
+      <!-- traje de rena, con la pechera clara -->
+      ${forma(TORSO, '#92400e', { sombra: TORSO_SOMBRA, opSombra: .2, luz: TORSO_LUZ, anchoLuz: 10 })}
+      ${forma('M210,270 C250,270 268,310 268,350 C268,392 244,410 210,410 C176,410 152,392 152,350 C152,310 170,270 210,270 Z', '#fef3c7', { sombra: 'M140,270 L184,270 C164,310 166,380 200,410 L140,410 Z', opSombra: .12, borde: L4 })}
+      ${miembro([[290, 292], [326, 320], [316, 352]], 40, 32, '#92400e', { lado: 1, opSombra: .18 })}
+      ${patita(312, 356, 20, -20)}
+      ${miembro([[130, 292], [98, 322], [100, 356]], 40, 32, '#92400e', { opSombra: .18 })}
+      ${patita(100, 360, 20, 20)}
+      <!-- collar de cascabeles -->
+      <path d="M138,248 C180,270 250,270 292,248" fill="none" stroke="#151515" stroke-width="20" stroke-linecap="round"/><path d="M138,248 C180,270 250,270 292,248" fill="none" stroke="#dc2626" stroke-width="12" stroke-linecap="round"/>
+      <g ${L4} fill="#fde047"><circle cx="166" cy="270" r="12"/><circle cx="215" cy="278" r="13"/><circle cx="264" cy="270" r="12"/></g><path d="M160,272 L172,272 M208,281 L222,281 M258,272 L270,272" stroke="#151515" stroke-width="3"/>`,
+    delante: `
+      <!-- la cuerna: en invierno, solo ellas -->
+      <path d="M176,36 C160,-10 130,-40 96,-66 M150,-22 C150,-50 156,-74 170,-96 M124,-46 C104,-42 86,-30 72,-12 M166,6 C146,8 128,18 116,32" fill="none" stroke="#151515" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M176,36 C160,-10 130,-40 96,-66 M150,-22 C150,-50 156,-74 170,-96 M124,-46 C104,-42 86,-30 72,-12 M166,6 C146,8 128,18 116,32" fill="none" stroke="#d6a15c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M284,36 C300,-10 330,-40 364,-66 M310,-22 C310,-50 304,-74 290,-96 M336,-46 C356,-42 374,-30 388,-12 M294,6 C314,8 332,18 344,32" fill="none" stroke="#151515" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M284,36 C300,-10 330,-40 364,-66 M310,-22 C310,-50 304,-74 290,-96 M336,-46 C356,-42 374,-30 388,-12 M294,6 C314,8 332,18 344,32" fill="none" stroke="#d6a15c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      ${forma('M136,58 C170,26 290,26 324,58 L320,80 C290,54 170,54 140,80 Z', '#92400e', { opSombra: .15 })}`,
+  },
   lenadora: {
     color: `#b91c1c`,
     arriba: 60,

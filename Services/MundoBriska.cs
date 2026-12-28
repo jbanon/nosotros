@@ -229,7 +229,32 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
-    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia];
+    /// <summary>
+    /// Laponia (ruta de Javier, 2026-12-28): se abre el jueves 4-2-2027 a las 16:00. Parada especial (con corto). Centrada en la
+    /// Laponia finlandesa; los sellos, en finés. La maestra es Aila, una rena: en invierno solo ellas llevan cuernos. Toma a Briska
+    /// por un perro pastor de renos («la nueva»). El «cliente del norte» de la caja de juguetes no se nombra nunca (Arq).
+    /// </summary>
+    public static readonly Pais Laponia = new("laponia", "Laponia", "Lappi", "fi", "/Mundo/Laponia")
+    {
+        Parada = "Séptima parada", Icono = "mu-reno", Maestro = "La maestra Aila", Lon = 25.7, Lat = 66.5, Episodio = 7,   // Rovaniemi, en el círculo polar
+        Abre = new DateTime(2027, 2, 4, 16, 0, 0),
+        Resumen = "La maestra Aila, una rena con cuernos de invierno; cinco pruebas, seis Briskas y un cielo que se enciende solo.",
+        Emoji = "🦌", SalaTexto = "Seis disfraces más. El de rena lleva cuernos: en febrero, solo ellas.", BriskaSello = "rena",
+        Pruebas =
+        [
+            new("arcade", "leikki", "leikki · juego", "La prueba de los reflejos", "El trineo de Briska: monte abajo, con una bola de nieve que engorda detrás. Frenar no es una opción.", "/Juegos/Trineo", "Reflejos", "musher"),
+            new("puzzles", "kuva", "kuva · imagen", "La prueba de la paciencia", "Tres fotos de un sitio donde el cielo se enciende solo.", "/Mundo/Laponia/Puzzles", "Paciencia", "aurora") { Pronto = true },
+            new("murdokus", "jälki", "jälki · huella", "La prueba del olfato", "En la nieve queda todo escrito. Solo hay que leerlo antes de que nieve encima.", "/Mundo/Laponia/Murdokus", "Olfato", "pastora") { Pronto = true },
+            new("cuentos", "satu", "satu · cuento", "La prueba del oído", "Cuentos para una noche que dura semanas. Sin prisa.", "/Mundo/Laponia/Cuentos", "Oído", "sauna") { Pronto = true },
+            new("historia", "muisto", "muisto · recuerdo", "La prueba de la memoria", "La gente de los renos y por qué se enciende el cielo.", "/Mundo/Laponia/Historia", "Memoria", "exploradora") { Pronto = true },
+        ],
+        Extras =
+        [
+            new("tour", "retki", "retki · excursión", "Un paseo por Laponia", "Del círculo polar hacia arriba, pisando donde pisa la maestra.", null),
+        ],
+    };
+
+    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia];
     /// <summary>
     /// Las que se enseñan en el mapa y en el pasaporte: las que ya puede abrir y, cerrada, solo la siguiente («próximamente»).
     /// De las de más allá no se dice ni el nombre: el destino es sorpresa.
@@ -258,6 +283,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(Egipto.Llegada, "egipto/llegada.md", "diario", "De cómo llegamos a Egipto río arriba", "Diario de Bripulgosa · Egipto, día 1", "رحلة", "Leído", "/Mundo/Egipto", "egipto"),
         new(Rusia.Llegada, "rusia/llegada.md", "diario", "De cómo llegamos a Rusia envueltas en algodón", "Diario de Bripulgosa · Rusia, día 1", "путь", "Leído", "/Mundo/Rusia", "rusia"),
         new(Arabia.Despedida, "arabia/sello.md", "diario", "De cómo nos sellaron bajo las estrellas", "Diario de Bripulgosa · Arabia, última noche", "بلاد العرب", "Sellado", "/Mundo", "arabia"),
+        new(Laponia.Llegada, "laponia/llegada.md", "diario", "De cómo llegamos a Laponia con un oso que toca el tambor", "Diario de Bripulgosa · Laponia, día 1", "matka", "Leído", "/Mundo/Laponia", "laponia"),
         new(Rusia.Despedida, "rusia/sello.md", "diario", "De cómo nos sellaron cinco veces", "Diario de Bripulgosa · Rusia, último día", "Россия", "Sellado", "/Mundo", "rusia"),
         new(Egipto.Despedida, "egipto/sello.md", "diario", "De cómo nos selló una gata sin mirar", "Diario de Bripulgosa · Egipto, último día", "مصر", "Sellado", "/Mundo", "egipto"),
         new(Japon.Despedida, "japon/sello.md", "diario", "De cómo el maestro encontró el sello", "Diario de Bripulgosa · Japón, último día", "日本", "Sellado", "/Mundo", "japon"),

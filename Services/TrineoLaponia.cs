@@ -6,19 +6,22 @@ namespace Love.Services;
 /// <summary>
 /// «El trineo de Briska», el juego de la parada de Laponia (Briska por el mundo). Corre en el móvil (js/mundo/trineo*.js);
 /// aquí se guarda lo que lleva cada uno (Config) y el récord va a Marcas. Hasta que abre su parada solo lo ve el
-/// administrador: el destino es sorpresa. Cuando exista el país, se le da la prueba, el sello y las Briskas.
+/// administrador: el destino es sorpresa. Es la prueba de los reflejos de Laponia: abre con el país, y da la prueba y su Briska
+/// con 1.000 metros en una bajada o 3.000 entre todas (Fable).
 /// </summary>
-public class TrineoLaponia(ConfigService cfg, Marcas marcas)
+public class TrineoLaponia(ConfigService cfg, Marcas marcas, MundoBriska mundo, Briskas briskas)
 {
     public const string Juego = "trineo";
-    public const int MetrosPrueba = 1000;
-    public static readonly DateTime Abre = new(2027, 2, 4, 16, 0, 0);
-    public static bool YaAbierto => Reloj.Ahora >= Abre;
-    public static bool Abierto(ClaimsPrincipal u) => YaAbierto || u.EsAdmin();
+    public const int MetrosPrueba = 1000, MetrosTotal = 3000;
+    static MundoBriska.Pais Pais => MundoBriska.Laponia;
+    public static bool YaAbierto => Pais.YaAbierto;
+    public static bool Abierto(ClaimsPrincipal u) => Pais.Abierto(u);
+    public record Premio(string Nombre, string Frase, string? Img);
+    public static bool Superada(Ficha f) => f.M >= MetrosPrueba || f.T >= MetrosTotal;
 
     /// <summary>Lo que lleva: bajada más larga y mejor puntuación, regalos de todas las bajadas y bajadas hechas.</summary>
-    public class Ficha { public int M { get; set; } public int P { get; set; } public int R { get; set; } public int N { get; set; } }
-    public record Resultado(int Puntos, bool Record, int Mejor, bool Superada, object? Dado);
+    public class Ficha { public int M { get; set; } public int P { get; set; } public int R { get; set; } public int T { get; set; } public int N { get; set; } }
+    public record Resultado(int Puntos, bool Record, int Mejor, bool Superada, List<Premio> Briskas, object? Dado);
 
     static string Clave(int u) => $"trineo:{u}";
 
@@ -39,9 +42,21 @@ public class TrineoLaponia(ConfigService cfg, Marcas marcas)
         if (metros > seg * 40 + 10 || regalos > metros / 10 + 3 || saltos > metros / 5 + 3) return null;
         var puntos = metros + regalos * 25 + saltos * 10;
         var f = await Leer(u);
-        f.N++; f.R += regalos; f.M = Math.Max(f.M, metros); f.P = Math.Max(f.P, puntos);
+        f.N++; f.R += regalos; f.T += metros; f.M = Math.Max(f.M, metros); f.P = Math.Max(f.P, puntos);
         await cfg.Set(Clave(u), JsonSerializer.Serialize(f));
+        var nuevas = new List<Premio>();
+        if (Superada(f))
+        {
+            await mundo.Marcar(u, Pais.Marca("arcade"));
+            var id = Pais.Prueba("arcade").Premio!;
+            if (await briskas.Desbloquear(u, id))
+            {
+                var b = Pais.Briska(id);
+                nuevas.Add(new(b.Nombre, b.Frase, briskas.Imagen(b)));
+                await marcas.Anunciar(u, "briska:" + id, 0);
+            }
+        }
         var (record, mejor, dado) = await marcas.Apuntar(u, Juego, puntos, metros >= MetrosPrueba);
-        return new(puntos, record, mejor, f.M >= MetrosPrueba, dado);
+        return new(puntos, record, mejor, Superada(f), nuevas, dado);
     }
 }

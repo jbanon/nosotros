@@ -1,0 +1,47 @@
+@* Cabecera de Laponia: la hora azul. Dos colinas peladas (los «tunturi»), abetos cargados de nieve, una cabaña con luz y, por
+   arriba, la aurora. En la nieve, las dos rayas de un trineo que se pierden monte arriba. Dibujo propio (SVG). *@
+@{
+    var ci = System.Globalization.CultureInfo.InvariantCulture;
+    string N(double v) => v.ToString("0.#", ci);
+    var estrellas = new (double X, double Y, double R)[] { (24, 26, 1.2), (60, 58, .9), (98, 16, 1.3), (140, 44, .9), (186, 22, 1.1), (226, 62, .8), (262, 14, 1.2), (300, 40, .9), (338, 20, 1.3), (372, 56, .9), (44, 96, .8), (330, 92, 1) };
+}
+<svg class="mu-paisaje" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="La hora azul en Laponia: colinas nevadas, abetos cargados de nieve, una cabaña con luz y la aurora boreal en el cielo">
+    <defs>
+        <linearGradient id="mu-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-cielo-1)" /><stop offset=".8" stop-color="var(--mu-cielo-2)" /></linearGradient>
+        <linearGradient id="mu-aurora" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-aurora)" stop-opacity="0" /><stop offset=".55" stop-color="var(--mu-aurora)" stop-opacity=".75" /><stop offset="1" stop-color="var(--mu-aurora-2)" stop-opacity="0" /></linearGradient>
+    </defs>
+    <rect width="390" height="300" fill="url(#mu-cielo)" />
+    @foreach (var e in estrellas) { <circle class="mu-estrella" cx="@(N(e.X))" cy="@(N(e.Y))" r="@(N(e.R))" fill="var(--mu-nieve)" /> }
+    @* la aurora: dos cortinas *@
+    <g class="mu-aurora-g">
+        <path d="M-10 120C50 60 110 110 170 70s120-50 230-10v70C290 90 230 110 170 150S50 140-10 190z" fill="url(#mu-aurora)" />
+        <path d="M-10 86C60 40 130 76 200 44s130-20 200 6v40C330 66 260 60 200 90S60 96-10 140z" fill="url(#mu-aurora)" opacity=".6" />
+    </g>
+    @* los tunturi *@
+    <path d="M0 214c40-34 86-50 130-40 30 7 50 26 76 26 34 0 60-40 106-44 30-2 56 10 78 26v60H0z" fill="var(--mu-monte)" />
+    <path d="M96 176c12-4 26-5 38-2 10 2 18 7 26 11-20-2-42-6-64-9zM290 158c14-3 30-2 44 3 8 3 16 7 22 12-22-6-44-10-66-15z" fill="var(--mu-nieve)" opacity=".55" />
+    @* la nieve del suelo *@
+    <path d="M0 226c60-12 130-12 200-4s130 6 190-6v84H0z" fill="var(--mu-nieve)" />
+    <path d="M0 256c70-12 150-10 220 0s120 4 170-6v50H0z" fill="var(--mu-papel)" />
+    @* las huellas de un trineo, monte arriba *@
+    <g fill="none" stroke="var(--mu-niebla)" stroke-width="1.600" stroke-linecap="round">
+        <path d="M250 296c-10-24-4-44 16-58s34-22 38-34" /><path d="M262 296c-10-22-4-40 14-52s32-22 36-36" />
+    </g>
+    @* la cabaña *@
+    <g transform="translate(78 230)">
+        <path d="M-30 28V4h60v24z" fill="var(--mu-madera)" /><path d="M-30 12h60M-30 20h60" stroke="var(--mu-papel)" stroke-opacity=".22" stroke-width="1" />
+        <path d="M-38 6L0-22 38 6z" fill="var(--mu-nieve)" stroke="var(--mu-madera)" stroke-width="1.500" stroke-linejoin="round" />
+        <rect x="-20" y="10" width="13" height="11" fill="var(--mu-luz)" /><path d="M-13.500 10v11M-20 15.500h13" stroke="var(--mu-madera)" stroke-width="1" />
+        <rect x="6" y="9" width="11" height="19" fill="var(--mu-rojo)" />
+        <rect x="14" y="-20" width="8" height="14" fill="var(--mu-madera)" />
+        <path class="mu-humo" d="M18-22c-5-7 5-11 0-18s5-11 0-18" fill="none" stroke="var(--mu-nieve)" stroke-width="2.600" stroke-linecap="round" opacity=".75" />
+    </g>
+    @* abetos cargados de nieve: estrechos, como velas *@
+    @foreach (var (x, k) in new[] { (22.0, .9), (146.0, 1.0), (176.0, .7), (334.0, 1.05), (366.0, .8) })
+    {
+        <g transform="translate(@(N(x)) 276) scale(@(N(k)))">
+            <path d="M0-84c7 10 11 24 12 40 2 16 5 30 8 44h-40c3-14 6-28 8-44 1-16 5-30 12-40z" fill="var(--mu-abeto)" />
+            <path d="M0-84c6 9 9 18 10 28-6-4-14-4-20 0 1-10 4-19 10-28zM-12-40c8-5 16-5 24 0l2 12c-9-5-19-5-28 0zM-16-14c10-6 22-6 32 0l2 10c-12-6-24-6-36 0z" fill="var(--mu-nieve)" />
+        </g>
+    }
+</svg>

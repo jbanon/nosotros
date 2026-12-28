@@ -38,3 +38,6 @@
 .tn-mini.callado { opacity: .4; }
 .tn-marco, html.tn-jugando { overflow: hidden; }
 .tn-cartel .mm-cara { width: 76px; height: 76px; }
+
+/* La Briska que se gana con la prueba de Laponia */
+.tn-premio { margin: 10px 0; text-align: center; } .tn-premio img { display: block; margin: 0 auto 4px; width: 96px; height: auto; }

@@ -1,0 +1,36 @@
+@page
+@model Love.Pages.Mundo.Laponia.TourModel
+@{
+    ViewData["Title"] = "Un paseo por Laponia";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosLaponia" />
+<div class="mu mu-china mu-laponia tr">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Laponia" aria-label="Volver a Laponia">‹</a>
+        <span class="mu-sello" lang="fi" title="retki · excursión">retki</span>
+        <div>
+            <p class="cq-ante">Laponia · Hacia el norte</p>
+            <h1>Un paseo por Laponia</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-aila" aria-hidden="true"><use href="#mu-aila" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">La maestra Aila <span>guía oficial · va delante, abriendo huella</span></p>
+            <p>«Antes de las pruebas, el país. Son @Model.Laminas.Count paradas, hacia el norte. Pisa donde piso yo, nueva, que la nieve engaña.»</p>
+            <p class="mu-acota">Unos cinco minutos. Briska ha preguntado cuánto es eso en poronkusemas. La maestra dice que ninguno: que en cinco minutos un reno aún no tiene ganas.</p>
+        </div>
+    </section>
+
+    <partial name="_TourLaminas" model="Model" />
+
+    <footer class="tr-fin">
+        <p>«Hasta aquí. Más al norte ya solo queda mar.» <i>(Rumia.)</i> «Y tampoco es para tanto.»</p>
+        <a class="mu-boton" href="/Mundo/Laponia">Volver a Laponia</a>
+    </footer>
+</div>
