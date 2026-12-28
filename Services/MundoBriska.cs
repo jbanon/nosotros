@@ -391,9 +391,9 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         [
             new("arcade", "لعب", "laʿib · juego", "La prueba de la vista", "Un mercader ha dejado sus azulejos amontonados y hay que recogerlos por parejas. Encima duerme una gata.", "/Juegos/Azulejos?de=mundo", "Vista", "azulejera"),
             new("puzzles", "صورة", "ṣūra · imagen", "La prueba de la paciencia", "Tres fotos en trozos, en un país donde hasta los suelos se hacen a trocitos.", "/Mundo/Marruecos/Puzzles", "Paciencia", "tintorera"),
-            new("murdokus", "لغز", "lughz · enigma", "La prueba del olfato", "En la medina ha pasado algo, y allí todo huele a todo. Esta vez la nariz no basta.", "/Mundo/Marruecos/Murdokus", "Olfato", "hierbabuena") { Pronto = true },
-            new("cuentos", "حكاية", "ḥikāya · cuento", "La prueba del oído", "Los cuentos que se cuentan en la plaza cuando cae la tarde, con la gente en corro.", "/Mundo/Marruecos/Cuentos", "Oído", "cuentista") { Pronto = true },
-            new("historia", "ذاكرة", "dhākira · memoria", "La prueba de la memoria", "Un chico que salió de casa y tardó treinta años en volver, y una escuela que lleva más de mil abierta.", "/Mundo/Marruecos/Historia", "Memoria", "viajera") { Pronto = true },
+            new("murdokus", "لغز", "lughz · enigma", "La prueba del olfato", "En la medina ha pasado algo, y allí todo huele a todo. Esta vez la nariz no basta.", "/Mundo/Marruecos/Murdokus", "Olfato", "hierbabuena"),
+            new("cuentos", "حكاية", "ḥikāya · cuento", "La prueba del oído", "Un erizo que gana sin correr y una ogresa a la que no dejan dormir.", "/Mundo/Marruecos/Cuentos", "Oído", "cuentista"),
+            new("historia", "ذاكرة", "dhākira · memoria", "La prueba de la memoria", "Un chico que salió de casa y tardó treinta años en volver, y una escuela que lleva más de mil abierta.", "/Mundo/Marruecos/Historia", "Memoria", "viajera"),
         ],
         Extras =
         [
