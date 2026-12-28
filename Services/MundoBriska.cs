@@ -237,6 +237,13 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Cuento(India, "birbal", "Las ocurrencias de Birbal", "Un emperador, noventa y cinco mil cuervos y un arroz que no se hacía"),
         Historia(India, "cero", "El número que no es nada", "De cómo la India le puso reglas al cero y medio mundo tardó en fiarse"),
         Historia(India, "taj", "El edificio que se hizo para mirarlo", "Los mogoles, Shah Jahan y veinte años de mármol blanco"),
+
+        // Arabia (textos de Atlas): los cuentos de las noches de caravana y los dos capítulos de la maestra Yamila
+        Cuento(Arabia, "simbad", "Simbad el Marino", "Las mil y una noches, una isla que se movía y un valle de diamantes con mala vecindad"),
+        Cuento(Arabia, "genio", "El pescador y el genio", "Cuatro veces la red, una vasija de cobre y alguien que llevaba demasiado tiempo esperando"),
+
+        Historia(Arabia, "sabiduria", "La Casa de la Sabiduría", "Bagdad, el papel, los traductores y un señor que dio nombre al álgebra y al algoritmo"),
+        Historia(Arabia, "estrellas", "Los nombres de las estrellas", "Por qué el cielo se dice en árabe, una errata de ochocientos años y una nubecilla"),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen

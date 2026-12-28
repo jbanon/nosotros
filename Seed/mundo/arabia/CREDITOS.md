@@ -31,3 +31,14 @@ a WebP, sin recortes ni más cambios. El autor y la licencia de cada foto van en
 Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle. De la foto de los dhows la
 ficha de Commons no dice el lugar: por eso el puzzle solo dice «océano Índico».
+
+## Historia (`arabia/historia/*.md`, imágenes en `img/mundo/arabia/historia/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `biblioteca.webp` | Sabios en una biblioteca, de las «Maqamat» de al-Hariri (Bagdad, 1237; BnF, Arabe 5847) | <https://commons.wikimedia.org/wiki/File:Maqamat_hariri.jpg> | Yahya ibn Mahmud al-Wasiti | Dominio público |
+| `algebra.webp` | Dos páginas del álgebra de al-Juarismi, copia de 1342 (Bodleiana, MS. Huntington 214) | <https://commons.wikimedia.org/wiki/File:Bodleian_MS._Huntington_214_roll332_frame36.jpg> | Muhammad ibn Musa al-Juarismi (copista desconocido) | Dominio público |
+| `sufi.webp` | Sagitario, del «Libro de las estrellas fijas» | <https://commons.wikimedia.org/wiki/File:Book_Al_Sufi.jpg> | Abd al-Rahman al-Sufi (903–986), copia manuscrita | Dominio público |
+
+Descargadas de Wikimedia Commons el 2026-12-28 al tamaño original (no llegan a 1280 px), pasadas a WebP, sin más cambios.
+«Los nombres de las estrellas» reutiliza además `puzzles/astrolabio.webp`.
