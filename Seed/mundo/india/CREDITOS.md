@@ -31,3 +31,15 @@ cambios. El autor y la licencia de cada foto van en `tour.json` para enseñarlos
 Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de ancho (más una miniatura `-mini` de 480 px), en WebP, sin más cambios;
 en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle. La foto del Taj Mahal está publicada con doble
 licencia (CC BY-SA 4.0 y GFDL): se usa con la CC BY-SA 4.0.
+
+## Historia (`img/mundo/india/historia/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `bakhshali.webp` | Una hoja del manuscrito de Bakhshali (Biblioteca Bodleiana, Oxford) | <https://commons.wikimedia.org/wiki/File:Bakhshali_manuscript.jpg> | Anónimo (el manuscrito); reproducción fiel de una obra en dominio público | Dominio público |
+| `cifras.webp` | Las cifras del manuscrito de Bakhshali, de la edición de 1887 | <https://commons.wikimedia.org/wiki/File:Bakhshali_numerals_2.jpg> | Rudolf Hoernlé (1841–1918) | Dominio público |
+| `shahjahan.webp` | Retrato de Shah Jahan, miniatura mogola atribuida a Hashim (museo CSMVS, Bombay) | <https://commons.wikimedia.org/wiki/File:Portrait_of_Shah_Jehan_by_Hashim,_circa_1660_CE,_from_the_Muraqqa_of_Nana_Phadnis,_Mughal_School_of_Art,_CSMVS,_Mumbai.jpg> | Hashim, siglo XVII (la pintura, dominio público); foto de SpeakingArch | CC BY-SA 4.0 |
+| `fuerte.webp` | El Taj Mahal y el Yamuna desde el Fuerte de Agra | <https://commons.wikimedia.org/wiki/File:Taj_Mahal_with_River_Yamuna_-_Agra_Fort_-_Agra_2014-05-14_4117.JPG> | Biswarup Ganguly | CC BY 3.0 (también GFDL) |
+
+Descargadas de Wikimedia Commons el 2026-12-28, reducidas a 1280 px de ancho como mucho en WebP, sin recortes. El pie y el crédito de
+cada una van en el propio texto (`historia/cero.md` y `historia/taj.md`).
