@@ -62,6 +62,8 @@ Quien salía antes de tiempo recibía un castigo de los jueces. Y quien hacía t
 
 Briska miró la raya de la salida y echó las patas un poco más atrás.
 
+![La entrada del estadio de Olimpia. Por ese arco salían los corredores a la pista, después de pasar por delante de las estatuas de los tramposos. | Annatsach, CC BY-SA 4.0](/img/mundo/grecia/historia/arco.webp)
+
 ## Los que ganaron
 
 Solo podían competir hombres. Las mujeres casadas ni siquiera podían entrar a mirar. Pero había una trampa en la norma, y una princesa de Esparta la encontró. Se llamaba **Cinisca**. En la carrera de carros, el campeón no era quien conducía, sino el dueño de los caballos. Cinisca crio sus caballos, los entrenó y los mandó a Olimpia. Ganaron. Y dentro de cuatro años, otra vez. Fue la primera mujer campeona olímpica, sin haber pisado el estadio.
