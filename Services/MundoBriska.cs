@@ -279,6 +279,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Extras =
         [
             new("tour", "tur", "tur · paseo", "Un paseo por Noruega", "Costa abajo en el barco correo, de las islas del norte a la capital.", "/Mundo/Noruega/Tour"),
+            new("musica", "lyd", "lyd · sonido", "La música del puerto", "Una orquesta que corre detrás de un señor y un baile de tirar sombreros a patadas.", "/Mundo/Noruega/Musica"),
         ],
     };
 

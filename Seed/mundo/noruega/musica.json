@@ -1,0 +1,28 @@
+[
+  {
+    "id": "gruta",
+    "hanzi": "I Dovregubbens hall",
+    "titulo": "En la gruta del rey de la montaña",
+    "instrumento": "Orquesta",
+    "seg": 152,
+    "nota": "Esta la conoces aunque no sepas de qué. La escribió Edvard Grieg, el compositor más famoso de Noruega, en 1875, para una obra de teatro. En esa escena el protagonista, Peer Gynt, se cuela en la cueva del rey de los troles, y los troles lo descubren. Empieza muy bajito, de puntillas, con los instrumentos más graves. Luego la misma melodía se repite, una y otra vez, cada vez más fuerte y más deprisa, hasta que toda la orquesta corre detrás de él. Dura dos minutos y medio y no sobra ni uno.",
+    "pulga": "Briska ha aguantado sentada hasta la mitad. Luego ha empezado a dar vueltas detrás de su rabo, cada vez más rápido, y ha acabado justo con el último golpe. Gunnar dice que la música es suya. Que se la silbó él a un señor.",
+    "autor": "Edvard Grieg (1843-1907), «Peer Gynt», suite n.º 1, op. 46",
+    "interprete": "Musopen Symphony, 2012",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_IV._In_the_Hall_of_the_Mountain_King_(Musopen_Symphony).flac"
+  },
+  {
+    "id": "halling",
+    "hanzi": "Halling",
+    "titulo": "Un halling",
+    "instrumento": "Langeleik",
+    "seg": 172,
+    "nota": "El halling es un baile popular noruego, de los de lucirse: se baila solo, con saltos y volteretas, y el número fuerte es tirar de una patada un sombrero que alguien sujeta en alto con un palo. Aquí suena en un langeleik, una cítara alargada que se toca sobre la mesa: una sola cuerda lleva la melodía y las demás zumban siempre igual por debajo. Es una grabación de archivo del 12 de agosto de 1952, y se nota: se oye la cinta. La ficha no dice quién toca.",
+    "pulga": "Briska ha preguntado a qué altura se pone el sombrero. Luego ha preguntado si vale tirarlo de un cabezazo. Gunnar dice que él lo tira volando y que eso cuenta doble. Nadie le ha dado un sombrero.",
+    "autor": "Tradicional",
+    "interprete": "Intérprete sin nombrar; grabación de archivo, 12-8-1952; Svenskt visarkiv",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Halling_efter_Lars_Rekve_i_Telemark_-_SMV_-_MMT_24_03.wav"
+  }
+]

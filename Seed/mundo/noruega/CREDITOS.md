@@ -29,3 +29,20 @@ a WebP, sin recortes ni más cambios. El autor y la licencia de cada foto van en
 
 Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle. 
+
+## La música del puerto (`noruega/musica.json`, sonido en `noruega/musica/*.m4a`)
+
+| Fichero | Pieza | Origen | Autor de la obra | Intérprete | Licencia de la grabación |
+|---|---|---|---|---|---|
+| `gruta.m4a` | «En la gruta del rey de la montaña» («Peer Gynt», suite n.º 1, op. 46) | <https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_IV._In_the_Hall_of_the_Mountain_King_(Musopen_Symphony).flac> | Edvard Grieg (1843-1907), dominio público | Musopen Symphony, 2012 | Dominio público |
+| `halling.m4a` | «Halling efter Lars Rekve», langeleik | <https://commons.wikimedia.org/wiki/File:Halling_efter_Lars_Rekve_i_Telemark_-_SMV_-_MMT_24_03.wav> | Tradicional | Sin nombrar en la ficha; grabación de archivo del 12-8-1952; Musikverket / Svenskt visarkiv | CC0 |
+| `fondo.m4a` | «La mañana» («Peer Gynt», suite n.º 1, op. 46) | <https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_I._Morning_Mood_(Musopen_Symphony).flac> | Edvard Grieg, dominio público | Musopen Symphony, 2012 | Dominio público |
+
+Descargadas de Wikimedia Commons por Atlas. Elegidas por Arq el 2026-12-28 entre seis candidatas (el violín de Hardanger se descartó
+porque la ficha no dice qué obra es), porque Javier dijo «las dudas, lo recomendado»; él puede cambiarlas. Nadie las ha oído: ni
+Atlas ni Fable pueden.
+Cambios: silencio recortado al principio y al final, volumen igualado a −19 LUFS (loudnorm de ffmpeg en dos pasadas) y conversión
+a AAC (80 kbps). Enteras, sin cortes. Solo se sirven dentro de la app, con sesión.
+
+`musica/fondo.m4a` (la música de fondo de la portada, apagada por defecto) es «La mañana» entera y en bucle, a −28 LUFS, con un
+fundido de entrada de 1,5 s.
