@@ -1,0 +1,33 @@
+# Senegal: material de fuera
+
+Origen, autor y licencia de cada fichero que no es nuestro. Solo dominio público, CC0, CC BY o CC BY-SA, siempre con atribución.
+
+## Un paseo por Senegal (`senegal/tour.json`, imágenes en `img/mundo/senegal/tour/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `saintlouis.webp` | Puente Faidherbe, Saint-Louis | <https://commons.wikimedia.org/wiki/File:2017-06-10_Faidherbe_bridge.jpg> | Mich-nguyen | CC BY-SA 4.0 |
+| `djoudj.webp` | Pelícanos blancos en el parque de Djoudj | <https://commons.wikimedia.org/wiki/File:P%C3%A9licans_blancs_au_parc_des_oiseaux_du_Djoudj,_2022.jpg> | Dioufy01 | CC BY-SA 4.0 |
+| `lagorosa.webp` | Barcas en el lago Rosa (Retba) | <https://commons.wikimedia.org/wiki/File:Lac_rose_au_S%C3%A9n%C3%A9gal.jpg> | Abrahami | CC BY-SA 4.0 |
+| `dakar.webp` | Dakar desde el faro de las Mamelles | <https://commons.wikimedia.org/wiki/File:20231119_vue_panoramique_du_phare_des_Mamelle_Dakar.jpg> | Tbo47 | CC0 |
+| `gorea.webp` | Isla de Gorea desde el Castel | <https://commons.wikimedia.org/wiki/File:Gor%C3%A9e_-_Vue_depuis_le_Castel.JPG> | HaguardDuNord | CC BY-SA 3.0 |
+| `piraguas.webp` | Piraguas de pesca en una playa | <https://commons.wikimedia.org/wiki/File:Traditional_Senegalese_fishing_boats.jpg> | ItravelC | CC0 |
+| `fadiouth.webp` | Calle de conchas en la isla de Fadiouth | <https://commons.wikimedia.org/wiki/File:L'%C3%AEle_de_Fadiouth.jpg> | Babacar Dioum | CC BY-SA 4.0 |
+| `manglares.webp` | Islote con baobab y manglares, área marina de Joal-Fadiouth | <https://commons.wikimedia.org/wiki/File:Un_pelican_solitaire_%C3%A0_proximit%C3%A9_d'un_baobab_solitaire,_sur_une_ile_solitaire%3B_AMP_Joal_Fadiouth.jpg> | Clean Heart Sn | CC BY-SA 4.0 |
+| `baobab.webp` | Baobabs cerca de Saly | <https://commons.wikimedia.org/wiki/File:Adansonia_digitata_in_Saly,_Senegal_2007.jpg> | Villaumephilippe | CC BY-SA 2.5 |
+
+Descargadas de Wikimedia Commons el 2026-12-28 (la miniatura de 1280 px que sirve Commons), pasadas a WebP, sin más cambios
+(salvo `baobab.webp`, recortada por arriba y por abajo a 1280×853 para la tarjeta del paseo). El autor y la licencia de cada foto
+van en `tour.json` para enseñarlos junto a la lámina.
+
+## Puzzles (`img/mundo/senegal/puzzles/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `piraguas.webp` | Piraguas de pesca en Dakar | <https://commons.wikimedia.org/wiki/File:Fishing_boats_in_Dakar.jpg> | Pshegubj | CC BY-SA 4.0 |
+| `baobab.webp` | Tronco de un baobab | <https://commons.wikimedia.org/wiki/File:2007-02-05_baobab_D_Bruyere.JPG> | Delphine Bruyère | CC BY-SA 3.0 |
+| `sal.webp` | Montones de sal y barcas en el lago Rosa, vista aérea | <https://commons.wikimedia.org/wiki/File:Salt_Boats_(5991448358).jpg> | Jeff Attaway | CC BY 2.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
+sin más cambios (salvo `piraguas.webp`, recortada por los lados a 1148×718 para que las piezas no salgan demasiado alargadas);
+en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle.

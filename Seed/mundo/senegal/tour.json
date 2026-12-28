@@ -1,0 +1,58 @@
+{
+  "laminas": [
+    {
+      "id": "saintlouis", "titulo": "El puente de hierro", "lugar": "Puente Faidherbe, Saint-Louis", "w": 1280, "h": 853,
+      "texto": "En el norte, donde el río Senegal está a punto de llegar al mar, hay una isla larga y estrecha con una ciudad encima: Saint-Louis. Tiene más de trescientos sesenta años, casas con balcones de madera y calles tan rectas que desde una punta se ve la otra. Durante mucho tiempo fue la capital. A la isla se entra por un puente de hierro de medio kilómetro, con siete arcos, que se abrió en 1897. Uno de los tramos gira sobre sí mismo, como una puerta, para dejar pasar a los barcos. Mucha gente cuenta que lo hizo el señor de la torre de París. No es verdad, pero al puente le da igual: lleva más de cien años aguantando camiones, cabras y bicicletas.",
+      "pulga": "Briska ha cruzado el puente contando arcos. Le han salido siete a la ida y siete a la vuelta, y se ha puesto muy contenta, porque en este viaje las cuentas no suelen salirle dos veces igual. Luego ha preguntado si el trozo que gira da vueltas con gente encima. Le he dicho que no. Se ha quedado un rato esperando, por si acaso.",
+      "autor": "Mich-nguyen", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:2017-06-10_Faidherbe_bridge.jpg"
+    },
+    {
+      "id": "djoudj", "titulo": "La isla de los pelícanos", "lugar": "Parque de las aves de Djoudj", "w": 1280, "h": 854,
+      "texto": "Imagina que vienes volando desde Europa y cruzas el desierto más grande del mundo: días y días sin una gota. Lo primero que encuentras al otro lado, con agua dulce y peces, es este sitio. Por eso cada invierno se juntan aquí unos tres millones de aves de casi cuatrocientas clases: patos, garzas, flamencos, cigüeñas. Los más famosos son los pelícanos blancos, que crían miles de parejas apretadas en un islote. El pelícano pesca con la bolsa que lleva bajo el pico, donde le caben más de diez litros de agua. Y pescan en equipo: se ponen en media luna, van cerrando el corro y empujan a los peces hacia la orilla.",
+      "pulga": "Briska ha preguntado cuánto pescado cabe en una bolsa de esas. Le he dicho que mucho. Ha preguntado si se puede pedir una. Le he dicho que no. He buscado entre las cigüeñas por si veía a alguna conocida, pero las de Fez ya estarán en su azotea. He contado pelícanos hasta cuatrocientos doce. Entonces se ha levantado uno y se han movido todos.",
+      "autor": "Dioufy01", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:P%C3%A9licans_blancs_au_parc_des_oiseaux_du_Djoudj,_2022.jpg"
+    },
+    {
+      "id": "lagorosa", "titulo": "El lago de color fresa", "lugar": "Lago Rosa (lago Retba)", "w": 1280, "h": 623,
+      "texto": "Este lago es rosa de verdad. No es el cielo reflejado ni un truco de la foto. En el agua viven unas algas diminutas que, cuando hay mucha sal y mucho sol, fabrican un color rojizo para protegerse, y son tantas que tiñen el lago entero. Unos días sale rosa chicle; otros, naranja; con viento y sol fuerte, casi morado. Y sal hay muchísima: en la época seca, hasta diez veces más que en el mar. Por eso aquí nadie se hunde: te tumbas y flotas como un corcho. Los hombres sacan la sal del fondo, de pie, con el agua por el pecho, y la cargan en barcas. Antes de entrar se untan la piel con manteca de karité, porque tanta sal quema.",
+      "pulga": "Briska ha metido una pata. Luego la lengua. Ha puesto una cara que no le había visto en catorce países. Dice que parece batido de fresa y que no hay derecho. Un señor que cargaba sal se ha reído y le ha ofrecido un puñado, para el camino. Es la primera vez en este viaje que Briska dice «no, gracias».",
+      "autor": "Abrahami", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Lac_rose_au_S%C3%A9n%C3%A9gal.jpg"
+    },
+    {
+      "id": "dakar", "titulo": "La ciudad de la punta", "lugar": "Dakar, desde el faro de las Mamelles", "w": 1280, "h": 776,
+      "texto": "Dakar es la capital. Está subida en una península que se mete en el océano como un dedo, así que casi cada calle acaba en el mar. Con sus alrededores, viven aquí más de tres millones de personas. Hay mercados donde se vende de todo, talleres que pintan telas de colores, autobuses decorados como tartas y, al atardecer, playas llenas de gente haciendo gimnasia y jugando al fútbol. Esta foto está hecha desde un faro blanco, en lo alto de una de las dos colinas de la ciudad. Lleva encendido desde 1864, y su luz se ve desde más de cincuenta kilómetros mar adentro. Es de las últimas que ve un barco antes de cruzar hacia América.",
+      "pulga": "Briska ha subido al faro y ha mirado hacia poniente. Ha preguntado qué hay enfrente. Le he dicho que agua, mucha, y al final América. Ha preguntado si se puede ir andando. Le he dicho que no. Ha preguntado si allí también reparten. Eso no lo sé. Lo he apuntado para preguntarlo cuando lleguemos.",
+      "autor": "Tbo47", "licencia": "CC0", "fuente": "https://commons.wikimedia.org/wiki/File:20231119_vue_panoramique_du_phare_des_Mamelle_Dakar.jpg"
+    },
+    {
+      "id": "gorea", "titulo": "La isla sin coches", "lugar": "Isla de Gorea, frente a Dakar", "w": 1280, "h": 960,
+      "texto": "A veinte minutos de barco de Dakar hay una isla pequeña: novecientos metros de punta a punta. No hay coches ni bicicletas. Hay calles de arena, casas pintadas de rojo, ocre y amarillo, buganvillas que trepan por las paredes y algún baobab. Es un sitio precioso, y también un sitio serio. Durante más de trescientos años, de esta costa se llevaron a la fuerza, en barcos, a muchísimas personas de África para hacerlas trabajar como esclavas al otro lado del mar. La isla guarda esa memoria, para que nadie la olvide, y por eso está protegida como patrimonio de toda la humanidad. Viene gente del mundo entero a pasear por ella despacio y a pensar.",
+      "pulga": "Aquí Briska no ha hecho ninguna pregunta de las suyas. Ha andado despacio, pegada a la pared, y se ha sentado un rato mirando el mar. Yo tampoco he apuntado mucho. Hay cosas que se apuntan con pocas palabras: que pasó, que estuvo muy mal y que aquí se acuerdan. Luego un niño le ha traído agua en un cuenco.",
+      "autor": "HaguardDuNord", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Gor%C3%A9e_-_Vue_depuis_le_Castel.JPG"
+    },
+    {
+      "id": "piraguas", "titulo": "La playa de las piraguas", "lugar": "Playa de pescadores", "w": 1280, "h": 854,
+      "texto": "Aquí el mar da de comer a medio país. Cada mañana salen miles de piraguas de madera, largas y estrechas, algunas de más de veinte metros, con diez o quince pescadores a bordo. Las hacen los carpinteros en la misma playa, a ojo, sin planos: lo aprendieron de sus padres. Cuando vuelven, por la tarde, la playa entera baja a ayudar. Unos empujan la piragua sobre troncos, otros descargan, otros venden allí mismo, y a nadie le falta su parte. Con ese pescado se hace el plato del país, el arroz con pescado, que se come entre todos de una misma fuente. Es tan importante que está en la lista de los tesoros del mundo que no son cosas, sino costumbres.",
+      "pulga": "Briska ha ayudado a empujar una piragua. Bueno: se ha puesto al lado y ha hecho fuerza con la cara. Le han dado un pescado pequeño por el trabajo. Se lo ha comido antes de que yo pudiera apuntar cómo era. He contado los colores de una sola piragua: once. Luego he visto que por dentro también estaba pintada y he vuelto a empezar.",
+      "autor": "ItravelC", "licencia": "CC0", "fuente": "https://commons.wikimedia.org/wiki/File:Traditional_Senegalese_fishing_boats.jpg"
+    },
+    {
+      "id": "fadiouth", "titulo": "La isla de las conchas", "lugar": "Isla de Fadiouth", "w": 1280, "h": 960,
+      "texto": "Esta isla está hecha de conchas. No es una manera de hablar: durante cientos y cientos de años, la gente de aquí ha comido berberechos y ostras y ha ido dejando las conchas en el mismo sitio, hasta levantar el suelo entero. Las calles son blancas y crujen al andar. No hay coches. Se llega a pie, por un puente de madera larguísimo, de varios cientos de metros. En islotes vecinos, también de conchas, están los graneros: unas casitas con techo de paja subidas en zancos, lejos del pueblo, para que el mijo esté a salvo del fuego y de los ratones. Enfrente, en Joal, nació Léopold Sédar Senghor, poeta, que fue el primer presidente del país.",
+      "pulga": "Briska ha dicho que este suelo hace ruido de galleta. Ha andado de puntillas media calle, que en un labrador es mucho pedir, y luego se le ha olvidado. Ha preguntado quién se comió todo esto. Le he dicho que mucha gente, durante muchísimo tiempo. Ha mirado la isla entera, muy seria. Creo que estaba haciendo la cuenta de cuánto le habría tocado a ella.",
+      "autor": "Babacar Dioum", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:L'%C3%AEle_de_Fadiouth.jpg"
+    },
+    {
+      "id": "manglares", "titulo": "Los árboles con zancos", "lugar": "Manglares de Joal-Fadiouth", "w": 1280, "h": 751,
+      "texto": "Casi ningún árbol aguanta el agua salada. El mangle, sí. Crece con los pies en el mar, subido en unas raíces arqueadas que parecen patas de araña, y cuando sube la marea se queda con el agua por las rodillas. Entre esas raíces pasa de todo: allí se esconden los peces cuando son pequeños, hasta que crecen y salen al mar, y allí se agarran las ostras, que aquí crecen en los árboles. Las mujeres las recogen en piragua cuando baja la marea. Los manglares, además, frenan las olas y sujetan la orilla. Los vecinos de esta costa los cuidan y replantan los que faltan. En los islotes del medio crece algún baobab, y en el islote se posa algún pelícano.",
+      "pulga": "Briska ha visto ostras colgadas de un árbol y ha dicho que este país está muy bien hecho, porque la comida crece a la altura del hocico. Ha querido coger una. Una señora de la piragua le ha dicho que esas son pequeñas, que se dejan para que crezcan y haya para el año que viene. Briska ha dicho «para quién». La señora ha dicho «para quien venga».",
+      "autor": "Clean Heart Sn", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Un_pelican_solitaire_%C3%A0_proximit%C3%A9_d'un_baobab_solitaire,_sur_une_ile_solitaire%3B_AMP_Joal_Fadiouth.jpg"
+    },
+    {
+      "id": "baobab", "titulo": "El árbol de todos", "lugar": "Baobabs cerca de Saly", "w": 1280, "h": 853,
+      "texto": "El baobab es el árbol de Senegal. Sale en el escudo del país, al lado de un león. Pasa nueve meses del año sin una hoja, y por eso casi siempre se le ve así, pelado, con las ramas al aire. Las hojas le salen de golpe cuando llegan las lluvias, y las flores, grandes y blancas, se abren de noche y duran un solo día: las visitan los murciélagos. El fruto cuelga de un hilo largo, tiene la cáscara de terciopelo y por dentro una pulpa blanca y seca, un poco ácida, con la que se hace un zumo que aquí se bebe en todas las casas. Bajo un baobab grande cabe un pueblo: allí se sientan los mayores, se cuenta, se decide y se juega.",
+      "pulga": "La maestra Golo dice que el baobab es el único que tiene más paciencia que ella. Lo ha dicho riéndose, que es como lo dice todo. Briska ha preguntado de quién es el árbol. La maestra ha dicho que de quien se siente debajo. Briska se ha sentado inmediatamente. Luego han llegado catorce personas más y ha habido que hacerles sitio.",
+      "autor": "Villaumephilippe", "licencia": "CC BY-SA 2.5", "fuente": "https://commons.wikimedia.org/wiki/File:Adansonia_digitata_in_Saly,_Senegal_2007.jpg"
+    }
+  ]
+}

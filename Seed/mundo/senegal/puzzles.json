@@ -1,0 +1,22 @@
+{
+  "puzzles": [
+    {
+      "id": "piraguas", "titulo": "Once colores por barca", "lugar": "Piraguas en una playa de Dakar", "w": 1148, "h": 718,
+      "dato": "Una piragua senegalesa empieza por abajo: la quilla se saca de un solo tronco, largo y recto, y sobre ella se van clavando las tablas de los costados. Luego se pinta entera. Cada familia de pescadores tiene sus colores y sus dibujos, y con ellos reconoce su barca desde lejos, entre cientos: rayas, rombos, olas, estrellas, banderas. En la proa se escribe un nombre: el de la madre, el de la abuela, el de un campeón de lucha, el del pueblo. La pintura no es solo adorno: protege la madera del sol y de la sal, y hay que repasarla cada año. Las más grandes llevan motor y salen varios días. Las pequeñas todavía van a remo y vuelven a la hora de comer.",
+      "pulga": "Briska ha buscado una piragua amarilla con una franja roja y otra azul, como la de Modou. Ha encontrado nueve. Dice que así no hay manera, y que la suya debería llevar pintado un hueso, para no perderla. Le he dicho que ella no tiene piragua. Ha dicho que todavía.",
+      "autor": "Pshegubj", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Fishing_boats_in_Dakar.jpg"
+    },
+    {
+      "id": "baobab", "titulo": "El tronco que bebe", "lugar": "Baobab en Senegal", "w": 1280, "h": 960,
+      "dato": "Mira el tronco: liso, gris, sin apenas corteza, como la pata de un elefante. Por dentro no es madera dura, como la de los otros árboles. Es blanda y esponjosa, y se empapa. En los meses de lluvia el baobab bebe todo lo que puede y lo guarda: un árbol grande puede almacenar miles y miles de litros, y con eso pasa los nueve meses de seca. Por eso engorda cuando llueve y adelgaza un poco cuando no. Las ramas, cortas y retorcidas, están así de peladas casi todo el año: sin hojas, el árbol no pierde agua. Los baobabs más viejos que se han medido pasan de los mil años.",
+      "pulga": "Briska ha apoyado la oreja en el tronco para oír el agua. Dice que suena. Yo creo que lo que suena es su tripa. He intentado subir a la primera rama para medirlo desde arriba: he tardado una mañana y a la mitad me he dado cuenta de que no había traído el lápiz.",
+      "autor": "Delphine Bruyère", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:2007-02-05_baobab_D_Bruyere.JPG"
+    },
+    {
+      "id": "sal", "titulo": "Los montones de sal", "lugar": "Lago Rosa, visto desde arriba", "w": 1280, "h": 1280,
+      "dato": "Esto es el lago Rosa visto desde el cielo: lo marrón rojizo es el agua; lo blanco y gris, la sal. La sal está en el fondo, hecha una costra. Los hombres entran andando, la rompen con un palo, la sacan con cestos y llenan las barcas hasta que casi no flotan. En la orilla, las mujeres la descargan en barreños que llevan en la cabeza y la amontonan. Cada montón tiene dueño, y se deja secar al sol hasta que se pone blanco. De aquí salen muchos miles de toneladas al año, que viajan por media África. Sirve para comer y, sobre todo, para guardar el pescado seco sin que se estropee.",
+      "pulga": "Desde arriba, las barcas parecen pulgas. Lo digo con todo el respeto, porque es lo primero que veo en este viaje que es de mi tamaño. Briska ha preguntado cómo sabe cada uno cuál es su montón, si son todos iguales. Lo saben. Se ha quedado mirándolos mucho rato. Dice que ella, por si acaso, se sentaría encima del suyo.",
+      "autor": "Jeff Attaway", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Salt_Boats_(5991448358).jpg"
+    }
+  ]
+}
