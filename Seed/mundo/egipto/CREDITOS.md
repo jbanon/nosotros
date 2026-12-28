@@ -32,3 +32,15 @@ La foto de la casa nubia no trae descripción en su ficha: por eso la lámina so
 Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle. La pintura de Nebamun es una
 reproducción fiel de una obra de hace más de tres mil años (dominio público).
+
+## Historia (`egipto/historia/*.md`, imágenes en `img/mundo/egipto/historia/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `coloso.webp` | Traslado de un coloso en trineo, dibujo sobre una pintura de la tumba de Djehutihotep (Deir el-Bersha, hacia 1880 a. C.) | <https://commons.wikimedia.org/wiki/File:Colosse-dj%C3%A9houtih%C3%A9tep2.jpg> | John Gardner Wilkinson (1797–1875) | Dominio público |
+| `rosetta.webp` | La piedra de Rosetta (Museo Británico) | <https://commons.wikimedia.org/wiki/File:Rosetta_Stone.JPG> | Hans Hillewaert | CC BY-SA 4.0 |
+| `champollion.webp` | Retrato de Jean-François Champollion, 1831 (Museo del Louvre) | <https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Champollion,_by_L%C3%A9on_Cogniet.jpg> | Léon Cogniet (1794–1880) | Dominio público |
+| `tabla.webp` | Tabla de signos fonéticos de la «Lettre à M. Dacier», 1822 | <https://commons.wikimedia.org/wiki/File:Champollion_table.jpg> | Jean-François Champollion (1790–1832) | Dominio público |
+
+Descargadas de Wikimedia Commons el 2026-12-28 (miniatura de 1280 px el dibujo y de 960 px de ancho las verticales), pasadas a WebP,
+sin más cambios. «Cómo se levanta una pirámide» reutiliza además `puzzles/giza.webp`.

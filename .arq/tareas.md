@@ -82,6 +82,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-28 · Egipto: dos cuentos de la maestra Nefer («El náufrago», «Las ocurrencias de Goha») y dos capítulos de historia («Cómo se levanta una pirámide», «La piedra que hablaba tres veces»), con cuatro imágenes acreditadas; el `Pronto` lo quita Fable al revisar (Atlas).
 - 2026-12-28 · Egipto: paseo de 10 láminas (de Alejandría a Nubia, río arriba) y 3 puzzles (Guiza, Abu Simbel, la caza de Nebamun), con créditos en `Seed/mundo/egipto/CREDITOS.md` (Atlas).
 - 2026-12-28 · Arabia: dos murdokus de la colección «arabia» («¿Quién ha frotado la lámpara?», fácil, y «El dátil que falta», difícil), con solución única comprobada (`comprobar.py`) (Atlas).
 - 2026-12-28 · Arabia: dos cuentos (Simbad el Marino, El pescador y el genio) y dos capítulos de historia (la Casa de la Sabiduría, los nombres de las estrellas) de la maestra Yamila, con tres imágenes de dominio público y sus líneas en `MundoBriska.Lecturas`; las páginas de los dos apartados las hace Fable (siguen en «Pronto») (Atlas).

@@ -297,6 +297,13 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
 
         Historia(Arabia, "sabiduria", "La Casa de la Sabiduría", "Bagdad, el papel, los traductores y un señor que dio nombre al álgebra y al algoritmo"),
         Historia(Arabia, "estrellas", "Los nombres de las estrellas", "Por qué el cielo se dice en árabe, una errata de ochocientos años y una nubecilla"),
+
+        // Egipto (textos de Atlas): los cuentos de la azotea y los dos capítulos de la maestra Nefer
+        Cuento(Egipto, "naufrago", "El náufrago", "Un cuento de hace cuatro mil años: una ola, una isla donde no falta de nada y una serpiente con barba"),
+        Cuento(Egipto, "goha", "Las ocurrencias de Goha", "Diez burros que son nueve, un olor que se paga con ruido y una olla que tuvo una hija"),
+
+        Historia(Egipto, "piramide", "Cómo se levanta una pirámide", "Dos millones de piedras, el pueblo de los obreros, el diario de Merer y un truco con agua"),
+        Historia(Egipto, "rosetta", "La piedra que hablaba tres veces", "Mil cuatrocientos años sin saber leer, un decreto aburridísimo y un francés que se desmayó"),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen
