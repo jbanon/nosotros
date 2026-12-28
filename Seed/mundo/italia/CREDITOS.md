@@ -33,6 +33,21 @@ sin más cambios; en la app se trocean como puzzle. La atribución se enseña al
 Dos fotos están recortadas y es el único cambio: `tour/dolomitas.webp` (la parte izquierda del panorama, con las tres cimas, a 1280×960)
 y `puzzles/coliseo.webp` (40 px por cada lado, para que las piezas del puzzle se puedan coger en un móvil).
 
+## Historia (`italia/historia/*.md`, imágenes en `img/mundo/italia/historia/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `panaderia.webp` | Panadería de Pompeya, con molinos y horno | <https://commons.wikimedia.org/wiki/File:Bakery_with_oven_and_mills_Pompeii_ProWalk_Tours.jpg> | Isaac Harjo (ProWalk Tours) | CC BY-SA 4.0 |
+| `mostrador.webp` | Mostrador del termopolio de Vetutius Placidus, Pompeya (2023) | <https://commons.wikimedia.org/wiki/File:Antigua_ciudad_de_Pompeya,_Italia,_2023-03-27,_DD_222.jpg> | Diego Delso | CC BY-SA 4.0 |
+| `perro.webp` | Mosaico «Cave canem», Casa del Poeta Trágico, Pompeya (2002) | <https://commons.wikimedia.org/wiki/File:Pompeii_-_Cave_Canem_(4786638740).jpg> | Greg Willis | CC BY-SA 2.0 |
+| `retrato.webp` | Presunto autorretrato de Leonardo da Vinci (hacia 1512) | <https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_presumed_self-portrait_-_WGA12798.jpg> | Leonardo da Vinci | Dominio público |
+| `helice.webp` | Tornillo aéreo, dibujo de Leonardo (hacia 1489) | <https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_helicopter.jpg> | Leonardo da Vinci | Dominio público |
+| `alas.webp` | Estudio para una máquina de volar, dibujo de Leonardo (hacia 1488) | <https://commons.wikimedia.org/wiki/File:Leonardo_Design_for_a_Flying_Machine,_c._1488.jpg> | Leonardo da Vinci | Dominio público |
+
+Descargadas de Wikimedia Commons el 2026-12-28 y reducidas a 1000 px de ancho como máximo, en WebP, sin más cambios.
+Los cuentos («Pinocho», de Carlo Collodi, 1881-1883, y «La pulga», de Giambattista Basile, 1634) son de dominio público y
+están contados de nuevo, suavizados.
+
 ## La radio de la cocina (`italia/musica.json`, sonido en `italia/musica/*.m4a`)
 
 | Fichero | Pieza | Origen | Autor de la obra | Intérprete | Licencia de la grabación |

@@ -478,6 +478,10 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Cuento(Francia, "pulgarcito", "Pulgarcito", "Piedrecitas blancas, unas migas mal pensadas y las botas de siete leguas (no sale ninguna pulga)"),
         Historia(Francia, "lascaux", "Los que pintaban a oscuras", "Cuatro chicos, un perro que se llamaba Robot y seiscientos animales de hace diecisiete mil años"),
         Historia(Francia, "braille", "El invento de los seis puntos", "Louis Braille, un taller, un capitán con doce puntos y un chico de quince años que lo arregló"),
+        Cuento(Italia, "pinocho", "Pinocho", "Un leño que habla, una chaqueta vendida en invierno, una nariz y un país donde siempre es jueves"),
+        Cuento(Italia, "pulga", "La pulga", "Un rey, una pulga grande como un cordero, un abrigo y un ogro con buena nariz (este sí va de pulgas)"),
+        Historia(Italia, "pompeya", "La ciudad con el pan en el horno", "Pompeya un día cualquiera: ochenta y un panes, bares con mostrador, once mil letreros y un perro negro"),
+        Historia(Italia, "leonardo", "El hombre que lo apuntaba todo", "Leonardo da Vinci: siete mil páginas escritas al revés, un paracaídas, unas alas y un asador"),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen
