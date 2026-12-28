@@ -87,3 +87,6 @@
 
 /* La Briska que se gana con la prueba de Francia */
 .so-premio { margin: 10px 0; text-align: center; } .so-premio img { display: block; margin: 0 auto 4px; width: 84px; height: auto; }
+/* con la Briska el cartel no cabe en un móvil pequeño: «Otra partida» se queda a la vista y lo demás se desplaza */
+.so-premio ~ .so-boton { position: sticky; bottom: 0; z-index: 1; flex: none; box-shadow: 0 0 0 8px var(--crema); }
+.so-premio img { width: 72px; }
