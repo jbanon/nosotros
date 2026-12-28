@@ -473,4 +473,20 @@ CASOS = {
         lambda ab, ac, bc: bc[2] != 2,
         lambda ab, ac, bc: ab[1] != 1,
     ],
+    # Briska0 Beppe1 Ettore2 · nevera0 mesa1 puerta2 · perejil0 cuchara1 fiambrera2
+    "helado-derretido": [
+        lambda ab, ac, bc: ab[0] != 2,
+        lambda ab, ac, bc: ac[0] != 0,
+        lambda ab, ac, bc: ac[2] != 0,
+        lambda ab, ac, bc: ac[0] != 2,
+        lambda ab, ac, bc: (ab[1] == 0) != (ac[1] == 2),
+    ],
+    # Briska0 Pina1 Nino2 · vespa0 fuente1 ropa2 · grasa0 agua1 tomate2
+    "vespa-cambiada": [
+        lambda ab, ac, bc: ab[1] != 0,
+        lambda ab, ac, bc: (ab[1] == 2) != (ac[1] == 0),
+        lambda ab, ac, bc: ac[0] != 0,
+        lambda ab, ac, bc: bc[2] != 1,
+        lambda ab, ac, bc: (ab[2] == 0) != (ac[2] == 1),
+    ],
 }

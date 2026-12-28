@@ -3587,6 +3587,138 @@
         1
       ],
       "explicacion": "Anatole no estaba en la terraza. De la primera pareja, entonces, vale la otra cosa: se manchó de pintura. Si se manchó de pintura, no se manchó de polvo; de la segunda pareja vale, pues, lo otro: estaba junto al cuadro. Briska no estaba junto al tocadiscos, y el cuadro es de Anatole: estaba en la terraza. A Gaston le queda el tocadiscos. Allí no había azúcar, y la pintura ya tiene dueño: Gaston se manchó de polvo. El azúcar es de Briska. Culpable: el pintor Anatole. El cuadro es suyo. Lo pintó hace veinte años para pagar una cuenta, y lleva veinte años sentándose enfrente y viendo que al paraguas le falta una pincelada. Hoy ha llegado antes de que abriera la cocina, con un pincel en el bolsillo. Lo ha descolgado, ha dado la pincelada, una sola, azul, y lo ha vuelto a colgar. Torcido. Dice que él lo ve derecho. La maestra lo ha olido desde abajo y ha dicho «pintura fresca», y luego, mirando el paraguas: «Bof. Estaba mejor». Anatole se ha ofendido muchísimo, que es lo que hacen los pintores cuando alguien tiene razón. Odile ha enderezado el cuadro con un dedo y le ha cobrado el café en dinero. Gaston estaba junto al tocadiscos, pasando el dedo por las fundas para leer los títulos: hacía meses que nadie las limpiaba. Y Briska estaba en la terraza, debajo del toldo, donde a un cliente se le había caído un terrón. No se lo ha comido. Se ha sentado encima, por si acaso, y tiene azúcar en un sitio que no pienso apuntar. La maestra ha vuelto a poner sus siete montones. Derechos."
+    },
+    {
+      "id": "helado-derretido",
+      "titulo": "El helado que se hizo sopa",
+      "dificultad": "fácil",
+      "coleccion": "italia",
+      "protagonistas": [
+        "Briska",
+        "la maestra Lupa"
+      ],
+      "caso": "La madre de Beppe hace helado de limón los domingos y lo guarda en el congelador para el postre. Hoy, a la hora del postre, la maestra Lupa ha abierto el congelador y ha sacado la tarrina. Dentro había una sopa amarilla. La puerta del congelador llevaba abierta desde media mañana, y nadie dice haber sido. La maestra ha olido la sopa, ha dicho que con limón se pueden hacer muchas cosas pero que esa no es ninguna, y ha dejado el cucharón, que es lo que hace cuando se pone seria. A media mañana había tres en la cocina: Briska, Beppe y Ettore, el cartero, que pasa todos los días a la misma hora y nunca tiene prisa. Cada uno estaba en un sitio y cada uno tenía una cosa. Quien estaba junto a la nevera, dejó la puerta abierta.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "Beppe",
+            "El cartero Ettore"
+          ],
+          "cortos": [
+            "Briska",
+            "Beppe",
+            "Ettore"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto a la nevera",
+            "En la mesa de la cocina",
+            "En la puerta de la calle"
+          ],
+          "cortos": [
+            "Nevera",
+            "Mesa",
+            "Puerta"
+          ]
+        },
+        {
+          "nombre": "¿Qué tenía?",
+          "items": [
+            "Un manojo de perejil",
+            "Una cuchara",
+            "Una fiambrera"
+          ],
+          "cortos": [
+            "Perejil",
+            "Cuchara",
+            "Fiambrera"
+          ]
+        }
+      ],
+      "pistas": [
+        "Briska no estaba en la puerta de la calle. Por esa puerta se ve la plaza de los cien coches, y prefiere no mirar.",
+        "Briska no tenía el perejil. Lo olió una vez, estornudó y no ha vuelto a acercarse.",
+        "Ettore tampoco tenía el perejil. Él solo reparte cartas, y hoy ni eso: no había ninguna.",
+        "Briska no tenía la fiambrera. Las fiambreras de la maestra van cerradas con dos gomas y un nudo, y eso no lo abre un perro.",
+        "De Beppe, una cosa o la otra, pero no las dos: o estaba junto a la nevera, o tenía la fiambrera."
+      ],
+      "remate": "Helado de limón por la mañana, sopa de limón a mediodía. ¿Quién estaba junto a la nevera?",
+      "solucion": [
+        1,
+        0,
+        0
+      ],
+      "explicacion": "Briska no tenía ni el perejil ni la fiambrera: tenía la cuchara. El perejil no era de Briska ni de Ettore, así que era de Beppe, y a Ettore le queda la fiambrera. Si Beppe no tenía la fiambrera, de su pareja vale la otra cosa: estaba junto a la nevera. Briska no estaba en la puerta de la calle, y la nevera ya está ocupada: estaba en la mesa. La puerta es de Ettore. Culpable: Beppe. Su madre le había mandado a por albahaca. Volvió con perejil, como siempre, y fue a guardarlo en la nevera para que no se notara. Abrió la puerta de abajo, se equivocó, abrió la de arriba, y en ese momento se acordó de una cosa que tenía que contarle a Ettore. Se la contó. Con las dos manos. La puerta del congelador se quedó abierta detrás de él toda la historia, que era larga y tenía un primo. Ettore la oyó entera desde la puerta de la calle, con la fiambrera que la maestra le da cada día «para luego», y Briska desde debajo de la mesa, con una cuchara de palo que le habían dado para que la tuviera quieta. La maestra ha mirado el perejil, ha mirado a Beppe y ha suspirado como suspira una madre, aunque no es la suya. Luego ha echado la sopa de limón en tres vasos, ha dicho «mangia» y ha resultado que fría, con una pajita, estaba bastante bien. Beppe dice que entonces ha inventado algo. Nadie le ha dado la razón. Briska se ha bebido el suyo y el de Ettore, que se lo ha dado, así que no cuenta."
+    },
+    {
+      "id": "vespa-cambiada",
+      "titulo": "La vespa que amaneció en otro sitio",
+      "dificultad": "difícil",
+      "coleccion": "italia",
+      "protagonistas": [
+        "Briska",
+        "la maestra Lupa"
+      ],
+      "caso": "Delante de la casa de comidas, pegada a la pared, duerme una vespa azul. Es de la madre de Beppe, que va con ella a por el pan desde antes de que Beppe naciera. Esta mañana la vespa no estaba. Estaba al otro lado de la calle, de cara a la pared, como castigada. No le falta nada y no tiene un rasguño, pero alguien la ha movido, y en esta calle las cosas llevan cuarenta años en su sitio. La maestra Lupa no ha salido de la cocina, porque tiene la olla al fuego y la olla no se deja sola. Ha mandado a Briska a oler y a contar, y ella ha escuchado desde la puerta. A primera hora había tres en la calle: Briska, Pina, la frutera, que descarga las cajas a esa hora, y Nino, el chico del bar de enfrente. Cada uno estaba en un sitio y cada uno se manchó de algo. Quien estaba junto a la vespa, la movió.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "La frutera Pina",
+            "Nino, el del bar"
+          ],
+          "cortos": [
+            "Briska",
+            "Pina",
+            "Nino"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto a la vespa",
+            "En la fuente",
+            "Bajo la ropa tendida"
+          ],
+          "cortos": [
+            "Vespa",
+            "Fuente",
+            "Ropa"
+          ]
+        },
+        {
+          "nombre": "¿De qué se manchó?",
+          "items": [
+            "Grasa",
+            "Agua",
+            "Tomate"
+          ],
+          "cortos": [
+            "Grasa",
+            "Agua",
+            "Tomate"
+          ]
+        }
+      ],
+      "pistas": [
+        "Pina no estaba junto a la vespa. Dice que a ella los motores no le hablan y que ella a ellos tampoco.",
+        "De Pina, una cosa o la otra, pero no las dos: o estaba bajo la ropa tendida, o se manchó de grasa.",
+        "Briska no se manchó de grasa. La grasa de motor le huele a taller y a veterinario, que para ella es casi lo mismo.",
+        "Bajo la ropa tendida no había agua. La colada era de ayer y estaba seca, tiesa como un cartón.",
+        "De Nino, también una cosa o la otra, pero no las dos: o estaba junto a la vespa, o se manchó de agua."
+      ],
+      "remate": "Cuarenta años contra la misma pared y una mañana, enfrente. ¿Quién estaba junto a la vespa?",
+      "solucion": [
+        2,
+        0,
+        0
+      ],
+      "explicacion": "Pina no estaba junto a la vespa: estaba en la fuente o bajo la ropa tendida. Supón que estaba en la fuente. Entonces, de su pareja vale la otra cosa, y se manchó de grasa. A Briska y a Nino les quedan la vespa y la ropa, y el agua y el tomate. Si Nino estaba junto a la vespa, de su pareja no puede valer el agua: se manchó de tomate, y el agua sería de Briska, bajo la ropa tendida, donde no había agua. Y si Nino estaba bajo la ropa, de su pareja vale el agua, otra vez bajo la ropa. No puede ser de ninguna manera: Pina estaba bajo la ropa tendida, y no se manchó de grasa. Allí tampoco había agua, así que se manchó de tomate. Briska no se manchó de grasa: le queda el agua, y la grasa es de Nino. Si Nino no se manchó de agua, de su pareja vale lo otro: estaba junto a la vespa. A Briska le queda la fuente. Culpable: Nino, el del bar. Hoy le tocaba a él solo sacar las mesas a la calle, y la vespa estaba justo donde va la mesa de los cuatro señores que juegan a las cartas. Esos señores llevan treinta años en esa mesa, y si la mesa se mueve un palmo, se quejan hasta el jueves. Nino pensó que una vespa se queja menos. Le quitó el caballete, la empujó hasta enfrente sin arrancarla y se llenó las manos de grasa de la cadena, que luego dejó en cuatro tazas de café. La maestra lo supo por las tazas: dice que el café de esta mañana olía a taller desde la cocina. Pina estaba bajo la ropa tendida, descargando una caja de tomates maduros, y uno se le reventó contra el delantal. Briska estaba en la fuente, bebiendo, que es lo que le habían mandado no hacer hasta acabar de contar. La madre de Beppe ha vuelto a poner la vespa en su sitio, la mesa de los cuatro señores se ha quedado un palmo más allá, y se han quejado. Hasta el jueves. Nino ha comido hoy en la cocina, porque la maestra dice que un chico que mueve una vespa él solo no ha desayunado bastante."
     }
   ]
 }
