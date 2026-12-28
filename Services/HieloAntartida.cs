@@ -5,7 +5,7 @@ namespace Love.Services;
 
 /// <summary>
 /// «Briska sobre hielo», el juego de la parada de la Antártida (Briska por el mundo): patinar hasta chocar, comerse los
-/// peces y llegar al iglú. Niveles propios en Seed/hielo-niveles.json (tools/mundo/hielo-genera.js); el móvil manda las
+/// peces y llegar a la base. Niveles propios en Seed/hielo-niveles.json (tools/mundo/hielo-genera.js); el móvil manda las
 /// jugadas de cada solución y aquí se vuelven a jugar (mismas reglas que js/mundo/hielo-motor.js). Hasta que abre su
 /// parada solo lo ve el administrador: el destino es sorpresa.
 /// </summary>

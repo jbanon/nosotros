@@ -181,6 +181,7 @@
     const cab = `<p class="le-sobre">Hasta el techo</p><h2><span data-cuenta>${n}</span> ${n === 1 ? 'fila' : 'filas'}</h2>${K.escena('rusia', n >= PRUEBA ? 'dormida' : 'mareo', K.uno(n >= PRUEBA ? ['Estufa llena. Briska ronca en tres idiomas.', 'Con esta leña se calienta toda Siberia y sobra para un caldo.'] : n < 5 ? ['Eso no calienta ni un bigote.', 'Briska se ha puesto dos bufandas y te mira.'] : ['La pila ha ganado. Briska exige una manta.', 'Había un hueco. Siempre hay un hueco. Briska lo vio.', 'Sepultada en leña, pero muy digna.']))}<p><b>${st.puntos}</b> puntos · nivel ${st.nivel}</p>`;
     const botones = '<button type="button" class="le-boton" data-va="otra">Otra vez</button><button type="button" class="le-otro" data-va="sal">Salir</button>';
     guia.quita(); K.callaGlobo(marco);
+    if (st.puntos < 1) return muestra(cab + botones);   // una partida en blanco no se apunta
     muestra(cab + '<p>Apuntando…</p>' + botones); K.cuenta(cartel.querySelector('[data-cuenta]'), n);
     const r = await envia(3);
     if (st !== partida || fase !== 'final') return;

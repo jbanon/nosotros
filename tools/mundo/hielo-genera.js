@@ -8,7 +8,7 @@ let z = 20270429; const r = () => (z = (z * 48271) % 2147483647) / 2147483647;
 
 // [ancho, alto, peces, pingüinos, nieve, jugadas mínimas, máximas, nombre]
 const PLAN = [
-  [5, 6, 1, 0, 0, 3, 4, 'Primer patinazo'], [6, 6, 2, 0, 0, 5, 7, 'Dos sardinas'], [6, 7, 2, 0, 2, 7, 9, 'La nieve frena'],
+  [5, 6, 1, 0, 0, 3, 4, 'Primer patinazo'], [6, 6, 2, 0, 0, 5, 7, 'Dos peces'], [6, 7, 2, 0, 2, 7, 9, 'La nieve frena'],
   [6, 7, 2, 1, 0, 7, 10, 'Un vecino de frac'], [7, 8, 3, 0, 2, 10, 12, 'La banquisa'], [7, 8, 3, 1, 1, 11, 13, 'Bolos'],
   [7, 9, 3, 2, 1, 12, 14, 'La colonia'], [7, 9, 4, 1, 2, 14, 17, 'Grietas'], [8, 9, 3, 2, 2, 15, 18, 'Ventisca'],
   [8, 9, 4, 2, 2, 17, 20, 'El gran tobogán'], [8, 10, 4, 2, 2, 19, 23, 'Noche polar'], [8, 10, 4, 3, 2, 21, 26, 'Asamblea de pingüinos'],
@@ -31,7 +31,7 @@ const guarda = () => fs.writeFileSync(destino, '[\n' + niveles.map(n => JSON.str
 const copia = s => ({ n: s.n, briska: s.briska, pinguinos: s.pinguinos.slice(), comidos: s.comidos.slice(), pila: [], hechas: '', ganado: false });
 const sigue = s => { const r = []; for (const j of 'UDLR') { const t = copia(s); if (M.juega(t, j)) r.push({ j, s: t, gana: t.ganado }); } return r; };
 const clave = s => s.briska + ',' + s.pinguinos.slice().sort((a, b) => a - b).join('.') + ',' + s.comidos.slice().sort((a, b) => a - b).join('.');
-/** Cuántas jugadas gasta quien va siempre a por la sardina que tiene más cerca (y al final al iglú). null si se atasca. */
+/** Cuántas jugadas gasta quien va siempre a por el pez que tiene más cerca (y al final a la base). null si se atasca. */
 function ansioso(f) {
   let s = M.crear(f), total = 0;
   while (!s.ganado) {
@@ -50,7 +50,7 @@ function quietos(f) {
   const a = analiza(M.crear(f), s => sigue(s).filter(x => x.s.pinguinos.every((p, i) => p === s.pinguinos[i])), clave, 6e4);
   return !!a;
 }
-// Los dos primeros enseñan. Del tercero en adelante: que yendo siempre a la sardina más cercana no salga o salga peor, que
+// Los dos primeros enseñan. Del tercero en adelante: que yendo siempre al pez más cercano no salga o salga peor, que
 // donde hay pingüinos sea obligatorio moverlos (el «ajá»), y que cada uno sea más difícil que el anterior.
 for (const [w, h, peces, pinguinos, nieve, min, max, nombre] of PLAN.slice(niveles.length)) {
   const k = niveles.length, antes = k > 2 ? niveles[k - 1].nota : 0, buenos = [], quiero = k < 2 ? 1 : 8, fin = Date.now() + 25000;

@@ -10,7 +10,7 @@
   const token = () => document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
 
   const K = window.Mimo;
-  const guia = K.guia(marco, 'hi-guia', [['patina', 'Desliza el dedo: patino hasta chocar.'], ['pez', 'Pasa por las sardinas y luego, al iglú.', 4500]], 'antartida');
+  const guia = K.guia(marco, 'hi-guia', [['patina', 'Desliza el dedo: patino hasta chocar.'], ['pez', 'Pasa por los peces y luego, a la base.', 4500]], 'antartida');
   const guiaPingu = K.guia(marco, 'hi-guia-pingu', [['pingu', 'Choca con el pingüino: sale él patinando.', 4500]], 'antartida');
   const comenta = (frases, animo) => { if (guia.activa || guiaPingu.activa) return; K.globo(marco, 'antartida', K.uno(frases), 2200, animo); };
 
@@ -42,19 +42,23 @@
   const bola = (x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); };
   const elipse = (x, y, rx, ry, col, a = 0) => { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx, ry, a, 0, TAU); c.fill(); };
   const caja = (x, y, w, h, r, col) => { c.fillStyle = col; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
-  function sardina(x, y, k) {
+  function pez(x, y, k) {
     const b = Math.sin(reloj * 3 + k) * t * .05;
     c.save(); c.translate(x, y + b); c.rotate(-.25);
     elipse(0, 0, t * .28, t * .15, '#5f93c9'); c.fillStyle = '#5f93c9'; c.beginPath(); c.moveTo(t * .22, 0); c.lineTo(t * .4, -t * .16); c.lineTo(t * .4, t * .16); c.fill();
     elipse(-t * .02, t * .04, t * .18, t * .06, '#cfe6fb'); bola(-t * .16, -t * .04, t * .035, '#10263f'); c.restore();
   }
-  function iglu(x, y, abierto) {
+  /** La base: una caseta roja sobre patas, como las de las bases científicas. Con peces pendientes, cerrada. */
+  function base(x, y, abierta) {
     c.save(); c.translate(x, y); c.scale(t / 60, t / 60);
-    if (abierto) { c.fillStyle = 'rgba(255,200,80,.5)'; c.beginPath(); c.arc(0, 6, 30 + Math.sin(reloj * 5) * 2, 0, TAU); c.fill(); }
-    c.fillStyle = '#fff'; c.beginPath(); c.arc(0, 16, 26, Math.PI, 0); c.fill(); c.strokeStyle = '#8fb6dc'; c.lineWidth = 2; c.stroke();
-    for (const [a, r] of [[8, 25], [-4, 21]]) { c.beginPath(); c.arc(0, 16, r - a / 2, Math.PI * 1.04, Math.PI * 1.96); c.stroke(); }
-    c.fillStyle = abierto ? '#ffb03a' : '#3d5a7a'; c.beginPath(); c.arc(0, 16, 11, Math.PI, 0); c.fill();
-    if (!abierto) { c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(-6, 9); c.lineTo(6, 15); c.moveTo(6, 9); c.lineTo(-6, 15); c.stroke(); }
+    if (abierta) { c.fillStyle = 'rgba(255,200,80,.5)'; c.beginPath(); c.arc(0, 4, 30 + Math.sin(reloj * 5) * 2, 0, TAU); c.fill(); }
+    c.fillStyle = '#3d5a7a'; for (const px of [-17, 13]) c.fillRect(px, 17, 4, 9);
+    caja(-22, -9, 44, 28, 4, '#d6402f'); c.fillStyle = '#a52c1f'; c.fillRect(-22, 12, 44, 3);
+    caja(-25, -17, 50, 10, 5, '#fff'); c.strokeStyle = '#8fb6dc'; c.lineWidth = 1.5; c.beginPath(); c.roundRect(-25, -17, 50, 10, 5); c.stroke();
+    c.strokeStyle = '#10263f'; c.lineWidth = 2; c.beginPath(); c.moveTo(14, -17); c.lineTo(14, -29); c.stroke(); c.fillStyle = '#ffd23f'; c.fillRect(14, -29, 11, 7);
+    caja(-8, -1, 16, 20, 3, abierta ? '#ffd27a' : '#10263f');
+    bola(-15, 2, 4.5, '#fff'); bola(15, 2, 4.5, '#fff'); bola(-15, 2, 3, abierta ? '#ffd27a' : '#6f93b8'); bola(15, 2, 3, abierta ? '#ffd27a' : '#6f93b8');
+    if (!abierta) { c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(-5, 4); c.lineTo(5, 14); c.moveTo(5, 4); c.lineTo(-5, 14); c.stroke(); }
     c.restore();
   }
   function pingu(x, y, k) {
@@ -95,8 +99,8 @@
     }
     // los peces ya comidos siguen ahí hasta que Briska pasa por ellos
     const [bx, by] = anima && anima.quien === 'briska' ? entre(anima.de, anima.a) : xy(st.briska);
-    n.peces.forEach((p, k) => { const [x, y] = xy(p); if (!st.comidos.includes(p) || (q < 1 && Math.hypot(x - xy(anima.de)[0], y - xy(anima.de)[1]) > Math.hypot(bx - xy(anima.de)[0], by - xy(anima.de)[1]))) sardina(x + t / 2, y + t / 2, k); });
-    const [ix, iy] = xy(n.iglu); iglu(ix + t / 2, iy + t / 2, st.comidos.length === n.peces.length);
+    n.peces.forEach((p, k) => { const [x, y] = xy(p); if (!st.comidos.includes(p) || (q < 1 && Math.hypot(x - xy(anima.de)[0], y - xy(anima.de)[1]) > Math.hypot(bx - xy(anima.de)[0], by - xy(anima.de)[1]))) pez(x + t / 2, y + t / 2, k); });
+    const [ix, iy] = xy(n.iglu); base(ix + t / 2, iy + t / 2, st.comidos.length === n.peces.length);
     const cosas = st.pinguinos.map((p, k) => ({ i: p, p: () => { const [x, y] = anima && anima.quien === 'pingu' && anima.a === p ? entre(anima.de, anima.a) : xy(p); pingu(x + t / 2, y + t / 2, k); } }));
     cosas.push({ i: st.briska, p: () => briska(bx + t / 2, by + t / 2) });
     cosas.sort((a, b) => a.i - b.i).forEach(o => o.p());
@@ -121,7 +125,7 @@
         anima = { quien: e.k === 'pingu' ? 'pingu' : 'briska', de: e.de, a: e.a, t0: reloj, dura: .06 + .045 * celdas };
         if (e.k === 'patina') guia.paso('patina'); else { guiaPingu.paso('pingu'); navigator.vibrate?.(25); dice = { i: e.a, txt: K.uno(['¡Yujuuu!', '¡Eh!', 'Cuac… digo, no.']), hasta: reloj + 1 }; }
       }
-      else if (e.k === 'pez') { guia.paso('pez'); navigator.vibrate?.(12); dice = { i: e.i, txt: st.comidos.length === st.n.peces.length ? '¡Al iglú!' : '¡Ñam!', hasta: reloj + 1 }; }
+      else if (e.k === 'pez') { guia.paso('pez'); navigator.vibrate?.(12); dice = { i: e.i, txt: st.comidos.length === st.n.peces.length ? '¡A la base!' : '¡Ñam!', hasta: reloj + 1 }; }
       else if (e.k === 'tope') { if (Math.random() < .4) comenta(['Por ahí no hay sitio ni para un bigote.', 'Empujo y no patino. Raro.'], 'normal'); }
       else if (e.k === 'ganado') { fase = 'cartel'; setTimeout(acaba, 800); }
     }

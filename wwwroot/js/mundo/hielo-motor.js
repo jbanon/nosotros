@@ -1,8 +1,8 @@
 // «Briska sobre hielo» (Briska por el mundo · Antártida): las reglas, sin dibujo ni DOM. Vale en el navegador
 // (window.HieloMotor) y en node (tools/mundo/hielo-genera.js y hielo-sim.js); Services/HieloAntartida.cs las repite para
 // comprobar cada solución. Briska patina en línea recta hasta chocar; la nieve la frena. Hay que comerse todos los peces
-// (basta pasar por encima) y entonces el iglú se abre y la recoge. Un pingüino chocado sale patinando y ella se queda.
-// Filas: '#' roca, '.' hielo, 'o' nieve, 'f' pez, 'I' iglú, '@' Briska, 'P' pingüino. Jugadas: U D L R.
+// (basta pasar por encima) y entonces la base se abre y la recoge. Un pingüino chocado sale patinando y ella se queda.
+// Filas: '#' roca, '.' hielo, 'o' nieve, 'f' pez, 'I' la base, '@' Briska, 'P' pingüino. Jugadas: U D L R.
 (function (raiz) {
   const DIRS = { U: [0, -1], D: [0, 1], L: [-1, 0], R: [1, 0] };
   const PUNTOS = { NIVEL: 300, ARTE: 200, PASO: 20 };
