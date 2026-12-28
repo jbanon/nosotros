@@ -325,9 +325,9 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         [
             new("arcade", "jeu", "jeu · juego", "La prueba de la calma", "El solitario del café: siete montones, una baraja y ninguna prisa. Hay que sacar uno entero.", "/Juegos/Solitario?de=mundo", "Calma", "camarera"),
             new("puzzles", "image", "image · imagen", "La prueba de la paciencia", "Tres fotos de un país que se mira despacio, desde una silla.", "/Mundo/Francia/Puzzles", "Paciencia", "mimo"),
-            new("murdokus", "indice", "indice · pista", "La prueba del olfato", "Misterios de panadería y de museo. La nariz es para saber, no para comer.", "/Mundo/Francia/Murdokus", "Olfato", "perfumista") { Pronto = true },
-            new("cuentos", "conte", "conte · cuento", "La prueba del oído", "Cuentos con gatos que mandan, botas que corren y ogros que duermen la siesta.", "/Mundo/Francia/Cuentos", "Oído", "botas") { Pronto = true },
-            new("historia", "mémoire", "mémoire · memoria", "La prueba de la memoria", "Unos chicos que encontraron una cueva pintada y otro que inventó cómo leer con los dedos.", "/Mundo/Francia/Historia", "Memoria", "ciclista") { Pronto = true },
+            new("murdokus", "indice", "indice · pista", "La prueba del olfato", "Misterios de panadería y de museo. La nariz es para saber, no para comer.", "/Mundo/Francia/Murdokus", "Olfato", "perfumista"),
+            new("cuentos", "conte", "conte · cuento", "La prueba del oído", "Cuentos con gatos que mandan, botas que corren y ogros que duermen la siesta.", "/Mundo/Francia/Cuentos", "Oído", "botas"),
+            new("historia", "mémoire", "mémoire · memoria", "La prueba de la memoria", "Unos chicos que encontraron una cueva pintada y otro que inventó cómo leer con los dedos.", "/Mundo/Francia/Historia", "Memoria", "ciclista"),
         ],
         Extras =
         [
