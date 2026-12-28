@@ -331,7 +331,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
         Extras =
         [
-            new("tour", "balade", "balade · paseo", "Un paseo por Francia", "De los acantilados del norte a la lavanda del sur, sin correr.", "/Mundo/Francia/Tour") { Pronto = true },
+            new("tour", "balade", "balade · paseo", "Un paseo por Francia", "De los acantilados del norte a la lavanda del sur, sin correr.", "/Mundo/Francia/Tour"),
         ],
     };
 
