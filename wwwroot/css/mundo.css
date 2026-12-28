@@ -580,3 +580,21 @@ html:has(.mu-japon) body {
 .mu-parada-japon { background: radial-gradient(130% 150% at 0% 0%, #3f62a8 0%, #2b4684 45%, #1b2c5a 100%); box-shadow: 0 10px 24px rgba(27, 44, 90, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-arte [lang="ja"].mu-hanzi { font-size: 2.2rem; }
 .mu-sellos .pronto span { font-size: 1.6rem; opacity: .6; }
+
+/* «Cruza, Briska» (Japón): ficha de la página y pantalla de juego en añil (lo demás lo hereda de .cq) */
+.cz-ficha { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 4px 0 24px; padding: 16px 14px 14px; background: var(--mu-tarjeta); border: 1px solid var(--mu-linea); border-radius: 16px; }
+.cz-cifras { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.cz-cifras li { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cz-cifras b { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2rem; font-weight: 600; line-height: 1; color: var(--mu-rojo); font-variant-numeric: tabular-nums; }
+.cz-cifras span { font-size: .72rem; line-height: 1.2; color: var(--mu-suave); }
+.cz-jugar { width: 100%; max-width: 300px; min-height: 52px; font-size: 1.05rem; }
+.cz-liston { margin: 0; font-size: .84rem; text-align: center; color: var(--mu-suave); }
+.cz-pantalla { background: radial-gradient(120% 80% at 50% 0%, #25406e, #162a4c 60%, #0d1a33); color: #f4efe2; }
+.cz-pantalla .cq-marco canvas { box-shadow: 0 0 0 2px #f4efe2, 0 0 0 5px #b3261e, 0 10px 30px rgba(0, 0, 0, .5); }
+.cz-pantalla .cq-mini-btn { border-color: rgba(244, 239, 226, .4); color: #f4efe2; }
+.cz-pantalla .cq-hud-num span { color: #c6d3ea; } .cz-pantalla .cq-hud-num b { color: #fff3c4; }
+.cz-hud { flex-direction: row; gap: 12px; font-size: .8rem; color: #c6d3ea; }
+.cz-hud span { white-space: nowrap; } .cz-hud b { font-family: 'Nunito', system-ui, sans-serif; font-size: 1.15rem; font-weight: 800; color: #f4efe2; font-variant-numeric: tabular-nums; }
+.cz-pantalla .cq-cartel { box-shadow: 0 0 0 2px #b3261e, 0 18px 40px rgba(0, 0, 0, .55); }
+.cz-pantalla .cq-sobre, .cz-pantalla .cq-otro { color: #2b4f86; }
+@media (prefers-color-scheme: dark) { .cz-cifras b { color: #f08a7c; } }

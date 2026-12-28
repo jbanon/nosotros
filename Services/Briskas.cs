@@ -82,8 +82,8 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
     /// <summary>Las de «Briska por el mundo · Japón» (Javier, 2026-12-28): cada una se gana con una prueba del maestro Baozi.</summary>
     public static readonly Briska[] Japon =
     [
-        new("karateka", "Briska Karateka", "Cinturón negro de nacimiento. Parte tablas con la cola, casi siempre sin querer.", Como: "Se gana superando la prueba de los reflejos de Japón"),
-        new("sumo", "Briska Sumo", "Categoría: peso croqueta. Nadie la ha movido del sofá desde que empezó el torneo.", Como: "Se gana reuniendo croquetas en la prueba de los reflejos de Japón"),
+        new("karateka", "Briska Karateka", "Cinturón negro de nacimiento. Parte tablas con la cola, casi siempre sin querer.", Como: "Se gana cruzando 40 filas de una sentada en «Cruza, Briska» (Japón)"),
+        new("sumo", "Briska Sumo", "Categoría: peso croqueta. Nadie la ha movido del sofá desde que empezó el torneo.", Como: "Se gana reuniendo 40 croquetas en «Cruza, Briska» (Japón)"),
         new("maiko", "Briska Maiko", "Sombrilla, kimono y pasitos cortos. Tarda tres horas en arreglarse y dos segundos en revolcarse.", Como: "Se gana montando los puzzles de la prueba de la paciencia de Japón"),
         new("kabuki", "Briska Kabuki", "Maquillaje de guerrero furioso y pose congelada. Lleva así desde que oyó abrirse la nevera.", Como: "Se gana resolviendo los casos de la prueba del olfato de Japón"),
         new("haiku", "Briska Poeta", "«Cuenco vacío. / El otoño es muy largo. / ¿Hay más croquetas?»", Como: "Se gana escuchando los cuentos del maestro Baozi"),

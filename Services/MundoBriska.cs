@@ -112,7 +112,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Emoji = "🎏", SalaTexto = "Siete disfraces más. Briska dice que el de sumo no es un disfraz.", BriskaSello = "shogun",
         Pruebas =
         [
-            new("arcade", "遊", "asobu · jugar", "La prueba de los reflejos", "Cruza, Briska: calles, vías y ríos de carpas, salto a salto y sin pararse a oler.", "/Mundo/Japon/Cruza", "Reflejos", "karateka") { Pronto = true },
+            new("arcade", "遊", "asobu · jugar", "La prueba de los reflejos", "Cruza, Briska: calles, vías y ríos de carpas, salto a salto y sin pararse a oler.", "/Mundo/Japon/Cruza", "Reflejos", "karateka"),
             new("puzzles", "絵", "e · estampa", "La prueba de la paciencia", "La gran ola, el monte Fuji, un castillo blanco… pieza a pieza.", "/Mundo/Japon/Puzzles", "Paciencia", "maiko"),
             new("murdokus", "謎", "nazo · misterio", "La prueba del olfato", "Alguien ha podado el bonsái de más. Tenía ochenta años y ahora tiene flequillo.", "/Mundo/Japon/Murdokus", "Olfato", "kabuki"),
             new("cuentos", "話", "hanashi · cuento", "La prueba del oído", "Un niño que salió de un melocotón, una princesa de la luna y un pescador que llegó tarde.", "/Mundo/Japon/Cuentos", "Oído", "haiku") { Pronto = true },

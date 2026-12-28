@@ -1238,6 +1238,7 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   al tocar pantallas o ajustes: el bot fino debe ganar siempre). Todo dibujado en canvas, sin imágenes de fuera. Récord «croquetas» en Marcas
   (suma de puntos); lo apunta el servidor, que también cuenta las estrellas.
 - **Japón, segunda parada** (Javier, 2026-12-28). **Se abre el 31-12-2026 a las 16:00, hora de Madrid, en el servidor**
+- **«Cruza, Briska» (juego de Japón)** (Javier, 2026-12-28; cifras de Fable). Mecánica del género de cruzar carriles sin fin; nombre, dibujo (visto desde arriba, tinta plana) y escenarios nuestros. No hay pantallas: la prueba es **40 filas en una carrera** (el bot torpe lo logra una de cada tres veces; el fino, casi siempre) y Sumo, 40 croquetas sumando carreras. Las primeras 50 filas van más lentas. El servidor rechaza carreras imposibles (más filas de las que da tiempo a saltar). El motor sale entero de la semilla: es la base del duelo en vivo que hará Opus.
   (`Pais.Abre`); antes sale en el mapa como «próximamente» y sus páginas y lecturas devuelven al mapa (`[SoloAbierto]`), salvo al
   administrador, que entra para revisar. Sus Briskas no cuentan ni salen en el Salón hasta esa hora. **Maestro: Baozi**, un panda
   gordito, torpe y glotón, maestro de kung-fu chino de intercambio («el maestro Croqueta al Vapor»); diseño, nombre y ropa
