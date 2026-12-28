@@ -195,6 +195,13 @@ else if (ResumenAnual.Puede(User) && Reloj.Hoy > ResumenAnual.PortadaHasta)
 }
 @* Briska por el mundo · China, arriba del todo (Javier, 2026-12-27) *@
 <partial name="_MundoTarjeta" />
+@if (Love.Services.AwaleSenegal.Abierto(User))
+{
+<a class="jg-regalo" href="/Juegos/Awale">
+    <span class="jg-regalo-ico" aria-hidden="true">🌰</span>
+    <span><b>El awalé de Briska</b><small>Sembrar y comerse las semillas de Briska, bajo un baobab@(Love.Services.AwaleSenegal.YaAbierto ? "" : " · solo lo ves tú hasta el 25-3")</small></span>
+</a>
+}
 @if (Love.Services.AzulejosMarruecos.Abierto(User))
 {
 <a class="jg-regalo" href="/Juegos/Azulejos">

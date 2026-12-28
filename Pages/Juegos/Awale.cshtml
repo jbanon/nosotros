@@ -1,0 +1,58 @@
+@page
+@model Love.Pages.Juegos.AwaleModel
+@{
+    ViewData["Title"] = "El awalé de Briska";
+    var f = Model.Ficha;
+    var superado = f.G2 + f.G3 > 0;
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mimo.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/awale.css" asp-append-version="true" />
+}
+<div class="aw" id="aw" data-superado="@(superado ? 1 : 0)" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
+    <header class="aw-cab">
+        <a class="aw-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div><p class="aw-ante">Briska por el mundo</p><h1>El awalé de Briska</h1></div>
+    </header>
+    <p class="aw-entrada">Debajo de un baobab, Briska ha aprendido a jugar al awalé. Dice que es un juego de comer semillas y que por fin alguien ha inventado algo a su altura.</p>
+    <ul class="aw-cifras">
+        <li><b>@f.P</b><span>puntos de récord</span></li>
+        <li><b>@(f.G1 + f.G2 + f.G3)</b><span>partidas ganadas</span></li>
+        <li><b>@f.G3</b><span>a la Briska sabia</span></li>
+    </ul>
+    <div class="aw-niveles" role="group" aria-label="Contra quién">
+        <button type="button" data-nivel="1">🐶<small>Cachorra</small></button>
+        <button type="button" data-nivel="2">🐕<small>Espabilada</small></button>
+        <button type="button" data-nivel="3">🦉<small>Sabia</small></button>
+    </div>
+    <button type="button" class="aw-boton" id="aw-jugar">Sembrar</button>
+    <p class="aw-liston">@(superado ? "Reto superado. Ahora, a por la sabia." : "El reto: ganar a Briska espabilada.")</p>
+    <h2>Cómo se juega</h2>
+    <ul class="aw-reglas">
+        <li>Los seis hoyos de abajo son tuyos. Toca uno: sus semillas se <b>siembran de una en una</b>, hacia la derecha y vuelta por arriba.</li>
+        <li>Si la última cae en un hoyo de Briska y lo deja con <b>2 o 3</b>, te las comes; y también las de los anteriores que estén igual.</li>
+        <li>No se puede dejar a la otra sin nada: si se ha quedado vacía, hay que <b>darle de comer</b>.</li>
+        <li>Gana quien junte <b>25 semillas</b>.</li>
+    </ul>
+</div>
+
+<div class="aw-pantalla" id="aw-pantalla" hidden>
+    <div class="aw-hud">
+        <button type="button" class="aw-mini" id="aw-salir" aria-label="Salir">✕</button>
+        <div class="aw-num"><b id="aw-turno">Te toca</b><span id="aw-cual"></span></div>
+        <button type="button" class="aw-mini" id="aw-pausa" aria-label="Pausa">❚❚</button>
+        <button type="button" class="aw-mini" id="aw-mudo" aria-label="Sonido">♪</button>
+    </div>
+    <div class="aw-marco" id="aw-marco">
+        <div class="aw-granero suyo"><span class="aw-semillas" id="aw-granero-s"></span><p>Briska <b id="aw-suyas">0</b></p></div>
+        <div class="aw-tabla" id="aw-tabla"></div>
+        <div class="aw-granero"><span class="aw-semillas" id="aw-granero-t"></span><p>Tú <b id="aw-tuyas">0</b></p></div>
+        <div class="aw-cartel" id="aw-cartel" hidden></div>
+    </div>
+</div>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script src="/js/mundo/mimo.js" asp-append-version="true"></script>
+    <script src="/js/mundo/awale-motor.js" asp-append-version="true"></script>
+    <script src="/js/mundo/awale.js" asp-append-version="true"></script>
+}
