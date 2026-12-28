@@ -33,4 +33,4 @@ for (const [n, bot] of Object.entries(BOTS)) {
   console.log(n.padEnd(7), 'puntos', q(x => x.puntos, .1), '/', q(x => x.puntos, .5), '/', q(x => x.puntos, .9), '· dura', q(x => x.t, .5), 's · viajes', (ok.reduce((a, x) => a + x.viajes, 0) / ok.length).toFixed(2),
     '· paradas', Object.keys(ok[0]?.hecho || {}).map(k => k + ' ' + (ok.filter(x => x.hecho[k]).length / ok.length * 100 | 0) + '%').join(' '), '· empujones', (ok.reduce((a, x) => a + x.empujones, 0) / ok.length).toFixed(1), mal.length ? '· MAL ' + mal.length + ' ' + mal[0].mal : '');
 }
-console.log('atascos', Object.entries(atascos).sort((a, b) => b[1] - a[1]).slice(0, 6).join(' | ') || 'ninguno');
+console.log('sitios donde hizo falta un empujón (x,y veces)', Object.entries(atascos).sort((a, b) => b[1] - a[1]).slice(0, 6).join(' | ') || 'ninguno');
