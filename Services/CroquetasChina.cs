@@ -4,19 +4,23 @@ using System.Text.Json.Serialization;
 namespace Love.Services;
 
 /// <summary>
-/// «Croquetas al vapor», la prueba de los reflejos de China (Briska por el mundo): arcade de cinco pantallas en el que Briska
+/// «Croquetas al vapor», la prueba de los reflejos de China (Briska por el mundo): arcade de diez pantallas en el que Briska
 /// revienta a palillazos las croquetas que botan. El juego corre en el móvil (js/mundo/croquetas*.js) con las pantallas de
 /// Seed/mundo/china/croquetas.json; aquí se guarda lo que lleva cada uno (Config «mundo-croquetas:{id}») y se dan los premios:
-/// las cinco pantallas → Briska Kung Fu y la prueba superada; <see cref="EstrellasDragon"/> estrellas → Briskadragón.
+/// las cinco primeras pantallas → Briska Kung Fu y la prueba superada; <see cref="EstrellasDragon"/> estrellas → Briskadragón.
 /// </summary>
 public class CroquetasChina(IWebHostEnvironment env, ConfigService cfg, MundoBriska mundo, Briskas briskas, Marcas marcas)
 {
     public const int EstrellasDragon = 12;
+    /// <summary>Con las cinco primeras pantallas se supera la prueba (y llega Kung Fu); de la 6 a la 10 es «el camino largo»,
+    /// que suma estrellas y récord pero no cuenta para el sello: quien ya lo tenía no pierde nada.</summary>
+    public const int PantallasPrueba = 5;
     public const string Juego = "croquetas";
 
     public record Pantalla(
         [property: JsonPropertyName("n")] int N, [property: JsonPropertyName("id")] string Id,
-        [property: JsonPropertyName("nombre")] string Nombre, [property: JsonPropertyName("par")] int Par);
+        [property: JsonPropertyName("nombre")] string Nombre, [property: JsonPropertyName("par")] int Par,
+        [property: JsonPropertyName("limite")] int Limite = 0);   // contrarreloj: segundos que hay (0 = sin límite)
     record Fichero([property: JsonPropertyName("pantallas")] List<Pantalla> Pantallas);
 
     /// <summary>Lo mejor que ha hecho en una pantalla: estrellas, puntos y segundos.</summary>
@@ -60,7 +64,8 @@ public class CroquetasChina(IWebHostEnvironment env, ConfigService cfg, MundoBri
         var p = lista.FirstOrDefault(x => x.N == n);
         var prog = await Progreso(u);
         if (p == null || n > prog.Count + 1 || double.IsNaN(seg) || seg < 3 || seg > 900 || golpes < 0) return null;
-        puntos = Math.Clamp(puntos, 0, 4000);   // ninguna pantalla da tanto ni de lejos
+        if (p.Limite > 0 && seg > p.Limite) return null;   // en la contrarreloj no se puede haber pasado tarde
+        puntos = Math.Clamp(puntos, 0, 6000);   // ninguna pantalla da tanto ni de lejos
         var e = 1 + (seg <= p.Par ? 1 : 0) + (golpes == 0 ? 1 : 0);
         var s = (int)Math.Ceiling(seg);
         var h = prog.TryGetValue(n, out var x) ? x : prog[n] = new Hito { S = s };
@@ -70,7 +75,7 @@ public class CroquetasChina(IWebHostEnvironment env, ConfigService cfg, MundoBri
 
         var total = prog.Values.Sum(v => v.P);
         var estrellas = prog.Values.Sum(v => v.E);
-        var superada = prog.Count >= lista.Count;
+        var superada = prog.Count >= PantallasPrueba;
         var nuevas = new List<Premio>();
         async Task Dar(string id)
         {

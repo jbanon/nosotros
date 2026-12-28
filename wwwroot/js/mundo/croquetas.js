@@ -11,6 +11,7 @@
   const token = () => document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
   const TOTAL_H = P.H + P.SUELO;
   let pasadas = +caja.dataset.pasadas || 0, cambio = false;
+  const PRUEBA = +caja.dataset.prueba || niveles.length;   // con estas pantallas se supera la prueba; las demás son el camino largo
 
   // ---------- miniaturas de la lista ----------
   for (const m of document.querySelectorAll('canvas[data-fondo]')) {
@@ -43,13 +44,15 @@
     ay: () => { nota(300, .32, 'sawtooth', .09, 0, 70); },
     ole: () => { [0, 1, 2, 4, 5].forEach((n, i) => nota(NOTAS[n], .22, 'triangle', .11, i * .1)); nota(NOTAS[6], .5, 'sine', .1, .5); },
     fin: () => { [4, 2, 1, 0].forEach((n, i) => nota(NOTAS[n] / 2, .3, 'triangle', .1, i * .16)); },
+    cae: s => { nota(NOTAS[5], .3, 'sine', .08, 0, NOTAS[1] / (1 + s * .2)); },
+    reloj: () => { nota(NOTAS[6], .05, 'square', .04); },
     gong: () => { nota(110, 1.4, 'sine', .16); nota(164, 1.1, 'sine', .07); nota(277, .7, 'triangle', .03); },
   };
 
   // ---------- estado ----------
   let st = null, nivel = null, fondo = null, fase = 'fuera';   // fuera | cartel | juego | pausa | final
   let raf = 0, antes = 0, acum = 0, reloj = 0, tiembla = 0;
-  const mando = { izq: false, der: false, pide: -1 };
+  const mando = { izq: false, der: false, arr: false, aba: false, pide: -1 };
   let chispas = [], rotulos = [];
 
   function medidas() {
@@ -67,12 +70,16 @@
   // ---------- HUD ----------
   const hud = { vidas: $('cq-vidas'), tiempo: $('cq-tiempo'), puntos: $('cq-puntos'), nombre: $('cq-nombre') };
   const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-  let hudAntes = '';
+  let hudAntes = '', quedaAntes = -1;
   function pintaHud() {
     const clave = `${st.vidas}|${Math.floor(st.t)}|${st.puntos}`;
-    if (clave === hudAntes) return; hudAntes = clave;
+    if (clave === hudAntes) return;
+    const queda = nivel.limite ? Math.max(0, Math.ceil(nivel.limite - st.t)) : 0;
+    if (nivel.limite && fase === 'juego' && queda !== quedaAntes && queda <= 10 && queda > 0) SON.reloj();   // los últimos diez segundos, tic a tic
+    hudAntes = clave; quedaAntes = queda;
     [...hud.vidas.children].forEach((f, i) => f.classList.toggle('apagado', i >= st.vidas));
-    hud.tiempo.textContent = mmss(st.t); hud.tiempo.classList.toggle('tarde', st.t > nivel.par);
+    // contrarreloj: el marcador cuenta hacia atrás lo que queda
+    hud.tiempo.textContent = nivel.limite ? 'quedan ' + mmss(queda) : mmss(st.t); hud.tiempo.classList.toggle('tarde', nivel.limite ? queda <= 15 : st.t > nivel.par);
     hud.puntos.textContent = st.puntos;
   }
 
@@ -90,10 +97,11 @@
       else if (e.k === 'bote') SON.bote(e.s);
       else if (e.k === 'tira') { mando.pide = -1; SON.tira(); }
       else if (e.k === 'crac') { miga(e.x, e.y + 6, 12, '#cfae66'); rotulos.push({ x: e.x, y: e.y, txt: '+' + AJ.ROMPE, t: 0 }); SON.crac(); }
-      else if (e.k === 'premio') { rotulos.push({ x: st.jug.x, y: P.H - 52, txt: NOMBRES[e.tipo] || '', t: 0, gordo: true }); SON.premio(); }
+      else if (e.k === 'cae') { vapor(e.x, 18, 8, 60); SON.cae(e.s); }
+      else if (e.k === 'premio') { rotulos.push({ x: st.jug.x, y: st.jug.y - 52, txt: NOMBRES[e.tipo] || '', t: 0, gordo: true }); SON.premio(); }
       else if (e.k === 'petardo') { tiembla = .35; SON.petardo(); }
-      else if (e.k === 'escudo') { vapor(st.jug.x, P.H - 20, 10, 90); SON.escudo(); }
-      else if (e.k === 'ay') { tiembla = .4; miga(st.jug.x, P.H - 20, 10, '#f6e7c6'); SON.ay(); navigator.vibrate?.(80); }
+      else if (e.k === 'escudo') { vapor(st.jug.x, st.jug.y - 20, 10, 90); SON.escudo(); }
+      else if (e.k === 'ay') { tiembla = .4; miga(st.jug.x, st.jug.y - 20, 10, '#f6e7c6'); SON.ay(); navigator.vibrate?.(80); }
     }
   }
 
@@ -105,15 +113,18 @@
     if (fondo) c.drawImage(fondo, 0, 0, P.W, TOTAL_H);
     if (st.te > 0) { c.fillStyle = `rgba(47,111,115,${.16 * Math.min(1, st.te)})`; c.fillRect(0, 0, P.W, TOTAL_H); }
     for (const p of st.tablas) P.tabla(c, p);
-    for (const p of st.palillos) P.palillo(c, p, P.H - 6, t);
+    for (const e of st.escaleras) P.escalera(c, e);
+    for (const l of st.lluvia) if (l.a - st.t < AJ.AVISO) P.vaporera(c, l.x, AJ.R[l.s], 1 - (l.a - st.t) / AJ.AVISO, t);
+    for (const p of st.palillos) P.palillo(c, p, p.pie - 6, t);
     for (const q of st.premios) P.ayuda(c, q.tipo, q.x, q.y, AJ.PREMIO.r, t, q.suelo && q.vida < 2);
     // Briska
-    const alto = 54, ancho = perra.naturalWidth ? alto * perra.naturalWidth / perra.naturalHeight : 40, anda = mando.izq !== mando.der && fase === 'juego';
-    c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(j.x, P.H + 1, 15, 3.5, 0, 0, Math.PI * 2); c.fill();
-    if (j.escudo) { P.halo(c, j.x, P.H - 24, 44, 'rgba(255,150,80,.55)'); c.strokeStyle = 'rgba(214,60,40,.8)'; c.lineWidth = 1.6; c.setLineDash([4, 4]); c.lineDashOffset = -t * 20; c.beginPath(); c.arc(j.x, P.H - 24, 27, 0, Math.PI * 2); c.stroke(); c.setLineDash([]); }
-    P.halo(c, j.x, P.H - 24, 36, 'rgba(255,238,205,.5)');   // un poco de luz detrás: Briska es negra y hay fondos oscuros
+    const alto = 54, ancho = perra.naturalWidth ? alto * perra.naturalWidth / perra.naturalHeight : 40, pies = j.y, trepa = !!j.esc && mando.arr !== mando.aba && fase === 'juego';
+    const anda = (trepa || (!j.esc && mando.izq !== mando.der)) && fase === 'juego';
+    if (!j.esc) { c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(j.x, pies + 1, 15, 3.5, 0, 0, Math.PI * 2); c.fill(); }
+    if (j.escudo) { P.halo(c, j.x, pies - 24, 44, 'rgba(255,150,80,.55)'); c.strokeStyle = 'rgba(214,60,40,.8)'; c.lineWidth = 1.6; c.setLineDash([4, 4]); c.lineDashOffset = -t * 20; c.beginPath(); c.arc(j.x, pies - 24, 27, 0, Math.PI * 2); c.stroke(); c.setLineDash([]); }
+    P.halo(c, j.x, pies - 24, 36, 'rgba(255,238,205,.5)');   // un poco de luz detrás: Briska es negra y hay fondos oscuros
     if (!(j.invul > 0 && Math.floor(t * 12) % 2)) {
-      c.save(); c.translate(j.x, P.H + 3 - (anda ? Math.abs(Math.sin(t * 16)) * 2.5 : 0)); c.scale(j.mira < 0 ? -1 : 1, 1); if (anda) c.rotate(Math.sin(t * 16) * .05);
+      c.save(); c.translate(j.x, pies + 3 - (anda ? Math.abs(Math.sin(t * 16)) * 2.5 : 0)); c.scale(j.mira < 0 ? -1 : 1, 1); if (anda) c.rotate(Math.sin(t * 16) * .05);
       if (perra.naturalWidth) c.drawImage(perra, -ancho / 2, -alto, ancho, alto);
       else { c.fillStyle = '#1c1a17'; c.fillRect(-10, -30, 20, 30); }
       c.restore();
@@ -146,7 +157,7 @@
     if (fase === 'juego') {
       acum += dt;
       while (acum >= AJ.DT && st.estado === 'jugando') {
-        M.paso(st, { izq: mando.izq, der: mando.der, tira: mando.pide >= 0 && reloj - mando.pide < .16 });
+        M.paso(st, { izq: mando.izq, der: mando.der, arr: mando.arr, aba: mando.aba, tira: mando.pide >= 0 && reloj - mando.pide < .16 });
         eventos(); acum -= AJ.DT;
       }
       pintaHud();
@@ -167,19 +178,22 @@
   function abre(n) {
     nivel = niveles.find(x => x.n === n); if (!nivel) return;
     audio();
-    st = M.crear(nivel); chispas = []; rotulos = []; acum = 0; tiembla = 0; hudAntes = ''; mando.izq = mando.der = false; mando.pide = -1;
+    st = M.crear(nivel); chispas = []; rotulos = []; acum = 0; tiembla = 0; hudAntes = ''; mando.izq = mando.der = mando.arr = mando.aba = false; mando.pide = -1;
+    const conEscalera = !!nivel.escaleras?.length;
+    pantalla.classList.toggle('cq-con-escalera', conEscalera);   // los botones ▲ ▼ solo salen donde hay por dónde subir
     pantalla.hidden = false; document.body.classList.add('cq-jugando');
     hud.nombre.textContent = `${nivel.n} · ${nivel.nombre}`;
     medidas(); pintaHud();
     fase = 'cartel';
     muestra(`<p class="cq-sobre">Pantalla ${nivel.n} de ${niveles.length}</p><h2>${esc(nivel.nombre)}</h2><p class="cq-frase">${esc(nivel.frase)}</p>
+      ${nivel.limite ? `<p class="cq-aviso">Contrarreloj: tienes <b>${nivel.limite} segundos</b>.</p>` : ''}${conEscalera ? '<p class="cq-aviso">Con <b>▲</b> y <b>▼</b> se sube y se baja por la escalera. En la escalera no se tira.</p>' : ''}${nivel.lluvia?.length ? '<p class="cq-aviso">Caen más del cielo: la <b>vaporera</b> avisa por dónde.</p>' : ''}
       <p class="cq-meta">Segunda estrella: en menos de <b>${nivel.par} s</b>. Tercera: sin un solo croquetazo.</p>
       <button type="button" class="mu-boton" data-ir="empieza">¡A por ellas!</button>`);
     cancelAnimationFrame(raf); antes = performance.now(); raf = requestAnimationFrame(tic);
   }
   function empieza() { cartel.hidden = true; fase = 'juego'; antes = performance.now(); SON.gong(); }
   function pausa(si) {
-    if (si && fase === 'juego') { fase = 'pausa'; mando.izq = mando.der = false; muestra(`<h2>Pausa</h2><p class="cq-frase">Las croquetas esperan. Flotando. Con muy mala cara.</p><button type="button" class="mu-boton" data-ir="sigue">Seguir</button><button type="button" class="cq-otro" data-ir="salir">Salir</button>`); }
+    if (si && fase === 'juego') { fase = 'pausa'; mando.izq = mando.der = mando.arr = mando.aba = false; muestra(`<h2>Pausa</h2><p class="cq-frase">Las croquetas esperan. Flotando. Con muy mala cara.</p><button type="button" class="mu-boton" data-ir="sigue">Seguir</button><button type="button" class="cq-otro" data-ir="salir">Salir</button>`); }
     else if (!si && fase === 'pausa') { cartel.hidden = true; fase = 'juego'; antes = performance.now(); }
   }
   function sal() {
@@ -194,10 +208,11 @@
     '«Impecable. No pienso repetirlo.»',
   ];
   async function final() {
-    fase = 'final'; mando.izq = mando.der = false;
+    fase = 'final'; mando.izq = mando.der = mando.arr = mando.aba = false;
     if (st.estado === 'perdida') {
       SON.fin();
-      muestra(`<p class="cq-sobre">${esc(nivel.nombre)}</p><h2>Croquetazo final</h2><p class="cq-frase">${SHI[0]}</p>
+      const sinTiempo = st.vidas > 0;   // con farolillos encendidos, lo que se ha acabado es el tiempo
+      muestra(`<p class="cq-sobre">${esc(nivel.nombre)}</p><h2>${sinTiempo ? 'Se acabó el incienso' : 'Croquetazo final'}</h2><p class="cq-frase">${sinTiempo ? '«El tiempo no espera a nadie. Yo sí, pero yo soy de piedra.»' : SHI[0]}</p>
         <button type="button" class="mu-boton" data-ir="repite">Otra vez</button><button type="button" class="cq-otro" data-ir="salir">Salir</button>`);
       return;
     }
@@ -220,7 +235,9 @@
     cambio = true; pasadas = Math.max(pasadas, nivel.n);
     const nuevas = (r.briskas || []).map(b => `<div class="cq-briska">${b.img ? `<img src="${esc(b.img)}" alt="" />` : ''}<p><small>¡Briska nueva!</small><b>${esc(b.nombre)}</b><span>${esc(b.frase)}</span></p></div>`).join('');
     const hay = nivel.n < niveles.length;
-    pinta(`${nuevas}${r.superada && !hay ? '<p class="cq-meta">Prueba de los reflejos, <b>superada</b>. ' + r.estrellasTotal + ' estrellas de ' + niveles.length * 3 + '.</p>' : ''}
+    const hito = nivel.n === PRUEBA && r.superada ? `<p class="cq-meta">Prueba de los reflejos, <b>superada</b>.${hay ? ' Quedan ' + (niveles.length - PRUEBA) + ' pantallas más, por si te has quedado con hambre.' : ''}</p>`
+      : !hay ? `<p class="cq-meta">Las ${niveles.length} pantallas. ${r.estrellasTotal} estrellas de ${niveles.length * 3}.</p>` : '';
+    pinta(`${nuevas}${hito}
       ${hay ? '<button type="button" class="mu-boton" data-ir="sigue-pantalla">Siguiente pantalla</button>' : '<button type="button" class="mu-boton" data-ir="salir">Volver con el maestro</button>'}
       <button type="button" class="cq-otro" data-ir="repite">Repetir esta</button>${hay ? '<button type="button" class="cq-otro" data-ir="salir">Salir</button>' : ''}`, true);
     if (nuevas) SON.premio();
@@ -259,7 +276,7 @@
   const debajo = e => document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-mando]')?.dataset.mando || null;
   function mandos() {
     const v = new Set(dedos.values());
-    mando.izq = v.has('izq'); mando.der = v.has('der');
+    mando.izq = v.has('izq'); mando.der = v.has('der'); mando.arr = v.has('arr'); mando.aba = v.has('aba');
     for (const b of botones) b.classList.toggle('pulsado', v.has(b.dataset.mando));
   }
   function toca(e, k) {
@@ -277,13 +294,15 @@
     if (fase === 'fuera') return;
     if (e.key === 'ArrowLeft' || e.key === 'a') mando.izq = true;
     else if (e.key === 'ArrowRight' || e.key === 'd') mando.der = true;
+    else if (nivel?.escaleras?.length && (e.key === 'ArrowUp' || e.key === 'w')) mando.arr = true;   // donde hay escalera, la flecha de arriba es para subir
+    else if (e.key === 'ArrowDown' || e.key === 's') mando.aba = true;
     else if (e.key === ' ' || e.key === 'ArrowUp') { if (fase === 'juego') { if (!e.repeat) mando.pide = reloj; } else if (fase === 'cartel') empieza(); else return; }   // en pausa y al final, el espacio es del botón enfocado
     else if (e.key === 'p' || e.key === 'P') pausa(fase === 'juego');
     else if (e.key === 'Escape') { if (fase === 'juego') pausa(true); else if (fase !== 'final') sal(); }
     else return;
     e.preventDefault();
   });
-  window.addEventListener('keyup', e => { if (e.key === 'ArrowLeft' || e.key === 'a') mando.izq = false; else if (e.key === 'ArrowRight' || e.key === 'd') mando.der = false; });
+  window.addEventListener('keyup', e => { if (e.key === 'ArrowLeft' || e.key === 'a') mando.izq = false; else if (e.key === 'ArrowRight' || e.key === 'd') mando.der = false; else if (e.key === 'ArrowUp' || e.key === 'w') mando.arr = false; else if (e.key === 'ArrowDown' || e.key === 's') mando.aba = false; });
   $('cq-pausa').addEventListener('click', () => pausa(fase === 'juego'));
   $('cq-salir').addEventListener('click', () => { if (fase === 'juego') pausa(true); else sal(); });
   const bMudo = $('cq-mudo');

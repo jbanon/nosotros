@@ -71,7 +71,7 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
     /// </summary>
     public static readonly Briska[] China =
     [
-        new("kungfu", "Briska Kung Fu", "Postura de la grulla, mirada de tigre y reflejos de croqueta: desaparece antes de que la veas.", Como: "Se gana pasando las cinco pantallas de la prueba de los reflejos"),
+        new("kungfu", "Briska Kung Fu", "Postura de la grulla, mirada de tigre y reflejos de croqueta: desaparece antes de que la veas.", Como: "Se gana pasando las cinco primeras pantallas de la prueba de los reflejos"),
         new("dragon", "Briskadragón", "Baila la danza del dragón de Año Nuevo. La cabeza va por un lado y la cola, por donde le da la gana.", Como: "Se gana reuniendo 12 estrellas en la prueba de los reflejos"),
         new("terracota", "Briska de Terracota", "La guerrera número 8.001. Es la única que se mueve cuando nadie mira. Sobre todo si huele a merienda.", Como: "Se gana montando los seis puzzles de la prueba de la paciencia"),
         new("opera", "Briska de la Ópera", "Plumas de faisán, mangas de agua y muchísimo drama. Sobre todo si el cuenco está vacío.", Como: "Se gana resolviendo los casos de la prueba del olfato"),

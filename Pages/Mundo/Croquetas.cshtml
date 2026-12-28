@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
 }
 <partial name="_Simbolos" />
-<div class="mu mu-china cq" id="cq" data-pasadas="@pasadas" data-briska="@(kungfu.Img ?? "/img/briska/premios/kungfu.webp")">
+<div class="mu mu-china cq" id="cq" data-pasadas="@pasadas" data-prueba="@Love.Services.CroquetasChina.PantallasPrueba" data-briska="@(kungfu.Img ?? "/img/briska/premios/kungfu.webp")">
     <header class="cq-cab">
         <a class="mu-volver" href="/Mundo/China" aria-label="Volver a China">‹</a>
         <span class="mu-sello" lang="zh" title="wán · jugar">玩</span>
@@ -24,9 +24,13 @@
         <svg class="mu-shi" aria-hidden="true"><use href="#mu-shi" /></svg>
         <div class="mu-bocadillo">
             <p class="mu-quien">El maestro Shi <span>examinador de reflejos</span></p>
-            @if (Model.Superada)
+            @if (pasadas >= Model.Pantallas.Count)
             {
-                <p>«Cinco pantallas. Lo he visto con mis propios ojos de piedra. Ahora, a por las estrellas: la paciencia la tengo yo.»</p>
+                <p>«Diez de diez. Hasta el desierto, hasta el puerto. Ya solo quedan las estrellas, y la paciencia la tengo yo.»</p>
+            }
+            else if (Model.Superada)
+            {
+                <p>«Cinco pantallas. Lo he visto con mis propios ojos de piedra. La prueba está superada… pero China es grande, cachorra: quedan cinco más.»</p>
             }
             else
             {
@@ -41,6 +45,10 @@
         {
             var h = Model.Progreso.GetValueOrDefault(p.N);
             var abierta = p.N <= pasadas + 1;
+            @if (p.N == Love.Services.CroquetasChina.PantallasPrueba + 1)
+            {
+                <li class="cq-tramo"><b>El camino largo</b><span>Cinco pantallas más, China adelante: escaleras, croquetas que caen del cielo y una contrarreloj. No cuentan para el sello; sí para las estrellas y el récord.</span></li>
+            }
             <li>
                 <button type="button" class="cq-nivel @(abierta ? "" : "cerrada") @(h != null ? "hecha" : "")" data-pantalla="@p.N" disabled="@(!abierta)">
                     <span class="cq-mini"><canvas data-fondo="@p.Id" width="216" height="150"></canvas>@if (!abierta) { <svg aria-hidden="true"><use href="#mu-candado" /></svg> }</span>
@@ -63,7 +71,7 @@
             <li class="@(mia ? "mia" : "")">
                 <span class="mu-briska-marco">@if (img != null) { <img src="@img" alt="" loading="lazy" /> }</span>
                 <b>@b.Nombre</b>
-                <span>@(mia ? b.Frase : b.Id == "kungfu" ? $"Pasa las cinco pantallas ({pasadas} de {Model.Pantallas.Count})" : $"Reúne {Love.Services.CroquetasChina.EstrellasDragon} estrellas ({Model.Estrellas} de {Model.Pantallas.Count * 3})")</span>
+                <span>@(mia ? b.Frase : b.Id == "kungfu" ? $"Pasa las cinco primeras pantallas ({Math.Min(pasadas, Love.Services.CroquetasChina.PantallasPrueba)} de {Love.Services.CroquetasChina.PantallasPrueba})" : $"Reúne {Love.Services.CroquetasChina.EstrellasDragon} estrellas ({Model.Estrellas} de {Model.Pantallas.Count * 3})")</span>
             </li>
         }
     </ul>
@@ -74,9 +82,10 @@
         <li>Cada croqueta pinchada se parte en <b>dos más pequeñas</b>. Las más pequeñas desaparecen.</li>
         <li>Si una te toca, <b>croquetazo</b>: se apaga un farolillo. Tienes tres.</li>
         <li>Caen <b>ayudas</b>: palillo doble, palillo con gancho (se queda clavado), té (todo va despacio), farolillo protector, petardo y farolillo de repuesto.</li>
+        <li>Desde la pantalla 6 hay <b>escaleras</b>: con <b>▲ ▼</b> se sube a un piso, desde donde también se tira. Si se acaba el piso, Briska cae de pie.</li>
         <li><b>Estrellas</b>: una por pasar la pantalla, otra por hacerlo a tiempo y otra por no llevarte ni un croquetazo.</li>
     </ul>
-    <p class="cq-nota">En el ordenador: flechas, espacio para el palillo y P para la pausa.</p>
+    <p class="cq-nota">En el ordenador: flechas (arriba y abajo, para la escalera), espacio para el palillo y P para la pausa.</p>
 </div>
 
 <div class="cq-pantalla" id="cq-pantalla" hidden>
@@ -95,6 +104,10 @@
     <div class="cq-mandos">
         <button type="button" class="cq-btn" data-mando="izq" aria-label="Izquierda">◀</button>
         <button type="button" class="cq-btn" data-mando="der" aria-label="Derecha">▶</button>
+        <div class="cq-sube">
+            <button type="button" class="cq-btn" data-mando="arr" aria-label="Subir por la escalera">▲</button>
+            <button type="button" class="cq-btn" data-mando="aba" aria-label="Bajar por la escalera">▼</button>
+        </div>
         <div class="cq-centro">
             <button type="button" class="cq-mini-btn" id="cq-pausa" aria-label="Pausa">❚❚</button>
             <button type="button" class="cq-mini-btn" id="cq-mudo" aria-label="Sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path class="ondas" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" /><path class="tacha" d="M16 9l5 6M21 9l-5 6" /></svg></button>

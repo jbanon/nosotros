@@ -1236,6 +1236,12 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   `wwwroot/js/mundo/croquetas-motor.js`, pantallas en `Seed/mundo/china/croquetas.json` y bot en `tools/mundo/croquetas-sim.js` (pasarlo
   al tocar pantallas o ajustes: el bot fino debe ganar siempre). Todo dibujado en canvas, sin imágenes de fuera. Récord «croquetas» en Marcas
   (suma de puntos); lo apunta el servidor, que también cuenta las estrellas.
+- **El camino largo: pantallas 6 a 10** (Javier, 2026-12-28). Jardines de Suzhou, caravana de Dunhuang, Templo del Cielo, montañas
+  Amarillas y puerto de los juncos. Pantallas nuestras; del género solo la progresión: **escaleras y pisos** (▲ ▼, solo salen donde hay
+  escalera; en la escalera no se tira; si se acaba el piso, Briska cae sin daño), **croquetas que caen del cielo** a su hora (una vaporera
+  avisa por dónde; si el campo se queda vacío, se adelantan) y **una contrarreloj** (la 8: 60 s). **La prueba sigue siendo las cinco
+  primeras** (`CroquetasChina.PantallasPrueba`): Kung Fu y el sello no se mueven y nadie pierde nada; las cinco nuevas suman estrellas
+  (Briskadragón sigue en 12, ahora de 30) y récord. Lo que el bot no garantiza se prueba con `tools/mundo/croquetas-pruebas.js`.
 
 
 ## Nuestro 2026 (Javier, 2026-12-27) — `/Juegos/Resumen`

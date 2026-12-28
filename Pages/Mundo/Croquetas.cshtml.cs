@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Love.Pages.Mundo;
 
-/// <summary>«Croquetas al vapor»: la prueba de los reflejos de China. La página enseña las cinco pantallas y lo que lleva cada
+/// <summary>«Croquetas al vapor»: la prueba de los reflejos de China. La página enseña las diez pantallas y lo que lleva cada
 /// uno; el juego corre en el móvil y manda cada pantalla pasada a <see cref="OnPostPasadaAsync"/>.</summary>
 public class CroquetasModel(CroquetasChina croquetas, Briskas briskas) : PageModel
 {
@@ -14,7 +14,7 @@ public class CroquetasModel(CroquetasChina croquetas, Briskas briskas) : PageMod
     public List<CroquetasChina.Pantalla> Pantallas { get; private set; } = [];
     public Dictionary<int, CroquetasChina.Hito> Progreso { get; private set; } = [];
     public int Estrellas => Progreso.Values.Sum(h => h.E);
-    public bool Superada => Pantallas.Count > 0 && Progreso.Count >= Pantallas.Count;
+    public bool Superada => Progreso.Count >= CroquetasChina.PantallasPrueba;
     /// <summary>Las dos Briskas que da esta prueba: dibujo y si ya la tiene.</summary>
     public List<(Briskas.Briska B, string? Img, bool Mia)> Premios { get; private set; } = [];
 

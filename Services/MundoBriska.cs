@@ -61,7 +61,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// <summary>Las cinco pruebas del maestro Shi y lo demás que lleva China. Se irán abriendo entrega a entrega.</summary>
     public static readonly Apartado[] China =
     [
-        new("arcade", "玩", "wán · jugar", "La prueba de los reflejos", "Croquetas al vapor: un palillo, cinco pantallas y demasiadas cosas botando.", "/Mundo/Croquetas", "Reflejos"),
+        new("arcade", "玩", "wán · jugar", "La prueba de los reflejos", "Croquetas al vapor: un palillo, diez pantallas y demasiadas cosas botando.", "/Mundo/Croquetas", "Reflejos"),
         new("puzzles", "拼", "pīn · juntar", "La prueba de la paciencia", "La Gran Muralla, los guerreros de terracota… pieza a pieza, que así se hicieron.", "/Mundo/Puzzles", "Paciencia"),
         new("murdokus", "案", "àn · caso", "La prueba del olfato", "Alguien ha roto el jarrón Ming. Todos dicen que ya estaba así.", "/Mundo/Murdokus", "Olfato"),
         new("cuentos", "书", "shū · libro", "La prueba del oído", "El Rey Mono, la Serpiente Blanca, Mulan… cuentos de los que no se duerme nadie.", "/Mundo/Cuentos", "Oído"),
