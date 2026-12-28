@@ -3,6 +3,7 @@
 // Para el duelo queda `window.Solitario`: empezar(semilla, roba), estado().
 (function () {
   const raiz = document.getElementById('so'); if (!raiz) return;
+  const deMundo = new URLSearchParams(location.search).get('de') === 'mundo';   // se viene de la prueba de Francia
   const M = window.SolitarioMotor, D = JSON.parse(document.getElementById('so-datos').textContent);
   const $ = id => document.getElementById(id);
   const mesa = $('so-mesa'), velo = $('so-velo'), cartel = $('so-cartel'), aviso = $('so-aviso');
@@ -276,12 +277,13 @@
     if (delDia === D.hoy) { const h = hechos(); h['r' + st.roba] = Math.min(t, h['r' + st.roba] || t); guarda(HECHOS, h); }
     const cab = `<img class="so-mozo" src="/img/solitario/rey.webp" alt=""><p class="so-sobre">${delDia ? 'Reparto del día' : 'Partida ganada'} · robando ${res.roba}</p>
       <h2>¡Redondo!</h2><p class="so-cifra"><b>${mmss(t)}</b> en ${res.jugadas} jugadas</p>`;
-    const botones = `<button type="button" class="so-boton" data-va="menu">Otra partida</button><a class="so-enlace" href="/Juegos/Records">Ver los récords</a>`;
+    const botones = `<button type="button" class="so-boton" data-va="menu">Otra partida</button><a class="so-enlace" href="/Juegos/Records">Ver los récords</a>${deMundo ? '<a class="so-enlace" href="/Mundo/Francia">Volver a Francia</a>' : ''}`;
     setTimeout(() => muestra(cab + '<p class="so-nota">Apuntando…</p>' + botones), 900);
     const r = await manda(res);
     setTimeout(() => {
       if (velo.hidden || !acabada) return;
-      muestra(cab + `<p class="so-nota">${r?.rechazada ? 'Esta no cuenta para los récords: no le han salido las cuentas al café.' : !r ? 'No se ha podido apuntar. Se apuntará la próxima vez que abras el solitario.' : r.record ? '<b>¡Récord tuyo!</b>' : 'Tu mejor tiempo: ' + mmss(r.mejor) + '.'}</p>` + botones);
+      const premios = (r?.briskas || []).map(b => `<p class="so-premio">${b.img ? `<img src="${b.img}" alt="" width="96" height="108">` : ''}<b>¡${b.nombre}!</b><br>${b.frase}</p>`).join('');
+      muestra(cab + premios + `<p class="so-nota">${r?.rechazada ? 'Esta no cuenta para los récords: no le han salido las cuentas al café.' : !r ? 'No se ha podido apuntar. Se apuntará la próxima vez que abras el solitario.' : r.record ? '<b>¡Récord tuyo!</b>' : 'Tu mejor tiempo: ' + mmss(r.mejor) + '.'}</p>` + botones);
       if (r?.dado) setTimeout(() => window.dadoBriska?.(r.dado), 1200);
     }, 950);
   }

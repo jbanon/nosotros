@@ -51,6 +51,8 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         public bool RotuloAbajo { get; init; }
         /// <summary>El rótulo del mapa va a la izquierda del punto (cuando el vecino de la derecha lo pisa).</summary>
         public bool RotuloIzquierda { get; init; }
+        /// <summary>El rótulo del mapa, a la derecha del punto (Francia: debajo le pisa «Casa»).</summary>
+        public bool RotuloDerecha { get; init; }
         /// <summary>Nombre corto para el mapa, si el entero no cabe.</summary>
         public string? RotuloMapa { get; init; }
         /// <summary>Dónde cae en el mapa.</summary>
@@ -312,7 +314,28 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
-    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido];
+    /// <summary>La décima parada. Solo existe para los demás a partir de <c>Abre</c>. La primera prueba es el solitario del café.</summary>
+    public static readonly Pais Francia = new("francia", "Francia", "France", "fr", "/Mundo/Francia")
+    {
+        Parada = "Décima parada", Icono = "mu-cruasan", Maestro = "La maestra Colette", Lon = 2.35, Lat = 48.86, Episodio = 10, RotuloDerecha = true,   // París
+        Abre = new DateTime(2027, 2, 25, 16, 0, 0),
+        Resumen = "La maestra Colette, una cerda trufera con la mejor nariz de Francia; cinco pruebas, seis Briskas y una lección: oler sin comer.",
+        Emoji = "🥐", SalaTexto = "Seis disfraces más. El de mimo lleva atrapado en una caja invisible desde el martes.", BriskaSello = "trufera",
+        Pruebas =
+        [
+            new("arcade", "jeu", "jeu · juego", "La prueba de la calma", "El solitario del café: siete montones, una baraja y ninguna prisa. Hay que sacar uno entero.", "/Juegos/Solitario?de=mundo", "Calma", "camarera"),
+            new("puzzles", "image", "image · imagen", "La prueba de la paciencia", "Tres fotos de un país que se mira despacio, desde una silla.", "/Mundo/Francia/Puzzles", "Paciencia", "mimo") { Pronto = true },
+            new("murdokus", "indice", "indice · pista", "La prueba del olfato", "Misterios de panadería y de museo. La nariz es para saber, no para comer.", "/Mundo/Francia/Murdokus", "Olfato", "perfumista") { Pronto = true },
+            new("cuentos", "conte", "conte · cuento", "La prueba del oído", "Cuentos con gatos que mandan, botas que corren y ogros que duermen la siesta.", "/Mundo/Francia/Cuentos", "Oído", "botas") { Pronto = true },
+            new("historia", "mémoire", "mémoire · memoria", "La prueba de la memoria", "Unos chicos que encontraron una cueva pintada y otro que inventó cómo leer con los dedos.", "/Mundo/Francia/Historia", "Memoria", "ciclista") { Pronto = true },
+        ],
+        Extras =
+        [
+            new("tour", "balade", "balade · paseo", "Un paseo por Francia", "De los acantilados del norte a la lavanda del sur, sin correr.", "/Mundo/Francia/Tour") { Pronto = true },
+        ],
+    };
+
+    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia];
     /// <summary>
     /// Las que se enseñan en el mapa y en el pasaporte: las que ya puede abrir y, cerrada, solo la siguiente («próximamente»).
     /// De las de más allá no se dice ni el nombre: el destino es sorpresa.
@@ -344,6 +367,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(Laponia.Llegada, "laponia/llegada.md", "diario", "De cómo llegamos a Laponia con un oso que toca el tambor", "Diario de Bripulgosa · Laponia, día 1", "matka", "Leído", "/Mundo/Laponia", "laponia"),
         new(Noruega.Llegada, "noruega/llegada.md", "diario", "De cómo llegamos a Noruega y nos cobraron la entrada", "Diario de Bripulgosa · Noruega, día 1", "reise", "Leído", "/Mundo/Noruega", "noruega"),
         new(ReinoUnido.Llegada, "reinounido/llegada.md", "diario", "De cómo llegamos a Londres oliendo a pescado", "Diario de Bripulgosa · Reino Unido, día 1", "diary", "Leído", "/Mundo/ReinoUnido", "reinounido"),
+        new(Francia.Llegada, "francia/llegada.md", "diario", "De cómo llegamos a París dentro de una cesta", "Diario de Bripulgosa · Francia, día 1", "journal", "Leído", "/Mundo/Francia", "francia"),
         new(ReinoUnido.Despedida, "reinounido/sello.md", "diario", "De cómo nos sellaron a las cinco en punto", "Diario de Bripulgosa · Reino Unido, último día", "Britain", "Sellado", "/Mundo", "reinounido"),
         new(Noruega.Despedida, "noruega/sello.md", "diario", "De cómo nos sellaron con una pata mojada", "Diario de Bripulgosa · Noruega, último día", "Norge", "Sellado", "/Mundo", "noruega"),
         new(Laponia.Despedida, "laponia/sello.md", "diario", "De cómo nos selló una señora con cuernos", "Diario de Bripulgosa · Laponia, último día", "Lappi", "Sellado", "/Mundo", "laponia"),

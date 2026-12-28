@@ -84,3 +84,6 @@
 @keyframes so-cae { to { transform: translate(30px, 110vh) rotate(540deg); } }
 @media (max-height: 560px) { .so-mozo { width: 60px; } .so-barra { padding-top: 10px; } .so-accion { flex-direction: row; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .so-carta, .so-giro { transition: none !important; } }
+
+/* La Briska que se gana con la prueba de Francia */
+.so-premio { margin: 10px 0; text-align: center; } .so-premio img { display: block; margin: 0 auto 4px; width: 84px; height: auto; }

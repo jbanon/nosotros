@@ -11,15 +11,31 @@
     var laponia = Love.Services.MundoBriska.Laponia.YaAbierto;
     var noruega = Love.Services.MundoBriska.Noruega.YaAbierto;
     var reinounido = Love.Services.MundoBriska.ReinoUnido.YaAbierto;
+    var francia = Love.Services.MundoBriska.Francia.YaAbierto;
     var nuevoMundo = false;
     if (int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var uidMundo))
     {
         var hechoMundo = await MundoB.Hecho(uidMundo);
         nuevoMundo = !hechoMundo.Contains(Love.Services.MundoBriska.Visto)
-            || (reinounido ? !hechoMundo.Contains(Love.Services.MundoBriska.ReinoUnido.Llegada) : noruega ? !hechoMundo.Contains(Love.Services.MundoBriska.Noruega.Llegada) : laponia ? !hechoMundo.Contains(Love.Services.MundoBriska.Laponia.Llegada) : rusia ? !hechoMundo.Contains(Love.Services.MundoBriska.Rusia.Llegada) : egipto ? !hechoMundo.Contains(Love.Services.MundoBriska.Egipto.Llegada) : arabia ? !hechoMundo.Contains(Love.Services.MundoBriska.Arabia.Llegada) : india ? !hechoMundo.Contains(Love.Services.MundoBriska.India.Llegada) : japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
+            || (francia ? !hechoMundo.Contains(Love.Services.MundoBriska.Francia.Llegada) : reinounido ? !hechoMundo.Contains(Love.Services.MundoBriska.ReinoUnido.Llegada) : noruega ? !hechoMundo.Contains(Love.Services.MundoBriska.Noruega.Llegada) : laponia ? !hechoMundo.Contains(Love.Services.MundoBriska.Laponia.Llegada) : rusia ? !hechoMundo.Contains(Love.Services.MundoBriska.Rusia.Llegada) : egipto ? !hechoMundo.Contains(Love.Services.MundoBriska.Egipto.Llegada) : arabia ? !hechoMundo.Contains(Love.Services.MundoBriska.Arabia.Llegada) : india ? !hechoMundo.Contains(Love.Services.MundoBriska.India.Llegada) : japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
     }
 }
-@if (reinounido)
+@if (francia)
+{
+<a class="mu-tarjeta mu-tarjeta-francia" href="/Mundo">
+    <span class="mu-tarjeta-arte" aria-hidden="true">
+    <svg class="mu-tarjeta-farol mu-tarjeta-cupula" viewBox="0 0 48 38" aria-hidden="true"><path d="M5 28C2 18 8 8 18 6c4-3 9-3 13 0 10 2 15 12 12 22-3 2-7 1-8-3-1-5-5-9-11-9s-10 4-11 9c-1 4-5 5-8 3z" fill="#f0b45a" stroke="#8a4f14" stroke-width="1.500" stroke-linejoin="round" /><path d="M18 6c-1 4 0 8 2 11M31 6c1 4 0 8-2 11M9 12c2 3 5 5 8 6M40 12c-2 3-5 5-8 6" fill="none" stroke="#8a4f14" stroke-width="1.400" stroke-linecap="round" /></svg>
+    <span class="mu-tarjeta-hanzi" lang="fr" aria-hidden="true">France</span>
+    </span>
+    <span class="mu-tarjeta-txt">
+        <small>Briska por el mundo@(nuevoMundo ? " · ¡nuevo!" : "")</small>
+        <b>Décima parada: Francia</b>
+        <span>@(nuevoMundo ? "Una cesta de merienda llega a París. En el café hay un cruasán solo y alguien que lo ha visto todo." : "La maestra Colette, una cerda trufera con la mejor nariz de Francia; cinco pruebas y una lección: oler sin comer.")</span>
+    </span>
+    <span class="mu-tarjeta-ir" aria-hidden="true">›</span>
+</a>
+}
+else if (reinounido)
 {
 <a class="mu-tarjeta mu-tarjeta-reinounido" href="/Mundo">
     <span class="mu-tarjeta-arte" aria-hidden="true">

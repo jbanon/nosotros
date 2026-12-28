@@ -16,7 +16,7 @@
 <div class="so" id="so" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
     <div class="so-toldo" aria-hidden="true"></div>
     <header class="so-barra">
-        <a class="so-btn" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        @if (Request.Query["de"] == "mundo" && Love.Services.MundoBriska.Francia.Abierto(User)) { <a class="so-btn" href="/Mundo/Francia" aria-label="Volver a Francia">‹</a> } else { <a class="so-btn" href="/Juegos" aria-label="Volver a Juegos">‹</a> }
         <div class="so-marcador"><span><b id="so-tiempo">0:00</b><small>tiempo</small></span><span><b id="so-movs">0</b><small>jugadas</small></span></div>
         <button type="button" class="so-btn so-ancho" id="so-menu">Repartir</button>
     </header>

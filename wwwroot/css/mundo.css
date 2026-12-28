@@ -849,11 +849,11 @@ html:has(.mu-laponia) {
 html:has(.mu-laponia) body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%232b4f9e' fill-opacity='.1'%3E%3Cpath d='M14 6l1.600 4.400L20 12l-4.400 1.600L14 18l-1.600-4.400L8 12l4.400-1.600zM46 38l1.300 3.700L51 43l-3.700 1.300L46 48l-1.300-3.700L41 43l3.700-1.300z'/%3E%3Ccircle cx='50' cy='12' r='1.200'/%3E%3Ccircle cx='16' cy='48' r='1.200'/%3E%3C/g%3E%3C/svg%3E");
 }
-[lang="fi"].mu-hanzi, [lang="fi"].mu-sello, [lang="fi"].mu-sellazo, .mu-sellos span[lang="fi"], [lang="nb"].mu-hanzi, [lang="nb"].mu-sello, [lang="nb"].mu-sellazo, .mu-sellos span[lang="nb"], [lang="en"].mu-hanzi, [lang="en"].mu-sello, [lang="en"].mu-sellazo, .mu-sellos span[lang="en"] { font-family: 'PincelFi', 'Nunito', system-ui, sans-serif !important; font-weight: 700; writing-mode: horizontal-tb; letter-spacing: .02em; text-transform: uppercase; }
-.mu-sello[lang="fi"], .mu-sello[lang="nb"], .mu-sello[lang="en"] { font-size: .62rem; letter-spacing: -.01em; padding-top: .18em; }
-.mu-sello.peq[lang="fi"], .mu-sello.peq[lang="nb"], .mu-sello.peq[lang="en"] { font-size: .36rem; letter-spacing: -.03em; } .mu-sello.grande[lang="fi"], .mu-sello.grande[lang="nb"], .mu-sello.grande[lang="en"] { font-size: 1.15rem; }
-.mu-sellazo[lang="fi"], .mu-sellazo[lang="nb"], .mu-sellazo[lang="en"] { font-size: 1.15rem; white-space: nowrap; }
-.mu-sellos span[lang="fi"], .mu-sellos span[lang="nb"], .mu-sellos span[lang="en"] { font-size: .9rem !important; }
+[lang="fi"].mu-hanzi, [lang="fi"].mu-sello, [lang="fi"].mu-sellazo, .mu-sellos span[lang="fi"], [lang="nb"].mu-hanzi, [lang="nb"].mu-sello, [lang="nb"].mu-sellazo, .mu-sellos span[lang="nb"], [lang="en"].mu-hanzi, [lang="en"].mu-sello, [lang="en"].mu-sellazo, .mu-sellos span[lang="en"], [lang="fr"].mu-hanzi, [lang="fr"].mu-sello, [lang="fr"].mu-sellazo, .mu-sellos span[lang="fr"] { font-family: 'PincelFi', 'Nunito', system-ui, sans-serif !important; font-weight: 700; writing-mode: horizontal-tb; letter-spacing: .02em; text-transform: uppercase; }
+.mu-sello[lang="fi"], .mu-sello[lang="nb"], .mu-sello[lang="en"], .mu-sello[lang="fr"] { font-size: .62rem; letter-spacing: -.01em; padding-top: .18em; }
+.mu-sello.peq[lang="fi"], .mu-sello.peq[lang="nb"], .mu-sello.peq[lang="en"], .mu-sello.peq[lang="fr"] { font-size: .36rem; letter-spacing: -.03em; } .mu-sello.grande[lang="fi"], .mu-sello.grande[lang="nb"], .mu-sello.grande[lang="en"], .mu-sello.grande[lang="fr"] { font-size: 1.15rem; }
+.mu-sellazo[lang="fi"], .mu-sellazo[lang="nb"], .mu-sellazo[lang="en"], .mu-sellazo[lang="fr"] { font-size: 1.15rem; white-space: nowrap; }
+.mu-sellos span[lang="fi"], .mu-sellos span[lang="nb"], .mu-sellos span[lang="en"], .mu-sellos span[lang="fr"] { font-size: .9rem !important; }
 .mu-laponia .mu-rotulo { top: 56px; right: 16px; }
 .mu-laponia .mu-rotulo .mu-hanzi { font-size: 2.1rem; letter-spacing: .08em; color: #fff; text-shadow: 0 2px 0 #14244c, 0 0 14px rgba(20, 36, 76, .7); }
 /* La greca: cenefa de punto, rombos de nieve sobre arándano */
@@ -868,7 +868,7 @@ html:has(.mu-laponia) body {
 /* En el mapa: la tarjeta de Laponia, noche azul con aurora */
 .mu-parada-laponia { background: radial-gradient(120% 140% at 100% 0%, #2fae84 0%, #1c3f7a 46%, #101c40 100%); box-shadow: 0 10px 24px rgba(16, 28, 64, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-arte .mu-reno { position: absolute; left: 50%; top: 0; width: 44px; height: 40px; translate: -50% 0; }
-.mu-parada-arte [lang="fi"].mu-hanzi, .mu-parada-arte [lang="nb"].mu-hanzi, .mu-parada-arte [lang="en"].mu-hanzi { font-size: .95rem; line-height: 1.05; margin: 46px 0 0; text-align: center; writing-mode: horizontal-tb; color: #fff; }
+.mu-parada-arte [lang="fi"].mu-hanzi, .mu-parada-arte [lang="nb"].mu-hanzi, .mu-parada-arte [lang="en"].mu-hanzi, .mu-parada-arte [lang="fr"].mu-hanzi { font-size: .95rem; line-height: 1.05; margin: 46px 0 0; text-align: center; writing-mode: horizontal-tb; color: #fff; }
 
 /* ================= Noruega (octava parada) =================
    .mu-noruega cambia la paleta: rojo de casa de pescadores, mostaza y azul de fiordo sobre papel de sal.
@@ -951,6 +951,46 @@ html:has(.mu-reinounido) body {
 /* En el mapa: la tarjeta del Reino Unido, azul marino con rojo de buzón */
 .mu-parada-reinounido { background: radial-gradient(130% 150% at 0% 0%, #2c4184 0%, #1d2d5a 45%, #8e1024 100%); box-shadow: 0 10px 24px rgba(20, 30, 60, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-arte .mu-paraguas { position: absolute; left: 50%; top: 2px; width: 42px; height: 40px; translate: -50% 0; }
-.mu-parada-arte [lang="en"].mu-hanzi { font-size: .8rem; }
+.mu-parada-arte [lang="en"].mu-hanzi, .mu-parada-arte [lang="fr"].mu-hanzi { font-size: .8rem; }
 /* El inglés lleva palabras más largas (PICTURE, MEMORY): un punto menos de letra en los sellos */
-.mu-sello[lang="en"] { font-size: .52rem; letter-spacing: -.02em; } .mu-sello.peq[lang="en"] { font-size: .31rem; }
+.mu-sello[lang="en"], MEMORY): un punto menos de letra en los sellos */
+.mu-sello[lang="fr"] { font-size: .52rem; letter-spacing: -.02em; } .mu-sello.peq[lang="en"], .mu-sello.peq[lang="fr"] { font-size: .31rem; }
+
+/* ================= Francia (décima parada) =================
+   .mu-francia cambia la paleta: azul de persiana, rojo de toldo y verde de silla de café sobre papel de color mantequilla.
+   Los sellos van en francés, con la misma letra que el finés ('PincelFi'). */
+html:has(.mu-francia) {
+  --mu-papel: #f8f2e3; --mu-papel-2: #efe5cf; --mu-tarjeta: #fffdf7; --mu-tinta: #1f2740; --mu-suave: #5d6377; --mu-linea: #e0d5bb;
+  --mu-rojo: #c4332f; --mu-rojo-osc: #96201d; --mu-sobre-rojo: #fff4f0;
+  --mu-oro: #c9962c; --mu-oro-texto: #7d5a09; --mu-jade: #2d6650; --mu-jade-texto: #1f4f3c; --mu-azul: #2f4b8f;
+  --mu-madera: #2b2622; --mu-sombra: 0 10px 26px rgba(40, 40, 70, .13);
+  --mu-cielo-1: #7f9bcf; --mu-cielo-2: #f6cfa8; --mu-niebla: #fbe9d6; --mu-monte: #5b6787; --mu-sol: #ffe0a3;
+  --mu-nieve: #ffffff; --mu-mar-1: #7f96b8; --mu-mar-2: #46597e; --mu-piedra: #dccfb2; --mu-luz: #f9c860;
+}
+@media (prefers-color-scheme: dark) {
+  html:has(.mu-francia) {
+    --mu-papel: #11131c; --mu-papel-2: #191c28; --mu-tarjeta: #222737; --mu-tinta: #edeae2; --mu-suave: #abaebb; --mu-linea: #393f54;
+    --mu-rojo: #ef6a62; --mu-rojo-osc: #b3352f; --mu-sobre-rojo: #1e0b0a;
+    --mu-oro: #e0b653; --mu-oro-texto: #ecca78; --mu-jade: #5cb894; --mu-jade-texto: #93d9bb; --mu-azul: #a3b6ee;
+    --mu-madera: #1a1613; --mu-sombra: 0 10px 26px rgba(0, 0, 0, .5);
+    --mu-cielo-1: #0c1022; --mu-cielo-2: #3a3355; --mu-niebla: #474563; --mu-monte: #2c3350; --mu-sol: #f1e6c4;
+    --mu-nieve: #d9dde8; --mu-mar-1: #232c48; --mu-mar-2: #0e1324; --mu-piedra: #4c4a52; --mu-luz: #f9c860;
+  }
+  .mu-francia .mu-paisaje [fill="var(--mu-tarjeta)"] { fill: #3a3d4f; }
+}
+html:has(.mu-francia) body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%232f4b8f' stroke-opacity='.06' stroke-width='1.400'%3E%3Cpath d='M0 24h48M24 0v48'/%3E%3Ccircle cx='24' cy='24' r='5'/%3E%3C/g%3E%3C/svg%3E");
+}
+.mu-francia .mu-rotulo { top: 56px; right: 16px; }
+.mu-francia .mu-rotulo .mu-hanzi { font-size: 1.8rem; letter-spacing: .08em; color: #fff; text-shadow: 0 2px 0 #2f4b8f, 0 0 14px rgba(30, 40, 80, .7); }
+/* La greca: el toldo de rayas del café */
+.mu-francia .mu-greca { background: repeating-linear-gradient(90deg, #c4332f 0 14px, #fff8ec 14px 28px); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .14); }
+.mu-colette { width: 96px; height: 96px; margin-top: -6px; }
+.mu-humo { animation: mu-humo 3.6s ease-in-out infinite; }
+@keyframes mu-humo { 0%, 100% { opacity: .2; translate: 0 2px; } 50% { opacity: .9; translate: 0 -2px; } }
+@media (prefers-reduced-motion: reduce) { .mu-humo { animation: none; } }
+/* En el mapa: la tarjeta de Francia, azul de persiana con rojo de toldo */
+.mu-parada-francia { background: radial-gradient(130% 150% at 0% 0%, #4767b8 0%, #2f4b8f 45%, #96201d 100%); box-shadow: 0 10px 24px rgba(30, 40, 80, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-parada-arte .mu-cruasan { position: absolute; left: 50%; top: 4px; width: 44px; height: 36px; translate: -50% 0; }
+/* El francés: MÉMOIRE es la más larga y lleva acento */
+.mu-sello[lang="fr"] { font-size: .48rem; } .mu-sello.peq[lang="fr"] { font-size: .29rem; }

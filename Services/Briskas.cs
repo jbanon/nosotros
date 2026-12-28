@@ -168,7 +168,18 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("corgi", "Briska Corgi", "Orejas enormes de punta y el pecho blanco. Lo de las patas cortas no ha podido ser: anda agachada y dice que es lo mismo.", Como: "Se gana con el sello del Reino Unido en el pasaporte"),
     ];
 
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido };
+    /// <summary>Las de «Briska por el mundo · Francia»: cada una se gana con una prueba de la maestra Colette.</summary>
+    public static readonly Briska[] Francia =
+    [
+        new("camarera", "Briska Camarera", "Chaleco negro, pajarita y una bandeja con un café. Lleva el pedido a la mesa sin derramar una gota. El azucarillo no llega nunca.", Como: "Se gana sacando un solitario del café (Francia)"),
+        new("mimo", "Briska Mimo", "Cara blanca, camiseta de rayas y guantes. Está atrapada en una caja invisible. No ladra: lo explica todo con las cejas.", Como: "Se gana montando los puzzles de la prueba de la paciencia de Francia"),
+        new("perfumista", "Briska Perfumista", "Bata blanca y un frasco con pera de goma. Ha creado un perfume. Huele a calcetín mojado. Dice que es su obra maestra.", Como: "Se gana resolviendo los casos de la prueba del olfato de Francia"),
+        new("botas", "Briska con Botas", "Sombrero de pluma, capa y unas botas altas. Las botas le encantan. Que el cuento sea de un gato, bastante menos.", Como: "Se gana escuchando los cuentos de la maestra Colette"),
+        new("ciclista", "Briska Ciclista", "Maillot amarillo, gorra pequeña y la lengua fuera. Ha subido el puerto la primera. Iba detrás de una furgoneta de bocadillos.", Como: "Se gana leyendo la historia de Francia"),
+        new("trufera", "Briska Trufera", "Hocico rosa, orejas de cerdita y una trufa entre las patas. La ha encontrado ella sola. No se la ha comido. Está temblando.", Como: "Se gana con el sello de Francia en el pasaporte"),
+    ];
+
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia };
     /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
     public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";

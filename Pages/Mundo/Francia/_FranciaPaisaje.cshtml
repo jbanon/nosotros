@@ -1,0 +1,50 @@
+@* Cabecera de Francia: París al caer la tarde. Tejados de zinc con chimeneas, la torre de hierro, el río con un puente de arcos
+   y, en primer plano, el café de la esquina con su toldo de rayas y dos veladores. Dibujo propio (SVG). *@
+@{
+    var ci = System.Globalization.CultureInfo.InvariantCulture;
+    string N(double v) => v.ToString("0.#", ci);
+}
+<svg class="mu-paisaje" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="París al caer la tarde: tejados con chimeneas, la torre de hierro, el río con un puente de arcos y un café con toldo de rayas">
+    <defs>
+        <linearGradient id="mu-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-cielo-1)" /><stop offset=".8" stop-color="var(--mu-cielo-2)" /></linearGradient>
+        <linearGradient id="mu-rio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-mar-1)" /><stop offset="1" stop-color="var(--mu-mar-2)" /></linearGradient>
+    </defs>
+    <rect width="390" height="300" fill="url(#mu-cielo)" />
+    <circle cx="300" cy="150" r="26" fill="var(--mu-sol)" opacity=".85" />
+    <g fill="var(--mu-niebla)" opacity=".7"><path class="mu-nube" d="M30 70c0-10 14-14 20-6 6-10 22-8 24 4 10-2 14 12 4 14H34c-8 0-10-8-4-12z" /><path class="mu-nube" d="M230 52c0-8 12-12 17-5 5-9 19-7 20 3 9-1 12 10 4 12h-37c-7 0-9-7-4-10z" /></g>
+    @* la torre de hierro *@
+    <g transform="translate(96 0)" fill="none" stroke="var(--mu-monte)" stroke-linejoin="round">
+        <path d="M0 40v22M-3 62h6M-5 62c-2 40-8 76-26 124M5 62c2 40 8 76 26 124" stroke-width="4" stroke-linecap="round" />
+        <path d="M-9 100h18M-15 136h30M-22 160h44" stroke-width="4" /><path d="M-20 186q20-34 40 0" stroke-width="3" />
+        <path d="M-8 104l16 30M8 104l-16 30M-13 140l26 18M13 140l-26 18" stroke-width="1.400" />
+    </g>
+    @* los tejados de zinc, con buhardillas y chimeneas *@
+    <path d="M0 214v-48l8-12h40l8 12v-8h34l6-14h30l6 14v14h36v-22l8-10h36l8 10v18h30v-12h44l6 12v-20h40l8 12v54z" fill="var(--mu-monte)" />
+    <path d="M0 214v-30h56v-8h74v14h44v-18h60v18h74v-8h82v32z" fill="var(--mu-piedra)" />
+    <g fill="var(--mu-luz)">
+        @foreach (var x in new[] { 12.0, 34, 70, 96, 150, 190, 214, 250, 286, 326, 356 }) { <rect x="@N(x)" y="@N(190 + (x % 3) * 2)" width="8" height="12" rx="1" /> }
+    </g>
+    <g fill="var(--mu-rojo)">
+        @foreach (var x in new[] { 22.0, 112, 168, 242, 318, 372 }) { <rect x="@N(x)" y="@N(138 + (x % 4) * 3)" width="5" height="12" /> }
+    </g>
+    @* el río y el puente de arcos *@
+    <rect y="212" width="390" height="88" fill="url(#mu-rio)" />
+    <path d="M0 204h390v14h-22a26 20 0 0 0-52 0h-22a26 20 0 0 0-52 0h-22a26 20 0 0 0-52 0h-22a26 20 0 0 0-52 0h-22a26 20 0 0 0-52 0H0z" fill="var(--mu-piedra)" stroke="var(--mu-madera)" stroke-width="1.400" stroke-linejoin="round" />
+    <g stroke="var(--mu-nieve)" stroke-opacity=".35" stroke-width="1.400" stroke-linecap="round"><path class="mu-ola" d="M40 236h26M150 246h34M270 238h28M90 258h30M220 262h36" /></g>
+    @* la orilla y el café de la esquina *@
+    <path d="M0 266c70-6 140-4 210 0s120 4 180-2v36H0z" fill="var(--mu-piedra)" />
+    <path d="M0 284c70-8 150-6 220 0s120 2 170-4v20H0z" fill="var(--mu-papel)" />
+    <g transform="translate(250 0)">
+        <rect x="0" y="196" width="140" height="78" fill="var(--mu-tarjeta)" stroke="var(--mu-madera)" stroke-width="1.400" />
+        <rect x="14" y="226" width="34" height="48" fill="var(--mu-jade)" stroke="var(--mu-madera)" stroke-width="1.400" /><rect x="60" y="226" width="66" height="34" fill="var(--mu-luz)" stroke="var(--mu-madera)" stroke-width="1.400" />
+        <path d="M-6 202h152l8 22H-14z" fill="var(--mu-rojo)" stroke="var(--mu-madera)" stroke-width="1.400" stroke-linejoin="round" />
+        <g fill="var(--mu-nieve)">@for (var i = 0; i < 6; i++) { var x = 6 + i * 26; <path d="M@(x) 202h12l2 22h-13z" /> }</g>
+        <path d="M-14 224q6 6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0" fill="none" stroke="var(--mu-madera)" stroke-width="1.400" />
+    </g>
+    @foreach (var x in new[] { 232.0, 300 })
+    {
+        <g transform="translate(@(N(x)) 286)"><path d="M0 0v-14M-7 0h14" stroke="var(--mu-madera)" stroke-width="2" stroke-linecap="round" /><ellipse cx="0" cy="-15" rx="12" ry="3" fill="var(--mu-nieve)" stroke="var(--mu-madera)" stroke-width="1.400" /><path class="mu-humo" d="M0-20q-3-4 0-8t0-8" fill="none" stroke="var(--mu-nieve)" stroke-opacity=".8" stroke-width="1.400" stroke-linecap="round" /></g>
+    }
+    @* la farola *@
+    <g transform="translate(40 272)"><path d="M0 0v-52" stroke="var(--mu-madera)" stroke-width="3" /><path d="M-7-66h14l-3 14h-8z" fill="var(--mu-luz)" stroke="var(--mu-madera)" stroke-width="1.400" /><circle cx="0" cy="-59" r="15" fill="var(--mu-luz)" opacity=".25" /></g>
+</svg>

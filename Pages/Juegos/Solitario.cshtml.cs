@@ -33,6 +33,6 @@ public class SolitarioModel(Solitario solitario) : PageModel
         }
         catch (Exception e) when (e is InvalidOperationException or FormatException or OverflowException) { return BadRequest(); }
         var r = await solitario.Ganada(int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!), semilla, roba, seg, jugadas);
-        return r == null ? BadRequest() : new JsonResult(new { record = r.Record, mejor = r.Mejor, dado = r.Dado });
+        return r == null ? BadRequest() : new JsonResult(new { record = r.Record, mejor = r.Mejor, dado = r.Dado, briskas = r.Briskas.Select(b => new { nombre = b.Nombre, frase = b.Frase, img = b.Img }) });
     }
 }

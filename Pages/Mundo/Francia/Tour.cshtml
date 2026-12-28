@@ -1,0 +1,36 @@
+@page
+@model Love.Pages.Mundo.Francia.TourModel
+@{
+    ViewData["Title"] = "Un paseo por Francia";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosFrancia" />
+<div class="mu mu-china mu-francia tr">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Francia" aria-label="Volver a Francia">‹</a>
+        <span class="mu-sello" lang="fr" title="balade · paseo">balade</span>
+        <div>
+            <p class="cq-ante">Francia · De norte a sur</p>
+            <h1>Un paseo por Francia</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-colette" aria-hidden="true"><use href="#mu-colette" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">La maestra Colette <span>guía sentada · el país se lo sabe de olerlo</span></p>
+            <p>«Antes de las pruebas, el país, pequeña. Son @Model.Laminas.Count paradas, de norte a sur. Yo no me levanto: te lo cuento desde aquí, que me lo sé de olerlo.»</p>
+            <p class="mu-acota">Unos cinco minutos. Briska ha preguntado si en alguna parada se come. La maestra ha dicho que en todas, y que ese es el problema.</p>
+        </div>
+    </section>
+
+    <partial name="_TourLaminas" model="Model" />
+
+    <footer class="tr-fin">
+        <p>«Y ya. Francia entera sin levantarme del banco. Pas mal, para una jubilada.»</p>
+        <a class="mu-boton" href="/Mundo/Francia">Volver a Francia</a>
+    </footer>
+</div>
