@@ -251,6 +251,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 - 2026-12-25 · Arte: imágenes sueltas, Vallotton y Japón también en Seed/arte-img (Arq).
 - 2026-12-24 · Briskabola destacada arriba en Juegos para todos (Arq).
 | Fecha | Tarea | Commit |
+| 2026-12-28 | 500 al apuntar dos cosas a la vez (dos altas de la misma clave en Config): `AppDb` reintenta como actualización; café: el bocadillo ya no tapa los cacharros | — |
 |---|---|---|
 | 2026-12-28 | Pasada de calidad de los juegos a toques simulados (390/320): se llega al premio en todos los de parada; en móvil pequeño «otra vez» se quedaba fuera del cartel final (regla común en `mimo.css`); revisión de Italia, Grecia y la portada de Marruecos | 7b14470 |
 | 2026-12-25 | Arte: los capítulos salen solos, uno cada domingo, y las obras se importan solas al arrancar; índice de colecciones por temas (lo que falta, cerrado y con su fecha) y anterior/siguiente en obras y capítulos | — |

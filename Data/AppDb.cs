@@ -41,6 +41,25 @@ public class AppDb : DbContext
     public DbSet<Lista> Listas => Set<Lista>();
     public DbSet<ListaElemento> ListaElementos => Set<ListaElemento>();
 
+    /// <summary>
+    /// Dos peticiones a la vez de la misma persona (dos pestañas, dos juegos) pueden crear la misma clave de Config: la segunda choca con
+    /// la clave primaria. Aquí, para todos los que escriben Config, esa alta pasa a ser una actualización y se guarda otra vez.
+    /// </summary>
+    public override async Task<int> SaveChangesAsync(bool todo, CancellationToken ct = default)
+    {
+        for (var intento = 0; ; intento++)
+        {
+            try { return await base.SaveChangesAsync(todo, ct); }
+            catch (DbUpdateException) when (intento < 3)
+            {
+                var repetidas = false;
+                foreach (var e in ChangeTracker.Entries<Config>().Where(e => e.State == EntityState.Added).ToList())
+                    if (await e.GetDatabaseValuesAsync(ct) != null) { e.State = EntityState.Modified; repetidas = true; }
+                if (!repetidas) throw;   // el fallo era otro
+            }
+        }
+    }
+
     protected override void OnModelCreating(ModelBuilder b)
     {
         b.Entity<Mensaje>().HasIndex(m => new { m.Mes, m.Dia });
