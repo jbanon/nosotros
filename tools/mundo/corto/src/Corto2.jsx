@@ -304,7 +304,7 @@ const Retrato = ({quien, nombre, x, y, de, giro}) => {
     </div>
   );
 };
-export const Creditos = ({musica, sello = '中国', fuente = PINCEL, titulo = 'Episodio 1: China', con = <>Con Briska, Bripulgosa<br />y el maestro Shi</>, gracias = 'Sin ellos, Briska seguiría en la caja.', sigue = 'La caja pone «Japón». Continuará.'}) => {
+export const Creditos = ({musica, sello = '中国', fuente = PINCEL, tamSello = 1, titulo = 'Episodio 1: China', con = <>Con Briska, Bripulgosa<br />y el maestro Shi</>, gracias = 'Sin ellos, Briska seguiría en la caja.', sigue = 'La caja pone «Japón». Continuará.'}) => {
   const f = useCurrentFrame(), {fps} = useVideoConfig();
   const A = 120, B = 300;   // en A entra la familia; en B, el «continuará»
   const uno = 1 - tramo(f, A - 12, A), dos = tramo(f, A - 4, A + 8) * (1 - tramo(f, B - 12, B)), tres = tramo(f, B - 4, B + 8);
@@ -313,7 +313,7 @@ export const Creditos = ({musica, sello = '中国', fuente = PINCEL, titulo = 'E
       {f < A && <div style={{position: 'absolute', inset: 0, opacity: uno}}>
         {/* la mancha, recogida: ninguna gota llega al título */}
         <Mancha x={540} y={400} r={250} color={C.rojo} semilla={33} k={Math.min(1.06, salta(f, fps, 0))} gotas={.12} />
-        <div style={{position: 'absolute', left: 0, right: 0, top: 288, textAlign: 'center', fontFamily: fuente, fontSize: 200, lineHeight: 1, color: C.crema, opacity: tramo(f, 6, 16)}}>{sello}</div>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 288, textAlign: 'center', fontFamily: fuente, fontSize: 200 * tamSello, lineHeight: 200 / 200, height: 200, display: 'grid', placeItems: 'center', color: C.crema, opacity: tramo(f, 6, 16)}}>{sello}</div>
         <div style={{position: 'absolute', left: 60, right: 60, top: 880, textAlign: 'center', opacity: tramo(f, 14, 28)}}>
           <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 34, letterSpacing: '.16em', textTransform: 'uppercase', color: C.jadeOsc}}>El pasaporte de las mil huellas</div>
           <div style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 110, lineHeight: 1.02, color: C.tinta, marginTop: 10}}>{titulo}</div>
@@ -329,7 +329,7 @@ export const Creditos = ({musica, sello = '中国', fuente = PINCEL, titulo = 'E
       </div>}
       {f >= B - 4 && <div style={{position: 'absolute', inset: 0, opacity: tres}}>
         <Mancha x={540} y={520} r={230} color={C.rojo} semilla={33} gotas={.12} />
-        <div style={{position: 'absolute', left: 0, right: 0, top: 420, textAlign: 'center', fontFamily: fuente, fontSize: 180, lineHeight: 1, color: C.crema}}>{sello}</div>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 420, textAlign: 'center', fontFamily: fuente, fontSize: 180 * tamSello, height: 180, display: 'grid', placeItems: 'center', lineHeight: 1, color: C.crema}}>{sello}</div>
         <Briska cual="viajera" x={540} y={1480} k={460} brinco={Math.abs(Math.sin(f / 8)) * 14} />
         <Cartela txt={sigue} de={B + 10} a={B + 200} y={1600} tam={60} />
       </div>}

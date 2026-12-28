@@ -37,3 +37,12 @@ Baozi de cuerpo entero, la ola, la gente con paraguas, el bonsái y el melocotó
 `Seed/mundo/japon/episodio2.mp4` (+ `episodio2.jpg`). Los kanji salen de `public/pincelja.woff2` (el recorte de Yuji Syuku de la app:
 solo 史 日本 犬 着 絵 話 謎 遊 音). Música: `./musica3.sh carpeta` (taiko y la fiesta de un santuario, CC0; ver
 `Seed/mundo/japon/CREDITOS.md`).
+
+## Episodio 7: Laponia
+
+Mismo molde. `src/Corto7.jsx` son sus siete escenas y `src/laponia.jsx` el recortable (la tundra, la aurora, la maestra Aila de cuerpo
+entero, los renos, el trineo, la caja de juguetes y las huellas). Composición `Episodio7`; resultado en `Seed/mundo/laponia/episodio7.mp4`
+(+ `episodio7.jpg`). El finés sale de `public/pincelfi.woff2` (el recorte de Josefin Sans de la app). El «cliente del norte» no sale ni se
+nombra: solo sus huellas. **Falta la música** (`public/musica7.m4a` y el crédito `CREDITO_MUSICA7`); para mirar fotogramas sin ella,
+`--props='{"conMusica":false}'`.
+
