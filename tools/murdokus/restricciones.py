@@ -389,4 +389,22 @@ CASOS = {
         lambda ab, ac, bc: ac[1] != 2,
         lambda ab, ac, bc: (ab[3] == 3) != (ac[3] == 0),
     ],
+    # Briska0 Vaska1 Mitia2 · estante0 estufa1 torno2 · barniz0 hollín1 serrín2
+    "falta-una": [
+        lambda ab, ac, bc: bc[0] != 2,
+        lambda ab, ac, bc: ab[2] != 0,
+        lambda ab, ac, bc: (ab[2] == 0) != (ac[2] == 1),
+        lambda ab, ac, bc: ac[0] != 0,
+        lambda ab, ac, bc: ab[2] != 1,
+    ],
+    # Briska0 Borís1 Nina2 Aliosha3 · samovar0 litera1 restaurante2 andén3 · pipas0 empanadilla1 terrón2 periódico3
+    "te-vagon": [
+        lambda ab, ac, bc: bc[1] != 1,
+        lambda ab, ac, bc: (ab[0] == 3) != (ac[0] == 2),
+        lambda ab, ac, bc: bc[0] in (0, 2),
+        lambda ab, ac, bc: ac[2] in (0, 2),
+        lambda ab, ac, bc: (ab[3] == 2) != (ac[3] == 2),
+        lambda ab, ac, bc: ab[3] != 2,
+        lambda ab, ac, bc: ab[1] != 2,
+    ],
 }

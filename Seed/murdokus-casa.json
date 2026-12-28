@@ -2911,6 +2911,146 @@
         0
       ],
       "explicacion": "Abbas tenía una pluma o un calcetín, y calcetín no: tenía la pluma. Entonces Briska no tenía pluma, y de sus dos cosas la verdadera es la otra: estaba en la escalera. Mahmud, por tanto, no estaba en la escalera, y de las suyas vale la otra: tenía una pinza. Quedan el pan y el calcetín para Briska y la maestra; la maestra no tenía pan, así que tenía el calcetín, y el pan era de Briska. En el pretil había una pinza o un trozo de pan: o Mahmud o Briska. Briska estaba en la escalera, luego en el pretil estaba Mahmud. La maestra no estaba en el palomar: estaba en el tendedero, y Abbas, en el palomar. Culpable: el vecino Mahmud. Apoyó el cesto de la colada en el pretil para tener las dos manos libres, y el cesto fue empujando el tiesto poco a poco, sin que nadie lo mirase. Ni él. La maestra Nefer estaba dormida en el tendedero, encima de la ropa recién secada, con un calcetín de almohada. Por una vez no había tirado nada. No ha querido que se diga: dice que una reputación cuesta años y que no piensa perderla por un tiesto. Briska subía por la escalera con un trozo de pan en la boca, despacio, para que durase los seis pisos. Y Abbas estrenaba pluma. El frutero vende ahora los tomates de esa caja un poco más caros: dice que son a la albahaca."
+    },
+    {
+      "id": "falta-una",
+      "titulo": "Falta la pequeña",
+      "dificultad": "fácil",
+      "coleccion": "rusia",
+      "protagonistas": [
+        "Briska",
+        "la maestra Matriona"
+      ],
+      "caso": "Fiódor ha terminado esta mañana un juego nuevo de siete muñecas, un encargo. Las ha dejado en el estante, abiertas y en fila, para que se seque el barniz. A mediodía hay seis. Falta la última, la pequeña, la que no se abre: un grano de madera del tamaño de un guisante. La maestra Matriona dice que una pequeña no se pierde sola. Lo dice la de fuera; la pequeña de verdad, desde dentro, dice que por supuesto que no. A esa hora había tres en el taller: Briska, el gato Vaska y el aprendiz Mitia. Cada uno estaba en un sitio y cada uno se manchó de algo. Quien estaba junto al estante, se la llevó.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El gato Vaska",
+            "El aprendiz Mitia"
+          ],
+          "cortos": [
+            "Briska",
+            "Vaska",
+            "Mitia"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto al estante",
+            "Junto a la estufa",
+            "En el torno"
+          ],
+          "cortos": [
+            "Estante",
+            "Estufa",
+            "Torno"
+          ]
+        },
+        {
+          "nombre": "¿De qué se manchó?",
+          "items": [
+            "Barniz",
+            "Hollín",
+            "Serrín"
+          ],
+          "cortos": [
+            "Barniz",
+            "Hollín",
+            "Serrín"
+          ]
+        }
+      ],
+      "pistas": [
+        "Junto al estante no había serrín. Fiódor lo barre tres veces al día: dice que el serrín y el barniz fresco no pueden ni verse.",
+        "El aprendiz Mitia no estaba junto al estante. Tiene prohibido acercarse a un encargo hasta que esté seco, desde lo del año pasado.",
+        "De Mitia se dicen dos cosas y solo una es verdad: que estaba junto al estante y que se manchó de hollín.",
+        "Briska no se manchó de barniz. El barniz huele a todo menos a comida, y ella a lo que no huele a comida no se arrima.",
+        "Mitia tampoco estaba junto a la estufa. La estufa la enciende Fiódor, y solo Fiódor."
+      ],
+      "remate": "Seis muñecas en fila y un hueco del tamaño de un guisante. ¿Quién estaba junto al estante?",
+      "solucion": [
+        1,
+        0,
+        0
+      ],
+      "explicacion": "Mitia no estaba junto al estante ni junto a la estufa: estaba en el torno. Y de las dos cosas que se dicen de él, la verdadera es la otra: se manchó de hollín. Briska no se manchó de barniz, y el hollín ya es de Mitia: a Briska le queda el serrín, y el barniz es del gato Vaska. Junto al estante no había serrín, así que Briska no estaba allí: estaba junto a la estufa. Y junto al estante, Vaska. Culpable: el gato Vaska. Vio en el estante una cosa pequeña, redonda y brillante, y la tiró al suelo de un zarpazo para ver si corría. Corría. La ha perseguido por todo el taller y la ha dejado debajo del banco, con una pata barnizada. La muñeca está entera. La pequeña de la maestra ha pedido verla, la ha mirado un rato largo y ha dicho: «Bien torneada. Y no se ha quejado». Mitia tenía hollín porque limpiaba el tubo del samovar en el torno, que no es su sitio. Briska tenía serrín en el hocico, pero aquí lo tiene todo el mundo. Fiódor ha vuelto a barnizar la muñeca y ha puesto el estante un palmo más alto. Vaska ya lo ha medido."
+    },
+    {
+      "id": "te-vagon",
+      "titulo": "El té de la provodnitsa",
+      "dificultad": "difícil",
+      "coleccion": "rusia",
+      "protagonistas": [
+        "Briska",
+        "la maestra Matriona"
+      ],
+      "caso": "Vagón siete del «Rossiya», tercer día de viaje. Galina, la provodnitsa, la encargada del vagón, se había preparado su vaso de té: fuerte, con limón, en el portavasos de metal bueno, el de las ocasiones. Lo dejó un momento junto al samovar para ir a cambiar unas sábanas. Al volver, el vaso estaba vacío. Limpio. Con la rodaja de limón en el fondo. El tren estaba parado en una estación, veinte minutos, y había cuatro viajeros despiertos: Briska, el ajedrecista Borís, la abuela Nina y el soldado Aliosha. Cada uno estaba en un sitio y cada uno tenía algo entre manos, o entre patas. La maestra Matriona, desde el portaequipajes, dice que ha oído sorber. La del medio dice que ha oído sorber dos veces. Quien estaba junto al samovar, se lo bebió.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El ajedrecista Borís",
+            "La abuela Nina",
+            "El soldado Aliosha"
+          ],
+          "cortos": [
+            "Briska",
+            "Borís",
+            "Nina",
+            "Aliosha"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto al samovar",
+            "En su litera",
+            "En el vagón restaurante",
+            "En el andén"
+          ],
+          "cortos": [
+            "Samovar",
+            "Litera",
+            "Restaur.",
+            "Andén"
+          ]
+        },
+        {
+          "nombre": "¿Qué tenía?",
+          "items": [
+            "Pipas de girasol",
+            "Una empanadilla",
+            "Un terrón de azúcar",
+            "Un periódico"
+          ],
+          "cortos": [
+            "Pipas",
+            "Empanad.",
+            "Terrón",
+            "Periódico"
+          ]
+        }
+      ],
+      "pistas": [
+        "En las literas no había ninguna empanadilla. Galina no deja comer en la cama: dice que las migas viajan más que los viajeros.",
+        "De Briska, una cosa o la otra, pero no las dos: o estaba en el andén, o tenía un terrón de azúcar.",
+        "Junto al samovar había pipas o había un terrón de azúcar. Algo de eso ha quedado en la repisa, al lado del vaso.",
+        "La abuela Nina tenía pipas o tenía un terrón. Lleva de las dos cosas en el bolso desde 1987.",
+        "Del soldado Aliosha, también una cosa o la otra, pero no las dos: o estaba en el vagón restaurante, o tenía un terrón de azúcar.",
+        "Aliosha no estaba en el vagón restaurante. Le quedan cuatro días de viaje y el dinero justo para tres.",
+        "El ajedrecista Borís tampoco estaba en el vagón restaurante. Dice que allí hay ruido y que el ruido le come los alfiles."
+      ],
+      "remate": "Un vaso vacío, una rodaja de limón y un tren parado veinte minutos. ¿Quién estaba junto al samovar?",
+      "solucion": [
+        3,
+        0,
+        2
+      ],
+      "explicacion": "Aliosha no estaba en el vagón restaurante, así que de sus dos cosas la verdadera es la otra: tenía un terrón de azúcar. Entonces Briska no tenía el terrón, y de las suyas vale la otra: estaba en el andén. A la abuela Nina, que tenía pipas o terrón, le quedan las pipas. En el vagón restaurante no estaban ni Aliosha, ni Borís, ni Briska: estaba Nina. Junto al samovar había pipas o un terrón; las pipas estaban con Nina en el restaurante, luego junto al samovar estaba el terrón, y con él, Aliosha. A Borís le queda la litera, y como en las literas no había empanadillas, tenía el periódico. La empanadilla, en el andén, con Briska. Culpable: el soldado Aliosha. No fue por malicia. Vio un vaso de té solo junto al samovar, pensó que alguien se lo había dejado preparado, como hacía su abuela, le echó su terrón y se lo bebió despacio, muy agradecido, mirando por la ventanilla. Ha fregado el vaso y todo. Galina se ha puesto en jarras, lo ha mirado de arriba abajo y le ha servido otro, con dos terrones: dice que está muy flaco para ser soldado. Borís resolvía en su litera el problema de ajedrez del periódico. Nina merendaba en el restaurante, con sus pipas de postre. Y Briska bajó al andén y volvió con una empanadilla que no había comprado nadie. De eso no se ha abierto caso. Todavía."
     }
   ]
 }
