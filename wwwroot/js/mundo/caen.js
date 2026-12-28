@@ -2,10 +2,10 @@
 // aviso al servidor de cada partida. Para el duelo queda `window.Lenera`: empezar(semilla), puntos(), estado() y ensuciar(n).
 (function () {
   const raiz = document.getElementById('le'); if (!raiz) return;
-  const M = window.CaenMotor, AJ = M.AJ, COLS = AJ.COLS, FILAS = AJ.FILAS, L = 32;
+  const M = window.CaenMotor, AJ = M.AJ, COLS = AJ.COLS, FILAS = AJ.FILAS, L = 40;
   const $ = id => document.getElementById(id);
   const pantalla = $('le-pantalla'), marco = $('le-marco'), lienzo = $('le-canvas'), cartel = $('le-cartel'), c = lienzo.getContext('2d'), cs = $('le-sigue').getContext('2d');
-  const PRUEBA = +raiz.dataset.prueba || 20, PENDIENTE = 'le-pendiente' + (raiz.dataset.u || '');
+  const PRUEBA = +raiz.dataset.prueba || 25, PENDIENTE = 'le-pendiente' + (raiz.dataset.u || '');
   let mejor = +raiz.dataset.mejor || 0;
   const token = () => document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
 
@@ -22,7 +22,7 @@
   }
   const arpegio = n => n.forEach((f, i) => nota(f, .22, 'triangle', .1, i * .08));
   const SON = { mueve: () => nota(330, .05, 'square', .025), gira: () => nota(494, .07), golpe: () => nota(110, .12, 'sine', .14), asienta: () => nota(150, .08, 'sine', .08),
-    lineas: n => arpegio([440, 523, 659, 880].slice(0, n + 1)), nivel: () => arpegio([523, 659, 784, 1047]), llena: () => arpegio([392, 330, 262, 196]), reto: () => arpegio([440, 554, 659, 880, 1109]) };
+    lineas: n => arpegio([440, 523, 659, 880, 988].slice(0, Math.min(5, n + 1))), nieve: () => nota(220, .4, 'sine', .1), nivel: () => arpegio([523, 659, 784, 1047]), llena: () => arpegio([392, 330, 262, 196]), reto: () => arpegio([440, 554, 659, 880, 1109]) };
 
   // ---------- estado ----------
   let st = null, fase = 'fuera';   // fuera | juego | pausa | final
@@ -30,12 +30,17 @@
   const tecla = {};
 
   // ---------- dibujo: tarugos pintados (negro, rojo y oro) en una pared de troncos, y la ventana con nieve ----------
-  const PINTA = [['#c0392b', '#7d1f16'], ['#e2a020', '#8d5d08'], ['#2f7d4f', '#17472b'], ['#8e3b76', '#571f47'], ['#d4601f', '#86360b'], ['#2d5f8f', '#163553'], ['#b0303f', '#6b1521'], ['#8a7a68', '#54483a']];
+  const PINTA = [['#c0392b', '#7d1f16'], ['#e2a020', '#8d5d08'], ['#2f7d4f', '#17472b'], ['#8e3b76', '#571f47'], ['#d4601f', '#86360b'], ['#2d5f8f', '#163553'], ['#b0303f', '#6b1521'], ['#3d7a78', '#1f4443'], ['#8a5a2f', '#4a2d14'], ['#b9d2e6', '#7895b0']];
   function tarugo(g, x, y, l, k) {
     const [a, b] = PINTA[k];
     g.fillStyle = b; g.beginPath(); g.roundRect(x + .5, y + .5, l - 1, l - 1, l * .2); g.fill();
     g.fillStyle = a; g.beginPath(); g.roundRect(x + l * .1, y + l * .07, l * .8, l * .78, l * .16); g.fill();
-    if (k === 7) { g.strokeStyle = 'rgba(0,0,0,.3)'; g.lineWidth = 1.5; for (const r of [.14, .27]) { g.beginPath(); g.arc(x + l / 2, y + l * .46, l * r, 0, Math.PI * 2); g.stroke(); } return; }
+    if (k === M.NIEVE) { g.fillStyle = '#eef6fc'; g.beginPath(); g.roundRect(x + l * .08, y + l * .05, l * .84, l * .42, l * .2); g.fill(); return; }
+    if (k === M.PINA) {   // la piña: escamas
+      g.strokeStyle = '#f0c27a'; g.lineWidth = l * .06;
+      for (let f = 0; f < 3; f++) for (let i = 0; i <= f % 2 + 1; i++) { g.beginPath(); g.arc(x + l * (.5 + (i - (f % 2 + 1) / 2) * .24), y + l * (.24 + f * .2), l * .13, .15, Math.PI - .15); g.stroke(); }
+      return;
+    }
     g.fillStyle = 'rgba(255,222,130,.85)';   // florecilla
     for (let i = 0; i < 5; i++) { const an = i * Math.PI * .4 + k; g.beginPath(); g.arc(x + l / 2 + Math.cos(an) * l * .16, y + l * .46 + Math.sin(an) * l * .16, l * .075, 0, Math.PI * 2); g.fill(); }
     g.fillStyle = b; g.beginPath(); g.arc(x + l / 2, y + l * .46, l * .07, 0, Math.PI * 2); g.fill();
@@ -48,7 +53,7 @@
   }
   let hudAntes = '';
   function hud() {
-    const clave = st.puntos + '|' + st.lineas + '|' + st.siguiente + '|' + st.piezas; if (clave === hudAntes) return; hudAntes = clave;
+    const clave = st.puntos + '|' + st.lineas + '|' + st.siguiente + '|' + st.piezas + '|' + st.fuego; if (clave === hudAntes) return; hudAntes = clave;
     $('le-puntos').textContent = st.puntos; $('le-filas').textContent = st.lineas; $('le-nivel').textContent = st.nivel;
     cs.clearRect(0, 0, 80, 44);
     const cas = M.GIROS[st.siguiente][0], xs = cas.map(v => v[0]), ys = cas.map(v => v[1]), l = 18;
@@ -69,11 +74,18 @@
     for (let y = 0; y < FILAS; y++) for (let x = 0; x < COLS; x++) if (st.tablero[y * COLS + x]) tarugo(c, x * L, y * L, L, st.tablero[y * COLS + x] - 1);
     for (const y of arde) { const q = st.borrando.t / AJ.BORRADO; c.fillStyle = `rgba(255,${120 + Math.round(120 * q)},40,.85)`; c.fillRect(0, y * L, W, L); }
     if (st.pieza) {
-      c.globalAlpha = .28; for (const [x, y] of M.casillas(M.fondo(st))) if (y >= 0) tarugo(c, x * L, y * L, L, st.pieza.k);
+      const cas = M.casillas(st.pieza), abajo = M.casillas(M.fondo(st));
+      c.fillStyle = 'rgba(255,200,110,.09)'; for (const x of new Set(cas.map(v => v[0]))) c.fillRect(x * L, 0, L, H);
+      c.fillStyle = 'rgba(255,200,110,.55)'; for (const x of new Set(abajo.map(v => v[0]))) c.fillRect(x * L + L * .2, (Math.max(...abajo.filter(v => v[0] === x).map(v => v[1])) + 1) * L - 4, L * .6, 3);
       c.globalAlpha = 1; for (const [x, y] of M.casillas(st.pieza)) if (y >= 0) tarugo(c, x * L, y * L, L, st.pieza.k);
     }
     for (const g of chispas) { c.globalAlpha = 1 - g.t / g.vida; c.fillStyle = g.col; c.beginPath(); c.arc(g.x, g.y, g.r, 0, Math.PI * 2); c.fill(); }
     c.globalAlpha = 1;
+    // el calor de la estufa, arriba: cuando se acaba, nieva
+    const frio = st.calor < .25 && Math.sin(reloj * 10) > 0;
+    c.fillStyle = 'rgba(0,0,0,.45)'; c.fillRect(0, 0, W, 7);
+    c.fillStyle = frio ? '#bfe0ff' : st.calor < .25 ? '#7fb4e6' : '#ff9a2e'; c.fillRect(0, 0, W * Math.max(0, st.calor), 7);
+    if (st.fuego > 1) { c.textAlign = 'right'; c.textBaseline = 'top'; c.font = '800 18px Nunito, system-ui, sans-serif'; c.fillStyle = '#ffd98a'; c.fillText('fuego ×' + st.fuego, W - 6, 12); }
     if (aviso) { c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 22px Nunito, system-ui, sans-serif'; c.lineWidth = 6; c.lineJoin = 'round'; c.strokeStyle = '#2b1a12'; c.strokeText(aviso.txt, W / 2, H * .3); c.fillStyle = '#ffe6a8'; c.fillText(aviso.txt, W / 2, H * .3); }
   }
   function eventos() {
@@ -81,8 +93,9 @@
       if (e.k === 'lineas') {
         SON.lineas(e.filas.length); navigator.vibrate?.(30 * e.filas.length);
         for (const y of e.filas) for (let i = 0; i < 16; i++) chispas.push({ x: Math.random() * COLS * L, y: (y + .5) * L, vx: (Math.random() - .5) * 60, vy: -40 - Math.random() * 90, r: 1.5 + Math.random() * 2.5, vida: .4 + Math.random() * .4, t: 0, col: i % 2 ? '#ffb03a' : '#ffe27a' });
-        if (e.filas.length === 4) di('¡Cuatro de golpe!');
+        if (e.pina) di('¡La piña prende!'); else if (e.filas.length > 2) di('¡Menuda hoguera!');
       } else if (e.k === 'nivel') { SON.nivel(); di('Nivel ' + e.n); }
+      else if (e.k === 'apagada') di('¡La estufa se apaga! Entra nieve', 2.2);
       else if (e.k === 'llena') { SON.llena(); navigator.vibrate?.(120); fase = 'final'; acaba(); }
       else SON[e.k]?.();
     }

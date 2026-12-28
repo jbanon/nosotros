@@ -1302,3 +1302,4 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   vídeo, que se sirve con sesión). Hecho con Remotion en `tools/mundo/corto/`; el mp4 y su cartel viven en `Seed/mundo/china/` y los sirve `/Mundo/China` con sesión.
 
 - **Juegos adelantados con tema de país** (Arq, 2026-12-28): cerrados (solo admin, sin rastro en Juegos, Récords ni noticias) hasta que abre su parada; entonces salen a la vez en Juegos y en la parada. Única excepción: el Solitario, visible ya (lo pidió Javier), sin nada muy francés a la vista (ni bandera, torre Eiffel o «París»).
+- Juegos clásicos con dueño: mecánica sí, réplica no — piezas, tablero, puntuación y algún giro de la casa propios (revisión de la leñera, 2026-12-28).

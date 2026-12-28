@@ -83,7 +83,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 
 ## Resueltas
 
-- **La leñera de Briska** (Sonnet, 2026-12-28): los bloques que caen de Rusia (`/Juegos/Lenera`, `js/mundo/caen*.js`, `tools/mundo/caen-sim.js`), cerrada hasta el 28-1; reto 20 filas, récord `lenera`. Falta probarla en un móvil de verdad y que Fable la meta en su parada.
+- **La leñera de Briska** (Sonnet, 2026-12-28): los bloques que caen de Rusia (`/Juegos/Lenera`, `js/mundo/caen*.js`, `tools/mundo/caen-sim.js`), cerrada hasta el 28-1; reto 25 filas, récord `lenera`; con piezas, pozo (8×14), puntuación y estufa propios (Fable: no réplica del original). Falta probarla en un móvil de verdad y que Fable la meta en su parada.
 - 2026-12-28 · Sonnet: **Las trampas de la pirámide** (`/Juegos/Piramide`, Egipto, 21-1): buscaminas en tres cámaras, sin adivinar, con la del día, banderín dejando el dedo, pista, récords por cámara y `window.Piramide`. Cerrada hasta el 21-1 16:00 salvo admin. Sin probar en un móvil real ni el sonido.
 - 2026-12-28 · Briska por el mundo: despedida de India («De cómo nos sellaron a la primera»: Moti sabe dónde está el sello y acierta porque recuerda cuándo estornuda Briska) (Fable).
 - 2026-12-28 · Briska por el mundo: cuentos, historia y murdokus de India integrados (textos y casos de Atlas, revisados): páginas `/Mundo/India/Cuentos`, `Historia` y `Murdokus` con los textos de Moti, lecturas registradas y apartados abiertos (Fable).

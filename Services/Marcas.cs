@@ -52,7 +52,7 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         new(Solitario.Juego1, "Solitario del café", "🃏", "seg", "ganar una partida", "/Juegos/Solitario"),
         new(Solitario.Juego3, "Solitario robando 3", "🥐", "seg", null, "/Juegos/Solitario"),
         new(SerpienteIndia.Juego, "Serpiente golosa (India)", "🐍", "pts", "pasar 5 pantallas de una sentada", "/Mundo/India/Serpiente"),   // ídem, hasta que abre India
-        new(LeneraRusia.Juego, "La leñera de Briska", "🪵", "pts", "quemar 20 filas en una partida", "/Juegos/Lenera"),   // no se enseña hasta su parada (DePaisCerrado)
+        new(LeneraRusia.Juego, "La leñera de Briska", "🪵", "pts", "quemar 25 filas en una partida", "/Juegos/Lenera"),   // no se enseña hasta su parada (DePaisCerrado)
         new(AlfombraArabia.Juego, "Alfombra voladora", "🧞", "pts", "volar 500 metros de un tirón", "/Juegos/Alfombra"),   // no se enseña hasta su parada (DePaisCerrado)
         new(PiramideEgipto.Juego1, "Pirámide: antecámara", "🏺", "seg", "salir de una cámara sin tropiezos", "/Juegos/Piramide"),   // no se enseñan hasta su parada (DePaisCerrado)
         new(PiramideEgipto.Juego2, "Pirámide: gran galería", "🏺", "seg", null, "/Juegos/Piramide"),

@@ -11,7 +11,7 @@ namespace Love.Services;
 public class LeneraRusia(ConfigService cfg, Marcas marcas)
 {
     public const string Juego = "lenera";
-    public const int FilasPrueba = 20;
+    public const int FilasPrueba = 25;
     public static readonly DateTime Abre = new(2027, 1, 28, 16, 0, 0);
     public static bool YaAbierto => Reloj.Ahora >= Abre;
     public static bool Abierto(ClaimsPrincipal u) => YaAbierto || u.EsAdmin();
@@ -30,14 +30,14 @@ public class LeneraRusia(ConfigService cfg, Marcas marcas)
     }
 
     /// <summary>
-    /// Apunta una partida. Null si no cuadra: no se colocan más de cinco piezas por segundo, cada fila pide dos piezas y media
-    /// y los puntos no pasan de los de hacerlas de cuatro en cuatro en su nivel más lo que da soltar cada pieza.
+    /// Apunta una partida. Null si no cuadra: no se colocan más de cinco piezas por segundo, no hay más filas que piezas y una
+    /// fila no vale más de 700 puntos (con el fuego al máximo y quemando varias a la vez).
     /// </summary>
     public async Task<Resultado?> Fin(int u, int puntos, int filas, int piezas, double seg)
     {
         if (double.IsNaN(seg) || seg < 1 || seg > 14400 || puntos < 1 || filas < 0 || piezas < 1) return null;
-        if (piezas > seg * 5 + 5 || filas > piezas * 4 / 10 + 1) return null;
-        if (puntos > (long)filas * 200 * (1 + filas / 10) + 36L * piezas) return null;
+        if (piezas > seg * 5 + 5 || filas > piezas + 2) return null;
+        if (puntos > 700L * filas) return null;
         var f = await Leer(u);
         f.N++; f.T += filas; f.F = Math.Max(f.F, filas); f.P = Math.Max(f.P, puntos);
         await cfg.Set(Clave(u), JsonSerializer.Serialize(f));
