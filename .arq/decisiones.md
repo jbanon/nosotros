@@ -986,6 +986,7 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   - **Montajes graciosos** (Javier, 2026-12-26: «puzzles graciosos a partir del material que tenemos… o con las caricaturas»): solo material del
     repo, con `tools/puzzles`. Llevan las caras de la familia: en `Seed/puzzle`, servidos con sesión, nunca en wwwroot. Sin BriskaPedorra
     (secreta) ni las Briskas del dado (sorpresa del Salón).
+    «Siete Noeles y una croqueta» no sale hasta el 6-ene-2027 (Javier, 2026-12-28; `PuzzleModel.Sale`).
 
 ## Caos familiar (Javier, 2026-12-11; antes «Elsa's chaos» y «¡Pelotazo!»)
 - **Nombre visible: «Caos familiar»** (Javier, 2026-12-11). Ruta `/Juegos/Pelotazo` e ids «pelotazo»/«elsa-N» se quedan.

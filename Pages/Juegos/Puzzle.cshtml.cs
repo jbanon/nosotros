@@ -29,12 +29,15 @@ public class PuzzleModel(PuzzleCasa casa, Marcas marcas, Briskas briskas, AppDb 
         ("fotos", "Nueve fotos y una intrusa", Montaje("fotos"), 960, 1278),
         ("torre", "Siete Noeles y una croqueta", Montaje("torre"), 900, 1200),
     ];
+    /// <summary>La torre de Noel no existe hasta Reyes (Javier, 2026-12-28): ni en el selector ni su imagen.</summary>
+    static bool Sale(string id) => id != "torre" || Reloj.Hoy >= new DateOnly(2027, 1, 6);
+
     static string Montaje(string f) => $"/Juegos/Puzzle?handler=Montaje&f={f}&v=1";   // al rehacer uno, subir la v
 
     /// <summary>Un montaje de Seed/puzzle (llevan las caricaturas: nunca en wwwroot).</summary>
     public IActionResult OnGetMontaje(string? f)
     {
-        if (f is not ("secuoyas" or "museo" or "fotos" or "torre")) return NotFound();
+        if (f is not ("secuoyas" or "museo" or "fotos" or "torre") || !Sale(f)) return NotFound();
         Response.Headers.CacheControl = "private, max-age=2592000";
         return PhysicalFile(Path.Combine(env.ContentRootPath, "Seed", "puzzle", f + ".webp"), "image/webp");
     }
@@ -65,7 +68,7 @@ public class PuzzleModel(PuzzleCasa casa, Marcas marcas, Briskas briskas, AppDb 
         Datos = JsonSerializer.Serialize(new
         {
             yo = Yo, nombres, casa = await VistaCasa(e), mejores, tengoSocorrista = tengo,
-            imagenes = Imagenes.Select(i => new { id = i.Id, nombre = i.Nombre, src = i.Src, w = i.W, h = i.H }),
+            imagenes = Imagenes.Where(i => Sale(i.Id)).Select(i => new { id = i.Id, nombre = i.Nombre, src = i.Src, w = i.W, h = i.H }),
         });
     }
 

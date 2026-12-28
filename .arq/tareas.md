@@ -83,6 +83,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 ## Resueltas
 - 2026-12-28 · Briska por el mundo: música de fondo en la portada de China, apagada por defecto, con botón en la cabecera y recordada en el móvil; se calla con el corto (Fable).
 - 2026-12-28 · Cacas al cubo: palanca en los dos apeaderos de abajo, que abre por un cable la tolva de abajo de su lado (2 puntos); la de la planta sigue. Pruebas, simulador y reglas al día (Opus).
+- 2026-12-28 · Briskabola 2-3, 2-5 y 2-7: giros altos más suaves. Puzzle de la torre de Noel, oculto hasta el 6 de enero.
 - 2026-12-28 · La música del patio: las seis piezas igualadas a −19 LUFS desde los originales, con ganancia fija por pieza y sin comprimir (a −16 el guqin no cabía y loudnorm lo aplastaba) (Fable).
 - 2026-12-28 · Briska por el mundo: sello de China. Con las cinco pruebas superadas se estampa el sello en el pasaporte, llega la Briska Emperatriz y se abre la despedida del diario de Bripulgosa (Fable).
 - 2026-12-28 · Briska por el mundo: «La música del patio» de China, seis piezas tradicionales libres (gaohu, erhu y guqin, unos 29 min) con reproductor propio, nota de cada pieza y créditos (Fable).
