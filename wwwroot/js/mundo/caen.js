@@ -254,6 +254,7 @@
   $('le-jugar').addEventListener('click', () => { audio(); abre(); });
 
   window.Lenera = {
+    partida: () => st,
     empezar: semilla => abre(semilla),
     puntos: () => (st ? st.puntos : 0),
     partida: () => st,
