@@ -1,0 +1,53 @@
+@page
+@model Love.Pages.Juegos.AlfombraModel
+@{
+    ViewData["Title"] = "Alfombra voladora";
+    var f = Model.Ficha;
+    const int Prueba = Love.Services.AlfombraArabia.MetrosPrueba;
+}
+@section Head {
+    <link rel="stylesheet" href="/css/alfombra.css" asp-append-version="true" />
+}
+<div class="av" id="av" data-mejor="@f.M" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
+    <header class="av-cab">
+        <a class="av-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div><p class="av-ante">Briska por el mundo</p><h1>Alfombra voladora</h1></div>
+    </header>
+    <p class="av-entrada">Briska ha encontrado una alfombra que no se deja sacudir: se va volando. Pon el dedo y sube; suéltalo y baja. Entre torres, faroles y halcones, hasta donde aguante.</p>
+    <ul class="av-cifras">
+        <li><b>@f.M</b><span>metros en tu mejor vuelo</span></li>
+        <li><b>@f.P</b><span>puntos de récord</span></li>
+        <li><b>@f.D</b><span>dátiles reunidos</span></li>
+    </ul>
+    <button type="button" class="av-boton" id="av-jugar">@(f.N == 0 ? "Volar" : "Otro vuelo")</button>
+    <p class="av-liston">@(f.M >= Prueba ? "Reto superado. Ahora, a por el récord de la casa." : $"El reto: volar {Prueba} metros de un tirón.")</p>
+    <h2>Cómo se juega</h2>
+    <ul class="av-reglas">
+        <li><b>Dedo apoyado</b>, sube; <b>suelto</b>, baja. En cualquier parte de la pantalla.</li>
+        <li>No toques las torres, los faroles, los halcones ni la arena.</li>
+        <li>Cada <b>dátil</b> vale @Love.Services.AlfombraArabia.PuntosDatil puntos, y cada metro, uno.</li>
+        <li>Con la <b>lámpara</b>, el genio te libra de un golpe.</li>
+        <li>No hay final: cada vez se vuela más deprisa y por huecos más justos.</li>
+    </ul>
+    <p class="av-nota">En el ordenador: espacio para subir y P para la pausa.</p>
+</div>
+
+<div class="av-pantalla" id="av-pantalla" hidden>
+    <div class="av-hud">
+        <button type="button" class="av-mini" id="av-salir" aria-label="Salir">✕</button>
+        <div class="av-num"><b id="av-metros">0</b><span>metros</span></div>
+        <div class="av-num"><b id="av-datiles">0</b><span>dátiles</span></div>
+        <div class="av-num"><b id="av-puntos">0</b><span>puntos</span></div>
+        <button type="button" class="av-mini" id="av-pausa" aria-label="Pausa">❚❚</button>
+        <button type="button" class="av-mini" id="av-mudo" aria-label="Sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path class="ondas" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" /><path class="tacha" d="M16 9l5 6M21 9l-5 6" /></svg></button>
+    </div>
+    <div class="av-marco" id="av-marco">
+        <canvas id="av-canvas"></canvas>
+        <div class="av-cartel" id="av-cartel" hidden></div>
+    </div>
+</div>
+@section Scripts {
+    <script src="/js/mundo/alfombra-motor.js" asp-append-version="true"></script>
+    <script src="/js/mundo/alfombra-pinta.js" asp-append-version="true"></script>
+    <script src="/js/mundo/alfombra.js" asp-append-version="true"></script>
+}

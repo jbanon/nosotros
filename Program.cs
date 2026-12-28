@@ -75,6 +75,7 @@ builder.Services.AddScoped<CroquetasChina>();
 builder.Services.AddScoped<PuzzlesMundo>();
 builder.Services.AddScoped<CruzaJapon>();
 builder.Services.AddScoped<Solitario>();
+builder.Services.AddScoped<AlfombraArabia>();
 builder.Services.AddScoped<SerpienteIndia>();
 builder.Services.AddScoped<Cuescos>();
 builder.Services.AddScoped<JuegosDiarios>();

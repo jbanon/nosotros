@@ -1300,3 +1300,5 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   descargada. **Segunda versión** (Javier, 2026-12-28: más energía, de artes marciales): 1 min 26 s, tambores de Pekín y danza del león
   (dominio público y CC0), y **la familia en los créditos, como retratos enmarcados con las caricaturas** (`Seed/pensar/img`; solo dentro del
   vídeo, que se sirve con sesión). Hecho con Remotion en `tools/mundo/corto/`; el mp4 y su cartel viven en `Seed/mundo/china/` y los sirve `/Mundo/China` con sesión.
+
+- **Juegos adelantados con tema de país** (Arq, 2026-12-28): cerrados (solo admin, sin rastro en Juegos, Récords ni noticias) hasta que abre su parada; entonces salen a la vez en Juegos y en la parada. Única excepción: el Solitario, visible ya (lo pidió Javier), sin nada muy francés a la vista (ni bandera, torre Eiffel o «París»).

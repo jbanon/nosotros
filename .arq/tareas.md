@@ -82,6 +82,8 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+
+- 2026-12-28 · Sonnet: **Alfombra voladora** (`/Juegos/Alfombra`, Arabia, 14-1): dedo apoyado sube; semilla, récords, reto 500 m, `window.Alfombra` para el duelo. Cerrada hasta el 14-1 16:00 salvo admin; Fable la integra en la parada. Sin probar en un móvil real ni el sonido. El Solitario ya no dice «París».
 - 2026-12-28 · India (contenido, Atlas): dos murdokus de la colección «india», en la boda de Jaipur («Los laddus de la boda», fácil, y «La cometa cortada», difícil), comprobados con `tools/murdokus` (solución única, todas las pistas necesarias).
 - 2026-12-28 · Briska por el mundo: las siete Briskas de India dibujadas con el taller (Yogui, del Chai, de Holi, Kathakali, de Bollywood, de Críquet y Maharaní). El cartel de los puzzles ya no dice «¡Los seis!» donde hay tres, y a 320 las cabeceras de Mundo no ensanchan la página (revisión de Sonnet) (Fable).
 - 2026-12-28 · India (contenido, Atlas): dos cuentos de la maestra Moti («El mono y el cocodrilo», del Panchatantra, y tres de Birbal y Akbar) y dos capítulos de historia (el cero, de Aryabhata y Brahmagupta a Fibonacci, y los mogoles y el Taj Mahal, con dos leyendas desmentidas), con cuatro imágenes libres. Falta que Fable registre las lecturas.

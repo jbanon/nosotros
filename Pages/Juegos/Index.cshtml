@@ -195,9 +195,16 @@ else if (ResumenAnual.Puede(User) && Reloj.Hoy > ResumenAnual.PortadaHasta)
 }
 @* Briska por el mundo · China, arriba del todo (Javier, 2026-12-27) *@
 <partial name="_MundoTarjeta" />
+@if (Love.Services.AlfombraArabia.Abierto(User))
+{
+<a class="jg-regalo" href="/Juegos/Alfombra">
+    <span class="jg-regalo-ico" aria-hidden="true">🧞</span>
+    <span><b>Alfombra voladora</b><small>Briska sobre las dunas: el dedo apoyado sube, al soltarlo baja@(Love.Services.AlfombraArabia.YaAbierto ? "" : " · solo la ves tú hasta el 14-1")</small></span>
+</a>
+}
 <a class="jg-regalo" href="/Juegos/Solitario">
     <span class="jg-regalo-ico" aria-hidden="true">🃏</span>
-    <span><b>Solitario del café</b><small>Un velador en París y el de siempre. Con reparto del día</small></span>
+    <span><b>Solitario del café</b><small>Un velador, un café y el de siempre. Con reparto del día</small></span>
 </a>
 @* Briskabola destacada en la portada de Juegos para todos (Javier, 2026-12-24) *@
 <a class="jg-regalo" href="/Juegos/Briskabola">

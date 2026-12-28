@@ -231,7 +231,7 @@
   function menu() {
     const h = hechos(), enJuego = st && !acabada && empezada;
     muestra(`<img class="so-mozo" src="/img/solitario/sota.webp" alt="">
-      <p class="so-sobre">Café de la Briska · París</p><h2>Solitario</h2>
+      <p class="so-sobre">El café de la Briska</p><h2>Solitario</h2>
       <div class="so-roba" role="radiogroup" aria-label="Cuántas cartas se roban">
         <button type="button" role="radio" aria-checked="${roba === 1}" data-roba="1">Robar 1<small>tranquilo</small></button>
         <button type="button" role="radio" aria-checked="${roba === 3}" data-roba="3">Robar 3<small>de los de antes</small></button>
@@ -275,7 +275,7 @@
     const t = Math.round(seg), res = { semilla: st.semilla, roba: st.roba, seg: Math.max(t, 1), jugadas: st.movs };
     if (delDia === D.hoy) { const h = hechos(); h['r' + st.roba] = Math.min(t, h['r' + st.roba] || t); guarda(HECHOS, h); }
     const cab = `<img class="so-mozo" src="/img/solitario/rey.webp" alt=""><p class="so-sobre">${delDia ? 'Reparto del día' : 'Partida ganada'} · robando ${res.roba}</p>
-      <h2>Voilà !</h2><p class="so-cifra"><b>${mmss(t)}</b> en ${res.jugadas} jugadas</p>`;
+      <h2>¡Redondo!</h2><p class="so-cifra"><b>${mmss(t)}</b> en ${res.jugadas} jugadas</p>`;
     const botones = `<button type="button" class="so-boton" data-va="menu">Otra partida</button><a class="so-enlace" href="/Juegos/Records">Ver los récords</a>`;
     setTimeout(() => muestra(cab + '<p class="so-nota">Apuntando…</p>' + botones), 900);
     const r = await manda(res);
