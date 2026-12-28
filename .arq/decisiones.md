@@ -1203,7 +1203,8 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   cuenta para el sello. Los títulos en chino van en letra normal (la de pincel solo trae los caracteres de los sellos).
 - **Música de fondo en la portada de China** (Javier, 2026-12-28). Apagada por defecto; un botón redondo en la cabecera la enciende y
   la elección se guarda en el móvil (`localStorage`, clave `mundo-china-musica`). Solo en la portada: ni en el arcade ni en el corto
-  (se calla al abrirlo y al salir de la pestaña, y vuelve al cerrar). Es «Lluvia sobre el platanero» en bucle, **grabada 9 dB más
+  (se calla al abrirlo y al salir de la pestaña, y vuelve al cerrar). Es «Gansos salvajes posándose en la arena» (guqin; Javier la eligió de oído entre cuatro
+  candidatas después de descartar el gaohu por estridente: **la música se elige oyendo muestras antes de integrarla**) en bucle, **grabada 9 dB más
   baja** (`musica/fondo.m4a`, −28 LUFS): el volumen va en el fichero porque el iPhone no deja bajarlo desde la página. Si el
   navegador no deja sonar sin un toque, arranca con el primero. Al volver a la portada sigue por donde iba (`sessionStorage`).
 - **Prueba de la memoria: historia** (`/Mundo/Historia`). Ocho capítulos en `Seed/mundo/china/historia/*.md`, lecturas de tipo

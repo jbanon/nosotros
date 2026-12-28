@@ -81,6 +81,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-28 · Briska por el mundo: la música de fondo de China pasa a «Gansos salvajes posándose en la arena» (guqin, elegida por Javier) y el patio cambia las dos piezas de gaohu por dos de guqin (Fable).
 - 2026-12-28 · Briska por el mundo: el código de Mundo pasa a datos por país (`MundoBriska.Pais`), paso 0 de Japón; China sale igual (Fable).
 - 2026-12-28 · Caos familiar: pantallas 5 «La muralla vieja», 6 «La traca de fin de año» y 7 «Tres balones y a dormir» (de 4 a 7).
 - 2026-12-28 · Briska por el mundo: «Croquetas al vapor» pasa de 5 a 10 pantallas («El camino largo»), con escaleras y pisos, croquetas que caen del cielo y una contrarreloj; la prueba sigue siendo las cinco primeras (Fable).

@@ -82,7 +82,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
         Extras =
         [
-            new("musica", "乐", "yuè · música", "La música del patio", "Erhu, gaohu y guqin: seis piezas de las de siempre para acompañar el viaje.", "/Mundo/Musica"),
+            new("musica", "乐", "yuè · música", "La música del patio", "Guqin y erhu: seis piezas de las de siempre para acompañar el viaje.", "/Mundo/Musica"),
         ],
     };
 
