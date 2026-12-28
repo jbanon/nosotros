@@ -23,13 +23,16 @@
     audio.src = boton.dataset.src;
     const seg = parseFloat(lee(sessionStorage, SITIO) || '0');   // al volver a la portada sigue por donde iba
     if (seg > 0) audio.addEventListener('loadedmetadata', () => { if (seg < audio.duration - 5) audio.currentTime = seg; }, { once: true });
-    audio.addEventListener('error', () => { quiere = false; pinta(); });   // sin pista no se deja el botón encendido (no se toca lo guardado)
+    const este = audio;
+    // sin pista no se deja el botón encendido (lo guardado no se toca); el elemento roto se tira para que el siguiente toque empiece de cero
+    audio.addEventListener('error', () => { if (audio === este) audio = null; quiere = false; esperaGesto = false; pinta(); });
   }
   function ajusta() {
     if (!quiere || tapada()) { if (audio) audio.pause(); return; }
     crea();
     const p = audio.play();
-    if (p && p.catch) p.catch(() => { esperaGesto = true; });   // el navegador no deja sonar sin un toque: arranca con el primero
+    // el navegador no deja sonar sin un toque: arranca con el primero (un play() cortado por una pausa no es eso)
+    if (p && p.catch) p.catch(e => { if (e && e.name === 'NotAllowedError') esperaGesto = true; });
   }
   boton.addEventListener('click', () => {
     quiere = !quiere; esperaGesto = false;
