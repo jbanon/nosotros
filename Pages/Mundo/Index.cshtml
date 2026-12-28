@@ -38,7 +38,7 @@
         var centro = En(actual.Lon, actual.Lat);
     }
     <figure class="mu-mapa">
-        <div class="mu-mapa-rollo" id="mu-mapa" data-x="@N(centro.X / 1000)" tabindex="0" role="group" aria-label="Mapa del viaje: se desliza de lado">
+        <div class="mu-mapa-rollo" id="mu-mapa" data-x="@((centro.X / 1000).ToString("0.####", ci))" tabindex="0" role="group" aria-label="Mapa del viaje: se desliza de lado">
         <svg viewBox="0 14 1000 372" role="img" aria-label="Mapa del mundo con la ruta de Briska, desde casa, en España">
             <use href="/img/mundo/tierra.svg#t" x="0" y="0" width="1000" height="400" class="mu-tierra" />
             <g transform="translate(@N(casa.X) @N(casa.Y))">
