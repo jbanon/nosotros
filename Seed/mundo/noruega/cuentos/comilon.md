@@ -90,31 +90,47 @@ Y por cada cucharada que se llevaba a la boca, echaba tres al zurrón.
 
 Comieron. Comieron más. La olla bajaba.
 
-Cuando el zurrón estuvo lleno, Askeladden cogió el cuchillo y le hizo un corte de arriba abajo. Al zurrón. Las gachas cayeron al suelo y él siguió comiendo tan fresco.
-
-El trol lo miraba con los ojos como platos.
+El trol lo miraba con los ojos como platos. Aquel chico tan flaco no paraba.
 
 Al rato dejó el cucharón.
 
 —No puedo más —dijo—. Estoy lleno.
 
-—¿Ya? Si yo voy por la mitad. Haz como yo: te abres un agujero en la barriga y te cabe el doble.
+—¿Ya? —dijo Askeladden—. Si yo voy por la mitad. Claro, que a lo mejor es que los troles coméis poco.
 
-—¿Y no duele?
+Eso a un trol no se le dice.
 
-—Nada. Cosa de un momento.
+—¡¿POCO?! ¡Pon otra olla!
+
+Pusieron otra olla. Y luego otra. El trol comía y resoplaba, comía y se enfadaba, y cuanto más se enfadaba, más despacio comía. Askeladden, cucharada a la boca y tres al zurrón, tan fresco.
+
+—¿Te rindes? —preguntaba de vez en cuando.
+
+—¡NUNCA!
+
+Así pasaron la noche entera. El trol, de tan lleno y tan furioso, ya no miraba más que la olla. No miró la puerta. No vio que por la rendija el cielo se iba poniendo gris, y luego rosa.
+
+Askeladden sí lo vio. Llevaba un buen rato esperándolo.
+
+—Qué calor hace aquí con tanta gacha —dijo—. Abro un poco.
+
+Y abrió la puerta de par en par.
 
 El maestro se había quedado tieso en el poste.
 
-—¿Y lo hizo? —preguntó Briska, con un hilo de voz.
+—¿Y qué pasó? —preguntó Briska, con un hilo de voz.
 
-—Lo hizo —dijo el maestro, sin gritar—. Y ese fue el final del trol. Los troles son muy grandes y muy fuertes, pero se lo creen todo.
+—Que entró **el sol** —dijo el maestro, sin gritar—. Y a un trol no le puede dar el sol. Le dio en mitad de la cara, con el cucharón en alto. Hizo *crac*. Y se quedó **de piedra**. Entero. Con la boca abierta.
 
 Hubo un silencio en el muelle. Se oían las cuerdas.
 
-—Yo no me abriría un agujero —dijo Briska.
+—¿Y sigue allí?
 
-—¡Ni yo! ¡Yo como hasta donde quepa y luego espero! ¡Eso es saber comer!
+—¡Allí sigue! ¡Hay una roca en ese bosque que tiene nariz! ¡Y cara de no haber terminado de cenar!
+
+—Pobre —dijo Briska—. Con hambre no estaba.
+
+—¡Por eso! ¡Perdió por no saber parar! ¡Yo como hasta donde quepa y luego espero! ¡Eso es saber comer!
 
 Askeladden recogió todo el oro y la plata que el trol guardaba en la cueva, se lo llevó a casa y su padre pagó las deudas. Y sobró.
 
@@ -150,6 +166,6 @@ El maestro traga sin masticar, pero tiene que parar a respirar. Briska mastica, 
 
 Acabaron los dos tumbados en las tablas del muelle, panza arriba, sin poder moverse. Nadie ha sabido decir quién ganó. Ingrid ha dicho que el cajón.
 
-> Para el archivo: Askeladden sale en muchísimos cuentos noruegos, y siempre igual: el pequeño, el que no cuenta, y el que al final gana, porque piensa en vez de empujar. Este lo apuntaron también Asbjørnsen y Moe. Las gachas de aquí se hacen con nata agria y se comen con canela, y al trol le habrían sentado mejor de poco en poco.
+> Para el archivo: Askeladden sale en muchísimos cuentos noruegos, y siempre igual: el pequeño, el que no cuenta, y el que al final gana, porque piensa en vez de empujar. Este lo apuntaron también Asbjørnsen y Moe. Las gachas de aquí se hacen con nata agria y se comen con canela, y al trol le habrían sentado mejor de poco en poco. Lo de que el sol los vuelve de piedra se cuenta en todo el norte: los troles son grandes y fuertes, pero se lo creen todo y nunca miran la hora.
 
 Briska ha dormido toda la tarde. El maestro también, en el poste, con la gorra encima de los ojos. No han reconocido nada ninguno de los dos.

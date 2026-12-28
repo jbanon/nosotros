@@ -383,7 +383,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
 
         // Noruega (textos de Atlas): Gunnar cuenta a gritos; los cuentos, en el muelle, y la historia, desde lo alto del mástil
         Cuento(Noruega, "cabritos", "Los tres cabritos Gruff", "Un puente, un trol que cobra por pasar y tres hermanos que se llaman igual"),
-        Cuento(Noruega, "comilon", "El que se midió con el trol comiendo", "Un queso, una olla de gachas y un concurso que no se debe repetir en casa"),
+        Cuento(Noruega, "comilon", "El que se midió con el trol comiendo", "Un queso, una olla de gachas y un trol que no miró por la ventana"),
 
         Historia(Noruega, "vikingos", "Los vikingos de verdad", "Sin cuernos y con peine: un barco que se doblaba, monedas de Bagdad y América quinientos años antes"),
         Historia(Noruega, "bacalao", "El bacalao que dio la vuelta al mundo", "Un pez que camina, se cuelga y se embarca, un náufrago de Venecia y un guiso noruego con nombre español"),
