@@ -376,6 +376,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Extras =
         [
             new("tour", "ΒΟΛΤΑ", "vólta · paseo", "Un paseo por Grecia", "De las montañas del norte a las islas del sur, sin correr.", "/Mundo/Grecia/Tour"),
+            new("musica", "ΗΧΟΣ", "íjos · sonido", "La música del autobús", "La canción más antigua que se conserva y un disco de 1912 que Stavros canta entero.", "/Mundo/Grecia/Musica"),
         ],
     };
 

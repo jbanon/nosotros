@@ -28,4 +28,21 @@ a WebP, sin recortes ni más cambios. El autor y la licencia de cada foto van en
 | `santorini.webp` | Oia, Santorini | <https://commons.wikimedia.org/wiki/File:Oia_Santorini_Greece.jpg> | sub_lime79 | CC BY 2.0 |
 
 Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
-sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle. 
+sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle.
+
+## La música del autobús (`grecia/musica.json`, sonido en `grecia/musica/*.m4a`)
+
+| Fichero | Pieza | Origen | Autor de la obra | Intérprete | Licencia de la grabación |
+|---|---|---|---|---|---|
+| `seikilos.m4a` | Canción de Seikilos | <https://commons.wikimedia.org/wiki/File:Ο_Επιτάφιος_του_Σεῖκιλου_-_Epitaph_of_Seikilos.ogg> | Anónimo, siglos I-II; dominio público | Marcus Harvey, voz | CC BY-SA 2.5 |
+| `fevgo.m4a` | «Fevgo, kori» («Me voy, muchacha») | <https://commons.wikimedia.org/wiki/File:Fevgo_Kori.ogg> | Canción popular griega; dominio público | Estudiantina Melizianos (disco de 1912; Biblioteca del Congreso de EE. UU., National Jukebox) | Dominio público |
+| `fondo.m4a` | Vals (música tradicional de baile) | <https://commons.wikimedia.org/wiki/File:Βαλς-1450.wav> | Tradicional, anónimo | Dimitris Zedamanis (lira) y Vasilis Tsiokas (pandero); grabación de campo de la Biblioteca Musical «Lilian Voudouri», Drama, febrero de 2001 | CC BY-SA 4.0 |
+
+Descargadas de Wikimedia Commons por Atlas. Elegidas por Arq el 2026-12-28 entre seis candidatas; Javier puede cambiarlas.
+Nadie las ha oído: ni Atlas ni Fable pueden. Cambios: silencio recortado al principio y al final, volumen igualado a −19 LUFS
+(loudnorm de ffmpeg en dos pasadas) y conversión a AAC (80 kbps). Van enteras, sin cortes. La versión así cambiada de la
+canción de Seikilos se comparte con la misma licencia que su original (CC BY-SA 2.5). Solo se sirven dentro de la app, con sesión.
+
+`musica/fondo.m4a` (la música de fondo de la portada, apagada por defecto) es la pieza entera, con fundido de entrada de 1,5 s
+y de salida de 6 s, en bucle, a −28 LUFS. La versión así cambiada se comparte con la misma licencia que su original (CC BY-SA 4.0).
+

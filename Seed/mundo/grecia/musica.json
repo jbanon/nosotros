@@ -1,0 +1,28 @@
+[
+  {
+    "id": "seikilos",
+    "hanzi": "Σείκιλος",
+    "titulo": "La canción de Seikilos",
+    "instrumento": "Voz sola",
+    "seg": 46,
+    "nota": "Es la canción completa más antigua que se conserva: tiene unos dos mil años. No está en un papel. Está grabada en una columna de piedra, pequeña, de poco más de dos palmos, y encima de cada sílaba hay unos signos diminutos que dicen qué nota va. Por eso se puede cantar hoy igual que entonces. La mandó tallar un hombre que se llamaba Seikilos, y dura menos de un minuto. La letra dice, más o menos: «Mientras vivas, brilla. No te aflijas por nada. La vida dura poco, y el tiempo se cobra lo suyo.» La columna apareció en 1883, al hacer una vía de tren. Cuentan que la mujer del que la encontró la tuvo años en el jardín, de pie para una maceta.",
+    "pulga": "Dos mil años esperando, los últimos debajo de una maceta, a que alguien la cantara. La maestra dice que es la mejor canción que conoce, porque no corre. Briska ha preguntado qué es brillar. La maestra lo ha pensado y ha dicho que es lo que hace ella cuando ve una croqueta, pero con todo. Briska dice que entonces ya sabe.",
+    "autor": "Anónimo, por encargo de Seikilos (hacia los siglos I-II)",
+    "interprete": "Marcus Harvey, voz",
+    "licencia": "CC BY-SA 2.5",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Ο_Επιτάφιος_του_Σεῖκιλου_-_Epitaph_of_Seikilos.ogg"
+  },
+  {
+    "id": "fevgo",
+    "hanzi": "Φεύγω, κόρη",
+    "titulo": "Me voy, muchacha",
+    "instrumento": "Voces y cuerdas · disco de 1912",
+    "seg": 185,
+    "nota": "Esto es un disco de 1912, y se nota: se oye la aguja. Lo grabó una estudiantina, que es un grupo de amigos con mandolinas y guitarras que tocan y cantan todos a la vez, cada uno un poco a lo suyo. Había estudiantinas en todos los puertos griegos, y sus canciones cruzaron el mar con los que se iban a buscar trabajo: este disco se guarda hoy en una biblioteca de Estados Unidos. El título quiere decir «Me voy, muchacha». En aquellos años muchas canciones griegas eran de alguien que se iba, o de alguien que se quedaba mirando el barco.",
+    "pulga": "Stavros la lleva en el autobús, en una cinta que ya no se sabe de qué color era. La canta entera, y en la parte alta suelta el volante para llegar. Briska ha aullado el estribillo. Stavros ha dicho que desafina igual que su primo, y que su primo cobra.",
+    "autor": "Canción popular griega",
+    "interprete": "Estudiantina Melizianos, voces y cuerda pulsada (disco de 1912)",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Fevgo_Kori.ogg"
+  }
+]
