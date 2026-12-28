@@ -30,6 +30,21 @@ a WebP, sin recortes ni más cambios. El autor y la licencia de cada foto van en
 Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle. 
 
+## Historia (`reinounido/historia/*.md`, imágenes en `img/mundo/reinounido/historia/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `craneo.webp` | Cráneo del ictiosaurio hallado por Joseph y Mary Anning, grabado de 1814 (*Philosophical Transactions of the Royal Society*) | <https://commons.wikimedia.org/wiki/File:AnningIchthyosaurSkull.jpg> | Everard Home (1756–1832) | Dominio público |
+| `anning.webp` | Retrato de Mary Anning con su perro Tray, anterior a 1842 (Museo de Historia Natural de Londres) | <https://commons.wikimedia.org/wiki/File:Mary_Anning_painting.jpg> | Autor desconocido (atribuido a «Mr. Grey») | Dominio público |
+| `duria.webp` | *Duria Antiquior*, acuarela de 1830 | <https://commons.wikimedia.org/wiki/File:Duria_Antiquior.jpg> | Henry De la Beche (1796–1855) | Dominio público |
+| `frank.webp` | Morris Frank y Buddy cruzando una calle de Nueva York, 1928 (publicada en *The New York Times*) | <https://commons.wikimedia.org/wiki/File:Mfrankbuddy2.jpg> | Autor desconocido | Dominio público (publicada en EE. UU. en 1928) |
+
+Descargadas de Wikimedia Commons el 2026-12-28, reducidas a 1000 px de ancho como máximo y pasadas a WebP, sin más cambios.
+Los cuentos (`reinounido/cuentos/*.md`) no llevan imágenes: son versiones propias de dos cuentos populares ingleses
+(«Dick Whittington and His Cat» y «Jack and the Beanstalk», recogidos por Joseph Jacobs en 1890; dominio público).
+«Los primeros perros guía» se ha escrito a partir de las páginas de historia de Guide Dogs (Reino Unido), The Seeing Eye
+(EE. UU.) y la Federación Internacional de Perros Guía; «La niña que encontró un monstruo», de las del Museo de Historia Natural de Londres.
+
 ## La música de la isla (`reinounido/musica.json`, sonido en `reinounido/musica/*.m4a`)
 
 | Fichero | Pieza | Origen | Autor de la obra | Intérprete | Licencia de la grabación |

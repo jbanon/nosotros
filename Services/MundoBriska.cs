@@ -418,6 +418,11 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
 
         Historia(Noruega, "vikingos", "Los vikingos de verdad", "Sin cuernos y con peine: un barco que se doblaba, monedas de Bagdad y América quinientos años antes"),
         Historia(Noruega, "bacalao", "El bacalao que dio la vuelta al mundo", "Un pez que camina, se cuelga y se embarca, un náufrago de Venecia y un guiso noruego con nombre español"),
+        // Reino Unido (textos de Atlas): Gwen cuenta bajito; los cuentos, a las cinco con el té, y la historia, andando en fila
+        Cuento(ReinoUnido, "whittington", "Dick Whittington y su gato", "Un chico sin zapatos, unas campanas que dicen que vuelva y una gata que vale un tesoro"),
+        Cuento(ReinoUnido, "habichuelas", "Jack y las habichuelas mágicas", "Una vaca por cinco habichuelas, una mata hasta las nubes y un ogro que rima mal"),
+        Historia(ReinoUnido, "anning", "La niña que encontró un monstruo", "Mary Anning, un acantilado que se cae a trozos y un pez lagarto de cinco metros"),
+        Historia(ReinoUnido, "guias", "Los primeros perros guía", "Un médico, un artículo, una carta, una calle de Nueva York y cuatro perras en un garaje"),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen
