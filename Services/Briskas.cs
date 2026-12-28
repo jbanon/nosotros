@@ -149,7 +149,7 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
     /// <summary>Las de «Briska por el mundo · Noruega»: cada una se gana con una prueba del maestro Gunnar.</summary>
     public static readonly Briska[] Noruega =
     [
-        new("vikinga", "Briska Vikinga", "Casco, escudo redondo y trenzas. El casco no lleva cuernos: se lo han explicado dos veces y sigue buscándolos por detrás.", Como: "Se gana llegando al mar 4 en una travesía de «El drakkar de Briska», o cruzando 12 mares entre todas (Noruega)"),
+        new("vikinga", "Briska Vikinga", "Casco, escudo redondo y trenzas. El casco no lleva cuernos: se lo han explicado dos veces y sigue buscándolos por detrás.", Como: "Se gana llegando al mar 4 en una travesía de «El drakkar de Briska», o navegando 12 mares entre todas (Noruega)"),
         new("pescadora", "Briska Pescadora", "Impermeable amarillo, gorro de lluvia y un bacalao más grande que ella. Lo ha pescado. Lo dice ella.", Como: "Se gana montando los puzzles de la prueba de la paciencia de Noruega"),
         new("farera", "Briska Farera", "Jersey de rayas, gorra y un farol encendido. Vigila el mar toda la noche. De día vigila la despensa.", Como: "Se gana resolviendo los casos de la prueba del olfato de Noruega"),
         new("trol", "Briska Trol", "Pelo de musgo, un abeto que le ha salido en la cabeza y un rabo con mechón. Vive debajo de un puente. Cobra el paso en croquetas.", Como: "Se gana escuchando los cuentos del maestro Gunnar"),

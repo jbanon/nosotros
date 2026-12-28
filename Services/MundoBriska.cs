@@ -301,9 +301,9 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         [
             new("arcade", "play", "play · juego", "La prueba de los reflejos", "Los cachorros de Briska: una fila de cachorros que andan solos y no miran por dónde. Hay que abrirles camino.", "/Juegos/Cachorros", "Reflejos", "paraguas"),
             new("puzzles", "picture", "picture · imagen", "La prueba de la paciencia", "Tres fotos de una isla donde hasta las piedras hacen fila.", "/Mundo/ReinoUnido/Puzzles", "Paciencia", "guardia"),
-            new("murdokus", "clue", "clue · pista", "La prueba del olfato", "Aquí los misterios pasan a la hora del té, y nadie levanta la voz.", "/Mundo/ReinoUnido/Murdokus", "Olfato", "bobby") { Pronto = true },
-            new("cuentos", "tale", "tale · cuento", "La prueba del oído", "Cuentos con gigantes, gatos y alcaldes, contados con muy buenos modales.", "/Mundo/ReinoUnido/Cuentos", "Oído", "tetera") { Pronto = true },
-            new("historia", "memory", "memory · memoria", "La prueba de la memoria", "Una niña que encontró un monstruo en una piedra, y los primeros perros que guiaron a alguien.", "/Mundo/ReinoUnido/Historia", "Memoria", "gaitera") { Pronto = true },
+            new("murdokus", "clue", "clue · pista", "La prueba del olfato", "Aquí los misterios pasan a la hora del té, y nadie levanta la voz.", "/Mundo/ReinoUnido/Murdokus", "Olfato", "bobby"),
+            new("cuentos", "tale", "tale · cuento", "La prueba del oído", "Cuentos con gigantes, gatos y alcaldes, contados con muy buenos modales.", "/Mundo/ReinoUnido/Cuentos", "Oído", "tetera"),
+            new("historia", "memory", "memory · memoria", "La prueba de la memoria", "Una niña que encontró un monstruo en una piedra, y los primeros perros que guiaron a alguien.", "/Mundo/ReinoUnido/Historia", "Memoria", "gaitera"),
         ],
         Extras =
         [

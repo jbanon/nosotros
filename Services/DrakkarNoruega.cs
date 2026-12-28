@@ -7,7 +7,7 @@ namespace Love.Services;
 /// «El drakkar de Briska», el juego de la parada de Noruega (Briska por el mundo). Corre en el móvil (js/mundo/drakkar*.js);
 /// aquí se guarda lo que lleva cada uno (Config) y el récord va a Marcas. Hasta que abre su parada solo lo ve el
 /// administrador: el destino es sorpresa. Es la prueba de los reflejos de Noruega: abre con el país, y da la prueba y su Briska
-/// llegando al mar 4 en una travesía o cruzando 12 mares entre todas (Fable).
+/// llegando al mar 4 en una travesía o navegando 12 mares entre todas (cuenta también el mar en el que se acaba: nadie se queda sin prueba).
 /// </summary>
 public class DrakkarNoruega(ConfigService cfg, Marcas marcas, MundoBriska mundo, Briskas briskas)
 {
@@ -42,7 +42,7 @@ public class DrakkarNoruega(ConfigService cfg, Marcas marcas, MundoBriska mundo,
         if (olas > seg / 1.5 + 1 || barriles > olas * 8) return null;
         if (puntos > 8000L * olas + 3000L * (long)(seg / 20 + 1)) return null;
         var f = await Leer(u);
-        f.N++; f.B += barriles; f.T += olas - 1; f.O = Math.Max(f.O, olas); f.P = Math.Max(f.P, puntos);
+        f.N++; f.B += barriles; f.T += olas; f.O = Math.Max(f.O, olas); f.P = Math.Max(f.P, puntos);
         await cfg.Set(Clave(u), JsonSerializer.Serialize(f));
         var nuevas = new List<Premio>();
         if (Superada(f))

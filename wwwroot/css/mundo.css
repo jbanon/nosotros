@@ -952,3 +952,5 @@ html:has(.mu-reinounido) body {
 .mu-parada-reinounido { background: radial-gradient(130% 150% at 0% 0%, #2c4184 0%, #1d2d5a 45%, #8e1024 100%); box-shadow: 0 10px 24px rgba(20, 30, 60, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-arte .mu-paraguas { position: absolute; left: 50%; top: 2px; width: 42px; height: 40px; translate: -50% 0; }
 .mu-parada-arte [lang="en"].mu-hanzi { font-size: .8rem; }
+/* El inglés lleva palabras más largas (PICTURE, MEMORY): un punto menos de letra en los sellos */
+.mu-sello[lang="en"] { font-size: .52rem; letter-spacing: -.02em; } .mu-sello.peq[lang="en"] { font-size: .31rem; }

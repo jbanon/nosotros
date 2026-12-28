@@ -118,6 +118,6 @@ La maestra se quedó callada un momento.
 
 —Eso es lo más sensato que se ha dicho hoy en esta mesa.
 
-> Para el archivo: lo puso por escrito Joseph Jacobs en 1890, tal como lo recordaba de cuando se lo contaron de niño. Pero ya estaba impreso ciento cincuenta años antes, y hay estudiosos que, comparándolo con cuentos de otros países, creen que tiene varios miles de años. La habichuela que trepa es de verdad: hay judías que suben tres metros en un verano. Hasta las nubes, que se sepa, ninguna.
+> Para el archivo: lo puso por escrito Joseph Jacobs en 1890, tal como lo recordaba de cuando se lo contaron de niño; en su versión el ogro acaba peor, y aquí la maestra ha preferido dejarlo arriba. Pero ya estaba impreso ciento cincuenta años antes, y hay estudiosos que, comparándolo con cuentos de otros países, creen que tiene varios miles de años. La habichuela que trepa es de verdad: hay judías que suben tres metros en un verano. Hasta las nubes, que se sepa, ninguna.
 
 Briska ha pasado la prueba. Le he preguntado qué habría hecho ella con las cinco habichuelas. Dice que cuatro se las come y una la planta, por si acaso. Es el mejor plan que he oído en este cuento.
