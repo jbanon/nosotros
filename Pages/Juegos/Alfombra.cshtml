@@ -11,8 +11,8 @@
 }
 <div class="av" id="av" data-mejor="@f.M" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
     <header class="av-cab">
-        <a class="av-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
-        <div><p class="av-ante">Briska por el mundo</p><h1>Alfombra voladora</h1></div>
+        <a class="av-volver" href="@(Request.Query["de"] == "juegos" ? "/Juegos" : "/Mundo/Arabia")" aria-label="Volver">‹</a>
+        <div><p class="av-ante">Arabia · Prueba de los reflejos</p><h1>Alfombra voladora</h1></div>
     </header>
     <p class="av-entrada">Briska ha encontrado una alfombra que no se deja sacudir: se va volando. Pon el dedo y sube; suéltalo y baja. Entre torres, faroles y halcones, hasta donde aguante.</p>
     <ul class="av-cifras">

@@ -1,19 +1,37 @@
 @* Tarjeta de «Briska por el mundo», permanente en la portada de todos (Javier, 2026-12-27): Para ti, la de los niños y Juegos.
-   Anuncia la última parada abierta: China; desde el 31-12 a las 16:00, Japón; desde el 7-1, India (antes no dice nada: es sorpresa,
+   Anuncia la última parada abierta: China; desde el 31-12 a las 16:00, Japón; desde el 7-1, India; desde el 14-1, Arabia (antes no dice nada: es sorpresa,
    también para el administrador). Lleva el aviso «nuevo» mientras no se haya entrado nunca o no se haya leído la llegada a Japón. Estilos en app.css. *@
 @inject Love.Services.MundoBriska MundoB
 @{
     var japon = Love.Services.MundoBriska.Japon.YaAbierto;
     var india = Love.Services.MundoBriska.India.YaAbierto;
+    var arabia = Love.Services.MundoBriska.Arabia.YaAbierto;
     var nuevoMundo = false;
     if (int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var uidMundo))
     {
         var hechoMundo = await MundoB.Hecho(uidMundo);
         nuevoMundo = !hechoMundo.Contains(Love.Services.MundoBriska.Visto)
-            || (india ? !hechoMundo.Contains(Love.Services.MundoBriska.India.Llegada) : japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
+            || (arabia ? !hechoMundo.Contains(Love.Services.MundoBriska.Arabia.Llegada) : india ? !hechoMundo.Contains(Love.Services.MundoBriska.India.Llegada) : japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
     }
 }
-@if (india)
+@if (arabia)
+{
+<a class="mu-tarjeta mu-tarjeta-arabia" href="/Mundo">
+    <span class="mu-tarjeta-arte" aria-hidden="true">
+    <svg class="mu-tarjeta-farol mu-tarjeta-cupula" viewBox="0 0 48 44" aria-hidden="true">
+        <g fill="none" stroke="#fff4dc" stroke-width="3" stroke-linecap="round"><path d="M24 43c1.500-10 1-19-1.500-27" /><path d="M22.500 16c-6-6-13-6-18-2M22.500 16c-3-8-10-11-16-9M22.500 16c1-8 7-12 13-12M22.500 16c7-4 14-2 18 3M22.500 16c6 0 11 4 12.500 10M22.500 16c-6 1-10 5-11.500 11" /></g><circle cx="21" cy="19.500" r="2" fill="#f0c765" /><circle cx="25" cy="20.500" r="2" fill="#f0c765" />
+    </svg>
+    <span class="mu-tarjeta-hanzi" lang="ar" dir="rtl" aria-hidden="true">بلاد العرب</span>
+    </span>
+    <span class="mu-tarjeta-txt">
+        <small>Briska por el mundo@(nuevoMundo ? " · ¡nuevo!" : "")</small>
+        <b>Cuarta parada: Arabia</b>
+        <span>@(nuevoMundo ? "Nueve días de barco dentro de una caja de especias. Estornudando." : "La maestra Yamila, las cinco pruebas y una alfombra que se escapa.")</span>
+    </span>
+    <span class="mu-tarjeta-ir" aria-hidden="true">›</span>
+</a>
+}
+else if (india)
 {
 <a class="mu-tarjeta mu-tarjeta-india" href="/Mundo">
     <span class="mu-tarjeta-arte" aria-hidden="true">

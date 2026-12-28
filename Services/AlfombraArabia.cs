@@ -8,17 +8,19 @@ namespace Love.Services;
 /// se guarda lo que lleva cada uno (Config) y el récord va a Marcas. Hasta que abre su parada solo lo ve el administrador:
 /// el destino es sorpresa (Arq, 2026-12-28). Cuando exista el país, Fable le da la prueba, el sello y las Briskas.
 /// </summary>
-public class AlfombraArabia(ConfigService cfg, Marcas marcas)
+public class AlfombraArabia(ConfigService cfg, Marcas marcas, MundoBriska mundo, Briskas briskas)
 {
     public const string Juego = "alfombra";
     public const int MetrosPrueba = 500, PuntosDatil = 10;
-    public static readonly DateTime Abre = new(2027, 1, 14, 16, 0, 0);
-    public static bool YaAbierto => Reloj.Ahora >= Abre;
-    public static bool Abierto(ClaimsPrincipal u) => YaAbierto || u.EsAdmin();
+    // Es la prueba de los reflejos de Arabia: abre cuando abre el país, y al superar el reto da la prueba y su Briska (Fable)
+    static MundoBriska.Pais Pais => MundoBriska.Arabia;
+    public static bool YaAbierto => Pais.YaAbierto;
+    public static bool Abierto(ClaimsPrincipal u) => Pais.Abierto(u);
+    public record Premio(string Nombre, string Frase, string? Img);
 
     /// <summary>Lo que lleva: mejor vuelo en metros y en puntos, dátiles de todos los vuelos y vuelos hechos.</summary>
     public class Ficha { public int M { get; set; } public int P { get; set; } public int D { get; set; } public int N { get; set; } }
-    public record Resultado(int Puntos, bool Record, int Mejor, int Datiles, bool Superada, object? Dado);
+    public record Resultado(int Puntos, bool Record, int Mejor, int Datiles, bool Superada, List<Premio> Briskas, object? Dado);
 
     static string Clave(int u) => $"alfombra:{u}";
 
@@ -41,7 +43,19 @@ public class AlfombraArabia(ConfigService cfg, Marcas marcas)
         var f = await Leer(u);
         f.N++; f.D += datiles; f.M = Math.Max(f.M, metros); f.P = Math.Max(f.P, puntos);
         await cfg.Set(Clave(u), JsonSerializer.Serialize(f));
+        var nuevas = new List<Premio>();
+        if (f.M >= MetrosPrueba)
+        {
+            await mundo.Marcar(u, Pais.Marca("arcade"));
+            var id = Pais.Prueba("arcade").Premio!;
+            if (await briskas.Desbloquear(u, id))
+            {
+                var b = Pais.Briska(id);
+                nuevas.Add(new(b.Nombre, b.Frase, briskas.Imagen(b)));
+                await marcas.Anunciar(u, "briska:" + id, 0);
+            }
+        }
         var (record, mejor, dado) = await marcas.Apuntar(u, Juego, puntos, metros >= MetrosPrueba);
-        return new(puntos, record, mejor, f.D, f.M >= MetrosPrueba, dado);
+        return new(puntos, record, mejor, f.D, f.M >= MetrosPrueba, nuevas, dado);
     }
 }

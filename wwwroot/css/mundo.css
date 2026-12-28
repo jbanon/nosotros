@@ -691,3 +691,49 @@ html:has(.mu-india) body {
 .cz-pantalla .cq-cartel { box-shadow: 0 0 0 2px #b3261e, 0 18px 40px rgba(0, 0, 0, .55); }
 .cz-pantalla .cq-sobre, .cz-pantalla .cq-otro { color: #2b4f86; }
 @media (prefers-color-scheme: dark) { .cz-cifras b { color: #f08a7c; } }
+
+/* ================= Arabia (cuarta parada) =================
+   .mu-arabia cambia la paleta: turquesa, arena, terracota y oro sobre papel de arena, con un fondo de estrellas de ocho puntas.
+   Los sellos van en árabe (Aref Ruqaa recortada, 'PincelAr'): palabras enteras, de derecha a izquierda y en horizontal. */
+html:has(.mu-arabia) {
+  --mu-papel: #fbf2df; --mu-papel-2: #f2e4c8; --mu-tarjeta: #fffaee; --mu-tinta: #22202e; --mu-suave: #655c58; --mu-linea: #e3d2b0;
+  --mu-rojo: #0f6f78; --mu-rojo-osc: #0a5158; --mu-sobre-rojo: #f2fbfa;
+  --mu-oro: #d4a23a; --mu-oro-texto: #86600a; --mu-jade: #b5562a; --mu-jade-texto: #8f3f1c; --mu-azul: #2a3f86;
+  --mu-madera: #4a2f1a; --mu-sombra: 0 10px 26px rgba(60, 40, 20, .14);
+  --mu-cielo-1: #e9895a; --mu-cielo-2: #f9d7a6; --mu-niebla: #fbe6c4; --mu-monte: #3a2a55; --mu-sol: #f0622c;
+  --mu-nieve: #fff8ea; --mu-flor: #e6b566;
+}
+@media (prefers-color-scheme: dark) {
+  html:has(.mu-arabia) {
+    --mu-papel: #141826; --mu-papel-2: #1b2032; --mu-tarjeta: #232a40; --mu-tinta: #f4ecdc; --mu-suave: #b6b2c2; --mu-linea: #3c4560;
+    --mu-rojo: #2aa3aa; --mu-rojo-osc: #157078; --mu-sobre-rojo: #f2fbfb;
+    --mu-oro: #e3b84f; --mu-oro-texto: #edc970; --mu-jade: #c9703f; --mu-jade-texto: #eaa57c; --mu-azul: #a9b6f0;
+    --mu-madera: #6a5140; --mu-sombra: 0 10px 26px rgba(0, 0, 0, .5);
+    --mu-cielo-1: #3a2a66; --mu-cielo-2: #8a4a5a; --mu-niebla: #8a5a6a; --mu-monte: #0c1024; --mu-sol: #f08a4a;
+    --mu-nieve: #efe6d4; --mu-flor: #a8743c;
+  }
+}
+html:has(.mu-arabia) body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg fill='none' stroke='%230f6f78' stroke-opacity='.1' stroke-width='1.2'%3E%3Cpath d='M12 12h20v20H12zM22 8l14 14-14 14L8 22z'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='44' cy='0' r='3'/%3E%3Ccircle cx='0' cy='44' r='3'/%3E%3Ccircle cx='44' cy='44' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+[lang="ar"].mu-hanzi, [lang="ar"].mu-sello, [lang="ar"].mu-sellazo, .mu-sellos span[lang="ar"] { font-family: 'PincelAr', 'Geeza Pro', 'Noto Naskh Arabic', serif !important; writing-mode: horizontal-tb; direction: rtl; }
+.mu-sello[lang="ar"] { font-size: 1.05rem; padding-bottom: 3px; }
+.mu-sello.peq[lang="ar"] { font-size: .7rem; } .mu-sello.grande[lang="ar"] { font-size: 1.5rem; }
+.mu-sellazo[lang="ar"] { font-size: 1.25rem; line-height: 1.05; padding-bottom: 4px; white-space: normal; text-align: center; }
+.mu-sellos span[lang="ar"] { font-size: 1.1rem !important; line-height: 1.05; white-space: normal; text-align: center; }
+.mu-arabia .mu-rotulo { top: 56px; right: 14px; }
+.mu-arabia .mu-rotulo .mu-hanzi { font-size: 2.1rem; color: var(--mu-nieve); text-shadow: 0 2px 0 var(--mu-monte), 0 0 16px color-mix(in srgb, var(--mu-monte) 70%, transparent); }
+/* La greca: una fila de estrellas de ocho puntas sobre terracota */
+.mu-arabia .mu-greca { background: var(--mu-jade)
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14'%3E%3Cpath d='M6.500 3.500h7v7h-7zM10 2l5 5-5 5-5-5z' fill='none' stroke='%23fbf2df' stroke-opacity='.85' stroke-width='1.1'/%3E%3Ccircle cx='0' cy='7' r='1.2' fill='%23d4a23a'/%3E%3Ccircle cx='20' cy='7' r='1.2' fill='%23d4a23a'/%3E%3C/svg%3E") repeat-x 0 0 / 20px 14px; }
+.mu-yamila { width: 88px; height: 88px; margin-top: -5px; }
+.mu-estrella { animation: mu-estrella 4s ease-in-out infinite; }
+.mu-estrella:nth-of-type(3n) { animation-delay: -1.3s; } .mu-estrella:nth-of-type(3n+1) { animation-delay: -2.6s; }
+@keyframes mu-estrella { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.mu-dhow { transform-box: fill-box; transform-origin: 50% 100%; animation: mu-dhow 5s ease-in-out infinite; }
+@keyframes mu-dhow { 0%, 100% { rotate: -2deg; } 50% { rotate: 2.5deg; } }
+@media (prefers-reduced-motion: reduce) { .mu-estrella, .mu-dhow { animation: none; } }
+/* En el mapa: la tarjeta de Arabia, turquesa de noche */
+.mu-parada-arabia { background: radial-gradient(130% 150% at 0% 0%, #1a8f96 0%, #0f6f78 45%, #2a2a5a 100%); box-shadow: 0 10px 24px rgba(20, 50, 80, .3), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-parada-arte .mu-palmera { position: absolute; left: 50%; top: 0; width: 40px; height: 37px; translate: -50% 0; }
+.mu-parada-arte [lang="ar"].mu-hanzi { font-size: 1.05rem; line-height: 1.05; margin: 40px 0 0; text-align: center; }

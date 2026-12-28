@@ -174,7 +174,9 @@
     if (m >= PRUEBA && mejor < PRUEBA) lineas.push('Reto de la alfombra, <b>superado</b>.'); else if (Math.max(mejor, m) < PRUEBA) lineas.push(`El reto son ${PRUEBA} metros.`);
     const fiesta = r.record || (m >= PRUEBA && mejor < PRUEBA);
     mejor = Math.max(mejor, m);
-    muestra(cab + `<p>${lineas.join(' ')}</p>` + botones); cartel.querySelector('[data-cuenta]').textContent = m;
+    // la Briska de la prueba (Arabia), si acaba de llegar
+    const premios = (r.briskas || []).map(b => `<p class="av-premio">${b.img ? `<img src="${b.img}" alt="" width="96" height="108">` : ''}<b>¡${b.nombre}!</b><br>${b.frase}</p>`).join('');
+    muestra(cab + `<p>${lineas.join(' ')}</p>` + premios + botones); cartel.querySelector('[data-cuenta]').textContent = m;
     if (fiesta) { K.confeti(marco, 50); SON.reto(); }
     if (r.dado) setTimeout(() => window.dadoBriska?.(r.dado), 1200);
   }

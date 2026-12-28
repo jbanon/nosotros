@@ -35,3 +35,5 @@
 .av-cartel .av-boton { flex: none; }
 .av-otro { flex: none; background: none; border: none; padding: 4px; color: #6a2f80; font: 800 .9rem 'Nunito', system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
 .av-cartel .mm-cara { width: 76px; height: 76px; }
+
+.av-premio { margin: 10px 0; text-align: center; } .av-premio img { display: block; margin: 0 auto 4px; width: 96px; height: auto; }

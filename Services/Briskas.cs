@@ -102,7 +102,18 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("maharani", "Briska Maharaní", "Collar de perlas, un rubí del tamaño de una croqueta y un trono con cojín. Ha mandado abanicar el cuenco.", Como: "Se gana con el sello de India en el pasaporte"),
     ];
     /// <summary>Las de cada país de «Briska por el mundo» (el id del país es el de MundoBriska.Pais).</summary>
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India };
+    /// <summary>Las de «Briska por el mundo · Arabia»: cada una se gana con una prueba de la maestra Yamila.</summary>
+    public static readonly Briska[] Arabia =
+    [
+        new("genio", "Briska Genio", "Sale de la lámpara si la frotas. Concede tres deseos, siempre que los tres sean croquetas.", Como: "Se gana volando 500 metros de un tirón en «Alfombra voladora» (Arabia)"),
+        new("mercader", "Briska del Zoco", "Vende especias al peso y regatea como nadie: empieza pidiendo diez croquetas y acaba aceptando once.", Como: "Se gana montando los puzzles de la prueba de la paciencia de Arabia"),
+        new("halconera", "Briska Halconera", "Guante de cuero y un halcón en el puño. El halcón vuelve siempre que lo llama. Ella, cuando oye la nevera.", Como: "Se gana resolviendo los casos de la prueba del olfato de Arabia"),
+        new("simbad", "Briska Marinera", "Siete viajes, siete naufragios, y las siete veces ha vuelto a casa a la hora de cenar.", Como: "Se gana escuchando los cuentos de la maestra Yamila"),
+        new("astronoma", "Briska Astrónoma", "Se sabe el nombre de todas las estrellas. A la más brillante la ha llamado Croqueta, y no admite discusión.", Como: "Se gana leyendo la historia de Arabia"),
+        new("caravana", "Briska de la Caravana", "Va la primera, con el pañuelo al viento y las estrellas de mapa. Si hay un oasis, lo huele a tres días de camino.", Como: "Se gana con el sello de Arabia en el pasaporte"),
+    ];
+
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia };
     /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
     public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";

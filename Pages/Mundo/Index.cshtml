@@ -53,7 +53,7 @@
                 <g transform="translate(@N(aqui.X) @N(aqui.Y))">
                     @if (abierto) { <circle r="14" class="mu-latido" /> }
                     <circle r="@(abierto ? 7 : 5)" class="@(abierto ? "mu-punto-china" : "mu-punto-pronto")" />
-                    <text class="mu-rot @(abierto ? "fuerte" : "")" x="0" y="-13" text-anchor="middle">@p.Nombre</text>
+                    <text class="mu-rot @(abierto ? "fuerte" : "")" x="0" y="@(p.RotuloAbajo ? 36 : -13)" text-anchor="middle">@p.Nombre</text>
                 </g>
                 desde = aqui;
             }

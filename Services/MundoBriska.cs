@@ -47,6 +47,8 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         static readonly bool AbiertoEnPruebas = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development" && Environment.GetEnvironmentVariable("MUNDO_ABIERTO") == "1";
         /// <summary>«del maestro Shi», «de la maestra Moti».</summary>
         public string DelMaestro => Maestro.StartsWith("El ") ? "del " + Maestro[3..] : "de " + char.ToLowerInvariant(Maestro[0]) + Maestro[1..];
+        /// <summary>En el mapa, el nombre va debajo del punto (cuando arriba pisaría el de la parada de al lado).</summary>
+        public bool RotuloAbajo { get; init; }
         /// <summary>Dónde cae en el mapa.</summary>
         public required double Lon { get; init; }
         public required double Lat { get; init; }
@@ -148,8 +150,33 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
+    /// <summary>
+    /// Arabia (ruta de Javier, 2026-12-28): se abre el jueves 14-1-2027 a las 16:00. La maestra Yamila es una dromedaria que guía una
+    /// caravana y no tiene prisa. «Arabia» es la península y el mundo árabe clásico (desierto, oasis, zoco, puerto), sin lugares de culto.
+    /// El juego es «Alfombra voladora» (Sonnet), que vive en /Juegos/Alfombra y aquí es la prueba de los reflejos.
+    /// </summary>
+    public static readonly Pais Arabia = new("arabia", "Arabia", "بلاد العرب", "ar", "/Mundo/Arabia")
+    {
+        Parada = "Cuarta parada", Icono = "mu-palmera", Maestro = "La maestra Yamila", Lon = 58.6, Lat = 23.6, RotuloAbajo = true, Episodio = 4,   // Mascate, puerto de dhows
+        Abre = new DateTime(2027, 1, 14, 16, 0, 0),
+        Resumen = "La maestra Yamila, una dromedaria sin ninguna prisa; cinco pruebas, seis Briskas y una alfombra que no se deja sacudir.",
+        Emoji = "🐪", SalaTexto = "Seis disfraces más. El de genio le queda justo: la lámpara es de talla única.", BriskaSello = "caravana",
+        Pruebas =
+        [
+            new("arcade", "لعب", "laʿib · juego", "La prueba de los reflejos", "Alfombra voladora: el dedo apoyado sube, al soltarlo baja. Entre torres, faroles y halcones.", "/Juegos/Alfombra", "Reflejos", "genio"),
+            new("puzzles", "صورة", "ṣūra · imagen", "La prueba de la paciencia", "Una ciudad tallada en la roca, un barco de vela y una lámina de hace ochocientos años.", "/Mundo/Arabia/Puzzles", "Paciencia", "mercader") { Pronto = true },
+            new("murdokus", "لغز", "lughz · enigma", "La prueba del olfato", "Alguien ha frotado la lámpara del zoco. Y en la caravana falta un dátil.", "/Mundo/Arabia/Murdokus", "Olfato", "halconera") { Pronto = true },
+            new("cuentos", "حكاية", "ḥikāya · cuento", "La prueba del oído", "Un marino con muy mala suerte y muy buena memoria, y un pescador que sacó del mar lo que no esperaba.", "/Mundo/Arabia/Cuentos", "Oído", "simbad") { Pronto = true },
+            new("historia", "ذاكرة", "dhākira · memoria", "La prueba de la memoria", "La casa donde se guardaba todo lo que se sabía, y quién les puso nombre a las estrellas.", "/Mundo/Arabia/Historia", "Memoria", "astronoma") { Pronto = true },
+        ],
+        Extras =
+        [
+            new("tour", "سفر", "safar · viaje", "Un paseo por Arabia", "De las dunas al mar, al paso de la maestra Yamila. Sin prisa ninguna.", null),
+        ],
+    };
+
     /// <summary>Las paradas, en el orden del viaje. Las que tienen fecha no existen para nadie (salvo el administrador) hasta que llega: ver <see cref="Pais.Abierto"/>.</summary>
-    public static readonly Pais[] Paises = [China, Japon, India];
+    public static readonly Pais[] Paises = [China, Japon, India, Arabia];
     /// <summary>
     /// Las que se enseñan en el mapa y en el pasaporte: las que ya puede abrir y, cerrada, solo la siguiente («próximamente»).
     /// De las de más allá no se dice ni el nombre: el destino es sorpresa.
@@ -173,6 +200,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(China.Despedida, "china/sello.md", "diario", "De cómo nos sellaron el pasaporte", "Diario de Bripulgosa · China, último día", "中国", "Sellado", "/Mundo", "china"),
         new(Japon.Llegada, "japon/llegada.md", "diario", "De cómo llegamos a Japón en la misma caja", "Diario de Bripulgosa · Japón, día 1", "着", "Hemos llegado", "/Mundo/Japon", "japon"),
         new(India.Llegada, "india/llegada.md", "diario", "De cómo llegamos a India por urgente", "Diario de Bripulgosa · India, día 1", "यात्रा", "Hemos llegado", "/Mundo/India", "india"),
+        new(Arabia.Llegada, "arabia/llegada.md", "diario", "De cómo llegamos a Arabia por mar", "Diario de Bripulgosa · Arabia, día 1", "رحلة", "Leído", "/Mundo/Arabia", "arabia"),
         new(India.Despedida, "india/sello.md", "diario", "De cómo nos sellaron a la primera", "Diario de Bripulgosa · India, último día", "भारत", "Sellado", "/Mundo", "india"),
         new(Japon.Despedida, "japon/sello.md", "diario", "De cómo el maestro encontró el sello", "Diario de Bripulgosa · Japón, último día", "日本", "Sellado", "/Mundo", "japon"),
         // Los cuentos del maestro Shi (la prueba del oído): los cuenta él, los apunta Bripulgosa y Briska interrumpe
