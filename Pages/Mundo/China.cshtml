@@ -11,6 +11,16 @@
     <header class="mu-portada">
         <partial name="_ChinaPaisaje" />
         <a class="mu-volver" href="/Mundo" aria-label="Volver al mapa">‹</a>
+        @if (Model.HayFondo)
+        {
+            <button type="button" class="mu-fondo" id="mu-fondo" aria-pressed="false" aria-label="Poner música de fondo" data-src="/Mundo/China?handler=Fondo&v=@Model.VersionFondo">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor" />
+                    <g class="mu-fondo-si" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 9.3a3.8 3.8 0 0 1 0 5.4" /><path d="M17.6 6.8a7.4 7.4 0 0 1 0 10.4" /></g>
+                    <path class="mu-fondo-no" d="M15.4 9.6l4.8 4.8m0-4.8l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+            </button>
+        }
         <svg class="mu-farol f1" aria-hidden="true"><use href="#mu-farol" /></svg>
         <svg class="mu-farol f2" aria-hidden="true"><use href="#mu-farol" /></svg>
         <div class="mu-rotulo">
@@ -148,5 +158,6 @@
 </div>
 @section Scripts {
     <script src="/js/mundo/cine.js" asp-append-version="true"></script>
+    <script src="/js/mundo/fondo.js" asp-append-version="true"></script>
     @if (Model.RecienSellado) { <script src="/js/mundo/sello.js" asp-append-version="true"></script> }
 }

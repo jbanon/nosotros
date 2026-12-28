@@ -39,6 +39,11 @@ public class ChinaModel(MundoBriska mundo, Briskas briskas, Marcas marcas, IWebH
     /// <summary>Cambia cuando se vuelve a renderizar el corto: va en la dirección para que el móvil no enseñe el antiguo guardado.</summary>
     public string VersionEpisodio => System.IO.File.GetLastWriteTimeUtc(Corto("episodio1.mp4")).Ticks.ToString("x");
 
+    // La música de fondo de la portada: «Lluvia sobre el platanero» grabada 9 dB más baja (−28 LUFS). Apagada mientras no se pida (js/mundo/fondo.js)
+    public bool HayFondo => System.IO.File.Exists(Corto("musica/fondo.m4a"));
+    public string VersionFondo => System.IO.File.GetLastWriteTimeUtc(Corto("musica/fondo.m4a")).Ticks.ToString("x");
+    public IActionResult OnGetFondo() => Fichero("musica/fondo.m4a", "audio/mp4");
+
     public IActionResult OnGetEpisodio() => Fichero("episodio1.mp4", "video/mp4");
     public IActionResult OnGetCartel() => Fichero("episodio1.jpg", "image/jpeg");
 

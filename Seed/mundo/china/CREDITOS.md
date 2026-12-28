@@ -48,6 +48,10 @@ Descargadas de Wikimedia Commons el 2026-12-27 y el 2026-12-28. Cambios: volumen
 AAC (80 kbps); enteras, sin cortes. Por la cláusula «compartir igual», estos ficheros quedan bajo la misma licencia que su original.
 Solo se sirven dentro de la app, con sesión; el autor, el intérprete, el origen y la licencia se enseñan debajo de cada pieza.
 
+`musica/fondo.m4a` (la música de fondo de la portada de China) es la misma «Lluvia sobre el platanero» (雨打芭蕉, Zhang Peijian,
+grabación de David290, CC BY-SA 4.0), entera, 9 dB más baja (−28 LUFS), con fundido de entrada y de salida y en AAC a 64 kbps.
+Queda bajo la misma licencia; su crédito completo está en «La música del patio», a un toque de la portada.
+
 ## Corto «Episodio 1: China» (`episodio1.mp4`)
 
 - **Música**: «雨打芭蕉» (Yu Da Ba Jiao, «Lluvia sobre el platanero»), música cantonesa tradicional en el arreglo de Qiu Hechou (丘鹤俦,

@@ -1195,9 +1195,13 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   Vale también para quien ya tuviera las cinco hechas. El siguiente país no se anuncia: lo decide Javier.
 - **La música del patio** (`/Mundo/Musica`). Seis grabaciones de Wikimedia Commons con CC BY-SA (tres de Zhang Peijian, tres de
   guqin de Charlie Huang), en `Seed/mundo/china/musica/*.m4a`, servidas con sesión y con rangos; catálogo en `musica.json`. Suena
-  **solo en su página** y solo cuando se le da (un `<audio>`, al acabar una sigue la siguiente): no hay música de fondo en la portada
-  ni en el arcade, que ya tiene sus campanitas; si Javier la quiere allí, es un añadido aparte. No es una prueba: no da Briska ni
+  solo cuando se le da (un `<audio>`, al acabar una sigue la siguiente). No es una prueba: no da Briska ni
   cuenta para el sello. Los títulos en chino van en letra normal (la de pincel solo trae los caracteres de los sellos).
+- **Música de fondo en la portada de China** (Javier, 2026-12-28). Apagada por defecto; un botón redondo en la cabecera la enciende y
+  la elección se guarda en el móvil (`localStorage`, clave `mundo-china-musica`). Solo en la portada: ni en el arcade ni en el corto
+  (se calla al abrirlo y al salir de la pestaña, y vuelve al cerrar). Es «Lluvia sobre el platanero» en bucle, **grabada 9 dB más
+  baja** (`musica/fondo.m4a`, −28 LUFS): el volumen va en el fichero porque el iPhone no deja bajarlo desde la página. Si el
+  navegador no deja sonar sin un toque, arranca con el primero. Al volver a la portada sigue por donde iba (`sessionStorage`).
 - **Prueba de la memoria: historia** (`/Mundo/Historia`). Ocho capítulos en `Seed/mundo/china/historia/*.md`, lecturas de tipo
   `historia`, **todos abiertos** (sin publicación semanal: van dentro de la prueba). Mismo lector y mismo trío (Shi cuenta, Bripulgosa
   apunta, Briska pregunta); los ocho → prueba superada y Briska Rey Mono (`MundoBriska.Tanda` une tipo de lectura, marca y premio).
