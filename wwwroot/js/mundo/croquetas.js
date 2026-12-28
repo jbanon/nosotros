@@ -198,7 +198,7 @@
   }
   function empieza() { cartel.hidden = true; fase = 'juego'; antes = performance.now(); SON.gong(); }
   function pausa(si) {
-    if (si && fase === 'juego') { fase = 'pausa'; mando.izq = mando.der = mando.arr = mando.aba = false; muestra(`<h2>Pausa</h2><p class="cq-frase">Las croquetas esperan. Flotando. Con muy mala cara.</p><button type="button" class="mu-boton" data-ir="sigue">Seguir</button><button type="button" class="cq-otro" data-ir="salir">Salir</button>`); }
+    if (si && fase === 'juego') { fase = 'pausa'; mando.izq = mando.der = mando.arr = mando.aba = false; muestra(`<h2>Pausa</h2><p class="cq-frase">Las croquetas esperan. Flotando. Con muy mala cara.</p><button type="button" class="mu-boton" data-ir="sigue">Seguir</button><button type="button" class="cq-otro" data-ir="repite">Empezar de nuevo</button><button type="button" class="cq-otro" data-ir="salir">Salir</button>`); }
     else if (!si && fase === 'pausa') { cartel.hidden = true; fase = 'juego'; antes = performance.now(); }
   }
   function sal() {
@@ -224,7 +224,7 @@
     SON.ole();
     for (let i = 0; i < 40; i++) miga(Math.random() * P.W, 40 + Math.random() * 120, 1, ['#f6c343', '#c62f25', '#7fd3b5', '#fff4dc'][i % 4]);
     const seg = st.t, golpes = st.golpes, puntos = M.puntosFinales(nivel, st), e = M.estrellas(nivel, seg, golpes), n = nivel.n;
-    const pinta = (extra, guardado) => muestra(`<p class="cq-sobre">${esc(nivel.nombre)}</p><h2>¡Pantalla superada!</h2>${estrellas(e, !guardado)}
+    const pinta = (extra, guardado, arriba = '') => muestra(`<p class="cq-sobre">${esc(nivel.nombre)}</p><h2>¡Pantalla superada!</h2>${arriba}${estrellas(e, !guardado)}
       <ul class="cq-cuenta"><li class="si">Pasada</li><li class="${seg <= nivel.par ? 'si' : ''}">${mmss(Math.ceil(seg))} <small>(había ${nivel.par} s)</small></li><li class="${golpes === 0 ? 'si' : ''}">${golpes === 0 ? 'Ni un croquetazo' : golpes === 1 ? '1 croquetazo' : golpes + ' croquetazos'}</li></ul>
       <p class="cq-puntos"><b>${puntos}</b> puntos</p><p class="cq-frase">${SHI[e]}</p>${extra}`);
     pinta('<p class="cq-meta">Apuntando en el pasaporte…</p>', false);
@@ -242,9 +242,9 @@
     const hay = nivel.n < niveles.length;
     const hito = nivel.n === PRUEBA && r.superada ? `<p class="cq-meta">Prueba de los reflejos, <b>superada</b>.${hay ? ' Quedan ' + (niveles.length - PRUEBA) + ' pantallas más, por si te has quedado con hambre.' : ''}</p>`
       : !hay ? `<p class="cq-meta">Las ${niveles.length} pantallas. ${r.estrellasTotal} estrellas de ${niveles.length * 3}.</p>` : '';
-    pinta(`${nuevas}${hito}
+    pinta(`${hito}
       ${hay ? '<button type="button" class="mu-boton" data-ir="sigue-pantalla">Siguiente pantalla</button>' : '<button type="button" class="mu-boton" data-ir="salir">Volver con el maestro</button>'}
-      <button type="button" class="cq-otro" data-ir="repite">Repetir esta</button>${hay ? '<button type="button" class="cq-otro" data-ir="salir">Salir</button>' : ''}`, true);
+      <button type="button" class="cq-otro" data-ir="repite">Repetir esta</button>${hay ? '<button type="button" class="cq-otro" data-ir="salir">Salir</button>' : ''}`, true, nuevas);   // la Briska nueva, arriba: que se vea aunque el cartel no quepa entero
     if (nuevas) SON.premio();
     if (r.dado) setTimeout(() => window.dadoBriska?.(r.dado), 1600);
   }
@@ -271,7 +271,7 @@
   });
   function reFinal(r, p) {
     const e = M.estrellas(nivel, p.seg, p.golpes);
-    apuntada(r, (extra) => muestra(`<p class="cq-sobre">${esc(nivel.nombre)}</p><h2>¡Pantalla superada!</h2>${estrellas(e, false)}<p class="cq-puntos"><b>${p.puntos}</b> puntos</p><p class="cq-frase">${SHI[e]}</p>${extra}`));
+    apuntada(r, (extra, _, arriba = '') => muestra(`<p class="cq-sobre">${esc(nivel.nombre)}</p><h2>¡Pantalla superada!</h2>${arriba}${estrellas(e, false)}<p class="cq-puntos"><b>${p.puntos}</b> puntos</p><p class="cq-frase">${SHI[e]}</p>${extra}`));
   }
 
   // ---------- mandos ----------
