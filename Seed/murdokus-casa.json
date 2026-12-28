@@ -2631,6 +2631,146 @@
         1
       ],
       "explicacion": "El tío Raju estaba en la boda o en el sastre, no en la torre: su cometa era la roja. En el palomar se volaba la roja o la amarilla, y Raju no estaba allí: la del palomar era la amarilla. No era de la abuela Kamala, así que en el palomar estaba Meera o Briska. Si fuera Meera, ni estaría en la torre ni tendría la rosa, y una de las dos cosas tiene que ser verdad: en el palomar, con la amarilla, estaba Briska. Si Meera hubiera estado en la torre, su cometa no sería la rosa, sino la verde; la rosa sería de la abuela, que no estaba en la boda y tendría que estar en el sastre, donde la rosa no sube. Imposible. Así que Meera volaba la rosa, no desde el sastre: desde la boda. Raju, desde el sastre. Y la abuela Kamala, desde la torre del agua, con la verde. Culpable: la abuela Kamala. Lleva sesenta eneros cortando cometas y no ha distinguido la de los novios: «Era blanca, estaba quieta y se me puso a tiro». Ha gritado «¡woh kata!», que es lo que se grita cuando cortas una, y luego ha preguntado de quién era. La han recuperado del tejado. Briska no ha cortado ninguna, pero ha enrollado el hilo alrededor de tres chimeneas y de sí misma."
+    },
+    {
+      "id": "lampara-zoco",
+      "titulo": "¿Quién ha frotado la lámpara?",
+      "dificultad": "fácil",
+      "coleccion": "arabia",
+      "protagonistas": [
+        "Briska",
+        "la maestra Yamila"
+      ],
+      "caso": "En el pasillo de las lámparas del zoco hay una que no está en venta. Es la más vieja, de cobre, verde de tantos años, y el lamparero la tiene colgada con un cartel: «No frotar. Por si acaso». Esta mañana ha aparecido con una raya brillante, limpísima, de lado a lado. Alguien la ha frotado. No ha salido ningún genio, o no se ha quedado a saludar, pero el lamparero quiere un nombre. A esa hora andaban por el zoco tres que no compran nunca: Briska, el halcón Saqr y el gato Mishmish. Cada uno estaba en un sitio y cada uno se llevó algo encima. Quien estaba en el puesto de las lámparas, la frotó.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El halcón Saqr",
+            "El gato Mishmish"
+          ],
+          "cortos": [
+            "Briska",
+            "Saqr",
+            "Mishmish"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En el puesto de las lámparas",
+            "En el puesto del café",
+            "En el muelle"
+          ],
+          "cortos": [
+            "Lámparas",
+            "Café",
+            "Muelle"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba encima?",
+          "items": [
+            "Polvo verde de cobre viejo",
+            "Posos de café",
+            "Sal"
+          ],
+          "cortos": [
+            "Verdín",
+            "Posos",
+            "Sal"
+          ]
+        }
+      ],
+      "pistas": [
+        "El gato Mishmish no llevaba polvo verde. Se lava seis veces al día y, si lo hubiera llevado, a estas horas ya no quedaría ni el recuerdo.",
+        "Briska no estaba en el muelle. Desde el viaje en barco, ve una vela y se le pone cara de estornudo.",
+        "Del halcón Saqr se dicen dos cosas y solo una es verdad: que estaba en el puesto del café y que llevaba sal en las plumas.",
+        "En el puesto de las lámparas no había posos de café. El lamparero no deja pasar una taza: dice que el café mancha el cobre y que el cobre se acuerda.",
+        "Mishmish tampoco estaba en el muelle. Es un gato: el mar le parece un error."
+      ],
+      "remate": "Una raya brillante en una lámpara que llevaba cien años sin brillar. ¿Quién estaba en el puesto de las lámparas?",
+      "solucion": [
+        0,
+        0,
+        0
+      ],
+      "explicacion": "Ni Briska ni Mishmish estaban en el muelle: allí estaba Saqr. Entonces no estaba en el café, y de las dos cosas que se dicen de él la verdadera es la otra: llevaba sal. A Mishmish, que no llevaba polvo verde, le quedan los posos de café, y el polvo verde es de Briska. En el puesto de las lámparas no había posos, así que Mishmish no estaba allí: estaba en el café. Y Briska, en las lámparas. Culpable: Briska. No la frotó con la pata: pasó por debajo moviendo el rabo, que le llega justo a esa altura, y lo movió mucho, porque olía a dátiles. La raya brillante tiene el ancho exacto de su cola. Del genio no hay noticia. La maestra Yamila ha masticado un rato y ha dicho que, si salió, vio a Briska y se volvió a meter. Saqr venía de pescar con la vista desde el palo de un barco, y Mishmish duerme todas las mañanas encima del saco del café. El lamparero ha cambiado el cartel: «No frotar. Tampoco con el rabo»."
+    },
+    {
+      "id": "datil-caravana",
+      "titulo": "El dátil que falta",
+      "dificultad": "difícil",
+      "coleccion": "arabia",
+      "protagonistas": [
+        "Briska",
+        "la maestra Yamila"
+      ],
+      "caso": "La caravana ha parado a pasar la noche junto a un pozo. Entre los fardos va un saquito que la maestra Yamila carga ella misma: cien dátiles de los mejores, contados, para repartirlos al llegar al oasis. Antes de dormir ha bajado la cabeza hasta el saquito, lo ha sopesado con el hocico y ha masticado un buen rato. «Noventa y nueve», ha dicho. Falta uno. Cuatro estaban despiertos a esa hora, cada uno en un sitio del campamento y cada uno masticando algo, que aquí es lo normal: Briska, el dromedario joven Faris, el camellero Idris y la cabra Warda. Quien estaba junto a los fardos, se lo comió.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El dromedario Faris",
+            "El camellero Idris",
+            "La cabra Warda"
+          ],
+          "cortos": [
+            "Briska",
+            "Faris",
+            "Idris",
+            "Warda"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto al fuego",
+            "Junto al pozo",
+            "En lo alto de la duna",
+            "Junto a los fardos"
+          ],
+          "cortos": [
+            "Fuego",
+            "Pozo",
+            "Duna",
+            "Fardos"
+          ]
+        },
+        {
+          "nombre": "¿Qué masticaba?",
+          "items": [
+            "Paja",
+            "Una cuerda",
+            "Cardamomo",
+            "Pan"
+          ],
+          "cortos": [
+            "Paja",
+            "Cuerda",
+            "Cardam.",
+            "Pan"
+          ]
+        }
+      ],
+      "pistas": [
+        "El dromedario Faris estaba junto al pozo o junto a los fardos. Es joven: todavía no se aleja de donde hay agua o hay comida.",
+        "La cabra Warda no subió a la duna. Las cabras suben a todo, pero la arena se le escurre y eso le ofende.",
+        "Junto al fuego se masticaba paja o cardamomo. Las dos cosas huelen, y el humo lo delata todo.",
+        "De Briska, una cosa o la otra, pero no las dos: o estaba junto al pozo, o masticaba pan.",
+        "Junto al fuego no había ni una brizna de paja. Con la paja cerca de la lumbre no se juega, y en esta caravana menos.",
+        "De la cabra Warda, también una cosa o la otra, pero no las dos: o estaba junto a los fardos, o masticaba una cuerda.",
+        "Faris no masticaba ninguna cuerda. Ya se comió una el mes pasado, la suya, y estuvo tres días atado con la de otro."
+      ],
+      "remate": "Noventa y nueve dátiles y una maestra que no se equivoca pesando. ¿Quién estaba junto a los fardos?",
+      "solucion": [
+        1,
+        3,
+        0
+      ],
+      "explicacion": "Junto al fuego se masticaba paja o cardamomo, y paja no había: junto al fuego, cardamomo. Faris estaba en el pozo o en los fardos. Supongamos que en el pozo. Entonces Briska no estaba en el pozo, así que masticaba pan. Si Warda estuviera en los fardos, no masticaría la cuerda; la cuerda sería de Idris, que no podría estar junto al fuego y tendría que estar en la duna, y a Briska le tocaría el fuego, masticando pan donde solo había cardamomo. Y si Warda no estuviera en los fardos, masticaría la cuerda, pero no cabe en ningún sitio: la duna no la sube, el pozo es de Faris y junto al fuego no hay cuerdas. Imposible de las dos maneras: Faris estaba junto a los fardos. Warda, entonces, masticaba la cuerda, y no estaba ni en la duna ni junto al fuego: estaba en el pozo. Briska, que no estaba en el pozo, masticaba pan, y no junto al fuego: en lo alto de la duna. Idris, junto al fuego, con su cardamomo. Y a Faris le queda la paja. Culpable: el dromedario Faris. No fue con mala idea: estaba comiendo paja al lado de los fardos, el saquito olía bien y lo fue masticando todo seguido, sin cambiar de cara. Se ha enterado cuando le ha salido el hueso. La maestra Yamila lo ha mirado desde arriba, ha masticado medio minuto y ha dicho: «A tu edad yo me comí el saco». Briska estaba en la duna mirando las estrellas con un trozo de pan que le dio Idris. Dice que el cielo con pan se entiende mejor. Y Warda se ha comido la cuerda del cubo: mañana el agua se saca a mano."
     }
   ]
 }
