@@ -9,6 +9,7 @@ Todo lo que no es nuestro, con su origen, autor y licencia. Lo de cada país, en
 | `wwwroot/fonts/yujisyuku-mundo.woff2` | Tipografía de pincel «Yuji Syuku» para los kanji de Japón, recortada a los caracteres que se usan | Google Fonts (fonts.google.com/specimen/Yuji+Syuku) | Kinuta Font Factory | SIL Open Font License 1.1 |
 | `wwwroot/fonts/yatraone-mundo.woff2` | Tipografía «Yatra One» para el devanagari de India, recortada a los caracteres que se usan | Google Fonts (fonts.google.com/specimen/Yatra+One) | Catherine Leigh Schmidt | SIL Open Font License 1.1 |
 | `wwwroot/fonts/arefruqaa-mundo.woff2` | Tipografía «Aref Ruqaa» (negrita) para el árabe de Arabia, recortada a los caracteres que se usan | Google Fonts (fonts.google.com/specimen/Aref+Ruqaa) | Abdullah Aref y Khaled Hosny | SIL Open Font License 1.1 |
+| `wwwroot/fonts/ruslan-mundo.woff2` | Tipografía «Ruslan Display» para el ruso de Rusia, recortada a los caracteres que se usan | Google Fonts (fonts.google.com/specimen/Ruslan+Display) | Denis Masharov | SIL Open Font License 1.1 |
 
 Para añadir caracteres a la tipografía: pedir el recorte a Google Fonts con `text=` (todos los que ya hay más los nuevos) y sustituir el fichero.
 Caracteres actuales: 中国福世界玩拼图案故事史乐犬到印路旅信日记龙狗狮石师一二三四五六七八九十章春节长城宫山水竹茶饺子门月灯戏猴王熊猫功夫兵马俑皇后游迹画书乡

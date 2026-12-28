@@ -124,7 +124,18 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("faraona", "Briska Faraona", "Tocado de rayas, collar ancho y cara de mandar. Su primer decreto: la siesta es obligatoria. El segundo no lo ha firmado, se durmió.", Como: "Se gana con el sello de Egipto en el pasaporte"),
     ];
 
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto };
+    /// <summary>Las de «Briska por el mundo · Rusia»: cada una se gana con una prueba de las maestras Matriona.</summary>
+    public static readonly Briska[] Rusia =
+    [
+        new("lenadora", "Briska Leñadora", "Gorro de orejeras, hacha al hombro y la leña en fila. La estufa no se le apaga: duerme pegada a ella, por vigilar.", Como: "Se gana quemando 25 filas en una partida de «La leñera de Briska», o 60 entre todas (Rusia)"),
+        new("cisne", "Briska Cisne", "Tutú, plumas en la cabeza y cuatro patas para un solo cisne. El salto le sale. El aterrizaje se oye en el piso de abajo.", Como: "Se gana montando los puzzles de la prueba de la paciencia de Rusia"),
+        new("ajedrecista", "Briska Ajedrecista", "Mira el tablero veinte minutos sin pestañear y luego se come un peón. Dice que es una apertura.", Como: "Se gana resolviendo los casos de la prueba del olfato de Rusia"),
+        new("babushka", "Briska Babushka", "Pañuelo de flores anudado bajo el hocico y el té siempre caliente. Te pregunta si has comido aunque te vea comiendo.", Como: "Se gana escuchando los cuentos de las maestras Matriona"),
+        new("cosmonauta", "Briska Cosmonauta", "Casco, traje naranja y la cola por fuera. Ha pedido ventanilla y que en la órbita sirvan merienda.", Como: "Se gana leyendo la historia de Rusia"),
+        new("matrioshka", "Briska Matrioshka", "Dentro de esta Briska hay otra Briska, y dentro otra, y dentro otra. La más pequeña es la que ladra más fuerte.", Como: "Se gana con el sello de Rusia en el pasaporte"),
+    ];
+
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia };
     /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
     public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";

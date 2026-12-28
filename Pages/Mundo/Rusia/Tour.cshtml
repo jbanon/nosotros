@@ -1,0 +1,36 @@
+@page
+@model Love.Pages.Mundo.Rusia.TourModel
+@{
+    ViewData["Title"] = "Un paseo por Rusia";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosRusia" />
+<div class="mu mu-china mu-rusia tr">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Rusia" aria-label="Volver a Rusia">‹</a>
+        <span class="mu-sello" lang="ru" title="krug · vuelta">круг</span>
+        <div>
+            <p class="cq-ante">Rusia · En tren, hacia el este</p>
+            <h1>Un paseo por Rusia</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-matriona" aria-hidden="true"><use href="#mu-matriona" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">La maestra Matriona <span>guía oficial · viaja en el portaequipajes, las cinco juntas</span></p>
+            <p>«Antes de las pruebas, el país. Son @Model.Laminas.Count paradas y no se baja nadie: aquí se va en tren, con té, y se mira por la ventanilla. Abrígate, palomita.»</p>
+            <p class="mu-acota">Unos cinco minutos. Briska ha preguntado cuánto dura el viaje de verdad. Siete días. Ha pedido la litera de abajo.</p>
+        </div>
+    </section>
+
+    <partial name="_TourLaminas" model="Model" />
+
+    <footer class="tr-fin">
+        <p>«Y hasta aquí la vuelta.» <i>(Desde dentro: «Falta medio país.»)</i> «Falta medio país. Pero el té se ha acabado.»</p>
+        <a class="mu-boton" href="/Mundo/Rusia">Volver a Rusia</a>
+    </footer>
+</div>

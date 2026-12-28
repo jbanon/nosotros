@@ -6,19 +6,22 @@ namespace Love.Services;
 /// <summary>
 /// «La leñera de Briska», el juego de la parada de Rusia (Briska por el mundo): piezas que caen y filas que se queman en la
 /// estufa. Corre en el móvil (js/mundo/caen*.js); aquí se guarda lo que lleva cada uno (Config) y el récord va a Marcas.
-/// Hasta que abre su parada solo lo ve el administrador: el destino es sorpresa. Fable le dará prueba, sello y Briskas.
+/// Hasta que abre su parada solo lo ve el administrador: el destino es sorpresa. Es la prueba de los reflejos de Rusia: abre con el
+/// país, y da la prueba y su Briska con 25 filas en una partida o 60 entre todas (para quien los bloques se le resisten; Fable).
 /// </summary>
-public class LeneraRusia(ConfigService cfg, Marcas marcas)
+public class LeneraRusia(ConfigService cfg, Marcas marcas, MundoBriska mundo, Briskas briskas)
 {
     public const string Juego = "lenera";
-    public const int FilasPrueba = 25;
-    public static readonly DateTime Abre = new(2027, 1, 28, 16, 0, 0);
-    public static bool YaAbierto => Reloj.Ahora >= Abre;
-    public static bool Abierto(ClaimsPrincipal u) => YaAbierto || u.EsAdmin();
+    public const int FilasPrueba = 25, FilasTotal = 60;
+    static MundoBriska.Pais Pais => MundoBriska.Rusia;
+    public static bool YaAbierto => Pais.YaAbierto;
+    public static bool Abierto(ClaimsPrincipal u) => Pais.Abierto(u);
+    public record Premio(string Nombre, string Frase, string? Img);
+    public static bool Superada(Ficha f) => f.F >= FilasPrueba || f.T >= FilasTotal;
 
     /// <summary>Lo que lleva: mejor partida en filas y en puntos, filas de todas las partidas y partidas hechas.</summary>
     public class Ficha { public int F { get; set; } public int P { get; set; } public int T { get; set; } public int N { get; set; } }
-    public record Resultado(int Puntos, bool Record, int Mejor, bool Superada, object? Dado);
+    public record Resultado(int Puntos, bool Record, int Mejor, bool Superada, List<Premio> Briskas, object? Dado);
 
     static string Clave(int u) => $"lenera:{u}";
 
@@ -41,7 +44,19 @@ public class LeneraRusia(ConfigService cfg, Marcas marcas)
         var f = await Leer(u);
         f.N++; f.T += filas; f.F = Math.Max(f.F, filas); f.P = Math.Max(f.P, puntos);
         await cfg.Set(Clave(u), JsonSerializer.Serialize(f));
+        var nuevas = new List<Premio>();
+        if (Superada(f))
+        {
+            await mundo.Marcar(u, Pais.Marca("arcade"));
+            var id = Pais.Prueba("arcade").Premio!;
+            if (await briskas.Desbloquear(u, id))
+            {
+                var b = Pais.Briska(id);
+                nuevas.Add(new(b.Nombre, b.Frase, briskas.Imagen(b)));
+                await marcas.Anunciar(u, "briska:" + id, 0);
+            }
+        }
         var (record, mejor, dado) = await marcas.Apuntar(u, Juego, puntos, filas >= FilasPrueba);
-        return new(puntos, record, mejor, f.F >= FilasPrueba, dado);
+        return new(puntos, record, mejor, Superada(f), nuevas, dado);
     }
 }

@@ -11,8 +11,8 @@
 }
 <div class="le" id="le" data-mejor="@f.F" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
     <header class="le-cab">
-        <a class="le-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
-        <div><p class="le-ante">Briska por el mundo</p><h1>La leñera de Briska</h1></div>
+        <a class="le-volver" href="@(Request.Query["de"] == "juegos" ? "/Juegos" : "/Mundo/Rusia")" aria-label="Volver">‹</a>
+        <div><p class="le-ante">Rusia · Prueba de los reflejos</p><h1>La leñera de Briska</h1></div>
     </header>
     <p class="le-entrada">Fuera nieva, la estufa tiene hambre y del altillo cae leña de todos los tamaños. Colócala: cada fila entera va a la estufa. Que no se apague, o entra la nieve. Si la pila llega al techo, Briska se queda sin sitio.</p>
     <ul class="le-cifras">
@@ -21,7 +21,7 @@
         <li><b>@f.T</b><span>filas quemadas en total</span></li>
     </ul>
     <button type="button" class="le-boton" id="le-jugar">@(f.N == 0 ? "Jugar" : "Otra partida")</button>
-    <p class="le-liston">@(f.F >= Prueba ? "Reto superado. Ahora, a por el récord de la casa." : $"El reto: quemar {Prueba} filas en una partida.")</p>
+    <p class="le-liston">@(f.F >= Prueba ? "Reto superado. Ahora, a por el récord de la casa." : Love.Services.LeneraRusia.Superada(f) ? $"Prueba superada. El reto sigue ahí: {Prueba} filas en una partida." : $"El reto: quemar {Prueba} filas en una partida. Para la prueba también valen {Love.Services.LeneraRusia.FilasTotal} entre todas: llevas {f.T}.")</p>
     <h2>Cómo se juega</h2>
     <ul class="le-reglas">
         <li><b>Un toque</b> en la leñera gira el tarugo.</li>

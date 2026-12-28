@@ -201,7 +201,31 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
-    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto];
+    /// <summary>
+    /// Rusia (ruta de Javier, 2026-12-28): se abre el jueves 28-1-2027 a las 16:00. La maestra es una matrioshka, Matriona, que son
+    /// cinco: una dentro de otra, cada una más pequeña y más estricta, y cada una pone una prueba. Los sellos, en ruso (cirílico).
+    /// </summary>
+    public static readonly Pais Rusia = new("rusia", "Rusia", "Россия", "ru", "/Mundo/Rusia")
+    {
+        Parada = "Sexta parada", Icono = "mu-matrioshka", Maestro = "La maestra Matriona", Lon = 37.6, Lat = 55.75, Episodio = 6,   // Moscú
+        Abre = new DateTime(2027, 1, 28, 16, 0, 0),
+        Resumen = "La maestra Matriona, que por dentro son cinco; cinco pruebas, seis Briskas y una estufa que no se puede apagar.",
+        Emoji = "🪆", SalaTexto = "Seis disfraces más. El de matrioshka lleva dentro otro, y dentro otro: no ha terminado de abrirlos.", BriskaSello = "matrioshka",
+        Pruebas =
+        [
+            new("arcade", "игра", "igrá · juego", "La prueba de los reflejos", "La leñera de Briska: del altillo cae leña de todos los tamaños y cada fila entera va a la estufa. Que no se apague.", "/Juegos/Lenera", "Reflejos", "lenadora"),
+            new("puzzles", "вид", "vid · vista", "La prueba de la paciencia", "Tres fotos del país más grande del mundo. Caben, pero hay que colocarlas.", "/Mundo/Rusia/Puzzles", "Paciencia", "cisne") { Pronto = true },
+            new("murdokus", "след", "sled · rastro", "La prueba del olfato", "En un taller de muñecas siempre falta una. Normalmente está dentro de otra. Hoy no.", "/Mundo/Rusia/Murdokus", "Olfato", "ajedrecista") { Pronto = true },
+            new("cuentos", "сказ", "skaz · relato", "La prueba del oído", "Cuentos de invierno, de los que se cuentan pegados a la estufa.", "/Mundo/Rusia/Cuentos", "Oído", "babushka") { Pronto = true },
+            new("historia", "быль", "byl · lo que pasó de verdad", "La prueba de la memoria", "El tren más largo del mundo y los primeros que vieron la Tierra desde fuera.", "/Mundo/Rusia/Historia", "Memoria", "cosmonauta") { Pronto = true },
+        ],
+        Extras =
+        [
+            new("tour", "круг", "krug · vuelta", "Un paseo por Rusia", "De Moscú al lago más hondo del mundo, sin bajarse del tren.", null),
+        ],
+    };
+
+    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia];
     /// <summary>
     /// Las que se enseñan en el mapa y en el pasaporte: las que ya puede abrir y, cerrada, solo la siguiente («próximamente»).
     /// De las de más allá no se dice ni el nombre: el destino es sorpresa.
@@ -228,6 +252,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(Arabia.Llegada, "arabia/llegada.md", "diario", "De cómo llegamos a Arabia por mar", "Diario de Bripulgosa · Arabia, día 1", "رحلة", "Leído", "/Mundo/Arabia", "arabia"),
         new(India.Despedida, "india/sello.md", "diario", "De cómo nos sellaron a la primera", "Diario de Bripulgosa · India, último día", "भारत", "Sellado", "/Mundo", "india"),
         new(Egipto.Llegada, "egipto/llegada.md", "diario", "De cómo llegamos a Egipto río arriba", "Diario de Bripulgosa · Egipto, día 1", "رحلة", "Leído", "/Mundo/Egipto", "egipto"),
+        new(Rusia.Llegada, "rusia/llegada.md", "diario", "De cómo llegamos a Rusia envueltas en algodón", "Diario de Bripulgosa · Rusia, día 1", "путь", "Leído", "/Mundo/Rusia", "rusia"),
         new(Arabia.Despedida, "arabia/sello.md", "diario", "De cómo nos sellaron bajo las estrellas", "Diario de Bripulgosa · Arabia, última noche", "بلاد العرب", "Sellado", "/Mundo", "arabia"),
         new(Egipto.Despedida, "egipto/sello.md", "diario", "De cómo nos selló una gata sin mirar", "Diario de Bripulgosa · Egipto, último día", "مصر", "Sellado", "/Mundo", "egipto"),
         new(Japon.Despedida, "japon/sello.md", "diario", "De cómo el maestro encontró el sello", "Diario de Bripulgosa · Japón, último día", "日本", "Sellado", "/Mundo", "japon"),

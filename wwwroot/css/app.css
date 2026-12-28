@@ -2941,6 +2941,7 @@ button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0
 @font-face { font-family: 'Pincel'; src: url('/fonts/mashanzheng-mundo.woff2') format('woff2'); font-display: swap; }
 /* Kanji de pincel para Japón (Yuji Syuku, OFL, recortada; ver Seed/mundo/CREDITOS.md) */
 @font-face { font-family: 'PincelJa'; src: url('/fonts/yujisyuku-mundo.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'PincelRu'; src: url('/fonts/ruslan-mundo.woff2') format('woff2'); font-display: swap; }   /* Rusia: Ruslan Display recortada */
 @font-face { font-family: 'PincelAr'; src: url('/fonts/arefruqaa-mundo.woff2') format('woff2'); font-display: swap; }   /* Arabia: Aref Ruqaa recortada */
 @font-face { font-family: 'PincelHi'; src: url('/fonts/yatraone-mundo.woff2') format('woff2'); font-display: swap; }   /* India: Yatra One recortada */
 /* Tarjeta de China en las portadas (Para ti, niños y Juegos): laca roja con filete de oro; colores fijos, igual en claro y en oscuro */
@@ -2976,6 +2977,10 @@ button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0
 .mu-tarjeta-egipto .mu-tarjeta-cupula { align-self: center; width: 44px; height: 34px; margin: 0; animation: none; }
 .mu-tarjeta-egipto .mu-tarjeta-hanzi { writing-mode: horizontal-tb; direction: rtl; font-family: 'PincelAr', serif; font-size: 1.25rem; line-height: 1; color: #fff4dc; white-space: nowrap; }
 .mu-tarjeta-egipto .mu-tarjeta-txt small, .mu-tarjeta-egipto .mu-tarjeta-ir { color: #ffe2a0; }
+.mu-tarjeta-rusia { background: radial-gradient(130% 150% at 0% 0%, #d2443a 0%, #a8241c 48%, #1f2a55 100%); box-shadow: 0 10px 24px rgba(80, 20, 20, .3), inset 0 0 0 1.5px #e3b04a, inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-tarjeta-rusia .mu-tarjeta-cupula { align-self: center; width: 30px; height: 40px; margin: 0; animation: none; }
+.mu-tarjeta-rusia .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelRu', serif; font-size: .7rem; line-height: 1; color: #fff4dc; white-space: nowrap; }
+.mu-tarjeta-rusia .mu-tarjeta-txt small, .mu-tarjeta-rusia .mu-tarjeta-ir { color: #ffe2a0; }
 
 /* ===== Nuestro 2026: tarjeta de las portadas (31-12 a 15-01). La página, en css/resumen.css ===== */
 .rs-tarjeta { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; margin: 0 0 14px; padding: 14px 14px 14px 16px; border-radius: 18px; color: #1e2b10; background: #d9ec9f; text-decoration: none; box-shadow: 0 10px 24px rgba(70, 95, 20, .22); }

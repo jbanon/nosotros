@@ -1,0 +1,53 @@
+@* Cabecera de Rusia: una tarde de invierno. Abedules, abetos nevados, una casita de madera con la chimenea encendida y, al fondo,
+   un tren cruzando la llanura. Cae la nieve. Dibujo propio (SVG). *@
+@{
+    var ci = System.Globalization.CultureInfo.InvariantCulture;
+    string N(double v) => v.ToString("0.#", ci);
+    var copos = new (double X, double Y, double R)[] { (22, 30, 1.6), (58, 70, 1.2), (96, 18, 1.4), (134, 96, 1.1), (170, 44, 1.7), (212, 12, 1.2), (248, 76, 1.5), (286, 34, 1.1), (322, 90, 1.6), (356, 20, 1.3), (40, 128, 1.2), (190, 130, 1.4), (300, 140, 1.1), (118, 150, 1.3), (368, 122, 1.2) };
+}
+<svg class="mu-paisaje" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Una tarde de invierno: abedules, abetos nevados, una casita de madera con humo en la chimenea y un tren a lo lejos, bajo la nieve">
+    <defs>
+        <linearGradient id="mu-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-cielo-1)" /><stop offset=".75" stop-color="var(--mu-cielo-2)" /></linearGradient>
+        <radialGradient id="mu-halo"><stop offset=".3" stop-color="var(--mu-sol)" stop-opacity=".45" /><stop offset="1" stop-color="var(--mu-sol)" stop-opacity="0" /></radialGradient>
+    </defs>
+    <rect width="390" height="300" fill="url(#mu-cielo)" />
+    <circle cx="286" cy="150" r="80" fill="url(#mu-halo)" />
+    <circle cx="286" cy="150" r="26" fill="var(--mu-sol)" />
+    @* el bosque del fondo y el tren *@
+    <path d="M0 196l14-22 12 16 16-28 14 24 12-18 16 26 14-30 16 28 12-16 14 22 16-30 14 26 14-20 16 28 12-22 16 24 14-28 14 26 16-20 12 22 14-26 16 30 12-20 16 24 14-18v40H0z" fill="var(--mu-monte)" opacity=".5" />
+    <path d="M0 214h390" stroke="var(--mu-madera)" stroke-width="1.5" opacity=".6" />
+    <g class="mu-tren" fill="var(--mu-rojo)">
+        <rect x="150" y="202" width="26" height="11" rx="2" /><rect x="179" y="202" width="26" height="11" rx="2" /><rect x="208" y="202" width="26" height="11" rx="2" />
+        <path d="M237 213v-13h14l8 7v6z" /><rect x="240" y="194" width="5" height="7" />
+        <g fill="var(--mu-oro)"><rect x="154" y="205" width="5" height="4" /><rect x="162" y="205" width="5" height="4" /><rect x="183" y="205" width="5" height="4" /><rect x="191" y="205" width="5" height="4" /><rect x="212" y="205" width="5" height="4" /><rect x="220" y="205" width="5" height="4" /></g>
+    </g>
+    @* la nieve del suelo *@
+    <path d="M0 216c60-10 130-10 200-2s130 6 190-4v90H0z" fill="var(--mu-nieve)" />
+    <path d="M0 250c70-12 150-10 220 0s120 4 170-6v56H0z" fill="var(--mu-papel)" />
+    @* la casita de madera *@
+    <g transform="translate(66 222)">
+        <path d="M-34 30V2h68v28z" fill="var(--mu-madera)" /><path d="M-34 9h68M-34 16h68M-34 23h68" stroke="var(--mu-papel)" stroke-opacity=".25" stroke-width="1" />
+        <path d="M-42 4L0-26 42 4z" fill="var(--mu-nieve)" stroke="var(--mu-madera)" stroke-width="1.5" stroke-linejoin="round" />
+        <rect x="-8" y="10" width="16" height="13" fill="var(--mu-oro)" stroke="var(--mu-nieve)" stroke-width="2" /><path d="M0 10v13M-8 16.500h16" stroke="var(--mu-madera)" stroke-width="1" />
+        <rect x="16" y="-24" width="9" height="16" fill="var(--mu-madera)" />
+        <path class="mu-humo" d="M20-26c-6-8 6-12 0-20s6-12 0-20" fill="none" stroke="var(--mu-nieve)" stroke-width="3" stroke-linecap="round" opacity=".8" />
+    </g>
+    @* abedules *@
+    @foreach (var (x, h) in new[] { (132.0, 96.0), (150.0, 78.0), (338.0, 104.0), (360.0, 84.0) })
+    {
+        <g transform="translate(@(N(x)) 262)">
+            <path d="M0 0V-@(N(h))" stroke="var(--mu-nieve)" stroke-width="6" stroke-linecap="round" />
+            <path d="M-3-@(N(h * .2))h4M-1-@(N(h * .45))h4M-3-@(N(h * .7))h4" stroke="var(--mu-madera)" stroke-width="1.6" />
+            <path d="M0-@(N(h * .8))l-12-12M0-@(N(h * .62))l13-12M0-@(N(h))l-8-10M0-@(N(h))l9-9" stroke="var(--mu-madera)" stroke-width="1.4" stroke-linecap="round" opacity=".7" />
+        </g>
+    }
+    @* abetos nevados *@
+    @foreach (var (x, k) in new[] { (222.0, 1.0), (262.0, .75), (20.0, .8) })
+    {
+        <g transform="translate(@(N(x)) 268) scale(@(N(k)))">
+            <path d="M0-70l16 24h-8l14 22h-9l15 24h-56l15-24h-9l14-22h-8z" fill="var(--mu-monte)" />
+            <path d="M0-70l8 12c-5-3-11-3-16 0zM-10-46c7-4 13-4 20 0l4 6c-9-5-19-5-28 0zM-14-24c9-5 19-5 28 0l5 7c-12-6-26-6-38 0z" fill="var(--mu-nieve)" />
+        </g>
+    }
+    @foreach (var c in copos) { <circle class="mu-copo" cx="@(N(c.X))" cy="@(N(c.Y))" r="@(N(c.R))" fill="var(--mu-nieve)" /> }
+</svg>

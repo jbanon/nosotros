@@ -43,3 +43,6 @@
 .le-mandos button:active { background: rgba(253, 240, 216, .3); }
 html.le-jugando { overflow: hidden; }
 .le-cartel .mm-cara { width: 76px; height: 76px; }
+
+/* La Briska que se gana con la prueba de Rusia */
+.le-premio { margin: 10px 0; text-align: center; } .le-premio img { display: block; margin: 0 auto 4px; width: 96px; height: auto; }

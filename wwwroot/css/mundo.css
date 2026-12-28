@@ -776,3 +776,50 @@ html:has(.mu-egipto) body {
 .mu-parada-egipto { background: radial-gradient(130% 150% at 0% 0%, #3a62c4 0%, #1f3f8f 48%, #6a4a22 100%); box-shadow: 0 10px 24px rgba(20, 30, 80, .3), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-egipto .mu-parada-arte [lang="ar"].mu-hanzi { font-size: 1.6rem; }
 .mu-parada-arte .mu-piramide { position: absolute; left: 50%; top: 2px; width: 44px; height: 34px; translate: -50% 0; }
+
+/* ================= Rusia (sexta parada) =================
+   .mu-rusia cambia la paleta: rojo de laca, oro y verde abeto sobre papel de nieve, con un fondo de copos.
+   Los sellos van en ruso (Ruslan Display recortada, 'PincelRu'), en horizontal. */
+html:has(.mu-rusia) {
+  --mu-papel: #f4f6fa; --mu-papel-2: #e6ebf3; --mu-tarjeta: #ffffff; --mu-tinta: #1d2330; --mu-suave: #596273; --mu-linea: #d5dce8;
+  --mu-rojo: #b3261e; --mu-rojo-osc: #8a1a14; --mu-sobre-rojo: #fff6f0;
+  --mu-oro: #d49a1e; --mu-oro-texto: #8a5e06; --mu-jade: #1f6b4a; --mu-jade-texto: #1a5a3e; --mu-azul: #24509a;
+  --mu-madera: #4a2e1e; --mu-sombra: 0 10px 26px rgba(30, 45, 80, .12);
+  --mu-cielo-1: #8aa4d6; --mu-cielo-2: #f4cfc0; --mu-niebla: #dfe6f2; --mu-monte: #234a3a; --mu-sol: #f6b26b;
+  --mu-nieve: #ffffff; --mu-flor: #e9eef6;
+}
+@media (prefers-color-scheme: dark) {
+  html:has(.mu-rusia) {
+    --mu-papel: #10141f; --mu-papel-2: #171c2a; --mu-tarjeta: #212838; --mu-tinta: #eef1f7; --mu-suave: #aab3c4; --mu-linea: #38425a;
+    --mu-rojo: #e0564c; --mu-rojo-osc: #a8322a; --mu-sobre-rojo: #1a0b09;
+    --mu-oro: #e3b04a; --mu-oro-texto: #edc56e; --mu-jade: #4fa57e; --mu-jade-texto: #8fd0b0; --mu-azul: #9fb8f0;
+    --mu-madera: #2a1c14; --mu-sombra: 0 10px 26px rgba(0, 0, 0, .5);
+    --mu-cielo-1: #0e1430; --mu-cielo-2: #4a3a5e; --mu-niebla: #3a4258; --mu-monte: #0f2a22; --mu-sol: #f0d9a0;
+    --mu-nieve: #dfe6f2; --mu-flor: #5a657c;
+  }
+}
+html:has(.mu-rusia) body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg stroke='%2324509a' stroke-opacity='.1' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M14 8v12M8 14h12M9.800 9.800l8.400 8.400M18.200 9.800l-8.400 8.400M42 36v12M36 42h12M37.800 37.800l8.400 8.400M46.200 37.800l-8.400 8.400'/%3E%3C/g%3E%3C/svg%3E");
+}
+[lang="ru"].mu-hanzi, [lang="ru"].mu-sello, [lang="ru"].mu-sellazo, .mu-sellos span[lang="ru"] { font-family: 'PincelRu', 'Cormorant Garamond', Georgia, serif !important; writing-mode: horizontal-tb; letter-spacing: 0; }
+.mu-sello[lang="ru"] { font-size: .8rem; letter-spacing: -.02em; }
+.mu-sello.peq[lang="ru"] { font-size: .6rem; } .mu-sello.grande[lang="ru"] { font-size: 1.3rem; }
+.mu-sellazo[lang="ru"] { font-size: 1rem; white-space: nowrap; }
+.mu-sellos span[lang="ru"] { font-size: .95rem !important; }
+.mu-rusia .mu-rotulo { top: 56px; right: 14px; }
+.mu-rusia .mu-rotulo .mu-hanzi { font-size: 2rem; color: var(--mu-rojo-osc); text-shadow: 0 2px 0 var(--mu-nieve), 0 0 14px color-mix(in srgb, var(--mu-nieve) 80%, transparent); }
+@media (prefers-color-scheme: dark) { .mu-rusia .mu-rotulo .mu-hanzi { color: var(--mu-nieve); text-shadow: 0 2px 0 #0e1430, 0 0 14px rgba(14, 20, 48, .8); } }
+/* La greca: una fila de flores de pañuelo sobre rojo */
+.mu-rusia .mu-greca { background: var(--mu-rojo)
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14'%3E%3Ccircle cx='10' cy='7' r='2.200' fill='%23d49a1e'/%3E%3Cg fill='%23fff6e4'%3E%3Ccircle cx='10' cy='3' r='1.700'/%3E%3Ccircle cx='10' cy='11' r='1.700'/%3E%3Ccircle cx='6' cy='7' r='1.700'/%3E%3Ccircle cx='14' cy='7' r='1.700'/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 0 / 20px 14px; }
+.mu-matriona { width: 88px; height: 88px; margin-top: -5px; }
+.mu-copo { animation: mu-copo 6s linear infinite; }
+.mu-copo:nth-of-type(3n) { animation-duration: 8s; animation-delay: -3s; } .mu-copo:nth-of-type(3n+1) { animation-duration: 7s; animation-delay: -5s; }
+@keyframes mu-copo { from { transform: translateY(-30px); opacity: 0; } 15% { opacity: 1; } to { transform: translateY(120px); opacity: 0; } }
+.mu-humo { animation: mu-humo 4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes mu-humo { 0%, 100% { transform: skewX(-6deg); } 50% { transform: skewX(8deg); } }
+@media (prefers-reduced-motion: reduce) { .mu-copo, .mu-humo { animation: none; } }
+/* En el mapa: la tarjeta de Rusia, rojo de laca con noche de invierno */
+.mu-parada-rusia { background: radial-gradient(130% 150% at 0% 0%, #d2443a 0%, #a8241c 48%, #1f2a55 100%); box-shadow: 0 10px 24px rgba(80, 20, 20, .3), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-parada-arte .mu-matrioshka { position: absolute; left: 50%; top: 0; width: 30px; height: 40px; translate: -50% 0; }
+.mu-parada-arte [lang="ru"].mu-hanzi { font-size: .82rem; line-height: 1.05; margin: 44px 0 0; text-align: center; writing-mode: horizontal-tb; }

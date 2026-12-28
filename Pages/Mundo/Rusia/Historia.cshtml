@@ -1,0 +1,72 @@
+@page
+@model Love.Pages.Mundo.Rusia.HistoriaModel
+@{
+    ViewData["Title"] = "La prueba de la memoria · Rusia";
+    var leidos = Model.Lista.Count(c => c.Leido);
+    var (pb, pimg, pmia) = Model.Mono;
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosRusia" />
+<div class="mu mu-china mu-rusia mkc">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Rusia" aria-label="Volver a Rusia">‹</a>
+        <span class="mu-sello" lang="ru" title="byl · lo que pasó de verdad">быль</span>
+        <div>
+            <p class="cq-ante">Rusia · Prueba de la memoria</p>
+            <h1>Rusia, de verdad</h1>
+        </div>
+    </header>
+
+    @if (Model.Nueva)
+    {
+        <div class="pc-briska cu-nueva">@if (pimg != null) { <img src="@pimg" alt="" /> }<p><small>Briska nueva</small><b>@pb.Nombre</b><span>@pb.Frase</span></p></div>
+    }
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-matriona" aria-hidden="true"><use href="#mu-matriona" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">La maestra Matriona <span>la quinta · la pequeña, maciza y sin tonterías</span></p>
+            @if (Model.Superada)
+            {
+                <p>«Todo. Fechas incluidas. No esperaba menos.» <i>(Pausa.)</i> «Esperaba bastante menos. Enhorabuena.»</p>
+            }
+            else
+            {
+                <p>«Yo soy la pequeña. No me abro: no llevo a nadie dentro, así que me cabe todo lo demás. Aquí no hay cuentos. Aquí hay un tren de nueve mil kilómetros y gente que salió del planeta. Atiende.»</p>
+                <p class="mu-acota">Briska ha preguntado si puede cogerla con la boca para verla mejor. Las otras cuatro han dicho que no, a la vez, desde cuatro tamaños.</p>
+            }
+        </div>
+    </section>
+
+    <p class="pc-cuenta"><b>@leidos de @Model.Lista.Count</b> capítulos leídos <span class="pc-barra"><i style="width:@(100 * leidos / Math.Max(1, Model.Lista.Count))%"></i></span></p>
+
+    <ol class="mkc-lista">
+        @for (var i = 0; i < Model.Lista.Count; i++)
+        {
+            var (l, min, leido) = Model.Lista[i];
+            <li class="mkc-caso @(leido ? "hecho" : "")">
+                <a class="mu-prueba-todo" href="/Mundo/Leer/@l.Id" aria-label="@l.Titulo"></a>
+                <span class="mkc-num">@(i + 1)</span>
+                <span class="mkc-txt">
+                    <small>@min min de lectura</small>
+                    <b>@l.Titulo</b>
+                    <span>@l.Sobre</span>
+                </span>
+                @if (leido) { <span class="mu-sello peq" lang="ru" aria-hidden="true">быль</span> } else { <span class="mkc-ir" aria-hidden="true">›</span> }
+            </li>
+        }
+    </ol>
+
+    <h2 class="mu-seccion"><span>Lo que hay en juego</span></h2>
+    <ul class="mu-briskas cq-premios">
+        <li class="@(pmia ? "mia" : "")">
+            <span class="mu-briska-marco">@if (pimg != null) { <img src="@pimg" alt="" loading="lazy" /> }</span>
+            <b>@pb.Nombre</b>
+            <span>@(pmia ? pb.Frase : $"Lee todos los capítulos hasta el final ({leidos} de {Model.Lista.Count})")</span>
+        </li>
+    </ul>
+    <p class="cq-nota">Mejor en orden: el último capítulo cierra la prueba. Las fotos llevan su autor y su licencia al pie.</p>
+</div>

@@ -1,5 +1,5 @@
 @* Tarjeta de «Briska por el mundo», permanente en la portada de todos (Javier, 2026-12-27): Para ti, la de los niños y Juegos.
-   Anuncia la última parada abierta: China; desde el 31-12 a las 16:00, Japón; desde el 7-1, India; desde el 14-1, Arabia; desde el 21-1, Egipto (antes no dice nada: es sorpresa,
+   Anuncia la última parada abierta: China; desde el 31-12 a las 16:00, Japón; desde el 7-1, India; desde el 14-1, Arabia; desde el 21-1, Egipto; desde el 28-1, Rusia (antes no dice nada: es sorpresa,
    también para el administrador). Lleva el aviso «nuevo» mientras no se haya entrado nunca o no se haya leído la llegada a Japón. Estilos en app.css. *@
 @inject Love.Services.MundoBriska MundoB
 @{
@@ -7,15 +7,31 @@
     var india = Love.Services.MundoBriska.India.YaAbierto;
     var arabia = Love.Services.MundoBriska.Arabia.YaAbierto;
     var egipto = Love.Services.MundoBriska.Egipto.YaAbierto;
+    var rusia = Love.Services.MundoBriska.Rusia.YaAbierto;
     var nuevoMundo = false;
     if (int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var uidMundo))
     {
         var hechoMundo = await MundoB.Hecho(uidMundo);
         nuevoMundo = !hechoMundo.Contains(Love.Services.MundoBriska.Visto)
-            || (egipto ? !hechoMundo.Contains(Love.Services.MundoBriska.Egipto.Llegada) : arabia ? !hechoMundo.Contains(Love.Services.MundoBriska.Arabia.Llegada) : india ? !hechoMundo.Contains(Love.Services.MundoBriska.India.Llegada) : japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
+            || (rusia ? !hechoMundo.Contains(Love.Services.MundoBriska.Rusia.Llegada) : egipto ? !hechoMundo.Contains(Love.Services.MundoBriska.Egipto.Llegada) : arabia ? !hechoMundo.Contains(Love.Services.MundoBriska.Arabia.Llegada) : india ? !hechoMundo.Contains(Love.Services.MundoBriska.India.Llegada) : japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
     }
 }
-@if (egipto)
+@if (rusia)
+{
+<a class="mu-tarjeta mu-tarjeta-rusia" href="/Mundo">
+    <span class="mu-tarjeta-arte" aria-hidden="true">
+    <svg class="mu-tarjeta-farol mu-tarjeta-cupula" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 1.500c5.500 0 9 4 9 9.500 0 3-1.500 5-1.500 7 3.500 3 5.500 7 5.500 11.500 0 5-6 7.500-13 7.500S2 34.500 2 29.500C2 25 4 21 7.500 18c0-2-1.500-4-1.500-7 0-5.500 3.500-9.500 9-9.500z" fill="#fff4dc" stroke="#5a140e" stroke-width="1.300" stroke-linejoin="round" /><circle cx="15" cy="11" r="5.500" fill="#f6c9a8" stroke="#5a140e" stroke-width="1" /><path d="M13 10.500h.1M17 10.500h.1" stroke="#5a140e" stroke-width="1.500" stroke-linecap="round" /><circle cx="15" cy="27" r="3" fill="#e3b04a" /><g fill="#d2443a"><circle cx="15" cy="22.500" r="1.800" /><circle cx="15" cy="31.500" r="1.800" /><circle cx="10.500" cy="27" r="1.800" /><circle cx="19.500" cy="27" r="1.800" /></g></svg>
+    <span class="mu-tarjeta-hanzi" lang="ru" aria-hidden="true">Россия</span>
+    </span>
+    <span class="mu-tarjeta-txt">
+        <small>Briska por el mundo@(nuevoMundo ? " · ¡nuevo!" : "")</small>
+        <b>Sexta parada: Rusia</b>
+        <span>@(nuevoMundo ? "Una caja de algodón llega a un taller de muñecas. El algodón se mueve." : "La maestra Matriona, que son cinco; cinco pruebas y una estufa con hambre.")</span>
+    </span>
+    <span class="mu-tarjeta-ir" aria-hidden="true">›</span>
+</a>
+}
+else if (egipto)
 {
 <a class="mu-tarjeta mu-tarjeta-egipto" href="/Mundo">
     <span class="mu-tarjeta-arte" aria-hidden="true">
