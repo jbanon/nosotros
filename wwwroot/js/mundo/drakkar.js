@@ -233,7 +233,8 @@
     if (n >= PRUEBA && mejor < PRUEBA) lineas.push('Reto del drakkar, <b>superado</b>.'); else if (Math.max(mejor, n) < PRUEBA) lineas.push(`El reto es llegar al mar ${PRUEBA}.`);
     const fiesta = r.record || (n >= PRUEBA && mejor < PRUEBA);
     mejor = Math.max(mejor, n);
-    muestra(cab + `<p>${lineas.join(' ')}</p>` + botones);
+    const premios = (r.briskas || []).map(b => `<p class="dr-premio">${b.img ? `<img src="${b.img}" alt="" width="96" height="108">` : ''}<b>¡${b.nombre}!</b><br>${b.frase}</p>`).join('');
+    muestra(cab + premios + `<p>${lineas.join(' ')}</p>` + botones);
     if (fiesta) { K.confeti(marco, 50); SON.reto(); }
     if (r.dado) setTimeout(() => window.dadoBriska?.(r.dado), 1200);
   }

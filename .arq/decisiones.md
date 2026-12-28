@@ -1323,3 +1323,4 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 ## Reto en vivo (Javier, 2026-12-29)
 - Croquetas y Cruza sin fin, de 2 a 4, por tiempo (1, 2, 3 o 5 min), gana quien más puntos; si caes, reapareces con penalización (5 s).
 - Pedo de Briska: uno cada 30 s, máximo uno guardado; lo recibe quien va primero (o el segundo si eres tú): verde y lento 10 s, y se ve quién lo ha tirado.
+- 2026-12-28 · Noruega (Fable, con el OK de Arq): llegada a las Lofoten en temporada del bacalao; sellos en bokmål; el maestro es Gunnar, una gaviota del puerto que cobra peaje en pescado y llama a Briska «grumete»; la patrona es Ingrid. Las iglesias pueden salir como arquitectura; lo que no se hace es broma religiosa (Arq). El mar de allí no se hiela: los témpanos son solo del juego.

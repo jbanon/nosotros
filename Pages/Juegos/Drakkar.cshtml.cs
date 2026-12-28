@@ -33,6 +33,6 @@ public class DrakkarModel(DrakkarNoruega drakkar) : PageModel
         }
         catch (Exception e) when (e is InvalidOperationException or FormatException or OverflowException) { return BadRequest(); }
         var r = await drakkar.Fin(Yo, puntos, olas, barriles, seg);
-        return r == null ? BadRequest() : new JsonResult(new { puntos = r.Puntos, record = r.Record, mejor = r.Mejor, superada = r.Superada, dado = r.Dado });
+        return r == null ? BadRequest() : new JsonResult(new { puntos = r.Puntos, record = r.Record, mejor = r.Mejor, superada = r.Superada, briskas = r.Briskas.Select(b => new { nombre = b.Nombre, frase = b.Frase, img = b.Img }), dado = r.Dado });
     }
 }

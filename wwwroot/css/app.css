@@ -2978,6 +2978,10 @@ button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0
 .mu-tarjeta-egipto .mu-tarjeta-cupula { align-self: center; width: 44px; height: 34px; margin: 0; animation: none; }
 .mu-tarjeta-egipto .mu-tarjeta-hanzi { writing-mode: horizontal-tb; direction: rtl; font-family: 'PincelAr', serif; font-size: 1.25rem; line-height: 1; color: #fff4dc; white-space: nowrap; }
 .mu-tarjeta-egipto .mu-tarjeta-txt small, .mu-tarjeta-egipto .mu-tarjeta-ir { color: #ffe2a0; }
+.mu-tarjeta-noruega { background: radial-gradient(130% 150% at 0% 0%, #c8463a 0%, #9c2a22 42%, #17435e 100%); box-shadow: 0 10px 24px rgba(20, 50, 70, .32), inset 0 0 0 1.5px #e3b548, inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-tarjeta-noruega .mu-tarjeta-cupula { align-self: center; width: 42px; height: 34px; margin: 0; animation: none; }
+.mu-tarjeta-noruega .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelFi', sans-serif; font-weight: 700; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; line-height: 1; color: #fff; white-space: nowrap; }
+.mu-tarjeta-noruega .mu-tarjeta-txt small, .mu-tarjeta-noruega .mu-tarjeta-ir { color: #ffe2a0; }
 .mu-tarjeta-laponia { background: radial-gradient(120% 140% at 100% 0%, #2fae84 0%, #1c3f7a 46%, #101c40 100%); box-shadow: 0 10px 24px rgba(16, 28, 64, .32), inset 0 0 0 1.5px #e0b354, inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-tarjeta-laponia .mu-tarjeta-cupula { align-self: center; width: 40px; height: 34px; margin: 0; animation: none; }
 .mu-tarjeta-laponia .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelFi', sans-serif; font-weight: 700; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; line-height: 1; color: #fff; white-space: nowrap; }

@@ -1,0 +1,36 @@
+@page
+@model Love.Pages.Mundo.Noruega.TourModel
+@{
+    ViewData["Title"] = "Un paseo por Noruega";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosNoruega" />
+<div class="mu mu-china mu-noruega tr">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Noruega" aria-label="Volver a Noruega">‹</a>
+        <span class="mu-sello" lang="nb" title="tur · paseo">tur</span>
+        <div>
+            <p class="cq-ante">Noruega · Costa abajo</p>
+            <h1>Un paseo por Noruega</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-gunnar" aria-hidden="true"><use href="#mu-gunnar" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">El maestro Gunnar <span>guía oficial · va en el mástil, que se ve mejor</span></p>
+            <p>«¡Antes de las pruebas, el país, grumete! Son @Model.Laminas.Count paradas, costa abajo. Yo voy arriba y tú miras. Si ves un pescado, es mío.»</p>
+            <p class="mu-acota">Unos cinco minutos. Briska ha preguntado si en el barco dan de merendar. El maestro ha contestado que sí, que a él.</p>
+        </div>
+    </section>
+
+    <partial name="_TourLaminas" model="Model" />
+
+    <footer class="tr-fin">
+        <p>«¡Y hasta aquí la costa! Más abajo ya es otro país y otras gaviotas. No me llevo bien con ellas.»</p>
+        <a class="mu-boton" href="/Mundo/Noruega">Volver a Noruega</a>
+    </footer>
+</div>

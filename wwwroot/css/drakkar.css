@@ -43,3 +43,6 @@ html.dr-jugando { overflow: hidden; }
 .dr-hacha.pide { animation: dr-pide .7s ease-in-out infinite alternate; }
 @keyframes dr-pide { to { box-shadow: 0 0 0 5px #fff3a8; } }
 .dr-cartel .mm-cara { width: 76px; height: 76px; }
+
+/* La Briska que se gana con la prueba de Noruega */
+.dr-premio { margin: 10px 0; text-align: center; } .dr-premio img { display: block; margin: 0 auto 4px; width: 96px; height: auto; }

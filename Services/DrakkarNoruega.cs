@@ -6,19 +6,22 @@ namespace Love.Services;
 /// <summary>
 /// «El drakkar de Briska», el juego de la parada de Noruega (Briska por el mundo). Corre en el móvil (js/mundo/drakkar*.js);
 /// aquí se guarda lo que lleva cada uno (Config) y el récord va a Marcas. Hasta que abre su parada solo lo ve el
-/// administrador: el destino es sorpresa. Fable le dará prueba, sello y Briskas.
+/// administrador: el destino es sorpresa. Es la prueba de los reflejos de Noruega: abre con el país, y da la prueba y su Briska
+/// llegando al mar 4 en una travesía o cruzando 12 mares entre todas (Fable).
 /// </summary>
-public class DrakkarNoruega(ConfigService cfg, Marcas marcas)
+public class DrakkarNoruega(ConfigService cfg, Marcas marcas, MundoBriska mundo, Briskas briskas)
 {
     public const string Juego = "drakkar";
-    public const int OlaPrueba = 4;
-    public static readonly DateTime Abre = new(2027, 2, 11, 16, 0, 0);
-    public static bool YaAbierto => Reloj.Ahora >= Abre;
-    public static bool Abierto(ClaimsPrincipal u) => YaAbierto || u.EsAdmin();
+    public const int OlaPrueba = 4, OlasTotal = 12;
+    static MundoBriska.Pais Pais => MundoBriska.Noruega;
+    public static bool YaAbierto => Pais.YaAbierto;
+    public static bool Abierto(ClaimsPrincipal u) => Pais.Abierto(u);
+    public record Premio(string Nombre, string Frase, string? Img);
+    public static bool Superada(Ficha f) => f.O >= OlaPrueba || f.T >= OlasTotal;
 
     /// <summary>Lo que lleva: mar más lejano (ola) y mejor puntuación, barriles de todas las travesías y travesías hechas.</summary>
-    public class Ficha { public int O { get; set; } public int P { get; set; } public int B { get; set; } public int N { get; set; } }
-    public record Resultado(int Puntos, bool Record, int Mejor, bool Superada, object? Dado);
+    public class Ficha { public int O { get; set; } public int P { get; set; } public int B { get; set; } public int T { get; set; } public int N { get; set; } }
+    public record Resultado(int Puntos, bool Record, int Mejor, bool Superada, List<Premio> Briskas, object? Dado);
 
     static string Clave(int u) => $"drakkar:{u}";
 
@@ -39,9 +42,21 @@ public class DrakkarNoruega(ConfigService cfg, Marcas marcas)
         if (olas > seg / 1.5 + 1 || barriles > olas * 8) return null;
         if (puntos > 8000L * olas + 3000L * (long)(seg / 20 + 1)) return null;
         var f = await Leer(u);
-        f.N++; f.B += barriles; f.O = Math.Max(f.O, olas); f.P = Math.Max(f.P, puntos);
+        f.N++; f.B += barriles; f.T += olas - 1; f.O = Math.Max(f.O, olas); f.P = Math.Max(f.P, puntos);
         await cfg.Set(Clave(u), JsonSerializer.Serialize(f));
+        var nuevas = new List<Premio>();
+        if (Superada(f))
+        {
+            await mundo.Marcar(u, Pais.Marca("arcade"));
+            var id = Pais.Prueba("arcade").Premio!;
+            if (await briskas.Desbloquear(u, id))
+            {
+                var b = Pais.Briska(id);
+                nuevas.Add(new(b.Nombre, b.Frase, briskas.Imagen(b)));
+                await marcas.Anunciar(u, "briska:" + id, 0);
+            }
+        }
         var (record, mejor, dado) = await marcas.Apuntar(u, Juego, puntos, olas >= OlaPrueba);
-        return new(puntos, record, mejor, f.O >= OlaPrueba, dado);
+        return new(puntos, record, mejor, Superada(f), nuevas, dado);
     }
 }

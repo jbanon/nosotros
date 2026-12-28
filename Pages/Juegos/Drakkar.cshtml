@@ -11,8 +11,8 @@
 }
 <div class="dr" id="dr" data-mejor="@f.O" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
     <header class="dr-cab">
-        <a class="dr-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
-        <div><p class="dr-ante">Briska por el mundo</p><h1>El drakkar de Briska</h1></div>
+        <a class="dr-volver" href="@(Request.Query["de"] == "juegos" ? "/Juegos" : "/Mundo/Noruega")" aria-label="Volver">‹</a>
+        <div><p class="dr-ante">Noruega · Prueba de los reflejos</p><h1>El drakkar de Briska</h1></div>
     </header>
     <p class="dr-entrada">Bajo la aurora, el fiordo está lleno de témpanos y algo largo se mueve debajo. Briska lleva un barco con cabeza de dragón, dos hachas que siempre vuelven y muchísimo interés por el bacalao.</p>
     <ul class="dr-cifras">
@@ -21,7 +21,7 @@
         <li><b>@f.B</b><span>barriles rescatados</span></li>
     </ul>
     <button type="button" class="dr-boton" id="dr-jugar">@(f.N == 0 ? "Zarpar" : "Otra travesía")</button>
-    <p class="dr-liston">@(f.O >= Prueba ? "Reto superado. Ahora, a por el récord de la casa." : $"El reto: llegar al mar {Prueba} de una travesía.")</p>
+    <p class="dr-liston">@(f.O >= Prueba ? "Reto superado. Ahora, a por el récord de la casa." : Love.Services.DrakkarNoruega.Superada(f) ? $"Prueba superada. El reto sigue ahí: llegar al mar {Prueba} de una travesía." : $"El reto: llegar al mar {Prueba} de una travesía. Para la prueba también vale cruzar {Love.Services.DrakkarNoruega.OlasTotal} mares entre todas: llevas {f.T}.")</p>
     <h2>Cómo se juega</h2>
     <ul class="dr-reglas">
         <li><b>Arrastra</b> el dedo por el mar: el barco apunta hacia donde tires, y si tiras lejos, rema.</li>

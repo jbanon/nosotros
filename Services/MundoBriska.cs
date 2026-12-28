@@ -49,6 +49,8 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         public string DelMaestro => Maestro.StartsWith("El ") ? "del " + Maestro[3..] : "de " + char.ToLowerInvariant(Maestro[0]) + Maestro[1..];
         /// <summary>En el mapa, el nombre va debajo del punto (cuando arriba pisaría el de la parada de al lado).</summary>
         public bool RotuloAbajo { get; init; }
+        /// <summary>El rótulo del mapa va a la izquierda del punto (cuando el vecino de la derecha lo pisa).</summary>
+        public bool RotuloIzquierda { get; init; }
         /// <summary>Dónde cae en el mapa.</summary>
         public required double Lon { get; init; }
         public required double Lat { get; init; }
@@ -255,7 +257,32 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
-    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia];
+    /// <summary>
+    /// Noruega (ruta de Javier, 2026-12-28): se abre el jueves 11-2-2027 a las 16:00. Llegamos a las Lofoten en plena temporada del
+    /// bacalao y bajamos por la costa. Sellos en bokmål. El maestro es Gunnar, una gaviota del puerto que cobra peaje en comida:
+    /// el primero con más hambre que Briska. La llama «grumete». La patrona del barco es Ingrid.
+    /// </summary>
+    public static readonly Pais Noruega = new("noruega", "Noruega", "Norge", "nb", "/Mundo/Noruega")
+    {
+        Parada = "Octava parada", Icono = "mu-gaviota", Maestro = "El maestro Gunnar", Lon = 14.5, Lat = 68.2, Episodio = 8, RotuloIzquierda = true,   // las Lofoten
+        Abre = new DateTime(2027, 2, 11, 16, 0, 0),
+        Resumen = "El maestro Gunnar, una gaviota que cobra peaje en pescado; cinco pruebas, seis Briskas y mil bacalaos sin vigilar.",
+        Emoji = "🐟", SalaTexto = "Seis disfraces más. El de vikinga no lleva cuernos en el casco: nunca los llevaron.", BriskaSello = "gaviota",
+        Pruebas =
+        [
+            new("arcade", "lek", "lek · juego", "La prueba de los reflejos", "El drakkar de Briska: témpanos, dos hachas que vuelven y algo muy largo debajo del agua.", "/Juegos/Drakkar", "Reflejos", "vikinga"),
+            new("puzzles", "bilde", "bilde · imagen", "La prueba de la paciencia", "Tres fotos de un país que es casi todo orilla.", "/Mundo/Noruega/Puzzles", "Paciencia", "pescadora"),
+            new("murdokus", "spor", "spor · rastro", "La prueba del olfato", "En un puerto siempre falta un pescado. El maestro dice que él no ha sido. Lo dice mucho.", "/Mundo/Noruega/Murdokus", "Olfato", "farera") { Pronto = true },
+            new("cuentos", "saga", "saga · relato", "La prueba del oído", "Cuentos de troles, contados a gritos y con interrupciones para comer.", "/Mundo/Noruega/Cuentos", "Oído", "trol") { Pronto = true },
+            new("historia", "minne", "minne · recuerdo", "La prueba de la memoria", "Los vikingos de verdad y un pescado que dio la vuelta al mundo.", "/Mundo/Noruega/Historia", "Memoria", "jersey") { Pronto = true },
+        ],
+        Extras =
+        [
+            new("tour", "tur", "tur · paseo", "Un paseo por Noruega", "Costa abajo en el barco correo, de las islas del norte a la capital.", "/Mundo/Noruega/Tour"),
+        ],
+    };
+
+    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega];
     /// <summary>
     /// Las que se enseñan en el mapa y en el pasaporte: las que ya puede abrir y, cerrada, solo la siguiente («próximamente»).
     /// De las de más allá no se dice ni el nombre: el destino es sorpresa.
@@ -285,6 +312,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(Rusia.Llegada, "rusia/llegada.md", "diario", "De cómo llegamos a Rusia envueltas en algodón", "Diario de Bripulgosa · Rusia, día 1", "путь", "Leído", "/Mundo/Rusia", "rusia"),
         new(Arabia.Despedida, "arabia/sello.md", "diario", "De cómo nos sellaron bajo las estrellas", "Diario de Bripulgosa · Arabia, última noche", "بلاد العرب", "Sellado", "/Mundo", "arabia"),
         new(Laponia.Llegada, "laponia/llegada.md", "diario", "De cómo llegamos a Laponia con un oso que toca el tambor", "Diario de Bripulgosa · Laponia, día 1", "matka", "Leído", "/Mundo/Laponia", "laponia"),
+        new(Noruega.Llegada, "noruega/llegada.md", "diario", "De cómo llegamos a Noruega y nos cobraron la entrada", "Diario de Bripulgosa · Noruega, día 1", "reise", "Leído", "/Mundo/Noruega", "noruega"),
         new(Laponia.Despedida, "laponia/sello.md", "diario", "De cómo nos selló una señora con cuernos", "Diario de Bripulgosa · Laponia, último día", "Lappi", "Sellado", "/Mundo", "laponia"),
         new(Rusia.Despedida, "rusia/sello.md", "diario", "De cómo nos sellaron cinco veces", "Diario de Bripulgosa · Rusia, último día", "Россия", "Sellado", "/Mundo", "rusia"),
         new(Egipto.Despedida, "egipto/sello.md", "diario", "De cómo nos selló una gata sin mirar", "Diario de Bripulgosa · Egipto, último día", "مصر", "Sellado", "/Mundo", "egipto"),
