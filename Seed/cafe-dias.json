@@ -2,7 +2,7 @@
  {"nombre":"La primera taza","invitados":3,"rondas":1,"cada":7,"paciencia":30,"palomitas":false,"briska":false,"meta":60},
  {"nombre":"Con palomitas","invitados":5,"rondas":1,"cada":6,"paciencia":28,"palomitas":true,"briska":false,"meta":150},
  {"nombre":"Briska ronda","invitados":5,"rondas":2,"cada":7,"paciencia":26,"palomitas":true,"briska":true,"meta":260},
- {"nombre":"Las tres rondas","invitados":6,"rondas":3,"cada":8,"paciencia":26,"palomitas":true,"briska":true,"meta":450},
+ {"nombre":"Las tres rondas","invitados":6,"rondas":3,"cada":8,"paciencia":26,"palomitas":true,"briska":true,"meta":360},
  {"nombre":"Vecinos","invitados":8,"rondas":3,"cada":7,"paciencia":23,"palomitas":true,"briska":true,"meta":620},
  {"nombre":"Día de mercado","invitados":9,"rondas":3,"cada":6,"paciencia":21,"palomitas":true,"briska":true,"meta":700},
  {"nombre":"La fiesta","invitados":10,"rondas":3,"cada":5.5,"paciencia":19,"palomitas":true,"briska":true,"meta":760},
