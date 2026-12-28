@@ -32,3 +32,20 @@ sin más cambios; en la app se trocean como puzzle. La atribución se enseña al
 
 `eiffel.webp` y `chambord.webp` están recortadas (la torre, por arriba y por abajo; el castillo, por los lados) para que
 las piezas del puzzle se puedan coger en un móvil. Es el único cambio hecho a las fotos.
+
+## La música del café (`francia/musica.json`, sonido en `francia/musica/*.m4a`)
+
+| Fichero | Pieza | Origen | Autor de la obra | Intérprete | Licencia de la grabación |
+|---|---|---|---|---|---|
+| `elefante.m4a` | «El elefante», de «El carnaval de los animales» | <https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_05_L'Éléphant.ogg> | Camille Saint-Saëns (1835-1921), dominio público | Seattle Youth Symphony, dir. Vilem Sokol; pianos, Neil y Nancy O'Doan; Pandora Records (colección Al Goldstein) | CC BY-SA 2.0 |
+| `claro.m4a` | «Claro de luna», de la «Suite bergamasque» | <https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg> | Claude Debussy (1862-1918), dominio público | Laurens Goedhart, piano (2011) | CC BY 3.0 |
+| `fondo.m4a` | «Gymnopédie n.º 1» | <https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg> | Erik Satie (1866-1925), dominio público | Robin Alciatore, piano (Musopen) | Dominio público |
+
+Descargadas de Wikimedia Commons por Atlas. Elegidas por Arq el 2026-12-28 entre siete candidatas; Javier puede cambiarlas.
+Nadie las ha oído: ni Atlas ni Fable pueden. Cambios: silencio recortado al principio y al final, volumen igualado a −19 LUFS
+(loudnorm de ffmpeg en dos pasadas) y conversión a AAC (80 kbps). Van enteras, sin cortes. Las versiones así cambiadas de
+«El elefante» y «Claro de luna» se comparten con la misma licencia que su original (CC BY-SA 2.0 y CC BY 3.0). Solo se sirven
+dentro de la app, con sesión.
+
+`musica/fondo.m4a` (la música de fondo de la portada, apagada por defecto) es la pieza entera, con fundido de entrada de 1,5 s
+y de salida de 6 s, en bucle, a −28 LUFS.

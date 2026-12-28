@@ -1,0 +1,28 @@
+[
+  {
+    "id": "elefante",
+    "hanzi": "L'Éléphant",
+    "titulo": "El elefante",
+    "instrumento": "Contrabajo y piano",
+    "seg": 87,
+    "nota": "Es una broma, y tiene ciento cuarenta años. En 1886, un compositor muy serio, Camille Saint-Saëns, escribió en unas vacaciones «El carnaval de los animales»: catorce piezas cortas, cada una con su bicho. Para el elefante eligió el instrumento más grande y más grave de la orquesta, el contrabajo, y le hizo bailar un vals. La gracia es que la melodía se la tomó prestada a otros músicos, que la habían escrito para hadas ligerísimas: aquí la baila alguien que pesa cinco mil kilos. Saint-Saëns no dejó que se publicara mientras vivió: temía que nadie volviera a tomarle en serio. Es lo más famoso que hizo.",
+    "pulga": "Briska ha bailado. No lo llamaría vals. La maestra ha escuchado hasta el final y ha dicho que el elefante lleva mejor el compás, pequeña. Luego ha movido una pezuña debajo de la mesa. La he visto.",
+    "autor": "Camille Saint-Saëns, «El carnaval de los animales» (1886)",
+    "interprete": "Seattle Youth Symphony, dir. Vilem Sokol; pianos, Neil y Nancy O'Doan; Pandora Records",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_05_L'Éléphant.ogg"
+  },
+  {
+    "id": "claro",
+    "hanzi": "Clair de lune",
+    "titulo": "Claro de luna",
+    "instrumento": "Piano",
+    "seg": 300,
+    "nota": "Un piano solo, cinco minutos, y casi todo en voz baja. Claude Debussy la empezó con veintiocho años y no la publicó hasta 1905, quince años después, cuando ya la había retocado entera. El título lo sacó de un poema que habla de la luz de la luna, tranquila, triste y hermosa. Debussy no quería que su música contara una historia: quería que se pareciera a una cosa que se mira, como el agua o la niebla. Por eso empieza tan despacio que parece que no arranca. Hay que dejarla. A la mitad se mueve, como cuando pasa una nube, y luego vuelve a quedarse quieta.",
+    "pulga": "Briska se ha dormido en el segundo minuto, con la cabeza en una silla. La maestra no ha puesto ni una carta en los cinco. Al acabar ha dicho «pas mal». Odile dice que de esta pieza no le había oído decir nunca nada.",
+    "autor": "Claude Debussy, «Suite bergamasque» (1905)",
+    "interprete": "Laurens Goedhart, piano (2011)",
+    "licencia": "CC BY 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg"
+  }
+]
