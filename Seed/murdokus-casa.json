@@ -3191,6 +3191,138 @@
         0
       ],
       "explicacion": "La abuela Kaisa estaba en la sauna o en el lago, y en el lago no: estaba en la sauna. Entonces Antti no estaba en la sauna, y de sus dos cosas vale la otra: llevaba un pez. Ahora, Briska. Si hubiera estado en el lago, no llevaría el ovillo, y tampoco el pez, que es de Antti; pero en el lago había un ovillo o un pez. No puede ser. Así que Briska no estaba en el lago, y de sus dos cosas vale la otra: llevaba el ovillo. En el lago, entonces, estaba el pez, y con él, Antti. Quedan la puerta y la estufa para Briska y Eero, y Eero no estaba junto a la estufa: estaba junto a la puerta. Junto a la puerta no había cubo, y el ovillo y el pez ya tienen dueño: Eero llevaba la leña. El cubo, en la sauna, con Kaisa. Culpable: el cartero Eero. Venía con una brazada de leña hasta la barbilla, abrió la puerta con el codo, dejó la leña junto a la estufa y, como tenía las manos libres por primera vez en todo el día, se fue derecho a la moto a por el correo. La puerta se le olvidó. Once años sin dejarse una carta y se deja una puerta. Ha pedido perdón tres veces, ha cargado la estufa hasta arriba y ha dicho que no vuelve a pasar. La maestra, desde el umbral, ha masticado un rato y ha dicho que dentro de dos horas se podrá entrar, y que a ella le da igual, que no cabe. Kaisa llevaba un cubo de agua a la sauna. Antti pescaba en el lago y ha pescado uno. Y Briska estaba junto a la estufa, encima del ovillo de Kaisa, que lleva la tarde entera buscándolo. No lo ha robado: lo estaba calentando."
+    },
+    {
+      "id": "bacalao-secadero",
+      "titulo": "El hueco en la viga",
+      "dificultad": "fácil",
+      "coleccion": "noruega",
+      "protagonistas": [
+        "Briska",
+        "el maestro Gunnar"
+      ],
+      "caso": "En el secadero de Ingrid los bacalaos cuelgan de dos en dos, atados por la cola. Esta mañana, en la tercera viga, hay uno colgando solo. Su pareja no está: queda el nudo, medio deshecho, y debajo, en la nieve, nada. Ingrid ha mirado el nudo y luego ha mirado hacia arriba, donde estaba Gunnar. Gunnar ha gritado que él no ha sido antes de que nadie le preguntara nada, y lo ha gritado cuatro veces, lo cual, en un puerto, es casi una confesión. Pero a esa hora había tres por allí: Briska, Gunnar y Mons, el gato del puerto, que es gris, gordo y no le debe nada a nadie. Cada uno estaba en un sitio y cada uno llevaba algo pegado. Quien estaba en el secadero, se lo llevó.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El maestro Gunnar",
+            "El gato Mons"
+          ],
+          "cortos": [
+            "Briska",
+            "Gunnar",
+            "Mons"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En el secadero",
+            "En el muelle",
+            "En el barco de Ingrid"
+          ],
+          "cortos": [
+            "Secadero",
+            "Muelle",
+            "Barco"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba pegado?",
+          "items": [
+            "Escamas",
+            "Sal",
+            "Lana"
+          ],
+          "cortos": [
+            "Escamas",
+            "Sal",
+            "Lana"
+          ]
+        }
+      ],
+      "pistas": [
+        "Del gato Mons se dicen dos cosas y solo una es verdad: que estaba en el barco de Ingrid y que llevaba escamas pegadas.",
+        "En el barco de Ingrid no había sal. Ingrid pesca el bacalao y lo cuelga: la sal, dice, es para los del sur.",
+        "Briska no llevaba escamas. Se las ha buscado ella misma, con mucho interés, por si se le había olvidado algo.",
+        "Briska tampoco llevaba sal. Probó la del mar el primer día y todavía pone la cara.",
+        "Gunnar no estaba en el secadero. Hay una red, y la red está puesta por él, a su medida, con su nombre."
+      ],
+      "remate": "Un bacalao solo, un nudo medio deshecho y una gaviota que jura muy alto. ¿Quién estaba en el secadero?",
+      "solucion": [
+        2,
+        0,
+        0
+      ],
+      "explicacion": "Briska no llevaba escamas ni sal: llevaba lana. Ahora, el gato. Si Mons hubiera estado en el barco, lo de las escamas sería falso; la lana ya es de Briska, así que llevaría sal, y en el barco no había sal. No puede ser. Luego Mons no estaba en el barco, y la verdadera de sus dos cosas es la otra: llevaba escamas. A Gunnar le queda la sal. En el barco no había sal, así que Gunnar no estaba en el barco; en el secadero tampoco: estaba en el muelle. Mons, que no estaba en el barco, estaba en el secadero. Y Briska, en el barco. Culpable: el gato Mons. La red del secadero está hecha para que no entre una gaviota. Un gato pasa por debajo sin agacharse. Subió por el poste, deshizo el nudo con una uña, se llevó el bacalao a la caseta de las redes y allí sigue, lavándose una pata, con la tranquilidad del que no ha firmado nada. Ingrid le ha dicho una palabra corta. Mons ha cerrado los ojos. Gunnar, que estaba en el muelle picoteando un saco de sal porque le había parecido azúcar, está indignado: dice que con él ponen redes y con el gato no, y que eso tiene un nombre. Briska dormía en el barco, encima de las manoplas. Lleva lana hasta en las cejas. Es la primera vez que falta un pescado y los dos primeros sospechosos son inocentes. Lo he apuntado con fecha."
+    },
+    {
+      "id": "amarra-suelta",
+      "titulo": "El barco que se iba solo",
+      "dificultad": "difícil",
+      "coleccion": "noruega",
+      "protagonistas": [
+        "Briska",
+        "el maestro Gunnar"
+      ],
+      "caso": "A media mañana, el bote pequeño de Ingrid, el de remos, ha salido del puerto. Solo. Sin nadie dentro. Iba despacio hacia la boca, muy digno, con la amarra arrastrando por el agua. Ingrid lo ha alcanzado con el barco grande y lo ha traído de vuelta sin decir una palabra, que es como dice ella las cosas graves. Alguien soltó el cabo del noray, que es el poste de hierro del muelle donde se atan los barcos. Gunnar ha declarado que un capitán jamás suelta una amarra, y que además no sabe hacer nudos, ni deshacerlos. A esa hora había tres en el muelle: Briska, Gunnar y Lars, que tiene nueve años y corta lenguas de bacalao en la lonja al salir de clase. Cada uno estaba en un sitio y cada uno se manchó de algo. Quien estaba junto al noray, soltó el bote.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El niño Lars",
+            "El maestro Gunnar"
+          ],
+          "cortos": [
+            "Briska",
+            "Lars",
+            "Gunnar"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto al noray",
+            "En la lonja",
+            "En la caseta de las redes"
+          ],
+          "cortos": [
+            "Noray",
+            "Lonja",
+            "Caseta"
+          ]
+        },
+        {
+          "nombre": "¿De qué se manchó?",
+          "items": [
+            "Brea",
+            "Escamas",
+            "Pintura roja"
+          ],
+          "cortos": [
+            "Brea",
+            "Escamas",
+            "Pintura"
+          ]
+        }
+      ],
+      "pistas": [
+        "De Gunnar, una cosa o la otra, pero no las dos: o estaba en la lonja, o se manchó de pintura roja.",
+        "De Lars, también una cosa o la otra, pero no las dos: o estaba junto al noray, o se manchó de pintura roja.",
+        "Lars no se manchó de escamas. Hoy no ha cortado ni una lengua: tiene el cubo vacío y la conciencia regular.",
+        "Briska no estaba en la lonja. En la lonja hay un cartel con un perro tachado. No sabe leer, pero el dibujo lo ha entendido.",
+        "Lars no estaba en la caseta de las redes. La caseta la está pintando Ingrid y hoy no deja entrar a nadie con manos."
+      ],
+      "remate": "Un bote que se va solo, un cabo en el agua y un capitán que no sabe de nudos. ¿Quién estaba junto al noray?",
+      "solucion": [
+        1,
+        0,
+        0
+      ],
+      "explicacion": "Lars no estaba en la caseta: estaba junto al noray o en la lonja. Probemos la lonja. Entonces no estaba junto al noray, y de sus dos cosas tendría que valer la otra: se manchó de pintura. Pero entonces Gunnar no estaría en la lonja, que ya es de Lars, y de las dos cosas de Gunnar tendría que valer la otra: pintura también. Dos con la misma mancha: no puede ser. Así que Lars estaba junto al noray, y lo de la pintura es falso; tampoco eran escamas: se manchó de brea, que es lo que lleva el cabo. A Briska, que no estaba en la lonja, le queda la caseta, y a Gunnar, la lonja. Gunnar en la lonja no pudo mancharse de pintura: se manchó de escamas. La pintura roja es de Briska. Culpable: el niño Lars. No quería soltar nada. Quería aprender a hacer el nudo de los pescadores, el que se hace con una sola mano, y para aprender a hacerlo primero lo deshizo. Luego no supo volver a hacerlo. Luego lo llamaron de la lonja. Tiene las manos negras de brea y lo ha contado él solo, muy colorado, antes de que nadie acabara la cuenta. Ingrid no le ha reñido. Le ha puesto el cabo en la mano y lo ha tenido en el muelle hasta que el nudo le ha salido diez veces seguidas. A la undécima le ha dejado amarrar el bote. Gunnar estaba en la lonja, debajo de la mesa de limpiar, que para él es un restaurante. Y Briska se había sentado a descansar en la caseta, contra la pared recién pintada. Tiene media perra roja. Ingrid dice que no pasa nada, que hace juego con el pueblo."
     }
   ]
 }

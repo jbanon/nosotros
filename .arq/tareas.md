@@ -82,6 +82,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-28 · Noruega: dos murdokus de la colección «noruega» («El hueco en la viga», fácil, y «El barco que se iba solo», difícil), de tres sospechosos, con Gunnar sospechoso e inocente en los dos; solución única comprobada (`comprobar.py`) (Atlas).
 - 2026-12-28 · Noruega: dos cuentos («Los tres cabritos Gruff», «El que se midió con el trol comiendo») y dos capítulos de historia («Los vikingos de verdad», «El bacalao que dio la vuelta al mundo»), con tres imágenes acreditadas; candidatas de música, a Arq; el `Pronto` lo quita Fable al revisar (Atlas).
 - 2026-12-28 · Noruega: paseo de 9 láminas (de las Lofoten a Oslo, por la costa, en el barco correo) y 3 puzzles (Reine, fiordo de Geiranger, barco de Oseberg), con créditos en `Seed/mundo/noruega/CREDITOS.md`; a la espera del esqueleto del país (Atlas).
 - 2026-12-28 · Laponia: dos murdokus de la colección «laponia» («El cencerro que no suena», fácil, y «La puerta abierta», difícil), con solución única comprobada (`comprobar.py`) (Atlas).

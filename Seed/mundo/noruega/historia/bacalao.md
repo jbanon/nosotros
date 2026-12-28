@@ -130,4 +130,4 @@ El maestro abrió las alas. Estaba muy digno.
 
 > Para el archivo: en inglés el pescado seco se llama *stockfish*, «pez palo». En italiano, *stoccafisso*. En castellano decimos «bacalao» a todo, al fresco y al salado, y nadie sabe bien de dónde viene la palabra. He apuntado: un pez que camina, se cuelga, se sala y se embarca. Y que en un sitio de Noruega tiene nombre español.
 
-Hoy sí hemos pagado. Ingrid le ha dado a Briska una cola para que se la entregue al maestro, de parte de las dos. Briska la ha llevado hasta el mástil con muchísimo cuidado. Ha llegado casi entera.
+El maestro ha bajado a cobrar. Briska le ha enseñado las patas vacías. Él ha sacado una cuenta que solo entiende él y dice que ya van cuatro, más los intereses. He preguntado qué son los intereses. Más pescado.
