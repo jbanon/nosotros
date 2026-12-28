@@ -72,7 +72,7 @@ No hay quien la aguante. Lleva una hora andando con la cabeza alta y mirándome 
 
 La Hermandad le ha mandado las pruebas al maestro por carta. A él sí le ha llegado: dice que el correo es lo único que no se come.
 
-Son cinco, como en China: reflejos, paciencia, olfato, oído y memoria. Baozi las pasó cuando llegó. Tardó tres años, aunque uno entero, reconoce, se le fue buscando dónde se merendaba.
+Son cinco, como en China: reflejos, paciencia, olfato, oído y memoria. Baozi las está pasando desde que llegó. Lleva tres años, aunque uno entero, reconoce, se le fue buscando dónde se merendaba.
 
 —Sin prisa —nos ha dicho—. Yo aquí os espero. Bueno: aquí, o en el puesto de fideos de la esquina.
 

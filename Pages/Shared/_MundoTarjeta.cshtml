@@ -1,9 +1,33 @@
-@* Tarjeta de «Briska por el mundo · China», permanente en la portada de todos (Javier, 2026-12-27): Para ti, la de los niños y Juegos.
-   Mientras no se haya entrado nunca lleva el aviso «nuevo». Estilos en app.css (.mu-tarjeta). *@
+@* Tarjeta de «Briska por el mundo», permanente en la portada de todos (Javier, 2026-12-27): Para ti, la de los niños y Juegos.
+   Anuncia la última parada abierta: China y, desde el 31-12 a las 16:00, Japón (antes no dice nada: es sorpresa, también para el
+   administrador). Lleva el aviso «nuevo» mientras no se haya entrado nunca o no se haya leído la llegada a Japón. Estilos en app.css. *@
 @inject Love.Services.MundoBriska MundoB
 @{
-    var nuevoMundo = int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var uidMundo) && await MundoB.Nuevo(uidMundo);
+    var japon = Love.Services.MundoBriska.Japon.YaAbierto;
+    var nuevoMundo = false;
+    if (int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var uidMundo))
+    {
+        var hechoMundo = await MundoB.Hecho(uidMundo);
+        nuevoMundo = !hechoMundo.Contains(Love.Services.MundoBriska.Visto) || (japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
+    }
 }
+@if (japon)
+{
+<a class="mu-tarjeta mu-tarjeta-japon" href="/Mundo">
+    <svg class="mu-tarjeta-farol mu-tarjeta-torii" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M3 9c13 4 29 4 42 0l1.6 5.4c-14 4-33 4-46.200 0z" fill="#e2473a" /><path d="M8 20h32v4.600H8z" fill="#e2473a" /><path d="M11.500 14l-2 34h5l1.500-34zM36.500 14l2 34h-5l-1.500-34z" fill="#e2473a" /><path d="M22 14.500h4V20h-4z" fill="#b3261e" />
+    </svg>
+    <span class="mu-tarjeta-hanzi" lang="ja" aria-hidden="true">日本</span>
+    <span class="mu-tarjeta-txt">
+        <small>Briska por el mundo@(nuevoMundo ? " · ¡nuevo!" : "")</small>
+        <b>Segunda parada: Japón</b>
+        <span>@(nuevoMundo ? "La caja de farolillos se ha vuelto a mover. Y esta vez sí." : "El maestro Baozi, las cinco pruebas y croquetas de verdad.")</span>
+    </span>
+    <span class="mu-tarjeta-ir" aria-hidden="true">›</span>
+</a>
+}
+else
+{
 <a class="mu-tarjeta" href="/Mundo">
     <svg class="mu-tarjeta-farol" viewBox="0 0 40 96" aria-hidden="true">
         <path d="M20 0v14M20 63v9" stroke="#e3bd52" stroke-width="1.6" /><rect x="13" y="13" width="14" height="5" rx="1.5" fill="#e3bd52" /><rect x="13" y="58" width="14" height="5" rx="1.5" fill="#e3bd52" />
@@ -19,3 +43,4 @@
     </span>
     <span class="mu-tarjeta-ir" aria-hidden="true">›</span>
 </a>
+}

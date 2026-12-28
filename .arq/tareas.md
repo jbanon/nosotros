@@ -81,6 +81,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-28 · Briska por el mundo: despedida de Japón (el diario del sello, que el maestro llevaba en el sombrero) y tarjeta de las portadas, que anuncia Japón solo desde la apertura (Fable).
 - 2026-12-28 · Briska por el mundo: las siete Briskas de Japón dibujadas con el taller (Karateka, Sumo, Maiko, Kabuki, Poeta, Samurái y Shogun); y nada de un país cerrado sale en las noticias de Récords aunque juegue el administrador (Fable).
 - 2026-12-28 · Briska por el mundo: «Cruza, Briska», la prueba de los reflejos de Japón (carriles sin fin: Shibuya, vías del tren bala con aviso, río de carpas con troncos y nenúfares, mercado de pescado; una ola persigue; croquetas y récord). 40 filas → prueba y Briska Karateka; 40 croquetas → Briska Sumo. Motor con semilla y bot en `tools/mundo/cruza-sim.js`; listo para el duelo (`window.Cruza`: semilla, puntos, lentitud verde) (Fable).
 - 2026-12-28 · Briska por el mundo: esqueleto de Japón (país con apertura el 31-12 a las 16:00, portada con el maestro Baozi y el Fuji, diario de llegada, siete Briskas sin dibujo aún, páginas de cuentos, historia, puzzles y murdokus a la espera de datos) (Fable).

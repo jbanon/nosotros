@@ -2954,6 +2954,11 @@ button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0
 .mu-tarjeta-ir { font-size: 2rem; line-height: 1; color: #ffd98a; }
 @keyframes mu-tarjeta-mece { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 @media (prefers-reduced-motion: reduce) { .mu-tarjeta-farol { animation: none; } }
+/* La misma tarjeta cuando la última parada es Japón: añil, torii quieto y kanji con su fuente */
+.mu-tarjeta-japon { background: radial-gradient(130% 150% at 0% 0%, #35558f 0%, #25406e 45%, #162a4c 100%); box-shadow: 0 10px 24px rgba(22, 42, 76, .32), inset 0 0 0 1.5px #f4efe2, inset 0 0 0 5px rgba(0, 0, 0, .12); color: #f4efe2; }
+.mu-tarjeta-japon .mu-tarjeta-torii { align-self: center; width: 40px; height: 40px; margin: 0; animation: none; }
+.mu-tarjeta-japon .mu-tarjeta-hanzi { font-family: 'PincelJa', 'Pincel', serif; color: #f4efe2; }
+.mu-tarjeta-japon .mu-tarjeta-txt small, .mu-tarjeta-japon .mu-tarjeta-ir { color: #f6b9c8; }
 
 /* ===== Nuestro 2026: tarjeta de las portadas (31-12 a 15-01). La página, en css/resumen.css ===== */
 .rs-tarjeta { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; margin: 0 0 14px; padding: 14px 14px 14px 16px; border-radius: 18px; color: #1e2b10; background: #d9ec9f; text-decoration: none; box-shadow: 0 10px 24px rgba(70, 95, 20, .22); }

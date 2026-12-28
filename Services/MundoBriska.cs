@@ -130,6 +130,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(China.Llegada, "china/llegada.md", "diario", "De cómo llegamos a China sin billete", "Diario de Bripulgosa · China, día 1", "到", "Hemos llegado", "/Mundo/China", "china"),
         new(China.Despedida, "china/sello.md", "diario", "De cómo nos sellaron el pasaporte", "Diario de Bripulgosa · China, último día", "中国", "Sellado", "/Mundo", "china"),
         new(Japon.Llegada, "japon/llegada.md", "diario", "De cómo llegamos a Japón en la misma caja", "Diario de Bripulgosa · Japón, día 1", "着", "Hemos llegado", "/Mundo/Japon", "japon"),
+        new(Japon.Despedida, "japon/sello.md", "diario", "De cómo el maestro encontró el sello", "Diario de Bripulgosa · Japón, último día", "日本", "Sellado", "/Mundo", "japon"),
         // Los cuentos del maestro Shi (la prueba del oído): los cuenta él, los apunta Bripulgosa y Briska interrumpe
         Cuento(China, "nian", "El monstruo de la última noche", "Por qué el Año Nuevo es rojo y hace tanto ruido"),
         Cuento(China, "carrera", "La gran carrera", "Doce animales, un río y un perro que se entretuvo"),
