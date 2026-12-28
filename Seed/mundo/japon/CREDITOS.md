@@ -15,3 +15,25 @@ Origen, autor y licencia de cada fichero que no es nuestro. Solo dominio públic
 
 Descargadas el 2026-12-28, reducidas a 1280 px de lado mayor (y una miniatura `-mini` de 480 px de ancho) en WebP, sin más cambios; en la
 app se trocean como puzzle. La atribución se enseña al terminar cada puzzle.
+
+## La música de la escalera (`japon/musica.json`, sonido en `japon/musica/*.m4a`)
+
+| Fichero | Pieza | Origen | Autor de la obra | Intérprete | Licencia de la grabación |
+|---|---|---|---|---|---|
+| `kaze.m4a` | 風の歌, «Kaze no Uta» («La canción del viento»), shakuhachi y koto | <https://archive.org/details/KazeNoUta> | Sawai Tadao (1937–1997), 1970 | Robin Eve (shakuhachi) y Yuu Ishii (koto) | CC BY 3.0 |
+| `iwashimizu.m4a` | 岩清水, «Iwashimizu» (honkyoku de la escuela Tozan), shakuhachi | <https://archive.org/details/Iwashimizu> | Nakao Tozan (1876–1956), 1904 | Iburozan, 23-11-2010 | CC0 |
+| `koto.m4a` | «Koto Scale Improv», improvisación con reverberación añadida | <https://archive.org/details/KotoScaleImprov> | David Hollowell, 2008 | David Hollowell | CC BY 3.0 |
+
+Descargadas de Internet Archive el 2026-12-28 (los MP3 originales). Cambios: volumen igualado a −19 LUFS con una ganancia fija por
+pieza (−7,2, −3,8 y +2,2 dB, sin comprimir), un limitador que solo toca los picos por encima de −2,5 dB, fundido de entrada de 0,4 s y
+conversión a AAC (80 kbps). Enteras, salvo los seis segundos de silencio del final de la tercera. Solo se sirven dentro de la app, con
+sesión; autor, intérprete, origen y licencia se enseñan debajo de cada pieza.
+
+**La licencia cubre la grabación**, que es lo que publican los intérpretes. «Kaze no Uta» es una obra de 1970 y no consta permiso
+del compositor ni de sus herederos; Javier lo sabía y la eligió igualmente (2026-12-28). Lo mismo vale para «Iwashimizu»: la grabación es CC0,
+pero su compositor murió en 1956. La tercera lleva en su ficha las etiquetas «Steelpan; Koto; Improvised»: no consta con qué
+instrumento está tocada, y así se dice en la página.
+
+`musica/fondo.m4a` (la música de fondo de la portada de Japón) es «Kaze no Uta» (Robin Eve y Yuu Ishii, CC BY 3.0), entera, unos
+9 dB más baja que en la página de música (−28 LUFS): ganancia fija de −16,2 dB, fundido de entrada (3 s) y de salida (7 s) para el
+bucle y AAC a 64 kbps. Sin limitador ni ningún otro proceso. Su crédito completo está en «La música de la escalera», a un toque de la portada.

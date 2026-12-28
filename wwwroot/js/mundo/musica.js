@@ -3,6 +3,7 @@
   const $ = id => document.getElementById(id);
   const audio = $('ms-audio'), dale = $('ms-dale'), ahora = $('ms-ahora'), barra = $('ms-barra'), va = $('ms-va');
   const piezas = [...document.querySelectorAll('.ms-pieza')];
+  const lista = document.getElementById('ms-lista');   // la página de cada país dice su nombre y el del disco (data-pais, data-album)
   if (!audio || !piezas.length) return;
   let actual = -1;
   const mmss = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -22,7 +23,7 @@
     $('ms-sub').textContent = 'Pieza ' + (actual + 1) + ' de ' + piezas.length;
     va.style.width = '0'; $('ms-t').textContent = '0:00'; $('ms-d').textContent = '0:00';
     if ('mediaSession' in navigator) {
-      try { navigator.mediaSession.metadata = new MediaMetadata({ title: li.dataset.tit, artist: li.dataset.instr + ' · China', album: 'La música del patio' }); } catch { }
+      try { navigator.mediaSession.metadata = new MediaMetadata({ title: li.dataset.tit, artist: li.dataset.instr + ' · ' + (lista.dataset.pais || 'China'), album: lista.dataset.album || 'La música del patio' }); } catch { }
     }
     if (tocar) audio.play().catch(() => { });
     pinta();

@@ -118,6 +118,10 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
             new("cuentos", "話", "hanashi · cuento", "La prueba del oído", "Un niño que salió de un melocotón, una princesa de la luna y un pescador que llegó tarde.", "/Mundo/Japon/Cuentos", "Oído", "haiku") { Pronto = true },
             new("historia", "史", "shi · historia", "La prueba de la memoria", "Reinas, samuráis, un país cerrado con llave y unas estampas que dieron la vuelta al mundo.", "/Mundo/Japon/Historia", "Memoria", "samurai") { Pronto = true },
         ],
+        Extras =
+        [
+            new("musica", "音", "oto · sonido", "La música de la escalera", "Shakuhachi y koto: tres piezas para subir sin prisa.", "/Mundo/Japon/Musica"),
+        ],
     };
 
     /// <summary>Las paradas, en el orden del viaje. Las que tienen fecha no existen para nadie (salvo el administrador) hasta que llega: ver <see cref="Pais.Abierto"/>.</summary>

@@ -4,13 +4,20 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Love.Pages.Mundo;
 
-/// <summary>La música de un país (la página es «La música del patio», de China): piezas tradicionales con licencia libre (Seed/mundo/{país}/musica.json y musica/*.m4a; créditos en CREDITOS.md).</summary>
+/// <summary>La música de un país (la página es «La música del patio», de China; la de Japón, «La música de la escalera», hereda de este modelo): piezas tradicionales con licencia libre (Seed/mundo/{país}/musica.json y musica/*.m4a; créditos en CREDITOS.md).</summary>
 public class MusicaModel(IWebHostEnvironment env) : PageModel
 {
     public record Pieza(string Id, string Hanzi, string Titulo, string Instrumento, int Seg, string Nota, string Pulga, string Autor, string Interprete, string Licencia, string Fuente)
     {
         public string Dura => $"{Seg / 60}:{Seg % 60:00}";
-        public string LicenciaUrl => Licencia.EndsWith("4.0") ? "https://creativecommons.org/licenses/by-sa/4.0/deed.es" : "https://creativecommons.org/licenses/by-sa/3.0/deed.es";
+        public string LicenciaUrl => Licencia switch
+        {
+            "CC0" => "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+            "CC BY 3.0" => "https://creativecommons.org/licenses/by/3.0/deed.es",
+            _ => Licencia.EndsWith("4.0") ? "https://creativecommons.org/licenses/by-sa/4.0/deed.es" : "https://creativecommons.org/licenses/by-sa/3.0/deed.es",
+        };
+        /// <summary>Dónde está publicada la grabación, para el enlace del crédito.</summary>
+        public string Sitio => Fuente.Contains("archive.org") ? "Internet Archive" : "Wikimedia Commons";
     }
 
     /// <summary>El país de la página. Las de otros países heredan de este modelo y lo cambian.</summary>

@@ -81,6 +81,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-28 · Briska por el mundo: música de Japón. «Kaze no Uta» de fondo en la portada (apagada por defecto, −28 LUFS, bucle con fundido) y apartado «La música de la escalera» (音) con tres piezas: esa, «Iwashimizu» y la improvisación de koto. Créditos en `Seed/mundo/japon/CREDITOS.md`. Sin oír por nadie tras codificar: solo medido (LUFS, duración, picos).
 - 2026-12-28 · Briska por el mundo: despedida de Japón (el diario del sello, que el maestro llevaba en el sombrero) y tarjeta de las portadas, que anuncia Japón solo desde la apertura (Fable).
 - 2026-12-28 · Briska por el mundo: en «Croquetas al vapor» decían que «no se puede repetir». Causa: con una Briska nueva el cartel de fin de pantalla no cabía a 390 y los botones (Siguiente, Repetir esta, Salir) quedaban debajo, sin verse; justo al pasar la 5 (Kung Fu). Ahora los botones van en un pie fijo del cartel (`.cq-acciones`), también en «Cruza, Briska». La Briska nueva sale arriba, la pausa tiene «Empezar de nuevo» y la cabecera ya no ensancha la página a 320. Revisado por Sonnet.
 - 2026-12-28 · Briska por el mundo: las siete Briskas de Japón dibujadas con el taller (Karateka, Sumo, Maiko, Kabuki, Poeta, Samurái y Shogun); y nada de un país cerrado sale en las noticias de Récords aunque juegue el administrador (Fable).

@@ -1,0 +1,17 @@
+[
+  { "id": "kaze", "hanzi": "風の歌", "titulo": "La canción del viento", "instrumento": "Shakuhachi y koto", "seg": 635,
+    "nota": "La escribió en 1970 Sawai Tadao, que tocaba el koto como nadie y se empeñó en componerle música nueva a un instrumento muy antiguo. El koto es una cítara larga de trece cuerdas, cada una con su puente, que se mueve para afinarla. El shakuhachi es una flauta de bambú con cinco agujeros: aquí hace de viento, y el koto, de todo lo que el viento mueve. Es la que suena bajito en la portada.",
+    "pulga": "Diez minutos y medio de viento. Briska ha sacado la cabeza de la caja, por costumbre, y la ha tenido fuera toda la pieza. Dice que es el mejor viaje en coche que ha hecho sin coche.",
+    "autor": "Sawai Tadao (1937–1997), 1970", "interprete": "Robin Eve (shakuhachi) y Yuu Ishii (koto)", "licencia": "CC BY 3.0",
+    "fuente": "https://archive.org/details/KazeNoUta" },
+  { "id": "iwashimizu", "hanzi": "岩清水", "titulo": "Agua clara entre las rocas", "instrumento": "Shakuhachi", "seg": 363,
+    "nota": "Una flauta sola. La compuso Nakao Tozan en octubre de 1904, en un santuario cerca de Kioto que se llama igual que la pieza, y es la más conocida de la escuela de shakuhachi que él mismo fundó. Hay que oírla sin prisa: las notas largas son el agua quieta, y los silencios también cuentan.",
+    "pulga": "El maestro Baozi la ha escuchado con los ojos cerrados y sin comer nada. Le he tomado el pulso, por si acaso. Estaba bien: dice que así es como se escucha el agua.",
+    "autor": "Nakao Tozan (1876–1956), 1904", "interprete": "Iburozan (grabación de 2010)", "licencia": "CC0",
+    "fuente": "https://archive.org/details/Iwashimizu" },
+  { "id": "koto", "hanzi": "", "titulo": "Improvisación sobre la escala del koto", "instrumento": "Improvisación", "seg": 324,
+    "nota": "Esta no es antigua ni tiene partitura: es de 2008. David Hollowell se grabó improvisando sobre la escala del koto y luego le añadió eco. Mucho eco: lo cuenta él mismo. Con qué la tocó no lo sabemos seguro; en su ficha apuntó dos instrumentos, «koto» y «steelpan», y ninguna explicación.",
+    "pulga": "Briska ha ladrado una vez, bajito, para probar el eco. No ha vuelto. Lleva un rato esperándolo en el cuarto escalón.",
+    "autor": "David Hollowell, 2008", "interprete": "David Hollowell", "licencia": "CC BY 3.0",
+    "fuente": "https://archive.org/details/KotoScaleImprov" }
+]
