@@ -51,6 +51,7 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         new(CruzaJapon.Juego, "Cruza, Briska (Japón)", "🎏", "pts", "cruzar 40 filas de una sentada", "/Mundo/Japon/Cruza"),   // no se enseña hasta que abre Japón (Récords)
         new(Solitario.Juego1, "Solitario del café", "🃏", "seg", "ganar una partida", "/Juegos/Solitario"),
         new(Solitario.Juego3, "Solitario robando 3", "🥐", "seg", null, "/Juegos/Solitario"),
+        new(SerpienteIndia.Juego, "Serpiente golosa (India)", "🐍", "pts", "pasar 5 pantallas de una sentada", "/Mundo/India/Serpiente"),   // ídem, hasta que abre India
         new("ruta", "La Ruta de Briska", "🐾", "victorias", "ganar una partida", "/Juegos/Ruta"),
         new("puzzle16", "Puzzle de 16", "🧩", "seg", null, "/Juegos/Puzzle"),
         new("puzzle36", "Puzzle de 36", "🧩", "seg", "terminar un puzzle de 36", "/Juegos/Puzzle"),
@@ -166,7 +167,7 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
 
     /// <summary>¿Es de un país de «Briska por el mundo» que aún no ha abierto? (su juego o una de sus Briskas)</summary>
     public static bool DePaisCerrado(string juego) => MundoBriska.Paises.Any(p => !p.YaAbierto &&
-        ((p == MundoBriska.Japon && juego == CruzaJapon.Juego) || (juego.StartsWith("briska:") && p.Briskas.Any(b => b.Id == juego[7..]))));
+        ((p == MundoBriska.Japon && juego == CruzaJapon.Juego) || (p == MundoBriska.India && juego == SerpienteIndia.Juego) || (juego.StartsWith("briska:") && p.Briskas.Any(b => b.Id == juego[7..]))));
 
     public async Task Anunciar(int u, string juego, int valor)
     {
@@ -196,7 +197,7 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         var j = Buscar(juego);
         if (j != null) await puzzle.Ganar(u);   // cada partida terminada, una pieza del puzzle de la casa
         if (j == null || j.Formato is "puntos" || juego is "globos" or "arkanoid" or "comecocos") return (false, 0, null);
-        var max = juego switch { "secuencia" => 99, "bolas" => 60, "pingpongbot" => 10, "tablas" => 300, "ruta" => 9999, "cacas" => 9999, "croquetas" => 49999, "cruza" => 99999, "borron" => 99, "bumpy" => 999, _ => 24 * 3600 };
+        var max = juego switch { "secuencia" => 99, "bolas" => 60, "pingpongbot" => 10, "tablas" => 300, "ruta" => 9999, "cacas" => 9999, "croquetas" => 49999, "cruza" => 99999, "serpiente" => 999999, "borron" => 99, "bumpy" => 999, _ => 24 * 3600 };
         valor = Math.Clamp(valor, 0, max);
         var cuenta = j.Formato != "seg" || exito;   // en los de tiempo solo cuentan las ganadas
         exito = Exito(juego, valor, exito);

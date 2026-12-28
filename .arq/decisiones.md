@@ -1251,6 +1251,11 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   protagonista, **sin encantador**: está prohibido en India desde 1972 y es un tópico). Briskas: Yogui y Chai (juego), Holi (puzzles),
   Kathakali (murdokus), Bollywood (cuentos), Críquet (historia) y Maharaní (sello). Nada religioso en cuentos ni historia. Sellos en
   devanagari, en horizontal (son palabras: खेल, चित्र, खोज, कथा, याद, सैर, यात्रा). La caja de farolillos de Japón viaja llena a una boda en Jaipur.
+- **«Serpiente golosa» (juego de India)** (Arq, 2026-12-28; cifras de Fable). Mecánica de la serpiente que crece; nombre, dibujo y planos
+  propios. Tablero 15 × 20; cuota de laddus por pantalla (6, 7… hasta 12); 8 planos y vuelta a empezar más deprisa (sin final); tres
+  pieles. **Prueba: 5 pantallas de una sentada → Briska Yogui; 150 dulces entre todas → Briska del Chai.** Puntos: laddu 10, jalebi 30,
+  pantalla n 50 × n. Calibrado con bot: con un 10 % de giros tardíos pasa la prueba el 45 % de las partidas; si a los niños les
+  cuesta, bajar `velocidad` en el motor. Para el duelo, `window.Serpiente.ralentizar(seg)` no frena: asusta (la cobra corre), en verde.
 - **Solo se anuncia la siguiente parada** (Fable, 2026-12-28): con 25 paradas en `MundoBriska.Paises`, el mapa y el pasaporte enseñan las
   abiertas y, cerrada, solo la primera que falta (`MundoBriska.Visibles`); de las demás no se dice ni el nombre.
 - **Japón, segunda parada** (Javier, 2026-12-28). **Se abre el 31-12-2026 a las 16:00, hora de Madrid, en el servidor**

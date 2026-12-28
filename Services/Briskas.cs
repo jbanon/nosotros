@@ -93,8 +93,8 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
     /// <summary>Las de «Briska por el mundo · India» (Javier, 2026-12-28): cada una se gana con una prueba de la maestra Moti.</summary>
     public static readonly Briska[] India =
     [
-        new("yogui", "Briska Yogui", "Hace la postura del perro boca abajo mejor que nadie. Lleva toda la vida ensayándola.", Como: "Se gana superando la prueba de los reflejos de India, «Serpiente golosa»"),
-        new("chai", "Briska del Chai", "Sirve el té desde muy alto, como en los puestos de la calle. Acierta en el vaso una de cada tres.", Como: "Se gana reuniendo dulces en «Serpiente golosa» (India)"),
+        new("yogui", "Briska Yogui", "Hace la postura del perro boca abajo mejor que nadie. Lleva toda la vida ensayándola.", Como: "Se gana pasando 5 pantallas de una sentada en «Serpiente golosa» (India)"),
+        new("chai", "Briska del Chai", "Sirve el té desde muy alto, como en los puestos de la calle. Acierta en el vaso una de cada tres.", Como: "Se gana reuniendo 150 dulces en «Serpiente golosa» (India)"),
         new("holi", "Briska de Holi", "Salió a la fiesta de los colores de negro y volvió de todos los demás. Dice que el rosa le favorece.", Como: "Se gana montando los puzzles de la prueba de la paciencia de India"),
         new("kathakali", "Briska Kathakali", "Cara verde, falda enorme y dos horas de maquillaje para contar un cuento sin decir ni guau.", Como: "Se gana resolviendo los casos de la prueba del olfato de India"),
         new("bollywood", "Briska de Bollywood", "En su película hay seis canciones, tres bodas y un baile con cuarenta figurantes. Todos son ella.", Como: "Se gana escuchando los cuentos de la maestra Moti"),

@@ -632,6 +632,19 @@ html:has(.mu-india) body {
 .mu-parada-arte [lang="hi"].mu-hanzi { font-size: 1.5rem; margin: 40px 0 0; }
 .mu-parada.pronto .mu-cupula { opacity: .55; filter: grayscale(.6); }
 
+/* «Serpiente golosa» (India): la pantalla de juego en berenjena y azafrán, y la cruceta bajo el tablero (lo demás, de .cq y .cz) */
+.cq-pantalla.cq-pantalla.sg-pantalla { background: radial-gradient(120% 80% at 50% 0%, #7a3550, #4a2238 60%, #2a1420); color: #fbeed6; }
+.cq-pantalla.sg-pantalla .cq-marco canvas { box-shadow: 0 0 0 2px #e0a21a, 0 0 0 5px #17786c, 0 10px 30px rgba(0, 0, 0, .5); touch-action: none; }
+.cq-pantalla.sg-pantalla .cq-hud-num span, .cq-pantalla.sg-pantalla .cz-hud { color: #e9c9d2; }
+.cq-pantalla.sg-pantalla .cq-cartel { box-shadow: 0 0 0 2px #c4500f, 0 18px 40px rgba(0, 0, 0, .55); }
+.cq-pantalla.sg-pantalla .cq-sobre, .cq-pantalla.sg-pantalla .cq-otro { color: #a3410c; }
+.sg-marco { flex-direction: column; gap: 10px; touch-action: none; }
+.sg-cruceta { flex: none; display: grid; grid-template: repeat(2, 54px) / repeat(3, 68px); gap: 6px; }
+.sg-cruceta[hidden] { display: none; }
+.sg-cruceta button { border: 1.5px solid rgba(251, 238, 214, .45); border-radius: 14px; background: rgba(251, 238, 214, .1); color: #fbeed6; font-size: 1.25rem; line-height: 1; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.sg-cruceta button:active { background: rgba(224, 162, 26, .5); }
+.sg-cruceta [data-dir="arr"] { grid-area: 1 / 2; } .sg-cruceta [data-dir="izq"] { grid-area: 2 / 1; } .sg-cruceta [data-dir="aba"] { grid-area: 2 / 2; } .sg-cruceta [data-dir="der"] { grid-area: 2 / 3; }
+
 /* «Cruza, Briska» (Japón): ficha de la página y pantalla de juego en añil (lo demás lo hereda de .cq) */
 .cq .cq-cab > div { min-width: 0; } .cq .cq-ante { white-space: normal; }   /* a 320 la cabecera no ensancha la página */
 .cz-ficha { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 4px 0 24px; padding: 16px 14px 14px; background: var(--mu-tarjeta); border: 1px solid var(--mu-linea); border-radius: 16px; }

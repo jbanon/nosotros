@@ -130,13 +130,13 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// </summary>
     public static readonly Pais India = new("india", "India", "भारत", "hi", "/Mundo/India")
     {
-        Parada = "Tercera parada", Icono = "mu-cupula", Maestro = "La maestra Moti", Lon = 77.2, Lat = 28.6, Episodio = 3,
+        Parada = "Tercera parada", Icono = "mu-cupula", Maestro = "La maestra Moti", Lon = 75.8, Lat = 26.9, Episodio = 3,   // Jaipur
         Abre = new DateTime(2027, 1, 7, 16, 0, 0),
         Resumen = "La maestra Moti, una elefanta que se acuerda de todo; cinco pruebas, siete Briskas y una cobra muy golosa.",
         Emoji = "🐘", SalaTexto = "Siete disfraces más. El de yogui lo traía ensayado de casa.", BriskaSello = "maharani",
         Pruebas =
         [
-            new("arcade", "खेल", "khel · juego", "La prueba de los reflejos", "Serpiente golosa: una cobra con hambre, un bazar lleno de dulces y ningún freno.", "/Mundo/India/Serpiente", "Reflejos", "yogui") { Pronto = true },
+            new("arcade", "खेल", "khel · juego", "La prueba de los reflejos", "Serpiente golosa: una cobra con hambre, un bazar lleno de dulces y ningún freno.", "/Mundo/India/Serpiente", "Reflejos", "yogui"),
             new("puzzles", "चित्र", "chitra · imagen", "La prueba de la paciencia", "Un palacio de mármol, otro con casi mil ventanas y un pozo con más escaleras que agua.", "/Mundo/India/Puzzles", "Paciencia", "holi") { Pronto = true },
             new("murdokus", "खोज", "khoj · búsqueda", "La prueba del olfato", "Faltan dulces de la boda. Y hay migas en más de un bigote.", "/Mundo/India/Murdokus", "Olfato", "kathakali") { Pronto = true },
             new("cuentos", "कथा", "kathā · cuento", "La prueba del oído", "Cuentos de hace dos mil años, con animales que hablan y casi siempre tienen razón.", "/Mundo/India/Cuentos", "Oído", "bollywood") { Pronto = true },
