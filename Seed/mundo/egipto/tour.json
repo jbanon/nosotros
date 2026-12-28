@@ -1,0 +1,64 @@
+{
+  "laminas": [
+    {
+      "id": "alejandria", "titulo": "El castillo donde hubo un faro", "lugar": "Ciudadela de Qaitbay, Alejandría", "w": 1280, "h": 960,
+      "texto": "Empezamos abajo del todo, donde el Nilo se acaba y empieza el mar. Aquí, en una isla que se llamaba Faros, se levantó hace unos dos mil trescientos años una torre de más de cien metros con un fuego arriba para guiar a los barcos. Fue una de las siete maravillas del mundo antiguo, y de su isla viene la palabra «faro». Lo tumbaron los terremotos. En 1477 un sultán aprovechó el sitio, y parte de las piedras, para hacer este castillo.",
+      "pulga": "La gata ha subido a la muralla y se ha puesto a mirar el mar. Briska ha ladrado desde abajo que qué se ve. La gata ha dicho: «Agua». No ha dicho nada más en toda Alejandría.",
+      "autor": "Aymanrefaat09", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:A_front_view_of_Citadel_of_Qaitbay.jpg"
+    },
+    {
+      "id": "zoco", "titulo": "El callejón de las lámparas", "lugar": "Jan el-Jalili, El Cairo", "w": 1280, "h": 1112,
+      "texto": "El Cairo es la ciudad más grande de África: con sus alrededores pasa de veinte millones de personas. Y esto es su zoco viejo, Jan el-Jalili, que empezó en 1382 como posada de caravanas: un patio donde los mercaderes dormían arriba y guardaban los fardos y los camellos abajo. Hoy son callejones y callejones de puestos. Este es el de los faroles de latón, calados a mano agujero por agujero, para que la luz salga en forma de dibujo.",
+      "pulga": "Briska ha movido el rabo delante del puesto y han sonado once lámparas. La gata iba por la cornisa de arriba y no ha mirado. Ha dicho «el perro», en general, como quien da el parte del tiempo.",
+      "autor": "Mohammed Moussa", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Khan_el-Khalili_2019.jpg"
+    },
+    {
+      "id": "koshary", "titulo": "El plato que lleva de todo", "lugar": "Koshari, el plato de la calle", "w": 1280, "h": 887,
+      "texto": "Se llama koshari y es lo que se come aquí cuando hay hambre y prisa. Lleva arroz, lentejas, macarrones, garbanzos, salsa de tomate con ajo y vinagre y, por encima, cebolla frita muy crujiente. Todo junto y en el mismo plato. Nació en el siglo XIX, cuando en El Cairo se cruzaba gente de medio mundo y cada uno puso lo suyo: el arroz con lentejas vino de la India y la pasta, de Italia. No lleva carne, y se vende en cada esquina.",
+      "pulga": "Briska ha preguntado cuál de los seis platos era el suyo. Le han explicado que es uno solo. Dice que no pasa nada, que ella también se los iba a comer juntos.",
+      "autor": "Dina Said", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg"
+    },
+    {
+      "id": "esfinge", "titulo": "La que lleva más tiempo sentada", "lugar": "Gran Esfinge de Guiza", "w": 1280, "h": 851,
+      "texto": "Tiene cuerpo de león y cabeza de rey, mide 73 metros de largo y 20 de alto, y no está hecha de bloques: la tallaron entera en una roca que ya estaba aquí, hace unos cuatro mil quinientos años. Ha pasado casi toda su vida enterrada en arena hasta el cuello, y la han desenterrado varias veces. Le falta la nariz. Se cuenta que se la rompió un cañonazo de los soldados de Napoleón, pero no: hay dibujos de sesenta años antes en los que ya no la tiene.",
+      "pulga": "La gata se ha sentado igual, con las patas por delante, mirando al mismo sitio. Briska ha dicho que son clavadas. La gata ha contestado, sin volverse, que la otra es la copia.",
+      "autor": "Barcex", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Great_Sphinx_of_Giza_-_20080716a.jpg"
+    },
+    {
+      "id": "saqqara", "titulo": "La primera pirámide", "lugar": "Pirámide escalonada de Zoser, Saqqara", "w": 1280, "h": 853,
+      "texto": "Antes de las pirámides lisas hubo esta, la de los escalones, y es la más vieja de todas: tiene unos cuatro mil seiscientos cincuenta años. Hasta entonces las tumbas de los reyes eran un solo bloque bajo de ladrillo. Al arquitecto del rey Zoser, que se llamaba Imhotep, se le ocurrió hacerla de piedra y ponerle encima otra más pequeña, y otra, hasta seis. Salió una escalera de sesenta metros: el primer gran edificio de piedra que se conoce. Y sabemos cómo se llamaba quien lo pensó.",
+      "pulga": "Briska ha preguntado para qué quiere nadie una escalera tan grande si arriba no hay nada. El camello de la foto tampoco lo sabe. Lleva ahí sentado desde que llegamos.",
+      "autor": "Charles J. Sharp", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Saqqara_pyramid_ver_2.jpg"
+    },
+    {
+      "id": "ballenas", "titulo": "Ballenas en el desierto", "lugar": "Wadi al-Hitan, el valle de las Ballenas", "w": 1280, "h": 853,
+      "texto": "Esto es el esqueleto de una ballena, y está en mitad del desierto, a ciento cincuenta kilómetros de El Cairo. Hace unos cuarenta millones de años aquí había mar. En este valle han aparecido cientos de esqueletos de las primeras ballenas, y tienen algo que las de hoy no: dos patas traseras diminutas, con sus dedos, que ya no les servían para andar. Son la prueba de que las ballenas vienen de animales de tierra que se fueron metiendo en el agua.",
+      "pulga": "Briska ha olido el esqueleto de punta a punta, despacio, y ha dicho que es el hueso más grande que ha visto y que no se lo va a llevar. Lo ha dicho con mucho esfuerzo.",
+      "autor": "Christoph Rohner (Clr202)", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Dorudon_atrox_fossil_at_Wadi_El-Hitan,_Egypt,_March_2008.jpg"
+    },
+    {
+      "id": "karnak", "titulo": "Un bosque de piedra", "lugar": "Sala hipóstila de Karnak, Luxor", "w": 960, "h": 1280,
+      "texto": "Río arriba, en Luxor, está Karnak, que se fue ampliando rey tras rey durante casi dos mil años. Esta sala es de hace unos tres mil trescientos: 134 columnas en un espacio casi como un campo de fútbol. Las doce del pasillo central miden 21 metros y arriba se abren como una flor de papiro; las demás, como un capullo cerrado. Todo estaba pintado de colores, y en lo alto, donde no da el sol, aún queda pintura. Las columnas están escritas de arriba abajo.",
+      "pulga": "La gata ha pasado entre las columnas sin tocar ninguna. Briska ha querido saber cuántas eran y ha ido dando la vuelta a cada una. Va por la diecinueve. Ha empezado tres veces.",
+      "autor": "Hosam Zidan", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Columns_hall_in_Karnak.jpg"
+    },
+    {
+      "id": "falucas", "titulo": "El río que va al revés", "lugar": "El Nilo en Luxor", "w": 1280, "h": 815,
+      "texto": "El Nilo mide unos 6.650 kilómetros y corre de sur a norte, al revés de como uno se lo imagina mirando el mapa. Como el viento sopla casi siempre hacia el sur, para subir se iza la vela y para bajar basta dejarse llevar. Casi todos los egipcios viven pegados a él, en una franja verde que es apenas la vigésima parte del país: el resto es desierto. Cada verano el río se desbordaba y dejaba barro nuevo en los campos, hasta que en 1970 se terminó la gran presa de Asuán.",
+      "pulga": "Briska dice que en la faluca se viaja mejor que en la caja porque se ve. Yo iba en la oreja y veía pelo. La gata ha venido por la orilla, andando, y ha llegado antes.",
+      "autor": "Marc Ryckaert", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Luxor_Nile_R16.jpg"
+    },
+    {
+      "id": "campo", "titulo": "La raya verde", "lugar": "Campo de caña cerca de Asuán", "w": 1280, "h": 854,
+      "texto": "Hace dos mil quinientos años un viajero griego, Heródoto, escribió que Egipto es un regalo del Nilo, y sigue siéndolo: aquí solo crece lo que el río riega. En el sur se planta caña de azúcar, y esos raíles estrechos son los del trenecito que la lleva a la fábrica. El burro es de la casa en el sentido más exacto: se domesticó en esta parte de África, hace más de cinco mil años, a partir del asno salvaje. Lleva cargando desde antes de las pirámides.",
+      "pulga": "Briska ha saludado al burro. El burro ha seguido andando. Briska dice que es otro que no mira, y que en este país va a tener que acostumbrarse.",
+      "autor": "Mohamed Hozyen (retoque de Aristeas)", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:A_man_and_his_donkey_on_the_way_back_from_the_field_in_Aswan,_Egypt_(edited).jpg"
+    },
+    {
+      "id": "nubia", "titulo": "Las casas pintadas", "lugar": "Casa nubia, en el sur de Egipto", "w": 1280, "h": 914,
+      "texto": "Al sur del todo, en Asuán, empieza Nubia, que sigue Nilo arriba hasta Sudán. Los nubios tienen sus propias lenguas, su música y esta costumbre: pintar las casas de colores, con dibujos en la fachada. En los años sesenta, la gran presa formó detrás un lago de quinientos kilómetros que cubrió sus pueblos, y más de cien mil personas tuvieron que mudarse río abajo o río arriba. Se llevaron los colores a las casas nuevas. Aquí se acaba el paseo: más allá está el lago.",
+      "pulga": "La gata se ha tumbado en el muro azul, que es el que más calienta. Briska se ha tumbado debajo. Es lo más cerca que han estado en todo el viaje. No lo he dicho en voz alta.",
+      "autor": "Summering2018", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Nubian_houses.jpg"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "puzzles": [
+    {
+      "id": "giza", "titulo": "Tres montones muy bien hechos", "lugar": "Pirámides de Guiza", "w": 1280, "h": 851,
+      "dato": "Son tres, de tres reyes: Keops, su hijo Kefrén y su nieto Micerino. La más grande es la de Keops, la del fondo, a la derecha: medía 146 metros y tiene unos dos millones trescientos mil bloques. Durante casi cuatro mil años fue el edificio más alto del mundo. La del centro parece mayor porque está en un suelo más alto, y en la punta conserva la piedra lisa y blanca que las cubría enteras. Las tres pequeñas de delante son de reinas. Tienen unos cuatro mil quinientos años.",
+      "pulga": "Briska sigue diciendo que son montones. La gata, que iba por lo alto de un muro, ha dicho que sí, que montones, y que a ver quién es el perro que hace uno igual. Briska ha empezado uno.",
+      "autor": "Ricardo Liberato", "licencia": "CC BY-SA 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg"
+    },
+    {
+      "id": "abusimbel", "titulo": "El templo que se mudó", "lugar": "Abu Simbel, junto al lago Nasser", "w": 1280, "h": 853,
+      "dato": "Cuatro veces el mismo rey, Ramsés II, sentado y de veinte metros, tallado en la montaña hace unos tres mil doscientos cincuenta años. A uno se le cayó la cabeza en un terremoto antiguo y sigue ahí, a sus pies. En los años sesenta el lago de la presa iba a cubrirlo todo, y gente de cincuenta países lo salvó: lo cortaron en más de mil bloques, lo subieron sesenta y cinco metros y lo volvieron a montar. Egipto dio las gracias con regalos: a España le tocó el templo de Debod, que está en Madrid.",
+      "pulga": "Briska ha preguntado si a ella también la van a cortar en bloques para mudarla. Le he dicho que no, que ella viaja en caja. Se ha quedado más tranquila de lo que debería.",
+      "autor": "Yasser.mahmoud", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Abu_Simbel_Temple_2022.jpg"
+    },
+    {
+      "id": "nebamun", "titulo": "Un gato de caza", "lugar": "Pintura de la tumba de Nebamun, hacia 1350 a. C.", "w": 1280, "h": 1193,
+      "dato": "Nebamun era un escriba que llevaba las cuentas del grano. Aquí está de caza en el pantano, de pie en una barca de papiro, con su mujer detrás y su hija agarrada a su pierna. Fíjate en el gato, entre los papiros: ha cogido tres pájaros a la vez, dos con las patas y uno con la boca. El pintor le puso en el ojo una lámina de oro de verdad. La pintura tiene más de tres mil trescientos años y está en el Museo Británico de Londres.",
+      "pulga": "La gata no ha mirado la pintura. Ha dicho que es su abuela y que le quedaba mejor el otro perfil. Briska ha preguntado si en el cuadro hay algún perro. Hay patos.",
+      "autor": "Pintor egipcio anónimo, hacia 1350 a. C.", "licencia": "Dominio público", "fuente": "https://commons.wikimedia.org/wiki/File:TombofNebamun-2.jpg"
+    }
+  ]
+}

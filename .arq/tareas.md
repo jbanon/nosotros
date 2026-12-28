@@ -82,6 +82,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-28 · Egipto: paseo de 10 láminas (de Alejandría a Nubia, río arriba) y 3 puzzles (Guiza, Abu Simbel, la caza de Nebamun), con créditos en `Seed/mundo/egipto/CREDITOS.md` (Atlas).
 - 2026-12-28 · Arabia: dos murdokus de la colección «arabia» («¿Quién ha frotado la lámpara?», fácil, y «El dátil que falta», difícil), con solución única comprobada (`comprobar.py`) (Atlas).
 - 2026-12-28 · Arabia: dos cuentos (Simbad el Marino, El pescador y el genio) y dos capítulos de historia (la Casa de la Sabiduría, los nombres de las estrellas) de la maestra Yamila, con tres imágenes de dominio público y sus líneas en `MundoBriska.Lecturas`; las páginas de los dos apartados las hace Fable (siguen en «Pronto») (Atlas).
 - 2026-12-28 · Briska por el mundo: **despedida de Egipto** (`Seed/mundo/egipto/sello.md`, «De cómo nos selló una gata sin mirar», registrada): Nefer empuja el sello desde la balda y cae en su recuadro, Briska dice bien la palabra de irse, la caja sale llena de algodón hacia un sitio de mucho frío con una etiqueta de letras «casi nuestras», y la maestra mira una vez. Sin leer en pantalla (pide el sello).
