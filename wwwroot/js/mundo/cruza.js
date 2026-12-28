@@ -155,7 +155,11 @@
   }
 
   // ---------- carteles ----------
-  function muestra(html) { cartel.innerHTML = html; cartel.hidden = false; }
+  // Los botones, en un pie fijo del cartel (como en «Croquetas al vapor»): con Briskas nuevas no cabe todo y no pueden quedarse debajo.
+  function muestra(html) {
+    cartel.innerHTML = html; cartel.hidden = false;
+    const bs = [...cartel.children].filter(x => x.tagName === 'BUTTON'); if (bs.length) { const d = document.createElement('div'); d.className = 'cq-acciones'; cartel.append(d); d.append(...bs); } cartel.scrollTop = 0;
+  }
   function nueva(semilla) {
     st = M.crear({ semilla: semilla ?? ((Math.random() * 0x7fffffff) | 0) });
     cam = -PIE + 1; acum = 0; pide = null; avisado = {}; hitoPrueba = false; salpica = []; rotulos = []; hudAntes = ''; paso = 0; pintaHud();

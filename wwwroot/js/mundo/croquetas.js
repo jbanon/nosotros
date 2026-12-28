@@ -172,7 +172,12 @@
   }
 
   // ---------- carteles ----------
-  function muestra(html) { cartel.innerHTML = html; cartel.hidden = false; cartel.querySelector('button')?.focus({ preventScroll: true }); }
+  // Los botones van en un pie que no se va con el desplazamiento: con una Briska nueva el cartel no cabe y se quedaban debajo, sin verse.
+  function muestra(html) {
+    cartel.innerHTML = html; cartel.hidden = false;
+    const bs = [...cartel.children].filter(x => x.tagName === 'BUTTON'); if (bs.length) { const d = document.createElement('div'); d.className = 'cq-acciones'; cartel.append(d); d.append(...bs); } cartel.scrollTop = 0;
+    cartel.querySelector('button')?.focus({ preventScroll: true });
+  }
   const estrellas = (n, anim) => `<p class="cq-estrellas ${anim ? 'anim' : ''}" aria-label="${n} de 3 estrellas">${[1, 2, 3].map(i => `<span class="${i <= n ? 'si' : ''}">★</span>`).join('')}</p>`;
 
   function abre(n) {

@@ -298,6 +298,9 @@ body.cq-jugando { overflow: hidden; }
 .cq-cartel { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(88%, 330px); max-height: 96%; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 18px 16px; text-align: center;
   background: #fbf6e9; color: #1c1a17; border-radius: 16px; box-shadow: 0 0 0 2px #c9a227, 0 18px 40px rgba(0, 0, 0, .55); animation: cq-sale .25s ease-out; touch-action: pan-y; }
 .cq-cartel[hidden] { display: none; }
+/* El pie con los botones no se desplaza: si el cartel no cabe (Briska nueva), se mueve lo de arriba y los botones siguen a la vista */
+.cq-acciones { flex: none; position: sticky; bottom: -16px; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; width: calc(100% + 36px); margin: 0 -18px -16px; padding: 8px 18px 12px; background: #fbf6e9; box-shadow: 0 -10px 12px -10px rgba(60, 40, 10, .28); }
+.cq-cartel > * { flex: none; }
 @keyframes cq-sale { from { opacity: 0; transform: translate(-50%, -46%) scale(.94); } }
 .cq-cartel h2 { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.75rem; font-weight: 600; line-height: 1.05; }
 .cq-cartel p { margin: 0; }
