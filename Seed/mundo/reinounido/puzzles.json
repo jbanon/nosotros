@@ -1,0 +1,22 @@
+{
+  "puzzles": [
+    {
+      "id": "puente", "titulo": "El puente que se abre", "lugar": "Puente de la Torre, Londres", "w": 1280, "h": 640,
+      "dato": "Mucha gente lo llama «el puente de Londres», y no es ese: ese es el de al lado, que es feo. Este es el Puente de la Torre, de 1894. La calzada se parte en dos y se levanta para dejar pasar a los barcos altos, y los barcos tienen preferencia: si uno avisa con un día de antelación, el puente se abre para él, gratis, y los coches esperan. Se abre unas ochocientas veces al año. En 1952 empezó a levantarse con un autobús encima. El conductor aceleró y saltó el hueco. Le dieron un día libre y diez libras.",
+      "pulga": "Briska pregunta si los perros del autobús también saltaron. No consta que hubiera perros. La maestra ha dicho que, de haberlos, habrían saltado en fila y sin despeinarse. Luego ha pedido perdón al puente por llamar feo al de al lado.",
+      "autor": "Colin (Wikimedia Commons)", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_from_Shad_Thames.jpg"
+    },
+    {
+      "id": "stonehenge", "titulo": "El reloj de piedra", "lugar": "Stonehenge, llanura de Salisbury", "w": 1280, "h": 960,
+      "dato": "Tiene más de cuatro mil quinientos años, y quienes lo levantaron no conocían la rueda ni el hierro. Las piedras grandes pesan veinticinco toneladas, como cuatro elefantes, y las trajeron arrastrando desde veinticinco kilómetros. Las pequeñas, de dos a cuatro toneladas, vienen de Gales: doscientos cuarenta kilómetros. Están encajadas como un mueble, con espigas y huecos tallados en la piedra. Y están puestas mirando al sol: el día más largo del año sale justo por el eje del círculo, y el día más corto se pone por el lado contrario. Es un calendario que no se puede perder.",
+      "pulga": "La maestra dice que es el único reloj de este país que no marca las cinco, y que por eso no acaba de fiarse. Briska ha contado las piedras de pie. Luego las tumbadas. Luego ha preguntado quién las tiró. Me ha mirado a mí.",
+      "autor": "garethwiscombe", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg"
+    },
+    {
+      "id": "eilean", "titulo": "El castillo de las tres aguas", "lugar": "Castillo de Eilean Donan, Escocia", "w": 1280, "h": 753,
+      "dato": "«Eilean» quiere decir «isla» en gaélico, la lengua antigua de Escocia. Y eso es: un islote en el sitio exacto donde se juntan tres brazos de mar. El primer castillo se levantó aquí hace ochocientos años. En 1719 tres barcos de guerra lo bombardearon y luego lo volaron con su propia pólvora. Estuvo en ruinas dos siglos. En 1911 un militar escocés compró la isla, y entre 1912 y 1932 lo reconstruyeron piedra a piedra: veinte años. El puente es de entonces: antes solo se llegaba en barca.",
+      "pulga": "Veinte años para arreglar un castillo. La maestra dice que eso es paciencia y que tomemos nota. Briska ha tomado nota del puente: lo ha cruzado tres veces, de ida y vuelta. Dice que es por si acaso se lo llevan.",
+      "autor": "David Iliff (Diliff)", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Eilean_Donan_Castle,_Scotland_-_Jan_2011.jpg"
+    }
+  ]
+}
