@@ -7,9 +7,8 @@
     (double X, double Y) En(double lon, double lat) => ((lon + 180) / 360 * 1000, (84 - lat) / 144 * 400);
     string N(double v) => v.ToString("0.#", ci);
     var cn = Love.Services.MundoBriska.China; var cnSellada = Model.Sellado(cn);
-    var casa = En(-3.7, 40.4); var china = En(cn.Lon, cn.Lat);
+    var casa = En(-3.7, 40.4);
     var visibles = Love.Services.MundoBriska.Visibles(User).ToList();   // las abiertas y, cerrada, solo la siguiente
-    var otros = visibles.Skip(1).ToList();
 }
 @section Head {
     <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
@@ -32,37 +31,44 @@
         </span>
     </a>
 
+    @{
+        // El mundo entero, más ancho que la pantalla: se desliza de lado y se abre centrado en la parada actual. Rótulo solo
+        // en casa, en la actual y en la siguiente; las demás lo enseñan al tocarlas (js/mundo/mapa.js).
+        var actual = visibles.LastOrDefault(p => p.Abierto(User)) ?? cn;
+        var centro = En(actual.Lon, actual.Lat);
+    }
     <figure class="mu-mapa">
-        <svg viewBox="392 14 536 248" role="img" aria-label="Mapa: de casa, en España, a China">
+        <div class="mu-mapa-rollo" id="mu-mapa" data-x="@N(centro.X / 1000)" tabindex="0" role="group" aria-label="Mapa del viaje: se desliza de lado">
+        <svg viewBox="0 14 1000 372" role="img" aria-label="Mapa del mundo con la ruta de Briska, desde casa, en España">
             <use href="/img/mundo/tierra.svg#t" x="0" y="0" width="1000" height="400" class="mu-tierra" />
-            <path class="mu-ruta" d="M@(N(casa.X)) @(N(casa.Y))Q@(N((casa.X + china.X) / 2)) @(N(casa.Y - 96)) @(N(china.X)) @(N(china.Y))" />
             <g transform="translate(@N(casa.X) @N(casa.Y))">
-                <circle r="5.5" class="mu-punto-casa" />
-                <text class="mu-rot" x="0" y="25" text-anchor="middle">Casa</text>
+                <circle r="4.5" class="mu-punto-casa" />
+                <text class="mu-rot" x="-9" y="5" text-anchor="end">Casa</text>
             </g>
-            <g transform="translate(@N(china.X) @N(china.Y))">
-                <circle r="14" class="mu-latido" />
-                <circle r="7" class="mu-punto-china" />
-                <text class="mu-rot fuerte" x="0" y="36" text-anchor="middle">China</text>
-            </g>
-            @{ var desde = china; }
-            @foreach (var p in otros)
+            @{ var desde = casa; var primero = true; }
+            @foreach (var p in visibles)
             {
-                var aqui = En(p.Lon, p.Lat); var abierto = p.Abierto(User);
-                <path class="mu-ruta @(abierto ? "" : "pendiente")" d="M@(N(desde.X)) @(N(desde.Y))Q@(N((desde.X + aqui.X) / 2)) @(N(Math.Min(desde.Y, aqui.Y) - 26)) @(N(aqui.X)) @(N(aqui.Y))" />
-                <g transform="translate(@N(aqui.X) @N(aqui.Y))">
-                    @if (abierto) { <circle r="14" class="mu-latido" /> }
-                    <circle r="@(abierto ? 7 : 5)" class="@(abierto ? "mu-punto-china" : "mu-punto-pronto")" />
-                    <text class="mu-rot @(abierto ? "fuerte" : "")" x="@(p.RotuloIzquierda ? -12 : p.RotuloDerecha ? 12 : 0)" y="@(p.RotuloIzquierda || p.RotuloDerecha ? 6 : p.RotuloAbajo ? 36 : -13)" text-anchor="@(p.RotuloIzquierda ? "end" : p.RotuloDerecha ? "start" : "middle")">@(p.RotuloMapa ?? p.Nombre)</text>
-                </g>
-                desde = aqui;
+                var aqui = En(p.Lon, p.Lat); var abierto = p.Abierto(User); var esActual = p == actual;
+                <path class="mu-ruta @(abierto ? "" : "pendiente")" d="M@(N(desde.X)) @(N(desde.Y))Q@(N((desde.X + aqui.X) / 2)) @(N(Math.Min(desde.Y, aqui.Y) - (primero ? 96 : 26))) @(N(aqui.X)) @(N(aqui.Y))" />
+                desde = aqui; primero = false;
             }
-            <g class="mu-rosa" transform="translate(432 222)">
+            @foreach (var p in visibles)
+            {
+                var aqui = En(p.Lon, p.Lat); var abierto = p.Abierto(User); var esActual = p == actual;
+                <g class="mu-pt @(esActual ? "actual" : abierto ? "" : "sig")" transform="translate(@N(aqui.X) @N(aqui.Y))">
+                    @if (esActual) { <circle r="14" class="mu-latido" /> }
+                    <circle r="@(esActual ? 7 : abierto ? 4 : 4.5)" class="@(abierto ? "mu-punto-china" : "mu-punto-pronto")" />
+                    <circle r="13" class="mu-pt-toca" />
+                    <text class="mu-rot @(esActual ? "fuerte" : "")" x="@(p.RotuloIzquierda ? -12 : p.RotuloDerecha ? 12 : 0)" y="@(p.RotuloIzquierda || p.RotuloDerecha ? 6 : p.RotuloAbajo ? (esActual ? 32 : 24) : -13)" text-anchor="@(p.RotuloIzquierda ? "end" : p.RotuloDerecha ? "start" : "middle")">@(p.RotuloMapa ?? p.Nombre)</text>
+                </g>
+            }
+            <g class="mu-rosa" transform="translate(40 336)">
                 <circle r="17" /><path d="M0-22L4.5 0 0 22-4.5 0z" /><path d="M-22 0L0-4.5 22 0 0 4.5z" class="h" />
                 <text y="-26" text-anchor="middle">N</text>
             </g>
         </svg>
-        <figcaption>9.200 kilómetros en línea recta. Briska los hizo dormida.</figcaption>
+        </div>
+        <figcaption>9.200 kilómetros en línea recta hasta China. Briska los hizo dormida. <span>Desliza el mapa y toca un punto para ver su nombre.</span></figcaption>
     </figure>
 
     @foreach (var p in visibles)
@@ -119,3 +125,7 @@
         <p class="mu-pas-nota">@(cnSellada ? "Primer sello. La Hermandad está deliberando el siguiente destino: se ha oído la palabra «empanadilla» y a alguien roncar." : "Cada país, un sello. Y no hace falta acabar uno para empezar el siguiente: Briska tampoco acaba un hueso antes de empezar otro.")</p>
     </section>
 </div>
+
+@section Scripts {
+    <script src="/js/mundo/mapa.js" asp-append-version="true"></script>
+}

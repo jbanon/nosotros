@@ -152,6 +152,13 @@ body {
 .mu-cab { margin-bottom: 20px; }
 .mu-carta { margin-top: 6px; }
 .mu-mapa { margin: 0 0 18px; }
+.mu-mapa-rollo { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; border-radius: 14px; border: 1px solid var(--mu-linea); scrollbar-width: none; }
+.mu-mapa-rollo::-webkit-scrollbar { display: none; }
+.mu-mapa-rollo:focus-visible { outline: 2px solid var(--mu-rojo); outline-offset: 2px; }
+.mu-mapa .mu-mapa-rollo svg { width: 860px; max-width: none; border-radius: 0; border: 0; }
+.mu-pt text { display: none; } .mu-pt.actual text, .mu-pt.sig text, .mu-pt.ve text { display: block; }
+.mu-pt-toca { fill: transparent; cursor: pointer; }
+.mu-mapa figcaption span { display: block; font-style: normal; font-family: inherit; font-size: .86rem; opacity: .85; }
 .mu-mapa svg { display: block; width: 100%; height: auto; border-radius: 14px; background: var(--mu-mar); border: 1px solid var(--mu-linea); box-shadow: inset 0 0 34px rgba(120, 84, 30, .18); }
 .mu-tierra { fill: var(--mu-tierra); stroke: var(--mu-tierra-linea); stroke-width: .8; stroke-linejoin: round; }
 .mu-ruta { fill: none; stroke: var(--mu-rojo); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: .1 7.5; }
@@ -159,8 +166,8 @@ body {
 .mu-punto-china { fill: var(--mu-rojo); stroke: var(--mu-sobre-rojo); stroke-width: 2.2; }
 .mu-latido { fill: var(--mu-rojo); opacity: .25; transform-box: fill-box; transform-origin: center; animation: mu-late 2.4s ease-out infinite; }
 @keyframes mu-late { from { transform: scale(.5); opacity: .45; } to { transform: scale(1.5); opacity: 0; } }
-.mu-rot { font: 700 19px 'Cormorant Garamond', Georgia, serif; fill: var(--mu-tinta); paint-order: stroke; stroke: var(--mu-mar); stroke-width: 3.5px; stroke-linejoin: round; }
-.mu-rot.fuerte { font-size: 25px; fill: var(--mu-rojo-osc); }
+.mu-rot { font: 700 17px 'Cormorant Garamond', Georgia, serif; fill: var(--mu-tinta); paint-order: stroke; stroke: var(--mu-mar); stroke-width: 3.5px; stroke-linejoin: round; }
+.mu-rot.fuerte { font-size: 22px; fill: var(--mu-rojo-osc); }
 .mu-rosa circle { fill: none; stroke: var(--mu-tierra-linea); stroke-width: 1; }
 .mu-rosa path { fill: var(--mu-rojo-osc); } .mu-rosa path.h { fill: var(--mu-tierra-linea); }
 .mu-rosa text { font: 700 14px 'Cormorant Garamond', Georgia, serif; fill: var(--mu-suave); }
