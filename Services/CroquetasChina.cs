@@ -84,7 +84,7 @@ public class CroquetasChina(IWebHostEnvironment env, ConfigService cfg, MundoBri
             nuevas.Add(new(b.Nombre, b.Frase, briskas.Imagen(b)));
             await marcas.Anunciar(u, "briska:" + id, 0);
         }
-        if (superada) { await mundo.Marcar(u, MundoBriska.ChinaArcade); await Dar("kungfu"); }
+        if (superada) { await mundo.Marcar(u, MundoBriska.China.Marca("arcade")); await Dar("kungfu"); }
         if (estrellas >= EstrellasDragon) await Dar("dragon");
         var (_, _, dado) = await marcas.Apuntar(u, Juego, total, golpes == 0);
         return new(e, mejora, total, estrellas, superada, nuevas, dado);

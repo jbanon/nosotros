@@ -41,7 +41,7 @@ public class ResumenPantallas(Love.Data.AppDb db, Briskas briskas, Marrones marr
         var foto = await resumen.Ver();
         var d = foto.Gente.GetValueOrDefault(yo.Id) ?? new();
         var pedorra = await resumen.VerPedorra();
-        var mias = Briskas.Todas.Concat(Briskas.Especiales).Concat(Briskas.China).Where(b => d.Briskas.Contains(b.Id) && Briskas.Visible(b, pedorra)).ToList();
+        var mias = Briskas.Todas.Concat(Briskas.Especiales).Concat(Briskas.DelMundo).Where(b => d.Briskas.Contains(b.Id) && Briskas.Visible(b, pedorra)).ToList();
 
         var l = new List<Pantalla>();
         void Si(bool hay, Func<Pantalla> p) { if (hay) l.Add(p()); }
@@ -146,7 +146,7 @@ public class ResumenPantallas(Love.Data.AppDb db, Briskas briskas, Marrones marr
         });
         l.Add(new("podio", "cava", "Un podio como es debido", $"{Mayuscula(EnLetra(gente.Count))} primeros puestos", "Se ha medido con un metro de costura. Todos a la misma altura.") { Lineas = Premios(gente, foto) });
 
-        return new(yo.Nombre, slug, marrones.UrlCara(slug), l, Uvas - l.Count, foto.Fecha != null, (await mundo.Hecho(yo.Id)).Contains(MundoBriska.ChinaLlegada));
+        return new(yo.Nombre, slug, marrones.UrlCara(slug), l, Uvas - l.Count, foto.Fecha != null, (await mundo.Hecho(yo.Id)).Contains(MundoBriska.China.Llegada));
     }
 
     string? Cara(Rol r) => Marrones.SlugDe(r) is { } s && marrones.UrlCara(s) is { Length: > 0 } u ? u : null;

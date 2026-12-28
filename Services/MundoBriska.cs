@@ -11,67 +11,122 @@ namespace Love.Services;
 /// </summary>
 public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
 {
-    /// <summary>Un apartado de un país. <paramref name="Sello"/> es el carácter de su sello; sin <paramref name="Url"/>, aún no está abierto.</summary>
-    public record Apartado(string Id, string Sello, string Lectura, string Titulo, string Texto, string? Url = null, string? Prueba = null);
+    /// <summary>
+    /// Un apartado de un país. <paramref name="Sello"/> es el carácter de su sello; sin <paramref name="Url"/>, aún no está abierto.
+    /// Con <paramref name="Prueba"/> es una de las pruebas del maestro y <paramref name="Premio"/> es la Briska que da superarla.
+    /// </summary>
+    public record Apartado(string Id, string Sello, string Lectura, string Titulo, string Texto, string? Url = null, string? Prueba = null, string? Premio = null);
 
-    /// <summary>Algo que se lee: la carta de la Hermandad o un capítulo del diario de Bripulgosa.</summary>
-    public record Lectura(string Id, string Fichero, string Tipo, string Titulo, string Sobre, string Sello, string Boton, string Volver);
+    /// <summary>Algo que se lee: la carta de la Hermandad, un capítulo del diario de Bripulgosa o un cuento o capítulo de historia de un país (<paramref name="Pais"/>).</summary>
+    public record Lectura(string Id, string Fichero, string Tipo, string Titulo, string Sobre, string Sello, string Boton, string Volver, string? Pais = null);
 
-    public const string Visto = "visto", Carta = "carta", ChinaLlegada = "china-llegada";
-    /// <summary>Prueba superada: «china-» + el id del apartado.</summary>
-    public const string ChinaArcade = "china-arcade";
+    /// <summary>
+    /// Una parada del viaje. Todo lo que cambia de un país a otro y no es texto de una página está aquí: sus pruebas, sus Briskas,
+    /// sus marcas («{id}-llegada», «{id}-{apartado}», «{id}-sello») y su carpeta (Seed/mundo/{id}).
+    /// </summary>
+    public record Pais(string Id, string Nombre, string Sello, string Lengua, string Url)
+    {
+        /// <summary>«Primera parada», «Segunda parada»…</summary>
+        public required string Parada { get; init; }
+        /// <summary>Lo que dice su tarjeta en el mapa.</summary>
+        public required string Resumen { get; init; }
+        /// <summary>El símbolo de _Simbolos que adorna su tarjeta.</summary>
+        public required string Icono { get; init; }
+        public required string Maestro { get; init; }
+        /// <summary>Dónde cae en el mapa.</summary>
+        public required double Lon { get; init; }
+        public required double Lat { get; init; }
+        /// <summary>Su sala en el Salón de la Fama.</summary>
+        public required string Emoji { get; init; }
+        public required string SalaTexto { get; init; }
+        /// <summary>La Briska que llega con el sello.</summary>
+        public required string BriskaSello { get; init; }
+        /// <summary>El número de su corto (Seed/mundo/{id}/episodio{n}.mp4).</summary>
+        public required int Episodio { get; init; }
+        public required Apartado[] Pruebas { get; init; }
+        public Apartado[] Extras { get; init; } = [];
+
+        public string Llegada => Id + "-llegada";
+        /// <summary>Todas las pruebas superadas: sello en el pasaporte. La despedida solo se lee con el sello.</summary>
+        public string MarcaSello => Id + "-sello";
+        public string Despedida => Id + "-despedida";
+        /// <summary>Prueba superada: «{país}-» + el id del apartado.</summary>
+        public string Marca(string apartado) => $"{Id}-{apartado}";
+        public Apartado Prueba(string apartado) => Pruebas.First(a => a.Id == apartado);
+        public bool Superado(HashSet<string> hecho) => Pruebas.Where(a => a.Prueba != null).All(a => hecho.Contains(Marca(a.Id)));
+        public Briskas.Briska[] Briskas => Love.Services.Briskas.Mundo[Id];
+        public Briskas.Briska Briska(string id) => Briskas.First(b => b.Id == id);
+        /// <summary>
+        /// La clave de Config de lo que lleva alguien en un juego de este país. Las de China son de antes de que hubiera más paradas
+        /// y no llevan el país («mundo-puzzles:{u}»); las demás, sí («mundo-puzzles-japon:{u}»).
+        /// </summary>
+        public string Clave(string juego, int usuario) => Id == "china" ? $"mundo-{juego}:{usuario}" : $"mundo-{juego}-{Id}:{usuario}";
+        public string Carpeta(IWebHostEnvironment env) => Path.Combine(env.ContentRootPath, "Seed", "mundo", Id);
+    }
+
+    public const string Visto = "visto", Carta = "carta";
+
+    /// <summary>China: las cinco pruebas del maestro Shi y lo demás que lleva.</summary>
+    public static readonly Pais China = new("china", "China", "中国", "zh", "/Mundo/China")
+    {
+        Parada = "Primera parada", Icono = "mu-farol", Maestro = "El maestro Shi", Lon = 116.4, Lat = 39.9, Episodio = 1,
+        Resumen = "El maestro Shi, cinco pruebas, siete Briskas y una discusión sobre quién inventó la croqueta.",
+        Emoji = "🏮", SalaTexto = "Siete disfraces que Briska jura que le quedan «naturales».", BriskaSello = "emperatriz",
+        Pruebas =
+        [
+            new("arcade", "玩", "wán · jugar", "La prueba de los reflejos", "Croquetas al vapor: un palillo, diez pantallas y demasiadas cosas botando.", "/Mundo/Croquetas", "Reflejos", "kungfu"),
+            new("puzzles", "拼", "pīn · juntar", "La prueba de la paciencia", "La Gran Muralla, los guerreros de terracota… pieza a pieza, que así se hicieron.", "/Mundo/Puzzles", "Paciencia", "terracota"),
+            new("murdokus", "案", "àn · caso", "La prueba del olfato", "Alguien ha roto el jarrón Ming. Todos dicen que ya estaba así.", "/Mundo/Murdokus", "Olfato", "opera"),
+            new("cuentos", "书", "shū · libro", "La prueba del oído", "El Rey Mono, la Serpiente Blanca, Mulan… cuentos de los que no se duerme nadie.", "/Mundo/Cuentos", "Oído", "panda"),
+            new("historia", "史", "shǐ · historia", "La prueba de la memoria", "Cuatro mil años de emperadores, inventos y murallas, a cinco minutos el capítulo.", "/Mundo/Historia", "Memoria", "reymono"),
+        ],
+        Extras =
+        [
+            new("musica", "乐", "yuè · música", "La música del patio", "Erhu, gaohu y guqin: seis piezas de las de siempre para acompañar el viaje.", "/Mundo/Musica"),
+        ],
+    };
+
+    /// <summary>Las paradas abiertas, en el orden del viaje.</summary>
+    public static readonly Pais[] Paises = [China];
+    public static Pais? PaisDe(string? id) => Paises.FirstOrDefault(p => p.Id == id);
 
     public static readonly Lectura[] Lecturas =
     [
         new(Carta, "carta.md", "carta", "La carta de la Hermandad", "Llegó con lacre, con membrete y con un mordisco", "信", "Acepto la misión", "/Mundo"),
-        new(ChinaLlegada, "china/llegada.md", "diario", "De cómo llegamos a China sin billete", "Diario de Bripulgosa · China, día 1", "到", "Hemos llegado", "/Mundo/China"),
-        new(ChinaDespedida, "china/sello.md", "diario", "De cómo nos sellaron el pasaporte", "Diario de Bripulgosa · China, último día", "中国", "Sellado", "/Mundo"),
+        new(China.Llegada, "china/llegada.md", "diario", "De cómo llegamos a China sin billete", "Diario de Bripulgosa · China, día 1", "到", "Hemos llegado", "/Mundo/China", "china"),
+        new(China.Despedida, "china/sello.md", "diario", "De cómo nos sellaron el pasaporte", "Diario de Bripulgosa · China, último día", "中国", "Sellado", "/Mundo", "china"),
         // Los cuentos del maestro Shi (la prueba del oído): los cuenta él, los apunta Bripulgosa y Briska interrumpe
-        Cuento("nian", "El monstruo de la última noche", "Por qué el Año Nuevo es rojo y hace tanto ruido"),
-        Cuento("carrera", "La gran carrera", "Doce animales, un río y un perro que se entretuvo"),
-        Cuento("mulan", "La balada de Mulan", "La canción de verdad: sin dragón y sin grillo"),
-        Cuento("tejedora", "El pastor y la tejedora", "Dos estrellas, un río de plata y todas las urracas del mundo"),
-        Cuento("serpiente", "La Serpiente Blanca", "Un paraguas prestado en el Lago del Oeste"),
-        Cuento("reymono", "El Rey Mono", "De cómo un mono de piedra puso el cielo patas arriba"),
+        Cuento(China, "nian", "El monstruo de la última noche", "Por qué el Año Nuevo es rojo y hace tanto ruido"),
+        Cuento(China, "carrera", "La gran carrera", "Doce animales, un río y un perro que se entretuvo"),
+        Cuento(China, "mulan", "La balada de Mulan", "La canción de verdad: sin dragón y sin grillo"),
+        Cuento(China, "tejedora", "El pastor y la tejedora", "Dos estrellas, un río de plata y todas las urracas del mundo"),
+        Cuento(China, "serpiente", "La Serpiente Blanca", "Un paraguas prestado en el Lago del Oeste"),
+        Cuento(China, "reymono", "El Rey Mono", "De cómo un mono de piedra puso el cielo patas arriba"),
 
         // La historia de China en ocho ratos (la prueba de la memoria), con sus fotos y obras
-        Historia("huesos", "Preguntas en un hueso", "Los reyes Shang, los adivinos y la escritura más antigua de China"),
-        Historia("emperador", "El hombre que quiso durar para siempre", "El Primer Emperador y su ejército de barro"),
-        Historia("seda", "El camino que nadie llamó así", "Zhang Qian, los camellos y la Ruta de la Seda"),
-        Historia("inventos", "Cuatro inventos y un susto", "Papel, imprenta, brújula y pólvora"),
-        Historia("muralla", "La muralla que son muchas", "Tres mentiras y una verdad sobre la Gran Muralla"),
-        Historia("tang", "Cuando los funcionarios eran poetas", "La China de los Tang, Li Bai y Du Fu"),
-        Historia("zhenghe", "Los barcos del tesoro", "El almirante Zheng He y una jirafa que pasó por otra cosa"),
-        Historia("ciudad", "La casa del maestro Shi", "La Ciudad Prohibida, de Yongle al último emperador"),
+        Historia(China, "huesos", "Preguntas en un hueso", "Los reyes Shang, los adivinos y la escritura más antigua de China"),
+        Historia(China, "emperador", "El hombre que quiso durar para siempre", "El Primer Emperador y su ejército de barro"),
+        Historia(China, "seda", "El camino que nadie llamó así", "Zhang Qian, los camellos y la Ruta de la Seda"),
+        Historia(China, "inventos", "Cuatro inventos y un susto", "Papel, imprenta, brújula y pólvora"),
+        Historia(China, "muralla", "La muralla que son muchas", "Tres mentiras y una verdad sobre la Gran Muralla"),
+        Historia(China, "tang", "Cuando los funcionarios eran poetas", "La China de los Tang, Li Bai y Du Fu"),
+        Historia(China, "zhenghe", "Los barcos del tesoro", "El almirante Zheng He y una jirafa que pasó por otra cosa"),
+        Historia(China, "ciudad", "La casa del maestro Shi", "La Ciudad Prohibida, de Yongle al último emperador"),
     ];
 
-    public const string ChinaHistoria = "china-historia";
-    static Lectura Historia(string id, string titulo, string sobre) => new("china-historia-" + id, $"china/historia/{id}.md", "historia", titulo, sobre, "史", "Me lo sé", "/Mundo/Historia");
-    public static IEnumerable<Lectura> Capitulos => Lecturas.Where(l => l.Tipo == "historia");
-    /// <summary>Las tandas de lecturas que son una prueba: tipo → (marca de prueba superada, Briska que dan).</summary>
-    public static (string Marca, string Premio)? Tanda(string tipo) => tipo switch { "cuento" => (ChinaCuentos, "panda"), "historia" => (ChinaHistoria, "reymono"), _ => null };
-
-    public const string ChinaCuentos = "china-cuentos";
-    /// <summary>Las cinco pruebas superadas: sello de China en el pasaporte (y la Briska Emperatriz). La despedida solo se lee con el sello.</summary>
-    public const string ChinaSello = "china-sello", ChinaDespedida = "china-despedida";
-    public static bool CincoPruebas(HashSet<string> hecho) => China.Where(a => a.Prueba != null).All(a => hecho.Contains("china-" + a.Id));
-    static Lectura Cuento(string id, string titulo, string sobre) => new("china-cuento-" + id, $"china/cuentos/{id}.md", "cuento", titulo, sobre, "书", "Lo he escuchado", "/Mundo/Cuentos");
-    public static IEnumerable<Lectura> Cuentos => Lecturas.Where(l => l.Tipo == "cuento");
-
-    /// <summary>Las cinco pruebas del maestro Shi y lo demás que lleva China. Se irán abriendo entrega a entrega.</summary>
-    public static readonly Apartado[] China =
-    [
-        new("arcade", "玩", "wán · jugar", "La prueba de los reflejos", "Croquetas al vapor: un palillo, diez pantallas y demasiadas cosas botando.", "/Mundo/Croquetas", "Reflejos"),
-        new("puzzles", "拼", "pīn · juntar", "La prueba de la paciencia", "La Gran Muralla, los guerreros de terracota… pieza a pieza, que así se hicieron.", "/Mundo/Puzzles", "Paciencia"),
-        new("murdokus", "案", "àn · caso", "La prueba del olfato", "Alguien ha roto el jarrón Ming. Todos dicen que ya estaba así.", "/Mundo/Murdokus", "Olfato"),
-        new("cuentos", "书", "shū · libro", "La prueba del oído", "El Rey Mono, la Serpiente Blanca, Mulan… cuentos de los que no se duerme nadie.", "/Mundo/Cuentos", "Oído"),
-        new("historia", "史", "shǐ · historia", "La prueba de la memoria", "Cuatro mil años de emperadores, inventos y murallas, a cinco minutos el capítulo.", "/Mundo/Historia", "Memoria"),
-    ];
-
-    public static readonly Apartado[] ChinaExtras =
-    [
-        new("musica", "乐", "yuè · música", "La música del patio", "Erhu, gaohu y guqin: seis piezas de las de siempre para acompañar el viaje.", "/Mundo/Musica"),
-    ];
+    // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen
+    static readonly Dictionary<string, string> Tandas = new() { ["cuento"] = "cuentos", ["historia"] = "historia" };
+    static Lectura Cuento(Pais p, string id, string titulo, string sobre) =>
+        new($"{p.Id}-cuento-{id}", $"{p.Id}/cuentos/{id}.md", "cuento", titulo, sobre, p.Prueba("cuentos").Sello, "Lo he escuchado", p.Prueba("cuentos").Url!, p.Id);
+    static Lectura Historia(Pais p, string id, string titulo, string sobre) =>
+        new($"{p.Id}-historia-{id}", $"{p.Id}/historia/{id}.md", "historia", titulo, sobre, p.Prueba("historia").Sello, "Me lo sé", p.Prueba("historia").Url!, p.Id);
+    /// <summary>Las lecturas de un tipo («cuento», «historia») de un país, en su orden.</summary>
+    public static IEnumerable<Lectura> De(Pais p, string tipo) => Lecturas.Where(l => l.Pais == p.Id && l.Tipo == tipo);
+    /// <summary>Si la lectura es de una tanda que es prueba: sus compañeras, la marca de prueba superada y la Briska que da.</summary>
+    public static (Lectura[] Todas, string Marca, string? Premio)? Tanda(Lectura l) =>
+        PaisDe(l.Pais) is { } p && Tandas.TryGetValue(l.Tipo, out var apartado) ? (De(p, l.Tipo).ToArray(), p.Marca(apartado), p.Prueba(apartado).Premio) : null;
+    /// <summary>El país del que esta lectura es la despedida (solo se lee con el sello), si lo es.</summary>
+    public static Pais? DespedidaDe(Lectura l) => Paises.FirstOrDefault(p => p.Despedida == l.Id);
 
     static string Clave(int usuario) => $"mundo:{usuario}";
 

@@ -14,10 +14,14 @@ public class LeerModel(MundoBriska mundo, Briskas briskas, Marcas marcas) : Page
     public bool Leida { get; private set; }
     int Yo => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
+    /// <summary>La despedida de un país solo se lee con su sello: devuelve el país al que hay que volver si aún no lo tiene.</summary>
+    async Task<MundoBriska.Pais?> SinSello(MundoBriska.Lectura l) =>
+        MundoBriska.DespedidaDe(l) is { } p && !(await mundo.Hecho(Yo)).Contains(p.MarcaSello) ? p : null;
+
     public async Task<IActionResult> OnGetAsync(string id)
     {
         if (MundoBriska.LecturaDe(id) is not { } l) return NotFound();
-        if (l.Id == MundoBriska.ChinaDespedida && !(await mundo.Hecho(Yo)).Contains(MundoBriska.ChinaSello)) return Redirect("/Mundo/China");   // la despedida, solo con el sello
+        if (await SinSello(l) is { } p) return Redirect(p.Url);
         L = l;
         (Html, Minutos) = mundo.Texto(l);
         Leida = (await mundo.Hecho(Yo)).Contains(l.Id);
@@ -27,14 +31,13 @@ public class LeerModel(MundoBriska mundo, Briskas briskas, Marcas marcas) : Page
     public async Task<IActionResult> OnPostAsync(string id)
     {
         if (MundoBriska.LecturaDe(id) is not { } l) return NotFound();
-        if (l.Id == MundoBriska.ChinaDespedida && !(await mundo.Hecho(Yo)).Contains(MundoBriska.ChinaSello)) return Redirect("/Mundo/China");
+        if (await SinSello(l) is { } p) return Redirect(p.Url);
         await mundo.Marcar(Yo, l.Id);
         // Tanda completa (los seis cuentos o los ocho capítulos de historia): prueba superada y su Briska
-        if (MundoBriska.Tanda(l.Tipo) is var (marca, premio) && (await mundo.Hecho(Yo)) is var h
-            && MundoBriska.Lecturas.Where(x => x.Tipo == l.Tipo).All(x => h.Contains(x.Id)))
+        if (MundoBriska.Tanda(l) is var (todas, marca, premio) && (await mundo.Hecho(Yo)) is var h && todas.All(x => h.Contains(x.Id)))
         {
             await mundo.Marcar(Yo, marca);
-            if (await briskas.Desbloquear(Yo, premio)) { await marcas.Anunciar(Yo, "briska:" + premio, 0); return Redirect(l.Volver + "?nueva=true"); }
+            if (premio != null && await briskas.Desbloquear(Yo, premio)) { await marcas.Anunciar(Yo, "briska:" + premio, 0); return Redirect(l.Volver + "?nueva=true"); }
         }
         return Redirect(l.Volver);
     }

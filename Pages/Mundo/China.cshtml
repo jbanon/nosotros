@@ -56,7 +56,7 @@
 
     @if (Model.Sellado)
     {
-        var emp = Model.Briskas7.First(x => x.B.Id == "emperatriz");
+        var emp = Model.BriskasPais.First(x => x.B.Id == Model.Pais.BriskaSello);
         <section class="mu-sellado @(Model.RecienSellado ? "recien" : "")" aria-label="El sello de China">
             <span class="mu-sellazo" lang="zh" aria-hidden="true">中国</span>
             <div>
@@ -66,7 +66,7 @@
             </div>
             @if (emp.Img != null) { <img src="@emp.Img" alt="@emp.B.Nombre" loading="lazy" /> }
         </section>
-        <a class="mu-rollo mu-diario @(Model.DespedidaLeida ? "" : "toca")" href="/Mundo/Leer/@Love.Services.MundoBriska.ChinaDespedida">
+        <a class="mu-rollo mu-diario @(Model.DespedidaLeida ? "" : "toca")" href="/Mundo/Leer/@Model.Pais.Despedida">
             <img src="/img/briska/premios/bripulgosa.webp" alt="" width="64" height="72" loading="lazy" />
             <span class="mu-rollo-txt">
                 <small>El diario de Bripulgosa · último día</small>
@@ -77,7 +77,7 @@
         </a>
     }
 
-    <a class="mu-rollo mu-diario @(Model.Llegada ? "" : "toca")" href="/Mundo/Leer/@Love.Services.MundoBriska.ChinaLlegada">
+    <a class="mu-rollo mu-diario @(Model.Llegada ? "" : "toca")" href="/Mundo/Leer/@Model.Pais.Llegada">
         <img src="/img/briska/premios/bripulgosa.webp" alt="" width="64" height="72" loading="lazy" />
         <span class="mu-rollo-txt">
             <small>El diario de Bripulgosa · día 1</small>
@@ -104,9 +104,9 @@
 
     <h2 class="mu-seccion"><span>Las cinco pruebas del maestro</span></h2>
     <ol class="mu-pruebas">
-        @foreach (var a in Love.Services.MundoBriska.China)
+        @foreach (var a in Model.Pais.Pruebas)
         {
-            var hecha = Model.Hecho.Contains("china-" + a.Id);
+            var hecha = Model.Hecho.Contains(Model.Pais.Marca(a.Id));
             <li class="mu-prueba @(a.Url == null ? "cerrada" : "") @(hecha ? "hecha" : "")">
                 @if (a.Url != null) { <a href="@a.Url" class="mu-prueba-todo" aria-label="@a.Titulo"></a> }
                 <span class="mu-sello" lang="zh" title="@a.Lectura">@a.Sello</span>
@@ -125,7 +125,7 @@
     <h2 class="mu-seccion"><span>Las siete Briskas de China</span></h2>
     <p class="mu-entrada">Siete disfraces que Briska jura que le quedan «naturales». Cada uno se gana con una prueba; las que faltan solo se dejan ver de lejos.</p>
     <ul class="mu-briskas">
-        @foreach (var (b, img, mia) in Model.Briskas7)
+        @foreach (var (b, img, mia) in Model.BriskasPais)
         {
             <li class="@(mia ? "mia" : "")">
                 <span class="mu-briska-marco">@if (img != null) { <img src="@img" alt="" loading="lazy" /> }</span>
@@ -138,7 +138,7 @@
 
     <h2 class="mu-seccion"><span>Y además</span></h2>
     <ol class="mu-pruebas">
-        @foreach (var a in Love.Services.MundoBriska.ChinaExtras)
+        @foreach (var a in Model.Pais.Extras)
         {
             <li class="mu-prueba @(a.Url == null ? "cerrada" : "")">
                 @if (a.Url != null) { <a class="mu-prueba-todo" href="@a.Url" aria-label="@a.Titulo"></a> }

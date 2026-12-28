@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Love.Pages.Mundo;
 
-/// <summary>«La música del patio»: piezas tradicionales chinas con licencia libre (Seed/mundo/china/musica.json y musica/*.m4a; créditos en CREDITOS.md).</summary>
+/// <summary>La música de un país (la página es «La música del patio», de China): piezas tradicionales con licencia libre (Seed/mundo/{país}/musica.json y musica/*.m4a; créditos en CREDITOS.md).</summary>
 public class MusicaModel(IWebHostEnvironment env) : PageModel
 {
     public record Pieza(string Id, string Hanzi, string Titulo, string Instrumento, int Seg, string Nota, string Pulga, string Autor, string Interprete, string Licencia, string Fuente)
@@ -13,13 +13,15 @@ public class MusicaModel(IWebHostEnvironment env) : PageModel
         public string LicenciaUrl => Licencia.EndsWith("4.0") ? "https://creativecommons.org/licenses/by-sa/4.0/deed.es" : "https://creativecommons.org/licenses/by-sa/3.0/deed.es";
     }
 
-    static List<Pieza>? _lista;
+    /// <summary>El país de la página. Las de otros países heredan de este modelo y lo cambian.</summary>
+    public virtual Love.Services.MundoBriska.Pais Pais => Love.Services.MundoBriska.China;
+    static readonly System.Collections.Concurrent.ConcurrentDictionary<string, List<Pieza>> _listas = new();
     public List<Pieza> Lista { get; private set; } = [];
 
-    string Dir => Path.Combine(env.ContentRootPath, "Seed", "mundo", "china");
+    string Dir => Pais.Carpeta(env);
 
-    List<Pieza> Leer() => _lista ??= JsonSerializer.Deserialize<List<Pieza>>(System.IO.File.ReadAllText(Path.Combine(Dir, "musica.json")),
-        new JsonSerializerOptions(JsonSerializerDefaults.Web)) ?? [];
+    List<Pieza> Leer() => _listas.GetOrAdd(Pais.Id, _ => JsonSerializer.Deserialize<List<Pieza>>(System.IO.File.ReadAllText(Path.Combine(Dir, "musica.json")),
+        new JsonSerializerOptions(JsonSerializerDefaults.Web)) ?? []);
 
     public void OnGet() => Lista = Leer();
     /// <summary>Cambia cuando se vuelve a codificar la pieza: va en la dirección para que el móvil no siga con la guardada.</summary>

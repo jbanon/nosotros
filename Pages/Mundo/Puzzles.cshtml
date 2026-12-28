@@ -44,7 +44,7 @@
         {
             var h = Model.Progreso.GetValueOrDefault(p.Id);
             <li>
-                <button type="button" class="pc-carta @(h != null ? "hecho" : "") @(h?.N >= Love.Services.PuzzlesChina.Maestro ? "maestro" : "")" data-puzzle="@p.Id">
+                <button type="button" class="pc-carta @(h != null ? "hecho" : "") @(h?.N >= Love.Services.PuzzlesMundo.Maestro ? "maestro" : "")" data-puzzle="@p.Id">
                     <span class="pc-foto"><img src="@p.Mini" alt="" width="480" height="@(480 * p.H / p.W)" loading="lazy" />@if (h != null) { <span class="mu-sello peq" lang="zh" aria-hidden="true">拼</span> }</span>
                     <b>@p.Titulo</b>
                     <small>@p.Lugar</small>

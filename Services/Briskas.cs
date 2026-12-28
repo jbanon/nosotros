@@ -79,6 +79,9 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("reymono", "Briska Rey Mono", "Setenta y dos transformaciones y una nube voltereta. Las usa todas para llegar antes a la cocina.", Como: "Se gana leyendo la historia de China"),
         new("emperatriz", "Briska Emperatriz", "Se ha sentado en el Trono del Dragón y no hay quien la baje. Ha decretado merienda perpetua.", Como: "Se gana con el sello de China en el pasaporte"),
     ];
+    /// <summary>Las de cada país de «Briska por el mundo» (el id del país es el de MundoBriska.Pais).</summary>
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China };
+    public static IEnumerable<Briska> DelMundo => Mundo.Values.SelectMany(l => l);
     public const string Pedorra = "pedorra";
     /// <summary>La BriskaPedorra no existe para nadie hasta que Javi abra «¡Elsa, detrás!» (ni para los invitados, nunca).</summary>
     public static bool Visible(Briska b, bool puedeCuescos) => b.Id != Pedorra || puedeCuescos;
@@ -86,7 +89,7 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
     public static string ClavePedorra(int u) => $"briskas:pedorra:{u}";
 
     /// <summary>Cuántas hay en el salón, contándolas todas.</summary>
-    public static int Total => Fundadoras.Length + Todas.Length + Especiales.Length + China.Length - (Cuescos.AbiertoYa ? 0 : 1);
+    public static int Total => Fundadoras.Length + Todas.Length + Especiales.Length + DelMundo.Count() - (Cuescos.AbiertoYa ? 0 : 1);
 
     const string FraseNoel = "Reparte regalos en una noche. Las croquetas, en cambio, no han llegado a ninguna casa.";
     static readonly Dictionary<string, (string Nombre, string Frase)> Noel = new()

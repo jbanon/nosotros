@@ -44,7 +44,7 @@ public class Salon(AppDb db, Briskas briskas, Marcas marcas, Marrones marrones, 
     public async Task<List<Sala>> De(ClaimsPrincipal mira, Dueno d)
     {
         var salas = new List<Sala> { await SalaBriskas(d, await cuescos.Puede(mira)) };
-        salas.Add(await SalaChina(d));
+        foreach (var p in MundoBriska.Paises) salas.Add(await SalaMundo(d, p));
         if (d.Slug != null && await cuescos.Puede(mira)) salas.Add(await SalaCuescos(d));   // secreto hasta que Javi lo abra
         if (await marrones.Puede(mira) && d.Slug != null) salas.Add(await SalaMarrones(mira, d));
         salas.Add(await SalaPuzzles(mira, d));
@@ -53,12 +53,12 @@ public class Salon(AppDb db, Briskas briskas, Marcas marcas, Marrones marrones, 
         return salas;
     }
 
-    /// <summary>Las siete Briskas de «Briska por el mundo · China»: cada una se gana con una prueba del maestro Shi.</summary>
-    async Task<Sala> SalaChina(Dueno d)
+    /// <summary>Las Briskas de un país de «Briska por el mundo»: cada una se gana con una prueba de su maestro.</summary>
+    async Task<Sala> SalaMundo(Dueno d, MundoBriska.Pais p)
     {
         var mias = await briskas.Desbloqueadas(d.Id);
-        var l = Briskas.China.Select(b => new Pieza(b.Nombre, b.Frase, briskas.Imagen(b), "🏮", mias.Contains(b.Id), b.Como ?? "")).ToList();
-        return new("china", "Por el mundo · China", "🏮", "Siete disfraces que Briska jura que le quedan «naturales».", "/Mundo/China", "Ir a China", l);
+        var l = p.Briskas.Select(b => new Pieza(b.Nombre, b.Frase, briskas.Imagen(b), p.Emoji, mias.Contains(b.Id), b.Como ?? "")).ToList();
+        return new(p.Id, $"Por el mundo · {p.Nombre}", p.Emoji, p.SalaTexto, p.Url, $"Ir a {p.Nombre}", l);
     }
 
     async Task<Sala> SalaBriskas(Dueno d, bool pedorra)
