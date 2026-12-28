@@ -82,6 +82,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-28 · India (contenido, Atlas): dos murdokus de la colección «india», en la boda de Jaipur («Los laddus de la boda», fácil, y «La cometa cortada», difícil), comprobados con `tools/murdokus` (solución única, todas las pistas necesarias).
 - 2026-12-28 · Briska por el mundo: las siete Briskas de India dibujadas con el taller (Yogui, del Chai, de Holi, Kathakali, de Bollywood, de Críquet y Maharaní). El cartel de los puzzles ya no dice «¡Los seis!» donde hay tres, y a 320 las cabeceras de Mundo no ensanchan la página (revisión de Sonnet) (Fable).
 - 2026-12-28 · India (contenido, Atlas): dos cuentos de la maestra Moti («El mono y el cocodrilo», del Panchatantra, y tres de Birbal y Akbar) y dos capítulos de historia (el cero, de Aryabhata y Brahmagupta a Fibonacci, y los mogoles y el Taj Mahal, con dos leyendas desmentidas), con cuatro imágenes libres. Falta que Fable registre las lecturas.
 - 2026-12-28 · Briska por el mundo: página del paseo por India (`/Mundo/India/Tour`; modelo y láminas comunes para todos los países: `Pages/Mundo/Tour.cs` y `_TourLaminas`), tarjeta del paseo en la portada y página de puzzles de India, con el contenido de Atlas revisado. En la Serpiente: la partida también se manda al cerrar la app y el giro en diagonal no cuela giros (revisión de Sonnet) (Fable).

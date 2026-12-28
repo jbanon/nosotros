@@ -2491,6 +2491,146 @@
         2
       ],
       "explicacion": "Mika no fue al carro, así que fue al atardecer. El director estaba en el pueblo o en el carro. Si hubiera estado en el carro, Briska estaría en el tejado y en el pueblo solo podría estar Ryu, que entonces, fuera del vestuario, habría ido en el ensayo; al director no le quedaría más hora que antes de rodar, con el carro cerrado. Imposible. Así que el director estuvo en el pueblo, y en el ensayo, porque no estuvo a la hora de comer. Ryu no fue en el ensayo, así que estaba en el vestuario. Mika estaba en el tejado y Briska, en el carro, que antes de rodar tenía candado: fue a la hora de comer, y Ryu, antes de rodar. Culpable: Briska. Un palo es un palo. Se la llevó para que se la tiraran, y como nadie se la tiraba, la enterró con un poco de arroz al lado, por si acaso. Han rodado la pelea con ella llena de tierra. El director dice que es la toma más realista de su carrera."
+    },
+    {
+      "id": "laddus-boda",
+      "titulo": "Los laddus de la boda",
+      "dificultad": "fácil",
+      "coleccion": "india",
+      "protagonistas": [
+        "Briska",
+        "la maestra Moti"
+      ],
+      "caso": "Para la boda de Jaipur se hicieron cuatrocientos laddus, y la maestra Moti, que no olvida nada, los contó dos veces: cuatrocientos. A media tarde ha vuelto a contarlos de memoria, sin entrar en la despensa, solo por el olor: trescientos sesenta. Falta una bandeja entera. A esa hora había tres rondando el patio: Briska, el mono Chiku y el cocinero Hari. Cada uno estaba en un sitio y cada uno llevaba algo en el bigote. Quien estaba en la despensa, se los comió.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El mono Chiku",
+            "El cocinero Hari"
+          ],
+          "cortos": [
+            "Briska",
+            "Chiku",
+            "Hari"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En la despensa",
+            "Bajo el toldo de los músicos",
+            "En la azotea"
+          ],
+          "cortos": [
+            "Despensa",
+            "Toldo",
+            "Azotea"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba en el bigote?",
+          "items": [
+            "Migas de laddu",
+            "Pétalos de caléndula",
+            "Hebras de azafrán"
+          ],
+          "cortos": [
+            "Migas",
+            "Pétalos",
+            "Azafrán"
+          ]
+        }
+      ],
+      "pistas": [
+        "Del mono Chiku se dicen dos cosas y solo una es verdad: que estaba bajo el toldo de los músicos y que llevaba pétalos de caléndula en el bigote.",
+        "Chiku no estaba bajo el toldo. Los músicos le tienen prohibida la entrada desde que les desafinó un tambor sentándose encima.",
+        "Briska no llevaba hebras de azafrán. Lo ha olido una vez, ha estornudado once y no ha vuelto a acercarse.",
+        "Bajo el toldo no había ni una hebra de azafrán: los músicos tocan con las manos limpias y lo vigilan todo.",
+        "El cocinero Hari no subió a la azotea. Dice que un cocinero no deja su cocina, y además la escalera cruje."
+      ],
+      "remate": "Cuatrocientos menos cuarenta. La maestra ya sabe la cuenta; falta el nombre. ¿Quién estaba en la despensa?",
+      "solucion": [
+        2,
+        0,
+        2
+      ],
+      "explicacion": "De Chiku solo una cosa es verdad, y bajo el toldo no estaba: llevaba pétalos de caléndula. A Briska le quedan las migas o el azafrán, y azafrán no llevaba: llevaba migas. El azafrán, entonces, era de Hari. Bajo el toldo no había azafrán y Hari no subió a la azotea: estaba en la despensa. Chiku, que no estaba bajo el toldo, estaba en la azotea, y Briska, bajo el toldo. Culpable: el cocinero Hari. Dice que no se los comió, que los «probó»: un buen cocinero prueba lo que sirve, y él es tan buen cocinero que probó cuarenta. Las migas de Briska eran de un laddu que le dieron los músicos por dejar de aullar con la flauta. Y los pétalos de Chiku, de comerse media guirnalda. Hari está haciendo otra bandeja. La maestra la contará tres veces."
+    },
+    {
+      "id": "cometa-cortada",
+      "titulo": "La cometa cortada",
+      "dificultad": "difícil",
+      "coleccion": "india",
+      "protagonistas": [
+        "Briska",
+        "la maestra Moti"
+      ],
+      "caso": "En enero el cielo de Jaipur se llena de cometas, y no vuelan por volar: pelean. El hilo lleva una capa de polvo de vidrio, y quien cruza el suyo con el de otra cometa y tira bien, la corta. Los novios habían soltado una cometa blanca con sus nombres pintados. Ha durado en el aire lo que dura un laddu delante de Briska: alguien le ha cortado el hilo y ha caído en un tejado, tres calles más allá. Había cuatro cometas arriba, cada una de un color y cada una manejada desde una azotea: la de Meera, la sobrina de la novia; la del tío Raju; la de la abuela Kamala, y la de Briska, que sujetaba el carrete con la boca. La maestra Moti ha mirado el viento y el corte: quien volaba desde la torre del agua, la cortó.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Meera",
+            "El tío Raju",
+            "La abuela Kamala",
+            "Briska"
+          ],
+          "cortos": [
+            "Meera",
+            "Raju",
+            "Kamala",
+            "Briska"
+          ]
+        },
+        {
+          "nombre": "¿Desde dónde volaba?",
+          "items": [
+            "La azotea de la boda",
+            "La azotea del sastre",
+            "El palomar",
+            "La torre del agua"
+          ],
+          "cortos": [
+            "Boda",
+            "Sastre",
+            "Palomar",
+            "Torre"
+          ]
+        },
+        {
+          "nombre": "¿De qué color era su cometa?",
+          "items": [
+            "Roja",
+            "Verde",
+            "Amarilla",
+            "Rosa"
+          ],
+          "cortos": [
+            "Roja",
+            "Verde",
+            "Amar.",
+            "Rosa"
+          ]
+        }
+      ],
+      "pistas": [
+        "De Meera, una cosa o la otra, pero no las dos: o volaba desde la torre del agua, o su cometa era la rosa.",
+        "La cometa de la abuela Kamala no era la amarilla. Dice que el amarillo no se ve contra el sol y que una cometa que no se ve no asusta a nadie.",
+        "Desde el palomar se volaba la roja o la amarilla. Las palomas lo confirman, aunque no distinguen bien cuál.",
+        "La abuela Kamala no estaba en la azotea de la boda: allí había demasiada gente pidiéndole que se sentara.",
+        "Del tío Raju, también una cosa o la otra, pero no las dos: o volaba desde la torre del agua, o su cometa era la roja.",
+        "El tío Raju estaba en la azotea de la boda o en la del sastre. Lo sabemos porque se le oía cantar desde las dos.",
+        "Desde la azotea del sastre no se volaba la cometa rosa: el sastre no deja subir nada que no combine con sus telas."
+      ],
+      "remate": "Una cometa blanca en un tejado ajeno y un hilo cortado limpio. ¿Quién volaba desde la torre del agua?",
+      "solucion": [
+        2,
+        3,
+        1
+      ],
+      "explicacion": "El tío Raju estaba en la boda o en el sastre, no en la torre: su cometa era la roja. En el palomar se volaba la roja o la amarilla, y Raju no estaba allí: la del palomar era la amarilla. No era de la abuela Kamala, así que en el palomar estaba Meera o Briska. Si fuera Meera, ni estaría en la torre ni tendría la rosa, y una de las dos cosas tiene que ser verdad: en el palomar, con la amarilla, estaba Briska. Si Meera hubiera estado en la torre, su cometa no sería la rosa, sino la verde; la rosa sería de la abuela, que no estaba en la boda y tendría que estar en el sastre, donde la rosa no sube. Imposible. Así que Meera volaba la rosa, no desde el sastre: desde la boda. Raju, desde el sastre. Y la abuela Kamala, desde la torre del agua, con la verde. Culpable: la abuela Kamala. Lleva sesenta eneros cortando cometas y no ha distinguido la de los novios: «Era blanca, estaba quieta y se me puso a tiro». Ha gritado «¡woh kata!», que es lo que se grita cuando cortas una, y luego ha preguntado de quién era. La han recuperado del tejado. Briska no ha cortado ninguna, pero ha enrollado el hilo alrededor de tres chimeneas y de sí misma."
     }
   ]
 }

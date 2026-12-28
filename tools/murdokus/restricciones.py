@@ -335,4 +335,22 @@ CASOS = {
         lambda ab, ac, bc: bc[0] in (1, 2),
         lambda ab, ac, bc: bc[3] != 0,
     ],
+    # Briska0 Chiku1 Hari2 · despensa0 toldo1 azotea2 · migas0 pétalos1 azafrán2
+    "laddus-boda": [
+        lambda ab, ac, bc: (ab[1] == 1) != (ac[1] == 1),
+        lambda ab, ac, bc: ab[1] != 1,
+        lambda ab, ac, bc: ac[0] != 2,
+        lambda ab, ac, bc: bc[1] != 2,
+        lambda ab, ac, bc: ab[2] != 2,
+    ],
+    # Meera0 Raju1 Kamala2 Briska3 · boda0 sastre1 palomar2 torre3 · roja0 verde1 amarilla2 rosa3
+    "cometa-cortada": [
+        lambda ab, ac, bc: (ab[0] == 3) != (ac[0] == 3),
+        lambda ab, ac, bc: ac[2] != 2,
+        lambda ab, ac, bc: bc[2] in (0, 2),
+        lambda ab, ac, bc: ab[2] != 0,
+        lambda ab, ac, bc: (ab[1] == 3) != (ac[1] == 0),
+        lambda ab, ac, bc: ab[1] in (0, 1),
+        lambda ab, ac, bc: bc[1] != 3,
+    ],
 }
