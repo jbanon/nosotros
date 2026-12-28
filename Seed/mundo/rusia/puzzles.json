@@ -1,0 +1,22 @@
+{
+  "puzzles": [
+    {
+      "id": "matrioshka", "titulo": "Cinco que son una", "lugar": "Matrioshka pintada, de cinco piezas", "w": 1280, "h": 960,
+      "dato": "La matrioshka parece viejísima y no lo es: la primera se hizo hacia 1890, cerca de Moscú. La torneó Vasili Zviózdochkin y la pintó Serguéi Maliutin, y tenía ocho piezas: una campesina con un gallo, y dentro niñas y niños hasta llegar a un bebé. Dicen que la idea vino de un muñeco japonés que se abría igual. En 1900 ganó una medalla en París y ya no hubo quien la parase. Se hacen de madera de tilo, y siempre se empieza por la pequeña, que es maciza: las demás se tornean a su medida.",
+      "pulga": "Se lo he leído a la maestra. La de fuera dice que la del gallo era tía suya. La pequeña, que si se empieza por ella, la mayor es ella. Ahí se ha armado. Briska y yo hemos salido a tomar el aire.",
+      "autor": "Fanghong", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Russian-Matroshka.jpg"
+    },
+    {
+      "id": "hielo", "titulo": "El lago que cruje", "lugar": "Hielo del lago Baikal al atardecer", "w": 1280, "h": 527,
+      "dato": "De enero a mayo el Baikal se hiela entero. El hielo llega a tener más de un metro de grosor y es tan transparente que, andando por encima, se ven las piedras del fondo. Aguanta el peso de un camión: en invierno se señalan carreteras sobre el lago. Pero no se está quieto. Con el frío y el viento se parte, y las placas se montan unas sobre otras en montones de color turquesa, como estos. Cuando se raja suena como un cañonazo, y la grieta puede medir kilómetros.",
+      "pulga": "Briska ha puesto una pata. Luego otra. Luego ha mirado abajo, ha visto el fondo y se ha quedado quieta con las cuatro muy abiertas. Dice que no es miedo: que está repartiendo el peso.",
+      "autor": "Sergey Pesterev", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Baikal_ice_on_sunset.jpg"
+    },
+    {
+      "id": "metro", "titulo": "Un palacio bajo tierra", "lugar": "Estación Mayakóvskaya, metro de Moscú", "w": 1280, "h": 960,
+      "dato": "El metro de Moscú se abrió en 1935 con una idea: que las estaciones fueran palacios, pero para todo el mundo. Mármol, lámparas, mosaicos. Esta es Mayakóvskaya, de 1938, con sus arcos de acero inoxidable. En el techo, dentro de cada cúpula, hay un mosaico con un trozo de cielo: aviones, paracaidistas, ramas en flor. Son treinta y cuatro. Está a treinta y tres metros bajo tierra, y en la guerra sirvió de refugio. Hoy pasa un tren cada minuto y medio.",
+      "pulga": "Briska ha ido todo el andén mirando al techo, de cúpula en cúpula, y se ha chocado con casi todas las columnas. La segunda dice que eso es tener método. La pequeña lo ha llamado de otra manera.",
+      "autor": "steve_w", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Mayakovskaya_Moscow_Metro.jpg"
+    }
+  ]
+}

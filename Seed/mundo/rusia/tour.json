@@ -1,0 +1,58 @@
+{
+  "laminas": [
+    {
+      "id": "bolshoi", "titulo": "El Grande", "lugar": "Teatro Bolshói, Moscú", "w": 1280, "h": 853,
+      "texto": "Empezamos en Moscú, la capital, donde viven unos trece millones de personas. Este es el Bolshói, y el nombre no tiene misterio: en ruso, «bolshói» quiere decir «grande». Es el teatro de ballet más famoso del mundo. Se inauguró en 1825, se quemó, y el que ves es el que se reabrió en 1856, con sus ocho columnas y, arriba, un carro tirado por cuatro caballos. Aquí se estrenó en 1877 «El lago de los cisnes». Fue un fracaso. Luego se lo pensaron mejor.",
+      "pulga": "Briska ha preguntado quién conduce el carro de arriba. La de fuera ha dicho que un músico. La pequeña, desde dentro, que así va el tráfico. Yo no me meto.",
+      "autor": "Yuri D. K.", "licencia": "CC BY 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Moscow_-_2025_-_Facade_of_Big_Theatre_(1).jpg"
+    },
+    {
+      "id": "tren", "titulo": "El número dos", "lugar": "Tren «Rossiya», Moscú–Vladivostok", "w": 1280, "h": 960,
+      "texto": "Este es nuestro tren. Se llama «Rossiya», Rusia, y lleva el número dos cuando va hacia el este y el uno cuando vuelve. Sale de Moscú y llega a Vladivostok, a orillas del Pacífico, después de 9.289 kilómetros: es la línea de tren más larga del mundo. Tarda casi una semana y por el camino hay que adelantar el reloj siete veces. Cada vagón tiene una encargada que lo cuida, la «provodnitsa», y un depósito de agua hirviendo para el té, que no se apaga nunca.",
+      "pulga": "Briska ha pedido la litera de abajo. La maestra va en el portaequipajes, las cinco juntas, y dice que así solo paga un billete. La cuarta opina que deberían pagar cinco. La han mandado callar tres.",
+      "autor": "Marc Heiden", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Trans-Siberian_train._Moscow-Vladivostok.jpg"
+    },
+    {
+      "id": "samovar", "titulo": "El que hierve solo", "lugar": "Samovar de carbón", "w": 960, "h": 1280,
+      "texto": "Esto es un samovar, y el nombre lo dice: «samo» es «solo» y «var», «hervir». Por dentro lo atraviesa un tubo donde se echan brasas o piñas secas, y el agua de alrededor se calienta y se mantiene caliente durante horas. Encima se pone una tetera pequeña con un té muy cargado, y cada uno se lo rebaja a su gusto con agua caliente del grifo del samovar. Los mejores se hacen desde 1778 en la ciudad de Tula. Por eso aquí, de quien lleva algo adonde ya sobra, se dice que va a Tula con su samovar.",
+      "pulga": "Briska lo ha olido y ha estornudado humo. La segunda dice que el té se toma con mermelada. La tercera, que con limón. La pequeña, que se toma y punto. Llevan así desde Moscú.",
+      "autor": "Vsatinet", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Boiling_samovar.jpg"
+    },
+    {
+      "id": "abedules", "titulo": "El árbol que servía de papel", "lugar": "Bosque de abedules en Siberia", "w": 1200, "h": 797,
+      "texto": "Por la ventanilla, durante horas, esto: abedules. Es el árbol más querido de Rusia, y se le reconoce de lejos por la corteza blanca. Esa corteza se pela en láminas finas, y hace ochocientos años se escribía en ella rayando con un punzón: cartas, cuentas, recados. En la ciudad de Nóvgorod se han encontrado más de mil. Las más famosas son las de un niño de siete años, Onfim, que hacia 1250 tenía que copiar el abecedario y se puso a dibujar caballos y guerreros.",
+      "pulga": "Le he contado a Briska lo de Onfim. Dice que es el mejor alumno de toda Rusia. La pequeña ha dicho que suspendió. Las otras cuatro, que no consta. Yo he apuntado «no consta» con mucho gusto.",
+      "autor": "Tatters (Flickr)", "licencia": "CC BY-SA 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Autumn_in_birch_forest,_Siberia_(10073148225).jpg"
+    },
+    {
+      "id": "parada", "titulo": "Veinte minutos", "lugar": "Estación de Balezino, camino de los Urales", "w": 1280, "h": 960,
+      "texto": "El tren para pocas veces, y cuando para, baja todo el mundo: a estirar las piernas, en zapatillas aunque nieve. En el andén esperan las señoras del pueblo con lo que han cocinado: empanadillas calientes, patatas con eneldo, pescado ahumado, pepinillos. Veinte minutos y arriba. Poco después de aquí vienen los montes Urales, que son bajos y viejos y separan Europa de Asia. En el kilómetro 1.777 hay un poste blanco que lo avisa. Pasa en dos segundos.",
+      "pulga": "En el andén había un perro. Briska y él se han olido el tiempo exacto que dura una parada. Dice que se llama como el pueblo y que le ha recomendado las empanadillas de la señora del pañuelo azul.",
+      "autor": "Hermann Hammer", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Trains_Rossija_and_Sibirjak_in_Balezino.jpg"
+    },
+    {
+      "id": "taiga", "titulo": "El bosque que no se acaba", "lugar": "Taiga en los montes Sayanes, Siberia", "w": 1280, "h": 853,
+      "texto": "Al otro lado de los Urales empieza Siberia, que es más grande que Europa entera, y casi toda es esto: la taiga. Es el bosque más grande de la Tierra. Pinos, abetos, alerces y un pino de piñones gordos al que aquí llaman cedro. En invierno puede hacer cuarenta bajo cero, y el alerce, que lo sabe, tira las hojas en otoño, cosa rarísima en un pariente de los pinos. Viven aquí el oso pardo, el alce, el lobo y la marta cibelina, que tiene la piel más cara del mundo y por eso estuvo a punto de desaparecer.",
+      "pulga": "Briska ha preguntado cuántos árboles hay. La de fuera ha dicho que muchos. La del medio, que ha oído decir que seiscientos mil millones. La pequeña ha preguntado quién los ha contado. Silencio en el portaequipajes.",
+      "autor": "Vyacheslav Argenberg", "licencia": "CC BY 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Ergaki,_Siberian_pine_forest,_Spruce_forest,_Taiga,_Sayan_Mountains,_Siberia,_Russia.jpg"
+    },
+    {
+      "id": "isba", "titulo": "Las ventanas con puntilla", "lugar": "Casa de madera en Irkutsk", "w": 1280, "h": 851,
+      "texto": "En Siberia las casas de siempre son de troncos, encajados unos en otros por las esquinas: la casa de troncos del campo se llama isba, y las antiguas se hacían sin un solo clavo. Lo que cada familia cuidaba eran los marcos de las ventanas, tallados como una puntilla. Se llaman «nalíchniki». No hay dos iguales, y se pintaban para que la casa tuviera cara. Estas son de Irkutsk, la ciudad grande que queda más cerca del lago Baikal. Dentro, ocupando media habitación, la estufa.",
+      "pulga": "Briska dice que la casa tiene tres ojos y que los tres la miran. La segunda ha contestado que las ventanas son como ellas: por fuera, el adorno; por dentro, lo que importa. La pequeña ha dicho «cursi».",
+      "autor": "Vyacheslav Argenberg", "licencia": "CC BY 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Irkutsk,_Wooden_house,_Wooden_windows,_Russia.jpg"
+    },
+    {
+      "id": "via", "titulo": "La hebilla de oro", "lugar": "Ferrocarril Circumbaikal, orilla del lago Baikal", "w": 1280, "h": 851,
+      "texto": "El tren tenía que rodear el lago Baikal, y la orilla es un acantilado. Este tramo, de 1904, fue el más difícil y el más caro de toda la línea: en ochenta y nueve kilómetros hubo que abrir casi cuarenta túneles. Lo llamaron «la hebilla de oro del cinturón de acero de Rusia». Antes de acabarlo, los vagones cruzaban el lago subidos a un barco rompehielos. Y aquel invierno, con prisa, pusieron los raíles encima del hielo y pasaron así los vagones, uno a uno, tirados por caballos.",
+      "pulga": "Briska ha preguntado si el hielo aguantó. Aguantó casi siempre. La de fuera dice que la primera locomotora se hundió un poco. La pequeña dice que «un poco» no es una medida. Tiene razón, y me fastidia.",
+      "autor": "Vyacheslav Argenberg", "licencia": "CC BY 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Baikal_Railway,_Lake_Baikal,_Russia.jpg"
+    },
+    {
+      "id": "baikal", "titulo": "El lago más hondo del mundo", "lugar": "Isla de Oljón, lago Baikal", "w": 960, "h": 1444,
+      "texto": "Fin del paseo: el Baikal. Es el lago más hondo del mundo, 1.642 metros, y el más viejo, con unos veinticinco millones de años. Mide 636 kilómetros de largo. Él solo guarda la quinta parte del agua dulce líquida que hay en la superficie de la Tierra. Le entran más de trescientos ríos y le sale uno. El agua es tan clara que se ve el fondo a cuarenta metros. Y vive aquí la nerpa, la única foca del mundo que es solo de agua dulce. Nadie sabe bien cómo llegó.",
+      "pulga": "Briska ha bebido. Dice que está fría, que está buena y que se ha bebido la quinta parte de la quinta parte. La pequeña ha hecho la cuenta y dice que no. El tren sigue cuatro mil kilómetros más. Nosotras nos bajamos aquí.",
+      "autor": "Jason Rogers", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Olkhon_Island_and_Lake_Baikal.jpg"
+    }
+  ]
+}
