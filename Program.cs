@@ -91,6 +91,7 @@ builder.Services.AddScoped<CarreraKenia>();
 builder.Services.AddScoped<CachorrosLondres>();
 builder.Services.AddScoped<SambaBrasil>();
 builder.Services.AddScoped<CafeEtiopia>();
+builder.Services.AddScoped<PinballCarretera>();
 builder.Services.AddScoped<PiramideEgipto>();
 builder.Services.AddScoped<SerpienteIndia>();
 builder.Services.AddScoped<Cuescos>();

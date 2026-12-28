@@ -195,6 +195,13 @@ else if (ResumenAnual.Puede(User) && Reloj.Hoy > ResumenAnual.PortadaHasta)
 }
 @* Briska por el mundo · China, arriba del todo (Javier, 2026-12-27) *@
 <partial name="_MundoTarjeta" />
+@if (Love.Services.PinballCarretera.Abierto(User))
+{
+<a class="jg-regalo" href="/Juegos/Pinball">
+    <span class="jg-regalo-ico" aria-hidden="true">🛣️</span>
+    <span><b>El pinball de la carretera</b><small>De costa a costa en una bola, con Briska de copiloto@(Love.Services.PinballCarretera.YaAbierto ? "" : " · solo lo ves tú hasta el 1-4")</small></span>
+</a>
+}
 @if (Love.Services.CafeEtiopia.Abierto(User))
 {
 <a class="jg-regalo" href="/Juegos/Cafe">
