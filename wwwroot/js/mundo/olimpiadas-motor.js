@@ -1,13 +1,13 @@
 // «Las Olimpiadas de Briska» (Briska por el mundo · Grecia): las reglas, sin dibujo ni DOM. Vale en el navegador
 // (window.OlimpiadasMotor) y en node (tools/mundo/olimpiadas-sim.js). Tres pruebas: la carrera (patas alternas y a compás:
 // machacar no sirve), el salto de longitud (correr, mantener para elegir el ángulo y soltar) y el disco (girar para coger
-// fuerza y soltar cuando la flecha mira al campo). Rivales y viento salen de la semilla (para el duelo).
+// fuerza y soltar cuando la flecha mira al campo). Los rivales salen de la semilla (para el duelo).
 (function (raiz) {
   const AJ = {
     DT: 1 / 60,
     RITMO: .22, IMPULSO: 1.75, ROCE: .9, TROPIEZO: .55,
     CARRERA: 60, PASILLO: 24, SUBE_ANGULO: 95,          // grados por segundo al mantener
-    GIRO0: 2.6, GIRO1: 8.5, CARGA: 3.2, SECTOR: 40,     // disco: rad/s al empezar y a tope; segundos hasta el tope; grados de campo a cada lado
+    GIRO0: 2.6, GIRO1: 7, CARGA: 3.2, SECTOR: 40,     // disco: rad/s al empezar y a tope; segundos hasta el tope; grados de campo a cada lado
     INTENTOS: { carrera: 1, salto: 2, disco: 2 },
   };
   const PRUEBAS = ['carrera', 'salto', 'disco'];
@@ -33,7 +33,7 @@
     const st = { t: 0, rng: (op.semilla ?? 1) | 0, prueba: 0, puntos: 0, marcas: {}, medallas: {}, estado: 'listo', ev: [] };
     st.rivales = {
       carrera: [entre(st, 8.5, 9.2), entre(st, 9.8, 10.8), entre(st, 12, 14)],
-      salto: [entre(st, 6.4, 7.4), entre(st, 4.6, 5.8), entre(st, 1.8, 3)],
+      salto: [entre(st, 6, 6.8), entre(st, 4.4, 5.4), entre(st, 1.8, 3)],
       disco: [entre(st, 42, 46), entre(st, 33, 40), entre(st, 14, 24)],
     };
     prepara(st);
@@ -86,7 +86,7 @@
       st.fase = ((st.fase + st.giro * dt + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
       if (m.suelta) {
         const err = Math.abs(st.fase) * 180 / Math.PI;
-        apunta(st, err > AJ.SECTOR ? null : +((17 + 31 * Math.sqrt(st.carga)) * Math.cos(err * 1.8 * Math.PI / 180)).toFixed(2));
+        apunta(st, err > AJ.SECTOR ? null : +((8 + 40 * st.carga) * Math.cos(err * 2.2 * Math.PI / 180)).toFixed(2));
       } else if (st.reloj > 9) apunta(st, null);   // se ha mareado
       return st;
     }
