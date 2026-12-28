@@ -92,9 +92,9 @@ const Maestro = () => {
 };
 
 // ---------- 4 · El entrenamiento ----------
-export const Ficha = ({sello, titulo, de, color = C.rojo, fuente = PINCEL}) => {
+export const Ficha = ({sello, titulo, de, color = C.rojo, fuente = PINCEL, dur = 135}) => {
   const f = useCurrentFrame();
-  if (f < de || f > de + 135) return null;
+  if (f < de || f > de + dur) return null;
   const u = clave(f, [de, de + 6, de + 10], [1.8, .95, 1], Easing.out(Easing.quad));
   return (
     <div style={{position: 'absolute', left: 50, top: 120, display: 'flex', alignItems: 'center', gap: 26, transformOrigin: '0 0', transform: `scale(${u}) rotate(-3deg)`, opacity: Math.min(1, (f - de) / 3)}}>

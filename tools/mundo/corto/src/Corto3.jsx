@@ -8,7 +8,7 @@ import {clave, Camara, Salpicon, Mancha, Velocidad, Rayos, Golpe, Rollo, Rotulaz
 import {CajaFaroles, Ficha, Fondo, Suelo, Creditos} from './Corto2.jsx';
 import {J, PINCEL_JA, Santuario, Baozi, Ola, Paraguas, Bonsai, Melocoton} from './japon.jsx';
 
-export const ESCENAS3 = [240, 180, 210, 900, 360, 330, 390];
+export const ESCENAS3 = [240, 180, 210, 1050, 430, 330, 390];
 export const TOTAL3 = ESCENAS3.reduce((a, b) => a + b, 0);
 const INICIO = ESCENAS3.map((_, i) => ESCENAS3.slice(0, i).reduce((a, b) => a + b, 0));
 const Pulga = ({x, y, k = 200, giro = 0}) => { const f = useCurrentFrame(); return <Img src={staticFile('bripulgosa.webp')} style={{position: 'absolute', left: x, top: y, width: k, transform: `rotate(${giro + Math.sin(f / 7) * 4}deg)`, filter: 'drop-shadow(0 8px 6px rgba(40,20,5,.3))'}} />; };
@@ -34,7 +34,7 @@ const Leyenda = () => {
       </Camara>
       <Rotulazo txt="Cuenta la leyenda…" y={1280} de={62} a={128} tam={104} color={C.crema} giro={-2} />
       <Rotulazo txt="…que una samurái cruzó el mar a lomos de una ola." y={1240} de={130} a={186} tam={80} color={C.crema} giro={-2} ancho={800} />
-      <Rotulazo txt="Sola. Despierta. Con billete." y={1500} de={188} a={240} tam={88} color={J.rojo} sombra="rgba(255,244,220,.95)" giro={2} ancho={820} />
+      <Rotulazo txt="Sola. Despierta. Con billete." y={1500} de={188} a={240} tam={74} color={J.rojo} sombra="rgba(255,244,220,.95)" giro={2} ancho={940} />
     </Rollo>
   );
 };
@@ -48,9 +48,9 @@ const Verdad = () => {
     <AbsoluteFill>
       <Camara zoom={zoom} x={540} y={clave(f, [96, 108], [1100, 1250])} tiembla={f < 10 ? 30 - f * 3 : 0}>
         <Santuario />
-        <Briska cual="viajera" x={540} y={1330 - ronca} k={430} gira={-74} respira={false} />
+        <Briska cual="viajera" x={540} y={1262 - ronca} k={430} gira={-74} respira={false} />
         <CajaFaroles x={540} y={1560} />
-        <Zetas x={640} y={900} />
+        <Zetas x={640} y={830} />
         <Pulga x={150} y={1300} k={250} />
       </Camara>
       {f < 3 && <AbsoluteFill style={{background: '#fff'}} />}
@@ -86,7 +86,7 @@ const COLORES = ['#c8372b', '#e0a53a', '#3f7fb5', '#5a9a6a', '#8c5aa8', '#d9d2c2
 const ESTAMPA = {x: 150, y: 520, w: 780, h: 600};   // la estampa de la prueba de la paciencia: 4 × 3 piezas
 const Entrenamiento = () => {
   const f = useCurrentFrame();
-  const T = 60, D = 135, cual = Math.min(4, Math.floor((f - T) / D)), g = f - T - cual * D;
+  const T = 60, D = 165, cual = Math.min(4, Math.floor((f - T) / D)), g = f - T - cual * D;
   const rafaga = f >= T + 5 * D;
   return (
     <AbsoluteFill style={{background: C.tinta}}>
@@ -115,8 +115,8 @@ const Entrenamiento = () => {
         </Camara>
         {g >= 60 && g < 92 && <Rotulazo txt="snif, snif" y={900} de={60} a={92} tam={90} color={J.sakura} giro={6} />}
         <Golpe de={104} x={540} y={760} r={520} />
-        <Ficha sello="遊" titulo="Reflejos" de={0} color={J.rojo} fuente={PINCEL_JA} />
-        <Cartela txt={g < 58 ? 'Tres mil personas cruzando a la vez.' : g < 100 ? 'Ella también. Parándose a olerlas.' : '¡Cruzado! Solo ha olido a once.'} de={8} a={134} />
+        <Ficha sello="遊" titulo="Reflejos" de={0} color={J.rojo} fuente={PINCEL_JA} dur={D} />
+        <Cartela txt={g < 58 ? 'Tres mil personas cruzando a la vez.' : g < 100 ? 'Ella también. Parándose a olerlas.' : '¡Cruzado! Solo ha olido a once.'} de={8} a={D - 1} />
       </Fondo></Sequence>
 
       {/* 絵 · paciencia: la estampa de la ola, pieza a pieza */}
@@ -141,8 +141,8 @@ const Entrenamiento = () => {
           <Briska cual="maiko" x={clave(g, [0, 80], [300, 760])} y={1640} k={470} brinco={g > 96 ? clave(g, [96, 106], [0, 190], Easing.out(Easing.quad)) : Math.abs(Math.sin(g / 6)) * 14} gira={g > 96 ? -8 : 0} />
         </Camara>
         <Golpe de={98} x={780} y={1560} r={300} />
-        <Ficha sello="絵" titulo="Paciencia" de={0} color="#b5546e" fuente={PINCEL_JA} />
-        <Cartela txt={g < 88 ? 'La gran ola, en doce piezas. Hay once.' : 'La que falta estaba debajo de ella. Calentita.'} de={8} a={134} />
+        <Ficha sello="絵" titulo="Paciencia" de={0} color="#b5546e" fuente={PINCEL_JA} dur={D} />
+        <Cartela txt={g < 88 ? 'La gran ola, en doce piezas. Hay once.' : 'La que falta estaba debajo de ella. Calentita.'} de={8} a={D - 1} />
       </Fondo></Sequence>
 
       {/* 謎 · olfato: el bonsái con flequillo */}
@@ -156,8 +156,8 @@ const Entrenamiento = () => {
           <Briska cual="kabuki" x={clave(g, [0, 60], [160, 330])} y={1580} k={460} gira={Math.sin(g / 4) * 3} brinco={Math.abs(Math.sin(g / 4)) * 14} />
         </Camara>
         <Golpe de={70} x={700} y={1050} r={420} />
-        <Ficha sello="謎" titulo="Olfato" de={0} color="#7d2f3a" fuente={PINCEL_JA} />
-        <Cartela txt={g < 70 ? 'Alguien ha podado el bonsái de más.' : 'Tenía ochenta años. Ahora tiene flequillo.'} de={8} a={134} />
+        <Ficha sello="謎" titulo="Olfato" de={0} color="#7d2f3a" fuente={PINCEL_JA} dur={D} />
+        <Cartela txt={g < 70 ? 'Alguien ha podado el bonsái de más.' : 'Tenía ochenta años. Ahora tiene flequillo.'} de={8} a={D - 1} />
       </Fondo></Sequence>
 
       {/* 話 · oído: el niño que salió de un melocotón */}
@@ -173,8 +173,8 @@ const Entrenamiento = () => {
           <Briska cual="haiku" x={790} y={1650} k={450} gira={g > 96 ? clave(g, [96, 104], [0, -16]) : 0} brinco={g > 96 ? Math.abs(Math.sin((g - 96) / 5)) * 30 : 0} />
         </Camara>
         <Golpe de={96} x={790} y={1300} r={300} />
-        <Ficha sello="話" titulo="Oído" de={0} color="#2f6f73" fuente={PINCEL_JA} />
-        <Cartela txt={g < 96 ? 'Un niño que salió de un melocotón.' : 'Ella solo ha preguntado qué fue del melocotón.'} de={8} a={134} />
+        <Ficha sello="話" titulo="Oído" de={0} color="#2f6f73" fuente={PINCEL_JA} dur={D} />
+        <Cartela txt={g < 96 ? 'Un niño que salió de un melocotón.' : 'Ella solo ha preguntado qué fue del melocotón.'} de={8} a={D - 1} />
       </Fondo></Sequence>
 
       {/* 史 · memoria: la historia pasa deprisa, y el maestro se duerme */}
@@ -190,8 +190,8 @@ const Entrenamiento = () => {
         </Camara>
         {g < 100 && g > 30 && <Velocidad cx={540} cy={880} hueco={520} color="rgba(28,26,23,.3)" n={30} />}
         <Golpe de={100} x={700} y={1250} r={460} />
-        <Ficha sello="史" titulo="Memoria" de={0} color={J.indigo} fuente={PINCEL_JA} />
-        <Cartela txt={g < 100 ? 'Mil quinientos años, de una sentada.' : 'El maestro se durmió en los samuráis. Ella, no.'} de={8} a={134} />
+        <Ficha sello="史" titulo="Memoria" de={0} color={J.indigo} fuente={PINCEL_JA} dur={D} />
+        <Cartela txt={g < 100 ? 'Mil quinientos años, de una sentada.' : 'El maestro se durmió en los samuráis. Ella, no.'} de={8} a={D - 1} />
       </Fondo></Sequence>
 
       {/* ráfaga final */}
@@ -224,31 +224,41 @@ const Libreta = () => (
 );
 const Momento = () => {
   const f = useCurrentFrame();
-  const busca = f < 190, sitio = Math.min(2, Math.floor((f - 30) / 34)), s = f - 200;   // s: fotograma dentro de la parte del sello
+  const P = 56, busca = f < 260, sitio = Math.min(2, Math.floor((f - 30) / P)), s = f - 270;   // s: fotograma dentro de la parte del sello
   const GOLPES = [14, 44, 74, 112];                                                     // mesa, barriga, libreta y, por fin, el pasaporte
   const n = GOLPES.filter(t => s >= t).length, vista = s < 40 ? 0 : s < 70 ? 1 : s < 100 ? 2 : 3;
   return (
     <AbsoluteFill>
       {busca ? <AbsoluteFill>
-        <Camara zoom={clave(f, [0, 30, 132, 144, 186], [1.3, 1, 1, 2.3, 2.9])} x={clave(f, [132, 144], [540, 330])} y={clave(f, [132, 144], [1100, 1060])} tiembla={f >= 30 && f < 132 && (f - 30) % 34 < 4 ? 22 : 0}>
+        <Camara zoom={clave(f, [0, 30, 198, 210, 252], [1.3, 1, 1, 2.3, 2.9])} x={clave(f, [198, 210], [540, 350])} y={clave(f, [198, 210], [1100, 1000])} tiembla={f >= 30 && f < 198 && (f - 30) % P < 4 ? 22 : 0}>
           <Santuario faroles={false} />
-          <Baozi x={330} y={1500} k={1.05} manos={f < 132 ? .7 : 0} arroz={false} boca={f < 30 ? 4 : 0} />
-          <Briska cual="viajera" x={f < 132 ? [760, 560, 900][Math.max(0, sitio)] : clave(f, [132, 146], [900, 640])} y={1600} k={360} espejo brinco={f < 132 ? Math.abs(Math.sin(f / 4)) * 26 : 0} gira={f >= 146 ? -10 : 0} />
+          <Baozi x={330} y={1500} k={1.05} manos={f < 198 ? .7 : 0} arroz={false} boca={f < 30 ? 4 : 0} />
+          {/* el taco del sello, pegado al sombrero con un grano de arroz de hace tres años */}
+          {f >= 214 && <svg width="1080" height="1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+            <g transform={`translate(436 ${clave(f, [214, 224], [900, 868], Easing.out(Easing.back(2)))}) rotate(18) scale(${clave(f, [214, 224], [.3, 1], Easing.out(Easing.back(2)))})`}>
+              <rect x="-26" y="-44" width="52" height="70" rx="8" fill="#b9824a" stroke="#3a2412" strokeWidth="5" />
+              <rect x="-26" y="14" width="52" height="16" rx="5" fill={J.rojo} stroke="#3a2412" strokeWidth="5" />
+              <path d="M-12 -30v34M2 -30v34" stroke="#8a5a2e" strokeWidth="3" opacity=".6" />
+              <ellipse cx="-30" cy="26" rx="9" ry="5" transform="rotate(-30 -30 26)" fill="#fff" stroke="#3a2412" strokeWidth="3" />
+            </g>
+          </svg>}
+          <Briska cual="viajera" x={f < 198 ? [760, 560, 900][Math.max(0, sitio)] : clave(f, [198, 212], [900, 640])} y={1600} k={360} espejo brinco={f < 198 ? Math.abs(Math.sin(f / 4)) * 26 : 0} gira={f >= 212 ? -10 : 0} />
           <Pulga x={60} y={1560} k={170} />
         </Camara>
         <Rotulazo txt="¿Y el sello?" y={420} de={4} a={30} tam={170} color={C.crema} giro={-5} />
-        {f >= 30 && f < 132 && <>
-          <Rotulazo key={'a' + sitio} txt={SITIOS[sitio][0]} y={330} de={30 + sitio * 34} a={30 + sitio * 34 + 34} tam={sitio === 2 ? 96 : 112} color={C.crema} giro={-3} ancho={980} />
-          <Rotulazo key={'b' + sitio} txt={SITIOS[sitio][1]} y={600} de={30 + sitio * 34 + 14} a={30 + sitio * 34 + 34} tam={96} color={J.sakura} giro={3} />
+        {f >= 30 && f < 198 && <>
+          <Rotulazo key={'a' + sitio} txt={SITIOS[sitio][0]} y={330} de={30 + sitio * P} a={30 + sitio * P + P} tam={sitio === 2 ? 96 : 112} color={C.crema} giro={-3} ancho={980} />
+          <Rotulazo key={'b' + sitio} txt={SITIOS[sitio][1]} y={600} de={30 + sitio * P + 14} a={30 + sitio * P + P} tam={96} color={J.sakura} giro={3} />
         </>}
-        {f >= 146 && <Velocidad cx={420} cy={860} hueco={clave(f, [146, 186], [640, 420])} opacidad={.7} />}
-        <Rotulazo txt="Cámara lenta" y={1300} de={148} a={188} tam={110} color={C.oro} giro={-3} />
-        <Cartela txt="Lo llevaba puesto. Desde hace tres años." de={150} a={190} tam={58} />
+        {f >= 212 && <Velocidad cx={540} cy={760} hueco={clave(f, [212, 252], [680, 520])} opacidad={.6} />}
+        <Rotulazo txt="Cámara lenta" y={300} de={214} a={256} tam={110} color={C.oro} giro={-3} />
+        <Golpe de={214} x={600} y={640} r={300} />
+        <Cartela txt="En el sombrero. Lo llevaba puesto. Tres años." de={216} a={260} tam={58} />
       </AbsoluteFill> : <Papel color={J.papel}>
         <Camara zoom={vista === 3 ? clave(s, [100, 112, 116, 160], [1.4, 1.4, 1, 1.1]) : 1.08} x={540} y={940} tiembla={GOLPES.some(t => s >= t && s < t + 8) ? (vista === 3 ? 40 : 20) : 0}>
-          {vista === 0 && <><Mesa />{n >= 1 && <Sello x={540} y={800} txt="日本" lado={170} de={200 + GOLPES[0]} gira={-14} letra={PINCEL_JA} />}</>}
+          {vista === 0 && <><Mesa />{n >= 1 && <Sello x={540} y={800} txt="日本" lado={170} de={270 + GOLPES[0]} gira={-14} letra={PINCEL_JA} />}</>}
           {vista === 1 && <Baozi x={540} y={1500} k={1.7} sellada={n >= 2} boca={n >= 2 ? 5 : 0} manos={.4} arroz={false} />}
-          {vista === 2 && <><Libreta />{n >= 3 && <Sello x={560} y={940} txt="日本" lado={250} de={200 + GOLPES[2]} gira={10} letra={PINCEL_JA} />}<Pulga x={640} y={1180} k={260} giro={10} /></>}
+          {vista === 2 && <><Libreta />{n >= 3 && <Sello x={560} y={940} txt="日本" lado={250} de={270 + GOLPES[2]} gira={10} letra={PINCEL_JA} />}<Pulga x={640} y={1180} k={260} giro={10} /></>}
           {vista === 3 && <>
             <div style={{position: 'absolute', left: 150, top: 480, width: 780, height: 980, background: C.tarjeta, borderRadius: 34, border: `10px solid ${C.jadeOsc}`, boxShadow: '0 30px 60px rgba(60,30,8,.35)', transform: 'rotate(-3deg)'}}>
               <div style={{margin: '50px 60px 0', fontFamily: SANS, fontWeight: 800, fontSize: 34, letterSpacing: '.16em', textTransform: 'uppercase', color: C.jadeOsc}}>Pasaporte de las mil huellas</div>
@@ -257,16 +267,16 @@ const Momento = () => {
             </div>
             <Sello x={370} y={960} txt="中国" lado={230} de={0} gira={-6} />
             {n >= 4 && <Mancha x={700} y={1100} r={190} color={J.rojo} semilla={21} opacidad={.9} k={clave(s, [112, 117], [.4, 1], Easing.out(Easing.quad))} />}
-            <Sello x={700} y={1100} txt="日本" lado={300} de={200 + GOLPES[3]} gira={13} letra={PINCEL_JA} />
+            <Sello x={700} y={1100} txt="日本" lado={300} de={270 + GOLPES[3]} gira={13} letra={PINCEL_JA} />
           </>}
         </Camara>
-        {GOLPES.map((t, i) => <Golpe key={i} de={200 + t} x={i === 3 ? 700 : 540} y={i === 3 ? 1100 : 900} r={i === 3 ? 640 : 380} />)}
-        {[['En la mesa.', 0], ['En su barriga.', 1], ['En mi libreta.', 2]].map(([txt, i]) => <Rotulazo key={i} txt={txt} y={1430} de={200 + GOLPES[i] + 3} a={200 + [40, 70, 100][i]} tam={120} color={C.tinta} sombra="rgba(255,244,220,.95)" giro={-3} />)}
-        {[0, 1, 2].map(i => <Rotulazo key={'t' + i} txt="toc" y={300} de={200 + GOLPES[i] + 1} a={200 + [40, 70, 100][i]} tam={150} color={J.rojo} sombra={C.tinta} giro={[-8, 6, -5][i]} fuente={SANS} cursiva={false} />)}
-        <Rotulazo txt="¡TOC!" y={170} de={200 + GOLPES[3] + 2} a={350} tam={230} color={J.rojo} sombra={C.tinta} giro={-8} fuente={SANS} cursiva={false} />
-        <Rotulazo txt="A la cuarta. Un poco torcido." y={1560} de={336} tam={92} color={C.tinta} sombra="rgba(255,244,220,.95)" giro={-2} ancho={900} />
+        {GOLPES.map((t, i) => <Golpe key={i} de={270 + t} x={i === 3 ? 700 : 540} y={i === 3 ? 1100 : 900} r={i === 3 ? 640 : 380} />)}
+        {[['En la mesa.', 0], ['En su barriga.', 1], ['En mi libreta.', 2]].map(([txt, i]) => <Rotulazo key={i} txt={txt} y={1560} de={270 + GOLPES[i] + 3} a={270 + [40, 70, 100][i]} tam={120} color={C.tinta} sombra="rgba(255,244,220,.95)" giro={-3} />)}
+        {[0, 1, 2].map(i => <Rotulazo key={'t' + i} txt="toc" y={300} de={270 + GOLPES[i] + 1} a={270 + [40, 70, 100][i]} tam={150} color={J.rojo} sombra={C.tinta} giro={[-8, 6, -5][i]} fuente={SANS} cursiva={false} />)}
+        <Rotulazo txt="¡TOC!" y={170} de={270 + GOLPES[3] + 2} a={420} tam={230} color={J.rojo} sombra={C.tinta} giro={-8} fuente={SANS} cursiva={false} />
+        <Rotulazo txt="A la cuarta. Un poco torcido." y={1560} de={406} tam={92} color={C.tinta} sombra="rgba(255,244,220,.95)" giro={-2} ancho={900} />
       </Papel>}
-      {f >= 186 && f < 204 && <AbsoluteFill style={{background: '#fff', opacity: 1 - Math.abs(f - 195) / 9}} />}
+      {f >= 256 && f < 274 && <AbsoluteFill style={{background: '#fff', opacity: 1 - Math.abs(f - 265) / 9}} />}
     </AbsoluteFill>
   );
 };
