@@ -6,6 +6,18 @@
 .ry-camara button { min-height: 52px; border-radius: 14px; border: 2px solid rgba(127, 127, 127, .35); background: transparent; color: inherit; font: 800 .9rem 'Nunito', system-ui, sans-serif; }
 .ry-camara button.puesta { border-color: #c8452c; background: rgba(200, 69, 44, .16); }
 .ry-boton { display: block; width: 100%; min-height: 54px; margin: 10px 0; border: 0; border-radius: 27px; background: #c8452c; color: #fff; font: 900 1.1rem 'Nunito', system-ui, sans-serif; cursor: pointer; }
+.ry-h { font-size: 1.05rem; margin: 16px 0 6px; display: flex; justify-content: space-between; align-items: center; }
+.ry-bolsa { font-weight: 900; color: #c8452c; }
+.ry-circuitos, .ry-taller { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ry-circuitos button { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; min-height: 62px; padding: 8px 12px; border-radius: 16px; border: 2px solid rgba(200, 69, 44, .45); background: rgba(200, 69, 44, .08); color: inherit; font: inherit; cursor: pointer; }
+.ry-circuitos button:disabled { opacity: .45; border-style: dashed; cursor: default; }
+.ry-circuitos span { flex: 1; } .ry-circuitos b { display: block; } .ry-circuitos small { display: block; opacity: .8; line-height: 1.25; }
+.ry-circuitos em { font-style: normal; font-weight: 900; font-size: 1.15rem; }
+.ry-taller { grid-template-columns: 1fr 1fr; }
+.ry-taller button { width: 100%; min-height: 78px; border-radius: 16px; border: 2px solid rgba(127, 127, 127, .35); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.ry-taller button:disabled { opacity: .55; cursor: default; } .ry-taller b, .ry-taller span, .ry-taller small { display: block; line-height: 1.25; }
+.ry-taller span { letter-spacing: 3px; color: #c8452c; }
+.ry-premio img { width: 72px; height: auto; display: block; margin: 0 auto; }
 .ry-otro { display: block; margin: 4px auto; min-height: 40px; border: 0; background: none; color: #7a2a1a; text-decoration: underline; font: 800 .9rem 'Nunito', system-ui, sans-serif; cursor: pointer; }
 
 html.ry-jugando { overflow: hidden; }

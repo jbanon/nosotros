@@ -3,15 +3,33 @@
 // El circuito es una línea cerrada con su anchura; a los lados hay pared. Paso fijo de 1/60 s y azar con semilla.
 (function (raiz) {
   const AJ = { DT: 1 / 60, ANCHO: 62, PARED: 92, R: 13, VMAX: 250, ACEL: 190, FRENO: 340, GIRO: 3.1, AGARRE: 7.5, VUELTAS: 3, TALLER: 2.6, PEDO: 18, CROQ: 8, CACAS: 3 };
+  // Cada circuito: un anillo alrededor de su monumento (radios cada pocos grados, así nunca se cruza consigo mismo) y su
+  // manera de ser: agarre del suelo, lo duros que van los rivales y los colores que pinta rally.js.
+  const anillo = (radios, ex, ey) => radios.map((r, i) => { const a = i / radios.length * 2 * Math.PI; return [Math.round(1000 + Math.cos(a) * r * ex), Math.round(850 + Math.sin(a) * r * ey)]; });
   const CIRCUITOS = [
-    { id: 'roma', nombre: 'Roma: la vuelta al Coliseo', puntos: [[300, 1250], [260, 850], [330, 480], [560, 280], [900, 260], [1080, 430], [1000, 640], [1130, 830], [1450, 780], [1620, 980], [1500, 1280], [1150, 1360], [900, 1180], [640, 1220], [520, 1400], [360, 1400]] },
+    { id: 'roma', nombre: 'Roma: la vuelta al Coliseo', lema: 'Para empezar: anchas las ganas, estrecha la paciencia.', agarre: 1, dureza: .7, monumento: 'coliseo',
+      puntos: [[300, 1250], [260, 850], [330, 480], [560, 280], [900, 260], [1080, 430], [1000, 640], [1130, 830], [1450, 780], [1620, 980], [1500, 1280], [1150, 1360], [900, 1180], [640, 1220], [520, 1400], [360, 1400]] },
+    { id: 'florencia', nombre: 'Florencia: bajo la cúpula', lema: 'Curvas de renacimiento: muy bonitas y muy cerradas.', agarre: 1, dureza: .95, monumento: 'cupula',
+      puntos: anillo([720, 700, 520, 660, 700, 560, 690, 720, 500, 640, 720, 560], 1.1, .95) },
+    { id: 'pisa', nombre: 'Pisa: torcida pero no caída', lema: 'Una recta larga. Aprovéchala y no mires la torre.', agarre: 1, dureza: 1, monumento: 'torre',
+      puntos: anillo([820, 780, 560, 470, 500, 760, 850, 760, 520, 470, 540, 760], 1.15, .85) },
+    { id: 'venecia', nombre: 'Venecia: entre canales', lema: 'Si te sales, hay agua. No la hay, pero tú piénsalo.', agarre: .92, dureza: .95, monumento: 'gondola', agua: true,
+      puntos: anillo([640, 760, 540, 720, 510, 740, 620, 760, 520, 700, 530, 760, 600, 720], 1.08, 1) },
+    { id: 'dolomitas', nombre: 'Dolomitas: la nieve del norte', lema: 'Resbala. Mucho. Frena antes de acordarte.', agarre: .5, dureza: 1, monumento: 'montana', nieve: true,
+      puntos: anillo([760, 640, 700, 520, 680, 780, 640, 560, 720, 760, 560, 680], 1.12, .95) },
+    { id: 'napoles', nombre: 'Nápoles: al pie del Vesubio', lema: 'Aquí el intermitente es decoración.', agarre: .95, dureza: 1.1, monumento: 'volcan',
+      puntos: anillo([780, 560, 760, 700, 480, 680, 800, 540, 740, 760, 500, 700, 600, 760], 1.12, .92) },
+    { id: 'amalfi', nombre: 'Amalfi: la gran final', lema: 'De noche, junto al mar, y con un coche negro esperando.', agarre: .95, dureza: 1.15, monumento: 'faro', agua: true, noche: true, jefe: true,
+      puntos: anillo([800, 620, 720, 560, 780, 640, 500, 720, 800, 560, 660, 540, 760, 600], 1.18, .9) },
   ];
+  /** El taller: cuatro cosas, tres niveles cada una. */
+  const TALLER = { motor: 'Motor', ruedas: 'Ruedas', blindaje: 'Chapa', armas: 'Armas' }, PRECIOS = [400, 900, 1600];
   // los coches: «maña» (cómo de fino traza), «punta» (velocidad), «lio» (ganas de tirar cosas), «lado» (por dónde le gusta ir)
   const PILOTOS = {
-    javi: { nombre: 'Javi', color: '#c0392b', maña: .9, punta: 1, lio: .5, lado: 0 }, raquel: { nombre: 'Raquel', color: '#8e44ad', maña: .96, punta: .97, lio: .35, lado: -.3 },
-    naia: { nombre: 'Naia', color: '#b9770e', maña: .82, punta: 1.02, lio: .4, lado: .4 }, marcos: { nombre: 'Marcos', color: '#1f5fa8', maña: .86, punta: 1.01, lio: .7, lado: -.45 },
-    elsa: { nombre: 'Elsa', color: '#16856b', maña: .84, punta: 1.05, lio: .45, lado: .15 }, miranda: { nombre: 'Miranda', color: '#d1497a', maña: .8, punta: .99, lio: .9, lado: .5 },
-    aroa: { nombre: 'Aroa', color: '#c2621a', maña: .85, punta: .98, lio: .55, lado: -.15 }, jefe: { nombre: 'BRISKA', color: '#15151a', maña: .98, punta: 1.07, lio: .9, lado: 0 },
+    javi: { nombre: 'Javi', color: '#c0392b', maña: .9, punta: 1, lio: .5, lado: 0, cro: 1, cac: 1, ped: 1 }, raquel: { nombre: 'Raquel', color: '#8e44ad', maña: .96, punta: .97, lio: .35, lado: -.3, cro: .7, cac: .5, ped: .6 },
+    naia: { nombre: 'Naia', color: '#b9770e', maña: .82, punta: 1.02, lio: .4, lado: .4, cro: .8, cac: 1, ped: 1.2 }, marcos: { nombre: 'Marcos', color: '#1f5fa8', maña: .86, punta: 1.01, lio: .7, lado: -.45, cro: 1.8, cac: .5, ped: .7 },
+    elsa: { nombre: 'Elsa', color: '#16856b', maña: .84, punta: 1.05, lio: .45, lado: .15, cro: .7, cac: .6, ped: 1 }, miranda: { nombre: 'Miranda', color: '#d1497a', maña: .8, punta: .99, lio: .9, lado: .5, cro: .8, cac: 2.2, ped: 1.6 },
+    aroa: { nombre: 'Aroa', color: '#c2621a', maña: .85, punta: .98, lio: .55, lado: -.15, cro: 1, cac: 1.2, ped: 1 }, jefe: { nombre: 'BRISKA', color: '#15151a', maña: .98, punta: 1.07, lio: .9, lado: 0, cro: 1.2, cac: 1.2, ped: 3 },
   };
   function azar(s) { let z = (Math.abs(s | 0) % 2147483646) + 1; return () => (z = (z * 48271) % 2147483647) / 2147483647; }
   const ang = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
@@ -32,19 +50,21 @@
   }
 
   function crear(op = {}) {
-    const c = CIRCUITOS[op.circuito || 0], L = traza(c), r = azar(op.semilla ?? 1), N = L.length;
+    const n = Math.max(0, Math.min(CIRCUITOS.length - 1, op.circuito | 0)), c = CIRCUITOS[n], L = traza(c), r = azar(op.semilla ?? 1), N = L.length;
     const yo = PILOTOS[op.yo] ? op.yo : 'javi';
     const otros = Object.keys(PILOTOS).filter(k => k !== yo && k !== 'jefe').map(k => [r(), k]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
-    const rivales = op.jefe ? ['jefe', otros[0], otros[1]] : otros.slice(0, 3);
+    const rivales = (op.jefe ?? c.jefe) ? ['jefe', otros[0], otros[1]] : otros.slice(0, 3), dureza = op.dureza ?? c.dureza;
+    // los rivales también pasan por el taller según avanza el campeonato
+    const suyas = quien => quien === 'jefe' ? { motor: 2, ruedas: 2, blindaje: 3, armas: 2 } : { motor: Math.floor(n / 2.5), ruedas: Math.floor(n / 2), blindaje: Math.floor(n / 3), armas: Math.floor(n / 3) };
     const mejoras = { motor: 0, ruedas: 0, blindaje: 0, armas: 0, ...(op.mejoras || {}) };
     const coches = [...rivales, yo].map((quien, i) => {
-      const k = (N - 4 - Math.floor(i / 2) * 5 + N) % N, p = L[k], lado = (i % 2 ? 1 : -1) * 24, mio = i === 3, M = mio ? mejoras : { motor: 0, ruedas: 0, blindaje: 0, armas: 0 };
+      const k = (N - 4 - Math.floor(i / 2) * 5 + N) % N, p = L[k], lado = (i % 2 ? 1 : -1) * 24, mio = i === 3, M = mio ? mejoras : suyas(quien);
       return { i, quien, mio, x: p.x - Math.sin(p.a) * lado, y: p.y + Math.cos(p.a) * lado, a: p.a, vx: 0, vy: 0, k, vuelta: -1, avance: (k - N), vida: 100, taller: 0, trompo: 0, lento: 0,
         croquetas: AJ.CROQ + M.armas * 4, cacas: AJ.CACAS + M.armas, pedo: AJ.PEDO * .5, recarga: 0, M, dinero: 0, llegado: 0, freno: false, giro: 0, semilla: r() * 100 };
     });
     const cosas = [];
     for (let j = 1; j <= 9; j++) { const k = Math.floor(N * j / 10), p = L[k], lado = (r() * 2 - 1) * 40; cosas.push({ tipo: j % 3 === 0 ? 'caja' : 'moneda', x: p.x - Math.sin(p.a) * lado, y: p.y + Math.cos(p.a) * lado, k, vuelve: 0 }); }
-    return { c, L, N, r, coches, cosas, tiros: [], minas: [], nubes: [], t: -3, estado: 'salida', ev: [], orden: coches.map(x => x.i), llegadas: 0, vueltas: op.vueltas || AJ.VUELTAS, dureza: op.dureza ?? 1 };
+    return { c, L, N, r, coches, cosas, tiros: [], minas: [], nubes: [], t: -3, estado: 'salida', ev: [], orden: coches.map(x => x.i), llegadas: 0, vueltas: op.vueltas || AJ.VUELTAS, dureza, circuito: n };
   }
 
   function dana(st, o, cuanto, de) {
@@ -78,8 +98,8 @@
     for (const b of st.coches) {
       if (b === o || b.taller > 0) continue;
       const d = Math.hypot(b.x - o.x, b.y - o.y), de = Math.abs(ang(Math.atan2(b.y - o.y, b.x - o.x) - o.a));
-      if (d < 260 && de < .22 && st.r() < P.lio * .03 * st.dureza) res.croqueta = true;
-      if (d < 110 && de > 2.4) { if (st.r() < P.lio * .012 * st.dureza) res.caca = true; if (st.r() < P.lio * .03) res.pedo = true; }
+      if (d < 260 && de < .22 && st.r() < P.lio * P.cro * .03 * st.dureza) res.croqueta = true;
+      if (d < 110 && de > 2.4) { if (st.r() < P.lio * P.cac * .012 * st.dureza) res.caca = true; if (st.r() < P.lio * P.ped * .03) res.pedo = true; }
     }
     return res;
   }
@@ -94,7 +114,7 @@
     let tope = AJ.VMAX * (1 + o.M.motor * .07);
     if (!o.mio) {
       // los rivales: cada cual su punta, y la goma para que la carrera no se rompa
-      const yo = st.coches[3], lejos = o.avance - yo.avance; tope *= P.punta * (.84 + .08 * st.dureza) * (lejos > 25 ? .88 : lejos < -70 ? 1.07 : 1);
+      const yo = st.coches[3], lejos = o.avance - yo.avance; tope *= P.punta * (.8 + .12 * st.dureza) * (lejos > 25 ? .88 : lejos < -70 ? 1.07 : 1);
     }
     const punto = st.L[o.k], fuera = Math.hypot(o.x - punto.x, o.y - punto.y);
     if (fuera > AJ.ANCHO) tope *= .62;
@@ -103,7 +123,7 @@
     else o.a = ang(o.a + o.giro * AJ.GIRO * (1 + o.M.ruedas * .08) * Math.min(1, .25 + Math.abs(dentro) / 120) * (1 - .22 * Math.min(1, Math.abs(dentro) / AJ.VMAX)) * dt);
     if (o.llegado) tope *= .4;
     dentro += (o.freno ? (dentro > 90 ? -AJ.FRENO : 0) : dentro < tope ? AJ.ACEL * (1 + o.M.motor * .1) : -AJ.ACEL) * dt;
-    lado *= Math.exp(-AJ.AGARRE * (1 + o.M.ruedas * .18) * dt);
+    lado *= Math.exp(-AJ.AGARRE * st.c.agarre * (1 + o.M.ruedas * .18) * dt);
     o.vx = Math.cos(o.a) * dentro - Math.sin(o.a) * lado; o.vy = Math.sin(o.a) * dentro + Math.cos(o.a) * lado;
     o.x += o.vx * dt; o.y += o.vy * dt;
     // por dónde va del circuito: se busca solo cerca de donde estaba (así no se puede atajar)
@@ -172,6 +192,6 @@
   const PREMIOS = [500, 300, 180, 100];
   const puesto = st => st.orden.indexOf(3) + 1;
 
-  const M = { AJ, CIRCUITOS, PILOTOS, PREMIOS, traza, crear, paso, puesto, dispara, caca, pedo, piensa };
+  const M = { AJ, CIRCUITOS, TALLER, PRECIOS, PILOTOS, PREMIOS, traza, crear, paso, puesto, dispara, caca, pedo, piensa };
   if (typeof module !== 'undefined') module.exports = M; else raiz.RallyMotor = M;
 })(this);

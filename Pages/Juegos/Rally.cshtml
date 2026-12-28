@@ -8,15 +8,19 @@
 <div class="ry" id="ry">
     <header class="ry-cab">
         <a class="ry-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
-        <div><p class="ry-ante">Italia · circuito de pruebas</p><h1>Rally a lo loco</h1></div>
+        <div><p class="ry-ante">Italia · campeonato</p><h1>Rally a lo loco</h1></div>
     </header>
-    <p>Cuatro cochecitos por las calles de Roma, tres vueltas y muy poca educación vial. El tuyo es el amarillo de Beppe.</p>
+    @Html.AntiForgeryToken()
+    <p>Cuatro cochecitos, siete circuitos y muy poca educación vial. El tuyo es el amarillo de Beppe.</p>
+    <h2 class="ry-h">Circuitos</h2>
+    <ol class="ry-circuitos" id="ry-circuitos"></ol>
+    <h2 class="ry-h">El taller <span class="ry-bolsa" id="ry-bolsa"></span></h2>
+    <ul class="ry-taller" id="ry-taller"></ul>
     <fieldset class="ry-camara" id="ry-camara">
         <legend>Cámara</legend>
         <button type="button" data-c="gira">Gira con la calle</button>
         <button type="button" data-c="fija">Fija, norte arriba</button>
     </fieldset>
-    <button type="button" class="ry-boton" id="ry-jugar">¡A correr!</button>
     <ul class="ry-reglas">
         <li>Acelera solo. <b>Desliza el pulgar izquierdo</b> de lado para girar: cuanto más, más gira.</li>
         <li><b>Croqueta</b>: al de delante. <b>Caca</b>: se queda en el suelo para el de detrás. <b>Pedo</b>: una nube que frena; se recarga sola.</li>
