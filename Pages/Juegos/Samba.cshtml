@@ -1,0 +1,60 @@
+@page
+@model Love.Pages.Juegos.SambaModel
+@{
+    ViewData["Title"] = "Ritmo de samba";
+    var f = Model.Ficha;
+    const int Prueba = Love.Services.SambaBrasil.TemasPrueba;
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mimo.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/samba.css" asp-append-version="true" />
+}
+<div class="sb" id="sb" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
+    <header class="sb-cab">
+        <a class="sb-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div><p class="sb-ante">Briska por el mundo</p><h1>Ritmo de samba</h1></div>
+    </header>
+    <p class="sb-entrada">Carnaval en Río. Briska desfila con un frutero en la cabeza y alguien tiene que llevar el ritmo. Ese alguien eres tú: ella solo lleva la fruta.</p>
+    <ul class="sb-cifras">
+        <li><b id="sb-total">@f.T.Values.Sum()</b><span>puntos</span></li>
+        <li><b id="sb-hechos">@f.T.Count/3</b><span>temas</span></li>
+    </ul>
+    <p class="sb-liston">@(f.T.Count >= Prueba ? "Reto superado. A por todas las clavadas." : $"El reto: aprobar {Prueba} temas.")</p>
+    <ol class="sb-niveles" id="sb-niveles"></ol>
+    <h2>Cómo se juega</h2>
+    <ul class="sb-reglas">
+        <li>Cuando una nota llegue a su <b>tambor</b>, tócalo. Clavada vale más que casi.</li>
+        <li>Sin fallar, los puntos se multiplican (hasta ×4) y la <b>comparsa</b> crece. Un golpe al aire la corta.</li>
+        <li>Un tema se aprueba acertando dos de cada tres notas, y abre el siguiente.</li>
+        <li>Se juega mejor con sonido. Si suena por unos auriculares sin cable, el juego se va ajustando solo de una vez a otra.</li>
+    </ul>
+    <p class="sb-creditos">Música: «Samba Funk», asociación Pulsabatouk (<a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener" target="_blank">CC BY 3.0</a>);
+        «Samba batucada», reinsamba (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>);
+        «Tico-Tico no Fubá», de Zequinha de Abreu, por la Orquestra Colbaz, 1931 (dominio público). Recortadas; de Wikimedia Commons.</p>
+</div>
+
+<div class="sb-pantalla" id="sb-pantalla" hidden>
+    <div class="sb-hud">
+        <button type="button" class="sb-mini" id="sb-salir" aria-label="Salir">✕</button>
+        <div class="sb-num"><b id="sb-puntos">0</b><span>puntos</span></div>
+        <div class="sb-num"><b id="sb-combo">×1</b><span>comparsa</span></div>
+        <button type="button" class="sb-mini" id="sb-pausa" aria-label="Pausa">❚❚</button>
+    </div>
+    <p class="sb-cual" id="sb-cual"></p>
+    <div class="sb-marco" id="sb-marco">
+        <canvas id="sb-canvas"></canvas>
+        <div class="sb-cartel" id="sb-cartel" hidden></div>
+    </div>
+    <div class="sb-tambores" id="sb-tambores">
+        <button type="button" data-k="0">Surdo</button>
+        <button type="button" data-k="1">Pandeiro</button>
+        <button type="button" data-k="2">Agogô</button>
+    </div>
+</div>
+<script id="sb-datos" type="application/json">@Html.Raw(Model.Datos.Replace("</", "<\\/"))</script>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script src="/js/mundo/mimo.js" asp-append-version="true"></script>
+    <script src="/js/mundo/samba-motor.js" asp-append-version="true"></script>
+    <script src="/js/mundo/samba.js" asp-append-version="true"></script>
+}
