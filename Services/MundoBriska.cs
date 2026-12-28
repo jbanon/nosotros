@@ -534,6 +534,10 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Cuento(Grecia, "ciclope", "Ulises y el cíclope", "Una cueva llena de quesos, un gigante de un solo ojo y un hombre que dijo llamarse Nadie"),
         Historia(Grecia, "juegos", "La carrera de los mil años", "Olimpia: un cocinero con corona de olivo, una tregua, una princesa con caballos y la vuelta en 1896"),
         Historia(Grecia, "anticitera", "La máquina del fondo del mar", "Unos buscadores de esponjas, un pedazo de bronce verde y treinta ruedas que sabían dónde estaba la Luna"),
+        Cuento(Marruecos, "erizo", "El erizo y el chacal", "Un campo a medias, cebollas, trigo y un pozo con dos cubos: un cuento amazig donde gana el pequeño"),
+        Cuento(Marruecos, "hdidan", "Hdidán y la ogresa", "Siete hermanos, una casa de hierro y una ogresa con muy mal despertar"),
+        Historia(Marruecos, "battuta", "El chico que no volvía por el mismo camino", "Ibn Battuta, de Tánger: un burro, veintinueve años, ciento veinte mil kilómetros y ningún cuaderno"),
+        Historia(Marruecos, "fatima", "La escuela del tejado verde", "Fátima al Fihri y Al Qarawiyyin: dos hermanas, un corro en cada columna y una puerta con cuatro llaves"),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen

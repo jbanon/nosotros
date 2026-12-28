@@ -30,6 +30,20 @@ a WebP, sin recortes ni más cambios. El autor y la licencia de cada foto van en
 Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios (salvo `dromedarios.webp`, recortada por los lados a 1146×716 para que las piezas no salgan demasiado alargadas); en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle.
 
+## Historia (`marruecos/historia/*.md`, imágenes en `img/mundo/marruecos/historia/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `battuta.webp` | Ibn Battuta en Egipto, grabado de «Découverte de la Terre» de Julio Verne (1878) | <https://commons.wikimedia.org/wiki/File:D%C3%A9couverte_de_la_Terre_023.jpg> | Léon Benett | Dominio público |
+| `rutas.webp` | Mapa de los tres viajes de Ibn Battuta (rótulos en árabe, 2019) | <https://commons.wikimedia.org/wiki/File:Ibn_Battuta_journeys_routes-ar.png> | Michel Bakni | CC BY-SA 4.0 |
+| `libro.webp` | Copia de 1836 (El Cairo) de partes del libro de Ibn Battuta, expuesta en Berlín (2019) | <https://commons.wikimedia.org/wiki/File:Historic_copy_of_selected_parts_of_the_Travel_Report_by_Ibn_Battuta,_1836_CE,_Cairo.jpg> | Osama Shukir Muhammed Amin | CC BY-SA 4.0 |
+| `puerta.webp` | Entrada de la biblioteca de Al Qarawiyyin en la plaza Seffarine, Fez (2010) | <https://commons.wikimedia.org/wiki/File:Qarawiyyin_library_gate_on_Place_Seffarine_01.jpg> | Robert Prazeres | CC BY-SA 4.0 |
+| `sala.webp` | Sala de lectura de la biblioteca de Al Qarawiyyin (2007) | <https://commons.wikimedia.org/wiki/File:Qarawiyine_library_reading_room_(589089843)_(edited).jpg> | Maureen, de Buffalo (retocada y recortada por Robert Prazeres) | CC BY 2.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-28 y reducidas a 1000 px de ancho como máximo, en WebP, sin más cambios.
+Los cuentos («El erizo y el chacal», de la tradición amazig, y «Hdidán y la ogresa», de la tradición oral marroquí) no tienen autor
+y están contados de nuevo, suavizados.
+
 ## La radio de la azotea (`marruecos/musica.json`, sonido en `marruecos/musica/*.m4a`)
 
 | Fichero | Pieza | Origen | Autor de la obra | Intérprete | Licencia de la grabación |
