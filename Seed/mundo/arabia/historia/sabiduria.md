@@ -1,4 +1,4 @@
-Tercer día de caravana. Vamos tan despacio que hoy me ha adelantado un escarabajo, y eso que yo voy montada. La maestra Yamila dice que no es lentitud: es que no hay ningún sitio que se vaya a mover de donde está.
+Segundo día de caravana. Vamos tan despacio que hoy me ha adelantado un escarabajo, y eso que yo voy montada. La maestra Yamila dice que no es lentitud: es que no hay ningún sitio que se vaya a mover de donde está.
 
 A mediodía, cuando el sol aprieta, la caravana para. Es la hora de las historias de verdad.
 

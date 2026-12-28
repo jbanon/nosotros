@@ -1,4 +1,4 @@
-Última noche antes del oasis. La maestra Yamila nos ha hecho subir a una duna, la más alta, y ha mandado apagar el fuego de abajo.
+La misma noche del pozo, más tarde. Briska no se dormía, por lo del genio, y la maestra Yamila ha dicho que para eso hay remedio. Nos ha hecho subir a una duna, la más alta, y ha mandado apagar el fuego de abajo.
 
 —Sin luz —dijo—. Si no, no se ve.
 
