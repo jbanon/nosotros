@@ -159,7 +159,7 @@
   function nueva(semilla) {
     st = M.crear({ semilla: semilla ?? ((Math.random() * 0x7fffffff) | 0) });
     cam = -PIE + 1; acum = 0; pide = null; avisado = {}; hitoPrueba = false; salpica = []; rotulos = []; hudAntes = ''; paso = 0; pintaHud();
-    fase = 'lista';
+    fase = 'lista'; enviada = true;
     muestra(`<p class="cq-sobre">Japón · Prueba de los reflejos</p><h2>Cruza, Briska</h2>
       <p class="cq-frase">Toca para saltar adelante. Desliza para ir a un lado o atrás.</p>
       <p class="cq-meta">${mejor >= PRUEBA ? `Tu mejor carrera: <b>${mejor} filas</b>.` : `La prueba: <b>${PRUEBA} filas</b> de una sentada.${mejor ? ` Llevas ${mejor}.` : ''}`}</p>
@@ -169,31 +169,40 @@
     pantalla.hidden = false; document.body.classList.add('cq-jugando'); medidas(); nueva(semilla);
     cancelAnimationFrame(raf); antes = performance.now(); raf = requestAnimationFrame(cuadro);
   }
-  function sal() {
+  async function sal() {
+    const empezada = fase === 'juego' || fase === 'pausa' || fase === 'final';
     fase = 'fuera'; cancelAnimationFrame(raf); pantalla.hidden = true; cartel.hidden = true; document.body.classList.remove('cq-jugando');
+    if (empezada && st.pasos > 1) await envia(1);   // salir a media carrera también cuenta: lo andado, andado está
     if (jugadas) location.reload();   // la ficha de la página, al día
   }
   function pausa(pon) {
     if (pon && fase === 'juego') { fase = 'pausa'; muestra(`<h2>Pausa</h2><p class="cq-meta">La ola también espera. Es una ola educada.</p><button type="button" class="mu-boton" data-va="sigue">Seguir</button><button type="button" class="cq-otro" data-va="sal">Salir</button>`); }
     else if (!pon && fase === 'pausa') { cartel.hidden = true; fase = 'juego'; antes = performance.now(); acum = 0; }
   }
+  // Manda la carrera al servidor (una vez por partida). Devuelve lo que contesta o null.
+  let enviada = true;
+  async function envia(intentos) {
+    if (enviada) return null; enviada = true; jugadas++;
+    const m = { filas: st.pasos, croquetas: st.croquetas, seg: Math.max(1, Math.round(st.t * 10) / 10) };
+    for (let i = 0; i < intentos; i++) {
+      try {
+        const x = await fetch('/Mundo/Japon/Cruza?handler=Fin', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token() }, body: JSON.stringify(m) });
+        if (x.ok) return await x.json(); if (x.status < 500) return null;
+      } catch { /* sin red: se reintenta */ }
+      if (i < intentos - 1) await new Promise(ok => setTimeout(ok, 700 * (i + 1)));
+    }
+    return null;
+  }
   async function acaba() {
     const [titulo, frase] = CAUSAS[st.causa] || ['Fin', ''];
-    const filas = st.pasos, croquetas = st.croquetas, seg = Math.round(st.t * 10) / 10, puntos = st.puntos;
+    const filas = st.pasos, croquetas = st.croquetas, puntos = st.puntos;
     const cab = `<p class="cq-sobre">${esc(titulo)}</p><h2>${filas} filas</h2><p class="cq-frase">${esc(frase)}</p>
       <p class="cq-puntos"><b>${puntos}</b> puntos · ${croquetas} ${croquetas === 1 ? 'croqueta' : 'croquetas'}</p>`;
     const botones = `<button type="button" class="mu-boton" data-va="otra">Otra vez</button><button type="button" class="cq-otro" data-va="sal">Salir</button>`;
     muestra(cab + `<p class="cq-meta">Apuntando…</p>` + botones);
-    SON.fin(); jugadas++;
-    let r = null;
-    for (let i = 0; i < 3 && !r; i++) {
-      try {
-        const x = await fetch('/Mundo/Japon/Cruza?handler=Fin', { method: 'POST', headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token() }, body: JSON.stringify({ filas, croquetas, seg }) });
-        if (x.ok) r = await x.json(); else if (x.status < 500) break;
-      } catch { /* sin red: se reintenta */ }
-      if (!r) await new Promise(ok => setTimeout(ok, 700 * (i + 1)));
-    }
-    if (fase !== 'final') return;   // ya ha empezado otra o ha salido
+    SON.fin();
+    const partida = st, r = await envia(3);
+    if (st !== partida) return;
     if (!r) return muestra(cab + `<p class="cq-meta mal">No se ha podido apuntar (¿sin conexión?). Esta carrera no cuenta.</p>` + botones);
     const era = mejor; mejor = Math.max(mejor, filas); total = r.croquetas;
     const lineas = [];
@@ -209,7 +218,7 @@
   cartel.addEventListener('click', e => {
     const va = e.target.closest('[data-va]')?.dataset.va; if (!va) return;
     audio();
-    if (va === 'empieza') { cartel.hidden = true; fase = 'juego'; antes = performance.now(); acum = 0; }
+    if (va === 'empieza') { cartel.hidden = true; enviada = false; fase = 'juego'; antes = performance.now(); acum = 0; }
     else if (va === 'otra') nueva();
     else if (va === 'sigue') pausa(false);
     else if (va === 'sal') sal();

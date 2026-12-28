@@ -152,7 +152,7 @@
 
     <h2 class="rc-titulo">🏅 Juego a juego</h2>
     <div class="rc-juegos">
-        @foreach (var j in Marcas.Solos.Where(j => j.Id != Love.Services.CruzaJapon.Juego || Love.Services.MundoBriska.Japon.YaAbierto))
+        @foreach (var j in Marcas.Solos.Where(j => !Marcas.DePaisCerrado(j.Id)))
         {
             if (j.Id == "borron" && !await Borron.Puede(User)) { continue; }   // mientras Javi no lo abra
             var l = Model.Clasif.GetValueOrDefault(j.Id) ?? new();

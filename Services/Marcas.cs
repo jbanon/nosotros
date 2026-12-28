@@ -163,7 +163,7 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
     }
 
     /// <summary>¿Es de un país de «Briska por el mundo» que aún no ha abierto? (su juego o una de sus Briskas)</summary>
-    static bool DePaisCerrado(string juego) => MundoBriska.Paises.Any(p => !p.YaAbierto &&
+    public static bool DePaisCerrado(string juego) => MundoBriska.Paises.Any(p => !p.YaAbierto &&
         ((p == MundoBriska.Japon && juego == CruzaJapon.Juego) || (juego.StartsWith("briska:") && p.Briskas.Any(b => b.Id == juego[7..]))));
 
     public async Task Anunciar(int u, string juego, int valor)
@@ -315,7 +315,7 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         {
             var f = await FichaDe(u);
             foreach (var (k, m) in f.J)
-                if (res.ContainsKey(k) && m.M > 0) res[k].Add(new Fila(u, m.M, m.N, m.F));
+                if (res.ContainsKey(k) && m.M > 0 && !DePaisCerrado(k)) res[k].Add(new Fila(u, m.M, m.N, m.F));
         }
         // Partidas diarias y semanales (en la base de datos)
         var claves = new[] { "globos", "arkanoid", "comecocos", "linea", "historia" };
@@ -370,7 +370,7 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         var jugadas = usuarios.ToDictionary(k => k, _ => new Dictionary<string, int>());
         foreach (var (k, l) in clasif) foreach (var f in l) if (jugadas.ContainsKey(f.U)) jugadas[f.U][k] = f.Partidas;
         foreach (var u in usuarios)
-            foreach (var (k, m) in (await FichaDe(u)).J) if (m.N > jugadas[u].GetValueOrDefault(k)) jugadas[u][k] = m.N;   // también las partidas sin récord
+            foreach (var (k, m) in (await FichaDe(u)).J) if (!DePaisCerrado(k) && m.N > jugadas[u].GetValueOrDefault(k)) jugadas[u][k] = m.N;   // también las partidas sin récord
         var diarias = await db.JuegoPartidas.Where(p => p.Fin != null).GroupBy(p => new { p.UsuarioId, p.Juego }).Select(g => new { g.Key.UsuarioId, g.Key.Juego, N = g.Count() }).ToListAsync();
         foreach (var d in diarias) if (jugadas.ContainsKey(d.UsuarioId) && Buscar(d.Juego) != null) jugadas[d.UsuarioId][d.Juego] = d.N;
         foreach (var (k, l) in duelos) foreach (var c in l)

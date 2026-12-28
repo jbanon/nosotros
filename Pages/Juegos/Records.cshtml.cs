@@ -138,7 +138,7 @@ public class RecordsModel(AppDb db, Marcas marcas, Briskas briskas, Cuescos cues
         if (colec != null) Curiosidades.Add(new("🐾", "Coleccionista", $"{colec.NBriskas} de {TotalBriskas}", $"{colec.P.Nombre} va a la cabeza en Briskas"));
 
         // Últimos récords y Briskas nuevas
-        foreach (var no in (await marcas.Noticias()).DistinctBy(n => (n.U, n.J)).Take(8))   // la última de cada uno en cada juego
+        foreach (var no in (await marcas.Noticias()).Where(n => !Marcas.DePaisCerrado(n.J)).DistinctBy(n => (n.U, n.J)).Take(8))   // la última de cada uno en cada juego
         {
             if (!todos.TryGetValue(no.U, out var p)) continue;
             if (no.J.StartsWith("briska:"))

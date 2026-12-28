@@ -594,7 +594,8 @@ html:has(.mu-japon) body {
 .cz-pantalla .cq-mini-btn { border-color: rgba(244, 239, 226, .4); color: #f4efe2; }
 .cz-pantalla .cq-hud-num span { color: #c6d3ea; } .cz-pantalla .cq-hud-num b { color: #fff3c4; }
 .cz-hud { flex-direction: row; gap: 12px; font-size: .8rem; color: #c6d3ea; }
-.cz-hud span { white-space: nowrap; } .cz-hud b { font-family: 'Nunito', system-ui, sans-serif; font-size: 1.15rem; font-weight: 800; color: #f4efe2; font-variant-numeric: tabular-nums; }
+.cz-hud span { white-space: nowrap; }
+@media (max-width: 359px) { .cz-hud { flex-direction: column; gap: 0; font-size: .72rem; line-height: 1.15; } .cz-hud b { font-size: .95rem; } .cz-pantalla .cq-hud { gap: 6px; } .cz-pantalla .cq-mini-btn { width: 36px; height: 36px; } } .cz-hud b { font-family: 'Nunito', system-ui, sans-serif; font-size: 1.15rem; font-weight: 800; color: #f4efe2; font-variant-numeric: tabular-nums; }
 .cz-pantalla .cq-cartel { box-shadow: 0 0 0 2px #b3261e, 0 18px 40px rgba(0, 0, 0, .55); }
 .cz-pantalla .cq-sobre, .cz-pantalla .cq-otro { color: #2b4f86; }
 @media (prefers-color-scheme: dark) { .cz-cifras b { color: #f08a7c; } }
