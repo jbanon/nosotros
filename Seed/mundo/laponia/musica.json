@@ -1,0 +1,28 @@
+[
+  {
+    "id": "vals",
+    "hanzi": "Gammelvals",
+    "titulo": "El vals viejo",
+    "instrumento": "Violín",
+    "seg": 86,
+    "nota": "Un violín solo, tocando un vals de los de antes: «gammelvals» quiere decir eso, «vals viejo». Lo grabó en noviembre de 1957 un equipo de la radio sueca que recorrió Finlandia con un magnetófono, de pueblo en pueblo, apuntando lo que tocaba la gente en las bodas y en los bailes. Hay que decirlo claro: no es música de Laponia ni del pueblo sami. Es música popular finlandesa, de la costa del oeste, donde se habla sueco. No sabemos cómo se llamaba el violinista: la ficha no lo dice. Es la que suena bajito en la portada.",
+    "pulga": "Briska ha preguntado quién toca. Le he dicho que no se sabe. Se ha quedado mirando el altavoz con mucha pena, por si salía. No ha salido.",
+    "autor": "Tradicional",
+    "interprete": "Violinista sin nombrar; grabación de campo de Sveriges Radio (Matts Arnberg), 24-11-1957; Svenskt visarkiv",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Gammelvals_-_SMV_-_SVA_BB_5379_18.wav"
+  },
+  {
+    "id": "janka",
+    "hanzi": "Jenkka",
+    "titulo": "La jenkka",
+    "instrumento": "Violín",
+    "seg": 86,
+    "nota": "La jenkka es el baile de pareja más finlandés que hay: pasitos cortos, un saltito y vuelta, todo muy deprisa, que por algo se baila en un sitio donde hace frío. Es prima del chotis, que salió de Centroeuropa y acabó bailándose en media Europa, cada país a su manera. Esta se grabó el mismo día de 1957, también a violín solo, y se oye la cinta. Tampoco es de Laponia: es del oeste de Finlandia. Aquí arriba se ha bailado igual, que el frío es el mismo.",
+    "pulga": "La maestra dice que ella no baila. Luego ha sonado esto y ha movido una pezuña. Solo una. Dice que era un picor.",
+    "autor": "Tradicional",
+    "interprete": "Violinista sin nombrar; grabación de campo de Sveriges Radio (Matts Arnberg), 24-11-1957; Svenskt visarkiv",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Jänka_-_schottis_-_SMV_-_SVA_BB_5379_21.wav"
+  }
+]

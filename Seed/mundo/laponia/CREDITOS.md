@@ -29,3 +29,24 @@ a WebP, sin recortes ni más cambios. El autor y la licencia de cada foto van en
 
 Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle. 
+
+## La música del baile (`laponia/musica.json`, sonido en `laponia/musica/*.m4a`)
+
+| Fichero | Pieza | Origen | Autor de la obra | Intérprete | Licencia de la grabación |
+|---|---|---|---|---|---|
+| `vals.m4a` | «Gammelvals» (vals viejo), violín solo | <https://commons.wikimedia.org/wiki/File:Gammelvals_-_SMV_-_SVA_BB_5379_18.wav> | Tradicional | Violinista sin nombrar en la ficha; grabación de campo de Sveriges Radio («Finlandsresan 1957», Matts Arnberg), 24-11-1957; Musikverket / Svenskt visarkiv | CC0 |
+| `janka.m4a` | «Jänka / schottis» (jenkka), violín solo | <https://commons.wikimedia.org/wiki/File:Jänka_-_schottis_-_SMV_-_SVA_BB_5379_21.wav> | Tradicional | Ídem | CC0 |
+
+**No es música de Laponia ni sami**: son grabaciones de la Finlandia costera de habla sueca (Ostrobotnia). Así se dice en la app.
+No se ha buscado joik (es personal y a veces sagrado). El kantele casero de Commons se descartó.
+Descargadas de Wikimedia Commons por Atlas. Elegidas por Arq el 2026-12-28 (la 2 tranquila y de fondo, la 6 con marcha), porque
+Javier dijo «las dudas, lo recomendado»; él puede cambiarlas. Nadie las ha oído: ni Atlas ni Fable pueden.
+Cambios: silencio recortado al principio y al final, volumen igualado a −19 LUFS (loudnorm de ffmpeg en dos pasadas) y conversión
+a AAC (80 kbps). Enteras, sin cortes. Solo se sirven dentro de la app, con sesión.
+
+`musica/fondo.m4a` (la música de fondo de la portada, apagada por defecto) es `vals.m4a`, entera y en bucle, a −28 LUFS, con un
+fundido de entrada de 1,5 s.
+
+## El corto (`laponia/episodio7.mp4`)
+
+Las mismas dos grabaciones, cortadas a la medida de las escenas con `tools/mundo/corto/musica7.sh`. Dibujos propios.

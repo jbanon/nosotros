@@ -271,7 +271,7 @@ const Remate = () => {
   );
 };
 
-export const CREDITO_MUSICA7 = <>Música: pendiente de elegir</>;
+export const CREDITO_MUSICA7 = <>Música: un vals viejo y una jenkka a violín, grabados en Finlandia en 1957<br />por Sveriges Radio (Svenskt visarkiv, CC0)</>;
 
 const LISTA = [Leyenda, Verdad, Maestra, Entrenamiento, Momento, Remate,
   () => <Creditos musica={CREDITO_MUSICA7} sello="LAPPI" fuente={PINCEL_FI} tamSello={.5} titulo="Episodio 7: Laponia" con={<>Con Briska, Bripulgosa<br />y la maestra Aila</>}

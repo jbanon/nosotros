@@ -43,6 +43,5 @@ solo 史 日本 犬 着 絵 話 謎 遊 音). Música: `./musica3.sh carpeta` (t
 Mismo molde. `src/Corto7.jsx` son sus siete escenas y `src/laponia.jsx` el recortable (la tundra, la aurora, la maestra Aila de cuerpo
 entero, los renos, el trineo, la caja de juguetes y las huellas). Composición `Episodio7`; resultado en `Seed/mundo/laponia/episodio7.mp4`
 (+ `episodio7.jpg`). El finés sale de `public/pincelfi.woff2` (el recorte de Josefin Sans de la app). El «cliente del norte» no sale ni se
-nombra: solo sus huellas. **Falta la música** (`public/musica7.m4a` y el crédito `CREDITO_MUSICA7`); para mirar fotogramas sin ella,
-`--props='{"conMusica":false}'`.
+nombra: solo sus huellas. Música: `./musica7.sh carpeta` (un vals y una jenkka a violín de 1957, CC0; ver `Seed/mundo/laponia/CREDITOS.md`).
 

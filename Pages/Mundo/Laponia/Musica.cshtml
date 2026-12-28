@@ -1,0 +1,55 @@
+@page
+@model Love.Pages.Mundo.Laponia.MusicaModel
+@{
+    ViewData["Title"] = "La música del baile · Laponia";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosLaponia" />
+<div class="mu mu-china mu-laponia ms">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Laponia" aria-label="Volver a Laponia">‹</a>
+        <span class="mu-sello" lang="fi" title="ääni · sonido">ääni</span>
+        <div>
+            <p class="cq-ante">Laponia · Y además</p>
+            <h1>La música del baile</h1>
+        </div>
+    </header>
+
+    <p class="ms-entra">En invierno, aquí arriba, la noche es larga y el baile calienta. Eero tiene estas dos en una cinta. Son de 1957, de un violín solo, y no son de Laponia sino del oeste de Finlandia: la maestra quiere que conste. Dale a una y déjala sonar: cuando acaba, sigue la otra.</p>
+
+    <section class="ms-ahora" id="ms-ahora" aria-live="polite">
+        <button type="button" class="ms-dale" id="ms-dale" aria-label="Tocar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ms-i-toca" d="M8 5.5v13l11-6.500z" /><path class="ms-i-para" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" /></svg>
+        </button>
+        <div class="ms-ahora-txt">
+            <small id="ms-instr">Elige una pieza</small>
+            <b id="ms-tit">La música del baile</b>
+            <span id="ms-sub">Dos piezas · casi tres minutos</span>
+        </div>
+        <div class="ms-barra" id="ms-barra" role="slider" tabindex="0" aria-label="Por dónde va" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="ms-va"></i></div>
+        <p class="ms-tiempo"><span id="ms-t">0:00</span><span id="ms-d">0:00</span></p>
+    </section>
+
+    <ol class="ms-lista" id="ms-lista" data-pais="Laponia" data-album="La música del baile">
+        @foreach (var p in Model.Lista)
+        {
+            <li class="ms-pieza" data-id="@p.Id" data-src="/Mundo/Laponia/Musica?handler=Pieza&id=@p.Id&v=@Model.Version(p.Id)" data-tit="@p.Titulo" data-instr="@p.Instrumento">
+                <button type="button" class="ms-toca" aria-label="Tocar «@p.Titulo»">
+                    <span class="ms-txt"><small>@p.Instrumento · @p.Dura</small><b>@p.Titulo</b></span>
+                    <span class="ms-ondas" aria-hidden="true"><i></i><i></i><i></i></span>
+                </button>
+                <p class="ms-nota">@p.Nota</p>
+                <p class="ms-pulga"><img src="/img/briska/premios/bripulgosa.webp" alt="" width="30" height="34" loading="lazy" />@p.Pulga</p>
+                <p class="ms-credito">@if (p.Hanzi.Length > 0) { <span lang="sv">@p.Hanzi</span><text> · </text> }@p.Autor. Toca: @p.Interprete. <a href="@p.Fuente" target="_blank" rel="noopener">@p.Sitio</a>, <a href="@p.LicenciaUrl" target="_blank" rel="noopener">@p.Licencia</a>.</p>
+            </li>
+        }
+    </ol>
+    <p class="cq-nota">Dos grabaciones de campo de 1957 que su archivo ha cedido al dominio público (CC0). Aquí solo se les ha igualado el volumen. Si se apaga la pantalla, la música puede pararse: depende del móvil.</p>
+    <audio id="ms-audio" preload="none"></audio>
+</div>
+@section Scripts {
+    <script src="/js/mundo/musica.js" asp-append-version="true"></script>
+}

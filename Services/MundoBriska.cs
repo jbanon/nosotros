@@ -251,6 +251,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Extras =
         [
             new("tour", "retki", "retki · excursión", "Un paseo por Laponia", "Del círculo polar hacia arriba, pisando donde pisa la maestra.", null),
+            new("musica", "ääni", "ääni · sonido", "La música del baile", "Un vals viejo y una jenkka, a violín solo, grabados en 1957.", "/Mundo/Laponia/Musica"),
         ],
     };
 
