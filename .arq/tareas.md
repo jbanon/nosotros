@@ -70,6 +70,7 @@
 ## Ideas apuntadas (sin empezar, 2026-11-10)
 Javier las dejó apuntadas para hacer más adelante; también pueden entrar como casillas del adviento.
 - **Arkanoid sencillo**: pala, pelota y ladrillos, pensado para el móvil.
+- **Buscaminas** y **solitario** (Klondike) con la mecánica de los de Windows (Javier, 2026-12-28). Aspecto y nombres nuestros, con Briska (p. ej., cacas en vez de minas); pensados para el móvil y con modo oscuro.
 - **La cocina de Julia** (Javier, 2026-11-15). Sección con unos 40 clásicos franceses propuestos y buscador por
   nombre o ingrediente principal.
   - **Generar:** al elegir una, el agente (reutilizando `TipoTareaAgente.Receta`) la escribe AL ESTILO de Julia
