@@ -1,0 +1,22 @@
+{
+  "puzzles": [
+    {
+      "id": "bisonte", "titulo": "Una montaña con cuernos", "lugar": "Bisonte en Yellowstone", "w": 1280, "h": 800,
+      "dato": "La joroba del bisonte no es grasa, como la del dromedario: es músculo. Sujeta una cabeza enorme, que en invierno usa de pala quitanieves, barriendo a un lado y a otro hasta dar con la hierba de debajo. El pelo de delante es tan espeso que la nieve se le queda encima sin derretirse, porque no deja escapar el calor. En primavera lo muda a jirones y parece un sofá viejo. Para quitarse los bichos se revuelca en la tierra y deja unos hoyos redondos que se ven durante años. Las crías nacen de color naranja, y los guardas las llaman perritos rojos. Yellowstone es el único sitio del país donde ha habido bisontes salvajes sin interrupción desde siempre.",
+      "pulga": "Briska ha oído lo de los perritos rojos y ha querido conocerlos, por si eran primos. Le he dicho que pesan veinte kilos nada más nacer. Ha dicho que entonces son primos mayores. Yo he mirado al bisonte con la lupa, desde lejos, buscando compañeras de oficio. Con ese pelo tiene que haber un pueblo entero. No me he acercado a saludar.",
+      "autor": "Frank Schulenburg", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:American_bison_in_Yellowstone_National_Park.jpg"
+    },
+    {
+      "id": "goldengate", "titulo": "La puerta dorada", "lugar": "Golden Gate desde Battery East", "w": 1280, "h": 800,
+      "dato": "El nombre no es del puente: es del estrecho que cruza, la entrada de la bahía, que se llamaba Puerta Dorada mucho antes de que hubiera nada construido. El edificio de ladrillo que se ve debajo es un fuerte de 1861. Para no derribarlo, los ingenieros hicieron pasar el puente por encima con un arco. La obra duró cuatro años. Los obreros trabajaban a más de doscientos metros, con viento, y por primera vez en una obra así llevaban casco y tenían debajo una red de seguridad, como los trapecistas. La red salvó a diecinueve hombres. El día de la inauguración no dejaron pasar coches: doscientas mil personas lo cruzaron andando, en patines y hasta con zancos.",
+      "pulga": "Briska ha preguntado si ella lo habría cruzado la primera. Le he dicho que había doscientas mil personas. Ha dicho que entonces la segunda. Hoy lo cruzan más de cien mil coches al día. He intentado contarlos. Al llegar a cuarenta y uno ha pasado un camión de dieciocho ruedas que ha tocado la bocina como un barco. Briska ha movido el rabo hasta que se ha perdido de vista.",
+      "autor": "Frank Schulenburg", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg"
+    },
+    {
+      "id": "manantial", "titulo": "El ojo de colores", "lugar": "Gran Fuente Prismática, Yellowstone", "w": 1280, "h": 818,
+      "dato": "Esto no es un dibujo: es un charco de agua caliente visto desde un avión. Mide unos cien metros de lado a lado, como un campo de fútbol, y es la fuente termal más grande del país. Las personas son esos puntitos de la pasarela de abajo. El centro es azul porque el agua, que sube hirviendo desde muy hondo, está tan caliente y tan limpia que allí no vive nada. Hacia los bordes se va enfriando, y en cada temperatura vive una clase distinta de seres diminutos, cada una de un color: primero los amarillos, luego los naranjas, y al final los marrones, que son los que aguantan menos calor. Los colores cambian con las estaciones: en verano tiran a naranja; en invierno, a verde oscuro.",
+      "pulga": "Briska ha dicho que parece un huevo frito al revés y ha preguntado si se puede beber. No se puede: quema, y además no es nuestro. Yo he pensado mucho en esos seres pequeños, cada uno en su raya, sin pasarse a la de al lado. Me han caído bien. Somos muchos los que vivimos en un sitio muy concreto y no salimos en las fotos.",
+      "autor": "Jim Peaco, Servicio de Parques Nacionales", "licencia": "Dominio público", "fuente": "https://commons.wikimedia.org/wiki/File:Grand_prismatic_spring.jpg"
+    }
+  ]
+}
