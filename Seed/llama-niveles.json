@@ -1,0 +1,14 @@
+[
+{"nombre":"El primer escalón","par":10,"filas":["######","#.#.*#","#...@#","#.$..#","#....#","######"],"solucion":"LLLDRRDRUU"},
+{"nombre":"Dos andenes","par":12,"filas":["#######","#.*#..#","#...$.#","##$..@#","#....*#","#######"],"solucion":"UULDDLDRLLUU"},
+{"nombre":"La llama se ha sentado","par":14,"filas":["######","#..*##","#L$..#","#..#@#","#....#","######"],"solucion":"ULULLBDBDRULUR"},
+{"nombre":"La plaza del sol","par":17,"filas":["#######","#..#..#","#.$#*.#","#...$.#","#..*L@#","#######"],"solucion":"BLULLDLBUUURDDLDR"},
+{"nombre":"El camino del inca","par":26,"filas":["#######","#*.#@.#","#...#.#","#.*.#L#","#.$$..#","##....#","#######"],"solucion":"RDBDBDLDLLUDRRULULRDDLULUU"},
+{"nombre":"La muralla","par":32,"filas":["#######","###.$*#","##.$@.#","#*$.#.#","#*....#","#...#.#","#######"],"solucion":"RDDLLULURURLDDDRRUULULDDURRDDLLL"},
+{"nombre":"El mirador","par":30,"filas":["#######","#.#...#","#*.$..#","##L.#*#","#...$@#","#...###","#######"],"solucion":"LLDLLURDRURRUULLLBDBDRULURRURD"},
+{"nombre":"Los almacenes","par":31,"filas":["#######","##*...#","#..$#*#","##..$.#","#*..$L#","#..@#.#","#######"],"solucion":"UULUURDURRDDBDLLDLUUURDRDLLRRRU"},
+{"nombre":"La puerta de tres lados","par":36,"filas":["########","#..$.*.#","#@.#..L#","#..*.$.#","##.*.$.#","#.....##","########"],"solucion":"DRRRUURRBDBDLULDLDDRRULULLUURRDRRDLL"},
+{"nombre":"El templo del agua","par":44,"filas":["########","#*..#..#","##...#.#","#..$@.*#","##L.$$.#","#..##.*#","########"],"solucion":"ULLBRRDLDLUUDRRRRDDLURULLULULDDRDRRURDLLLURR"},
+{"nombre":"La ciudadela","par":49,"filas":["########","#*.L.*.#","#..###.#","#$.#...#","#.$.$..#","#.@.#*.#","########"],"solucion":"RURURDLLDLLURUUUBBBDDDRRURRDLLLDLUUULURDDDLUURURR"},
+{"nombre":"Arriba del todo","par":75,"filas":["########","#......#","###.$$##","#.$.#@.#","#**.*L.#","#..#...#","########"],"solucion":"RDDLLULBUUURRDDUULLDDDLLURDRRDRRBULLLLRRRUUULLDDUURRDDDLLUURURDDULLDDRDRRUL"}
+]

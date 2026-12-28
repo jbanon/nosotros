@@ -83,6 +83,7 @@ builder.Services.AddScoped<OlimpiadasGrecia>();
 builder.Services.AddScoped<AzulejosMarruecos>();
 builder.Services.AddScoped<AwaleSenegal>();
 builder.Services.AddScoped<PinatasMexico>();
+builder.Services.AddScoped<LlamaPeru>();
 builder.Services.AddScoped<PiramideEgipto>();
 builder.Services.AddScoped<SerpienteIndia>();
 builder.Services.AddScoped<Cuescos>();

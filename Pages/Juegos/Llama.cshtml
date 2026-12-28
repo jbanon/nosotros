@@ -1,0 +1,58 @@
+@page
+@model Love.Pages.Juegos.LlamaModel
+@{
+    ViewData["Title"] = "La llama de Briska";
+    var f = Model.Ficha;
+    const int Prueba = Love.Services.LlamaPeru.NivelesPrueba;
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mimo.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/llama.css" asp-append-version="true" />
+}
+<div class="ll" id="ll" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
+    <header class="ll-cab">
+        <a class="ll-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div><p class="ll-ante">Briska por el mundo</p><h1>La llama de Briska</h1></div>
+    </header>
+    <p class="ll-entrada">En lo alto de los Andes hay que colocar unas piedras donde da el sol. Briska empuja. La llama se ha tumbado en medio y no se mueve por nadie. Bueno: por un ladrido, un paso.</p>
+    <ul class="ll-cifras">
+        <li><b id="ll-total">@Model.Total</b><span>puntos</span></li>
+        <li><b id="ll-hechos">@f.N.Count/12</b><span>niveles</span></li>
+    </ul>
+    <p class="ll-liston">@(f.N.Count >= Prueba ? "Reto superado. A por todas las estrellas." : $"El reto: resolver {Prueba} niveles.")</p>
+    <ol class="ll-niveles" id="ll-niveles"></ol>
+    <h2>Cómo se juega</h2>
+    <ul class="ll-reglas">
+        <li><b>Toca</b> una casilla para ir, o <b>desliza</b> el dedo para dar un paso (así se empujan las piedras).</li>
+        <li>Las piedras solo se empujan, y de una en una. Hay que dejarlas todas en las <b>marcas del sol</b>.</li>
+        <li><b>¡Guau!</b>: si la llama está en línea recta y sin nada en medio, se aparta un paso.</li>
+        <li><b>Deshacer</b> es gratis. Cuantas menos jugadas, más estrellas.</li>
+    </ul>
+    <p class="ll-nota">En el ordenador: flechas, espacio para ladrar y Z para deshacer.</p>
+</div>
+
+<div class="ll-pantalla" id="ll-pantalla" hidden>
+    <div class="ll-hud">
+        <button type="button" class="ll-mini" id="ll-salir" aria-label="Salir">✕</button>
+        <div class="ll-num"><b id="ll-jugadas">0</b><span>jugadas</span></div>
+        <div class="ll-num"><b id="ll-par">0</b><span>para 3 ★</span></div>
+        <button type="button" class="ll-mini" id="ll-mudo" aria-label="Sonido">♪</button>
+    </div>
+    <p class="ll-cual" id="ll-cual"></p>
+    <div class="ll-marco" id="ll-marco">
+        <canvas id="ll-canvas"></canvas>
+        <div class="ll-cartel" id="ll-cartel" hidden></div>
+    </div>
+    <div class="ll-mandos">
+        <button type="button" id="ll-deshaz">↶ Deshacer</button>
+        <button type="button" id="ll-guau">¡Guau!</button>
+        <button type="button" id="ll-repite">↻ Repetir</button>
+    </div>
+</div>
+<script id="ll-datos" type="application/json">@Html.Raw(Model.Datos.Replace("</", "<\\/"))</script>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script src="/js/mundo/mimo.js" asp-append-version="true"></script>
+    <script src="/js/mundo/llama-motor.js" asp-append-version="true"></script>
+    <script src="/js/mundo/llama.js" asp-append-version="true"></script>
+}

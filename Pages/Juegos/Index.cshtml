@@ -195,6 +195,13 @@ else if (ResumenAnual.Puede(User) && Reloj.Hoy > ResumenAnual.PortadaHasta)
 }
 @* Briska por el mundo · China, arriba del todo (Javier, 2026-12-27) *@
 <partial name="_MundoTarjeta" />
+@if (Love.Services.LlamaPeru.Abierto(User))
+{
+<a class="jg-regalo" href="/Juegos/Llama">
+    <span class="jg-regalo-ico" aria-hidden="true">🦙</span>
+    <span><b>La llama de Briska</b><small>Empujar piedras al sol en los Andes, con una llama tumbada en medio@(Love.Services.LlamaPeru.YaAbierto ? "" : " · solo lo ves tú hasta el 15-4")</small></span>
+</a>
+}
 @if (Love.Services.PinatasMexico.Abierto(User))
 {
 <a class="jg-regalo" href="/Juegos/Pinatas">
