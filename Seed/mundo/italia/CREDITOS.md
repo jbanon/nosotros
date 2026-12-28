@@ -1,0 +1,34 @@
+# Italia: material de fuera
+
+Origen, autor y licencia de cada fichero que no es nuestro. Solo dominio público, CC0, CC BY o CC BY-SA, siempre con atribución.
+
+## Un paseo por Italia (`italia/tour.json`, imágenes en `img/mundo/italia/tour/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `dolomitas.webp` | Las Tres Cimas de Lavaredo | <https://commons.wikimedia.org/wiki/File:2010-Panorama_Drei_Zinnen.jpg> | Muck | CC BY-SA 4.0 |
+| `venecia.webp` | El Gran Canal y el puente de Rialto, Venecia | <https://commons.wikimedia.org/wiki/File:Panorama_of_Canal_Grande_and_Ponte_di_Rialto,_Venice_-_September_2017.jpg> | Martin Falbisoner | CC BY-SA 4.0 |
+| `pisa.webp` | Torre de Pisa | <https://commons.wikimedia.org/wiki/File:The_Leaning_Tower_of_Pisa_SB.jpeg> | Saffron Blaze | CC BY-SA 3.0 |
+| `puente.webp` | Ponte Vecchio, Florencia | <https://commons.wikimedia.org/wiki/File:Florence_-_Ponte_Vecchio.jpg> | Nono vlf | CC BY-SA 4.0 |
+| `cinqueterre.webp` | Manarola, Cinque Terre | <https://commons.wikimedia.org/wiki/File:Cinque_Terre_-_Manarola.jpg> | Anyul Rivas | CC BY 2.0 |
+| `coliseo.webp` | Coliseo de Roma | <https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg> | FeaturedPics (Wikimedia Commons) | CC BY-SA 4.0 |
+| `napoles.webp` | El Vesubio desde Nápoles al atardecer | <https://commons.wikimedia.org/wiki/File:Vesuvius_from_Naples_at_sunset.jpg> | Massimo Finizio | CC BY-SA 2.0 it |
+| `alberobello.webp` | Trulli de Alberobello | <https://commons.wikimedia.org/wiki/File:Alberobello_BW_2016-10-16_13-43-03.jpg> | Berthold Werner | CC BY-SA 3.0 |
+| `etna.webp` | El Etna y Catania | <https://commons.wikimedia.org/wiki/File:Mt_Etna_and_Catania1.jpg> | BenAveling | CC BY-SA 4.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-28 (la miniatura de 1280 px que sirve Commons; 960 px de ancho las verticales), pasadas
+a WebP, sin recortes ni más cambios. El autor y la licencia de cada foto van en `tour.json` para enseñarlos junto a la lámina.
+
+## Puzzles (`img/mundo/italia/puzzles/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `coliseo.webp` | Coliseo de Roma al anochecer | <https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg> | David Iliff (Diliff) | CC BY-SA 2.5 |
+| `venecia.webp` | Gondoleros junto al puente de Rialto | <https://commons.wikimedia.org/wiki/File:Rialto_Gondoliers.jpg> | Saffron Blaze | CC BY-SA 3.0 |
+| `amalfi.webp` | Positano, costa de Amalfi | <https://commons.wikimedia.org/wiki/File:Positano_-_01.jpg> | Mihael Grmek | CC BY-SA 4.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
+sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle. 
+
+Dos fotos están recortadas y es el único cambio: `tour/dolomitas.webp` (la parte izquierda del panorama, con las tres cimas, a 1280×960)
+y `puzzles/coliseo.webp` (40 px por cada lado, para que las piezas del puzzle se puedan coger en un móvil).

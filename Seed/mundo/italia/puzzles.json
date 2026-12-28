@@ -1,0 +1,22 @@
+{
+  "puzzles": [
+    {
+      "id": "coliseo", "titulo": "El toldo de los marineros", "lugar": "Coliseo de Roma, al anochecer", "w": 1200, "h": 750,
+      "dato": "Para que el sol no achicharrara a cincuenta mil personas, el Coliseo tenía un toldo. Era de lona, enorme, y lo extendían por encima de las gradas con cuerdas y mástiles. Lo manejaban marineros de verdad, traídos de los barcos, porque nadie sabía más de velas que ellos. Debajo de la arena había un sótano de dos pisos, con pasillos, jaulas y montacargas movidos a mano: tiraban de una cuerda y por una trampilla aparecía un decorado, un árbol o un león. Y los agujeros que ves por todas las paredes no son de vejez: ahí iban unas grapas de hierro que sujetaban las piedras. Se las llevaron hace siglos, una a una.",
+      "pulga": "Un toldo para cincuenta mil. Briska pregunta quién lo recogía cuando llovía. Los mismos marineros, y deprisa. La maestra dice que ella de aquello se acuerda poco, bella, pero que en las gradas vendían garbanzos tostados. Se acuerda de los garbanzos. De lo demás, no.",
+      "autor": "David Iliff (Diliff)", "licencia": "CC BY-SA 2.5", "fuente": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg"
+    },
+    {
+      "id": "venecia", "titulo": "La barca torcida", "lugar": "Gondoleros junto al puente de Rialto, Venecia", "w": 1280, "h": 895,
+      "dato": "Una góndola mide once metros, está hecha de ocho maderas distintas y tiene doscientas ochenta piezas. Y está torcida a propósito: el lado izquierdo es más ancho que el derecho. Así, con un solo remo y remando siempre por el mismo lado, va recta en vez de dar vueltas. Son todas negras desde hace más de cuatrocientos años, por ley, porque los ricos competían en adornarlas y aquello se había ido de las manos. Llegó a haber diez mil. Hoy quedan unas cuatrocientas, y para ser gondolero hay que pasar un examen difícil: de remo, de idiomas y de saberse cada canal de memoria. El puente del fondo es el de Rialto, de 1591.",
+      "pulga": "Otra cosa torcida a propósito. Briska empieza a pensar que en este país lo derecho no gusta. Ha querido subir a una góndola. El gondolero ha dicho que sí. La góndola ha dicho que no: se ha ladeado hacia el lado de Briska y ha habido que sentar a Beppe en el otro para igualar.",
+      "autor": "Saffron Blaze", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Rialto_Gondoliers.jpg"
+    },
+    {
+      "id": "amalfi", "titulo": "El pueblo en vertical", "lugar": "Positano, costa de Amalfi", "w": 1280, "h": 857,
+      "dato": "Positano no tiene calles: tiene escaleras. Las casas están puestas unas encima de otras, ladera arriba, y el tejado de una es la terraza de la siguiente. Para ir a por el pan se bajan doscientos escalones y luego hay que subirlos. La carretera que une los pueblos de esta costa mide cincuenta kilómetros y tiene más de mil curvas, colgada entre la montaña y el mar: los autobuses tocan la bocina antes de cada una. En las terrazas, bajo unas redes, crecen unos limones enormes, del tamaño de dos puños, tan dulces que aquí se comen a rodajas, con un poco de azúcar.",
+      "pulga": "Mil curvas. Beppe las ha hecho todas hablando con las dos manos. Yo he cerrado los ojos en la curva doce y los he abierto en un pueblo. Briska se ha comido una rodaja de limón por probar. Ha puesto una cara que no le conocía. La maestra dice que con azúcar, bella, con azúcar.",
+      "autor": "Mihael Grmek", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Positano_-_01.jpg"
+    }
+  ]
+}

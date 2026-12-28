@@ -1,0 +1,58 @@
+{
+  "laminas": [
+    {
+      "id": "dolomitas", "titulo": "Las tres cimas", "lugar": "Tre Cime di Lavaredo, Dolomitas", "w": 1280, "h": 960,
+      "texto": "Entramos en Italia por arriba, por los Dolomitas. Estas tres torres de piedra se llaman las Tres Cimas; la más alta roza los tres mil metros. Y esto que ves fue el fondo de un mar caliente: hace unos doscientos cincuenta millones de años aquí había arrecifes de coral, y de sus restos está hecha la roca. Por eso en lo alto de estas montañas se encuentran conchas. La piedra es clara, casi blanca, y tiene un truco: al amanecer y al atardecer se vuelve rosa, luego naranja y luego morada. Aquí eso tiene nombre propio, y cada tarde la gente sale a mirarlo.",
+      "pulga": "Beppe ha parado el coche amarillo para explicarnos lo del color. Lo ha explicado con las dos manos. El coche ha seguido solo un poco, cuesta abajo, y luego se ha parado él, por educación. Briska dice que una montaña rosa es una montaña poco seria. Luego ha estado mirándola hasta que se ha hecho de noche.",
+      "autor": "Muck", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:2010-Panorama_Drei_Zinnen.jpg"
+    },
+    {
+      "id": "venecia", "titulo": "La ciudad sin coches", "lugar": "Gran Canal y puente de Rialto, Venecia", "w": 1280, "h": 569,
+      "texto": "Venecia está construida encima del agua. Son más de cien islitas en una laguna, unidas por unos cuatrocientos puentes. Las casas se apoyan en millones de troncos clavados de punta en el barro, uno al lado de otro, como un bosque boca abajo. Llevan ahí más de mil años y no se pudren, porque debajo del agua, sin aire, la madera se pone dura como la piedra. No hay coches, ni motos, ni bicicletas: las calles son canales. El autobús es un barco, la ambulancia es un barco y el camión de la basura es un barco. Este es el Gran Canal, la calle principal, que hace una ese de casi cuatro kilómetros.",
+      "pulga": "Beppe ha tenido que dejar el coche fuera, en un aparcamiento, y lo ha pasado fatal: se ha despedido de él dos veces. Briska ha preguntado dónde pasean aquí los perros. Por calles estrechas, y con cuidado en las esquinas, porque algunas acaban en agua sin avisar. Lo ha comprobado. Solo las patas de delante.",
+      "autor": "Martin Falbisoner", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Panorama_of_Canal_Grande_and_Ponte_di_Rialto,_Venice_-_September_2017.jpg"
+    },
+    {
+      "id": "pisa", "titulo": "La torre que salió torcida", "lugar": "Torre de Pisa", "w": 960, "h": 1462,
+      "texto": "La empezaron en 1173 y, cuando iban por el tercer piso, notaron que se inclinaba: el suelo, de arcilla blanda, cedía por un lado. Pararon. Casi cien años después siguieron, y para disimular hicieron los pisos de arriba un poco más altos por el lado que se hundía. Por eso la torre no es recta ni siquiera torcida: tiene forma de plátano. Tardaron en total unos doscientos años. Mide cincuenta y seis metros y llegó a asomarse más de cuatro metros fuera de su base. En 1990 la cerraron, y unos ingenieros le quitaron tierra con muchísimo cuidado de debajo del lado alto. Se enderezó medio metro. Dicen que ya aguanta otros doscientos años.",
+      "pulga": "Briska ha ladeado la cabeza para verla derecha. Así ha visto torcido todo lo demás, incluido Beppe. He preguntado por qué no la enderezaron del todo, ya que estaban. Beppe se ha llevado las dos manos a la cabeza: una torre derecha en Pisa, dice, no viene a verla nadie.",
+      "autor": "Saffron Blaze", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:The_Leaning_Tower_of_Pisa_SB.jpeg"
+    },
+    {
+      "id": "puente", "titulo": "El puente con tiendas", "lugar": "Ponte Vecchio, Florencia", "w": 1280, "h": 853,
+      "texto": "Se llama Puente Viejo, y lo es: tiene casi setecientos años. Lo raro es que encima lleva casas, colgadas por fuera como cajones abiertos. Al principio eran carnicerías y pescaderías, que tiraban las sobras al río. Olía tan mal que en 1593 el duque de la ciudad los echó a todos y mandó que allí solo hubiera joyeros. Siguen siendo joyerías. Por encima de las tiendas pasa un pasillo secreto de casi un kilómetro: lo hicieron para que el duque fuera de su casa a su trabajo sin pisar la calle ni mojarse. Y en la última gran guerra fue el único puente de Florencia que quedó en pie.",
+      "pulga": "Un duque que echa a los carniceros porque huele mal. Briska dice que es la peor decisión que ha oído en todo el viaje, y eso que ha conocido a un ogro. Ha olido el puente de punta a punta, por si quedaba algo de 1593. Dice que algo queda. Yo creo que es un bocadillo.",
+      "autor": "Nono vlf", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Florence_-_Ponte_Vecchio.jpg"
+    },
+    {
+      "id": "cinqueterre", "titulo": "Los pueblos colgados", "lugar": "Manarola, Cinque Terre", "w": 1280, "h": 848,
+      "texto": "Cinque Terre quiere decir «cinco tierras»: son cinco pueblos agarrados a una costa tan empinada que durante siglos solo se llegaba a ellos en barca o andando. Este es Manarola. Las casas están pintadas cada una de un color, y dicen que era para que los pescadores, desde el mar, reconocieran la suya. Detrás, la montaña está cortada en escalones: son terrazas para las viñas, sujetas con muros de piedra hechos a mano, sin cemento. Si se pusieran en fila todos esos muros, sumarían miles de kilómetros. La uva se baja en un trenecito de un solo raíl, que trepa por donde no sube nadie.",
+      "pulga": "Aquí el coche amarillo tampoco entra. Beppe empieza a pensar que Italia no lo quiere. Briska ha subido cuatrocientos escalones hasta las viñas y ha bajado cuatrocientos. Dice que es un pueblo muy bonito para tener las patas de una cabra. Ha dormido toda la tarde con ellas en alto.",
+      "autor": "Anyul Rivas", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Cinque_Terre_-_Manarola.jpg"
+    },
+    {
+      "id": "coliseo", "titulo": "Cincuenta mil asientos", "lugar": "Coliseo, Roma", "w": 1280, "h": 897,
+      "texto": "El estadio más famoso del mundo tiene casi dos mil años: se estrenó en el año 80, después de solo ocho de obras. Cabían cincuenta mil personas, y los romanos lo tenían todo pensado. Hay ochenta entradas, con su número grabado encima del arco: aún se leen. Cada espectador llevaba una ficha con su puerta, su grada y su fila, igual que hoy. Dicen que se vaciaba entero en un cuarto de hora. Le falta media pared de fuera porque se cayó en un terremoto, hace casi setecientos años, y los romanos de entonces aprovecharon las piedras para hacerse palacios. Lo que ves es lo que no se llevaron.",
+      "pulga": "Briska ha buscado su puerta. No tenía ficha, pero ha encontrado una con el número que le gustaba y ha entrado como si la tuviera. La maestra dice que en su época entraba todo el mundo, bella, y gratis, y que al salir no les daban ni un plato de sopa. Eso es lo que no perdona.",
+      "autor": "FeaturedPics (Wikimedia Commons)", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg"
+    },
+    {
+      "id": "napoles", "titulo": "El volcán de la ventana", "lugar": "Bahía de Nápoles y Vesubio", "w": 1280, "h": 960,
+      "texto": "Esa montaña con dos jorobas es el Vesubio. Es un volcán, está despierto y es el único de todo el continente europeo que lo está. La última vez que echó fuego fue en 1944. A su alrededor viven más de medio millón de personas, y por eso es el volcán más vigilado del mundo: tiene aparatos que le toman la temperatura, le miden los temblores y lo pesan, día y noche. A sus pies está Nápoles, donde nació la pizza. Cuentan que en 1889 un pizzero hizo una para la reina con los colores de la bandera: tomate, queso blanco y albahaca. La reina se llamaba Margarita.",
+      "pulga": "Briska ha preguntado por qué vive tanta gente al lado de un volcán. Porque la tierra de los volcanes es la mejor para los tomates, y sin tomates no hay pizza. Lo ha entendido a la primera. La maestra ha dicho «mangia» y ha aparecido una pizza. No sé de dónde. Con ella es mejor no preguntar.",
+      "autor": "Massimo Finizio", "licencia": "CC BY-SA 2.0 it", "fuente": "https://commons.wikimedia.org/wiki/File:Vesuvius_from_Naples_at_sunset.jpg"
+    },
+    {
+      "id": "alberobello", "titulo": "Las casas con gorro", "lugar": "Trulli de Alberobello, Apulia", "w": 1280, "h": 862,
+      "texto": "En el tacón de la bota que dibuja Italia hay un pueblo de casas redondas y blancas con un gorro de piedra en punta. Se llaman trulli, y hay más de mil quinientas. Están hechas sin una gota de cemento: piedras planas, puestas una sobre otra en círculos cada vez más pequeños, hasta cerrar el techo. Cuentan que fue idea de un conde. El rey cobraba un impuesto por cada casa nueva, así que el conde mandó construirlas de modo que se pudieran deshacer en un rato. Cuando venía el inspector, tiraban de una piedra, y donde había un pueblo quedaban montones de piedras. Luego las volvían a hacer.",
+      "pulga": "Briska ha preguntado qué hacía la gente mientras su casa era un montón de piedras. Esperar sentada encima, supongo. La maestra dice que ella habría invitado a comer al inspector y asunto arreglado: nadie cobra impuestos con la boca llena. Se ha ofrecido a demostrarlo. No había inspector. Ha comido Beppe.",
+      "autor": "Berthold Werner", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Alberobello_BW_2016-10-16_13-43-03.jpg"
+    },
+    {
+      "id": "etna", "titulo": "La montaña que crece", "lugar": "Etna y Catania, Sicilia", "w": 1280, "h": 521,
+      "texto": "Abajo del todo, en la isla de Sicilia, está el Etna: el volcán activo más alto de Europa, con más de tres mil trescientos metros. No se sabe la altura exacta porque cambia: cada erupción le pone o le quita un trozo de cima. Y tiene erupciones casi todos los años. Lleva así medio millón de años. Arriba hay nieve, y en invierno se esquía, a veces con un río de lava bajando por la otra ladera. Abajo, la ceniza vieja ha hecho una tierra negra donde crece de todo: naranjas, limones, pistachos, viñas. La ciudad del pie, Catania, tiene las calles hechas con piedra del volcán.",
+      "pulga": "Nieve y lava en la misma montaña. Briska dice que eso es no saber lo que se quiere. Ha pisado la tierra negra y se ha mirado las patas un rato: no se le notaba nada. Es la primera vez en todo el viaje que algo mancha del color de ella, y lo ha celebrado revolcándose.",
+      "autor": "BenAveling", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Mt_Etna_and_Catania1.jpg"
+    }
+  ]
+}
