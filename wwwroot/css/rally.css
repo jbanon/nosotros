@@ -42,3 +42,6 @@ html.ry-jugando { overflow: hidden; }
 .ry-cartel li { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 10px; margin: 4px 0; background: rgba(122, 42, 26, .08); font-weight: 800; } .ry-cartel li.yo { background: #ffe08a; }
 .ry-cartel li img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; } .ry-cartel li span { flex: 1; }
 .ry-cartel .ry-boton { position: sticky; bottom: 0; }
+/* en el reto en vivo: el marcador de los demás bajo el del coche, y el pedo es el del reto (a las personas) */
+.ry-pantalla .rv-barra { position: absolute; left: 0; right: 0; top: calc(max(6px, env(safe-area-inset-top)) + 52px); z-index: 3; text-shadow: 0 1px 3px #000; }
+.ry-pantalla .rv-toast { top: 112px; } .ry-reto .ry-dice { top: 160px; } .ry-reto .ry-b.pedo { visibility: hidden; }

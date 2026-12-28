@@ -3,15 +3,18 @@
 @{ ViewData["Title"] = "Rally a lo loco"; }
 @section Head {
     <link rel="stylesheet" href="/css/mimo.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/reto-vivo.css" asp-append-version="true" />
     <link rel="stylesheet" href="/css/rally.css" asp-append-version="true" />
 }
 <div class="ry" id="ry">
     <header class="ry-cab">
-        <a class="ry-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        @{ var deMundo = Request.Query["de"] == "mundo"; }
+        <a class="ry-volver" href="@(deMundo ? "/Mundo/Italia" : "/Juegos")" aria-label="@(deMundo ? "Volver a Italia" : "Volver a Juegos")">‹</a>
         <div><p class="ry-ante">Italia · campeonato</p><h1>Rally a lo loco</h1></div>
     </header>
     @Html.AntiForgeryToken()
     <p>Cuatro cochecitos, siete circuitos y muy poca educación vial. El tuyo es el amarillo de Beppe.</p>
+    <p><a class="rv-boton" style="text-align:center;line-height:52px;text-decoration:none" href="/Juegos/Reto?juego=rally">⚔️ Retar en vivo (2 a 4)</a></p>
     <h2 class="ry-h">Circuitos</h2>
     <ol class="ry-circuitos" id="ry-circuitos"></ol>
     <h2 class="ry-h">El taller <span class="ry-bolsa" id="ry-bolsa"></span></h2>
@@ -53,4 +56,5 @@
     <script src="/js/mundo/mimo.js" asp-append-version="true"></script>
     <script src="/js/mundo/rally-motor.js" asp-append-version="true"></script>
     <script src="/js/mundo/rally.js" asp-append-version="true"></script>
+    <script src="/js/reto-vivo.js" asp-append-version="true"></script>
 }

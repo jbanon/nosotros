@@ -65,6 +65,7 @@
   };
 
   // ---------- estado ----------
+  let reto = null, pideSalir = null;   // el reto en vivo (js/reto-vivo.js)
   let st = null, fase = 'fuera', raf = 0, antes = 0, acum = 0, reloj = 0, camA = 0, camX = 0, camY = 0, escala = 1, decorado = [], chispas = [], tiembla = 0, puestoAntes = 4, habla = 0, luz = 4, carrera = 0, chirria = 0;
   const mando = { giro: 0, freno: false, croqueta: false, caca: false, pedo: false };
   const K = window.Mimo;
@@ -88,10 +89,12 @@
     }
   }
   function empieza() {
-    st = M.crear({ semilla: 11 + carrera++ * 7 + (Date.now() % 1000), yo: yoSoy, circuito, mejoras: ficha.mejoras });
+    // en el reto en vivo todos corren el mismo circuito, sin vueltas contadas y sin taller: gana quien más haga
+    st = reto ? M.crear({ semilla: reto.semilla, yo: yoSoy, circuito: reto.semilla % 6, vueltas: 999 })
+      : M.crear({ semilla: 11 + carrera++ * 7 + (Date.now() % 1000), yo: yoSoy, circuito, mejoras: ficha.mejoras });
     decora(); chispas = []; tiembla = 0; acum = 0; puestoAntes = 4; luz = 4; cartel.hidden = true; dice.hidden = true;
     const yo = st.coches[3], p = st.L[yo.k]; camA = camara === 'gira' ? p.a : -Math.PI / 2; camX = yo.x; camY = yo.y; fase = 'juego'; antes = performance.now();
-    medidas(); guia.empieza();
+    medidas(); if (!reto) guia.empieza();
     if (st.c.jefe) { habla = 0; dicen('jefe', 0); SON.ladra(); }
   }
   function abre(i = circuito) { circuito = i; audio(); pantalla.hidden = false; document.documentElement.classList.add('ry-jugando'); empieza(); cancelAnimationFrame(raf); raf = requestAnimationFrame(cuadro); }
@@ -117,7 +120,8 @@
       else if (e.k === 'choque') { if (e.i === 3 || e.j === 3) SON.choque(); }
       else if (e.k === 'moneda') { SON.moneda(); chispa(e.x, e.y, '#ffd23f', 10); }
       else if (e.k === 'caja') { SON.caja(); chispa(e.x, e.y, '#7fd4f5', 14); }
-      else if (e.k === 'taller') { chispa(o.x, o.y, '#ff9a3c', 26, 180, 6); if (o.mio) { tiembla = .6; navigator.vibrate?.(250); SON.pum(); } }
+      else if (e.k === 'taller') { if (o.mio && reto) { o.taller = 1e9; reto.alMorir(); }   // en el reto, la espera la marca la sala
+        chispa(o.x, o.y, '#ff9a3c', 26, 180, 6); if (o.mio) { tiembla = .6; navigator.vibrate?.(250); SON.pum(); } }
       else if (e.k === 'vuelta' && o.mio && e.n < st.vueltas) SON.vuelta();
     }
     const puesto = M.puesto(st);
@@ -211,7 +215,7 @@
   }
   function hud() {
     const yo = st.coches[3];
-    $('ry-puesto').textContent = M.puesto(st) + 'º'; $('ry-vuelta').textContent = `${Math.max(1, Math.min(st.vueltas, yo.vuelta + 1))}/${st.vueltas}`; $('ry-dinero').textContent = yo.dinero;
+    $('ry-puesto').textContent = M.puesto(st) + 'º'; $('ry-vuelta').textContent = reto ? String(Math.max(1, yo.vuelta + 1)) : `${Math.max(1, Math.min(st.vueltas, yo.vuelta + 1))}/${st.vueltas}`; $('ry-dinero').textContent = yo.dinero;
     const v = $('ry-vida'); v.style.width = yo.vida + '%'; v.style.background = yo.vida > 55 ? '#5fd068' : yo.vida > 25 ? '#ffb23c' : '#ff5a48';
     $('ry-n-croq').textContent = yo.croquetas; $('ry-n-caca').textContent = yo.cacas; const carga = yo.pedo / AJ.PEDO; $('ry-n-pedo').textContent = carga >= 1 ? '¡ya!' : Math.round(carga * 100) + '%';
     for (const [m, hay] of [['croqueta', yo.croquetas > 0], ['caca', yo.cacas > 0], ['pedo', carga >= 1]]) pantalla.querySelector(`[data-m="${m}"]`).classList.toggle('vacio', !hay);
@@ -297,10 +301,19 @@
   const TECLAS = { ArrowDown: 'freno', ' ': 'croqueta', z: 'caca', x: 'pedo' };
   addEventListener('keydown', e => { if (fase !== 'juego') return; if (e.key === 'ArrowLeft') teclas.izq = true; else if (e.key === 'ArrowRight') teclas.der = true; else if (TECLAS[e.key]) mando[TECLAS[e.key]] = true; else return; e.preventDefault(); });
   addEventListener('keyup', e => { if (e.key === 'ArrowLeft') teclas.izq = false; else if (e.key === 'ArrowRight') teclas.der = false; else if (TECLAS[e.key]) mando[TECLAS[e.key]] = false; });
-  $('ry-salir').addEventListener('click', sal);
+  $('ry-salir').addEventListener('click', () => (reto ? pideSalir?.() : sal()));
+  window.RetoJuego = {
+    empezar: (semilla, alMorir) => { reto = { semilla, alMorir }; pantalla.classList.add('ry-reto'); abre(); },
+    revive: () => { if (st) st.coches[3].taller = AJ.DT / 2; },
+    puntos: () => (st ? Math.max(0, Math.floor(st.coches[3].avance)) + st.coches[3].dinero / 10 | 0 : 0),
+    ralentizar: seg => { if (st && fase === 'juego') st.coches[3].lento = seg; },
+    para: () => { fase = 'fuera'; ronroneo(0); cancelAnimationFrame(raf); },
+    pantalla: () => pantalla,
+    alSalir: f => { pideSalir = f; },
+  };
   const bMudo = $('ry-mudo'); bMudo.classList.toggle('callado', mudo);
   bMudo.addEventListener('click', () => { mudo = !mudo; localStorage.setItem('ry-mudo', mudo ? '1' : '0'); bMudo.classList.toggle('callado', mudo); audio(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden && fase === 'juego') { fase = 'pausa'; ronroneo(0); cartel.innerHTML = '<h2>Pausa</h2><p>Los demás también paran. Por una vez.</p><button type="button" class="ry-boton" id="ry-sigue">Seguir</button>'; cartel.hidden = false; $('ry-sigue').onclick = () => { cartel.hidden = true; fase = 'juego'; antes = performance.now(); acum = 0; }; } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && fase === 'juego' && !reto) { fase = 'pausa'; ronroneo(0); cartel.innerHTML = '<h2>Pausa</h2><p>Los demás también paran. Por una vez.</p><button type="button" class="ry-boton" id="ry-sigue">Seguir</button>'; cartel.hidden = false; $('ry-sigue').onclick = () => { cartel.hidden = true; fase = 'juego'; antes = performance.now(); acum = 0; }; } });
   addEventListener('resize', () => { if (fase !== 'fuera') medidas(); });
   portada();
   window.Rally = { empezar: abre, partida: () => st, estado: () => st && { fase, t: st.t, puesto: M.puesto(st), vuelta: st.coches[3].vuelta, giro: mando.giro } };

@@ -17,6 +17,7 @@ public class RetoVivo(IServiceScopeFactory scopes, ILogger<RetoVivo> log)
     [
         new("croquetas", "Croquetas al vapor", "🥟", "china", "/Mundo/Croquetas"),
         new("cruza", "Cruza, Briska", "🚅", "japon", "/Mundo/Japon/Cruza"),
+        new("rally", "Rally a lo loco", "🏎️", "italia", "/Juegos/Rally"),
     ];
     public static bool Puede(ClaimsPrincipal u, Juego j) => MundoBriska.PaisDe(j.Pais) is { } p && p.Abierto(u);
 

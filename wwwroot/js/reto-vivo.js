@@ -23,8 +23,8 @@
 
   function monta() {
     const p = G.pantalla();
-    p.querySelector('.cq-hud').after(barra);
-    const marco = p.querySelector('.cq-marco'); marco.append(nube, boton, toast);
+    p.querySelector('.cq-hud, .ry-hud').after(barra);
+    const marco = p.querySelector('.cq-marco') || p; marco.append(nube, boton, toast);
     for (const t of ['pointerdown', 'pointerup']) boton.addEventListener(t, ev => ev.stopPropagation());
   }
   boton.addEventListener('click', async () => {
