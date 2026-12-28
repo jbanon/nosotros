@@ -55,15 +55,19 @@ está en «La música del patio», a un toque de la portada.
 
 Hasta el 2026-12-28 el patio tenía dos piezas cantonesas de gaohu («Lluvia sobre el platanero» y «Eslabones encadenados», Zhang
 Peijian, CC BY-SA 4.0) y la primera era también la música de fondo: a Javier le resultaban estridentes y se cambiaron por las dos
-de guqin. «Lluvia sobre el platanero» sigue siendo la música del corto (más abajo).
+de guqin. «Lluvia sobre el platanero» fue la música de la primera versión del corto (más abajo).
 
 ## Corto «Episodio 1: China» (`episodio1.mp4`)
 
-- **Música**: «雨打芭蕉» (Yu Da Ba Jiao, «Lluvia sobre el platanero»), música cantonesa tradicional en el arreglo de Qiu Hechou (丘鹤俦,
-  *Xian ge bi du*, 1917). Solo de gaohu de **Zhang Peijian** (张沛坚), grabado por David290. Licencia **CC BY-SA 4.0**, con permiso
-  verificado por correo (VRT) en Wikimedia Commons: <https://commons.wikimedia.org/wiki/File:雨打芭蕉.ogg>. Descargada el 2026-12-27.
-  Cambios: recortada a 2 min 40 s, con fundido de entrada y de salida, y convertida a AAC. Por la cláusula «compartir igual», el corto
-  queda también bajo CC BY-SA 4.0; solo se sirve dentro de la app, con sesión. La atribución va en los créditos del propio vídeo.
-- **Imagen**: toda propia (Briskas del taller, Shi, fondos y mapa de Natural Earth, dominio público).
+- **Música** (segunda versión del corto, 2026-12-28): tambores de verdad, cortados a la medida de las escenas.
+  - Tambores de la Torre del Tambor de Pekín (Gulou), grabados por **Philip Jägenstedt**. Dominio público.
+    <https://commons.wikimedia.org/wiki/File:Gulou_performance.ogv> (solo el sonido).
+  - «Lion Dance Drum Rythm - Chinese New Year 2026», danza del león grabada en Hong Kong por **ivolipa**. CC0.
+    <https://freesound.org/people/ivolipa/sounds/846021/>
+  Descargadas el 2026-12-28. Cambios: seis cortes pegados (`tools/mundo/corto/musica.sh`), ganancia fija por corte, limitador, fundido
+  final y AAC. Los dos autores salen en los créditos del vídeo. El corto solo se sirve dentro de la app, con sesión.
+  La primera versión llevaba «Lluvia sobre el platanero» (gaohu de Zhang Peijian, CC BY-SA 4.0); ya no suena en el corto.
+- **Imagen**: toda propia (Briskas del taller, Shi, fondos), más las caricaturas de la familia en los créditos (`Seed/pensar/img`,
+  privadas: no van a `wwwroot`).
 - **Letras**: Ma Shan Zheng, Cormorant Garamond y Nunito (SIL Open Font License).
 - **Herramienta**: Remotion 4 (licencia gratuita para uso personal). Fuentes del corto en `tools/mundo/corto/`.

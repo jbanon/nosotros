@@ -1281,4 +1281,6 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - **Licencias de material de fuera** (Arq, 2026-12-27): además de dominio público, CC0 y CC-BY, valen **CC BY-SA** (con atribución en la
   propia obra y en CREDITOS.md; uso privado con sesión) y NC. ND no, si se corta o se monta.
 - **Corto «Episodio 1: China»**: mudo (Javier), con rótulos y la tira de Bripulgosa como subtítulo, vertical 1080×1920, música real
-  descargada. Hecho con Remotion en `tools/mundo/corto/`; el mp4 y su cartel viven en `Seed/mundo/china/` y los sirve `/Mundo/China` con sesión.
+  descargada. **Segunda versión** (Javier, 2026-12-28: más energía, de artes marciales): 1 min 26 s, tambores de Pekín y danza del león
+  (dominio público y CC0), y **la familia en los créditos, como retratos enmarcados con las caricaturas** (`Seed/pensar/img`; solo dentro del
+  vídeo, que se sirve con sesión). Hecho con Remotion en `tools/mundo/corto/`; el mp4 y su cartel viven en `Seed/mundo/china/` y los sirve `/Mundo/China` con sesión.
