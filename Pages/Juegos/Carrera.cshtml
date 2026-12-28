@@ -1,0 +1,57 @@
+@page
+@model Love.Pages.Juegos.CarreraModel
+@{
+    ViewData["Title"] = "La carrera de Briska";
+    var f = Model.Ficha;
+    const int Prueba = Love.Services.CarreraKenia.MetrosPrueba;
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mimo.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/carrera.css" asp-append-version="true" />
+}
+<div class="cr" id="cr" data-mejor="@f.M" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
+    <header class="cr-cab">
+        <a class="cr-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div><p class="cr-ante">Briska por el mundo</p><h1>La carrera de Briska</h1></div>
+    </header>
+    <p class="cr-entrada">En Kenia se corre muy bien, dicen. Briska ha salido disparada detrás de un olor y no piensa frenar. Delante hay sabana, y en la sabana hay cosas.</p>
+    <ul class="cr-cifras">
+        <li><b>@f.M</b><span>metros en tu mejor carrera</span></li>
+        <li><b>@f.P</b><span>puntos de récord</span></li>
+        <li><b>@f.H</b><span>huesos recogidos</span></li>
+    </ul>
+    <button type="button" class="cr-boton" id="cr-jugar">@(f.N == 0 ? "Correr" : "Otra carrera")</button>
+    <p class="cr-liston">@(f.M >= Prueba ? "Reto superado. Ahora, a por el récord de la casa." : $"El reto: correr {Prueba} metros.")</p>
+    <h2>Cómo se juega</h2>
+    <ul class="cr-reglas">
+        <li><b>Un toque</b> salta. Si <b>dejas el dedo</b>, planea con las orejas (las charcas se pasan así).</li>
+        <li><b>Croqueta</b> (o dedo hacia abajo) para pasar bajo las ramas y los buitres.</li>
+        <li>Aguanta <b>tres</b> tropiezos; cada 20 <b>huesos</b> se recupera uno.</li>
+    </ul>
+    <p class="cr-nota">En el ordenador: espacio o flecha arriba, flecha abajo y P para la pausa.</p>
+</div>
+
+<div class="cr-pantalla" id="cr-pantalla" hidden>
+    <div class="cr-hud">
+        <button type="button" class="cr-mini" id="cr-salir" aria-label="Salir">✕</button>
+        <div class="cr-num"><b id="cr-metros">0</b><span>metros</span></div>
+        <div class="cr-num"><b id="cr-huesos">0</b><span>huesos</span></div>
+        <div class="cr-num"><b id="cr-vidas">♥♥♥</b><span>aguante</span></div>
+        <button type="button" class="cr-mini" id="cr-pausa" aria-label="Pausa">❚❚</button>
+        <button type="button" class="cr-mini" id="cr-mudo" aria-label="Sonido">♪</button>
+    </div>
+    <div class="cr-marco" id="cr-marco">
+        <canvas id="cr-canvas"></canvas>
+        <div class="cr-cartel" id="cr-cartel" hidden></div>
+    </div>
+    <div class="cr-mandos">
+        <button type="button" id="cr-rueda">⬇ Croqueta</button>
+        <button type="button" id="cr-salta">⬆ Salta · planea</button>
+    </div>
+</div>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script src="/js/mundo/mimo.js" asp-append-version="true"></script>
+    <script src="/js/mundo/carrera-motor.js" asp-append-version="true"></script>
+    <script src="/js/mundo/carrera.js" asp-append-version="true"></script>
+}

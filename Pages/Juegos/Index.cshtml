@@ -195,6 +195,13 @@ else if (ResumenAnual.Puede(User) && Reloj.Hoy > ResumenAnual.PortadaHasta)
 }
 @* Briska por el mundo · China, arriba del todo (Javier, 2026-12-27) *@
 <partial name="_MundoTarjeta" />
+@if (Love.Services.CarreraKenia.Abierto(User))
+{
+<a class="jg-regalo" href="/Juegos/Carrera">
+    <span class="jg-regalo-ico" aria-hidden="true">🐕</span>
+    <span><b>La carrera de Briska</b><small>Correr por la sabana: saltar, planear con las orejas y rodar@(Love.Services.CarreraKenia.YaAbierto ? "" : " · solo lo ves tú hasta el 27-5")</small></span>
+</a>
+}
 @if (Love.Services.SafariSudafrica.Abierto(User))
 {
 <a class="jg-regalo" href="/Juegos/Safari">

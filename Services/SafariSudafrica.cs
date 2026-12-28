@@ -16,8 +16,8 @@ public class SafariSudafrica(ConfigService cfg, Marcas marcas)
     public static bool YaAbierto => Reloj.Ahora >= Abre;
     public static bool Abierto(ClaimsPrincipal u) => YaAbierto || u.EsAdmin();
 
-    /// <summary>Lo que lleva: mejor puntuación, más especies en un paseo y paseos hechos.</summary>
-    public class Ficha { public int P { get; set; } public int E { get; set; } public int N { get; set; } }
+    /// <summary>Lo que lleva: mejor puntuación, más especies en un paseo, puntos sumados (S, vía acumulada de la parada) y paseos.</summary>
+    public class Ficha { public int P { get; set; } public int E { get; set; } public int S { get; set; } public int N { get; set; } }
     public record Resultado(int Puntos, bool Record, int Mejor, bool Superada, object? Dado);
 
     static string Clave(int u) => $"safari:{u}";
@@ -38,7 +38,7 @@ public class SafariSudafrica(ConfigService cfg, Marcas marcas)
         if (double.IsNaN(seg) || seg < 3 || seg > 3600 || puntos < 1 || especies is < 1 or > 8 || fotos < especies || fotos > 24) return null;
         if (puntos > especies * 100 + (fotos - especies) * 5) return null;
         var f = await Leer(u);
-        f.N++; f.P = Math.Max(f.P, puntos); f.E = Math.Max(f.E, especies);
+        f.N++; f.S += puntos; f.P = Math.Max(f.P, puntos); f.E = Math.Max(f.E, especies);
         await cfg.Set(Clave(u), JsonSerializer.Serialize(f));
         var (record, mejor, dado) = await marcas.Apuntar(u, Juego, puntos, puntos >= PuntosPrueba);
         return new(puntos, record, mejor, f.P >= PuntosPrueba, dado);

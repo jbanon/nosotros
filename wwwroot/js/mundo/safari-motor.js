@@ -11,7 +11,7 @@
     elefante: { nombre: 'Elefante', alto: 108, veces: 2, dura: 8, anda: .6, pose: 'se ducha con la trompa' },
     hipo: { nombre: 'Hipopótamo', alto: 62, veces: 2, dura: 6, anda: 0, pose: 'bosteza' },
     suricata: { nombre: 'Suricata', alto: 52, veces: 3, dura: 4.5, anda: 0, pose: 'saluda' },
-    avestruz: { nombre: 'Avestruz', alto: 90, veces: 2, dura: 5.5, anda: 1.6, pose: 'mete la cabeza en la tierra' },
+    avestruz: { nombre: 'Avestruz', alto: 90, veces: 2, dura: 5.5, anda: 1.6, pose: 'baila' },
     leon: { nombre: 'León', alto: 72, veces: 2, dura: 5.5, anda: .4, pose: 'ruge' },
     leopardo: { nombre: 'Leopardo', alto: 58, veces: 1, dura: 3.6, anda: 1.3, pose: 'guiña un ojo' },
   };
