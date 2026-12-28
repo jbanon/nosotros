@@ -457,4 +457,20 @@ CASOS = {
         lambda ab, ac, bc: (ab[1] == 2) != (ac[1] == 2),
         lambda ab, ac, bc: ab[0] != 1,
     ],
+    # Briska0 Lucien1 Pierrot2 · cesta0 terraza1 barra2 · migas0 mantequilla1 harina2
+    "baguette-punta": [
+        lambda ab, ac, bc: (ab[2] == 2) != (ac[2] == 0),
+        lambda ab, ac, bc: ab[2] != 2,
+        lambda ab, ac, bc: ab[1] != 2,
+        lambda ab, ac, bc: ab[2] != 0,
+        lambda ab, ac, bc: bc[2] != 2,
+    ],
+    # Briska0 Anatole1 Gaston2 · cuadro0 terraza1 tocadiscos2 · polvo0 pintura1 azúcar2
+    "cuadro-torcido": [
+        lambda ab, ac, bc: (ab[1] == 1) != (ac[1] == 1),
+        lambda ab, ac, bc: ab[0] != 2,
+        lambda ab, ac, bc: (ab[1] == 0) != (ac[1] == 0),
+        lambda ab, ac, bc: bc[2] != 2,
+        lambda ab, ac, bc: ab[1] != 1,
+    ],
 }

@@ -3455,6 +3455,138 @@
         1
       ],
       "explicacion": "Briska no estaba en el quiosco: estaba junto al banco o en la báscula. Probemos la báscula. Allí no había mermelada, y Briska no llevaba hollín: llevaría tinta. Pero entonces Pip no estaría en la báscula, que ya es de Briska, y de sus dos cosas tendría que valer la otra: tinta también. Dos con la misma mancha: no puede ser. Así que Briska estaba junto al banco. Ahora Pip: si estuviera en el quiosco, no estaría en la báscula y llevaría tinta; a Alfie le tocaría la báscula y, al no estar en el quiosco, la mermelada. Pero en la báscula no había mermelada. Tampoco puede ser. Luego Pip estaba en la báscula, sin tinta y sin mermelada: con hollín. Alfie, en el quiosco, y por tanto sin mermelada: con tinta. La mermelada es de Briska. Culpable: Briska. No quería cambiar nada. Vio dos maletas en un banco, una derecha y otra torcida, y llevaba tres días oyendo a la maestra que las cosas se ponen en fila. Así que las puso en fila, con el hocico, con muchísimo cuidado. Quedaron perfectas. Quedaron también cada una en el sitio de la otra, y en las dos asas hay una huella de mermelada del té de las cinco. La maestra ha escuchado la confesión entera, ha pedido perdón a Maggie, a la estación y a Escocia en general, y luego ha dicho muy bajito que la fila estaba bien hecha. Alfie estaba en el quiosco haciendo el crucigrama, con los dedos negros de tinta, y no vio nada porque le faltaba una palabra de siete letras. Pip se había subido a la báscula y de ahí se había metido en el cubo del carbón: pesa un kilo más que ayer y no sabe por qué. La gaita ha vuelto en el tren de las seis. Los delantales han llegado planchados, con una nota que dice que el concierto fue distinto, pero que gustó."
+    },
+    {
+      "id": "baguette-punta",
+      "titulo": "La barra sin punta",
+      "dificultad": "fácil",
+      "coleccion": "francia",
+      "protagonistas": [
+        "Briska",
+        "la maestra Colette"
+      ],
+      "caso": "Cada mañana llegan al café de Odile doce barras de pan, de pie en una cesta de mimbre, tapadas con un paño. Hoy han llegado doce. Pero a una le falta la punta. No está rota: está mordida, y con ganas. Odile ha puesto la barra encima del mármol, delante de la maestra Colette, como quien pone una prueba delante de un juez. La maestra la ha olido de un extremo a otro, sin tocarla, y ha dicho que ella de pan mordido no opina, pero que de narices sí, y que va a oler a todo el mundo. A esa hora había tres por el café: Briska, Lucien, el chico que trae el pan en bicicleta, y Pierrot, un gorrión que vive en el toldo y se considera cliente. Cada uno estaba en un sitio y cada uno llevaba algo encima. Quien estaba junto a la cesta, se comió la punta.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El repartidor Lucien",
+            "El gorrión Pierrot"
+          ],
+          "cortos": [
+            "Briska",
+            "Lucien",
+            "Pierrot"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto a la cesta",
+            "En la terraza",
+            "En la barra"
+          ],
+          "cortos": [
+            "Cesta",
+            "Terraza",
+            "Barra"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba encima?",
+          "items": [
+            "Migas",
+            "Mantequilla",
+            "Harina"
+          ],
+          "cortos": [
+            "Migas",
+            "Mantequilla",
+            "Harina"
+          ]
+        }
+      ],
+      "pistas": [
+        "Del gorrión Pierrot se dicen dos cosas y solo una es verdad: que estaba en la barra y que llevaba migas.",
+        "Pierrot no estaba en la barra. Odile tiene un trapo para eso y muy buena puntería.",
+        "Lucien tampoco estaba en la barra. Nunca pasa de la puerta: dice que si entra, se sienta, y si se sienta, no reparte.",
+        "Pierrot no estaba junto a la cesta. La cesta lleva un paño encima, y el paño está puesto pensando en él.",
+        "En la barra no había harina. La maestra la ha olido entera, de punta a punta, y solo ha dicho «café»."
+      ],
+      "remate": "Doce barras, once puntas y una nariz que no se equivoca. ¿Quién estaba junto a la cesta?",
+      "solucion": [
+        1,
+        0,
+        2
+      ],
+      "explicacion": "Pierrot no estaba en la barra ni junto a la cesta: estaba en la terraza. De sus dos cosas solo una es verdad, y la de la barra es falsa: llevaba migas. Lucien no estaba en la barra, y la terraza es de Pierrot: Lucien estaba junto a la cesta. A Briska le queda la barra. En la barra no había harina, así que Briska no llevaba harina; las migas son de Pierrot: Briska llevaba mantequilla. Y la harina, Lucien. Culpable: el repartidor Lucien. Lleva tres años trayendo el pan al café y tres años aguantando, cada mañana, veinte minutos de bicicleta con doce barras calientes a la espalda. Hoy tenía hambre, había cuesta y la punta asomaba por debajo del paño. Dice que no lo pensó. La maestra lo ha olido desde el banco, sin levantarse, y ha dicho «harina» y luego «vergüenza», que al parecer también huele. Lucien se ha puesto colorado hasta la gorra. Odile no le ha reñido: le ha dicho que en esta ciudad la punta se la come todo el mundo por el camino, pero la de su barra, no la de otro. Desde mañana viajará en la cesta una barra de más, pequeña, con su nombre. Pierrot estaba en la terraza, debajo de una mesa, con las migas de un cliente que se había ido. Y Briska estaba en la barra, sentada, mirando una bandeja de cruasanes desde hace un cuarto de hora, sin tocarlos. Lleva mantequilla en el hocico porque Odile le dio medio antes, y si te lo dan, no cuenta. La maestra la ha mirado un rato largo y ha dicho «pas mal». Briska no sabe si era por el caso o por los cruasanes."
+    },
+    {
+      "id": "cuadro-torcido",
+      "titulo": "El cuadro que miraba de lado",
+      "dificultad": "difícil",
+      "coleccion": "francia",
+      "protagonistas": [
+        "Briska",
+        "la maestra Colette"
+      ],
+      "caso": "En la pared del fondo del café, encima del banco de la maestra Colette, hay un cuadro: una calle con lluvia, un toldo rojo y un paraguas. Lleva ahí veinte años, derecho. Esta mañana estaba torcido. Bastante. Lo justo para que todo el que entra ladee la cabeza sin darse cuenta, y hoy el café entero parece estar escuchando algo. La maestra no puede hacer el solitario con un cuadro torcido encima: dice que se le tuercen los montones. Así que ha recogido las cartas y ha levantado la nariz. A primera hora había tres por el café: Briska, Anatole, un pintor que se sienta en la terraza y a veces paga el café con dibujos, y Gaston, que afina el piano de enfrente y viene a oír discos. Cada uno estaba en un sitio y cada uno se manchó de algo. Quien estaba junto al cuadro, lo torció.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El pintor Anatole",
+            "El afinador Gaston"
+          ],
+          "cortos": [
+            "Briska",
+            "Anatole",
+            "Gaston"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto al cuadro",
+            "En la terraza",
+            "Junto al tocadiscos"
+          ],
+          "cortos": [
+            "Cuadro",
+            "Terraza",
+            "Tocadiscos"
+          ]
+        },
+        {
+          "nombre": "¿De qué se manchó?",
+          "items": [
+            "Polvo",
+            "Pintura",
+            "Azúcar"
+          ],
+          "cortos": [
+            "Polvo",
+            "Pintura",
+            "Azúcar"
+          ]
+        }
+      ],
+      "pistas": [
+        "De Anatole, una cosa o la otra, pero no las dos: o estaba en la terraza, o se manchó de pintura.",
+        "Briska no estaba junto al tocadiscos. La aguja hace un ruidito al bajar que no le gusta nada, y se aparta.",
+        "De Anatole, también una cosa o la otra, pero no las dos: o estaba junto al cuadro, o se manchó de polvo.",
+        "Junto al tocadiscos no había azúcar. Odile no deja acercar nada pegajoso a los discos: lo dice un cartel, con dos signos de admiración.",
+        "Anatole no estaba en la terraza. Llovía, y él pinta la lluvia, pero desde dentro."
+      ],
+      "remate": "Veinte años derecho y una mañana torcido. ¿Quién estaba junto al cuadro?",
+      "solucion": [
+        1,
+        0,
+        1
+      ],
+      "explicacion": "Anatole no estaba en la terraza. De la primera pareja, entonces, vale la otra cosa: se manchó de pintura. Si se manchó de pintura, no se manchó de polvo; de la segunda pareja vale, pues, lo otro: estaba junto al cuadro. Briska no estaba junto al tocadiscos, y el cuadro es de Anatole: estaba en la terraza. A Gaston le queda el tocadiscos. Allí no había azúcar, y la pintura ya tiene dueño: Gaston se manchó de polvo. El azúcar es de Briska. Culpable: el pintor Anatole. El cuadro es suyo. Lo pintó hace veinte años para pagar una cuenta, y lleva veinte años sentándose enfrente y viendo que al paraguas le falta una pincelada. Hoy ha llegado antes de que abriera la cocina, con un pincel en el bolsillo. Lo ha descolgado, ha dado la pincelada, una sola, azul, y lo ha vuelto a colgar. Torcido. Dice que él lo ve derecho. La maestra lo ha olido desde abajo y ha dicho «pintura fresca», y luego, mirando el paraguas: «Bof. Estaba mejor». Anatole se ha ofendido muchísimo, que es lo que hacen los pintores cuando alguien tiene razón. Odile ha enderezado el cuadro con un dedo y le ha cobrado el café en dinero. Gaston estaba junto al tocadiscos, pasando el dedo por las fundas para leer los títulos: hacía meses que nadie las limpiaba. Y Briska estaba en la terraza, debajo del toldo, donde a un cliente se le había caído un terrón. No se lo ha comido. Se ha sentado encima, por si acaso, y tiene azúcar en un sitio que no pienso apuntar. La maestra ha vuelto a poner sus siete montones. Derechos."
     }
   ]
 }
