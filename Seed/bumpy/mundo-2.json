@@ -62,7 +62,7 @@
       "salida": [3,3]
     },
     {
-      "id": "2-3", "nombre": "Saltar en la cama", "botes": 16,
+      "id": "2-3", "nombre": "Saltar en la cama", "botes": 14,
       "pista": "En la cama no hay quien pare de saltar. Las rejas solo dejan pasar por los huecos: gira a la altura justa.",
       "suelo": [
         "......",
@@ -76,13 +76,13 @@
         "TTTTTT"
       ],
       "barras": [
-        "XXX.X.",
-        "X.XXX.",
+        "X.X.X.",
+        "X.X.X.",
         "XXXX..",
         "XX.XX.",
         "XXX.X.",
         ".XXXX.",
-        "XX.XX.",
+        ".X..X.",
         "X.XX..",
         "......"
       ],
@@ -129,12 +129,12 @@
       "salida": [0,5], "lleva": {"gotas":1}
     },
     {
-      "id": "2-5", "nombre": "La cinta de correr", "botes": 23,
+      "id": "2-5", "nombre": "La cinta de correr", "botes": 21,
       "pista": "En la cinta no hay marcha atrás: pulsando en contra, te quedas. Lo que hay debajo solo se alcanza por donde la cinta se rompe.",
       "suelo": [
         "......",
         ".<<<<.",
-        "=>>>>.",
+        "=>>>..",
         ".<1<<.",
         "1>>1>.",
         "1====T"
@@ -187,7 +187,7 @@
       "salida": [3,1]
     },
     {
-      "id": "2-7", "nombre": "El ascensor", "botes": 26,
+      "id": "2-7", "nombre": "El ascensor", "botes": 20,
       "pista": "El cojín hace de ascensor: gira a la altura del piso al que vas. El felpudo te mete en casa y de casa se sale por abajo. Primero, el rincón.",
       "suelo": [
         "......",
@@ -210,9 +210,9 @@
         "==T==="
       ],
       "barras": [
-        ".XX...",
-        ".11...",
-        ".11...",
+        "......",
+        "......",
+        "......",
         "......",
         "......",
         "......",
@@ -238,10 +238,10 @@
         ".....h",
         "......",
         "......",
-        "c....k",
+        "c.....",
         "......",
         "......",
-        "k....p",
+        ".....p",
         "......",
         "......",
         ".....g",
