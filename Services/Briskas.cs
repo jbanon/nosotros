@@ -212,7 +212,18 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("ciguena", "Briska Cigüeña", "Alas blancas y negras, pico rojo de quita y pon y un nido de ramas. Se sostiene sobre una pata casi un segundo. Desde arriba ya lo ve todo. Bajar es otro tema.", Como: "Se gana con el sello de Marruecos en el pasaporte"),
     ];
 
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos };
+    /// <summary>Las de «Briska por el mundo · Senegal»: cada una se gana con una prueba de la maestra Golo.</summary>
+    public static readonly Briska[] Senegal =
+    [
+        new("semillera", "Briska del Awalé", "Tablero debajo del brazo, un collar de semillas y los carrillos hinchados. Dice que no se ha comido ninguna. Faltan cuatro.", Como: "Se gana con la prueba de las cuentas de Senegal"),
+        new("piraguera", "Briska Piragüera", "Gorro de lana, un remo y una piragua pintada de todos los colores. Ha salido a pescar al amanecer. Ha vuelto con un zapato y muy contenta.", Como: "Se gana montando los puzzles de la prueba de la paciencia de Senegal"),
+        new("tambor", "Briska del Tambor", "Un tambor entre las patas, una baqueta y la otra pata libre, que es como se toca aquí. Lleva el ritmo con el rabo. El rabo va por su cuenta.", Como: "Se gana resolviendo los casos de la prueba del olfato de Senegal"),
+        new("hiena", "Briska Hiena", "Disfraz de hiena con manchas, orejas redondas y una servilleta al cuello. En los cuentos es la tragona, la que siempre pierde. Ella dice que es un papel.", Como: "Se gana escuchando los cuentos de la maestra Golo"),
+        new("griot", "Briska Griot", "Túnica larga, gorro y una kora, que es un arpa hecha con media calabaza. Canta la historia entera de su familia. De momento va por la merienda del martes.", Como: "Se gana leyendo la historia de Senegal"),
+        new("mona", "Briska Mona", "Disfraz de mona rojiza, orejas redondas, cola larga y un puñado de semillas. Las cuenta sin mirar. Le salen de más, de menos y, una vez, justas.", Como: "Se gana con el sello de Senegal en el pasaporte"),
+    ];
+
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal };
     /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
     public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";

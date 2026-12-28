@@ -402,7 +402,29 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
-    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia, Marruecos];
+    /// <summary>La decimocuarta parada. Solo existe para los demás a partir de <c>Abre</c>. El juego (el awalé) lo hace Sonnet.
+    /// Los sellos van en wólof con letras latinas (palabras comprobadas); «énigme» y «balade», en francés, por no confirmadas.</summary>
+    public static readonly Pais Senegal = new("senegal", "Senegal", "Senegaal", "wo", "/Mundo/Senegal")
+    {
+        Parada = "Decimocuarta parada", Icono = "mu-baobab", Maestro = "La maestra Golo", Lon = -16.4, Lat = 14.1, Episodio = 14, RotuloAbajo = true,   // el Sine-Saloum
+        Abre = new DateTime(2027, 3, 25, 16, 0, 0),
+        Resumen = "La maestra Golo, una mona de la sabana que juega al awalé debajo de un baobab y no pierde nunca; cinco pruebas, seis Briskas y un plato para todos.",
+        Emoji = "🌳", SalaTexto = "Seis disfraces más. La hiena dice que solo ha venido a mirar la comida.", BriskaSello = "mona",
+        Pruebas =
+        [
+            new("arcade", "fo", "fo · jugar", "La prueba de las cuentas", "El awalé: doce hoyos, cuarenta y ocho semillas y una regla que a Briska no le entra en la cabeza.", "/Juegos/Awale?de=mundo", "Cuentas", "semillera"),
+            new("puzzles", "nataal", "nataal · imagen", "La prueba de la paciencia", "Tres fotos en trozos. Las piezas, como todo aquí, se reparten.", "/Mundo/Senegal/Puzzles", "Paciencia", "piraguera") { Pronto = true },
+            new("murdokus", "énigme", "énigme · enigma", "La prueba del olfato", "En el pueblo ha pasado algo. Todo el mundo lo sabe y nadie lo dice el primero.", "/Mundo/Senegal/Murdokus", "Olfato", "tambor") { Pronto = true },
+            new("cuentos", "léeb", "léeb · cuento", "La prueba del oído", "Una liebre lista, una hiena tragona y un árbol que está plantado del revés.", "/Mundo/Senegal/Cuentos", "Oído", "hiena") { Pronto = true },
+            new("historia", "cosaan", "cosaan · historia", "La prueba de la memoria", "Gente cuyo oficio es acordarse de todo y cantarlo, y un árbol que lleva aquí más que nadie.", "/Mundo/Senegal/Historia", "Memoria", "griot") { Pronto = true },
+        ],
+        Extras =
+        [
+            new("tour", "balade", "balade · paseo", "Un paseo por Senegal", "Del puente de hierro del norte a los manglares del sur, con la maestra por las ramas.", "/Mundo/Senegal/Tour") { Pronto = true },
+        ],
+    };
+
+    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia, Marruecos, Senegal];
     /// <summary>
     /// Las que se enseñan en el mapa y en el pasaporte: las que ya puede abrir y, cerrada, solo la siguiente («próximamente»).
     /// De las de más allá no se dice ni el nombre: el destino es sorpresa.
@@ -439,6 +461,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(Grecia.Llegada, "grecia/llegada.md", "diario", "De cómo llegamos a Grecia en un barco de noche", "Diario de Bripulgosa · Grecia, día 1", "ΤΕΤΡΑΔΙΟ", "Leído", "/Mundo/Grecia", "grecia"),
         new(Marruecos.Llegada, "marruecos/llegada.md", "diario", "De cómo llegamos a Marruecos y nos perdimos enseguida", "Diario de Bripulgosa · Marruecos, día 1", "رحلة", "Leído", "/Mundo/Marruecos", "marruecos"),
         new(Grecia.Despedida, "grecia/sello.md", "diario", "De cómo nos sellaron despacio", "Diario de Bripulgosa · Grecia, último día", "ΕΛΛΑΔΑ", "Sellado", "/Mundo", "grecia"),
+        new(Senegal.Llegada, "senegal/llegada.md", "diario", "De cómo llegamos a Senegal y Briska se comió el juego", "Diario de Bripulgosa · Senegal, día 1", "tukki", "Leído", "/Mundo/Senegal", "senegal"),
         new(Marruecos.Despedida, "marruecos/sello.md", "diario", "De cómo nos sellaron con una estrella", "Diario de Bripulgosa · Marruecos, último día", "المغرب", "Sellado", "/Mundo", "marruecos"),
         new(Italia.Despedida, "italia/sello.md", "diario", "De cómo nos sellaron con tomate", "Diario de Bripulgosa · Italia, último día", "Italia", "Sellado", "/Mundo", "italia"),
         new(Francia.Despedida, "francia/sello.md", "diario", "De cómo nos sellaron con una trufa", "Diario de Bripulgosa · Francia, último día", "France", "Sellado", "/Mundo", "francia"),

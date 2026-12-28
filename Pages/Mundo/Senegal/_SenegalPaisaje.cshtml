@@ -1,0 +1,44 @@
+@* Cabecera de Senegal: la sabana junto al río, al caer la tarde. Un baobab enorme, con el tablero de awalé a su sombra;
+   detrás, dos casas de techo de paja; en el río, una piragua pintada, y un sol grande y bajo. Dibujo propio (SVG). *@
+<svg class="mu-paisaje" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="La sabana junto a un río al atardecer: un baobab enorme con un tablero de awalé a su sombra, dos casas de techo de paja y una piragua pintada en el agua">
+    <defs>
+        <linearGradient id="mu-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-cielo-1)" /><stop offset=".8" stop-color="var(--mu-cielo-2)" /></linearGradient>
+    </defs>
+    <rect width="390" height="300" fill="url(#mu-cielo)" />
+    <circle cx="300" cy="150" r="40" fill="var(--mu-sol)" opacity=".95" />
+    <g fill="var(--mu-niebla)" opacity=".7"><path class="mu-nube" d="M40 70c0-10 14-14 20-6 6-10 22-8 24 4 10-2 14 12 4 14H44c-8 0-10-8-4-12z" /></g>
+    <path d="M250 96q5-6 10 0q5-6 10 0M284 76q4-5 8 0q4-5 8 0" fill="none" stroke="var(--mu-madera)" stroke-width="1.600" stroke-linecap="round" />
+    @* la orilla de enfrente, con acacias *@
+    <path d="M0 196c60-10 130-8 200-2s130 4 190-4v30H0z" fill="var(--mu-monte)" />
+    <g fill="var(--mu-jade)" stroke="var(--mu-madera)" stroke-width="1"><path d="M236 186c4-10 30-12 40-2 2 4-40 6-40 2z" /><path d="M330 182c4-8 26-10 34-2 2 4-34 6-34 2z" /></g><path d="M256 186v10M347 182v12" stroke="var(--mu-madera)" stroke-width="2" />
+    @* el río y la piragua *@
+    <path d="M0 212h390v34H0z" fill="var(--mu-mar-1)" /><path d="M20 222h50M120 232h60M250 224h40M320 236h50" stroke="var(--mu-nieve)" stroke-opacity=".45" stroke-width="1.600" stroke-linecap="round" />
+    <g class="mu-piragua" transform="translate(206 228) scale(.8)" stroke="var(--mu-madera)" stroke-width="1.300" stroke-linejoin="round">
+        <path d="M-52-6c20 6 84 6 104 0l12-10-6 14c-30 12-86 12-116 0l-6-14z" fill="var(--mu-oro)" /><path d="M-40-1c22 4 58 4 80 0" fill="none" stroke="var(--mu-rojo)" stroke-width="3" /><path d="M-30 4c18 3 42 3 60 0" fill="none" stroke="var(--mu-azul)" stroke-width="2.400" />
+        <path d="M-6-4v-22" stroke-width="2" /><circle cx="-6" cy="-30" r="5" fill="var(--mu-madera)" /><path d="M-6-22l16 26" stroke-width="1.600" />
+    </g>
+    @* la orilla de aquí *@
+    <path d="M0 246c50-10 120-12 190-6s140 6 200-2v62H0z" fill="var(--mu-tierra)" />
+    @* las casas de techo de paja *@
+    <g stroke="var(--mu-madera)" stroke-width="1.300" stroke-linejoin="round">
+        <path d="M250 262v-22h36v22z" fill="var(--mu-cal)" /><path d="M242 242l26-24 26 24z" fill="var(--mu-oro)" /><path d="M264 262v-12h8v12z" fill="var(--mu-madera)" />
+        <path d="M306 268v-20h30v20z" fill="var(--mu-cal)" /><path d="M300 250l21-20 21 20z" fill="var(--mu-oro)" />
+    </g>
+    @* el baobab *@
+    <g stroke="var(--mu-madera)" stroke-width="1.600" stroke-linejoin="round">
+        <path d="M70 270c6-40 2-70-8-96l-34-30 8-6 30 22-8-44 10-2 12 44 10-56 10 2-6 56 28-40 8 6-26 46 44-18 4 9-44 26c-12 28-14 50-8 81z" fill="var(--mu-tronco)" />
+        <path d="M46 274c-12-40-2-84 22-104l56 0c24 20 34 64 22 104z" fill="var(--mu-tronco)" /><path d="M72 268c-4-30-2-60 6-86M120 268c4-30 2-60-6-86M96 268v-80" fill="none" stroke-width="1.100" opacity=".35" />
+        <g class="mu-copa" fill="var(--mu-jade)" stroke-width="1.300"><circle cx="24" cy="138" r="15" /><circle cx="58" cy="112" r="16" /><circle cx="96" cy="100" r="17" /><circle cx="134" cy="112" r="16" /><circle cx="166" cy="142" r="15" /><circle cx="76" cy="126" r="11" /><circle cx="118" cy="128" r="11" /></g>
+    </g>
+    @* el tablero de awalé, a la sombra *@
+    <ellipse cx="200" cy="282" rx="56" ry="7" fill="var(--mu-madera)" opacity=".18" />
+    <g transform="translate(200 274)" stroke="var(--mu-madera)" stroke-width="1.200">
+        <rect x="-38" y="-9" width="76" height="18" rx="8" fill="var(--mu-tronco)" />
+        @foreach (var x in new[] { -30, -18, -6, 6, 18, 30 })
+        {
+            <circle cx="@x" cy="-4" r="3.400" fill="var(--mu-madera)" stroke="none" opacity=".7" /><circle cx="@x" cy="4" r="3.400" fill="var(--mu-madera)" stroke="none" opacity=".7" />
+        }
+        <g fill="var(--mu-jade)" stroke="none"><circle cx="-30" cy="-4" r="1.500" /><circle cx="-6" cy="4" r="1.500" /><circle cx="18" cy="-4" r="1.500" /><circle cx="30" cy="4" r="1.500" /></g>
+    </g>
+    <path d="M0 290c70-8 150-6 220 0s120 2 170-4v16H0z" fill="var(--mu-papel)" />
+</svg>

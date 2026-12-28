@@ -1,0 +1,178 @@
+@page
+@model Love.Pages.Mundo.Senegal.IndexModel
+@{
+    ViewData["Title"] = "Senegal · Briska por el mundo";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosSenegal" />
+<div class="mu mu-china mu-senegal">
+    <header class="mu-portada">
+        <partial name="_SenegalPaisaje" />
+        <a class="mu-volver" href="/Mundo" aria-label="Volver al mapa">‹</a>
+        @if (Model.HayFondo)
+        {
+            <button type="button" class="mu-fondo" id="mu-fondo" aria-pressed="false" aria-label="Poner música de fondo" data-clave="mundo-grecia-musica" data-src="/Mundo/Senegal?handler=Fondo&v=@Model.VersionFondo">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor" />
+                    <g class="mu-fondo-si" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 9.3a3.8 3.8 0 0 1 0 5.4" /><path d="M17.6 6.8a7.4 7.4 0 0 1 0 10.4" /></g>
+                    <path class="mu-fondo-no" d="M15.4 9.6l4.8 4.8m0-4.8l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+            </button>
+        }
+        <div class="mu-rotulo">
+            <p class="mu-hanzi" lang="wo" aria-hidden="true">Senegaal</p>
+        </div>
+    </header>
+    <div class="mu-titulo">
+        <p class="mu-ante">Briska por el mundo · decimocuarta parada</p>
+        <h1>Senegal</h1>
+        <p class="mu-lema">Senegal: un país de baobabs, de piraguas pintadas y de gente que come del mismo plato. Aquí al invitado se le da el mejor trozo.</p>
+    </div>
+    <div class="mu-greca" aria-hidden="true"></div>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-golo" aria-hidden="true"><use href="#mu-golo" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">La maestra Golo <span>mona de la sabana · juega al awalé debajo de un baobab y no pierde</span></p>
+            @if (Model.Sellado)
+            {
+                <p>«Cinco de cinco, tragona.» <i>(Se ríe tanto que se le caen las semillas. Las recoge sin mirar. Están todas.)</i> «Ya sabes repartir. Ahora ven, que hay arroz.»</p>
+            }
+            else if (Model.Llegada)
+            {
+                <p>«Cinco pruebas, tragona. Y una regla: aquí nadie se queda sin nada. Tú tampoco.»</p>
+            }
+            else
+            {
+                <p><i>(Una risa, debajo del árbol más gordo que has visto.)</i> «¡Siéntate! No, ahí no, que es mi sitio. Ahí. ¿Tienes hambre? Qué pregunta. Primero se juega.»</p>
+            }
+        </div>
+    </section>
+
+    @if (Model.Sellado)
+    {
+        var emp = Model.BriskasPais.First(x => x.B.Id == Model.Pais.BriskaSello);
+        <section class="mu-sellado @(Model.RecienSellado ? "recien" : "")" aria-label="El sello de Senegal">
+            <span class="mu-sellazo" lang="wo" aria-hidden="true">Senegaal</span>
+            <div>
+                <p class="mu-ante">@(Model.RecienSellado ? "¡Toc! Sello estampado" : "Pasaporte sellado")</p>
+                <h2>Senegal, superada</h2>
+                <p>Cuentas, paciencia, olfato, oído y memoria. Briska ya es guía de Senegal, y ha llegado la <b>@emp.B.Nombre</b>.</p>
+            </div>
+            @if (emp.Img != null) { <img src="@emp.Img" alt="@emp.B.Nombre" loading="lazy" /> }
+        </section>
+        <a class="mu-rollo mu-diario @(Model.DespedidaLeida ? "" : "toca")" href="/Mundo/Leer/@Model.Pais.Despedida">
+            <img src="/img/briska/premios/bripulgosa.webp" alt="" width="64" height="72" loading="lazy" />
+            <span class="mu-rollo-txt">
+                <small>El diario de Bripulgosa · último día</small>
+                <b>De cómo nos sellaron con cuatro semillas</b>
+                <span>@(Model.DespedidaLeida ? "Leído. La maestra sigue debajo del árbol, riéndose." : "Lo que pasó el último día. Cuatro minutos y un plato para todos.")</span>
+            </span>
+            <span class="mu-sello @(Model.DespedidaLeida ? "" : "hueco")" lang="wo" aria-hidden="true">tukki</span>
+        </a>
+    }
+
+    <a class="mu-rollo mu-diario @(Model.Llegada ? "" : "toca")" href="/Mundo/Leer/@Model.Pais.Llegada">
+        <img src="/img/briska/premios/bripulgosa.webp" alt="" width="64" height="72" loading="lazy" />
+        <span class="mu-rollo-txt">
+            <small>El diario de Bripulgosa · día 1</small>
+            <b>De cómo llegamos a Senegal y Briska se comió el juego</b>
+            <span>@(Model.Llegada ? "Leído. Se puede volver a leer, que la pulga escribe bien." : "Empieza por aquí: cinco minutos, tres días de autobús, una piragua amarilla y una mona que no pierde nunca.")</span>
+        </span>
+        <span class="mu-sello @(Model.Llegada ? "" : "hueco")" lang="wo" aria-hidden="true">tukki</span>
+    </a>
+
+    @if (Model.Pais.Extras.FirstOrDefault(a => a.Id == "tour") is { Url: not null, Pronto: false } paseo)
+    {
+    <a class="mu-paseo" href="@paseo.Url">
+        <img src="/img/mundo/senegal/tour/baobab.webp" asp-append-version="true" alt="" width="1280" height="853" loading="lazy" />
+        <span class="mu-paseo-txt">
+            <span class="mu-sello peq" lang="wo" aria-hidden="true">@paseo.Sello</span>
+            <small>Antes de las pruebas · unos cinco minutos</small>
+            <b>@paseo.Titulo</b>
+            <span>@paseo.Texto</span>
+        </span>
+    </a>
+    }
+
+    @if (Model.HayEpisodio)
+    {
+        <section class="mu-cine">
+            <button type="button" class="mu-cine-marco" id="mu-cine-abre" aria-label="Ver el episodio 4 a pantalla completa">
+                <img src="/Mundo/Senegal?handler=Cartel&v=@Model.VersionEpisodio" alt="" width="1080" height="1920" loading="lazy" />
+                <span class="mu-cine-dale" aria-hidden="true"></span>
+            </button>
+            <p class="mu-cine-pie"><small>El pasaporte de las mil huellas</small><b>Episodio 14 · Senegal</b><span>Cine mudo, menos de tres minutos. Con música de verdad.</span></p>
+        </section>
+        <div class="mu-sala" id="mu-sala" role="dialog" aria-modal="true" aria-label="Episodio 14: Senegal" hidden>
+            <video controls playsinline preload="none" poster="/Mundo/Senegal?handler=Cartel&v=@Model.VersionEpisodio" data-src="/Mundo/Senegal?handler=Episodio&v=@Model.VersionEpisodio"></video>
+            <button type="button" class="mu-sala-cierra" aria-label="Cerrar el vídeo">×</button>
+        </div>
+    }
+
+    <h2 class="mu-seccion"><span>Las cinco pruebas de la maestra</span></h2>
+    <ol class="mu-pruebas">
+        @foreach (var a in Model.Pais.Pruebas)
+        {
+            var hecha = Model.Hecho.Contains(Model.Pais.Marca(a.Id));
+            var falta = a.Url == null || a.Pronto;
+            <li class="mu-prueba @(falta ? "cerrada" : "") @(hecha ? "hecha" : "")">
+                @if (!falta) { <a href="@a.Url" class="mu-prueba-todo" aria-label="@a.Titulo"></a> }
+                <span class="mu-sello" lang="wo" title="@a.Lectura">@a.Sello</span>
+                <span class="mu-prueba-txt">
+                    <small>@a.Lectura</small>
+                    <b>@a.Titulo</b>
+                    <span>@a.Texto</span>
+                </span>
+                @if (falta) { <span class="mu-pronto"><svg aria-hidden="true"><use href="#mu-candado" /></svg>muy pronto</span> }
+                else if (hecha) { <span class="mu-pronto mu-hecha"><svg aria-hidden="true"><use href="#mu-huella" /></svg>superada</span> }
+                else { <span class="mu-ir" aria-hidden="true">›</span> }
+            </li>
+        }
+    </ol>
+
+    <h2 class="mu-seccion"><span>Las seis Briskas de Senegal</span></h2>
+    <p class="mu-entrada">Seis disfraces más. La hiena dice que solo ha venido a mirar la comida. Cada uno se gana con una prueba; las que faltan solo se dejan ver de lejos.</p>
+    <ul class="mu-briskas">
+        @foreach (var (b, img, mia) in Model.BriskasPais)
+        {
+            <li class="@(mia ? "mia" : "")">
+                <span class="mu-briska-marco">@if (img != null) { <img src="@img" alt="" loading="lazy" /> }</span>
+                <b>@b.Nombre</b>
+                <span>@(mia ? b.Frase : b.Como)</span>
+            </li>
+        }
+    </ul>
+    <p class="mu-enlace"><a href="/Juegos/Salon#senegal">Verlas en el Salón de la Fama</a></p>
+
+    @if (Model.Pais.Extras.Any(a => a.Id != "tour"))
+    {
+    <h2 class="mu-seccion"><span>Y además</span></h2>
+    <ol class="mu-pruebas">
+        @foreach (var a in Model.Pais.Extras.Where(a => a.Id != "tour"))
+        {
+            <li class="mu-prueba @(a.Url == null ? "cerrada" : "")">
+                @if (a.Url != null) { <a class="mu-prueba-todo" href="@a.Url" aria-label="@a.Titulo"></a> }
+                <span class="mu-sello" lang="wo" title="@a.Lectura">@a.Sello</span>
+                <span class="mu-prueba-txt"><small>@a.Lectura</small><b>@a.Titulo</b><span>@a.Texto</span></span>
+                @if (a.Url == null) { <span class="mu-pronto"><svg aria-hidden="true"><use href="#mu-candado" /></svg>muy pronto</span> }
+                else { <span class="mkc-ir" aria-hidden="true">›</span> }
+            </li>
+        }
+    </ol>
+    }
+
+    <footer class="mu-pie">
+        <svg class="mu-nube" aria-hidden="true"><use href="#mu-nube" /></svg>
+        <p>@(Model.Sellado ? "El sello de Senegal ya está en el pasaporte. El siguiente destino lo anunciará la Hermandad." : "El sello de Senegal se estampa en el pasaporte cuando Briska supere las cinco pruebas.")</p>
+        <a href="/Mundo">Ver el pasaporte</a>
+    </footer>
+</div>
+@section Scripts {
+    <script src="/js/mundo/cine.js" asp-append-version="true"></script>
+    <script src="/js/mundo/fondo.js" asp-append-version="true"></script>
+    @if (Model.RecienSellado) { <script src="/js/mundo/sello.js" asp-append-version="true"></script> }
+}

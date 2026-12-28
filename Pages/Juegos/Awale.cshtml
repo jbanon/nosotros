@@ -11,7 +11,8 @@
 }
 <div class="aw" id="aw" data-superado="@(superado ? 1 : 0)" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
     <header class="aw-cab">
-        <a class="aw-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        @{ var deMundo = Request.Query["de"] == "mundo"; }
+        <a class="aw-volver" href="@(deMundo ? "/Mundo/Senegal" : "/Juegos")" aria-label="@(deMundo ? "Volver a Senegal" : "Volver a Juegos")">‹</a>
         <div><p class="aw-ante">Briska por el mundo</p><h1>El awalé de Briska</h1></div>
     </header>
     <p class="aw-entrada">Debajo de un baobab, Briska ha aprendido a jugar al awalé. Dice que es un juego de comer semillas y que por fin alguien ha inventado algo a su altura.</p>

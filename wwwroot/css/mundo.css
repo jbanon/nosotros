@@ -856,11 +856,11 @@ html:has(.mu-laponia) {
 html:has(.mu-laponia) body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%232b4f9e' fill-opacity='.1'%3E%3Cpath d='M14 6l1.600 4.400L20 12l-4.400 1.600L14 18l-1.600-4.400L8 12l4.400-1.600zM46 38l1.300 3.700L51 43l-3.700 1.300L46 48l-1.300-3.700L41 43l3.700-1.300z'/%3E%3Ccircle cx='50' cy='12' r='1.200'/%3E%3Ccircle cx='16' cy='48' r='1.200'/%3E%3C/g%3E%3C/svg%3E");
 }
-[lang="fi"].mu-hanzi, [lang="fi"].mu-sello, [lang="fi"].mu-sellazo, .mu-sellos span[lang="fi"], [lang="nb"].mu-hanzi, [lang="nb"].mu-sello, [lang="nb"].mu-sellazo, .mu-sellos span[lang="nb"], [lang="en"].mu-hanzi, [lang="en"].mu-sello, [lang="en"].mu-sellazo, .mu-sellos span[lang="en"], [lang="fr"].mu-hanzi, [lang="fr"].mu-sello, [lang="fr"].mu-sellazo, .mu-sellos span[lang="fr"], [lang="it"].mu-hanzi, [lang="it"].mu-sello, [lang="it"].mu-sellazo, .mu-sellos span[lang="it"] { font-family: 'PincelFi', 'Nunito', system-ui, sans-serif !important; font-weight: 700; writing-mode: horizontal-tb; letter-spacing: .02em; text-transform: uppercase; }
-.mu-sello[lang="fi"], .mu-sello[lang="nb"], .mu-sello[lang="en"], .mu-sello[lang="fr"], .mu-sello[lang="it"] { font-size: .62rem; letter-spacing: -.01em; padding-top: .18em; }
-.mu-sello.peq[lang="fi"], .mu-sello.peq[lang="nb"], .mu-sello.peq[lang="en"], .mu-sello.peq[lang="fr"], .mu-sello.peq[lang="it"] { font-size: .36rem; letter-spacing: -.03em; } .mu-sello.grande[lang="fi"], .mu-sello.grande[lang="nb"], .mu-sello.grande[lang="en"], .mu-sello.grande[lang="fr"], .mu-sello.grande[lang="it"] { font-size: 1.15rem; }
-.mu-sellazo[lang="fi"], .mu-sellazo[lang="nb"], .mu-sellazo[lang="en"], .mu-sellazo[lang="fr"], .mu-sellazo[lang="it"] { font-size: 1.15rem; white-space: nowrap; }
-.mu-sellos span[lang="fi"], .mu-sellos span[lang="nb"], .mu-sellos span[lang="en"], .mu-sellos span[lang="fr"], .mu-sellos span[lang="it"] { font-size: .9rem !important; }
+[lang="fi"].mu-hanzi, [lang="fi"].mu-sello, [lang="fi"].mu-sellazo, .mu-sellos span[lang="fi"], [lang="nb"].mu-hanzi, [lang="nb"].mu-sello, [lang="nb"].mu-sellazo, .mu-sellos span[lang="nb"], [lang="en"].mu-hanzi, [lang="en"].mu-sello, [lang="en"].mu-sellazo, .mu-sellos span[lang="en"], [lang="fr"].mu-hanzi, [lang="fr"].mu-sello, [lang="fr"].mu-sellazo, .mu-sellos span[lang="fr"], [lang="it"].mu-hanzi, [lang="it"].mu-sello, [lang="it"].mu-sellazo, .mu-sellos span[lang="it"], [lang="wo"].mu-hanzi, [lang="wo"].mu-sello, [lang="wo"].mu-sellazo, .mu-sellos span[lang="wo"] { font-family: 'PincelFi', 'Nunito', system-ui, sans-serif !important; font-weight: 700; writing-mode: horizontal-tb; letter-spacing: .02em; text-transform: uppercase; }
+.mu-sello[lang="fi"], .mu-sello[lang="nb"], .mu-sello[lang="en"], .mu-sello[lang="fr"], .mu-sello[lang="it"], .mu-sello[lang="wo"] { font-size: .62rem; letter-spacing: -.01em; padding-top: .18em; }
+.mu-sello.peq[lang="fi"], .mu-sello.peq[lang="nb"], .mu-sello.peq[lang="en"], .mu-sello.peq[lang="fr"], .mu-sello.peq[lang="it"], .mu-sello.peq[lang="wo"] { font-size: .36rem; letter-spacing: -.03em; } .mu-sello.grande[lang="fi"], .mu-sello.grande[lang="nb"], .mu-sello.grande[lang="en"], .mu-sello.grande[lang="fr"], .mu-sello.grande[lang="it"], .mu-sello.grande[lang="wo"] { font-size: 1.15rem; }
+.mu-sellazo[lang="fi"], .mu-sellazo[lang="nb"], .mu-sellazo[lang="en"], .mu-sellazo[lang="fr"], .mu-sellazo[lang="it"], .mu-sellazo[lang="wo"] { font-size: 1.15rem; white-space: nowrap; }
+.mu-sellos span[lang="fi"], .mu-sellos span[lang="nb"], .mu-sellos span[lang="en"], .mu-sellos span[lang="fr"], .mu-sellos span[lang="it"], .mu-sellos span[lang="wo"] { font-size: .9rem !important; }
 .mu-laponia .mu-rotulo { top: 56px; right: 16px; }
 .mu-laponia .mu-rotulo .mu-hanzi { font-size: 2.1rem; letter-spacing: .08em; color: #fff; text-shadow: 0 2px 0 #14244c, 0 0 14px rgba(20, 36, 76, .7); }
 /* La greca: cenefa de punto, rombos de nieve sobre arándano */
@@ -875,7 +875,7 @@ html:has(.mu-laponia) body {
 /* En el mapa: la tarjeta de Laponia, noche azul con aurora */
 .mu-parada-laponia { background: radial-gradient(120% 140% at 100% 0%, #2fae84 0%, #1c3f7a 46%, #101c40 100%); box-shadow: 0 10px 24px rgba(16, 28, 64, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-arte .mu-reno { position: absolute; left: 50%; top: 0; width: 44px; height: 40px; translate: -50% 0; }
-.mu-parada-arte [lang="fi"].mu-hanzi, .mu-parada-arte [lang="nb"].mu-hanzi, .mu-parada-arte [lang="en"].mu-hanzi, .mu-parada-arte [lang="fr"].mu-hanzi, .mu-parada-arte [lang="it"].mu-hanzi { font-size: .95rem; line-height: 1.05; margin: 46px 0 0; text-align: center; writing-mode: horizontal-tb; color: #fff; }
+.mu-parada-arte [lang="fi"].mu-hanzi, .mu-parada-arte [lang="nb"].mu-hanzi, .mu-parada-arte [lang="en"].mu-hanzi, .mu-parada-arte [lang="fr"].mu-hanzi, .mu-parada-arte [lang="it"].mu-hanzi, .mu-parada-arte [lang="wo"].mu-hanzi { font-size: .95rem; line-height: 1.05; margin: 46px 0 0; text-align: center; writing-mode: horizontal-tb; color: #fff; }
 
 /* ================= Noruega (octava parada) =================
    .mu-noruega cambia la paleta: rojo de casa de pescadores, mostaza y azul de fiordo sobre papel de sal.
@@ -1133,3 +1133,40 @@ html:has(.mu-marruecos) body {
 .mu-parada-marruecos { background: radial-gradient(130% 150% at 0% 0%, #c9623c 0%, #a8432a 48%, #14573f 100%); box-shadow: 0 10px 24px rgba(60, 30, 20, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-marruecos .mu-parada-arte [lang="ar"].mu-hanzi { font-size: 1.3rem; }
 .mu-parada-arte .mu-zellige { position: absolute; left: 50%; top: 3px; width: 44px; height: 36px; translate: -50% 0; }
+
+/* ================= Senegal (decimocuarta parada) =================
+   .mu-senegal cambia la paleta: buganvilla, mango, verde de baobab y añil sobre papel de arena, con un fondo de
+   semillas. Los sellos van en wólof con letras latinas ('PincelFi'), en horizontal. */
+html:has(.mu-senegal) {
+  --mu-papel: #faf0de; --mu-papel-2: #f1e2c6; --mu-tarjeta: #fffaef; --mu-tinta: #2a1c22; --mu-suave: #6a5860; --mu-linea: #e6d2ae;
+  --mu-rojo: #9a2f5c; --mu-rojo-osc: #742044; --mu-sobre-rojo: #fff4f8;
+  --mu-oro: #d99a1c; --mu-oro-texto: #7a5206; --mu-jade: #3f7f3a; --mu-jade-texto: #2a5a26; --mu-azul: #1f5f8a;
+  --mu-madera: #3a2420; --mu-sombra: 0 10px 26px rgba(70, 30, 40, .14);
+  --mu-cielo-1: #f2b45a; --mu-cielo-2: #fbe6b8; --mu-niebla: #fff3dc; --mu-monte: #b88a5a; --mu-sol: #f2552c;
+  --mu-nieve: #fffaf0; --mu-mar-1: #5f9fc4; --mu-tierra: #dba86a; --mu-tronco: #9a7a5a; --mu-cal: #f6ead6;
+}
+@media (prefers-color-scheme: dark) {
+  html:has(.mu-senegal) {
+    --mu-papel: #170f13; --mu-papel-2: #20151a; --mu-tarjeta: #2a1c22; --mu-tinta: #f5e8dc; --mu-suave: #baa8ae; --mu-linea: #46323a;
+    --mu-rojo: #e58ab0; --mu-rojo-osc: #a84a74; --mu-sobre-rojo: #1f0a14;
+    --mu-oro: #e8b44a; --mu-oro-texto: #f0c872; --mu-jade: #4f8f4a; --mu-jade-texto: #a6d89e; --mu-azul: #6fa8d0;
+    --mu-madera: #0e080a; --mu-sombra: 0 10px 26px rgba(0, 0, 0, .5);
+    --mu-cielo-1: #2a1a4a; --mu-cielo-2: #c8603a; --mu-niebla: #6a4a4a; --mu-monte: #3a2a2a; --mu-sol: #f2a04a;
+    --mu-nieve: #efe2d0; --mu-mar-1: #2a4a6a; --mu-tierra: #6a4a32; --mu-tronco: #5a4638; --mu-cal: #a8947c;
+  }
+}
+html:has(.mu-senegal) body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='%239a2f5c' fill-opacity='.06'%3E%3Cellipse cx='10' cy='10' rx='4' ry='3'/%3E%3Cellipse cx='30' cy='30' rx='4' ry='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+.mu-senegal .mu-rotulo { top: 56px; right: 16px; }
+.mu-senegal .mu-rotulo .mu-hanzi { font-size: 1.7rem; line-height: 1; color: #fff; text-shadow: 0 2px 0 var(--mu-rojo-osc), 0 0 14px rgba(80, 20, 40, .6); }
+/* La greca: una fila de hoyos de awalé, con su semilla */
+.mu-senegal .mu-greca { background: var(--mu-rojo)
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='14'%3E%3Ccircle cx='9' cy='7' r='5' fill='%23f6ead2' stroke='%233a2420' stroke-width='1'/%3E%3Ccircle cx='9' cy='7' r='1.800' fill='%23d99a1c'/%3E%3C/svg%3E") repeat-x 0 0 / 18px 14px; }
+.mu-golo { width: 96px; height: 96px; margin-top: -6px; }
+.mu-piragua { animation: mu-mece 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes mu-mece { 0%, 100% { rotate: -1.5deg; } 50% { rotate: 1.5deg; } }
+@media (prefers-reduced-motion: reduce) { .mu-piragua { animation: none; } }
+/* En el mapa: la tarjeta de Senegal, mango y buganvilla */
+.mu-parada-senegal { background: radial-gradient(130% 150% at 0% 0%, #e08a2a 0%, #9a2f5c 52%, #3a1a4a 100%); box-shadow: 0 10px 24px rgba(60, 20, 40, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-parada-arte .mu-baobab { position: absolute; left: 50%; top: 3px; width: 44px; height: 36px; translate: -50% 0; }

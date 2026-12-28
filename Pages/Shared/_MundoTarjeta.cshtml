@@ -15,15 +15,31 @@
     var italia = Love.Services.MundoBriska.Italia.YaAbierto;
     var grecia = Love.Services.MundoBriska.Grecia.YaAbierto;
     var marruecos = Love.Services.MundoBriska.Marruecos.YaAbierto;
+    var senegal = Love.Services.MundoBriska.Senegal.YaAbierto;
     var nuevoMundo = false;
     if (int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var uidMundo))
     {
         var hechoMundo = await MundoB.Hecho(uidMundo);
         nuevoMundo = !hechoMundo.Contains(Love.Services.MundoBriska.Visto)
-            || (marruecos ? !hechoMundo.Contains(Love.Services.MundoBriska.Marruecos.Llegada) : grecia ? !hechoMundo.Contains(Love.Services.MundoBriska.Grecia.Llegada) : italia ? !hechoMundo.Contains(Love.Services.MundoBriska.Italia.Llegada) : francia ? !hechoMundo.Contains(Love.Services.MundoBriska.Francia.Llegada) : reinounido ? !hechoMundo.Contains(Love.Services.MundoBriska.ReinoUnido.Llegada) : noruega ? !hechoMundo.Contains(Love.Services.MundoBriska.Noruega.Llegada) : laponia ? !hechoMundo.Contains(Love.Services.MundoBriska.Laponia.Llegada) : rusia ? !hechoMundo.Contains(Love.Services.MundoBriska.Rusia.Llegada) : egipto ? !hechoMundo.Contains(Love.Services.MundoBriska.Egipto.Llegada) : arabia ? !hechoMundo.Contains(Love.Services.MundoBriska.Arabia.Llegada) : india ? !hechoMundo.Contains(Love.Services.MundoBriska.India.Llegada) : japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
+            || (senegal ? !hechoMundo.Contains(Love.Services.MundoBriska.Senegal.Llegada) : marruecos ? !hechoMundo.Contains(Love.Services.MundoBriska.Marruecos.Llegada) : grecia ? !hechoMundo.Contains(Love.Services.MundoBriska.Grecia.Llegada) : italia ? !hechoMundo.Contains(Love.Services.MundoBriska.Italia.Llegada) : francia ? !hechoMundo.Contains(Love.Services.MundoBriska.Francia.Llegada) : reinounido ? !hechoMundo.Contains(Love.Services.MundoBriska.ReinoUnido.Llegada) : noruega ? !hechoMundo.Contains(Love.Services.MundoBriska.Noruega.Llegada) : laponia ? !hechoMundo.Contains(Love.Services.MundoBriska.Laponia.Llegada) : rusia ? !hechoMundo.Contains(Love.Services.MundoBriska.Rusia.Llegada) : egipto ? !hechoMundo.Contains(Love.Services.MundoBriska.Egipto.Llegada) : arabia ? !hechoMundo.Contains(Love.Services.MundoBriska.Arabia.Llegada) : india ? !hechoMundo.Contains(Love.Services.MundoBriska.India.Llegada) : japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
     }
 }
-@if (marruecos)
+@if (senegal)
+{
+<a class="mu-tarjeta mu-tarjeta-senegal" href="/Mundo">
+    <span class="mu-tarjeta-arte" aria-hidden="true">
+    <svg class="mu-tarjeta-farol mu-tarjeta-cupula" viewBox="0 0 48 38" aria-hidden="true"><path d="M19 36c1-8 0-13-2-18l-7-7 2-1 6 5-1-9h2l2 9 3-11h2l-2 11 6-7 2 1-6 9 8-3 1 2-9 5c-2 5-2 9-1 14z" fill="#8a6a4a" stroke="#3a2a1c" stroke-width="1.400" stroke-linejoin="round" /><g fill="#4f8a3a" stroke="#2a4a1c" stroke-width="1.100"><circle cx="9" cy="10" r="4.500" /><circle cx="17" cy="5.500" r="4.500" /><circle cx="26" cy="4.500" r="4.500" /><circle cx="34" cy="8" r="4.500" /><circle cx="39" cy="15" r="4" /></g><path d="M8 36h32" stroke="#3a2a1c" stroke-width="1.600" stroke-linecap="round" /></svg>
+    <span class="mu-tarjeta-hanzi" lang="wo" aria-hidden="true">Senegaal</span>
+    </span>
+    <span class="mu-tarjeta-txt">
+        <small>Briska por el mundo@(nuevoMundo ? " · ¡nuevo!" : "")</small>
+        <b>Decimocuarta parada: Senegal</b>
+        <span>@(nuevoMundo ? "Tres días de autobús, una piragua amarilla y, debajo de un árbol enorme, una mona que no pierde nunca." : "La maestra Golo, una mona de la sabana que juega al awalé debajo de un baobab; cinco pruebas y un plato para todos.")</span>
+    </span>
+    <span class="mu-tarjeta-ir" aria-hidden="true">›</span>
+</a>
+}
+else if (marruecos)
 {
 <a class="mu-tarjeta mu-tarjeta-marruecos" href="/Mundo">
     <span class="mu-tarjeta-arte" aria-hidden="true">

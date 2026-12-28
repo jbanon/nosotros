@@ -6,18 +6,21 @@ namespace Love.Services;
 /// <summary>
 /// «El awalé de Briska», el juego de la parada de Senegal (Briska por el mundo): el awalé de siempre contra Briska, en tres
 /// niveles. Corre en el móvil (js/mundo/awale*.js); aquí se guarda lo que lleva cada uno (Config) y el récord va a Marcas.
-/// Hasta que abre su parada solo lo ve el administrador: el destino es sorpresa. Cuando exista el país, se le da la prueba.
+/// Hasta que abre su parada solo lo ve el administrador: el destino es sorpresa. Es la prueba del juego de Senegal: se supera ganando una
+/// partida a cualquier nivel o, para que nadie se quede fuera, al acabar cinco; entonces da la marca y la Briska del Awalé.
 /// </summary>
-public class AwaleSenegal(ConfigService cfg, Marcas marcas)
+public class AwaleSenegal(ConfigService cfg, Marcas marcas, MundoBriska mundo, Briskas briskas)
 {
     public const string Juego = "awale";
-    public static readonly DateTime Abre = new(2027, 3, 25, 16, 0, 0);
-    public static bool YaAbierto => Reloj.Ahora >= Abre;
-    public static bool Abierto(ClaimsPrincipal u) => YaAbierto || u.EsAdmin();
+    public const int PartidasPrueba = 5;
+    static MundoBriska.Pais Pais => MundoBriska.Senegal;
+    public static bool YaAbierto => Pais.YaAbierto;
+    public static bool Abierto(ClaimsPrincipal u) => Pais.Abierto(u);
 
     /// <summary>Lo que lleva: mejor puntuación, partidas ganadas a cada nivel y partidas jugadas.</summary>
     public class Ficha { public int P { get; set; } public int G1 { get; set; } public int G2 { get; set; } public int G3 { get; set; } public int N { get; set; } }
-    public record Resultado(int Puntos, bool Record, int Mejor, bool Superada, object? Dado);
+    public record Premio(string Nombre, string Frase, string? Img);
+    public record Resultado(int Puntos, bool Record, int Mejor, bool Superada, List<Premio> Briskas, object? Dado);
 
     static string Clave(int u) => $"awale:{u}";
 
@@ -41,6 +44,18 @@ public class AwaleSenegal(ConfigService cfg, Marcas marcas)
         if (gana) { if (nivel == 1) f.G1++; else if (nivel == 2) f.G2++; else f.G3++; }
         await cfg.Set(Clave(u), JsonSerializer.Serialize(f));
         var (record, mejor, dado) = await marcas.Apuntar(u, Juego, puntos, gana && nivel >= 2);
-        return new(puntos, record, mejor, f.G2 + f.G3 > 0, dado);
+        var nuevas = new List<Premio>();
+        if (f.G1 + f.G2 + f.G3 > 0 || f.N >= PartidasPrueba)
+        {
+            await mundo.Marcar(u, Pais.Marca("arcade"));
+            var id = Pais.Prueba("arcade").Premio!;
+            if (await briskas.Desbloquear(u, id))
+            {
+                var b = Pais.Briska(id);
+                nuevas.Add(new(b.Nombre, b.Frase, briskas.Imagen(b)));
+                await marcas.Anunciar(u, "briska:" + id, 0);
+            }
+        }
+        return new(puntos, record, mejor, f.G2 + f.G3 > 0, nuevas, dado);
     }
 }

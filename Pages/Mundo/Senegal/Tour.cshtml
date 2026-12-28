@@ -1,0 +1,36 @@
+@page
+@model Love.Pages.Mundo.Senegal.TourModel
+@{
+    ViewData["Title"] = "Un paseo por Senegal";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosSenegal" />
+<div class="mu mu-china mu-senegal tr">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Senegal" aria-label="Volver a Senegal">‹</a>
+        <span class="mu-sello" lang="wo" title="balade · paseo">balade</span>
+        <div>
+            <p class="cq-ante">Senegal · De norte a sur</p>
+            <h1>Un paseo por Senegal</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-golo" aria-hidden="true"><use href="#mu-golo" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">La maestra Golo <span>guía a saltos · va por las ramas y llega la primera</span></p>
+            <p>«Antes de las pruebas, el país. Son @Model.Laminas.Count paradas. Yo voy delante. Si me pierdes, ve hacia donde se oiga reír.»</p>
+            <p class="mu-acota">Unos cinco minutos. Briska ha preguntado si en alguna parada se come. La maestra dice que en todas, y que por eso se tarda.</p>
+        </div>
+    </section>
+
+    <partial name="_TourLaminas" model="Model" />
+
+    <footer class="tr-fin">
+        <p>«Y ya está. Senegal entero. Ahora sí: a comer.»</p>
+        <a class="mu-boton" href="/Mundo/Senegal">Volver a Senegal</a>
+    </footer>
+</div>

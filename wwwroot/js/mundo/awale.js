@@ -124,7 +124,9 @@
     const lineas = [r.record ? '<b>¡Récord tuyo!</b>' : r.mejor ? `Tu récord: ${r.mejor} puntos.` : ''];
     if (gano && st.nivel >= 2 && !superado) lineas.push('Reto del awalé, <b>superado</b>.'); else if (!superado) lineas.push('El reto: ganar a Briska espabilada.');
     superado = superado || (gano && st.nivel >= 2);
-    muestra(cab + `<p>${lineas.join(' ')}</p>` + pie);
+    const premio = (r.briskas || []).map(b => `<p class="aw-premio">${b.img ? `<img src="${b.img}" alt="">` : ''}<b>¡${b.nombre}!</b><br>${b.frase}</p>`).join('');
+    if (premio) { lineas.push('Prueba de la maestra, <b>superada</b>.'); K.confeti(marco, 40); }
+    muestra(cab + premio + `<p>${lineas.join(' ')}</p>` + pie);
     if (r.dado) setTimeout(() => window.dadoBriska?.(r.dado), 1200);
   }
 
