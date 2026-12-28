@@ -49,6 +49,8 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         new("cacas", "Cacas al cubo", "💩", "pts", $"hacer {Pages.Juegos.CacasModel.Reto} puntos", "/Juegos/Cacas"),
         new("croquetas", "Croquetas al vapor (China)", "🥟", "pts", "pasar una pantalla sin un croquetazo", "/Mundo/Croquetas"),
         new(CruzaJapon.Juego, "Cruza, Briska (Japón)", "🎏", "pts", "cruzar 40 filas de una sentada", "/Mundo/Japon/Cruza"),   // no se enseña hasta que abre Japón (Récords)
+        new(Solitario.Juego1, "Solitario del café", "🃏", "seg", "ganar una partida", "/Juegos/Solitario"),
+        new(Solitario.Juego3, "Solitario robando 3", "🥐", "seg", null, "/Juegos/Solitario"),
         new("ruta", "La Ruta de Briska", "🐾", "victorias", "ganar una partida", "/Juegos/Ruta"),
         new("puzzle16", "Puzzle de 16", "🧩", "seg", null, "/Juegos/Puzzle"),
         new("puzzle36", "Puzzle de 36", "🧩", "seg", "terminar un puzzle de 36", "/Juegos/Puzzle"),

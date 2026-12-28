@@ -74,6 +74,7 @@ builder.Services.AddScoped<MundoBriska>();
 builder.Services.AddScoped<CroquetasChina>();
 builder.Services.AddScoped<PuzzlesMundo>();
 builder.Services.AddScoped<CruzaJapon>();
+builder.Services.AddScoped<Solitario>();
 builder.Services.AddScoped<Cuescos>();
 builder.Services.AddScoped<JuegosDiarios>();
 builder.Services.AddSingleton<BriskaImagenes>();

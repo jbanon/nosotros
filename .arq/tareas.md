@@ -82,6 +82,8 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+
+- 2026-12-28 · Sonnet: **Solitario del café** (`/Juegos/Solitario`, Francia): Klondike robando 1 o 3, repartos con solución (`Seed/solitario.json`, `tools/solitario/`), reparto del día, J-Q-K de Briska, récords y dado. `window.Solitario` para el duelo. Pendiente de revisión; sin probar en un móvil real.
 - 2026-12-28 · Briska por el mundo: esqueleto de India (tercera parada, cerrada hasta el 7-1-2027 a las 16:00): portada con paleta propia (azafrán, verde pavo real, rosa; claro y oscuro), sellos en devanagari (Yatra One recortada), la maestra Moti, diario de llegada, 7 Briskas en silueta y tarjeta de portadas. El mapa y el pasaporte solo anuncian la siguiente parada cerrada; las de más allá no se nombran (Fable).
 - 2026-12-28 · Briska por el mundo: corto de China, versión final (1 min 26 s, de artes marciales, con tambores de verdad): la familia en los créditos como retratos enmarcados con sus caricaturas, cartelas más abajo para no tapar a Briska y la mancha del título sin gotas encima. Sustituye al primero en `Seed/mundo/china/episodio1.mp4`. Sin oír por nadie.
 - 2026-12-28 · Briska por el mundo: música de Japón. «Kaze no Uta» de fondo en la portada (apagada por defecto, −28 LUFS, bucle con fundido) y apartado «La música de la escalera» (音) con dos piezas: esa e «Iwashimizu» (la improvisación «de koto» se quitó: puede ser un steelpan). Créditos en `Seed/mundo/japon/CREDITOS.md`. Sin oír por nadie tras codificar: solo medido (LUFS, duración, picos).
