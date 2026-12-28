@@ -1,0 +1,22 @@
+{
+  "puzzles": [
+    {
+      "id": "taj", "titulo": "El Taj Mahal", "lugar": "Agra, a orillas del río Yamuna", "w": 1280, "h": 842,
+      "dato": "No es un palacio: es una tumba. El emperador Shah Jahan la mandó levantar para su esposa Mumtaz Mahal, que murió en 1631, y en ella trabajaron unas veinte mil personas durante más de veinte años. El mármol blanco se trajo de Makrana, a más de trescientos kilómetros. Los cuatro minaretes están un poco inclinados hacia fuera: si un terremoto los tira, caerán lejos de la cúpula.",
+      "pulga": "Briska ha visto el estanque largo de delante y ha pensado lo mismo que con todos los estanques. La maestra la ha sujetado por el collar sin mirar.",
+      "autor": "Yann (edición de King of Hearts)", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_India_edit2.jpg"
+    },
+    {
+      "id": "hawa", "titulo": "El Palacio de los Vientos", "lugar": "Hawa Mahal, Jaipur, 1799", "w": 1280, "h": 851,
+      "dato": "Tiene 953 ventanitas y casi nada detrás: es sobre todo una fachada, de una habitación de fondo en los pisos de arriba. Se hizo para que las mujeres de la corte pudieran mirar la calle y las fiestas sin que nadie las viera desde abajo. Tantas rejillas hacen además de abanico: el aire pasa y refresca, y de ahí el nombre, que «hawa» es «viento». El rosa es el de toda la ciudad vieja, que se pintó así en 1876 para recibir a un príncipe.",
+      "pulga": "Briska ha asomado el hocico por una ventana y luego por otra, y por otra. Lleva cuarenta. Dice que piensa hacerlas todas.",
+      "autor": "Jakub Hałun", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:20191218_Pa%C5%82ac_Wiatr%C3%B3w_w_Jaipurze_1129_9124.jpg"
+    },
+    {
+      "id": "baori", "titulo": "El pozo de las mil escaleras", "lugar": "Chand Baori, Abhaneri, Rajastán", "w": 1280, "h": 853,
+      "dato": "Es un pozo, pero del revés que una torre: trece pisos hacia abajo y unos 3.500 escalones que se cruzan en zigzag por tres de sus lados. Tiene más de mil años. En una tierra donde llueve unas pocas semanas al año, servía para guardar el agua y para poder llegar a ella estuviera al nivel que estuviera. Abajo hace varios grados menos que arriba, así que también era el sitio donde pasar las tardes de calor.",
+      "pulga": "Briska ha bajado contando escalones y ha subido sin contar. Dice que al subir no le salían los números, solo la lengua.",
+      "autor": "Gerd Eichmann", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Abhaneri-Chand_Baori-10-Stufenbrunnen-2018-gje.jpg"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "laminas": [
+    {
+      "id": "himalaya", "titulo": "El lago que se hiela aunque sea salado", "lugar": "Pangong Tso, Ladakh, a más de 4.200 metros", "w": 1280, "h": 620,
+      "texto": "Empezamos por arriba: la maestra dice que un país se entiende mejor cuesta abajo. Esto es el Pangong Tso, un lago de 134 kilómetros de largo metido entre las montañas peladas del Himalaya. Más o menos un tercio está en la India; el resto sigue hasta el Tíbet. Es de agua salada y, aun así, en invierno se hiela entero, de orilla a orilla. No tiene salida: el agua que entra en él se queda.",
+      "pulga": "Briska lo ha probado, ha puesto cara de mar y ahora quiere saber quién ha subido la playa hasta aquí.",
+      "autor": "KennyOMG", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Pangong_Tso_2.jpg"
+    },
+    {
+      "id": "tren", "titulo": "El tren de juguete que va en serio", "lugar": "Ferrocarril de Darjeeling, Bengala Occidental", "w": 1280, "h": 854,
+      "texto": "Lo llaman «el tren de juguete» porque la vía mide solo 61 centímetros de ancho, pero lleva subiendo montañas desde 1881. Son 88 kilómetros desde la llanura hasta Darjeeling, a más de 2.000 metros, y para ganar altura hace lazos y zigzags: a ratos avanza marcha atrás. Estas locomotoras de vapor azules son de un modelo de 1889 y siguen de servicio. Por el camino para en Ghum, la estación más alta de la India.",
+      "pulga": "La maestra no ha subido: dice que ella ya es un vagón. Briska ha hecho todo el viaje con la cabeza fuera, tragando humo y tan feliz.",
+      "autor": "Sirsendu Gayen", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:The_iconic_Steam_locomotives_of_The_Darjeeling_Himalayan_Railway.jpg"
+    },
+    {
+      "id": "thali", "titulo": "La bandeja donde cabe la comida entera", "lugar": "Un thali, en cualquier mesa del país", "w": 1280, "h": 960,
+      "texto": "«Thali» quiere decir «plato», y es eso: una bandeja redonda de metal con toda la comida a la vez. Cada cuenquito se llama «katori» y lleva una cosa distinta: lentejas, verduras con especias, yogur, algo dulce. Alrededor van el pan plano, recién hecho, y el «papad», una oblea crujiente de harina de legumbres. No hay primero ni segundo: se va de un cuenco a otro, y lo normal es comer con la mano derecha.",
+      "pulga": "Briska ha contado seis croquetas donde no hay ninguna. Dice que el pan es una croqueta que se ha tumbado a descansar.",
+      "autor": "Ankur P", "licencia": "CC BY-SA 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:'5'_A_vegetarian_thali,_traditional_style_of_serving_a_meal_in_India.jpg"
+    },
+    {
+      "id": "jantar", "titulo": "Un reloj de piedra", "lugar": "Jantar Mantar, Jaipur, 1734", "w": 1280, "h": 852,
+      "texto": "Esto que parece una escalera hacia ninguna parte es un reloj de sol. El marajá Jai Singh II, que además de rey era astrónomo, mandó construir en Jaipur diecinueve instrumentos de piedra para medir la hora, seguir las estrellas y calcular los eclipses. La sombra de la rampa cae sobre dos escalas curvas, una a cada lado, con las horas marcadas. Este es el pequeño. El grande, a unos pasos, mide 27 metros de alto y da la hora con dos segundos de error.",
+      "pulga": "Briska ha subido la rampa, se ha sentado arriba y ha tapado el sol. Durante un minuto, en Jaipur no ha sido ninguna hora.",
+      "autor": "Jakub Hałun", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:20191218_Jantar_Mantar,_Jaipur_0906_8983_DxO.jpg"
+    },
+    {
+      "id": "holi", "titulo": "El día en que nadie vuelve limpio", "lugar": "Fiesta de Holi, Pushkar, Rajastán", "w": 1280, "h": 854,
+      "texto": "Holi llega con la luna llena de finales de febrero o de marzo y celebra que se acaba el invierno. La víspera se encienden hogueras. Al día siguiente todo el mundo sale a la calle a tirarse agua teñida y polvos de colores, que se llaman «gulal». Da igual la edad y da igual a quién conozcas: ese día se puede manchar a cualquiera. Antes los colores se sacaban de flores y de cúrcuma. Lo que se lleva es ir de blanco, para que se note bien.",
+      "pulga": "Briska es negra y ha vuelto verde, rosa y amarilla. La maestra, que es gris, dice que a ella el rosa la rejuvenece.",
+      "autor": "António Alves Tedim", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Holi_at_Pushkar_India.jpg"
+    },
+    {
+      "id": "thar", "titulo": "El desierto con más vecinos", "lugar": "Desierto del Thar, Rajastán", "w": 1280, "h": 788,
+      "texto": "El Thar ocupa unos 200.000 kilómetros cuadrados, la mayor parte en Rajastán, y es el desierto más poblado del mundo: entre las dunas hay pueblos, rebaños y ferias. Quien lo hace posible es el dromedario. En la joroba no guarda agua, sino grasa. El agua se la bebe de golpe, hasta cien litros en unos minutos, y luego aguanta días sin probarla. Este va de gala: la manta bordada es su traje de los días de feria.",
+      "pulga": "Briska le ha preguntado qué lleva en la mochila. El dromedario ha seguido masticando, que aquí es la manera educada de no contestar.",
+      "autor": "Clément Bardot", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Dromedary_in_Thar_desert.jpg"
+    },
+    {
+      "id": "tigre", "titulo": "Rayas hasta en la piel", "lugar": "Parque nacional de Kanha, Madhya Pradesh", "w": 1280, "h": 854,
+      "texto": "En la India viven unos tres de cada cuatro tigres salvajes que quedan en el mundo: algo más de 3.600, según el recuento de 2022. Esta es una hembra de Kanha, un bosque del centro del país. Las rayas son como las huellas dactilares, no hay dos tigres con el mismo dibujo, y las llevan también en la piel, debajo del pelo. Y, al contrario que casi todos los gatos, al tigre le gusta el agua: nada muy bien y se baña para quitarse el calor.",
+      "pulga": "Briska dice que es un gato grande y que ella con los gatos se lleva bien. La maestra le ha recomendado comprobarlo desde aquí.",
+      "autor": "Charles J. Sharp", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_(Panthera_tigris_tigris)_female_3.jpg"
+    },
+    {
+      "id": "dabbawala", "titulo": "Doscientas mil fiambreras al día", "lugar": "Bombay (Mumbai), Maharashtra", "w": 1280, "h": 958,
+      "texto": "En Bombay, mucha gente come en la oficina lo que se ha cocinado en su casa esa misma mañana. Se lo llevan los «dabbawalas»: unos cinco mil repartidores de gorro blanco que recogen las fiambreras puerta por puerta, las suben al tren, las reparten en bici o a pie y por la tarde las devuelven vacías. Son unas doscientas mil al día, y llevan haciéndolo desde 1890. No usan ordenadores: cada tapa lleva pintado un código de colores, letras y números que dice de dónde viene y adónde va.",
+      "pulga": "Briska se ha ofrecido de repartidora. La han descartado en la entrevista, al preguntar si las fiambreras tenían que llegar llenas.",
+      "autor": "Joe Zachs", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Dabbawala.jpg"
+    },
+    {
+      "id": "kathakali", "titulo": "Horas de maquillaje para no decir ni pío", "lugar": "Teatro kathakali, Kerala", "w": 1280, "h": 854,
+      "texto": "El kathakali es el teatro bailado de Kerala, en el sur, y tiene unos cuatrocientos años. Los actores no hablan. Lo cuentan todo con las manos, con veinticuatro gestos básicos que se combinan como las letras, y con los ojos, que entrenan desde pequeños. El maquillaje lleva horas y es un código: la cara verde quiere decir que el personaje es noble. El reborde blanco de la mandíbula se levantaba, capa a capa, con pasta de arroz, mientras el actor esperaba tumbado.",
+      "pulga": "Briska ha entendido la función entera sin una palabra. Dice que es su idioma: ella también lo pide todo con los ojos.",
+      "autor": "Shagil Kannur", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Kathakali_of_Kerala_at_Nishagandhi_dance_festival_2024_(266).jpg"
+    },
+    {
+      "id": "kerala", "titulo": "Las calles de agua", "lugar": "Canales de Kerala, cerca del lago Punnamada", "w": 1280, "h": 854,
+      "texto": "Y al final, el mar, o casi. En Kerala, pegados a la costa, hay unos novecientos kilómetros de canales, lagunas y lagos unidos entre sí, por donde se va en barca a la escuela, a la compra y a pescar. Las barcas grandes de antes, que llevaban arroz y hoy llevan viajeros, se hacen sin un solo clavo: las tablas van cosidas con cuerda de fibra de coco. El señor de la foto ha resuelto el sol del mediodía con un paraguas.",
+      "pulga": "La maestra se ha metido a refrescarse y el canal ha subido un palmo. Briska ha ido detrás, claro. Yo he elegido la orilla, por la libreta.",
+      "autor": "Hans A. Rosbach", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Kerala_backwater_20080218-11.jpg"
+    }
+  ]
+}

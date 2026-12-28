@@ -1,0 +1,33 @@
+# India: material de fuera
+
+Origen, autor y licencia de cada fichero que no es nuestro. Solo dominio público, CC0, CC BY o CC BY-SA, siempre con atribución.
+
+## Un paseo por India (`india/tour.json`, imágenes en `img/mundo/india/tour/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `himalaya.webp` | Lago Pangong Tso (Ladakh) | <https://commons.wikimedia.org/wiki/File:Pangong_Tso_2.jpg> | KennyOMG | CC BY-SA 4.0 |
+| `tren.webp` | Locomotoras de vapor del ferrocarril de Darjeeling | <https://commons.wikimedia.org/wiki/File:The_iconic_Steam_locomotives_of_The_Darjeeling_Himalayan_Railway.jpg> | Sirsendu Gayen | CC BY-SA 4.0 |
+| `thali.webp` | Thali vegetariano | <https://commons.wikimedia.org/wiki/File:'5'_A_vegetarian_thali,_traditional_style_of_serving_a_meal_in_India.jpg> | Ankur P | CC BY-SA 2.0 |
+| `jantar.webp` | Laghu Samrat Yantra, reloj de sol del Jantar Mantar de Jaipur | <https://commons.wikimedia.org/wiki/File:20191218_Jantar_Mantar,_Jaipur_0906_8983_DxO.jpg> | Jakub Hałun | CC BY-SA 4.0 |
+| `holi.webp` | Fiesta de Holi en Pushkar | <https://commons.wikimedia.org/wiki/File:Holi_at_Pushkar_India.jpg> | António Alves Tedim | CC BY-SA 4.0 |
+| `thar.webp` | Dromedario en el desierto del Thar | <https://commons.wikimedia.org/wiki/File:Dromedary_in_Thar_desert.jpg> | Clément Bardot | CC BY-SA 4.0 |
+| `tigre.webp` | Tigresa de Bengala en el parque nacional de Kanha | <https://commons.wikimedia.org/wiki/File:Bengal_tiger_(Panthera_tigris_tigris)_female_3.jpg> | Charles J. Sharp | CC BY-SA 4.0 |
+| `dabbawala.webp` | Dabbawala con su bicicleta en Bombay | <https://commons.wikimedia.org/wiki/File:Dabbawala.jpg> | Joe Zachs | CC BY 2.0 |
+| `kathakali.webp` | Kathakali en el festival Nishagandhi de 2024 | <https://commons.wikimedia.org/wiki/File:Kathakali_of_Kerala_at_Nishagandhi_dance_festival_2024_(266).jpg> | Shagil Kannur | CC BY-SA 3.0 |
+| `kerala.webp` | Canales de Kerala, cerca del lago Punnamada | <https://commons.wikimedia.org/wiki/File:Kerala_backwater_20080218-11.jpg> | Hans A. Rosbach | CC BY-SA 3.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-28 (los originales), reducidas a 1280 px de lado mayor en WebP, sin recortes ni más
+cambios. El autor y la licencia de cada foto van en `tour.json` para enseñarlos junto a la lámina.
+
+## Puzzles (`img/mundo/india/puzzles/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `taj.webp` | Taj Mahal | <https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_India_edit2.jpg> | Yann (edición de King of Hearts) | CC BY-SA 4.0 |
+| `hawa.webp` | Hawa Mahal (Palacio de los Vientos), Jaipur | <https://commons.wikimedia.org/wiki/File:20191218_Pa%C5%82ac_Wiatr%C3%B3w_w_Jaipurze_1129_9124.jpg> | Jakub Hałun | CC BY-SA 4.0 |
+| `baori.webp` | Pozo escalonado de Chand Baori, Abhaneri | <https://commons.wikimedia.org/wiki/File:Abhaneri-Chand_Baori-10-Stufenbrunnen-2018-gje.jpg> | Gerd Eichmann | CC BY-SA 4.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de ancho (más una miniatura `-mini` de 480 px), en WebP, sin más cambios;
+en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle. La foto del Taj Mahal está publicada con doble
+licencia (CC BY-SA 4.0 y GFDL): se usa con la CC BY-SA 4.0.

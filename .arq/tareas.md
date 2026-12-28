@@ -82,6 +82,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-28 · India (contenido, Atlas): «Un paseo por India», diez láminas comentadas de las montañas al mar (`Seed/mundo/india/tour.json`), y los tres puzzles (Taj Mahal, Hawa Mahal y Chand Baori; `puzzles.json`), con fotos libres de Commons y `CREDITOS.md`. Solo datos: las páginas las viste Fable. Sin ver en el móvil.
 
 - 2026-12-28 · Sonnet: **Solitario del café** (`/Juegos/Solitario`, Francia): Klondike robando 1 o 3, repartos con solución (`Seed/solitario.json`, `tools/solitario/`), reparto del día, J-Q-K de Briska, récords y dado. `window.Solitario` para el duelo. Pendiente de revisión; sin probar en un móvil real.
 - 2026-12-28 · Briska por el mundo: esqueleto de India (tercera parada, cerrada hasta el 7-1-2027 a las 16:00): portada con paleta propia (azafrán, verde pavo real, rosa; claro y oscuro), sellos en devanagari (Yatra One recortada), la maestra Moti, diario de llegada, 7 Briskas en silueta y tarjeta de portadas. El mapa y el pasaporte solo anuncian la siguiente parada cerrada; las de más allá no se nombran (Fable).
