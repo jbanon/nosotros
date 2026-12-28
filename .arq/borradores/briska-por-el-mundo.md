@@ -57,3 +57,8 @@ China.** Lo desarrolla **Nosotros-Fable** (worktree `~/proyectos/love-fable`, ra
 ## Entregas
 Una entrega por punto (o por varios pequeños), cada una con build 0 errores, capturas a 390 px, `.arq/tareas.md`,
 `.arq/decisiones.md` si se decide algo, commit, fetch+rebase, push a main y aviso a Nosotros-Arq.
+
+## Orden de paradas (Javier)
+1. China (abierta).
+2. Japón (se abre el 31-12-2026 a las 16:00, hora de Madrid).
+3. **India** (Javier, 2026-12-28). Misma estructura y criterios; plan de entregas a Arq antes de programar. No se empieza hasta que Japón esté terminado del todo.
