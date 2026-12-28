@@ -103,7 +103,7 @@
       <img src="${esc(P.img)}" alt="" />
       <p class="pc-ante">${n} piezas · ${mmss(seg)}</p>
       <h2 id="pc-fin-titulo">${esc(P.titulo)}</h2>
-      ${j ? `<p class="pc-marca">${j.superada && j.primera ? '<b>¡Los seis! Prueba de la paciencia, superada.</b>' : j.primera ? `<b>Montado.</b> Llevas ${j.hechos} de ${D.puzzles.length}.` : 'Montado otra vez.'}${j.record ? ` Récord tuyo de ${n} piezas${antes ? ` (antes, ${mmss(antes)})` : ''}.` : ''}</p>`
+      ${j ? `<p class="pc-marca">${j.superada && j.primera ? `<b>¡${['', 'El único', 'Los dos', 'Los tres', 'Los cuatro', 'Los cinco', 'Los seis'][D.puzzles.length] || 'Todos'}! Prueba de la paciencia, superada.</b>` : j.primera ? `<b>Montado.</b> Llevas ${j.hechos} de ${D.puzzles.length}.` : 'Montado otra vez.'}${j.record ? ` Récord tuyo de ${n} piezas${antes ? ` (antes, ${mmss(antes)})` : ''}.` : ''}</p>`
           : `<p class="pc-marca mal">No se ha podido guardar. ¿Hay cobertura?</p>`}
       ${briska}
       <p class="pc-dato">${esc(P.dato)}</p>
