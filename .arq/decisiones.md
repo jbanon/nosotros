@@ -1246,6 +1246,13 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
   `wwwroot/js/mundo/croquetas-motor.js`, pantallas en `Seed/mundo/china/croquetas.json` y bot en `tools/mundo/croquetas-sim.js` (pasarlo
   al tocar pantallas o ajustes: el bot fino debe ganar siempre). Todo dibujado en canvas, sin imágenes de fuera. Récord «croquetas» en Marcas
   (suma de puntos); lo apunta el servidor, que también cuenta las estrellas.
+- **Arabia, cuarta parada** (Arq, 2026-12-28: «elegid lo recomendado, no esperéis a Javier»; elegido por Fable y Atlas). **Se abre el
+  jueves 14-1-2027 a las 16:00.** Ámbito: la península y el mundo árabe clásico. Maestra: **Yamila, una dromedaria** sin prisa, que
+  mastica antes de contestar y llama a Briska «pequeña noche» (animal del desierto, nada religioso). Juego: «Alfombra voladora» (de
+  Sonnet; vive en `/Juegos/Alfombra` y es la prueba de los reflejos: 500 m de un tirón → Briska Genio). Briskas: Genio (juego), del
+  Zoco (puzzles), Halconera (murdokus), Marinera (cuentos), Astrónoma (historia) y de la Caravana (sello). Sellos en árabe, en
+  horizontal y de derecha a izquierda (Aref Ruqaa): لعب, صورة, لغز, حكاية, ذاكرة, سفر, رحلة. La caja llega de India llena de especias,
+  en dhow, y sale llena de dátiles hacia «unas dunas con esquinas». Petra y Hegra, como tumbas nabateas, sin más.
 - **India, tercera parada** (Javier vía Arq, 2026-12-28). **Se abre el jueves 7-1-2027 a las 16:00.** Maestra: **Moti, una elefanta** que
   no olvida nada (figura del país, no religiosa). Juego: «Serpiente golosa» (mecánica de la serpiente que crece; la cobra es libre y
   protagonista, **sin encantador**: está prohibido en India desde 1972 y es un tópico). Briskas: Yogui y Chai (juego), Holi (puzzles),

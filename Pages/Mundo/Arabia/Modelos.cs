@@ -1,3 +1,4 @@
+using Love.Pages.Adviento;
 using Love.Services;
 
 namespace Love.Pages.Mundo.Arabia;
@@ -19,6 +20,25 @@ public class TourModel(IWebHostEnvironment env) : Mundo.TourModel(env)
 
 [SoloAbierto("arabia")]
 public class PuzzlesModel(PuzzlesMundo puzzles, Briskas briskas, Marcas marcas) : Mundo.PuzzlesModel(puzzles, briskas, marcas)
+{
+    public override MundoBriska.Pais Pais => MundoBriska.Arabia;
+}
+
+[SoloAbierto("arabia")]
+public class CuentosModel(MundoBriska mundo, Briskas briskas) : Mundo.CuentosModel(mundo, briskas)
+{
+    public override MundoBriska.Pais Pais => MundoBriska.Arabia;
+}
+
+[SoloAbierto("arabia")]
+public class HistoriaModel(MundoBriska mundo, Briskas briskas) : Mundo.HistoriaModel(mundo, briskas)
+{
+    public override MundoBriska.Pais Pais => MundoBriska.Arabia;
+}
+
+[SoloAbierto("arabia")]
+public class MurdokusModel(MurdokusCasa casa, AdvientoService adv, ConfigService cfg, Marcas marcas, MundoBriska mundo, Briskas briskas)
+    : Mundo.MurdokusModel(casa, adv, cfg, marcas, mundo, briskas)
 {
     public override MundoBriska.Pais Pais => MundoBriska.Arabia;
 }
