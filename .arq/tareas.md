@@ -82,6 +82,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-28 · Egipto: dos murdokus de la colección «egipto» («El hueco de la bandeja», fácil, y «El tiesto que voló», difícil), con solución única comprobada (`comprobar.py`) (Atlas).
 - 2026-12-28 · Egipto: dos cuentos de la maestra Nefer («El náufrago», «Las ocurrencias de Goha») y dos capítulos de historia («Cómo se levanta una pirámide», «La piedra que hablaba tres veces»), con cuatro imágenes acreditadas; el `Pronto` lo quita Fable al revisar (Atlas).
 - 2026-12-28 · Egipto: paseo de 10 láminas (de Alejandría a Nubia, río arriba) y 3 puzzles (Guiza, Abu Simbel, la caza de Nebamun), con créditos en `Seed/mundo/egipto/CREDITOS.md` (Atlas).
 - 2026-12-28 · Arabia: dos murdokus de la colección «arabia» («¿Quién ha frotado la lámpara?», fácil, y «El dátil que falta», difícil), con solución única comprobada (`comprobar.py`) (Atlas).

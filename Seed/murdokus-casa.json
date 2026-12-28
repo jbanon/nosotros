@@ -2771,6 +2771,146 @@
         0
       ],
       "explicacion": "Junto al fuego se masticaba paja o cardamomo, y paja no había: junto al fuego, cardamomo. Faris estaba en el pozo o en los fardos. Supongamos que en el pozo. Entonces Briska no estaba en el pozo, así que masticaba pan. Si Warda estuviera en los fardos, no masticaría la cuerda; la cuerda sería de Idris, que no podría estar junto al fuego y tendría que estar en la duna, y a Briska le tocaría el fuego, masticando pan donde solo había cardamomo. Y si Warda no estuviera en los fardos, masticaría la cuerda, pero no cabe en ningún sitio: la duna no la sube, el pozo es de Faris y junto al fuego no hay cuerdas. Imposible de las dos maneras: Faris estaba junto a los fardos. Warda, entonces, masticaba la cuerda, y no estaba ni en la duna ni junto al fuego: estaba en el pozo. Briska, que no estaba en el pozo, masticaba pan, y no junto al fuego: en lo alto de la duna. Idris, junto al fuego, con su cardamomo. Y a Faris le queda la paja. Culpable: el dromedario Faris. No fue con mala idea: estaba comiendo paja al lado de los fardos, el saquito olía bien y lo fue masticando todo seguido, sin cambiar de cara. Se ha enterado cuando le ha salido el hueso. La maestra Yamila lo ha mirado desde arriba, ha masticado medio minuto y ha dicho: «A tu edad yo me comí el saco». Briska estaba en la duna mirando las estrellas con un trozo de pan que le dio Idris. Dice que el cielo con pan se entiende mejor. Y Warda se ha comido la cuerda del cubo: mañana el agua se saca a mano."
+    },
+    {
+      "id": "basbusa-hasan",
+      "titulo": "El hueco de la bandeja",
+      "dificultad": "fácil",
+      "coleccion": "egipto",
+      "protagonistas": [
+        "Briska",
+        "la maestra Nefer"
+      ],
+      "caso": "Hasán, el pastelero, corta cada mañana la bandeja grande de basbusa en cuarenta rombos iguales, cada uno con su almendra. A media mañana hay treinta y nueve rombos y un hueco. El hueco es perfecto: no falta medio, no falta una esquina. Falta uno. La maestra Nefer estaba en el mostrador, al lado de la bandeja, mirando a la calle. Lo ha visto todo y no piensa decir nada: una gata no acusa. A esa hora andaban por la pastelería tres: Briska, el aprendiz Karim y la paloma Zeinab, que baja de la azotea cuando huele a horno. Cada uno estaba en un sitio y cada uno se llevó algo pegado. Quien estaba junto a la bandeja, se lo comió.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El aprendiz Karim",
+            "La paloma Zeinab"
+          ],
+          "cortos": [
+            "Briska",
+            "Karim",
+            "Zeinab"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto a la bandeja",
+            "En la puerta",
+            "En el horno"
+          ],
+          "cortos": [
+            "Bandeja",
+            "Puerta",
+            "Horno"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba pegado?",
+          "items": [
+            "Miel",
+            "Harina",
+            "Sésamo"
+          ],
+          "cortos": [
+            "Miel",
+            "Harina",
+            "Sésamo"
+          ]
+        }
+      ],
+      "pistas": [
+        "Junto a la bandeja no había harina. Hasán amasa al fondo, y en el mostrador no deja caer ni una mota: dice que la harina es para antes y el mostrador es para después.",
+        "En la puerta no había sésamo. El pan de sésamo se vende dentro; a la puerta solo llega el olor.",
+        "Del aprendiz Karim se dicen dos cosas y solo una es verdad: que estaba en la puerta y que llevaba harina.",
+        "La paloma Zeinab no estaba en el horno. Entró una vez, hace años, y desde entonces tiene una pluma más corta que las demás.",
+        "Zeinab tampoco estaba junto a la bandeja. Al lado de la bandeja está la maestra Nefer, y las palomas saben contar hasta gata."
+      ],
+      "remate": "Treinta y nueve rombos, un hueco y una gata que mira a la calle. ¿Quién estaba junto a la bandeja?",
+      "solucion": [
+        0,
+        0,
+        2
+      ],
+      "explicacion": "La paloma Zeinab no estaba ni en el horno ni junto a la bandeja: estaba en la puerta. Entonces Karim no estaba en la puerta, y de las dos cosas que se dicen de él la verdadera es la otra: llevaba harina. Junto a la bandeja no había harina, así que Karim estaba en el horno. Y junto a la bandeja solo queda Briska. En la puerta no había sésamo: Zeinab llevaba miel, y el sésamo es de Briska. Culpable: Briska. Dice que no se lo comió: que el rombo estaba muy en el borde, que ella solo lo olió de cerca, y que al oler de cerca a veces se abre la boca. El sésamo es del pan de al lado, donde apoyó la barbilla para llegar. Zeinab pisó una gota de miel en el escalón y ha dejado huellas de tres dedos hasta la esquina. Karim no ha salido del horno en toda la mañana. Hasán ha mirado el hueco, ha mirado a Briska y ha dicho que cuarenta era un número muy redondo y que treinta y nueve tiene más gracia. La maestra Nefer no ha declarado. Pero al terminar ha empujado con la pata otro rombo hasta el borde de la bandeja y lo ha dejado ahí. «Como experimento», ha dicho."
+    },
+    {
+      "id": "tiesto-azotea",
+      "titulo": "El tiesto que voló",
+      "dificultad": "difícil",
+      "coleccion": "egipto",
+      "protagonistas": [
+        "Briska",
+        "la maestra Nefer"
+      ],
+      "caso": "En la azotea del palomar había un tiesto de albahaca en el pretil, justo en el borde. Ya no está. Ha caído seis pisos, ha rebotado en el toldo del frutero y ha aterrizado de pie, entero, en mitad de una caja de tomates. El frutero ha mirado hacia arriba y ha dicho lo que dice todo el barrio cuando algo cae de una azotea: «La gata». La maestra Nefer no ha contestado. Una gata no acusa, y tampoco se defiende. Así que hay que averiguarlo. En la azotea había cuatro a esa hora: Briska, la maestra Nefer, el palomo Abbas y el vecino Mahmud, que subía a recoger la colada. Cada uno estaba en un sitio y cada uno tenía una cosa. Quien estaba en el pretil, lo empujó.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "La maestra Nefer",
+            "El palomo Abbas",
+            "El vecino Mahmud"
+          ],
+          "cortos": [
+            "Briska",
+            "Nefer",
+            "Abbas",
+            "Mahmud"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En el pretil",
+            "En el palomar",
+            "En el tendedero",
+            "En la escalera"
+          ],
+          "cortos": [
+            "Pretil",
+            "Palomar",
+            "Tended.",
+            "Escalera"
+          ]
+        },
+        {
+          "nombre": "¿Qué tenía?",
+          "items": [
+            "Una pinza",
+            "Una pluma",
+            "Un trozo de pan",
+            "Un calcetín"
+          ],
+          "cortos": [
+            "Pinza",
+            "Pluma",
+            "Pan",
+            "Calcetín"
+          ]
+        }
+      ],
+      "pistas": [
+        "En el pretil había una pinza o un trozo de pan. Una de las dos cosas se ha quedado allí, en el borde, al lado del redondel de tierra que dejó el tiesto.",
+        "El palomo Abbas tenía una pluma o un calcetín. Las palomas hacen el nido con lo que encuentran, y Abbas encuentra mucho.",
+        "Abbas no tenía ningún calcetín. Lo intentó en primavera, pero pesa más que él.",
+        "La maestra Nefer no estaba en el palomar. Es la norma de la azotea: ella no entra y las palomas no bajan al mostrador.",
+        "De Briska, una cosa o la otra, pero no las dos: o estaba en la escalera, o tenía una pluma.",
+        "La maestra Nefer no tenía pan. El pan no rueda, y a ella lo que no rueda no le interesa.",
+        "Del vecino Mahmud, también una cosa o la otra, pero no las dos: o estaba en la escalera, o tenía una pinza."
+      ],
+      "remate": "Un tiesto en una caja de tomates y un barrio entero mirando a la gata. ¿Quién estaba en el pretil?",
+      "solucion": [
+        3,
+        0,
+        0
+      ],
+      "explicacion": "Abbas tenía una pluma o un calcetín, y calcetín no: tenía la pluma. Entonces Briska no tenía pluma, y de sus dos cosas la verdadera es la otra: estaba en la escalera. Mahmud, por tanto, no estaba en la escalera, y de las suyas vale la otra: tenía una pinza. Quedan el pan y el calcetín para Briska y la maestra; la maestra no tenía pan, así que tenía el calcetín, y el pan era de Briska. En el pretil había una pinza o un trozo de pan: o Mahmud o Briska. Briska estaba en la escalera, luego en el pretil estaba Mahmud. La maestra no estaba en el palomar: estaba en el tendedero, y Abbas, en el palomar. Culpable: el vecino Mahmud. Apoyó el cesto de la colada en el pretil para tener las dos manos libres, y el cesto fue empujando el tiesto poco a poco, sin que nadie lo mirase. Ni él. La maestra Nefer estaba dormida en el tendedero, encima de la ropa recién secada, con un calcetín de almohada. Por una vez no había tirado nada. No ha querido que se diga: dice que una reputación cuesta años y que no piensa perderla por un tiesto. Briska subía por la escalera con un trozo de pan en la boca, despacio, para que durase los seis pisos. Y Abbas estrenaba pluma. El frutero vende ahora los tomates de esa caja un poco más caros: dice que son a la albahaca."
     }
   ]
 }
