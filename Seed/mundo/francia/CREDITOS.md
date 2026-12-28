@@ -29,3 +29,6 @@ a WebP, sin recortes ni más cambios. El autor y la licencia de cada foto van en
 
 Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle. 
+
+`eiffel.webp` y `chambord.webp` están recortadas (la torre, por arriba y por abajo; el castillo, por los lados) para que
+las piezas del puzzle se puedan coger en un móvil. Es el único cambio hecho a las fotos.
