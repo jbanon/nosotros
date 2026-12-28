@@ -56,7 +56,7 @@ Ha quedado un punto. Rojo, en el centro exacto de los otros cuatro. He bajado a 
 
 ## Alguien más pequeño
 
-Entonces me ha visto.
+Entonces se ha fijado en mí. Verme ya me veía, que es la única que me ve sin que yo salte. Fijarse es otra cosa.
 
 Yo estaba encima del punto, leyendo. Ella estaba a un palmo. Nos hemos quedado mirándonos.
 

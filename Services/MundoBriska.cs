@@ -219,8 +219,8 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
             new("arcade", "игра", "igrá · juego", "La prueba de los reflejos", "La leñera de Briska: del altillo cae leña de todos los tamaños y cada fila entera va a la estufa. Que no se apague.", "/Juegos/Lenera", "Reflejos", "lenadora"),
             new("puzzles", "вид", "vid · vista", "La prueba de la paciencia", "Cinco muñecas que son una, un lago que cruje y un palacio bajo tierra. Caben, pero hay que colocarlos.", "/Mundo/Rusia/Puzzles", "Paciencia", "cisne"),
             new("murdokus", "след", "sled · rastro", "La prueba del olfato", "En un taller de muñecas siempre falta una. Normalmente está dentro de otra. Hoy no.", "/Mundo/Rusia/Murdokus", "Olfato", "ajedrecista") { Pronto = true },
-            new("cuentos", "сказ", "skaz · relato", "La prueba del oído", "Cuentos de invierno, de los que se cuentan pegados a la estufa.", "/Mundo/Rusia/Cuentos", "Oído", "babushka") { Pronto = true },
-            new("historia", "быль", "byl · lo que pasó de verdad", "La prueba de la memoria", "El tren más largo del mundo y los primeros que vieron la Tierra desde fuera.", "/Mundo/Rusia/Historia", "Memoria", "cosmonauta") { Pronto = true },
+            new("cuentos", "сказ", "skaz · relato", "La prueba del oído", "Cuentos de invierno, de los que se cuentan pegados a la estufa.", "/Mundo/Rusia/Cuentos", "Oído", "babushka"),
+            new("historia", "быль", "byl · lo que pasó de verdad", "La prueba de la memoria", "El tren más largo del mundo y los primeros que vieron la Tierra desde fuera.", "/Mundo/Rusia/Historia", "Memoria", "cosmonauta"),
         ],
         Extras =
         [
