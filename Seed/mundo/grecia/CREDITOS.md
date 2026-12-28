@@ -30,6 +30,19 @@ a WebP, sin recortes ni más cambios. El autor y la licencia de cada foto van en
 Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle.
 
+## Historia (`grecia/historia/*.md`, imágenes en `img/mundo/grecia/historia/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `salida.webp` | Línea de salida del estadio de Olimpia | <https://commons.wikimedia.org/wiki/File:Grece_Olympie_Stade_Ligne_Depart_-_panoramio.jpg> | René Boulay | CC BY-SA 3.0 |
+| `vasija.webp` | Ánfora panatenaica con corredores, hacia 530 a. C. (Colecciones Estatales de Antigüedades, Múnich) | <https://commons.wikimedia.org/wiki/File:Greek_vase_with_runners_at_the_panathenaic_games_530_bC.jpg> | Matthias Kabel (foto) | CC BY 2.5 |
+| `atenas1896.webp` | Inauguración de los Juegos Olímpicos de Atenas, 1896 | <https://commons.wikimedia.org/wiki/File:1896_Olympic_opening_ceremony.jpg> | Autor desconocido | Dominio público |
+| `fragmento.webp` | Fragmento principal del mecanismo de Anticitera (Museo Arqueológico Nacional, Atenas) | <https://commons.wikimedia.org/wiki/File:NAMA_Machine_d%27Anticyth%C3%A8re_1.jpg> | Marsyas | CC BY 2.5 |
+| `modelo.webp` | Reconstrucción del mecanismo de Anticitera (2007) | <https://commons.wikimedia.org/wiki/File:Antikythera_model_front_panel_Mogi_Vicentini_2007.JPG> | Mogi Vicentini | CC BY 2.5 |
+
+Descargadas de Wikimedia Commons el 2026-12-28 y reducidas a 1000 px de ancho como máximo, en WebP, sin más cambios.
+Las fábulas de Esopo y el episodio del cíclope de la «Odisea» son de dominio público y están contados de nuevo, suavizados.
+
 ## La música del autobús (`grecia/musica.json`, sonido en `grecia/musica/*.m4a`)
 
 | Fichero | Pieza | Origen | Autor de la obra | Intérprete | Licencia de la grabación |

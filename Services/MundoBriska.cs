@@ -506,6 +506,10 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Cuento(Italia, "pulga", "La pulga", "Un rey, una pulga grande como un cordero, un abrigo y un ogro con buena nariz (este sí va de pulgas)"),
         Historia(Italia, "pompeya", "La ciudad con el pan en el horno", "Pompeya un día cualquiera: ochenta y un panes, bares con mostrador, once mil letreros y un perro negro"),
         Historia(Italia, "leonardo", "El hombre que lo apuntaba todo", "Leonardo da Vinci: siete mil páginas escritas al revés, un paracaídas, unas alas y un asador"),
+        Cuento(Grecia, "esopo", "Tres fábulas de Esopo", "Una zorra que no llega, un ratón que roe despacio y una carrera que la maestra conoce de familia"),
+        Cuento(Grecia, "ciclope", "Ulises y el cíclope", "Una cueva llena de quesos, un gigante de un solo ojo y un hombre que dijo llamarse Nadie"),
+        Historia(Grecia, "juegos", "La carrera de los mil años", "Olimpia: un cocinero con corona de olivo, una tregua, una princesa con caballos y la vuelta en 1896"),
+        Historia(Grecia, "anticitera", "La máquina del fondo del mar", "Unos buscadores de esponjas, un pedazo de bronce verde y treinta ruedas que sabían dónde estaba la Luna"),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen
