@@ -120,7 +120,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
         Extras =
         [
-            new("musica", "音", "oto · sonido", "La música de la escalera", "Shakuhachi y koto: tres piezas para subir sin prisa.", "/Mundo/Japon/Musica"),
+            new("musica", "音", "oto · sonido", "La música de la escalera", "Shakuhachi y koto: dos piezas para subir sin prisa.", "/Mundo/Japon/Musica"),
         ],
     };
 

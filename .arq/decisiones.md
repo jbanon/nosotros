@@ -1210,8 +1210,8 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - **Música de Japón** (Javier, 2026-12-28). De cinco candidatas oídas eligió «Kaze no Uta» (Sawai Tadao, 1970; shakuhachi y koto,
   grabación de Robin Eve y Yuu Ishii, CC BY 3.0, Internet Archive) como fondo de la portada, igual que en China: apagada por defecto,
   −28 LUFS, en bucle con fundido (clave `mundo-japon-musica`). **Sabía que la obra es de 1970 y que la licencia cubre solo la grabación,
-  y la eligió igualmente.** «La música de la escalera» (`/Mundo/Japon/Musica`, apartado 音) lleva esa, «Iwashimizu» (CC0) y la
-  improvisación de David Hollowell (CC BY 3.0). Detalle en `Seed/mundo/japon/CREDITOS.md`.
+  y la eligió igualmente.** «La música de la escalera» (`/Mundo/Japon/Musica`, apartado 音) lleva esa e «Iwashimizu» (CC0).
+  La candidata 4 se quitó (Arq): su ficha dice «Steelpan; Koto», y si puede ser un steelpan no es japonesa. Detalle en `Seed/mundo/japon/CREDITOS.md`.
 - **Prueba de la memoria: historia** (`/Mundo/Historia`). Ocho capítulos en `Seed/mundo/china/historia/*.md`, lecturas de tipo
   `historia`, **todos abiertos** (sin publicación semanal: van dentro de la prueba). Mismo lector y mismo trío (Shi cuenta, Bripulgosa
   apunta, Briska pregunta); los ocho → prueba superada y Briska Rey Mono (`MundoBriska.Tanda` une tipo de lectura, marca y premio).
