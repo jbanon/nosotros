@@ -489,4 +489,20 @@ CASOS = {
         lambda ab, ac, bc: bc[2] != 1,
         lambda ab, ac, bc: (ab[2] == 0) != (ac[2] == 1),
     ],
+    # Briska0 Stavros1 Nikos2 · cuenco0 autobús1 pista2 · aceite0 tierra1 harina2
+    "aceitunas-contadas": [
+        lambda ab, ac, bc: bc[1] != 1,
+        lambda ab, ac, bc: ac[1] != 1,
+        lambda ab, ac, bc: ab[0] != 0,
+        lambda ab, ac, bc: (ab[2] == 1) != (ac[2] == 0),
+        lambda ab, ac, bc: ab[1] != 1,
+    ],
+    # Briska0 Eleni1 Yorgos2 · banco0 salida1 cuesta2 · hierba0 aceite1 polvo2
+    "sandalia-desparejada": [
+        lambda ab, ac, bc: ac[0] != 0,
+        lambda ab, ac, bc: ab[2] != 1,
+        lambda ab, ac, bc: (ab[1] == 2) != (ac[1] == 1),
+        lambda ab, ac, bc: (ab[2] == 0) != (ac[2] == 2),
+        lambda ab, ac, bc: bc[0] != 0,
+    ],
 }
