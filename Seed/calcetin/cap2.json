@@ -1,0 +1,379 @@
+{
+  "id": "cap2", "n": 2, "titulo": "Debajo del sofá", "inicio": "salon", "gesto": "detective",
+  "intro": [
+    "briska/detective: El hilo se mete debajo del sofá. Y el calcetín, detrás del hilo.",
+    "raquel: Ahí debajo está también el mando de la tele. Desde octubre.",
+    "marcos: Ahí debajo hay de todo. Una vez metí la mano y algo me la estrechó.",
+    "briska/susto!: ¿¡Algo!?",
+    "marcos: Fue muy educado.",
+    "briska/sospecha: Pues voy a entrar. Solo tengo un problema de anchura.",
+    "pulga: Y de altura. Y de fondo.",
+    "pulga: Además, ahí no hay nada. Lo dejamos, ¿no?",
+    "briska/detective: Pulga, un caso no se deja. Un caso se muerde y no se suelta."
+  ],
+  "objetos": {
+    "cojin": { "nombre": "El cojín bueno", "texto": ["briska/contenta: Blandito. Con esto me duermo hasta de pie. Bueno, de pie no."] },
+    "horquilla": { "nombre": "Una horquilla", "texto": ["pulga: Arriba sujeta un flequillo. Aquí abajo, media ciudad."] },
+    "lapiz": { "nombre": "Un lápiz", "texto": ["briska: Mide tres veces lo que yo. Y tiene la goma sin estrenar. Aquí nadie se equivoca."] },
+    "pila": { "nombre": "Una pila", "texto": ["briska: Pesa como un monumento. Es que era un monumento."] },
+    "canica": { "nombre": "Una canica", "texto": ["pulga: Hasta hace un rato era el sol. Hay que ver cómo cambia la vida."] },
+    "estrella": { "nombre": "Una estrella que brilla", "texto": ["briska/detective: Si la tapas, se apaga. Alguien la usaba de linterna."] }
+  },
+  "papeles": {
+    "manual": { "titulo": "Instrucciones del mando. Tomo I", "firma": "El fabricante, que lo siente", "lineas": [
+      "**Aparato:** elija lo que quiera ver. El vídeo también se ve, pero se jubiló en 2009 y no coge el teléfono.",
+      "**Código:** el de su tele es un número par. El 4 no lo use: abre el garaje del vecino.",
+      "**Fuerza:** con las dos pilas nuevas, suave. Con las dos viejas, a tope. Con una de cada, ni lo uno ni lo otro, y mejor pasarse que quedarse corto."
+    ] },
+    "catalogo": { "titulo": "Museo de lo Perdido: catálogo", "firma": "El Conservador, que lo conserva todo", "lineas": [
+      "**La croqueta** ya estaba aquí cuando pusieron el sofá.",
+      "**El botón** y **la moneda** cayeron la misma tarde, del mismo pantalón. Van juntos: primero, el botón.",
+      "**La canica** entró rodando, y la moneda ya estaba.",
+      "**La palomita** es de la última peli. Todavía cruje."
+    ] }
+  },
+  "juegos": {
+    "mando": {
+      "tipo": "mandos", "titulo": "El mando gigante", "papel": "manual", "sabe": "manual", "falta": "Marcos tenía las instrucciones. Tomo I.",
+      "ayuda": "Ponlo como dicen las instrucciones. Fíjate en las pilas: una es vieja y la otra está sin estrenar.",
+      "diales": [
+        { "nombre": "Aparato", "op": ["Radio", "Vídeo", "Tele", "Aire"] },
+        { "nombre": "Código", "op": ["1", "2", "3", "4", "5"] },
+        { "nombre": "Fuerza", "op": ["Suave", "Media", "Fuerte", "A tope"] }
+      ],
+      "empieza": [0, 4, 0], "reglas": ["0!=0", "0!=1", "0!=3", "1!=0", "1!=2", "1!=3", "1!=4", "2>1", "2<3"], "boton": "Saltar encima del botón",
+      "mal": ["Se oye una puerta de garaje a lo lejos. No era eso.", "El mando parpadea con cara de pena.", "Nada. Repasa las instrucciones, línea por línea."],
+      "gana": { "pon": ["luz"], "di": [
+        "arriba!: ¡La tele! ¡Ha vuelto la tele!",
+        "arriba: ¿Quién la ha encendido?",
+        "arriba: Briska. Con la pata. Y sin despertarse.",
+        "briska/contenta: ¡Mira cuánta luz entra por la rendija! ¡Se ve el camino hasta el fondo!",
+        "pulga: Ya. Qué alegría. Con lo misterioso que estaba a oscuras."
+      ] }
+    },
+    "vitrina": {
+      "tipo": "cuerda", "titulo": "El Museo de lo Perdido", "papel": "catalogo", "sabe": "catalogo", "falta": "El catálogo cuenta cuándo cayó cada cosa. Está colgado aquí mismo.",
+      "ayuda": "Ordena las piezas por antigüedad. Toca dos para cambiarlas de sitio.", "izq": "Lo más viejo", "der": "Lo más nuevo",
+      "cosas": { "palomita": "La palomita", "croqueta": "La croqueta fósil", "canica": "La canica", "boton": "El botón", "moneda": "La moneda" },
+      "empieza": ["palomita", "canica", "croqueta", "moneda", "boton"],
+      "reglas": [{ "en": ["croqueta", 0] }, { "en": ["palomita", 4] }, { "junto": ["boton", "moneda"] }, { "antes": ["boton", "moneda"] }, { "antes": ["moneda", "canica"] }], "boton": "Así fue la historia",
+      "mal": ["El Conservador se ha llevado las manos a la cabeza. Todo él es cabeza.", "Casi. Algo ha caído antes de tiempo.", "La historia no fue así. Mira el catálogo."],
+      "gana": { "pon": ["museo"], "quita": "canica", "di": [
+        "guarda!: ¡Orden! ¡Cuánto tiempo!",
+        "briska/detective: Aquí hay otro pedestal. Y está vacío.",
+        "guarda: La pieza seis. La trajeron anoche: larga, de lana y con rayas.",
+        "briska/susto!: ¡El calcetín!",
+        "guarda: Estuvo una hora expuesta. Luego se la llevaron a rastras. Ni las gracias.",
+        "briska/sospecha: ¿Quién?",
+        "guarda: No se veía. Traía una luz muy pequeña y la tapaba si alguien miraba.",
+        "paraalguien: Plinc. Plinc, plinc.",
+        "guarda: Y hacía ese ruido. Viene del pliegue del fondo.",
+        "pulga: Goteras. Está todo fatal."
+      ] }
+    },
+    "eco": {
+      "tipo": "eco", "titulo": "Contestar a los plinc", "ayuda": "Escucha los plinc y repítelos con el coro de pelusas, en el mismo orden.",
+      "voces": [{ "n": "Pelusona", "f": 392 }, { "n": "Pelusa", "f": 523 }, { "n": "Pelusita", "f": 659 }, { "n": "Pelusilla", "f": 880 }],
+      "rondas": [[0, 2, 1], [3, 1, 0, 2], [2, 2, 3, 0, 1]],
+      "sigue": ["¡Contesta! Ahora va una más larga.", "¡Contesta otra vez! La última."],
+      "mal": ["El coro se ha liado. Otra vez, desde el principio.", "Ha desafinado una. No vamos a decir cuál.", "Casi. Escucha otra vez."],
+      "gana": { "pon": ["eco"], "da": "estrella", "ve": "salon", "di": [
+        "paraalguien: ¡Plinc!",
+        "briska/contenta: ¡Me ha entendido!",
+        "pulga: ¿Y qué le has dicho?",
+        "briska: Ni idea. Pero con mucho sentimiento.",
+        "*", "briska/detective: El pliegue se abre. No hay nadie. Polvo revuelto y… ¡una estrella!",
+        "briska/detective: Brilla. La tapo… y se apaga. ¡Esta era la lucecita!",
+        "guarda: Se le habrá caído al salir. Iba hacia los cuartos.",
+        "pulga: O se ha caído sola. Las estrellas se caen. Se pide un deseo y a dormir.",
+        "arriba!: ¡Briska! ¡Croquetas!",
+        "briska/croqueta!: ¡CROQUETAS!"
+      ], "luego": [
+        "briska/croqueta!: ¿Dónde están?",
+        "raquel: No hay. Es que por tu nombre no te despertabas.",
+        "briska/ko: Un sueño precioso y un despertar carísimo.",
+        "marcos: Oye, ¿qué llevas pegado en el hocico?",
+        "briska/susto!: ¡La estrella! ¡Entonces no lo he soñado!"
+      ] }
+    }
+  },
+  "escenas": {
+    "salon": {
+      "titulo": "El salón", "ancho": 640, "entra": 330, "noche": true,
+      "capas": [
+        { "usa": "cz-cojin", "si": ["!cojin"], "x": 204, "y": 366, "w": 62, "h": 54 },
+        { "usa": "cz-cojin", "si": ["tumbada"], "x": 262, "y": 474, "w": 84, "h": 50 },
+        { "usa": "cz-luz-salon", "si": ["luz"], "x": 0, "y": 0, "w": 640, "h": 620 }
+      ],
+      "gente": [
+        { "id": "raquel", "x": 110, "y": 524, "alto": 236 },
+        { "id": "marcos", "x": 556, "y": 520, "alto": 248 }
+      ],
+      "cosas": [
+        { "id": "lampara", "nombre": "La lámpara", "x": 582, "y": 226, "w": 92, "h": 80, "verbos": { "coger": "Encender" },
+          "oler": [{ "di": ["briska: Huele a bombilla fundida y a «ya la cambiaré yo»."] }],
+          "coger": [{ "di": ["marcos: Está fundida. Por eso leo con el móvil.", "briska: Yo la oscuridad la llevo bien. Tengo nariz."] }],
+          "morder": [{ "di": ["briska: No llego. Y mira que tengo práctica."] }] },
+        { "id": "cuadro", "nombre": "El cuadro de los montes", "x": 425, "y": 190, "w": 112, "h": 84, "verbos": { "coger": "Mirar" },
+          "oler": [{ "di": ["briska: Mucho monte y ni un olor a pino. Un timo."] }],
+          "coger": [{ "di": ["briska: Qué bonito. Le falta una perra en la cima. Con una croqueta."] }],
+          "morder": [{ "di": ["pulga: Con el arte no se come.", "briska: Eso explica lo delgados que están los artistas."] }] },
+        { "id": "sofa", "nombre": "El sofá", "x": 330, "y": 432, "w": 290, "h": 140, "verbos": { "coger": "Mirar debajo" },
+          "usar": { "cojin": [{ "pon": ["tumbada"], "quita": "cojin", "di": ["briska/contenta: Cojín en el suelo, tripa en el suelo y hocico debajo del sofá.", "briska: Comodísima. Ahora solo me falta el sueño."] }],
+            "estrella": [{ "di": ["briska: De ahí ha salido. No la devuelvo, que es una prueba."] }] },
+          "oler": [
+            { "si": ["eco"], "di": ["briska/detective: Huele a calcetín que ya no está."] },
+            { "di": ["briska/sospecha: Lana roja, pelusa y… ¿croqueta? Muy vieja. Muy, muy vieja.", "briska/croqueta: Me interesa todo."] } ],
+          "coger": [
+            { "si": ["dormida"], "ve": "pelusas", "di": ["briska/dormida: Un momentito. Voy a pensar en pequeño."], "luego": ["briska: Hola otra vez, techo."] },
+            { "si": ["tumbada"], "di": ["briska: Hocico dentro, resto fuera. Lo que falta es dormirse.", "pulga: Pues a falta de croquetas, busca algo aburrido."] },
+            { "si": ["obj:cojin"], "pon": ["tumbada"], "quita": "cojin", "di": ["briska/contenta: Cojín en el suelo, tripa en el suelo y hocico debajo del sofá.", "briska: Comodísima. Ahora solo me falta el sueño."] },
+            { "pon": ["mirada"], "di": ["briska: Cabe el hocico. El resto de mí ha preferido quedarse fuera.", "briska/sospecha: ¿Tú cómo haces para ser tan pequeña?", "pulga: Constancia.", "briska/detective: Ya sé. En los sueños quepo en todas partes. ¡Tengo que dormirme aquí mismo!", "pulga: Eso no va a funcionar."] } ],
+          "morder": [{ "di": ["raquel: Briska, el sofá no.", "briska: Era un mordisco de investigación."] }] },
+        { "id": "cojin", "nombre": "El cojín bueno", "x": 235, "y": 393, "w": 66, "h": 58, "si": ["!cojin"],
+          "oler": [{ "di": ["briska/contenta: Huele a siesta de domingo. De las largas."] }],
+          "coger": [
+            { "si": ["permiso"], "da": "cojin", "pon": ["cojin"], "di": ["briska/contenta: Ven aquí, precioso."] },
+            { "di": ["raquel: Briska, al sofá no se sube.", "briska: ¿Y si el que baja es el cojín?", "raquel: Eso hay que pedirlo."] } ],
+          "morder": [{ "di": ["briska: Este no. Este es de los buenos. A este le hablo de usted."] }] },
+        { "id": "raquel", "nombre": "Raquel", "x": 112, "y": 404, "w": 104, "h": 210, "persona": true,
+          "usar": { "estrella": [
+            { "si": ["!fin"], "fin": true, "di": [
+              "raquel: ¡Anda! Es de las que brillan en el techo.", "raquel: Pegué una bolsa entera. En todos los cuartos.",
+              "briska/detective: Entonces, a alguien le falta una estrella.", "marcos: Yo no he sido.", "briska/sospecha: No he preguntado.", "marcos: Por si acaso.",
+              "briska/detective: La luz salió de un cuarto y el calcetín se fue a los cuartos. ¡Mañana interrogo a toda la familia!",
+              "pulga: ¿A toda? Uf. Qué pereza. ¿Seguro que no eran goteras?" ] },
+            { "di": ["raquel: Guárdala bien, que es una prueba."] } ] },
+          "oler": [{ "di": ["briska/contenta: Crema de manos, mochila y ganas de excursión. Es Raquel."] }],
+          "coger": [
+            { "si": ["eco", "!fin"], "fin": true, "di": [
+              "briska: Mira lo que tenía pegado en el hocico.", "raquel: ¡Anda! Es de las que brillan en el techo.", "raquel: Pegué una bolsa entera. En todos los cuartos.",
+              "briska/detective: Entonces, a alguien le falta una estrella.", "marcos: Yo no he sido.", "briska/sospecha: No he preguntado.", "marcos: Por si acaso.",
+              "briska/detective: La luz salió de un cuarto y el calcetín se fue a los cuartos. ¡Mañana interrogo a toda la familia!",
+              "pulga: ¿A toda? Uf. Qué pereza. ¿Seguro que no eran goteras?" ] },
+            { "elige": [
+              { "t": "¿Me prestas el cojín bueno?", "si": ["!permiso"], "pon": ["permiso"], "di": ["raquel: ¿Para qué?", "briska: Para resolver un caso durmiendo.", "raquel: Me parece el mejor plan que he oído en toda la semana. Cógelo."] },
+              { "t": "¿Qué hacéis a oscuras?", "si": ["!luz"], "di": ["raquel: La lámpara, fundida. El mando, perdido.", "raquel: Estamos hablando. No se lo digas a nadie."] },
+              { "t": "¿Qué echan en la tele?", "si": ["luz"], "di": ["raquel: Un documental sobre el polvo.", "raquel: Hay un momento en que salimos nosotros."] },
+              { "t": "¿Has visto un calcetín de rayas?", "di": ["raquel: He visto miles. Nunca dos iguales."] } ] } ],
+          "morder": [{ "di": ["raquel: Ni se te ocurra.", "briska: Se me ha ocurrido, pero lo he dejado pasar."] }] },
+        { "id": "marcos", "nombre": "Marcos", "x": 552, "y": 396, "w": 100, "h": 230, "persona": true,
+          "usar": { "estrella": [{ "di": ["marcos: Enséñasela a Raquel, que es quien pega las cosas en esta casa."] }] },
+          "oler": [{ "di": ["briska: Balón, colonia y bocadillo. Gana el bocadillo."] }],
+          "coger": [{ "elige": [
+            { "t": "Léemelas en voz alta", "si": ["tumbada", "!dormida"], "pon": ["dormida", "manual"], "ve": "pelusas", "di": [
+              "marcos: «Enhorabuena por su mando. Antes de pulsar nada, lea las cuarenta páginas».", "briska/dormida: Mmm.",
+              "marcos: «Página uno. El mando tiene botones».", "briska/dormida~: Zzz…", "marcos: Ha aguantado una página. Es más que yo." ],
+              "luego": ["briska/susto!: ¡El techo es un sofá!", "pulga: Vaya. Ha funcionado.", "briska: ¿Estoy soñando?", "pulga: Tú sabrás. Pero ya que estamos, no toques nada.", "briska/contenta: ¡Lo voy a tocar todo!"] },
+            { "t": "¿Qué lees?", "pon": ["manual"], "papel": "manual", "di": ["marcos: Las instrucciones del mando. El mando se perdió. Las instrucciones, nunca."] },
+            { "t": "Léemelas en voz alta", "si": ["!tumbada", "!dormida"], "di": ["marcos: «El mando tiene botones. Los botones se pulsan».", "briska/dormida: Mmm…", "briska/susto!: ¡Uy! De pie me caigo. Necesito algo blandito, y delante del sofá."] },
+            { "t": "¿Me levantas el sofá?", "si": ["!dormida"], "di": ["marcos: Claro. ¿Así?", "briska: Un poco más.", "marcos: ¿Así?", "briska: Ahora ya me cabe una oreja. Déjalo, que te vas a herniar."] },
+            { "t": "¿Cuánto he dormido?", "si": ["dormida"], "di": ["marcos: Un rato. Movías las patas y decías «croqueta».", "briska: Estaba trabajando."] } ] }],
+          "morder": [{ "di": ["marcos: Tengo cosquillas. Tú verás.", "briska/susto: Retirada."] }] }
+      ]
+    },
+    "pelusas": {
+      "titulo": "Pueblo Pelusa", "ancho": 780, "entra": 140, "noche": true, "cara": "normal",
+      "capas": [
+        { "usa": "cz-obelisco", "si": ["!pila"], "x": 318, "y": 214, "w": 72, "h": 212 },
+        { "usa": "cz-lapiz-pie", "si": ["pila"], "x": 318, "y": 142, "w": 72, "h": 284 },
+        { "usa": "cz-sol", "si": ["!canica"], "x": 416, "y": 96, "w": 128, "h": 150 },
+        { "usa": "cz-pelusin-sentado", "si": ["!vuelo"], "x": 572, "y": 318, "w": 96, "h": 122 },
+        { "usa": "cz-pelusin", "si": ["vuelo"], "x": 580, "y": 128, "w": 74, "h": 70 },
+        { "usa": "cz-luz-rendija", "si": ["luz"], "x": 0, "y": 0, "w": 780, "h": 620 }
+      ],
+      "gente": [],
+      "cosas": [
+        { "id": "arriba", "nombre": "Despertarse", "x": 56, "y": 300, "w": 104, "h": 270, "ir": "salon", "llega": 330 },
+        { "id": "amandos", "nombre": "A los mandos", "x": 724, "y": 300, "w": 104, "h": 270, "ir": "mandos", "llega": 130 },
+        { "id": "mayor", "nombre": "La Pelusa Mayor", "x": 206, "y": 368, "w": 124, "h": 138, "persona": true,
+          "usar": { "lapiz": [{ "pon": ["trato", "pila"], "quita": "lapiz", "da": "pila", "di": [
+              "mayor!: ¡Qué alto! ¡Y con sombrero de goma!", "mayor: ¡Este sí que es un monumento! ¡Pelusas, a cambiarlo!", "*",
+              "pulga: Diez pelusas empujando. Es la mudanza más silenciosa que he visto.", "mayor: Toma el viejo, forastera. Pesa bastante. Sin estrenar, eso sí." ] }],
+            "horquilla": [{ "di": ["mayor: Muy bonita. Pero de monumento se queda baja."] }] },
+          "oler": [{ "di": ["briska: Huele a jersey de todos los inviernos."] }],
+          "coger": [{ "elige": [
+            { "t": "¿Quién eres?", "di": ["mayor: La Pelusa Mayor. Nací de un jersey de rombos.", "mayor: Llevo aquí desde la última limpieza a fondo.", "briska: ¿Y cuándo fue?", "mayor: Es una leyenda."] },
+            { "t": "¿Me das la pila de la plaza?", "si": ["vista", "!pila"], "pon": ["trato"], "di": ["mayor: ¿El Obelisco? ¡Cayó del cielo el día de Reyes!", "mayor: Un pueblo sin monumento es solo suciedad.", "briska: ¿Y si te traigo otro más alto?", "mayor: Más alto, hablamos."] },
+            { "t": "¿Ha pasado un calcetín?", "di": ["mayor: Anoche. Largo, con rayas y a rastras.", "briska/susto: ¿Y quién tiraba?", "mayor: No sé. Iba con una lucecita y se hizo de noche de golpe.", "pulga: En los pueblos anochece así. ¡Zas!"] },
+            { "t": "¿Qué hay más allá?", "si": ["!luz"], "di": ["mayor: El Bosque de los Mandos. Y detrás, lo oscuro.", "mayor: Antes el Gran Mando daba luz. Hasta que se le cayó una pila."] },
+            { "t": "¿Qué tal con tanta luz?", "si": ["luz"], "di": ["mayor: Se ve todo. Estamos fatal.", "mayor: Nunca habíamos visto el polvo. ¡Somos nosotras!"] } ] }],
+          "morder": [{ "di": ["briska/ko: Puaj. Sabe a debajo de una cama.", "mayor: De un sofá, por favor. Hay categorías."] }] },
+        { "id": "obelisco", "nombre": "El Obelisco", "x": 354, "y": 322, "w": 78, "h": 210, "si": ["!pila"],
+          "usar": { "lapiz": [{ "di": ["mayor: ¡Quieta! Los monumentos los cambio yo. Trae para acá."] }] },
+          "oler": [{ "di": ["briska: Huele a metal y a día de Reyes. Es una pila."] }],
+          "coger": [{ "di": ["mayor!: ¡Forastera! ¡Eso es patrimonio!", "briska: Solo miraba.", "mayor: Con las dos patas."] }],
+          "morder": [{ "di": ["pulga: Las pilas ni se muerden ni se chupan. Ni en sueños.", "briska: Norma tres. Apuntada."] }] },
+        { "id": "monumento", "nombre": "El Lápiz Mayor", "x": 354, "y": 290, "w": 78, "h": 270, "si": ["pila"],
+          "oler": [{ "di": ["briska: Madera y colegio."] }],
+          "coger": [{ "di": ["mayor: Ese ya no se toca. Lo hemos puesto en las postales."] }],
+          "morder": [{ "di": ["briska: Tiene marcas de dientes arriba. Míos no son, que no llego."] }] },
+        { "id": "sol", "nombre": "El sol del pueblo", "x": 480, "y": 196, "w": 88, "h": 88, "si": ["!canica"],
+          "oler": [{ "di": ["briska: Es una canica. Se lo digo flojito, por si no lo saben."] }],
+          "coger": [
+            { "si": ["luz"], "da": "canica", "pon": ["canica"], "di": ["mayor: Cógelo, cógelo. Con tanta luz, ya no nos hace falta un sol.", "*", "pulga: Has robado el sol.", "briska: Me lo han regalado. Consta en acta."] },
+            { "di": ["mayor!: ¡El sol no se toca!", "mayor: Es lo único que brilla desde que se apagó el Gran Mando."] } ],
+          "morder": [{ "di": ["briska: No me fío. Las cosas redondas y brillantes nunca saben a croqueta."] }] },
+        { "id": "cacahuete", "nombre": "El ayuntamiento", "x": 482, "y": 388, "w": 112, "h": 104, "verbos": { "coger": "Llamar" },
+          "oler": [{ "di": ["briska/croqueta: Cacahuete tostado. Con sal. Año… difícil de decir.", "briska: Un buen año."] }],
+          "coger": [{ "rot": [["briska: ¿Hay alguien?", "pulga: Pone «Vuelva usted mañana».", "briska: Qué realista me ha salido el sueño."], ["briska: Sigue cerrado. Un ayuntamiento como es debido."]] }],
+          "morder": [{ "di": ["mayor!: ¡Que está el alcalde dentro!", "briska: ¿No eras tú la que mandaba?", "mayor: Yo mando. Él firma."] }] },
+        { "id": "polvo", "nombre": "Un montón de polvo", "x": 560, "y": 532, "w": 116, "h": 74, "verbos": { "coger": "Escarbar" },
+          "oler": [
+            { "si": ["vuelo"], "di": ["briska/sospecha: No, no. Que me conozco.", "pulga: Una vez es un accidente. Dos es un parque de atracciones."] },
+            { "pon": ["vuelo"], "da": "horquilla", "di": ["briska: Snif, snif. Aquí hay… aquí… a… a…", "briska/susto!: ¡¡ACHÍS!!", "*", "volador!: ¡Estoy volandooo!", "volador: ¡Mira, mamá! ¡Sin manos! ¡Es que no tengo!", "pulga: Ha dejado aquí el asiento. Es una horquilla.", "volador: ¡Para ti! ¡Los que volamos no nos sentamos!"] } ],
+          "coger": [{ "di": ["briska: Escarbo y sale más polvo. Y debajo, polvo más antiguo.", "briska: Con lo que me pica la nariz, mejor no lo huelo."] }],
+          "morder": [{ "di": ["briska/ko: Seco. Muy seco. Pide agua a gritos."] }] },
+        { "id": "pelusin", "nombre": "Pelusín", "x": 620, "y": 376, "w": 86, "h": 124, "si": ["!vuelo"], "persona": true,
+          "oler": [{ "di": ["briska: Huele a lana nueva. Tendrá una semana."] }],
+          "coger": [{ "elige": [
+            { "t": "¿Qué haces ahí sentado?", "di": ["pelusin: Esperar una corriente de aire. Quiero volar.", "pelusin: Mi primo voló. Ahora vive encima del armario."] },
+            { "t": "¿Me das tu asiento?", "di": ["pelusin: ¿La horquilla? No, que me siento en ella.", "pelusin: Si volara, no la necesitaría. Pero aquí no sopla nadie."] },
+            { "t": "¿Y si soplo yo?", "di": ["briska: Fffff.", "pelusin: Me has despeinado. Hace falta mucho más.", "pulga: Algo que salga del alma. O de la nariz."] } ] }],
+          "morder": [{ "di": ["pulga: Es un niño.", "briska: Es una pelusa.", "pulga: Una pelusa niño."] }] },
+        { "id": "volador", "nombre": "Pelusín, en el techo", "x": 617, "y": 164, "w": 84, "h": 80, "si": ["vuelo"], "persona": true,
+          "oler": [{ "di": ["briska: Desde aquí solo huelo felicidad."] }],
+          "coger": [{ "di": ["volador!: ¡Desde aquí arriba se ve todo!", "briska: ¿Y ves un calcetín?", "volador: No. ¡Pero te veo una oreja del revés!"] }],
+          "morder": [{ "di": ["briska: Ni llego ni quiero. Se le ve muy bien ahí."] }] }
+      ]
+    },
+    "mandos": {
+      "titulo": "Los Mandos", "ancho": 760, "entra": 130, "noche": true, "cara": "normal",
+      "capas": [
+        { "usa": "cz-lapiz-tumbado", "si": ["!lapiz"], "x": 459, "y": 396, "w": 132, "h": 60 },
+        { "usa": "cz-mando-luz", "si": ["pila"], "x": 366, "y": 172, "w": 60, "h": 40 },
+        { "usa": "cz-luz-tele", "si": ["luz"], "x": 0, "y": 0, "w": 760, "h": 620 }
+      ],
+      "gente": [],
+      "cosas": [
+        { "id": "apelusas", "nombre": "Al pueblo", "x": 56, "y": 300, "w": 104, "h": 270, "ir": "pelusas", "llega": 640 },
+        { "id": "alfondo", "nombre": "Al fondo", "x": 704, "y": 300, "w": 104, "h": 270, "ir": "museo", "llega": 130, "cierra": [
+          { "si": ["!luz"], "rot": [["briska/susto: No se ve ni mi propio hocico.", "briska: Y es de lo que más se ve."], ["pulga: Muy oscuro. Lástima. ¿Nos volvemos?", "briska: Lo que hace falta es luz."]] } ] },
+        { "id": "viejo", "nombre": "El mando del vídeo", "x": 196, "y": 322, "w": 92, "h": 226, "persona": true,
+          "oler": [{ "di": ["briska: Huele a cinta sin rebobinar."] }],
+          "coger": [{ "rot": [["viejo: En mis tiempos, para ver una peli había que salir de casa.", "briska: ¿A dónde?", "viejo: A la calle. A alquilarla. Con abrigo."], ["viejo: ¿Has rebobinado?", "briska: No sé qué es eso.", "viejo: Nadie lo sabe ya."]] }],
+          "morder": [{ "di": ["viejo: A mí ya me mordió uno de los niños. En el botón de pausa.", "viejo: Desde entonces voy sin parar."] }] },
+        { "id": "caramelo", "nombre": "Un caramelo pegado", "x": 292, "y": 536, "w": 88, "h": 62,
+          "oler": [{ "di": ["briska/contenta: Fresa. Con un toque de zapatilla."] }],
+          "coger": [{ "di": ["briska: No sale. Lleva aquí más que el sofá.", "pulga: Cuidado, no te quedes pegada. Que aquí te ponen un cartel y te exponen."] }],
+          "morder": [{ "di": ["briska: Mmmf.", "pulga: ¿Qué dices?", "briska: Mmmf mmf.", "pulga: Tardaremos un ratito en seguir."] }] },
+        { "id": "mando", "nombre": "El Gran Mando", "x": 398, "y": 300, "w": 128, "h": 250, "verbos": { "coger": "Examinar" },
+          "usar": { "pila": [{ "pon": ["vista", "puesta"], "quita": "pila", "juego": "mando", "di": ["briska: Con cuidado… el más con el más… ¡Clac!", "pulga: Se ha encendido la lucecita roja. Qué rabia. Digo, qué bien."] }],
+            "horquilla": [{ "di": ["briska: El mando no se fuerza. Se le ponen pilas."] }] },
+          "oler": [{ "di": ["briska: Huele a mano, a manta y a «¿dónde está el mando?»."] }],
+          "coger": [
+            { "si": ["luz"], "di": ["arriba: ¡No toques, que ahora viene lo bueno!", "briska: Vale, vale."] },
+            { "si": ["puesta"], "juego": "mando" },
+            { "si": ["obj:pila"], "pon": ["vista", "puesta"], "quita": "pila", "juego": "mando", "di": ["briska: Con cuidado… el más con el más… ¡Clac!", "pulga: Se ha encendido la lucecita roja. Qué rabia. Digo, qué bien."] },
+            { "pon": ["vista"], "di": ["briska: ¡El mando de la tele! Aquí parece un rascacielos.", "briska/detective: Tiene dos huecos para pilas. En uno hay una pila vieja. En el otro, aire.", "briska: Con otra pila, encendería la tele. ¡Y entraría luz hasta el fondo!", "pulga: O nos quedamos como estamos, que se está muy fresquito."] } ],
+          "morder": [{ "di": ["briska: Botón a botón, sabe a lo que ha cenado esta familia."] }] },
+        { "id": "lapiz", "nombre": "Un lápiz atascado", "x": 530, "y": 428, "w": 124, "h": 66, "si": ["!lapiz"],
+          "usar": { "horquilla": [{ "pon": ["lapiz"], "da": "lapiz", "quita": "horquilla", "di": ["briska: Meto la horquilla debajo, me siento en la otra punta y…", "briska/susto!: ¡CLONC!", "*", "pulga: Has sacado un lápiz y has doblado una horquilla. Física aplicada.", "briska/contenta: Y lo he hecho todo con el culo."] }] },
+          "oler": [{ "di": ["briska: Madera, mina y un examen de mates."] }],
+          "coger": [
+            { "si": ["obj:horquilla"], "pon": ["lapiz"], "da": "lapiz", "quita": "horquilla", "di": ["briska: Meto la horquilla debajo, me siento en la otra punta y…", "briska/susto!: ¡CLONC!", "*", "pulga: Has sacado un lápiz y has doblado una horquilla. Física aplicada.", "briska/contenta: Y lo he hecho todo con el culo."] },
+            { "di": ["briska: Es altísimo. Digo, larguísimo. Pero no sale: el Gran Mando lo está pisando.", "pulga: Haría falta una palanca. Y aquí no hay de eso. Creo."] } ],
+          "morder": [{ "di": ["briska: Ya está mordido. En esta casa los deberes dan hambre."] }] }
+      ]
+    },
+    "museo": {
+      "titulo": "El Museo", "ancho": 800, "entra": 130, "noche": true, "cara": "normal", "plinc": 730,
+      "capas": [
+        { "usa": "cz-canica", "si": ["museo"], "x": 474, "y": 316, "w": 34, "h": 34 },
+        { "usa": "cz-pliegue-abierto", "si": ["eco"], "x": 676, "y": 150, "w": 124, "h": 300 }
+      ],
+      "gente": [],
+      "cosas": [
+        { "id": "amandos", "nombre": "A los mandos", "x": 56, "y": 300, "w": 104, "h": 270, "ir": "mandos", "llega": 640 },
+        { "id": "guarda", "nombre": "El Conservador", "x": 182, "y": 372, "w": 118, "h": 136, "persona": true,
+          "usar": { "canica": [{ "di": ["guarda!: ¡La canica! ¡A la vitrina, a la vitrina!"] }] },
+          "oler": [{ "di": ["briska: Huele a polvo. Pero a polvo con estudios."] }],
+          "coger": [{ "elige": [
+            { "t": "¿Qué es este sitio?", "di": ["guarda: El Museo de lo Perdido. Todo lo que buscaron arriba y no encontraron.", "briska: ¿Y no lo devolvéis?", "guarda: Nadie ha venido con el tique."] },
+            { "t": "¿Qué le pasa a la vitrina?", "si": ["!museo"], "di": ["guarda: ¡Un desastre! Anoche pasó alguien con prisa y lo revolvió todo.", "guarda: Hay que ordenarla por antigüedad. Y falta la canica.", "guarda: Se la prestamos al pueblo una noche sin luz. Y hasta hoy."] },
+            { "t": "¿Quién se llevó el calcetín?", "si": ["museo"], "di": ["guarda: Alguien que no era de aquí. Una pelusa no tiene prisa.", "guarda: Y tiraba con los dientes. Muy pequeños. Muy seguidos.", "pulga: Será una moda."] } ] }],
+          "morder": [{ "di": ["guarda: Se ruega no morder al personal.", "briska: ¿Y a las piezas?", "guarda: Menos todavía."] }] },
+        { "id": "fosil", "nombre": "La croqueta fósil", "x": 306, "y": 346, "w": 100, "h": 150,
+          "oler": [{ "di": ["briska/croqueta: Jamón. Bechamel. Y siglos.", "briska/croqueta: Creo que voy a llorar."] }],
+          "coger": [{ "rot": [["guarda: No se toca.", "briska: Es que me ha mirado.", "guarda: Es una croqueta.", "briska: Ya. Y qué croqueta."], ["guarda: Le he visto la pata.", "briska: Se me ha ido sola."]] }],
+          "morder": [{ "rot": [["briska/croqueta: ¡Ñam!", "briska/ko: ¡CRAC!", "guarda: Es un fósil. Lo pone en el cartel.", "briska/ko: Yo pensaba que era la marca."], ["briska/sospecha: No. Una vez, vale. Dos, no.", "pulga: Estás madurando.", "briska: Es que me duele la muela."]] }] },
+        { "id": "catalogo", "nombre": "El catálogo", "x": 398, "y": 212, "w": 72, "h": 86, "verbos": { "coger": "Leer" },
+          "oler": [{ "di": ["briska: Una entrada de cine, por el otro lado. Fila siete."] }],
+          "coger": [{ "pon": ["catalogo"], "papel": "catalogo" }],
+          "morder": [{ "di": ["guarda: Es la única copia.", "briska: Pues ya solo queda leerla."] }] },
+        { "id": "vitrina", "nombre": "La vitrina", "x": 466, "y": 368, "w": 176, "h": 126, "verbos": { "coger": "Ordenar" },
+          "usar": { "canica": [{ "si": ["!museo"], "juego": "vitrina", "di": ["guarda!: ¡Ha vuelto la canica! ¡Ahora sí! ¡A ordenar!"] }] },
+          "oler": [{ "di": ["briska: Botón, moneda, palomita… Huele a todos los sofás de mi vida."] }],
+          "coger": [
+            { "si": ["museo"], "di": ["guarda: Perfecta. Que no respire nadie cerca."] },
+            { "si": ["obj:canica"], "juego": "vitrina", "di": ["guarda!: ¡Ha vuelto la canica! ¡Ahora sí! ¡A ordenar!"] },
+            { "di": ["guarda: Sin la canica no se puede ordenar. Cinco piezas o ninguna.", "guarda: La tiene el pueblo. Le han cogido mucho cariño."] } ],
+          "morder": [{ "di": ["briska: La moneda, no. El botón, no. La palomita… me la guardo para el final.", "guarda: La he oído."] }] },
+        { "id": "hueco", "nombre": "Un pedestal vacío", "x": 612, "y": 388, "w": 92, "h": 100, "verbos": { "coger": "Tocar" },
+          "oler": [{ "di": ["briska/detective: Lana roja. Y no hace ni un día.", "pulga: Podría ser de otro calcetín rojo de rayas de Elsa.", "briska/sospecha: Muy concreta te veo."] }],
+          "coger": [{ "di": ["briska: En el polvo ha quedado la forma. Talón, puntera… ¡Es la de un calcetín!"] }],
+          "morder": [{ "di": ["briska: Morder un hueco no llena. Lo tengo comprobado."] }] },
+        { "id": "pliegue", "nombre": "El pliegue del fondo", "x": 738, "y": 298, "w": 116, "h": 280, "verbos": { "coger": "Contestar" },
+          "oler": [{ "si": ["eco"], "di": ["briska: Ya no hay nadie. Solo polvo revuelto."] }, { "di": ["briska/sospecha: Aquí hay alguien. O lo ha habido hace muy poco."] }],
+          "coger": [
+            { "si": ["eco"], "di": ["briska: Vacío. Quien fuera se ha ido a los cuartos."] },
+            { "si": ["museo"], "juego": "eco", "di": ["briska: ¿Hola?", "paraalguien: Plinc.", "briska/detective: Contesta a los ruidos. Pues le hablo en su idioma.", "guarda: El coro de pelusas está a su disposición. Afinan casi siempre."] },
+            { "di": ["guarda: Con la sala revuelta, de ahí no pasa nadie.", "briska: ¿Y si la ordeno?", "guarda: Entonces le abro hasta el armario de las escobas. Es broma. Aquí no hay escobas."] } ],
+          "morder": [{ "di": ["briska: Tela de sofá por dentro. Más honesta que por fuera."] }] }
+      ]
+    }
+  },
+  "calcetines": [
+    { "id": "c1", "esc": "salon", "x": 318, "y": 262, "gira": 20 }, { "id": "c2", "esc": "salon", "x": 604, "y": 560, "gira": -24 },
+    { "id": "c3", "esc": "pelusas", "x": 132, "y": 150, "gira": 6 }, { "id": "c4", "esc": "pelusas", "x": 420, "y": 470, "gira": -70 }, { "id": "c5", "esc": "pelusas", "x": 660, "y": 236, "gira": 16 },
+    { "id": "c6", "esc": "mandos", "x": 268, "y": 230, "gira": -14 }, { "id": "c7", "esc": "mandos", "x": 630, "y": 520, "gira": 84 }, { "id": "c8", "esc": "mandos", "x": 498, "y": 168, "gira": 10 },
+    { "id": "c9", "esc": "museo", "x": 540, "y": 190, "gira": -8 }, { "id": "c10", "esc": "museo", "x": 246, "y": 520, "gira": 40 }
+  ],
+  "objetivos": [
+    { "hecho": "dormida", "titulo": "Caber debajo del sofá", "pistas": [
+      "No cabes, y no hay más que hablar. Salvo en sueños. Uy, no tenía que haberlo dicho.",
+      "Para dormirse hacen falta algo blandito y algo aburrido. Raquel tiene lo primero y Marcos, lo segundo.",
+      "Pídele el cojín a Raquel, cógelo y úsalo en el sofá. Luego, que Marcos te lea en voz alta." ] },
+    { "hecho": "vista", "titulo": "Buscar algo que dé luz", "pistas": [
+      "Pregunta por ahí. En los pueblos se sabe todo.",
+      "Antes daba luz el Gran Mando. Está al lado del pueblo.",
+      "Sal por la derecha y examina el Gran Mando." ] },
+    { "hecho": "trato", "titulo": "Encontrar una pila", "pistas": [
+      "Una pila es alta, redonda y brillante. ¿No has pasado por delante de una?",
+      "En la plaza del pueblo hay un obelisco que no es un obelisco.",
+      "Habla con la Pelusa Mayor y pídele la pila de la plaza." ] },
+    { "hecho": "lapiz", "titulo": "Buscar un monumento mejor", "pistas": [
+      "Tiene que ser más alto que la pila. Junto al Gran Mando hay algo muy largo.",
+      "El lápiz está atascado y pide una palanca. La horquilla de Pelusín serviría, pero solo se levantará si vuela.",
+      "Huele el montón de polvo del pueblo: del estornudo, Pelusín vuela y deja la horquilla. Úsala en el lápiz." ] },
+    { "hecho": "pila", "titulo": "Cambiar el monumento", "pistas": [
+      "Ya tienes algo más alto que la pila. ¿Quién lo quería?",
+      "La Pelusa Mayor, en la plaza.",
+      "Toca el lápiz en la bolsa y luego a la Pelusa Mayor." ] },
+    { "hecho": "luz", "titulo": "Encender la tele", "pistas": [
+      "Mejor no. Se verá todo. Pero bueno: una pila va donde falta una pila.",
+      "Pon la pila en el Gran Mando y sigue las instrucciones de Marcos. Una pila es vieja y la otra, nueva.",
+      "Aparato, tele. Código, 2. Fuerza, fuerte." ] },
+    { "hecho": "canica", "titulo": "Investigar el fondo", "pistas": [
+      "Al fondo hay un museo. Le falta una pieza redonda.",
+      "Es la canica. En el pueblo la usan de sol, pero ahora ya tienen luz de sobra.",
+      "Vuelve al pueblo y coge el sol. Está colgado encima del ayuntamiento." ] },
+    { "hecho": "museo", "titulo": "Ordenar el museo", "pistas": [
+      "Hay que saber qué cayó antes y qué cayó después. Alguien lo habrá apuntado.",
+      "Lee el catálogo. La croqueta es lo más viejo, y la palomita, lo más nuevo.",
+      "De lo más viejo a lo más nuevo: croqueta, botón, moneda, canica y palomita." ] },
+    { "hecho": "eco", "titulo": "Contestar a los plinc", "pistas": [
+      "Yo no oigo nada. Nada de nada. Ni plinc ni plonc.",
+      "Los ruidos vienen del pliegue del fondo del museo. Contesta con el coro, en el mismo orden.",
+      "Cada pelusa lleva su número. Si te equivocas tres veces, el coro te enseña el orden escrito." ] },
+    { "hecho": "fin", "titulo": "Enseñar la prueba", "pistas": [
+      "¿La estrella? Tírala. Es una estrella de nada.",
+      "En esta casa, las cosas que se pegan las pega siempre la misma persona.",
+      "Habla con Raquel y enséñale la estrella." ] }
+  ],
+  "cierre": ["La estrella salió de un cuarto. El calcetín se ha metido en otro. O en el mismo.", "Mañana, interrogatorio. Que la familia vaya preparando su coartada."],
+  "vagos": {
+    "usar": ["briska: Aquí no pega.", "pulga: Ni en sueños. Y mira que estamos en uno, casi siempre.", "briska: No. Pero ha quedado muy detective."],
+    "calcetin": ["briska/contenta: ¡Otro para el cajón!", "pulga: Uno más. Aquí debajo hay una zapatería a medias.", "briska: Este no es. Pero alguien lo echará de menos."]
+  }
+}

@@ -3,7 +3,7 @@
 (() => {
   const M = window.CalcetinMotor, $ = id => document.getElementById(id), D = JSON.parse($('cz-datos').textContent), cap = D.cap, raiz = $('cz'), visor = $('cz-visor'), mundo = $('cz-mundo'), globo = $('cz-globo');
   const NS = 'http://www.w3.org/2000/svg', ALTO = 620, SUELO = 598, esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const NOMBRES = { briska: 'Briska', pulga: 'Bripulgosa', javi: 'Javi', raquel: 'Raquel', naia: 'Naia', marcos: 'Marcos', elsa: 'Elsa', miranda: 'Miranda', aroa: 'Aroa', paraalguien: '¿Quién anda ahí?' };
+  const NOMBRES = { briska: 'Briska', pulga: 'Bripulgosa', javi: 'Javi', raquel: 'Raquel', naia: 'Naia', marcos: 'Marcos', elsa: 'Elsa', miranda: 'Miranda', aroa: 'Aroa', paraalguien: '¿Quién anda ahí?', arriba: 'Desde arriba' };
   const VERBOS = { oler: 'Oler', coger: 'Coger', morder: 'Morder' }, cara = g => `/img/briska/comic/${g || 'normal'}.webp`, familia = q => `/Juegos/Comic?handler=Figura&q=${q}`;
   const usa = (id, w = 100, h = 100, estilo = '') => `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true" style="${estilo}"><use href="#${id}"/></svg>`, calcetin = c => usa('cz-c-' + c.d, 100, 100, `--a:${c.a};--b:${c.b};--c:${c.c}`);
   const espera = ms => new Promise(r => setTimeout(r, ms)), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,7 +34,7 @@
   let AC = null, mudo = false; try { mudo = localStorage.getItem('gl-mudo') === '1'; } catch { }
   const audio = () => { try { AC ||= new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch { AC = null; } };
   function nota(f, d = .09, tipo = 'triangle', v = .07, t0 = 0) { if (mudo || !AC) return; const t = AC.currentTime + t0, o = AC.createOscillator(), g = AC.createGain(); o.type = tipo; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .02); }
-  const VOZ = { briska: 175, pulga: 640, javi: 150, raquel: 290, naia: 330, marcos: 190, elsa: 360, miranda: 390, aroa: 470, paloma: 420 };
+  const VOZ = { briska: 175, pulga: 640, javi: 150, raquel: 290, naia: 330, marcos: 190, elsa: 360, miranda: 390, aroa: 470, paloma: 420, arriba: 240, mayor: 130, pelusin: 720, pelusin2: 720, viejo: 110, guarda: 210 };
   const son = { voz: q => { const f = VOZ[q] || 300; nota(f, .07); nota(f * 1.12, .07, 'triangle', .06, .08); }, bien: () => [523, 659, 784, 1047].forEach((f, i) => nota(f, .16, 'triangle', .08, i * .09)), mal: () => { nota(196, .16, 'square', .04); nota(155, .22, 'square', .04, .14); }, toque: () => nota(520, .05, 'sine', .05), calcetin: () => [660, 880].forEach((f, i) => nota(f, .12, 'sine', .08, i * .08)), plinc: () => [0, .28, .56].forEach(t => nota(1480, .2, 'sine', .1, t)) };
   const pintaMudo = () => { $('cz-mudo').classList.toggle('callado', mudo); $('cz-mudo').setAttribute('aria-pressed', !mudo); };
   $('cz-mudo').onclick = () => { mudo = !mudo; try { localStorage.setItem('gl-mudo', mudo ? '1' : '0'); } catch { } audio(); pintaMudo(); son.toque(); }; pintaMudo(); addEventListener('pointerdown', audio, true);
@@ -46,11 +46,12 @@
     pon(`<svg class="cz-fondo" width="${E.ancho}" height="${ALTO}" viewBox="0 0 ${E.ancho} ${ALTO}" aria-hidden="true"><use href="#cz-esc-${e.esc}"/></svg>`);
     for (const c of E.capas || []) if (M.cumple(e, c.si)) pon(`<svg style="left:${c.x}px;top:${c.y}px" width="${c.w}" height="${c.h}" aria-hidden="true"><use href="#${c.usa}"/></svg>`);
     for (const g of [...E.gente].sort((a, b) => a.y - b.y)) if (M.cumple(e, g.si)) pon(`<img data-quien="${g.id}" src="${familia(g.id)}" alt="" style="left:${g.x}px;top:${g.y - g.alto}px;height:${g.alto}px">`);
-    briska = pon(`<img class="cz-briska" src="${cara(E.noche ? 'sospecha' : 'normal')}" alt="" style="left:${x}px">`); pulga = pon(`<img class="cz-pulga" src="${cara('pulga')}" alt="" style="left:${ladoPulga()}px">`);
+    briska = pon(`<img class="cz-briska" src="${cara(carita(E))}" alt="" style="left:${x}px">`); pulga = pon(`<img class="cz-pulga" src="${cara('pulga')}" alt="" style="left:${ladoPulga()}px">`);
     for (const c of [...E.cosas].sort((a, b) => b.w * b.h - a.w * a.h)) if (M.cumple(e, c.si)) { const b = pon(`<button type="button" class="cz-zona ${c.ir ? 'sale ' + (c.x < E.ancho / 2 ? 'izq' : '') : ''}" data-id="${c.id}" aria-label="${esc(c.nombre)}" style="left:${c.x - c.w / 2}px;top:${c.y - c.h / 2}px;width:${c.w}px;height:${c.h}px"><span>${esc(c.nombre)}</span></button>`); b.onclick = () => toca(c); }
     cap.calcetines.forEach((c, i) => { if (c.esc !== e.esc || e.c.includes(c.id)) return; const b = pon(`<button type="button" class="cz-suelto" aria-label="Un calcetín suelto" style="left:${c.x - 28}px;top:${c.y - 28}px">${calcetin(D.pintas[i])}</button>`); b.firstElementChild.style.transform = `rotate(${c.gira}deg)`; b.onclick = () => recoge(c, b); });
     mide(); requestAnimationFrame(() => requestAnimationFrame(() => mundo.classList.remove('quieto'))); cabecera(); accion(); bolsa();
   }
+  const carita = E => E.cara || (E.noche ? 'sospecha' : 'normal');
   const ladoPulga = () => x > miEsc().ancho - 130 ? x - 92 : x + 92;
   function mide() { const E = miEsc(), W = visor.clientWidth, H = visor.clientHeight; s = Math.max(H / ALTO, Math.min(W / E.ancho, H / (ALTO - 105))); ox = Math.max(0, (W - E.ancho * s) / 2);   // en pantallas anchas se recorta un poco por arriba, donde no hay nada que tocar; si aún sobra, centrada
     mundo.style.setProperty('--inv', Math.min(1.6, 1 / s)); mira(x); }
@@ -70,7 +71,8 @@
   async function habla(frases) {
     const antes = ocupado; ocupado = true; raiz.classList.add('hablando');
     for (const linea of frases || []) {
-      const f = M.frase(linea), E = miEsc(), g = E.gente.find(y => y.id === f.q), c = E.cosas.find(y => y.id === f.q); let qx = f.q === 'briska' ? x : f.q === 'pulga' ? ladoPulga() : g ? g.x : c ? c.x : E.ancho / 2, arriba = f.q === 'briska' ? 420 : f.q === 'pulga' ? 540 : g ? g.y - g.alto : c ? c.y - c.h / 2 : 470;
+      if (linea === '*') { pinta(); continue; }   // aquí cambia el dibujo de la escena
+      const f = M.frase(linea), E = miEsc(), g = E.gente.find(y => y.id === f.q), c = E.cosas.find(y => y.id === f.q); let qx = f.q === 'briska' ? x : f.q === 'pulga' ? ladoPulga() : g ? g.x : c ? c.x : f.q === 'arriba' ? cam + visor.clientWidth / s / 2 : E.plinc ?? E.ancho / 2, arriba = f.q === 'briska' ? 420 : f.q === 'pulga' ? 540 : g ? g.y - g.alto : c ? c.y - c.h / 2 : f.q === 'arriba' ? 150 : 470;
       if (f.q === 'briska') { briska.src = cara(f.g); } const quien = f.q === 'briska' ? briska : f.q === 'pulga' ? pulga : mundo.querySelector(`[data-quien="${f.q}"]`);
       if (quien) { quien.classList.remove('cz-habla'); void quien.offsetWidth; quien.classList.add('cz-habla'); }
       const izq = ox + (qx - cam) * s; if (izq < 50 || izq > visor.clientWidth - 50) mira(qx);
@@ -79,7 +81,7 @@
       f.q === 'paraalguien' ? son.plinc() : son.voz(f.q); globo.focus({ preventScroll: true });
       await new Promise(r => { sigue = r; });
     }
-    globo.hidden = true; if (briska && !raiz.classList.contains('fin')) briska.src = cara(miEsc().noche ? 'sospecha' : 'normal'); ocupado = antes; raiz.classList.remove('hablando');
+    globo.hidden = true; if (briska && !raiz.classList.contains('fin')) briska.src = cara(carita(miEsc())); ocupado = antes; raiz.classList.remove('hablando');
   }
   globo.onclick = ev => { ev.stopPropagation(); pasa(); };
   /** Una de las listas de frases, por turno. */
@@ -87,11 +89,11 @@
 
   // ---------- hacer ----------
   async function ejecuta(r) {
-    if (!r || ocupado) return; ocupado = true; const antes = e; e = M.aplica(e, r); const cambia = JSON.stringify(antes) !== JSON.stringify(e);
+    if (!r || ocupado) return; ocupado = true; const antes = e; e = M.aplica(e, { ...r, ve: null }); const cambia = JSON.stringify(antes) !== JSON.stringify(e);
     if (r.da || r.pon?.length && !r.juego) son.toque();
-    const guardado = cambia ? guarda() : null; if (cambia && !r.fin) pinta(); else bolsa();
+    const guardado = cambia ? guarda() : null; const luego = r.di?.includes('*'); if (cambia && !r.fin && !luego) pinta(); else if (!luego) bolsa();
     await habla(r.di || (r.rot && turno(r, r.rot))); ocupado = false;
-    if (r.ve) return entra(r.ve); if (r.fin) pinta(); accion();
+    if (r.ve) { await entra(r.ve); await habla(r.luego); accion(); return; } if (r.fin) pinta(); accion();
     if (r.papel) await papel(cap.papeles[r.papel]);
     if (r.juego) { const g = await JUEGOS[cap.juegos[r.juego].tipo](cap.juegos[r.juego]); if (g) { son.bien(); arma = null; sel = null; await ejecuta(cap.juegos[r.juego].gana); } }
     if (r.elige) await conversa(r);
@@ -152,7 +154,7 @@
     for (;;) {
       const l = r.elige.filter(o => M.cumple(e, o.si));
       const i = await abre(`<div class="cz-opciones">${l.map((o, k) => `<button type="button" class="cz-boton claro ${dichas.has(o) ? 'dicho' : ''}" data-k="${k}">${esc(o.t)}</button>`).join('')}<button type="button" class="cz-boton" data-k="-1">Nada más</button></div>`, (H, cierra) => H.querySelectorAll('button').forEach(b => b.onclick = () => cierra(+b.dataset.k)), 'abajo', false);
-      if (i == null || i < 0) return; dichas.add(l[i]); await ejecuta(l[i]);
+      if (i == null || i < 0) return; dichas.add(l[i]); await ejecuta(l[i]); if (l[i].ve || l[i].fin) return;
     }
   }
   const memoria = {}, notaDe = j => !j.papel ? '' : e.f.includes(j.sabe) ? `<button type="button" class="cz-boton claro ancho" data-nota>Volver a leer el papel</button><div data-papel hidden>${hoja(cap.papeles[j.papel])}</div>` : `<p>${esc(j.falta)}</p>`;
@@ -178,10 +180,25 @@
         son.calcetin(); for (const q of [a, b]) { q.classList.add('fuera'); q.disabled = true; } di.textContent = --quedan ? `Pareja. ${quedan === 1 ? 'Queda una' : `Quedan ${quedan}`}.` : j.sobra; if (!quedan) setTimeout(() => cierra(true), 1300);
       });
     }),
+    // escuchar una melodía y repetirla. A los tres fallos de la misma ronda, el orden sale escrito
+    eco: j => abre(`<h2>${esc(j.titulo)}</h2><p>${esc(j.ayuda)}</p><div class="cz-coro">${j.voces.map((v, i) => `<button type="button" data-i="${i}" aria-label="${esc(v.n)}, la ${i + 1}">${usa('cz-pelusa-' + (i + 1), 80, 80)}<b>${i + 1}</b></button>`).join('')}</div><p class="cz-dice" aria-live="polite"></p><button type="button" class="cz-boton rojo ancho" data-oye>Escuchar</button>`, (H, cierra) => {
+      const C = H.querySelector('.cz-coro'), di = H.querySelector('.cz-dice'), oye = H.querySelector('[data-oye]'), v = memoria[j.titulo] ||= { ronda: 0, fallos: 0 }; let dado = [], suena = false, oido = false;
+      const canta = (i, t = 340) => { nota(j.voces[i].f, .34, 'sine', .12); const b = C.children[i]; b.classList.remove('canta'); void b.offsetWidth; b.classList.add('canta'); clearTimeout(b.t); b.t = setTimeout(() => b.classList.remove('canta'), t); };
+      const chuleta = () => v.fallos > 2 ? ` El orden: ${j.rondas[v.ronda].map(i => i + 1).join(', ')}.` : '';
+      async function toca() { if (suena) return; suena = true; oido = true; dado = []; oye.disabled = true; di.textContent = 'Escucha…'; await espera(350); for (const i of j.rondas[v.ronda]) { if (!C.isConnected) return; canta(i); await espera(v.fallos ? 700 : 560); } suena = false; oye.disabled = false; oye.textContent = 'Escuchar otra vez'; di.textContent = `Te toca: ${j.rondas[v.ronda].length} notas.${chuleta()}`; }
+      oye.onclick = toca; di.textContent = `Ronda ${v.ronda + 1} de ${j.rondas.length}.`;
+      C.querySelectorAll('button').forEach((b, i) => b.onclick = async () => {
+        if (suena) return; canta(i, 220); if (!oido) return; dado.push(i); const r = j.rondas[v.ronda], n = dado.length;
+        if (r[n - 1] !== i) { v.fallos++; dado = []; suena = true; oye.disabled = true; await espera(320); if (!C.isConnected) return; fallo(H, j); await espera(1500); suena = false; if (C.isConnected) toca(); return; }
+        if (n < r.length) { di.textContent = `${n} de ${r.length}.${chuleta()}`; return; }
+        suena = true; oye.disabled = true; if (v.ronda === j.rondas.length - 1) { di.textContent = '¡Plinc!'; await espera(650); if (C.isConnected) cierra(true); return; }
+        di.textContent = j.sigue[v.ronda] || j.sigue.at(-1); v.ronda++; v.fallos = 0; await espera(1500); suena = false; if (C.isConnected) toca();
+      });
+    }),
   };
   async function fin() {
     if (premio) { const d = premio; premio = null; await window.dadoBriska?.(d); } finVisto = true;
-    const n = e.c.length, sig = D.siguiente, r = await abre(`<div class="cz-fin"><img src="${cara('susto')}" alt=""><h2>Continuará…</h2>${cap.cierre.map(t => `<p>${esc(t)}</p>`).join('')}<p><small>${n} de ${cap.calcetines.length} calcetines en el cajón · ${e.p === 0 ? 'sin una sola pista' : e.p === 1 ? 'una pista' : e.p + ' pistas'}</small></p>
+    const n = e.c.length, sig = D.siguiente, r = await abre(`<div class="cz-fin"><img src="${cara(cap.gesto || 'susto')}" alt=""><h2>Continuará…</h2>${cap.cierre.map(t => `<p>${esc(t)}</p>`).join('')}<p><small>${n} de ${cap.calcetines.length} calcetines en el cajón · ${e.p === 0 ? 'sin una sola pista' : e.p === 1 ? 'una pista' : e.p + ' pistas'}</small></p>
       ${sig?.abierto ? `<a class="cz-boton rojo ancho" href="/Juegos/Calcetin?cap=${sig.n}">Capítulo ${sig.n}</a>` : ''}<a class="cz-boton ${sig?.abierto ? 'claro' : 'rojo'} ancho" href="/Juegos/Calcetin">Volver a los capítulos</a>${n < cap.calcetines.length ? '<button type="button" class="cz-boton claro ancho" data-r="busca">Buscar los calcetines que faltan</button>' : ''}<button type="button" class="cz-boton claro ancho" data-r="cero">Jugarlo otra vez</button></div>`, (H, cierra) => H.querySelectorAll('[data-r]').forEach(b => b.onclick = () => cierra(b.dataset.r)));
     if (r === 'cero') { e = { ...deCero(), c: e.c }; vueltas = new Map(); dichas.clear(); for (const k in memoria) delete memoria[k]; x = miEsc().entra; pinta(); empieza(); }
   }

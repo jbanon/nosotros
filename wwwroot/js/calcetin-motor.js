@@ -1,7 +1,8 @@
 // Motor puro de «Briska y el calcetín perdido» (sin pantalla): lo usan js/calcetin.js y el comprobador tools/calcetin/comprueba.js.
 // Partida: { esc: escenario, f: [hechos], b: [objetos en la bolsa], c: [calcetines del cajón], p: pistas pedidas }.
 // Condiciones («si»): lista en la que se cumple todo. "x" hecho · "!x" no hecho · "obj:x" en la bolsa · "!obj:x" · "a|b" cualquiera.
-// Regla: { si, di: [frases], rot: [[frases], …], pon: [hechos], da: objeto, quita: objeto (o lista), ve: escenario, juego: panel, papel: nota, elige: [reglas con «t»], fin }.
+// En «di», una línea «*» marca cuándo se redibuja la escena con lo que cambia la regla (sin ella, antes de hablar).
+// Regla: { si, di: [frases], rot: [[frases], …], pon: [hechos], da: objeto, quita: objeto (o lista), ve: escenario (y «luego»: frases al llegar), juego: panel, papel: nota, elige: [reglas con «t»], fin }.
 (function (raiz) {
   const una = (e, c) => c.split('|').some(x => { const no = x[0] === '!', y = no ? x.slice(1) : x; return (y.startsWith('obj:') ? e.b.includes(y.slice(4)) : e.f.includes(y)) !== no; });
   const cumple = (e, si) => !si || si.every(c => una(e, c));
@@ -24,10 +25,11 @@
   const frase = s => { const m = FRASE.exec(s); return m && { q: m[1], g: m[2] || '', m: m[3] === '!' ? 'grita' : m[3] === '~' ? 'piensa' : 'habla', t: m[4] }; };
 
   // ---------- paneles ----------
-  // mandos: reglas «0>0», «0<2», «1!=0», «2=0» (dial, comparación, opción). cuerda: { en: [cosa, puesto] }, { junto: [a, b] }, { lejos: [a, b] }.
+  // mandos: reglas «0>0», «0<2», «1!=0», «2=0» (dial, comparación, opción). cuerda: { en: [cosa, puesto] }, { junto: [a, b] }, { lejos: [a, b] }, { antes: [a, b] }.
+  // eco: «voces» (nombre y frecuencia) y «rondas» (listas de voces que se oyen y se repiten).
   const OP = { '>': (a, b) => a > b, '<': (a, b) => a < b, '=': (a, b) => a === b, '!=': (a, b) => a !== b };
   const mandosBien = (j, v) => j.reglas.every(r => { const [, d, o, n] = /^(\d)(>|<|=|!=)(\d)$/.exec(r); return OP[o](v[+d], +n); });
-  const cuerdaBien = (j, orden) => j.reglas.every(r => r.en ? orden[r.en[1]] === r.en[0] : r.junto ? Math.abs(orden.indexOf(r.junto[0]) - orden.indexOf(r.junto[1])) === 1 : Math.abs(orden.indexOf(r.lejos[0]) - orden.indexOf(r.lejos[1])) !== 1);
+  const cuerdaBien = (j, orden) => j.reglas.every(r => r.en ? orden[r.en[1]] === r.en[0] : r.antes ? orden.indexOf(r.antes[0]) < orden.indexOf(r.antes[1]) : r.junto ? Math.abs(orden.indexOf(r.junto[0]) - orden.indexOf(r.junto[1])) === 1 : Math.abs(orden.indexOf(r.lejos[0]) - orden.indexOf(r.lejos[1])) !== 1);
   const pareja = (a, b) => a.d === b.d && a.a === b.a && a.b === b.b && a.c === b.c;
 
   const M = { cumple, regla, nueva, aplica, objetivo, frase, mandosBien, cuerdaBien, pareja };

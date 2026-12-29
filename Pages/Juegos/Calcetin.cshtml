@@ -61,6 +61,7 @@ else
 {
     <div class="cz cz-juego" id="cz" data-cap="@Model.Cap.N">
         <partial name="_CalcetinDibujos" />
+        <partial name="@($"_CalcetinCap{Model.Cap.N}")" optional="true" />
         <h1 class="cm-quien">Capítulo @Model.Cap.N: @Model.Cap.Titulo</h1>
         <header class="cz-cab">
             <a class="cz-volver" href="/Juegos/Calcetin" aria-label="Volver a los capítulos">‹</a>
