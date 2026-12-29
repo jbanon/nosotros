@@ -137,3 +137,12 @@ Datos de los textos (Fable, 2026-12-29), de la Wikipedia en inglés: «Twelve Sp
 estrenadas en 1890; la quinta, «Andaluza»), «Capricho árabe» (1892), «Recuerdos de la Alhambra» (Tárrega, guitarrista y
 compositor) y «Agustín Barrios» (guitarrista y compositor paraguayo, 1885-1944). Que la quinta danza sea «la más conocida»
 y que hoy se oiga más a la guitarra no lo dice esa fuente con esas palabras: se ha quitado del texto.
+
+## El corto (`espana/episodio25.mp4`)
+
+Las mismas tres grabaciones, cortadas a la medida de las escenas con `tools/mundo/corto/musica25.sh`: «Recuerdos de la Alhambra» en
+la leyenda y, de un tirón, desde el camino hasta los créditos; «Capricho árabe» en la verdad y la maestra; la Danza n.º 5 en el
+entrenamiento. Autor, intérprete y licencia de las tres van escritos en los créditos del propio vídeo (la de «Recuerdos», CC BY-SA
+3.0, lo pide). Dibujos propios. Los textos salen de `llegada.md` y `sello.md`. Nadie lo ha oído: los cortes de música están hechos
+por tiempos, no de oído.
+

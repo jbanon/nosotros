@@ -6,6 +6,7 @@ import {loadFont as nunito} from '@remotion/google-fonts/Nunito';
 import {Corto2, TOTAL2} from './Corto2.jsx';
 import {Corto3, TOTAL3} from './Corto3.jsx';
 import {Corto7, TOTAL7} from './Corto7.jsx';
+import {Corto25, total25} from './Corto25.jsx';
 
 cormorant('normal', {weights: ['600', '700'], subsets: ['latin']});
 cormorant('italic', {weights: ['600', '700'], subsets: ['latin']});
@@ -19,4 +20,6 @@ registerRoot(() => <>
   <Composition id="Episodio1" component={Corto2} durationInFrames={TOTAL2} fps={30} width={1080} height={1920} />
   <Composition id="Episodio2" component={Corto3} durationInFrames={TOTAL3} fps={30} width={1080} height={1920} />
   <Composition id="Episodio7" component={Corto7} durationInFrames={TOTAL7} fps={30} width={1080} height={1920} defaultProps={{conMusica: true}} />
+  <Composition id="Episodio25" component={Corto25} durationInFrames={total25(false)} fps={30} width={1080} height={1920} defaultProps={{conMusica: true, conFamilia: false}} />
+  <Composition id="Episodio25Familia" component={Corto25} durationInFrames={total25(true)} fps={30} width={1080} height={1920} defaultProps={{conMusica: true, conFamilia: true}} />
 </>);

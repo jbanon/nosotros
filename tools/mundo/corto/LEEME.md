@@ -45,3 +45,15 @@ entero, los renos, el trineo, la caja de juguetes y las huellas). Composición `
 (+ `episodio7.jpg`). El finés sale de `public/pincelfi.woff2` (el recorte de Josefin Sans de la app). El «cliente del norte» no sale ni se
 nombra: solo sus huellas. Música: `./musica7.sh carpeta` (un vals y una jenkka a violín de 1957, CC0; ver `Seed/mundo/laponia/CREDITOS.md`).
 
+## Episodio 25: España (el último)
+
+Mismo molde, con un remate más largo y más quieto. `src/Corto25.jsx` son sus ocho escenas (la leyenda, la verdad, la maestra, el
+entrenamiento, el camino desde la estación, la semilla y el sello, la carta y la puerta, y los créditos) y `src/espana.jsx` el
+recortable (la calle y la casa, la gaviota, la tortuga, el pingüino, la llama, el cubo del ajolote, la caja con ruedas, las farolas, la
+huella, la tortilla y la morcilla). Composición `Episodio25`; resultado en `Seed/mundo/espana/episodio25.mp4` (+ `episodio25.jpg`).
+Las Briskas (`milhuellas`, `botijo`, `tortilla`, `quijota`, `bisonte`) se copian de `wwwroot/img/briska/premios/`. Música:
+`./musica25.sh carpeta` (tres guitarras de Commons; ver `Seed/mundo/espana/CREDITOS.md`).
+
+**La escena de la familia** está hecha y apagada, a la espera de lo que diga Javier: composición `Episodio25Familia` (seis segundos más,
+entre el sello y la carta: las caricaturas en la puerta, sin diálogos) con `./musica25.sh carpeta familia` → `musica25f.m4a`.
+

@@ -304,7 +304,7 @@ const Retrato = ({quien, nombre, x, y, de, giro}) => {
     </div>
   );
 };
-export const Creditos = ({musica, sello = '中国', fuente = PINCEL, tamSello = 1, titulo = 'Episodio 1: China', con = <>Con Briska, Bripulgosa<br />y el maestro Shi</>, gracias = 'Sin ellos, Briska seguiría en la caja.', sigue = 'La caja pone «Japón». Continuará.'}) => {
+export const Creditos = ({musica, sello = '中国', fuente = PINCEL, tamSello = 1, titulo = 'Episodio 1: China', con = <>Con Briska, Bripulgosa<br />y el maestro Shi</>, gracias = 'Sin ellos, Briska seguiría en la caja.', sigue = 'La caja pone «Japón». Continuará.', briska = 'viajera'}) => {
   const f = useCurrentFrame(), {fps} = useVideoConfig();
   const A = 120, B = 300;   // en A entra la familia; en B, el «continuará»
   const uno = 1 - tramo(f, A - 12, A), dos = tramo(f, A - 4, A + 8) * (1 - tramo(f, B - 12, B)), tres = tramo(f, B - 4, B + 8);
@@ -330,7 +330,7 @@ export const Creditos = ({musica, sello = '中国', fuente = PINCEL, tamSello = 
       {f >= B - 4 && <div style={{position: 'absolute', inset: 0, opacity: tres}}>
         <Mancha x={540} y={520} r={230} color={C.rojo} semilla={33} gotas={.12} />
         <div style={{position: 'absolute', left: 0, right: 0, top: 420, textAlign: 'center', fontFamily: fuente, fontSize: 180 * tamSello, height: 180, display: 'grid', placeItems: 'center', lineHeight: 1, color: C.crema}}>{sello}</div>
-        <Briska cual="viajera" x={540} y={1480} k={460} brinco={Math.abs(Math.sin(f / 8)) * 14} />
+        <Briska cual={briska} x={540} y={1480} k={460} brinco={Math.abs(Math.sin(f / 8)) * 14} />
         <Cartela txt={sigue} de={B + 10} a={B + 200} y={1600} tam={60} />
       </div>}
     </Papel>
