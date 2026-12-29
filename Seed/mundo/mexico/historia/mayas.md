@@ -68,7 +68,7 @@ Todo lo escribían. Los mayas tenían una escritura completa, con cientos de sig
 
 En los libros a veces pone que los mayas «desaparecieron». No es verdad. Dejaron algunas ciudades, hace más de mil años, y nadie sabe del todo por qué. Pero la gente siguió.
 
-Hoy hay **más de seis millones de mayas**. Hablan unas treinta lenguas distintas, primas entre sí. En Yucatán, muchos niños hablan maya en casa y español en la escuela, y hay escuelas donde aprenden a contar de las dos maneras: con nuestros números y con puntos, rayas y conchas.
+Hoy hay **más de once millones de mayas**. Hablan unas treinta lenguas distintas, primas entre sí. En Yucatán, muchos niños hablan maya en casa y español en la escuela, y hay escuelas donde aprenden a contar de las dos maneras: con nuestros números y con puntos, rayas y conchas.
 
 La señora que nos enseñó el cenote era maya. Nos dijo cómo se dice «agua» en su lengua. Se dice *ha'*. Es la palabra más corta que he apuntado en todo el viaje.
 
@@ -100,6 +100,6 @@ Volvió a sacar la mano y la miró.
 
 —Para vosotros.
 
-> Para el archivo: los mayas cuentan de veinte en veinte, con puntos, rayas y una concha que es el cero. Lo usaban hace más de dos mil años, sin saber nada de la India. Midieron el año y el camino de Venus mirando, sin un solo cristal. Quedan cuatro de sus libros y más de seis millones de mayas. El cero se inventó dos veces. Me parece la mejor prueba de que hacía falta.
+> Para el archivo: los mayas cuentan de veinte en veinte, con puntos, rayas y una concha que es el cero. Lo usaban hace más de dos mil años, sin saber nada de la India. Midieron el año y el camino de Venus mirando, sin un solo cristal. Quedan cuatro de sus libros y más de once millones de mayas. El cero se inventó dos veces. Me parece la mejor prueba de que hacía falta.
 
 Briska ha escrito en el barro de la orilla, con la pata, los países que llevamos: tres rayas y un punto. Lo he comprobado y está bien. Luego ha querido escribir las croquetas que se ha comido en su vida. Ha hecho rayas hasta que se ha acabado la orilla. Dice que le faltan pisos.

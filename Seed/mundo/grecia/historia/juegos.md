@@ -84,7 +84,7 @@ No he sabido si lo decía en broma. Con ella nunca se sabe, y cuando se sabe, ya
 
 ## El final y la vuelta
 
-Los Juegos se corrieron aquí casi mil doscientos años. Luego, un emperador de Roma los prohibió. El estadio se quedó vacío. Dos terremotos tiraron los edificios, el río se desbordó muchas veces, y Olimpia acabó debajo de cuatro metros de barro. Durante más de mil años nadie supo dónde estaba.
+Los Juegos se corrieron aquí casi mil doscientos años. Luego, un emperador de Roma los prohibió. El estadio se quedó vacío. Dos terremotos tiraron los edificios, el río se desbordó muchas veces, y Olimpia acabó debajo de varios metros de barro. Durante más de mil años nadie supo dónde estaba.
 
 La encontraron en 1766 y la desenterraron cien años después. Y a un francés que leyó aquello, **Pierre de Coubertin**, se le ocurrió una idea: ¿y si se volvían a hacer?
 

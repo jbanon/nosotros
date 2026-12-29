@@ -59,3 +59,6 @@ canción de Seikilos se comparte con la misma licencia que su original (CC BY-SA
 `musica/fondo.m4a` (la música de fondo de la portada, apagada por defecto) es la pieza entera, con fundido de entrada de 1,5 s
 y de salida de 6 s, en bucle, a −28 LUFS. La versión así cambiada se comparte con la misma licencia que su original (CC BY-SA 4.0).
 
+## Repaso de datos de historia (2026-12-29)
+
+Corregido tras contrastar en Wikipedia en inglés, consultada el 2026-12-29: «Olympia, Greece»: el yacimiento quedó bajo sedimentos de hasta 8 metros (el capítulo decía «cuatro metros»).

@@ -71,3 +71,7 @@ en la página.
 Descartadas por Atlas: «El gustito» (registrada a nombre de autores del siglo XX), el «Siquisiri» de Tlacotalpan (fiestas de la
 Candelaria: fuera por el criterio de lo religioso), «Cielito lindo» (su autor murió en 1957), una «Paloma» hecha por ordenador y
 una grabación de organillero que no dice qué pieza suena.
+
+## Repaso de datos de historia (2026-12-29)
+
+Corregido tras contrastar en Wikipedia en inglés, consultada el 2026-12-29: «Maya peoples»: más de 11 millones de mayas en 2022 (el capítulo decía «más de seis millones», que es el número de hablantes según «Mayan languages»).

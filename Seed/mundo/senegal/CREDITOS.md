@@ -62,3 +62,7 @@ Senegal **no lleva música de fondo** en la portada (Arq): no hay ninguna pieza 
 grabación del baile de las mujeres de Bagaya (Commons, CC BY-SA 4.0): su ficha la sitúa en la fiesta del Kumpo, figura de la
 mitología diola, y queda fuera por el criterio de lo religioso. Si Javier quiere más música, queda por preguntar la licencia de la
 colección Margit Cronmueller Smith (Universidad de Maine en Augusta), con grabaciones de kora hechas en Dakar.
+
+## Repaso de datos de historia (2026-12-29)
+
+Corregido tras contrastar en Wikipedia en inglés, consultada el 2026-12-29: «Adansonia digitata»: el carbono 14 ha dado al menos un ejemplar de 1.275 años (el capítulo decía que alguno llegaba a dos mil).

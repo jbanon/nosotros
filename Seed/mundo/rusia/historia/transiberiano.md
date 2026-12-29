@@ -36,7 +36,7 @@ Se empezó por los dos extremos a la vez, y por varios trozos del medio, para ir
 
 —Con ninguna. **Pico, pala, hacha y carretilla.** Y caballos.
 
-Llegaron a trabajar a la vez cerca de **noventa mil** hombres: campesinos, soldados, presos. Abrieron la taiga a mano. En verano los comían los mosquitos y la vía se hundía en los pantanos. En invierno hacía cuarenta bajo cero, y el suelo, que en media Siberia está helado todo el año, había que romperlo con fuego.
+Llegaron a trabajar a la vez más de **sesenta mil** hombres: campesinos, soldados, presos. Abrieron la taiga a mano. En verano los comían los mosquitos y la vía se hundía en los pantanos. En invierno hacía cuarenta bajo cero, y el suelo, que en media Siberia está helado todo el año, había que romperlo con fuego.
 
 Avanzaron unos **seiscientos kilómetros cada año**. Nadie había tendido una vía tan deprisa.
 
