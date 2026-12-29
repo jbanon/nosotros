@@ -539,6 +539,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Extras =
         [
             new("tour", "vuelta", "vuelta · paseo", "Un paseo por la Antártida", "Abrígate. Y no corras, que resbala.", "/Mundo/Antartida/Tour"),
+            new("musica", "voces", "voces · discos", "Dos cosas de entonces", "La voz de Shackleton contando su viaje, en un cilindro de 1910, y una canción de gramófono de 1905.", "/Mundo/Antartida/Musica"),
         ],
     };
 

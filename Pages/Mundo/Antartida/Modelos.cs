@@ -42,3 +42,9 @@ public class MurdokusModel(MurdokusCasa casa, AdvientoService adv, ConfigService
 {
     public override MundoBriska.Pais Pais => MundoBriska.Antartida;
 }
+
+[SoloAbierto("antartida")]
+public class MusicaModel(IWebHostEnvironment env) : Mundo.MusicaModel(env)
+{
+    public override MundoBriska.Pais Pais => MundoBriska.Antartida;
+}

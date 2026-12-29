@@ -33,7 +33,29 @@ licencia de cada foto van en `tour.json` para enseñarlos junto a la lámina.
 Descargadas de Wikimedia Commons el 2026-12-29 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle.
 
+## Música (`Seed/mundo/antartida/musica/`)
+
+| Fichero | Qué es | Origen | Autor | Intérprete | Licencia |
+|---|---|---|---|---|---|
+| `shackleton.m4a` | «My South Polar Expedition», charla hablada en inglés | <https://commons.wikimedia.org/wiki/File:Ernest_Shackleton-MySouthPolarExpedition.ogg> | Ernest Shackleton (1874-1922) | Ernest Shackleton; cilindro Edison Amberol 4M-473, grabado el 30 de marzo de 1910 y publicado en julio de 1910 (copia del archivo del National Park Service de EE. UU., vía archive.org) | Dominio público |
+| `auld.m4a` | «Auld Lang Syne», canción tradicional escocesa | <https://commons.wikimedia.org/wiki/File:Auld_Lang_Syne_-_Nelly_Melba_(1905).ogg> | Tradicional; letra de Robert Burns (1759-1796) | Nellie Melba (1861-1931) y la Banda de los Coldstream Guards, dir. John MacKenzie-Rogan; matriz Gramophone 3615, grabada por Frederick Gaisberg en Londres el 9 de abril de 1905 | Dominio público |
+
+Descargadas de Wikimedia Commons por Atlas. Elegidas por Arq el 2026-12-29 entre seis candidatas; Javier puede cambiarlas.
+Fichas leídas enteras en Commons (Atlas y Fable, 2026-12-29). Van enteras, con el silencio de los extremos recortado y el
+volumen igualado a −19 LUFS. **En esta parada no hay música de fondo** (decisión de Arq).
+
+Sobre los derechos: la charla es de Shackleton, muerto en 1922, y la ficha la marca como dominio público por antigüedad
+(PD-old). «Auld Lang Syne» es tradicional con letra de Burns; la grabación es de 1905 y la ficha la marca PD-old-70-1923
+(Melba murió en 1931).
+
+Lo que se dice y lo que no: está documentado que la expedición de Scott (1910-1913) llevó gramófonos y varios cientos de
+discos cedidos por The Gramophone Company. **No sabemos si este disco de Melba sonó en la cabaña** (no hemos dado con la lista),
+y el texto lo dice así: es de esa casa y de esos años. El resumen de lo que cuenta Shackleton (a 97 millas geográficas del
+Polo; les faltaron unas cincuenta libras de comida; el Polo Sur magnético; la subida al Erebus; el último poni y la grieta)
+sale de las transcripciones y notas publicadas (Open Culture, Osher Map Library, National Film and Sound Archive de
+Australia), no de haberlo oído: aquí nadie puede escuchar el audio.
+
 ## Las palabras de los sellos
 
 En la Antártida no hay lengua del lugar, porque no hay gente de allí: los sellos van en español (hielo, patinar, calma,
-rastro, escucha, diario, vuelta).
+rastro, escucha, diario, vuelta, voces).

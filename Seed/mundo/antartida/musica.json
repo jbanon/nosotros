@@ -1,0 +1,28 @@
+[
+  {
+    "id": "shackleton",
+    "hanzi": "",
+    "titulo": "Mi expedición al Polo Sur",
+    "instrumento": "Voz de Ernest Shackleton · en inglés · cilindro de 1910",
+    "seg": 220,
+    "nota": "Esto no es música: es una voz. La de Ernest Shackleton, un explorador que entre 1907 y 1909 intentó llegar al Polo Sur con tres compañeros y cuatro ponis. No llegó. En 1910 lo contó delante de un fonógrafo, que grababa en un cilindro de cera, y este es ese cilindro. Habla en inglés y deprisa, porque en el cilindro cabía poco. Cuenta que se quedaron a noventa y siete millas del Polo, unos ciento ochenta kilómetros, y que lo único que les impidió llegar fue que les faltaba comida: poco más de veinte kilos. Que otro grupo de su expedición llegó por primera vez al Polo Sur magnético, que es adonde apuntan las brújulas, y otro subió a lo alto del Erebus, el volcán. Y cuenta un susto del viaje, con el último poni y una grieta en el hielo. Aunque no entiendas las palabras, escucha cómo suena: es un señor de hace más de cien años contando su viaje.",
+    "pulga": "Se dio la vuelta a noventa y siete millas, porque con la comida que quedaba no había para ir y volver. Volvieron los cuatro. Lo he apuntado y lo he subrayado. Briska ha escuchado muy atenta, con la cabeza torcida. Ha entendido una palabra: «food». Dice que el resto ya se lo imagina.",
+    "autor": "Ernest Shackleton (1874-1922)",
+    "interprete": "Ernest Shackleton, grabado el 30 de marzo de 1910 en un cilindro Edison Amberol",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Ernest_Shackleton-MySouthPolarExpedition.ogg"
+  },
+  {
+    "id": "auld",
+    "hanzi": "",
+    "titulo": "Auld Lang Syne",
+    "instrumento": "Canción escocesa · voz y banda · disco de 1905",
+    "seg": 192,
+    "nota": "La expedición del capitán Scott se llevó a la cabaña un gramófono y varios cientos de discos, que les dejó una casa de discos de Londres. En sus diarios cuentan lo que oían. No sabemos si este disco estuvo entre ellos: no hemos encontrado la lista. Pero es de esa misma casa y de esos mismos años, y suena igual que sonaban los suyos. La canción es escocesa y muy antigua. El título quiere decir algo así como «por los viejos tiempos», y se canta en las despedidas y en fin de año, cogidos de las manos. La canta Nellie Melba, la cantante más famosa de entonces, con una banda militar. Se grabó en Londres en 1905. Suena a disco muy viejo, con su ruido.",
+    "pulga": "He probado a imaginarlo: fuera, la noche, que aquí dura meses; dentro, veinticinco señores y una señora cantando desde una caja con bocina. Briska ha aullado un poco en la parte de arriba. Dice que era acompañar. El maestro Siete ha escuchado desde la puerta, sin entrar. Al acabar ha dicho: «Otra». Es lo más largo que le he oído pedir.",
+    "autor": "Canción tradicional escocesa, con letra de Robert Burns (1759-1796)",
+    "interprete": "Nellie Melba y la Banda de los Coldstream Guards, dirigida por John MacKenzie-Rogan (Londres, 1905)",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Auld_Lang_Syne_-_Nelly_Melba_(1905).ogg"
+  }
+]
