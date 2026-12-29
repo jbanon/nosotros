@@ -593,4 +593,18 @@ CASOS = {
         lambda ab, ac, bc: (ab[0] == 1) != (ac[0] == 1),
         lambda ab, ac, bc: ac[2] != 0,
     ],
+    "piedra-numero-doce": [
+        lambda ab, ac, bc: ac[0] != 2,
+        lambda ab, ac, bc: bc[1] != 2,
+        lambda ab, ac, bc: (ab[1] == 0) != (ac[1] == 2),
+        lambda ab, ac, bc: ab[0] != 1,
+        lambda ab, ac, bc: ac[2] != 1,
+    ],
+    "gorro-del-de-los-globos": [
+        lambda ab, ac, bc: ac[0] != 0,
+        lambda ab, ac, bc: bc[2] != 1,
+        lambda ab, ac, bc: (ab[2] == 1) != (ac[2] == 1),
+        lambda ab, ac, bc: (ab[1] == 2) != (ac[1] == 2),
+        lambda ab, ac, bc: ab[0] != 1,
+    ],
 }

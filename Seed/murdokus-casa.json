@@ -4643,6 +4643,138 @@
         2
       ],
       "explicacion": "Empieza por Briska. No tenía un abanico, así que de su pareja vale la otra cosa: estaba junto a los panderos. El niño no estaba en la ventana, y los panderos ya son de Briska: estaba en el bordillo. Para la ventana queda la señora del pandero. Si la señora no estaba en el bordillo, de su pareja vale el abanico. El niño no tenía una pelota y el abanico es de la señora: tenía dulce de guayaba. La pelota era de Briska. El niño se había comido el dulce en el bordillo y luego quiso probar el reco-reco sin lavarse las manos. No lo hizo por fastidiar: dice que quería ver si sonaba más dulce. Lo han lavado con agua, al reco-reco y al niño. Briska se ha ofrecido a limpiar las rayas con la lengua, y ha empezado antes de que nadie le contestara."
+    },
+    {
+      "id": "piedra-numero-doce",
+      "titulo": "La piedra número doce",
+      "dificultad": "fácil",
+      "coleccion": "antartida",
+      "protagonistas": [
+        "Briska",
+        "el maestro Siete"
+      ],
+      "caso": "La del hielo guarda en una caja las piedras que encuentra, cada una con su número pintado. Esta mañana ha abierto la caja y entre la once y la trece había un hueco. El maestro Siete estaba en el corro, de espaldas, que le tocaba borde. Dice que oyó «un toc» y nada más, y con el maestro eso es una declaración larga. Alrededor de la base había tres: Briska, un pingüino de Adelia que anda siempre por allí y el págalo, que es un pájaro pardo que no se pierde una. Cada uno estaba en un sitio y cada uno tenía una cosa. Quien tenía una piedra se llevó la número doce.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El pingüino de Adelia",
+            "El págalo"
+          ],
+          "cortos": [
+            "Briska",
+            "Adelia",
+            "Págalo"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto a la estufa",
+            "En el tejado",
+            "En la rampa"
+          ],
+          "cortos": [
+            "Estufa",
+            "Tejado",
+            "Rampa"
+          ]
+        },
+        {
+          "nombre": "¿Qué tenía?",
+          "items": [
+            "Una galleta",
+            "Un calcetín",
+            "Una piedra"
+          ],
+          "cortos": [
+            "Galleta",
+            "Calcetín",
+            "Piedra"
+          ]
+        }
+      ],
+      "pistas": [
+        "Briska no tenía una piedra. Las piedras no huelen a nada.",
+        "Quien estaba en el tejado no tenía una piedra. Allí arriba resbalan.",
+        "Del pingüino de Adelia, una cosa o la otra, pero no las dos: o estaba junto a la estufa, o tenía una piedra.",
+        "Briska no estaba en el tejado. Lo intentó en otro sitio y no quiere hablar de ello.",
+        "El págalo no tenía un calcetín. No sabría qué hacer con él."
+      ],
+      "remate": "Un «toc», un hueco entre la once y la trece. ¿Quién tenía una piedra?",
+      "solucion": [
+        1,
+        2,
+        2
+      ],
+      "explicacion": "Si el pingüino de Adelia hubiera estado junto a la estufa, no tendría la piedra; como Briska tampoco, la tendría el págalo, que no podría estar en el tejado (allí no había piedra) ni en la estufa: estaría en la rampa. Entonces a Briska le quedaría el tejado, y Briska no estaba en el tejado. No sale. Así que el pingüino de Adelia no estaba junto a la estufa y, por tanto, tenía la piedra. No estaba en el tejado, donde no había ninguna: estaba en la rampa. Briska, que no estaba en el tejado, estaba junto a la estufa, y el págalo en el tejado. El págalo no tenía un calcetín: tenía una galleta. El calcetín era de Briska. Los pingüinos de Adelia hacen el nido con piedras y se las quitan unos a otros en cuanto el vecino mira para otro lado. La número doce estaba en un nido, la más redonda de todas. La del hielo la ha cambiado por otra del mismo tamaño. El pingüino ha mirado la nueva, la ha aceptado y se ha quedado vigilando la caja."
+    },
+    {
+      "id": "gorro-del-de-los-globos",
+      "titulo": "El gorro del de los globos",
+      "dificultad": "difícil",
+      "coleccion": "antartida",
+      "protagonistas": [
+        "Briska",
+        "el maestro Siete"
+      ],
+      "caso": "El de los globos suelta un globo al cielo cada mañana a la misma hora, y sin gorro no sale: se le hielan las orejas y las ideas. Hoy el gorro no estaba en su gancho, y el globo ha salido con veinte minutos de retraso y una bufanda en la cabeza. El maestro Siete estaba en el corro, de espaldas. Dice que no oyó nada, que es lo que se oye cuando se llevan un gorro. Por la base andaban tres: Briska, el págalo, que ronda la puerta de la cocina, y la del hielo, que iba y venía con sus cajas. Cada uno estaba en un sitio y cada uno tenía una cosa. Quien tenía un gorro es quien se lo llevó.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El págalo",
+            "La del hielo"
+          ],
+          "cortos": [
+            "Briska",
+            "Págalo",
+            "Hielo"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto a la estufa",
+            "En la rampa",
+            "En la valla de los globos"
+          ],
+          "cortos": [
+            "Estufa",
+            "Rampa",
+            "Valla"
+          ]
+        },
+        {
+          "nombre": "¿Qué tenía?",
+          "items": [
+            "Un pescado",
+            "Un gorro",
+            "Una cuerda"
+          ],
+          "cortos": [
+            "Pescado",
+            "Gorro",
+            "Cuerda"
+          ]
+        }
+      ],
+      "pistas": [
+        "Briska no tenía un pescado. Se le habría notado en la cara.",
+        "Quien estaba en la valla de los globos no tenía un gorro.",
+        "De la del hielo, una cosa o la otra, pero no las dos: o estaba en la rampa, o tenía un gorro.",
+        "Del págalo, una cosa o la otra, pero no las dos: o estaba en la valla de los globos, o tenía una cuerda.",
+        "Briska no estaba en la rampa. La rampa resbala y ella ya lo sabe."
+      ],
+      "remate": "Un gancho vacío y un globo con retraso. ¿Quién tenía un gorro?",
+      "solucion": [
+        0,
+        0,
+        1
+      ],
+      "explicacion": "Supón que la del hielo tenía el gorro. Entonces no estaba en la rampa, ni en la valla (allí no había gorro): estaba junto a la estufa. Briska, que no estaba en la rampa, estaría en la valla, y el págalo en la rampa; como no estaba en la valla, tendría la cuerda, y a Briska le quedaría el pescado, que no tenía. No sale: la del hielo no tenía el gorro y, por tanto, estaba en la rampa. Si el págalo hubiera estado junto a la estufa, tendría la cuerda, y Briska, en la valla, se quedaría con el gorro o con el pescado: ni uno ni otro puede ser. Así que el págalo estaba en la valla, sin cuerda y sin gorro: tenía un pescado. Briska estaba junto a la estufa. La cuerda era de la del hielo, y el gorro, de Briska. Se había caído del gancho. Briska lo encontró en el suelo, blando y todavía tibio, lo arrimó a la estufa y se durmió encima. Lo ha devuelto aplastado y con pelos negros. El de los globos dice que así abriga más."
     }
   ]
 }
