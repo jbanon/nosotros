@@ -31,6 +31,31 @@ Descargadas de Wikimedia Commons el 2026-12-29 (la miniatura de 1280 px que sirv
 Descargadas de Wikimedia Commons el 2026-12-29 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle.
 
+## Música (`Seed/mundo/peru/musica/`)
+
+| Fichero | Qué es | Origen | Autor | Intérprete | Licencia |
+|---|---|---|---|---|---|
+| `ferrenafe.m4a` | «Ferreñafe», tondero | <https://commons.wikimedia.org/wiki/File:Ferre%C3%B1afe_-_Banda_del_Regimiento_de_Gendarmes_de_Lima_-_Lima_17_Setiembre_1913.ogg> | Autor no identificado en la ficha | Banda del Regimiento de Gendarmes de Lima, Lima, 17-9-1913 (disco Victor 65825-A) | Dominio público |
+| `carretero.m4a` | «El carretero», marinera | <https://commons.wikimedia.org/wiki/File:El_Carretero_-_Marinera_-_Orquesta_Victor_-_Camden-New_Jersey_4_Noviembre_1913.ogg> | Autor no identificado en la ficha | Orquesta Victor, Camden (Nueva Jersey), 4-11-1913 | Dominio público |
+| `fondo.m4a` | «Serranita» (en el catálogo Victor, «Serranito»), huaynito | <https://commons.wikimedia.org/wiki/File:Serranita_-_Huaynito_-_Escobedo_y_N%C3%BA%C3%B1ez_-_Lima_22_Septiembre_1913.ogg> | Autor no identificado en la ficha | Mariano Escobedo y Domingo Núñez, quenas; Emilio Sirvas, guitarra; Lima, 22-9-1913 (disco Victor 65826-A) | Dominio público |
+
+Descargadas de Wikimedia Commons por Atlas. Elegidas por Arq el 2026-12-29 entre seis candidatas, solo instrumentales (las
+cantadas no las ha oído nadie); Javier puede cambiarlas. Fichas leídas enteras en Commons (Atlas y Fable, 2026-12-29).
+
+Sobre los derechos, tal como lo decidió Arq: la **grabación** es de 1913 y Commons la marca como dominio público («free of known
+restrictions», Public Domain Mark). La **obra**: las fichas dicen «Unknown author» y no nombran a ningún compositor; son piezas
+publicadas en disco en 1913, anteriores a esa fecha, y se aceptan como dominio público razonable. Si alguna vez aparece un autor
+con derechos vigentes, se retira. La fuente de Commons es la cuenta de SoundCloud de un coleccionista (Darío Mejía), no un
+archivo público.
+
+Nadie las ha oído: ni Atlas ni Fable pueden. Cambios: silencio recortado al principio y al final, volumen igualado a −19 LUFS
+(loudnorm de ffmpeg en dos pasadas) y conversión a AAC (80 kbps). Van enteras, sin cortes. Solo se sirven dentro de la app, con
+sesión. `musica/fondo.m4a` (la música de fondo de la portada, apagada por defecto) es «Serranita» entera, con fundido de entrada
+de 1,5 s y de salida de 6 s, en bucle, a −28 LUFS.
+
+Descartadas por Atlas: «El cóndor pasa» (Daniel Alomía Robles murió en 1942; en España aún tiene derechos), tres grabaciones
+modernas de charango y zampoña que no dicen qué pieza suena, y un huayno de fuente dudosa.
+
 ## Las palabras de los sellos (quechua)
 
 Los sellos de la parada van en quechua con letras latinas. Cada palabra se ha comprobado en una fuente oficial: el «Glosario

@@ -491,6 +491,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Extras =
         [
             new("tour", "puriy", "puriy · caminar", "Un paseo por Perú", "Unas paradas están muy arriba y otras muy abajo. A las de arriba, despacio.", "/Mundo/Peru/Tour"),
+            new("musica", "taki", "taki · canción", "Los discos de la costa", "Dos discos de 1913: un tondero tocado por una banda y una marinera, que se baila con pañuelo.", "/Mundo/Peru/Musica"),
         ],
     };
 
