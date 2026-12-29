@@ -1,0 +1,22 @@
+{
+  "puzzles": [
+    {
+      "id": "pinguino", "titulo": "El de la franja negra", "lugar": "Pingüino africano", "w": 960, "h": 1234,
+      "dato": "El pingüino africano tiene motas negras en el pecho, y no hay dos pingüinos que las tengan igual: son como su firma. La mancha rosa de encima del ojo le sirve para no pasar calor. No vuela, pero bajo el agua mueve las alas como si volara, y así pesca sardinas y anchoas. En tierra anda balanceándose, con las alas un poco abiertas. Hace el nido en un agujero o debajo de un arbusto, para que el sol no dé en los huevos. Los dos, padre y madre, se turnan para cuidarlos.",
+      "pulga": "Este estaba de pie, mirándonos, con cara de saber algo. No se ha movido en todo el rato que hemos estado. Briska ha querido hacerle una foto de frente, como la que ves. Se ha puesto delante. Él no se ha movido. Ella sí. Ha probado otra vez, más cerca. Él tampoco. Ella sí. A la tercera, el pingüino ha dado un paso a un lado, uno solo, y justo ahí Briska se ha quedado quieta. Tenemos una foto perfecta de una roca. El pingüino ha vuelto a su sitio. Yo creo que se estaba riendo, pero por dentro, que es como se ríen.",
+      "autor": "P. Dee Boersma / U.S. Fish and Wildlife Service", "licencia": "Dominio público", "fuente": "https://commons.wikimedia.org/wiki/File:African_penguin_(Spheniscus_demersus)_FWS_14209.jpg"
+    },
+    {
+      "id": "suricata", "titulo": "La que enseña", "lugar": "Suricata con sus crías, Kalahari", "w": 1280, "h": 1280,
+      "dato": "Los suricatas viven en grupos de hasta treinta, en madrigueras con muchos túneles y muchas puertas. Comen escarabajos, lagartijas y escorpiones, y el veneno del escorpión no les hace daño. Aun así, a cazarlos se aprende. Los mayores dan clase a las crías: les quitan el aguijón al escorpión delante de ellas y les enseñan cómo se coge. Los científicos lo han estudiado, y es de los pocos animales de los que se sabe que enseñan así. Para calentarse, se ponen al sol; para dormir, se apiñan todos juntos.",
+      "pulga": "Aquí hay cuatro, y los cuatro miran hacia el mismo sitio. No sé qué había. Briska tampoco, pero se ha puesto a mirar hacia allí, por si acaso, cuatro segundos. Luego ha mirado a las crías, que estaban aprendiendo a estar de pie. Una se ha caído de culo. Briska ha dicho que a esa la entiende. Ha intentado ponerse de pie ella también, para la foto, y ha durado menos que la cría. En el carrete se ve un suricata nítido, tres crías nítidas y una cosa negra cayéndose hacia la izquierda.",
+      "autor": "Charles J. Sharp", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Meerkat_(Suricata_suricatta)_with_3_young.jpg"
+    },
+    {
+      "id": "springbok", "titulo": "La que salta porque sí", "lugar": "Springbok", "w": 1280, "h": 853,
+      "dato": "El springbok es el animal nacional de Sudáfrica y da nombre a su equipo de rugby. Es una gacela de color canela, con una raya oscura en el costado y la tripa blanca. Corre muchísimo: se le han medido 88 kilómetros por hora. Pero se lo conoce por otra cosa. De pronto, sin venir a cuento, se pone a dar botes con las cuatro patas tiesas y el lomo arqueado, hasta dos metros de alto, uno detrás de otro. Su nombre quiere decir eso mismo en afrikáans: «la cabra que salta».",
+      "pulga": "Esta estaba quieta, comiendo hierba, de lado, como para un retrato. El guarda ha dicho que era el momento. Briska ha apuntado. Yo tenía una pata en el botón. Y entonces la gacela ha dado un bote. Y otro. Y otro, con las patas tiesas, porque sí, sin que nadie la persiguiera. Briska ha bajado la cámara, muy indignada, y ha dicho que así no se puede, que hay animales que no saben estarse quietos. Lo ha dicho ella. Lo he apuntado con letra grande. Luego se ha ido detrás, dando botes también.",
+      "autor": "Iain Robson", "licencia": "CC0", "fuente": "https://commons.wikimedia.org/wiki/File:Antidorcas_marsupialis_672648522.jpg"
+    }
+  ]
+}

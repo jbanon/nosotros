@@ -3,6 +3,48 @@
 Los dibujos de la parada (el maestro Meerkat, el paisaje de la cabecera, el suricata del mapa y las seis Briskas) son propios.
 El juego «Safari de Briska» es de Sonnet.
 
+## Un paseo por Sudáfrica (`sudafrica/tour.json`, imágenes en `img/mundo/sudafrica/tour/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `mesa.webp` | Cabeza de León y la montaña de la Mesa desde Signal Hill, Ciudad del Cabo (2017) | <https://commons.wikimedia.org/wiki/File:CT_-_Lion's_Head_and_Table_Mountain_from_Signal_Hill,_Cape_Town,_South_Africa,_2017.jpg> | Josep M. Gracia | CC BY-SA 4.0 |
+| `cabo.webp` | Vista desde el cabo de Buena Esperanza (2018) | <https://commons.wikimedia.org/wiki/File:A_view_from_Cape_of_Good_Hope.jpg> | Satdeep Gill | CC BY-SA 4.0 |
+| `pinguinos.webp` | Pingüinos africanos en las rocas de Stony Point, Betty's Bay (2017) | <https://commons.wikimedia.org/wiki/File:BB_-_African_penguins_on_coastal_rocks_at_Stony_Point,_Betty's_Bay,_2017.jpg> | Josep M. Gracia | CC BY-SA 4.0 |
+| `bokaap.webp` | Casas de colores en Wale Street, Bo-Kaap, Ciudad del Cabo (2024). Atribución pedida por el autor: Dietmar Rabich / Wikimedia Commons / «Cape Town (ZA), Wale Street -- 2024 -- 3544» / CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Cape_Town_(ZA),_Wale_Street_--_2024_--_3544.jpg> | Dietmar Rabich / Wikimedia Commons | CC BY-SA 4.0 |
+| `blyde.webp` | Cañón del río Blyde y los Tres Rondavels, Mpumalanga (2017) | <https://commons.wikimedia.org/wiki/File:2017-07-31-panorama-route-three-rondavels.jpg> | Mmullie (WMF) | CC BY-SA 4.0 |
+| `flores.webp` | Namaqualand en primavera (2004) | <https://commons.wikimedia.org/wiki/File:Spring_in_Namaqualand.jpg> | Stephanjvv | CC BY-SA 3.0 |
+| `kalahari.webp` | Dunas rojas del Kalahari, Cabo del Norte (2007) | <https://commons.wikimedia.org/wiki/File:Kalahari_red_dunes_with_bush.jpeg> | Hansm | CC BY-SA 3.0 |
+| `kruger.webp` | Elefante en el parque nacional Kruger (2018) | <https://commons.wikimedia.org/wiki/File:An_elephant_in_Kruger_National_Park.jpg> | Dario Crespi | CC BY-SA 4.0 |
+| `cuna.webp` | Cráneo original de «Mrs. Ples» (STS 5, Australopithecus africanus), cueva de Sterkfontein; colección del Museo del Transvaal, Pretoria | <https://commons.wikimedia.org/wiki/File:Mrs_Ples_Face.jpg> | José Braga y Didier Descouens | CC BY-SA 4.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-29 (la miniatura de 1280 px que sirve Commons), pasadas a WebP, sin más cambios. El autor y la
+licencia de cada foto van en `tour.json` para enseñarlos junto a la lámina.
+
+## Puzzles (`img/mundo/sudafrica/puzzles/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `pinguino.webp` | Pingüino africano (2008); foto del Servicio de Pesca y Vida Silvestre de EE. UU. | <https://commons.wikimedia.org/wiki/File:African_penguin_(Spheniscus_demersus)_FWS_14209.jpg> | P. Dee Boersma / U.S. Fish and Wildlife Service | Dominio público |
+| `suricata.webp` | Suricata con tres crías, reserva Tswalu Kalahari (2014) | <https://commons.wikimedia.org/wiki/File:Meerkat_(Suricata_suricatta)_with_3_young.jpg> | Charles J. Sharp | CC BY-SA 4.0 |
+| `springbok.webp` | Springbok en Sudáfrica (2023); de iNaturalist | <https://commons.wikimedia.org/wiki/File:Antidorcas_marsupialis_672648522.jpg> | Iain Robson | CC0 |
+
+Descargadas de Wikimedia Commons el 2026-12-29 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
+sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle.
+
+## Fuentes de los datos del paseo y los puzzles
+
+Cada dato con fecha, número o nombre propio está contrastado en Wikipedia en inglés (consultada el 2026-12-29), artículos:
+«Table Mountain» (1.086 m; 2.285 especies de plantas; el «mantel»), «Protea cynaroides» (flor nacional), «Cape of Good Hope»
+(Bartolomé Díaz, 1488, cabo de las Tormentas; cabo de las Agujas a unos 150 km; las dos corrientes), «African penguin» (60-70 cm,
+el rebuzno, las colonias de Stony Point y Boulders en los años ochenta, las motas, la mancha rosa, el nido, es el pingüino más
+escaso), «Bo-Kaap» (el nombre; barrio residencial más antiguo que se conserva; arquitectura anterior a 1850), «Blyde River Canyon»
+(26 km; los Tres Rondavels), «Namaqualand» y «Namaqua National Park» (lluvias de mayo a agosto, flores de primavera, margaritas,
+más de 5.000 especies), «Kalahari Desert» (el nombre; fauna; el lago que se secó hace unos 10.000 años), «Kruger National Park»
+(1926; 19.623 km²), «African bush elephant» (altura, peso, 150 kg de comida, la trompa), «Mrs. Ples» (1947, Sterkfontein, entre
+2,1 y 2,6 millones de años), «Taung Child» (1924, unos tres años), «Australopithecus africanus» (estatura, andaba de pie),
+«Cradle of Humankind» (Patrimonio Mundial, 1999; a unos 50 km de Johannesburgo), «Meerkat» (grupos de hasta 30, el veneno
+del escorpión, la enseñanza a las crías, los centinelas) y «Springbok» (animal nacional, 88 km/h, saltos de hasta 2 m, el nombre).
+
 ## Palabras en las lenguas del país (sellos y diario)
 
 Sudáfrica tiene doce lenguas oficiales; cada sello va en una distinta (criterio de Arq, 2026-12-29). Comprobadas una a una
