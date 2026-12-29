@@ -4775,6 +4775,138 @@
         1
       ],
       "explicacion": "Supón que la del hielo tenía el gorro. Entonces no estaba en la rampa, ni en la valla (allí no había gorro): estaba junto a la estufa. Briska, que no estaba en la rampa, estaría en la valla, y el págalo en la rampa; como no estaba en la valla, tendría la cuerda, y a Briska le quedaría el pescado, que no tenía. No sale: la del hielo no tenía el gorro y, por tanto, estaba en la rampa. Si el págalo hubiera estado junto a la estufa, tendría la cuerda, y Briska, en la valla, se quedaría con el gorro o con el pescado: ni uno ni otro puede ser. Así que el págalo estaba en la valla, sin cuerda y sin gorro: tenía un pescado. Briska estaba junto a la estufa. La cuerda era de la del hielo, y el gorro, de Briska. Se había caído del gancho. Briska lo encontró en el suelo, blando y todavía tibio, lo arrimó a la estufa y se durmió encima. Lo ha devuelto aplastado y con pelos negros. El de los globos dice que así abriga más."
+    },
+    {
+      "id": "corcho-del-sombrero",
+      "titulo": "El corcho que faltaba",
+      "dificultad": "fácil",
+      "coleccion": "australia",
+      "protagonistas": [
+        "Briska",
+        "la maestra Ru"
+      ],
+      "caso": "El señor del sombrero lleva doce corchos colgando del ala, para las moscas. Los cuenta cada mañana. Hoy ha contado once, y por el hueco se le ha colado una mosca que no se va. La maestra Ru estaba lejos, a la sombra del árbol blanco, de espaldas, mirando la llanura. Dice que oyó una risa. Luego ha tardado tanto en decir lo siguiente que no lo ha dicho. La cría, desde la bolsa, asegura que lo vio todo, pero miraba hacia el mismo lado que su madre. En el campamento había tres: Briska, la cucaburra, que es el pájaro que se ríe, y un wombat que pasaba. Cada uno estaba en un sitio y cada uno tenía una cosa. Quien tenía un corcho es quien se lo llevó.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "La cucaburra",
+            "El wombat"
+          ],
+          "cortos": [
+            "Briska",
+            "Cucaburra",
+            "Wombat"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En la valla",
+            "En el abrevadero",
+            "Junto al molino"
+          ],
+          "cortos": [
+            "Valla",
+            "Abrevadero",
+            "Molino"
+          ]
+        },
+        {
+          "nombre": "¿Qué tenía?",
+          "items": [
+            "Un corcho",
+            "Una raíz",
+            "Un globo"
+          ],
+          "cortos": [
+            "Corcho",
+            "Raíz",
+            "Globo"
+          ]
+        }
+      ],
+      "pistas": [
+        "La cucaburra no tenía una raíz. Las raíces están debajo del suelo y ella no baja tanto.",
+        "De la cucaburra, una cosa o la otra, pero no las dos: o estaba en la valla, o tenía una raíz.",
+        "Quien estaba en la valla no tenía un globo.",
+        "Briska no estaba junto al molino. Hace ruido y no la deja dormir la siesta.",
+        "Quien estaba junto al molino no tenía un globo. Con las aspas tan cerca, no habría durado."
+      ],
+      "remate": "Once corchos, una mosca y una risa. ¿Quién tenía un corcho?",
+      "solucion": [
+        1,
+        0,
+        0
+      ],
+      "explicacion": "La cucaburra no tenía una raíz; como de ella vale una cosa o la otra, estaba en la valla. Briska no estaba junto al molino, y la valla ya es de la cucaburra: estaba en el abrevadero. Al wombat le queda el molino. El globo no estaba en la valla ni en el molino, así que estaba en el abrevadero: lo tenía Briska. La cucaburra no tenía raíz ni globo: tenía el corcho. La raíz era del wombat. La cucaburra lo vio balancearse en el ala del sombrero, lo tomó por algo de comer y se lo llevó a la valla de un tirón. Allí le dio tres golpes contra el poste, que es lo que hace con todo, vio que no era nada y se echó a reír. El señor lo ha recogido del suelo y lo ha vuelto a atar con doble nudo. La mosca sigue."
+    },
+    {
+      "id": "cazo-del-te",
+      "titulo": "El cazo del té",
+      "dificultad": "difícil",
+      "coleccion": "australia",
+      "protagonistas": [
+        "Briska",
+        "la maestra Ru"
+      ],
+      "caso": "Por la noche se hace té en el fuego, en un cazo de lata con el asa de alambre. Esta tarde, a la hora de poner el agua, el cazo no estaba en su piedra. La maestra Ru estaba lejos, a la sombra, de espaldas. Dice que no vio nada. Y un rato largo después: que oyó agua. La cría dice que ella sí sabe quién ha sido, y a continuación ha dicho tres nombres distintos. Por el campamento andaban tres: Briska, uno de los primos y la cucaburra. Cada uno estaba en un sitio y cada uno tenía una cosa. Quien tenía un cazo es quien se lo llevó.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El primo",
+            "La cucaburra"
+          ],
+          "cortos": [
+            "Briska",
+            "Primo",
+            "Cucaburra"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En lo alto del depósito",
+            "Junto al fuego",
+            "En el abrevadero"
+          ],
+          "cortos": [
+            "Depósito",
+            "Fuego",
+            "Abrevadero"
+          ]
+        },
+        {
+          "nombre": "¿Qué tenía?",
+          "items": [
+            "Una piedra",
+            "Un palo",
+            "Un cazo"
+          ],
+          "cortos": [
+            "Piedra",
+            "Palo",
+            "Cazo"
+          ]
+        }
+      ],
+      "pistas": [
+        "De la cucaburra, una cosa o la otra, pero no las dos: o estaba en el abrevadero, o tenía un palo.",
+        "Briska no estaba junto al fuego. Todavía no había nada que oler.",
+        "Briska no tenía un palo. Y mira que es raro.",
+        "Quien estaba junto al fuego no tenía un palo.",
+        "De Briska, una cosa o la otra, pero no las dos: o estaba en lo alto del depósito, o tenía una piedra."
+      ],
+      "remate": "Una piedra vacía y ruido de agua. ¿Quién tenía un cazo?",
+      "solucion": [
+        1,
+        1,
+        2
+      ],
+      "explicacion": "Supón que Briska estaba en lo alto del depósito. Entonces no tenía la piedra, y como tampoco tenía un palo, tendría el cazo. La cucaburra estaría en el abrevadero o junto al fuego. En el abrevadero no podría tener el palo: tendría la piedra, y el palo sería del primo, junto al fuego, donde no había palo. Y junto al fuego tendría que tener el palo ella, que tampoco puede ser. No sale. Así que Briska no estaba en el depósito: tenía la piedra y, como no estaba junto al fuego, estaba en el abrevadero. La cucaburra no estaba en el abrevadero, luego tenía el palo; y no podía estar junto al fuego, así que estaba en lo alto del depósito. Queda el primo, junto al fuego, con el cazo. Lo cogió para llenar globos: con el cazo se llenan tres de una vez. El agua que oyó la maestra era esa. El cazo ha vuelto a su piedra con un poco de abolladura. Los globos no han vuelto, y Briska todavía no sabe por qué."
     }
   ]
 }
