@@ -1,0 +1,22 @@
+{
+  "puzzles": [
+    {
+      "id": "emperador", "titulo": "El que reconoce una voz", "lugar": "Pingüino emperador con su pollo, mar de Ross", "w": 1280, "h": 1005,
+      "dato": "El pollo del emperador nace con un plumón gris y una careta blanca y negra. No sabe nadar ni pescar: tarda cinco meses en cambiar el plumón por plumas de verdad, y hasta entonces come lo que le traen sus padres en el buche. Para pedirlo, silba. En una colonia hay miles de pollos silbando a la vez y miles de adultos iguales volviendo del mar. Y aun así cada padre encuentra al suyo, y cada pollo, a su padre: se reconocen por la voz. Cada emperador tiene la suya, distinta de todas las demás, y la usan como un nombre.",
+      "pulga": "He hecho la prueba de las voces con Briska. Me he escondido y he dicho su nombre bajito. Ha venido derecha. Luego lo ha dicho una científica, más fuerte. No se ha movido. He apuntado: «también funciona en perros, si la pulga es la suya». El pollo de la foto estaba pidiendo comida. Briska se ha puesto a su lado y ha pedido también, por si colaba.",
+      "autor": "Brocken Inaglory", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Emperor(Aptenodytes_forsteri)_chick_with_parent_edit.jpg"
+    },
+    {
+      "id": "foca", "titulo": "Veinte días de leche", "lugar": "Cría de foca de Weddell cerca de la base McMurdo", "w": 1280, "h": 960,
+      "dato": "Las focas de Weddell nacen en primavera, encima del hielo, con un pelo gris muy suave. La leche de su madre es de las más espesas que hay: casi la mitad es grasa, como una nata. Con eso, la cría engorda dos kilos cada día. A las dos semanas, la madre la lleva al agujero y la empuja al agua para que aprenda a nadar, porque el sitio seguro está abajo, no arriba. A las seis o siete semanas ya pesca sola. Mientras tanto se pasa el día así: tumbada, redonda, durmiendo al sol con la nariz llena de escarcha.",
+      "pulga": "Hay que mirarlas de lejos y sin hacer ruido, que la madre anda cerca. Lo hemos hecho bien cinco minutos. La cría ha abierto un ojo, ha mirado a Briska y lo ha vuelto a cerrar. Briska dice que ha sido un saludo. Luego ha preguntado si esa leche se puede probar. Le he dicho que no. Se ha tumbado en la nieve igual que la foca, redonda. Ha aguantado hasta que se le ha enfriado la barriga.",
+      "autor": "Ryan Nichol, UCL Mathematical & Physical Sciences", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Baby_seal_near_McMurdo_station_(16723557981).jpg"
+    },
+    {
+      "id": "iceberg", "titulo": "El hielo que se dio la vuelta", "lugar": "Trozo de iceberg junto a la península Antártica", "w": 1280, "h": 853,
+      "dato": "Este trozo de hielo fue parte de un iceberg grande. Los icebergs se van derritiendo por debajo, donde los toca el mar; un día pesan más por arriba que por abajo, y se dan la vuelta entera, como un corcho. Lo que estaba hundido queda al aire: liso, redondeado por el agua y de un azul que parece de mentira. A los pedazos pequeños como este los marineros los llaman «gruñones», porque al derretirse sueltan las burbujas de aire que llevaban dentro y hacen ruido. Ese aire se quedó encerrado cuando cayó la nieve. Puede tener miles de años.",
+      "pulga": "He acercado la oreja a un pedacito que flotaba junto a la barca. Chisporrotea, como un refresco. He apuntado: «hoy he oído aire de hace mil años. No decía nada». Briska ha querido olerlo. Ha estirado el cuello por la borda antes de que la barca parase, y el hielo se ha dado otra media vuelta él solo. Briska dice que la ha saludado. Yo creo que se ha asustado él.",
+      "autor": "Virtual-Pano", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:114_once_an_iceberg_now_a_Growler_and_a_scupture_V-P.jpg"
+    }
+  ]
+}

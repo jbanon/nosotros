@@ -1,0 +1,58 @@
+{
+  "laminas": [
+    {
+      "id": "pinguinos", "titulo": "Los señores de frac", "lugar": "Colonia de pingüinos emperador, isla Snow Hill", "w": 1280, "h": 853,
+      "texto": "El pingüino emperador es el más grande de todos los pingüinos: de pie mide más de un metro, casi como un niño de seis años, y llega a pesar cuarenta kilos. No vuela, pero bajo el agua sí: se zambulle a más de quinientos metros de hondo y aguanta veinte minutos sin respirar. Es el único animal que cría en la Antártida en pleno invierno, cuando no hay luz y el termómetro baja de cuarenta bajo cero. No hacen nido. Las colonias están sobre el mar helado, a muchos kilómetros del agua abierta, y hay que ir y volver andando. Los grises y peludos son los pollos de este año.",
+      "pulga": "He contado los grises: me he perdido en el ochenta. Los pollos se juntan entre ellos, en una guardería, mientras los padres van al mar. Briska ha visto la guardería, ha visto que estaban todos apretados y ha hecho la cuenta de siempre. Se ha metido en medio. Es la única de la guardería que mide el triple y lleva abrigo rojo. Los pollos no han dicho nada. Se le han arrimado.",
+      "autor": "Denis Luyten", "licencia": "Dominio público", "fuente": "https://commons.wikimedia.org/wiki/File:2007_Snow-Hill-Island_Luyten-De-Hauwere-Emperor-Penguin-07.jpg"
+    },
+    {
+      "id": "iceberg", "titulo": "La isla que no es isla", "lugar": "Iceberg tabular en el mar de Weddell", "w": 1280, "h": 650,
+      "texto": "Parece una isla con las paredes cortadas a cuchillo, pero es hielo, y flota. A estos los llaman icebergs tabulares, porque son planos como una mesa. No son agua de mar helada: son nieve. Nieve que cayó hace miles de años, se fue aplastando hasta hacerse hielo, bajó muy despacio hasta la costa y allí, un día, se partió. Por eso su agua es dulce. El de la foto mide unos ochenta kilómetros cuadrados, como una ciudad mediana. Y lo que se ve es lo de menos: por cada metro que asoma hay otros seis o siete debajo del agua.",
+      "pulga": "Desde el barco no se oye nada, y de pronto cruje, como una puerta enorme. Es el hielo, que se acomoda. Briska ha preguntado si se podía bajar a correr por encima, que es llano. Le he dicho lo que mide. Ha dicho que mejor: más sitio. Le he recordado que en el hielo no sabe frenar y que este se acaba en una pared de treinta metros. Lo ha pensado. Ha dicho que entonces correría en redondo.",
+      "autor": "Hannes Grobe", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Tabular-iceberg_weddellsea_hg.jpg"
+    },
+    {
+      "id": "glaciar", "titulo": "La pared azul", "lugar": "Frente de un glaciar en el canal Lemaire", "w": 1280, "h": 850,
+      "texto": "Esto es el final de un glaciar: un río de hielo que baja de las montañas tan despacio que no se le ve moverse, y que al llegar al mar se rompe en bloques. La Antártida es casi toda así. Debajo de la nieve hay hielo, y debajo, más hielo: de media tiene dos kilómetros de grueso, y en algunos sitios, más de cuatro. Aquí está guardada la mayor parte del agua dulce del mundo. El azul no es pintura ni reflejo: el hielo muy viejo y muy apretado ya no tiene burbujas de aire, y entonces deja pasar solo la luz azul. Los científicos miden estos frentes cada año, porque algunos se están retirando.",
+      "pulga": "De la pared se ha caído un trozo como un autobús. Primero se ha visto caer. El ruido ha llegado después, y luego una ola. Briska ha ladrado cuando ya había pasado todo. Dice que estaba avisando de la siguiente. He apuntado el orden: primero se ve, luego se oye, luego se mueve el barco, luego ladra el perro.",
+      "autor": "W. Bulach", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:00_0244_Lemaire_Channel_-_West_Antarctica.jpg"
+    },
+    {
+      "id": "polo", "titulo": "El sitio donde todo es norte", "lugar": "Estación Amundsen-Scott, Polo Sur", "w": 1280, "h": 853,
+      "texto": "Aquí está el Polo Sur, el punto de abajo del todo: desde él, vayas hacia donde vayas, vas al norte. La base lleva el nombre de los dos primeros que llegaron, en 1911 y 1912: el noruego Amundsen y el inglés Scott. Está sobre casi tres kilómetros de hielo. En el Polo, el sol sale una sola vez al año y se pone una sola vez: hay seis meses de día y seis de noche. En invierno se quedan unas cuarenta personas, a sesenta bajo cero, y durante ocho meses no puede aterrizar ningún avión. Esa luz verde es una aurora: son trocitos del Sol que chocan contra el aire.",
+      "pulga": "El hielo de aquí se mueve unos diez metros al año, con la base encima. Por eso cada uno de enero clavan otra vez el palo que marca el Polo, un poco más allá. He apuntado: «el Polo no se mueve; lo que se mueve es todo lo demás». Briska ha entrado en la base la primera, antes de que acabaran de abrir, y ha encontrado la estufa sin preguntar. Dice que tiene un don.",
+      "autor": "Chris Danals, National Science Foundation", "licencia": "Dominio público", "fuente": "https://commons.wikimedia.org/wiki/File:Amundsen-Scott_marsstation_ray_h_edit.jpg"
+    },
+    {
+      "id": "erebus", "titulo": "El volcán con hielo", "lugar": "Monte Erebus, isla de Ross", "w": 1280, "h": 720,
+      "texto": "En el sitio más frío del mundo hay un volcán encendido. Se llama Erebus, mide casi tres mil ochocientos metros y es el volcán activo que está más al sur de toda la Tierra. Arriba, dentro del cráter, tiene un lago de lava que lleva décadas sin apagarse: en todo el planeta hay muy pocos. Y por las laderas, donde el vapor caliente sale por las grietas y se hiela al tocar el aire, se forman chimeneas de hielo, huecas, altas como una casa. El nombre se lo puso en 1841 un capitán que pasó por aquí, y era el de su barco.",
+      "pulga": "Fuego dentro y hielo fuera. Lo he apuntado y lo he mirado un rato. Briska ha preguntado si arriba, junto a la lava, se está calentito. Supongo que sí. Ha preguntado cuánto se tarda. Varios días, con cuerdas. Ha dicho que entonces ya iremos. Luego ha encontrado una grieta por la que salía un poco de vapor templado y se ha sentado encima. Hay una científica esperando para medir esa grieta. Lleva un rato.",
+      "autor": "NASA / Jim Yungel", "licencia": "Dominio público", "fuente": "https://commons.wikimedia.org/wiki/File:Antarctic_Volcano_Mount_Erebus.jpg"
+    },
+    {
+      "id": "valles", "titulo": "Donde no hay nieve", "lugar": "Lago Fryxell, Valles Secos de McMurdo", "w": 1280, "h": 889,
+      "texto": "En un continente tapado de hielo hay unos valles donde no hay ni nieve: solo piedra, arena y viento. Se llaman Valles Secos, y son de los sitios más secos del mundo. Las montañas no dejan pasar el hielo, y el viento baja tan fuerte y tan seco que se lleva la poca nieve que cae. Se parecen tanto a Marte que aquí se han probado máquinas antes de mandarlas allí. En el fondo hay lagos como este, con una tapa de hielo azul de varios metros. Debajo, el agua está líquida y es muy salada. Y en esa agua, a oscuras, viven seres tan pequeños que no se ven: es casi toda la vida que hay.",
+      "pulga": "He querido ver a los de debajo del hielo. No se ven sin microscopio. Me ha gustado saber que hay alguien más pequeño que yo aguantando aquí. El hielo del lago es liso como un cristal. Briska ha dicho que esta vez iba a ir despacio. Ha ido despacio cuatro pasos. Luego ha visto su reflejo, ha querido alcanzarlo y ha cruzado medio lago sentada, girando. El reflejo ha llegado a la vez.",
+      "autor": "Joe Mastroianni, National Science Foundation", "licencia": "Dominio público", "fuente": "https://commons.wikimedia.org/wiki/File:Fryxellsee_Opt.jpg"
+    },
+    {
+      "id": "adelias", "titulo": "Las ladronas de piedras", "lugar": "Pingüinos de Adelia, islas Shetland del Sur", "w": 1280, "h": 720,
+      "texto": "Estos son pingüinos de Adelia. Son pequeños, de poco más de medio metro, tienen un cerco blanco alrededor del ojo y van a todas partes con mucha prisa. Hacen el nido con piedrecitas, para que el huevo no toque el suelo helado. Y como aquí las piedrecitas sueltas escasean, pasa una cosa: en cuanto un vecino se da la vuelta, le quitan una. El vecino hace lo mismo. Hay piedras que en una temporada cambian de nido muchas veces. El nombre se lo puso un explorador francés en 1840, por su mujer, que se llamaba Adèle y no vino nunca.",
+      "pulga": "He seguido una piedra. Era gris, con una raya. Ha pasado por cuatro nidos en una hora y ha acabado en el primero. Lo tengo apuntado con flechas. Briska ha querido ayudar: ha cogido una piedra con la boca y la ha llevado a un nido, la primera, antes que nadie. Era el nido de donde acababan de quitarla. Tres pingüinos la han mirado muy mal. No sé a quién ha ofendido, pero ha sido a todos.",
+      "autor": "ravas51", "licencia": "CC BY-SA 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Adelie_penguins_in_the_South_Shetland_Islands.jpg"
+    },
+    {
+      "id": "foca", "titulo": "La que canta debajo del hielo", "lugar": "Foca de Weddell, isla Pléneau", "w": 1280, "h": 899,
+      "texto": "La foca de Weddell es el mamífero que vive más al sur del mundo. Pasa el invierno debajo del hielo del mar, donde el agua está menos fría que el aire. Para respirar necesita agujeros, y los mantiene abiertos ella misma, raspando el hielo con los dientes. Baja a seiscientos metros a pescar y puede estar más de tres cuartos de hora sin salir. Fuera del agua parece un saco con cara de sueño. Dentro, canta: hace unos silbidos y unos trinos larguísimos que bajan de tono, y que suenan a nave espacial de película. Se la oye a través del hielo, con los pies.",
+      "pulga": "Lo de oírla con los pies es verdad. Me he bajado al hielo y he notado un cosquilleo: era ella, debajo. He apuntado: «primera canción que oigo con las patas». Briska ha encontrado el agujero de respirar, que echa un vaho tibio, y ha metido el hocico la primera. En ese momento ha salido la foca. Se han mirado a un palmo. La foca ha resoplado. Briska dice que le ha echado el aliento adrede, y que olía a pescado.",
+      "autor": "Serge Ouachée (Butterfly austral)", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Leptonychotes_weddellii.jpg"
+    },
+    {
+      "id": "cabana", "titulo": "La mesa que sigue puesta", "lugar": "Cabaña de la expedición de Scott, cabo Evans", "w": 1280, "h": 720,
+      "texto": "Esta cabaña de madera la levantó en 1911 la expedición del capitán Scott, y aquel invierno vivieron en ella veinticinco hombres. Aquí comían, arreglaban los trineos, escribían sus diarios y celebraban los cumpleaños. Después la usaron otros exploradores, y en 1917 se fueron los últimos y cerraron la puerta. El frío lo ha guardado todo: más de cien años después siguen en su sitio la mesa, las botas, las latas de comida con sus etiquetas, las galletas, los periódicos y los frascos del laboratorio. No se ha estropeado casi nada, porque aquí no hay humedad ni bichos. Hoy se cuida como un museo, y solo dejan entrar a unas pocas personas a la vez.",
+      "pulga": "He leído las etiquetas de las latas, que para eso soy archivera: mostaza, sopa de guisantes, cacao, col. Hay una que pone «lengua» y no he querido saber más. Briska ha entrado la primera y ha ido derecha a la cocina de hierro. Se ha tumbado delante. Le he dicho que lleva apagada más de cien años. Ha dicho que por si acaso. No se puede tocar nada. Ella dice que no ha tocado: que se ha apoyado.",
+      "autor": "owamux", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Communal_Table_in_Scott's_Hut_at_Cape_Evans,_Antarctica.jpg"
+    }
+  ]
+}
