@@ -6,6 +6,14 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 
+// Las paradas cerradas son sorpresa: en desarrollo no arranca si a un juego le falta su país (dotnet run -- --sorpresas solo lo comprueba)
+if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development" || args.Contains("--sorpresas"))
+{
+    var fallos = Sorpresas.Fallos();
+    if (args.Contains("--sorpresas")) { Console.WriteLine(fallos.Count == 0 ? Sorpresas.Lista() : string.Join('\n', fallos)); return fallos.Count == 0 ? 0 : 1; }
+    if (fallos.Count > 0) throw new InvalidOperationException("Sorpresas de «Briska por el mundo»:\n" + string.Join('\n', fallos));
+}
+
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: false);
 
@@ -180,3 +188,4 @@ app.Use(async (ctx, next) =>
 app.MapRazorPages();
 
 app.Run();
+return 0;

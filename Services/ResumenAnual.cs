@@ -160,7 +160,7 @@ public class ResumenAnual(AppDb db, ConfigService cfg, Marcas marcas, Briskas br
             var mr = await marrones.De(u.Id); d.Marrones = mr.Hechos.Count; d.Cartas = mr.Cartas.Count;
             d.CapitulosBorron = (await borron.De(u.Id)).Caps.Count;
             d.Tiradas = da.T; d.Seises = da.S;
-            d.Briskas = (await briskas.Desbloqueadas(u.Id)).Distinct().ToList();
+            d.Briskas = (await briskas.Desbloqueadas(u.Id)).Distinct().Where(b => !MundoBriska.Cerrado("briska:" + b)).ToList();   // las de una parada cerrada son sorpresa
             d.Puzzles = new[] { "puzzle16", "puzzle36", "puzzle64" }.Sum(k => f.J.GetValueOrDefault(k)?.E ?? 0);
             d.PiezasCasa = casa.Puestas.Values.Count(x => x == u.Id);
             d.PantallasBola = (await bola.Progreso(u.Id)).Keys.Count(mundos.Contains);

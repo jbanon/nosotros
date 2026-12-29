@@ -14,7 +14,7 @@ namespace Love.Services;
 /// Dado: cada juego da como mucho una tirada al día al cumplir su reto, y como mucho entra una Briska nueva al día
 /// (Config["dados:{id}"]): con ~10 juegos, coleccionarlas todas lleva unas semanas.
 /// </summary>
-public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
+public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle, MurdokusCasa casos)
 {
     /// <param name="Formato">nivel · seg (menos es mejor) · aciertos · victorias (partidas ganadas) · pts (más puntos) · puntos (suma de todas las semanas)</param>
     /// <param name="Reto">Qué hay que hacer para ganar la tirada del día (null: no da dado).</param>
@@ -48,30 +48,30 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         new("bumpy3", "Briskabola: mundo 3", "⏱️", "seg", null, "/Juegos/Briskabola"),
         new("cacas", "Cacas al cubo", "💩", "pts", $"hacer {Pages.Juegos.CacasModel.Reto} puntos", "/Juegos/Cacas"),
         new("croquetas", "Croquetas al vapor (China)", "🥟", "pts", "pasar una pantalla sin un croquetazo", "/Mundo/Croquetas"),
-        new(CruzaJapon.Juego, "Cruza, Briska (Japón)", "🎏", "pts", "cruzar 40 filas de una sentada", "/Mundo/Japon/Cruza"),   // no se enseña hasta que abre Japón (Récords)
+        new(CruzaJapon.Juego, "Cruza, Briska (Japón)", "🎏", "pts", "cruzar 40 filas de una sentada", "/Mundo/Japon/Cruza"),
         new(Solitario.Juego1, "Solitario del café", "🃏", "seg", "ganar una partida", "/Juegos/Solitario"),
         new(Solitario.Juego3, "Solitario robando 3", "🥐", "seg", null, "/Juegos/Solitario"),
-        new(SerpienteIndia.Juego, "Serpiente golosa (India)", "🐍", "pts", "pasar 5 pantallas de una sentada", "/Mundo/India/Serpiente"),   // ídem, hasta que abre India
-        new(CangurosAustralia.Juego, "La batalla de los canguros", "🦘", "pts", "ganar 3 batallas de globos de agua", "/Juegos/Canguros"),   // no se enseña hasta su parada (DePaisCerrado)
-        new(PinballCarretera.Juego, "El pinball de la carretera", "🛣️", "pts", "hacer 10.000 puntos en el pinball", "/Juegos/Pinball"),   // no se enseña hasta su parada (DePaisCerrado)
-        new(CafeEtiopia.Juego, "La ceremonia del café", "☕", "pts", "superar 4 días del café", "/Juegos/Cafe"),   // no se enseña hasta su parada (DePaisCerrado)
-        new(SambaBrasil.Juego, "Ritmo de samba", "🥁", "pts", "aprobar 2 temas de la samba", "/Juegos/Samba"),   // no se enseña hasta su parada (DePaisCerrado)
-        new(RallyItalia.Juego, "Rally a lo loco", "🏎️", "pts", "ganar una carrera o acabar 3", "/Juegos/Rally"),   // no se enseña hasta su parada (DePaisCerrado)
-        new(CachorrosLondres.Juego, "Los cachorros de Briska", "🐶", "pts", "superar 5 niveles de los cachorros", "/Juegos/Cachorros"),   // no se enseña hasta su parada (DePaisCerrado)
-        new(CarreraKenia.Juego, "La carrera de Briska", "🐕", "pts", "correr 600 metros por la sabana", "/Juegos/Carrera"),   // no se enseña hasta su parada (DePaisCerrado)
-        new(SafariSudafrica.Juego, "Safari de Briska", "📷", "pts", "sacar un álbum de 550 puntos en el safari", "/Juegos/Safari"),   // no se enseña hasta su parada (DePaisCerrado)
-        new(LemurMadagascar.Juego, "El salto del lémur", "🐒", "pts", "subir 500 metros por el baobab", "/Juegos/Lemur"),   // no se enseña hasta su parada (DePaisCerrado)
-        new(HieloAntartida.Juego, "Briska sobre hielo", "🐧", "pts", "resolver 8 pistas de hielo", "/Juegos/Hielo"),   // no se enseña hasta su parada (DePaisCerrado)
-        new(LlamaPeru.Juego, "La llama de Briska", "🦙", "pts", "resolver 6 niveles con la llama", "/Juegos/Llama"),   // no se enseña hasta su parada (DePaisCerrado)
-        new(PinatasMexico.Juego, "Las piñatas de Briska", "🪅", "pts", "limpiar 4 tandas de piñatas", "/Juegos/Pinatas"),   // no se enseña hasta su parada (DePaisCerrado)
-        new(AwaleSenegal.Juego, "El awalé de Briska", "🌰", "pts", "ganar al awalé a Briska espabilada", "/Juegos/Awale"),   // no se enseña hasta su parada (DePaisCerrado)
-        new(AzulejosMarruecos.Juego, "Los azulejos de Briska", "🧩", "pts", "recoger las tres mesas de azulejos", "/Juegos/Azulejos"),   // no se enseña hasta su parada (DePaisCerrado)
-        new(OlimpiadasGrecia.Juego, "Las Olimpiadas de Briska", "🏅", "pts", "sumar 2.000 puntos en las tres pruebas", "/Juegos/Olimpiadas"),   // no se enseña hasta su parada (DePaisCerrado)
-        new(TrineoLaponia.Juego, "El trineo de Briska", "🛷", "pts", "bajar 1.000 metros sin que te alcance la bola", "/Juegos/Trineo"),   // no se enseña hasta su parada (DePaisCerrado)
-        new(DrakkarNoruega.Juego, "El drakkar de Briska", "🛶", "pts", "llegar al cuarto mar en una travesía", "/Juegos/Drakkar"),   // no se enseña hasta su parada (DePaisCerrado)
-        new(LeneraRusia.Juego, "La leñera de Briska", "🪵", "pts", "quemar 25 filas en una partida", "/Juegos/Lenera"),   // no se enseña hasta su parada (DePaisCerrado)
-        new(AlfombraArabia.Juego, "Alfombra voladora", "🧞", "pts", "volar 500 metros de un tirón", "/Juegos/Alfombra"),   // no se enseña hasta su parada (DePaisCerrado)
-        new(PiramideEgipto.Juego1, "Pirámide: antecámara", "🏺", "seg", "salir de una cámara sin tropiezos", "/Juegos/Piramide"),   // no se enseñan hasta su parada (DePaisCerrado)
+        new(SerpienteIndia.Juego, "Serpiente golosa (India)", "🐍", "pts", "pasar 5 pantallas de una sentada", "/Mundo/India/Serpiente"),
+        new(CangurosAustralia.Juego, "La batalla de los canguros", "🦘", "pts", "ganar 3 batallas de globos de agua", "/Juegos/Canguros"),
+        new(PinballCarretera.Juego, "El pinball de la carretera", "🛣️", "pts", "hacer 10.000 puntos en el pinball", "/Juegos/Pinball"),
+        new(CafeEtiopia.Juego, "La ceremonia del café", "☕", "pts", "superar 4 días del café", "/Juegos/Cafe"),
+        new(SambaBrasil.Juego, "Ritmo de samba", "🥁", "pts", "aprobar 2 temas de la samba", "/Juegos/Samba"),
+        new(RallyItalia.Juego, "Rally a lo loco", "🏎️", "pts", "ganar una carrera o acabar 3", "/Juegos/Rally"),
+        new(CachorrosLondres.Juego, "Los cachorros de Briska", "🐶", "pts", "superar 5 niveles de los cachorros", "/Juegos/Cachorros"),
+        new(CarreraKenia.Juego, "La carrera de Briska", "🐕", "pts", "correr 600 metros por la sabana", "/Juegos/Carrera"),
+        new(SafariSudafrica.Juego, "Safari de Briska", "📷", "pts", "sacar un álbum de 550 puntos en el safari", "/Juegos/Safari"),
+        new(LemurMadagascar.Juego, "El salto del lémur", "🐒", "pts", "subir 500 metros por el baobab", "/Juegos/Lemur"),
+        new(HieloAntartida.Juego, "Briska sobre hielo", "🐧", "pts", "resolver 8 pistas de hielo", "/Juegos/Hielo"),
+        new(LlamaPeru.Juego, "La llama de Briska", "🦙", "pts", "resolver 6 niveles con la llama", "/Juegos/Llama"),
+        new(PinatasMexico.Juego, "Las piñatas de Briska", "🪅", "pts", "limpiar 4 tandas de piñatas", "/Juegos/Pinatas"),
+        new(AwaleSenegal.Juego, "El awalé de Briska", "🌰", "pts", "ganar al awalé a Briska espabilada", "/Juegos/Awale"),
+        new(AzulejosMarruecos.Juego, "Los azulejos de Briska", "🧩", "pts", "recoger las tres mesas de azulejos", "/Juegos/Azulejos"),
+        new(OlimpiadasGrecia.Juego, "Las Olimpiadas de Briska", "🏅", "pts", "sumar 2.000 puntos en las tres pruebas", "/Juegos/Olimpiadas"),
+        new(TrineoLaponia.Juego, "El trineo de Briska", "🛷", "pts", "bajar 1.000 metros sin que te alcance la bola", "/Juegos/Trineo"),
+        new(DrakkarNoruega.Juego, "El drakkar de Briska", "🛶", "pts", "llegar al cuarto mar en una travesía", "/Juegos/Drakkar"),
+        new(LeneraRusia.Juego, "La leñera de Briska", "🪵", "pts", "quemar 25 filas en una partida", "/Juegos/Lenera"),
+        new(AlfombraArabia.Juego, "Alfombra voladora", "🧞", "pts", "volar 500 metros de un tirón", "/Juegos/Alfombra"),
+        new(PiramideEgipto.Juego1, "Pirámide: antecámara", "🏺", "seg", "salir de una cámara sin tropiezos", "/Juegos/Piramide"),
         new(PiramideEgipto.Juego2, "Pirámide: gran galería", "🏺", "seg", null, "/Juegos/Piramide"),
         new(PiramideEgipto.Juego3, "Pirámide: cámara del tesoro", "🏺", "seg", null, "/Juegos/Piramide"),
         new("ruta", "La Ruta de Briska", "🐾", "victorias", "ganar una partida", "/Juegos/Ruta"),
@@ -187,9 +187,8 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         Dia(f); await Escribir($"marcas:{u}", f);
     }
 
-    /// <summary>¿Es de un país de «Briska por el mundo» que aún no ha abierto? (su juego o una de sus Briskas)</summary>
-    public static bool DePaisCerrado(string juego) => (juego == CangurosAustralia.Juego && !CangurosAustralia.YaAbierto) || (juego == PinballCarretera.Juego && !PinballCarretera.YaAbierto) || (juego == CafeEtiopia.Juego && !CafeEtiopia.YaAbierto) || (juego == SambaBrasil.Juego && !SambaBrasil.YaAbierto) || (juego == CachorrosLondres.Juego && !CachorrosLondres.YaAbierto) || (juego == CarreraKenia.Juego && !CarreraKenia.YaAbierto) || (juego == SafariSudafrica.Juego && !SafariSudafrica.YaAbierto) || (juego == LemurMadagascar.Juego && !LemurMadagascar.YaAbierto) || (juego == HieloAntartida.Juego && !HieloAntartida.YaAbierto) || (juego == LlamaPeru.Juego && !LlamaPeru.YaAbierto) || (juego == PinatasMexico.Juego && !PinatasMexico.YaAbierto) || (juego == AwaleSenegal.Juego && !AwaleSenegal.YaAbierto) || (juego == AzulejosMarruecos.Juego && !AzulejosMarruecos.YaAbierto) || (juego == OlimpiadasGrecia.Juego && !OlimpiadasGrecia.YaAbierto) || (juego == TrineoLaponia.Juego && !TrineoLaponia.YaAbierto) || (juego == DrakkarNoruega.Juego && !DrakkarNoruega.YaAbierto) || (juego == LeneraRusia.Juego && !LeneraRusia.YaAbierto) || (juego == AlfombraArabia.Juego && !AlfombraArabia.YaAbierto) || (PiramideEgipto.EsSuyo(juego) && !PiramideEgipto.YaAbierto) || MundoBriska.Paises.Any(p => !p.YaAbierto &&
-        ((p == MundoBriska.Japon && juego == CruzaJapon.Juego) || (p == MundoBriska.India && juego == SerpienteIndia.Juego) || (p == MundoBriska.Italia && juego == RallyItalia.Juego) || (juego.StartsWith("briska:") && p.Briskas.Any(b => b.Id == juego[7..]))));
+    /// <summary>¿Es de una parada de «Briska por el mundo» que aún no ha abierto? (su juego o una de sus Briskas). La lista vive en <see cref="MundoBriska.Pais.Juegos"/>.</summary>
+    public static bool DePaisCerrado(string juego) => MundoBriska.Cerrado(juego);
 
     public async Task Anunciar(int u, string juego, int valor)
     {
@@ -403,12 +402,14 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle)
         return jugadas;
     }
 
-    /// <summary>Murdokus resueltos por cada uno (casos de la casa, del calendario y los de Mundo): Config «murdoku:{usuario}:…» con Resuelta.</summary>
+    /// <summary>Murdokus resueltos por cada uno (casos de la casa, del calendario y los de Mundo ya abiertos): Config «murdoku:{usuario}:…» con Resuelta.</summary>
     public async Task<Dictionary<int, int>> Murdokus()
     {
         var r = new Dictionary<int, int>();
+        // Los de una parada cerrada no cuentan: solo los ha podido probar el administrador, y le darían ventaja en Récords y en «Nuestro 2026»
+        var cerrados = casos.Casos.Where(c => MundoBriska.PaisDe(c.Coleccion) is { YaAbierto: false }).Select(c => "casa-" + c.Id).ToHashSet();
         foreach (var clave in await db.Configs.Where(c => c.Clave.StartsWith("murdoku:") && c.Valor.Contains("\"Resuelta\":true")).Select(c => c.Clave).ToListAsync())
-            if (int.TryParse(clave.Split(':')[1], out var u)) r[u] = r.GetValueOrDefault(u) + 1;
+            if (clave.Split(':', 3) is [_, var de, var caso] && int.TryParse(de, out var u) && !cerrados.Contains(caso)) r[u] = r.GetValueOrDefault(u) + 1;
         return r;
     }
 }

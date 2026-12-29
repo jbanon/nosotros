@@ -65,6 +65,13 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         public required string BriskaSello { get; init; }
         /// <summary>El número de su corto (Seed/mundo/{id}/episodio{n}.mp4).</summary>
         public required int Episodio { get; init; }
+        /// <summary>
+        /// Los ids de sus juegos en <see cref="Marcas.Solos"/>. Mientras el país esté cerrado no salen en Récords, noticias, cómic ni «Nuestro 2026».
+        /// Obligatorio, para que nadie lo olvide; vacío solo si aún no tiene juego (<see cref="Sorpresas"/> lo repasa al arrancar en desarrollo).
+        /// </summary>
+        public required string[] Juegos { get; init; }
+        /// <summary>Juegos de su parada que se abrieron antes a propósito (el Solitario).</summary>
+        public string[] JuegosYaAbiertos { get; init; } = [];
         public required Apartado[] Pruebas { get; init; }
         public Apartado[] Extras { get; init; } = [];
 
@@ -91,6 +98,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// <summary>China: las cinco pruebas del maestro Shi y lo demás que lleva.</summary>
     public static readonly Pais China = new("china", "China", "中国", "zh", "/Mundo/China")
     {
+        Juegos = [CroquetasChina.Juego],
         Parada = "Primera parada", Icono = "mu-farol", Maestro = "El maestro Shi", Lon = 116.4, Lat = 39.9, Episodio = 1,
         Resumen = "El maestro Shi, cinco pruebas, siete Briskas y una discusión sobre quién inventó la croqueta.",
         Emoji = "🏮", SalaTexto = "Siete disfraces que Briska jura que le quedan «naturales».", BriskaSello = "emperatriz",
@@ -114,6 +122,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// </summary>
     public static readonly Pais Japon = new("japon", "Japón", "日本", "ja", "/Mundo/Japon")
     {
+        Juegos = [CruzaJapon.Juego],
         Parada = "Segunda parada", Icono = "mu-torii", Maestro = "El maestro Baozi", Lon = 139.7, Lat = 35.7, Episodio = 2,
         Abre = new DateTime(2026, 12, 31, 16, 0, 0),
         Resumen = "El maestro Baozi, un panda de intercambio; cinco pruebas, siete Briskas y un cruce con muchísima gente.",
@@ -138,6 +147,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// </summary>
     public static readonly Pais India = new("india", "India", "भारत", "hi", "/Mundo/India")
     {
+        Juegos = [SerpienteIndia.Juego],
         Parada = "Tercera parada", Icono = "mu-cupula", Maestro = "La maestra Moti", Lon = 75.8, Lat = 26.9, Episodio = 3,   // Jaipur
         Abre = new DateTime(2027, 1, 7, 16, 0, 0),
         Resumen = "La maestra Moti, una elefanta que se acuerda de todo; cinco pruebas, siete Briskas y una cobra muy golosa.",
@@ -164,6 +174,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// </summary>
     public static readonly Pais Arabia = new("arabia", "Arabia", "بلاد العرب", "ar", "/Mundo/Arabia")
     {
+        Juegos = [AlfombraArabia.Juego],
         Parada = "Cuarta parada", Icono = "mu-palmera", Maestro = "La maestra Yamila", Lon = 58.6, Lat = 23.6, RotuloAbajo = true, Episodio = 4,   // Mascate, puerto de dhows
         Abre = new DateTime(2027, 1, 14, 16, 0, 0),
         Resumen = "La maestra Yamila, una dromedaria sin ninguna prisa; cinco pruebas, seis Briskas y una alfombra que no se deja sacudir.",
@@ -191,6 +202,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// </summary>
     public static readonly Pais Egipto = new("egipto", "Egipto", "مصر", "ar", "/Mundo/Egipto")
     {
+        Juegos = [PiramideEgipto.Juego1, PiramideEgipto.Juego2, PiramideEgipto.Juego3],
         Parada = "Quinta parada", Icono = "mu-piramide", Maestro = "La maestra Nefer", Lon = 31.2, Lat = 30.0, Episodio = 5,   // El Cairo
         Abre = new DateTime(2027, 1, 21, 16, 0, 0),
         Resumen = "La maestra Nefer, una gata que no mira a nadie; cinco pruebas, seis Briskas y una pirámide con el suelo lleno de trampas.",
@@ -216,6 +228,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// </summary>
     public static readonly Pais Rusia = new("rusia", "Rusia", "Россия", "ru", "/Mundo/Rusia")
     {
+        Juegos = [LeneraRusia.Juego],
         Parada = "Sexta parada", Icono = "mu-matrioshka", Maestro = "La maestra Matriona", Lon = 37.6, Lat = 55.75, Episodio = 6,   // Moscú
         Abre = new DateTime(2027, 1, 28, 16, 0, 0),
         Resumen = "La maestra Matriona, que por dentro son cinco; cinco pruebas, seis Briskas y una estufa que no se puede apagar.",
@@ -242,6 +255,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// </summary>
     public static readonly Pais Laponia = new("laponia", "Laponia", "Lappi", "fi", "/Mundo/Laponia")
     {
+        Juegos = [TrineoLaponia.Juego],
         Parada = "Séptima parada", Icono = "mu-reno", Maestro = "La maestra Aila", Lon = 25.7, Lat = 66.5, Episodio = 7,   // Rovaniemi, en el círculo polar
         Abre = new DateTime(2027, 2, 4, 16, 0, 0),
         Resumen = "La maestra Aila, una rena con cuernos de invierno; cinco pruebas, seis Briskas y un cielo que se enciende solo.",
@@ -268,6 +282,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// </summary>
     public static readonly Pais Noruega = new("noruega", "Noruega", "Norge", "nb", "/Mundo/Noruega")
     {
+        Juegos = [DrakkarNoruega.Juego],
         Parada = "Octava parada", Icono = "mu-gaviota", Maestro = "El maestro Gunnar", Lon = 14.5, Lat = 68.2, Episodio = 8, RotuloIzquierda = true,   // las Lofoten
         Abre = new DateTime(2027, 2, 11, 16, 0, 0),
         Resumen = "El maestro Gunnar, una gaviota que cobra peaje en pescado; cinco pruebas, seis Briskas y mil bacalaos sin vigilar.",
@@ -295,6 +310,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// </summary>
     public static readonly Pais ReinoUnido = new("reinounido", "Reino Unido", "Britain", "en", "/Mundo/ReinoUnido")
     {
+        Juegos = [CachorrosLondres.Juego],
         Parada = "Novena parada", Icono = "mu-paraguas", Maestro = "La maestra Gwen", Lon = -0.1, Lat = 51.5, Episodio = 9, RotuloIzquierda = true, RotuloMapa = "R. Unido",   // Londres
         Abre = new DateTime(2027, 2, 18, 16, 0, 0),
         Resumen = "La maestra Gwen, una corgi que manda en todo pidiendo perdón; cinco pruebas, seis Briskas y una fila de cachorros bajo la lluvia.",
@@ -317,6 +333,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// <summary>La décima parada. Solo existe para los demás a partir de <c>Abre</c>. La primera prueba es el solitario del café.</summary>
     public static readonly Pais Francia = new("francia", "Francia", "France", "fr", "/Mundo/Francia")
     {
+        Juegos = [], JuegosYaAbiertos = [Solitario.Juego1, Solitario.Juego3],
         Parada = "Décima parada", Icono = "mu-cruasan", Maestro = "La maestra Colette", Lon = 2.35, Lat = 48.86, Episodio = 10, RotuloDerecha = true,   // París
         Abre = new DateTime(2027, 2, 25, 16, 0, 0),
         Resumen = "La maestra Colette, una cerda trufera con la mejor nariz de Francia; cinco pruebas, seis Briskas y una lección: oler sin comer.",
@@ -339,6 +356,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// <summary>La undécima parada. Solo existe para los demás a partir de <c>Abre</c>. El juego (un rally por Roma) lo hace Sonnet.</summary>
     public static readonly Pais Italia = new("italia", "Italia", "Italia", "it", "/Mundo/Italia")
     {
+        Juegos = [RallyItalia.Juego],
         Parada = "Undécima parada", Icono = "mu-pizza", Maestro = "La maestra Lupa", Lon = 12.5, Lat = 41.9, Episodio = 11, RotuloAbajo = true,   // Roma
         Abre = new DateTime(2027, 3, 4, 16, 0, 0),
         Resumen = "La maestra Lupa, una loba de Roma que no deja a nadie levantarse con hambre; cinco pruebas, seis Briskas y un coche amarillo que no frena.",
@@ -361,6 +379,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// <summary>La duodécima parada. Solo existe para los demás a partir de <c>Abre</c>. El juego (unas olimpiadas) es de Sonnet.</summary>
     public static readonly Pais Grecia = new("grecia", "Grecia", "ΕΛΛΑΔΑ", "el", "/Mundo/Grecia")
     {
+        Juegos = [OlimpiadasGrecia.Juego],
         Parada = "Duodécima parada", Icono = "mu-olivo", Maestro = "La maestra Jelona", Lon = 21.6, Lat = 37.6, Episodio = 12, RotuloDerecha = true,   // Olimpia
         Abre = new DateTime(2027, 3, 11, 16, 0, 0),
         Resumen = "La maestra Jelona, una tortuga de Olimpia que entrena corredores sin haber corrido nunca; cinco pruebas, seis Briskas y ninguna prisa.",
@@ -383,6 +402,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// <summary>La decimotercera parada. Solo existe para los demás a partir de <c>Abre</c>. El juego (los azulejos) lo hace Sonnet.</summary>
     public static readonly Pais Marruecos = new("marruecos", "Marruecos", "المغرب", "ar", "/Mundo/Marruecos")
     {
+        Juegos = [AzulejosMarruecos.Juego],
         Parada = "Decimotercera parada", Icono = "mu-zellige", Maestro = "El maestro Laqlaq", Lon = -5.0, Lat = 34.0, Episodio = 13, RotuloAbajo = true,   // Fez
         Abre = new DateTime(2027, 3, 18, 16, 0, 0),
         Resumen = "El maestro Laqlaq, una cigüeña de Fez que lo ve todo desde su azotea; cinco pruebas, seis Briskas y nueve mil callejones para perderse.",
@@ -406,6 +426,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// Los sellos van en wólof con letras latinas (palabras comprobadas); «énigme» y «balade», en francés, por no confirmadas.</summary>
     public static readonly Pais Senegal = new("senegal", "Senegal", "Senegaal", "wo", "/Mundo/Senegal")
     {
+        Juegos = [AwaleSenegal.Juego],
         Parada = "Decimocuarta parada", Icono = "mu-baobab", Maestro = "La maestra Golo", Lon = -16.4, Lat = 14.1, Episodio = 14, RotuloAbajo = true,   // el Sine-Saloum
         Abre = new DateTime(2027, 3, 25, 16, 0, 0),
         Resumen = "La maestra Golo, una mona de la sabana que juega al awalé debajo de un baobab y no pierde nunca; cinco pruebas, seis Briskas y un plato para todos.",
@@ -429,6 +450,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// Los sellos van en inglés, con la letra del Reino Unido.</summary>
     public static readonly Pais Eeuu = new("eeuu", "Estados Unidos", "USA", "en", "/Mundo/EstadosUnidos")
     {
+        Juegos = [PinballCarretera.Juego],
         Parada = "Decimoquinta parada", Icono = "mu-escudo66", Maestro = "El maestro Rusty", Lon = -111.6, Lat = 35.2, Episodio = 15,   // la Ruta 66 a su paso por Arizona
         Abre = new DateTime(2027, 4, 1, 16, 0, 0),
         Resumen = "El maestro Rusty, un mapache mecánico de una gasolinera de la Ruta 66 que lo arregla todo con lo que otros tiran; cinco pruebas, seis Briskas y una máquina que se traga las monedas.",
@@ -452,6 +474,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// Los sellos van en español (lengua «es-MX» para que usen la letra de los sellos latinos).</summary>
     public static readonly Pais Mexico = new("mexico", "México", "México", "es-MX", "/Mundo/Mexico")
     {
+        Juegos = [PinatasMexico.Juego],
         Parada = "Decimosexta parada", Icono = "mu-pinata", Maestro = "El maestro Tacho", Lon = -99.1, Lat = 19.3, Episodio = 16, RotuloAbajo = true,   // Xochimilco
         Abre = new DateTime(2027, 4, 8, 16, 0, 0),
         Resumen = "El maestro Tacho, un ajolote de los canales de Xochimilco que no sale del agua y sonríe por oficio; cinco pruebas, seis Briskas y una piñata que se rompe con los ojos tapados.",
@@ -476,6 +499,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// de Cultura de Cusco (ver Seed/mundo/peru/CREDITOS.md).</summary>
     public static readonly Pais Peru = new("peru", "Perú", "Perú", "qu", "/Mundo/Peru")
     {
+        Juegos = [LlamaPeru.Juego],
         Parada = "Decimoséptima parada", Icono = "mu-llama", Maestro = "La maestra Sumaq", Lon = -72.5, Lat = -13.2, Episodio = 17, RotuloAbajo = true,   // Machu Picchu
         Abre = new DateTime(2027, 4, 15, 16, 0, 0),
         Resumen = "La maestra Sumaq, una llama de las terrazas que mastica mientras piensa y escupe solo si le meten prisa; cinco pruebas, seis Briskas y unas piedras que, una vez empujadas, no vuelven.",
@@ -500,6 +524,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// Seed/mundo/brasil/CREDITOS.md).</summary>
     public static readonly Pais Brasil = new("brasil", "Brasil", "Brasil", "pt-BR", "/Mundo/Brasil")
     {
+        Juegos = [SambaBrasil.Juego],
         Parada = "Decimoctava parada", Icono = "mu-surdo", Maestro = "El maestro Tatu", Lon = -43.2, Lat = -22.9, Episodio = 18, RotuloAbajo = true,   // Río de Janeiro
         Abre = new DateTime(2027, 4, 22, 16, 0, 0),
         Resumen = "El maestro Tatu, un armadillo de bola que lleva el tambor grande y se enrosca si alguien entra a destiempo; cinco pruebas, seis Briskas y un golpe que no hay que dar.",
@@ -524,6 +549,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// tierra.svg (60° S): Pages/Mundo/Index.cshtml alarga el mapa y pinta una franja de hielo cuando esta parada se ve.</summary>
     public static readonly Pais Antartida = new("antartida", "Antártida", "Antártida", "es-AQ", "/Mundo/Antartida")
     {
+        Juegos = [HieloAntartida.Juego],
         Parada = "Decimonovena parada", Icono = "mu-pinguino", Maestro = "El maestro Siete", Lon = -60, Lat = -58.5, Episodio = 19,   // la punta de la península, subida al borde del mapa
         Abre = new DateTime(2027, 4, 29, 16, 0, 0),
         Resumen = "El maestro Siete, un pingüino emperador con una anilla en la aleta que habla lo justo; cinco pruebas, seis Briskas y un corro donde el calor se reparte por turnos.",
@@ -547,6 +573,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// lo hace Sonnet. Sellos en inglés, comprobados en Wikcionario (Seed/mundo/australia/CREDITOS.md).</summary>
     public static readonly Pais Australia = new("australia", "Australia", "Australia", "en-AU", "/Mundo/Australia")
     {
+        Juegos = [CangurosAustralia.Juego],
         Parada = "Vigésima parada", Icono = "mu-canguro", Maestro = "La maestra Ru", Lon = 133.8, Lat = -23.7, Episodio = 20,   // el centro rojo
         Abre = new DateTime(2027, 5, 6, 16, 0, 0),
         Resumen = "La maestra Ru, una cangura roja que habla a saltos, y su cría, que opina desde la bolsa; cinco pruebas, seis Briskas y un salto que hay que mirar antes.",
@@ -570,6 +597,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// lo hace Sonnet. Sellos en malgache, comprobados en Wikcionario (Seed/mundo/madagascar/CREDITOS.md).</summary>
     public static readonly Pais Madagascar = new("madagascar", "Madagascar", "Madagasikara", "mg", "/Mundo/Madagascar")
     {
+        Juegos = [LemurMadagascar.Juego],
         Parada = "Vigesimoprimera parada", Icono = "mu-lemur", Maestro = "La maestra Maki", Lon = 46, Lat = -23.5, Episodio = 21,   // el sur, donde viven los de cola anillada
         Abre = new DateTime(2027, 5, 13, 16, 0, 0),
         Resumen = "La maestra Maki, una lémur de cola anillada que va delante y habla en plural; cinco pruebas, seis Briskas y una fila en la que nadie se pierde.",
@@ -594,6 +622,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// Wikcionario (Seed/mundo/sudafrica/CREDITOS.md).</summary>
     public static readonly Pais Sudafrica = new("sudafrica", "Sudáfrica", "South Africa", "en-ZA", "/Mundo/Sudafrica")
     {
+        Juegos = [SafariSudafrica.Juego],
         Parada = "Vigesimosegunda parada", Icono = "mu-suricata", Maestro = "El maestro Meerkat", Lon = 21, Lat = -27, Episodio = 22,   // el Kalahari
         Abre = new DateTime(2027, 5, 20, 16, 0, 0),
         Resumen = "El maestro Meerkat, un suricata centinela que habla bajo y no se vuelve; cinco pruebas, seis Briskas y una perra que sale movida en todas las fotos.",
@@ -627,6 +656,17 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
             anunciada = true; yield return p;
         }
     }
+
+    /// <summary>Juegos hechos antes que su país (todavía no está en <see cref="Paises"/>), con su fecha. Al añadir el país pasan a sus <see cref="Pais.Juegos"/>.</summary>
+    public static readonly (string Juego, DateTime Abre)[] JuegosSinPais =
+        [(CarreraKenia.Juego, CarreraKenia.Abre), (CafeEtiopia.Juego, CafeEtiopia.Abre)];
+
+    /// <summary>¿Es de una parada que aún no ha abierto? Vale para el id de un juego y para «briska:{id}». Lo de una parada cerrada es sorpresa: no se
+    /// enseña en ningún sitio común, aunque el administrador ya lo haya jugado.</summary>
+    public static bool Cerrado(string juego) =>
+        Paises.Any(p => !p.YaAbierto && (p.Juegos.Contains(juego) || juego.StartsWith("briska:") && p.Briskas.Any(b => b.Id == juego[7..])))
+        || JuegosSinPais.Any(j => j.Juego == juego && Reloj.Ahora < j.Abre);
+
     public static Pais? PaisDe(string? id) => Paises.FirstOrDefault(p => p.Id == id);
 
     public static readonly Lectura[] Lecturas =

@@ -84,6 +84,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-29 · Auditoría de sorpresas de «Briska por el mundo»: cada país declara sus juegos en `MundoBriska.Pais.Juegos` (obligatorio) y de ahí sale lo que se tapa; tampoco cuentan en «Nuestro 2026» ni en Récords los murdokus y Briskas de paradas cerradas. Repaso al arrancar en desarrollo (`Services/Sorpresas.cs`, `dotnet run -- --sorpresas`) y recorrido de la app como alguien de la familia (`tools/mundo/sorpresas.js`) (Opus).
 - 2026-12-29 · El Rally estaba fuera de los juegos de parada cerrada: su récord habría salido en Récords y en las noticias antes del 4-3. Añadido; y el cómic tampoco cuenta nada de una parada cerrada (Opus).
 - 2026-12-28 (Sonnet): «Rally a lo loco» (Italia), primer paso: un circuito de prueba en Roma en `/Juegos/Rally`, solo admin hasta el 4-3, para que Javier pruebe el volante en el móvil. Falta: campeonato de 7 circuitos, taller, jefe, prueba de Italia y reto en vivo.  El rally ya es además el tercer juego del reto en vivo (mismo circuito para todos; gana quien más haga).
 - 2026-12-28 · Italia: paseo de 9 láminas (de los Dolomitas al Etna) y 3 puzzles (Coliseo, Venecia, costa de Amalfi), con 12 imágenes de Commons acreditadas en `Seed/mundo/italia/CREDITOS.md` (Atlas).
