@@ -4247,6 +4247,138 @@
         1
       ],
       "explicacion": "Empieza por el cartero. Supón que tenía el paquete. Entonces, de su pareja, no vale lo otro: no estaba junto a la máquina. Tampoco estaba en el surtidor, así que estaría en el mostrador. Mira ahora a Ray: si el mostrador es del cartero, Ray no estaba allí, y de su pareja tendría que valer la otra cosa, el paquete. Pero el paquete lo tendría el cartero. No puede ser. El cartero no tenía el paquete, y entonces de su pareja vale la otra cosa: estaba junto a la máquina. Tampoco tenía café: tenía un refresco. Briska no estaba en el mostrador, y la máquina ya está ocupada: estaba en el surtidor. Ray, en el mostrador. Si Ray estaba en el mostrador, no tenía el paquete: tenía un café. El paquete lo tenía Briska. Culpable: el cartero. Tenía cinco minutos entre un reparto y otro. Le dio el paquete a Briska para que se lo guardara, y Briska se lo llevó al surtidor y se sentó encima, que es como ella guarda las cosas. El cartero echó una moneda. La bola subió, bajó, y se fue derecha al agujero. El cartero, que dice que el café le pone nervioso, empujó la máquina con la cadera. La máquina se apagó. Él cogió su refresco y se puso a mirar por la ventana, silbando. Ray, en el mostrador, con su café, lo vio todo y no dijo nada, porque a él también le ha pasado. El maestro no ha reñido a nadie. Ha puesto la mano encima de la máquina un rato, como se le pone a un caballo, y la máquina se ha vuelto a encender. La moneda no la ha devuelto. El maestro dice que a la máquina se le perdona. El cartero ha preguntado si a él también. «Un momento», ha dicho el maestro. Lleva así desde el martes."
+    },
+    {
+      "id": "tamal-que-faltaba",
+      "titulo": "El tamal que faltaba en la olla",
+      "dificultad": "fácil",
+      "coleccion": "mexico",
+      "protagonistas": [
+        "Briska",
+        "el maestro Tacho"
+      ],
+      "caso": "En el embarcadero hay una señora que vende tamales. Los lleva en una olla grande, tapados con un trapo, cada uno envuelto en su hoja de maíz. Esta mañana ha contado doce. A mediodía ha vuelto a contar: once. Ha contado otra vez, despacio y en voz alta. Once. El maestro Tacho estaba debajo del embarcadero, a la sombra, que es donde pasa las horas de calor. Dice que no ha visto nada, porque desde abajo solo se ven tablas, pero que ha oído pasos: unos de cuatro patas, unos de dos y unos muy finos, casi sin peso. Arriba había tres: Briska, el señor del palo y una garza. Cada uno estaba en un sitio y cada uno llevaba algo encima. Quien estaba junto a la olla se llevó el tamal.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El señor del palo",
+            "La garza"
+          ],
+          "cortos": [
+            "Briska",
+            "Señor",
+            "Garza"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto a la olla",
+            "En la Paciencia",
+            "En la chinampa"
+          ],
+          "cortos": [
+            "Olla",
+            "Paciencia",
+            "Chinampa"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba encima?",
+          "items": [
+            "Una hoja de maíz",
+            "Barro",
+            "Confeti"
+          ],
+          "cortos": [
+            "Hoja",
+            "Barro",
+            "Confeti"
+          ]
+        }
+      ],
+      "pistas": [
+        "El señor del palo no llevaba ninguna hoja de maíz. Dice que él los tamales los desayuna, y en su casa.",
+        "Quien estaba junto a la olla no llevaba una hoja de maíz. Allí no quedó ni una: la señora ha mirado hasta debajo del trapo.",
+        "El señor del palo no estaba en la chinampa. Hoy no le tocaba huerto.",
+        "De Briska, una cosa o la otra, pero no las dos: o estaba en la Paciencia, o llevaba confeti.",
+        "El señor del palo no estaba junto a la olla. Los pasos de dos patas se oyeron lejos, ha dicho el maestro."
+      ],
+      "remate": "Doce tamales por la mañana y once a mediodía. ¿Quién estaba junto a la olla?",
+      "solucion": [
+        0,
+        0,
+        2
+      ],
+      "explicacion": "Empieza por el señor del palo. No estaba en la chinampa ni junto a la olla: estaba en la Paciencia. Entonces Briska no estaba en la Paciencia, y de su pareja vale la otra cosa: llevaba confeti. El señor no llevaba hoja de maíz, y el confeti ya es de Briska: llevaba barro. La hoja de maíz es de la garza. Y quien estaba junto a la olla no llevaba hoja, así que la garza no estaba allí: estaba en la chinampa. Junto a la olla solo queda Briska. Culpable: Briska. Venía del cumpleaños, con confeti hasta en las cejas, y pasó por el embarcadero. La señora de los tamales le dijo algo. El vendedor de mazorcas le dijo otra cosa. Un niño la llamó desde una barca. Briska no hizo caso a ninguno de los tres: hizo caso a la olla, que no decía nada pero olía mucho. Levantó el trapo con el hocico y se llevó un tamal. No lleva la hoja encima porque se lo comió con hoja y todo. Dice que estaba bueno, pero correoso por fuera. La garza no tiene nada que ver: su hoja la cogió del suelo de la chinampa, para el nido, y la ha enseñado. El señor del palo estaba en la barca, con barro del fondo hasta los codos. El maestro ha asomado la cara entre las tablas y ha preguntado bajito qué le había dicho la señora de los tamales. Briska no lo sabía. Le había dicho «¿quieres uno?»."
+    },
+    {
+      "id": "sombrero-en-el-canal",
+      "titulo": "El sombrero que apareció en el canal",
+      "dificultad": "difícil",
+      "coleccion": "mexico",
+      "protagonistas": [
+        "Briska",
+        "el maestro Tacho"
+      ],
+      "caso": "El señor del palo tiene un sombrero de paja que no se quita ni para dormir la siesta. Hoy se lo ha quitado un momento, para secarse la frente, y lo ha dejado en el borde del embarcadero. Cuando ha ido a cogerlo, el sombrero iba por mitad del canal, muy derecho, alejándose. El maestro Tacho estaba debajo. Ha oído pasos en las tablas, un «plof» pequeño y luego nada. Dice que, desde abajo, un sombrero que pasa por encima se parece mucho a una nube, y que por eso no le dio importancia. En el embarcadero había tres: Briska, el vendedor de mazorcas y un pato. Cada uno estaba en un sitio y cada uno tenía una cosa. Quien estaba en el borde del embarcadero echó el sombrero al agua.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El vendedor de mazorcas",
+            "El pato"
+          ],
+          "cortos": [
+            "Briska",
+            "Vendedor",
+            "Pato"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En el borde del embarcadero",
+            "En la canoa",
+            "Bajo el ahuejote"
+          ],
+          "cortos": [
+            "Borde",
+            "Canoa",
+            "Ahuejote"
+          ]
+        },
+        {
+          "nombre": "¿Qué tenía?",
+          "items": [
+            "Una mazorca",
+            "Una cuerda",
+            "Una flor"
+          ],
+          "cortos": [
+            "Mazorca",
+            "Cuerda",
+            "Flor"
+          ]
+        }
+      ],
+      "pistas": [
+        "Quien estaba bajo el ahuejote no tenía una flor. A la sombra de ese árbol no crece ninguna.",
+        "Del pato, una cosa o la otra, pero no las dos: o estaba en el borde del embarcadero, o tenía una mazorca.",
+        "Briska no tenía una cuerda. Las cuerdas no le interesan: no se comen.",
+        "Briska no estaba en el borde del embarcadero. El maestro conoce sus pasos, y esos no eran.",
+        "Del vendedor, también una cosa o la otra, pero no las dos: o estaba en la canoa, o tenía una flor."
+      ],
+      "remate": "Un sombrero que navega solo y un «plof» pequeño. ¿Quién estaba en el borde del embarcadero?",
+      "solucion": [
+        2,
+        0,
+        2
+      ],
+      "explicacion": "Empieza por el pato. Supón que no estaba en el borde: de su pareja valdría entonces la mazorca. Briska no tenía cuerda, y la mazorca ya sería del pato, así que Briska tendría la flor, y el vendedor, la cuerda. Si el vendedor no tenía flor, de su pareja vale la otra cosa: estaba en la canoa. A Briska, que no estaba en el borde, solo le quedaría el ahuejote. Pero Briska tendría una flor, y bajo el ahuejote nadie tenía flor. No puede ser. El pato estaba en el borde, y entonces no tenía la mazorca. Quedan la canoa y el ahuejote para Briska y el vendedor. Si el vendedor estuviera bajo el ahuejote, no estaría en la canoa, y de su pareja tendría que valer la flor; pero bajo el ahuejote nadie tenía flor. Así que el vendedor estaba en la canoa, y entonces no tenía la flor. Briska estaba bajo el ahuejote: tampoco tenía flor. La flor es del pato. Briska no tenía cuerda: tenía la mazorca. La cuerda, el vendedor. Culpable: el pato. Vio el sombrero boca arriba en el borde y le pareció lo que le habría parecido a cualquiera con sus medidas: un barco. Se metió dentro. Dio dos vueltas para acomodarse. Con la segunda, el sombrero resbaló, hizo «plof» y salió navegando, con el pato sentado en medio y una flor en el pico, que había cogido para la ocasión. El vendedor estaba en su canoa, amarrándola. Briska estaba bajo el ahuejote con una mazorca que le habían dado por pesada. El señor del palo gritó desde la orilla, el vendedor gritó desde la canoa y unos niños gritaron desde una trajinera, cada uno una cosa. El pato no hizo caso a nadie. Briska ha dicho que eso le suena. El sombrero ha vuelto esa tarde, él solo, con la corriente. El pato venía dentro, dormido. El señor del palo se lo ha puesto igual. Mojado, pero se lo ha puesto."
     }
   ]
 }
