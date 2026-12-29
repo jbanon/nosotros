@@ -461,8 +461,8 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
             new("arcade", "juego", "juego · a jugar", "La prueba del tino", "Las piñatas de Briska: bajan balanceándose y hay que romperlas antes de que toquen el suelo.", "/Juegos/Pinatas?de=mundo", "Tino", "pinatera"),
             new("puzzles", "foto", "foto · imagen", "La prueba de la paciencia", "Tres fotos en trozos. Al maestro, si pierde una pata, le sale otra; a las fotos no.", "/Mundo/Mexico/Puzzles", "Paciencia", "trajinera"),
             new("murdokus", "pista", "pista · enigma", "La prueba del olfato", "Ha pasado algo en el embarcadero. El maestro estaba debajo y solo ha oído pasos.", "/Mundo/Mexico/Murdokus", "Olfato", "tamalera") { Pronto = true },
-            new("cuentos", "cuento", "cuento · relato", "La prueba del oído", "Un conejo, un coyote y un sinvergüenza muy simpático. El maestro habla bajito: hay que acercarse.", "/Mundo/Mexico/Cuentos", "Oído", "coyote") { Pronto = true },
-            new("historia", "memoria", "memoria · historia", "La prueba de la memoria", "Tres cosas de comer que salieron de aquí, y una gente que miraba el cielo y contaba mejor que nadie.", "/Mundo/Mexico/Historia", "Memoria", "mazorca") { Pronto = true },
+            new("cuentos", "cuento", "cuento · relato", "La prueba del oído", "Un conejo, un coyote y un sinvergüenza muy simpático. El maestro habla bajito: hay que acercarse.", "/Mundo/Mexico/Cuentos", "Oído", "coyote"),
+            new("historia", "memoria", "memoria · historia", "La prueba de la memoria", "Tres cosas de comer que salieron de aquí, y una gente que miraba el cielo y contaba mejor que nadie.", "/Mundo/Mexico/Historia", "Memoria", "mazorca"),
         ],
         Extras =
         [
