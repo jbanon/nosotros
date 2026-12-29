@@ -5303,6 +5303,138 @@
         0
       ],
       "explicacion": "Ni el avestruz ni la cebra iban detrás de una mariposa: iba Briska. Entonces Briska no iba con la mata de hierba y, como de ella vale una cosa o la otra, iba en medio de la fila. La cebra, por tanto, no iba en medio: iba con el picabueyes encima. Al avestruz le queda la mata de hierba. El avestruz no iba al final ni en medio, que era el sitio de Briska: iba en la cabeza. Y la cebra, al final. Briska iba bien. Iba en medio, al trote, a su paso. Yo llevaba la cuenta desde la oreja y era una cuenta buena. Entonces pasó la mariposa, de lado a lado, y ella se fue detrás, cruzando la fila. Los ñus de atrás siguen al que tienen delante, y lo que tenían delante era Briska. La mariposa dio tres vueltas al termitero. El picabueyes es un pájaro que va subido en las cebras y les quita las garrapatas: ese no se movió de su sitio. El maestro no ha reñido a nadie. Ha dado una vuelta alrededor del termitero, al trote, y media manada se ha ido detrás de él, a su sitio. Briska también. La mariposa, no."
+    },
+    {
+      "id": "cuenco-vacio",
+      "titulo": "El cuenco vacío",
+      "dificultad": "fácil",
+      "coleccion": "etiopia",
+      "protagonistas": [
+        "Briska",
+        "la maestra Kebero"
+      ],
+      "caso": "Hoy el café se hacía en el patio. La señora ya había tostado y estaba moliendo cuando ha ido a por el cuenco de las palomitas, que había dejado en el suelo, al lado del banco, para después. El cuenco estaba. Las palomitas, no: quedaban dos, y una pisada. La maestra Kebero estaba sentada donde le habían dicho, esperando su taza, mirando la jebena. Dice que ella mira una cosa cada vez, y que la cosa era la jebena; pero que en el patio había tres. Los tres son Briska, una gallina y una cabra. Cada uno estaba en un sitio y cada uno llevaba una cosa encima. Quien llevaba una palomita pegada es quien vació el cuenco.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "La gallina",
+            "La cabra"
+          ],
+          "cortos": [
+            "Briska",
+            "Gallina",
+            "Cabra"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto al brasero",
+            "En la puerta",
+            "Debajo del banco"
+          ],
+          "cortos": [
+            "Brasero",
+            "Puerta",
+            "Banco"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba?",
+          "items": [
+            "Una palomita pegada",
+            "Ceniza en las patas",
+            "Una brizna de hierba"
+          ],
+          "cortos": [
+            "Palomita",
+            "Ceniza",
+            "Hierba"
+          ]
+        }
+      ],
+      "pistas": [
+        "Quien estaba junto al brasero no llevaba una brizna de hierba.",
+        "Quien estaba debajo del banco no llevaba ceniza en las patas.",
+        "La gallina no estaba junto al brasero. A las brasas no se arrima.",
+        "De la cabra, una cosa o la otra, pero no las dos: o estaba debajo del banco, o llevaba una brizna de hierba.",
+        "La gallina no llevaba una palomita pegada."
+      ],
+      "remate": "Un cuenco, dos palomitas y una pisada. ¿Quién llevaba una palomita pegada?",
+      "solucion": [
+        2,
+        2,
+        0
+      ],
+      "explicacion": "La gallina no estaba junto al brasero: estaba en la puerta o debajo del banco. Supón que la cabra no estaba debajo del banco. Entonces, como de ella vale una cosa o la otra, llevaba la brizna de hierba; y como junto al brasero no había hierba, estaría en la puerta. A la gallina le tocaría el banco. Pero debajo del banco no había ceniza y la hierba ya la tendría la cabra, así que la gallina llevaría la palomita, y no la llevaba. No sale. La cabra estaba debajo del banco y, por tanto, no llevaba la hierba; como debajo del banco tampoco había ceniza, llevaba la palomita pegada. La gallina estaba en la puerta y Briska, junto al brasero. Junto al brasero no había hierba: Briska llevaba ceniza en las patas, y la gallina, la brizna. Fue la cabra. El cuenco estaba al lado del banco y ella, debajo: no tuvo ni que levantarse. La palomita la llevaba pegada en la barba. Briska, por una vez, no ha sido. Estaba junto al brasero, oliendo el tostado con los ojos cerrados, y ha pisado la ceniza sin enterarse. Cuando ha sabido que ya no quedaban palomitas ha mirado a la cabra mucho rato. La cabra masticaba. La maestra no se ha movido de su sitio: dice que lo suyo era la taza. La señora ha hecho más."
+    },
+    {
+      "id": "tazas-tumbadas",
+      "titulo": "Las tazas tumbadas",
+      "dificultad": "difícil",
+      "coleccion": "etiopia",
+      "protagonistas": [
+        "Briska",
+        "la maestra Kebero"
+      ],
+      "caso": "Las tazas estaban en su bandeja, todas en fila, encima de la hierba fresca del suelo, esperando. La señora había salido un momento a por agua para la jebena. Cuando ha vuelto, la fila ya no era una fila: había tazas tumbadas, una del revés y otra debajo de un banco. No se ha roto ninguna. Alguien había cruzado el cuarto por en medio, sin mirar dónde pisaba. La maestra Kebero estaba sentada en su sitio, esperando su taza. Dice que ha oído el ruido, que ha sido uno solo, y que en el cuarto había tres. Los tres son Briska, el gato de la casa y una gallina que entra cuando quiere. Cada uno estaba en un sitio y cada uno llevaba una cosa encima. Quien llevaba hierba en la cola es quien cruzó por encima de la bandeja.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El gato",
+            "La gallina"
+          ],
+          "cortos": [
+            "Briska",
+            "Gato",
+            "Gallina"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto a la bandeja",
+            "Debajo del estante",
+            "En la puerta"
+          ],
+          "cortos": [
+            "Bandeja",
+            "Estante",
+            "Puerta"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba?",
+          "items": [
+            "Hierba en la cola",
+            "Ceniza en la cara",
+            "Un grano de café verde"
+          ],
+          "cortos": [
+            "Hierba",
+            "Ceniza",
+            "Grano"
+          ]
+        }
+      ],
+      "pistas": [
+        "La gallina no estaba junto a la bandeja.",
+        "Quien estaba junto a la bandeja no llevaba un grano de café verde.",
+        "De la gallina, una cosa o la otra, pero no las dos: o estaba en la puerta, o llevaba ceniza en la cara.",
+        "De Briska, una cosa o la otra, pero no las dos: o estaba debajo del estante, o llevaba un grano de café verde.",
+        "El gato no llevaba hierba en la cola. La lleva siempre levantada."
+      ],
+      "remate": "Una fila de tazas que ya no es una fila. ¿Quién llevaba hierba en la cola?",
+      "solucion": [
+        0,
+        1,
+        0
+      ],
+      "explicacion": "La gallina no estaba junto a la bandeja: estaba debajo del estante o en la puerta. Supón que estaba debajo del estante. Entonces, como de ella vale una cosa o la otra, llevaba ceniza en la cara. Briska no estaría debajo del estante, así que llevaría el grano de café verde; y como junto a la bandeja no había grano, estaría en la puerta. Al gato le quedarían la bandeja y la hierba en la cola, y el gato no la llevaba. No sale. La gallina estaba en la puerta y, por tanto, no llevaba ceniza. Briska, si no estuviera debajo del estante, estaría junto a la bandeja con el grano verde, y allí no había grano: Briska estaba debajo del estante y no llevaba el grano. El gato estaba junto a la bandeja. No llevaba hierba ni grano: llevaba ceniza en la cara. A Briska ya solo le queda la hierba en la cola, y a la gallina, el grano. Fue Briska. En el estante está el cuenco de las palomitas, que todavía no tocaban. Ella lo sabía. Fue igual, en línea recta, que es por donde estaba la bandeja, y con la cola en marcha. El gato dormía al lado, pegado al brasero, y ni ha abierto los ojos. La gallina había cogido un grano del suelo y se lo llevaba. La señora ha vuelto a poner las tazas en fila, una por una, sin decir nada. La maestra ha esperado a que estuviera la última. Luego ha mirado a Briska. No ha dicho nada. Briska ha rodeado la bandeja tres veces, por si acaso."
     }
   ]
 }
