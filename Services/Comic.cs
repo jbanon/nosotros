@@ -129,8 +129,8 @@ public class Comic(AppDb db, ConfigService cfg, Marcas marcas, IWebHostEnvironme
             if (Marrones.SlugDe(g.Rol) is not { } slug) continue;
             foreach (var (id, m) in fichas[g.Id].J)
             {
-                // El Borrón no lo ven todos, y en los de sumar semanas no hay récord que contar
-                if (!Dentro(m.F) || m.M <= 0 || id == "borron" || Marcas.Solos.FirstOrDefault(j => j.Id == id) is not { } j || j.Formato == "puntos") continue;
+                // El Borrón no lo ven todos, los de una parada cerrada son sorpresa (Javi los prueba antes) y en los de sumar semanas no hay récord que contar
+                if (!Dentro(m.F) || m.M <= 0 || id == "borron" || Marcas.DePaisCerrado(id) || Marcas.Solos.FirstOrDefault(j => j.Id == id) is not { } j || j.Formato == "puntos") continue;
                 var otras = fichas.Where(x => x.Key != g.Id && x.Value.J.TryGetValue(id, out var y) && y.F != null && y.M > 0).Select(x => x.Value.J[id].M).ToList();
                 var casa = otras.All(o => j.Formato == "seg" ? m.M <= o : m.M >= o);
                 if (m.N < 2 && !(casa && otras.Count > 0)) continue;   // la primera partida solo es récord si gana a alguien
@@ -139,7 +139,7 @@ public class Comic(AppDb db, ConfigService cfg, Marcas marcas, IWebHostEnvironme
             if (fichas[g.Id] is { Racha: >= 5 } f && f.Ult != null && string.CompareOrdinal(f.Ult, lunes.AddDays(-2).ToString("yyyy-MM-dd")) >= 0) l.Add(new("racha", slug, new() { ["dias"] = $"{f.Racha}" }, f.Racha >= 10 ? 1 : 0));
         }
         foreach (var n in await marcas.Noticias())
-            if (n.J.StartsWith("briska:") && Dentro(n.F) && gente.FirstOrDefault(g => g.Id == n.U) is { } g && Marrones.SlugDe(g.Rol) is { } s && Briskas.Todas.Concat(Briskas.China).FirstOrDefault(b => b.Id == n.J[7..]) is { } b)
+            if (n.J.StartsWith("briska:") && Dentro(n.F) && gente.FirstOrDefault(g => g.Id == n.U) is { } g && Marrones.SlugDe(g.Rol) is { } s && Briskas.Todas.Concat(Briskas.DelMundo).FirstOrDefault(b => b.Id == n.J[7..]) is { } b)
                 l.Add(new("briska", s, new() { ["briska"] = b.Nombre }, 0));
         return l;
     }
