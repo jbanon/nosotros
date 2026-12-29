@@ -141,3 +141,9 @@ Fuentes de los datos, leídas en el artículo de la Wikipedia en inglés el 2026
   del café hasta finales del siglo XVII; La Meca, El Cairo, Damasco, Bagdad; cafés en Constantinopla en 1554; Gabriel de
   Clieu y Martinica, 1720; Brasil primer productor desde 1852; Kaffa como una de las etimologías propuestas) y «Coffee»
   («qahwah», «kahve», «koffie», «caffè», «café»). La parte religiosa de la leyenda de Kaldi y del café en Yemen no se cuenta.
+
+## Música
+
+**En esta parada no hay música: ni apartado ni fondo** (decisión de Arq, 2026-12-29). De las candidatas que buscó Atlas, el
+himno es de 1992 y sus derechos no están claros, y otra grabación era de la puerta de una iglesia. La portada no lleva
+apartado de música, así que no queda hueco que explicar.
