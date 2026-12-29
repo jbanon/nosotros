@@ -92,5 +92,8 @@ Fable el 2026-12-29. Lo que dice el glosario:
 | `puriy` | «Puriy: caminar» | el paseo |
 | `taki` | «Taki: canción» | la música |
 
+En los textos de Atlas salen además «machu» (viejo), «wayna» (joven), «atuq» (zorro) y «khipu» (el glosario dice «sistema
+contable de los incas», y «khipuy», anudar): las cuatro están en el mismo glosario.
+
 El nombre de la maestra, Sumaq, también sale de ahí: «Sumaq: agradable, que agrada», y «sumaq aqha: rica chicha». Las que no
 aparecían en el glosario («pukllay», «tapuy») no se han usado. El sello del pasaporte dice «Perú», en español.
