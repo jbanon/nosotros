@@ -839,6 +839,10 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Cuento(Madagascar, "discusiones", "Dos discusiones", "Una avispa y un saltamontes se dicen lo feos que son, y unos patos se ríen de unas palomas desde su charca. Un cuento betsileo y otro antambahoaka."),
         Historia(Madagascar, "piraguas", "Los que llegaron en piragua", "Por qué en Madagascar se cuenta casi igual que en Hawái: seis mil kilómetros de océano, un río de Borneo y lo que venía en el barco."),
         Historia(Madagascar, "sola", "La isla que se quedó sola", "Una isla que se soltó de todo, una balsa con lémures, un dedo que hace de pájaro carpintero y un pájaro de tres metros que ya no está."),
+        Cuento(Sudafrica, "carnero", "El leopardo y el carnero", "Un leopardo que nunca ha visto un carnero, un chacal que se ata a él con una correa y un corderito que llora a tiempo. Un cuento nama."),
+        Cuento(Sudafrica, "juicio", "El juicio del babuino", "Al sastre le han roto la ropa y nadie ha sido: el ratón dice que el gato, el gato que el perro, y así hasta la hormiga. Un cuento nama en cadena."),
+        Historia(Sudafrica, "celacanto", "El pez que no estaba muerto", "En 1938, la señora de un museo ve en el puerto un pez que todos los sabios daban por desaparecido hacía 66 millones de años."),
+        Historia(Sudafrica, "colas", "El día que un país hizo cola", "Qué era el apartheid, los veintisiete años de Nelson Mandela y los días de abril de 1994 en que todos votaron por primera vez."),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen

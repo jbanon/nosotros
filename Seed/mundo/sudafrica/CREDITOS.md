@@ -67,6 +67,46 @@ ficha la toma del archivo de música sudafricana de la Universidad de KwaZulu-Na
 público (intérprete muerto en 1932). Que sea la primera grabación de la canción se dice a menudo; no se ha contrastado y
 la app no lo afirma. Los datos de Sontonga (maestro y director de coro, xhosa, la compuso en 1897 para su escuela, murió en
 1905; primera parte del himno desde 1994) salen de su artículo de Wikipedia en inglés, consultado el 2026-12-29.
+Los datos de Sol Plaatje que da la app (escritor y periodista; sus viajes a Inglaterra en defensa de los suyos; 1876-1932)
+están contrastados por Atlas en su artículo de Wikipedia en inglés («Sol Plaatje», consultado el 2026-12-29), que añade
+que fue miembro fundador y primer secretario general del congreso que luego fue el ANC. La fecha del disco, 16-10-1923, es
+la de la ficha de Commons. Sin cambios en el texto.
+
+## Historia y cuentos (`sudafrica/cuentos/`, `sudafrica/historia/`, imágenes en `img/mundo/sudafrica/historia/`)
+
+Los cuentos son tradicionales nama (khoekhoe), contados de nuevo por nosotros a partir de W. H. I. Bleek, «Reynard the Fox
+in South Africa; or, Hottentot Fables and Tales» (Londres, Trübner, 1864; Bleek murió en 1875: dominio público), ejemplar
+digitalizado en Internet Archive. El título se cita tal cual por ser el del libro; la palabra que usa hoy es ofensiva y
+la app dice «khoekhoe» y «nama».
+- «El leopardo y el carnero»: n.º 13, «The Leopard and the Ram», que Bleek toma de James E. Alexander, «Expedition of
+  Discovery into the Interior of Africa» (1838). En el original el carnero pellizca a la cría para que llore y el chacal
+  llega «medio muerto».
+- «El juicio del babuino»: n.º 17, «The Judgment of the Baboon», fábula de Namaqualand del manuscrito en lengua nama del
+  misionero G. Krönlein. En el original los castigos son morder, pegar y quemar; se ha quitado el final sobre el babuino.
+
+| Fichero | Qué es | Fuente | Autor | Licencia |
+|---|---|---|---|---|
+| `marjorie.webp` | Marjorie Courtenay-Latimer con el celacanto montado, tras el hallazgo | <https://commons.wikimedia.org/wiki/File:Marjorie_Courtenay-Latimer_and_Coelacanth.jpg> | Autor desconocido | Dominio público en Sudáfrica (fotografía de más de 50 años, según la ficha) |
+| `vivo.webp` | Celacanto vivo a 69 m frente a Pumula, costa sur de KwaZulu-Natal, 22-11-2019; de un artículo del South African Journal of Science (2020) | <https://commons.wikimedia.org/wiki/File:Coelacanth_off_Pumula_on_the_KwaZulu-Natal_South_Coast,_South_Africa,_on_22_November_2019.png> | Bruce A. S. Henderson | CC BY 4.0 |
+| `museo.webp` | Celacanto conservado en el Museo de Historia Natural de Viena (pescado en 1974 en las Comoras; 170 cm) | <https://commons.wikimedia.org/wiki/File:Latimeria_Chalumnae_-_Coelacanth_-_NHMW.jpg> | Alberto Fernandez Fernandez | CC BY-SA 3.0 |
+| `encuentro.webp` | «First Encounter, Johannesburg, 1994»; en Commons, en la categoría de Nelson Mandela en 1994 | <https://commons.wikimedia.org/wiki/File:First_Encounter,_Johannesburg_in_1994.jpg> | George Hallett | CC BY-SA 3.0 (permiso registrado, ticket VRT 2013051110002087) |
+| `voto.webp` | Foto oficial de Mandela votando en la escuela de Ohlange, Inanda (Durban), abril de 1994 | <https://commons.wikimedia.org/wiki/File:Mandela_voting_in_1994.jpg> | Paul Weinberg | CC BY-SA 3.0 (donada por el autor) |
+
+Las imágenes están reducidas a 900 px de ancho como máximo, sin otros cambios.
+
+Fuentes de los datos (Wikipedia en inglés, consultada el 2026-12-29):
+- «El pez que no estaba muerto»: «Marjorie Courtenay-Latimer» (fechas de su vida, el museo en 1931, el 22-12-1938, el
+  *Nerine* y el capitán Goosen, el taxi, el depósito y el frigorífico, el disecador, J. L. B. Smith y el 16 de febrero, las
+  dos citas, el nombre científico, los catorce años), «Coelacanth» (66 millones de años; parentesco con los animales de
+  cuatro patas) y «West Indian Ocean coelacanth» (1952 en las Comoras, profundidad, tamaño y peso, en peligro crítico).
+  La cita de ella es de sus recuerdos del hallazgo, tal como la recoge el artículo; la de Smith, igual.
+- «El día que un país hizo cola»: «Apartheid» (1948-1994, el significado, playas, autobuses, escuelas y bancos separados),
+  «Nelson Mandela» (1918, Mvezo, abogado, veintisiete años preso, dieciocho en la isla Robben desde 1964, liberado por De
+  Klerk el 11-2-1990, Nobel compartido, presidente el 10-5-1994, votó en la escuela de Ohlange, Madiba, murió en 2013),
+  «1994 South African general election» (26-29 de abril, las colas, 19.726.579 votos, la bandera a medianoche del 26 al 27,
+  el Día de la Libertad), «Nkosi Sikelel' iAfrika» y «National anthem of South Africa» (los dos himnos desde 1994, uno solo
+  desde 1997, cinco lenguas), «Flag of South Africa» (seis colores, 27-4-1994) y «Robben Island» (en la bahía de la Mesa).
+  Que Mandela votaba por primera vez lo dice la ficha de Commons de la foto. No hay citas de Mandela.
 
 ## Palabras en las lenguas del país (sellos y diario)
 
