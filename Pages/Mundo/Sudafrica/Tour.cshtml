@@ -1,0 +1,36 @@
+@page
+@model Love.Pages.Mundo.Sudafrica.TourModel
+@{
+    ViewData["Title"] = "Un paseo por Sudáfrica";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosSudafrica" />
+<div class="mu mu-china mu-sudafrica tr">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Sudafrica" aria-label="Volver a Sudáfrica">‹</a>
+        <span class="mu-sello" lang="en-ZA" title="hamba · andar, en zulú">hamba</span>
+        <div>
+            <p class="cq-ante">Sudáfrica · Quieta y mira</p>
+            <h1>Un paseo por Sudáfrica</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-meerkat" aria-hidden="true"><use href="#mu-meerkat" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">El maestro Meerkat <span>de guardia · lo ve todo desde su montículo</span></p>
+            <p>«Antes de las pruebas, el país. Son @Model.Laminas.Count paradas. En cada una, te paras. Luego miras. En ese orden.»</p>
+            <p class="mu-acota">Unos cinco minutos. Briska ha visto las nueve paradas en dos, sin frenar. Le he preguntado qué había en la cuarta. Dice que colores.</p>
+        </div>
+    </section>
+
+    <partial name="_TourLaminas" model="Model" />
+
+    <footer class="tr-fin">
+        <p>«Visto. Ahora dime qué has visto.»</p>
+        <a class="mu-boton" href="/Mundo/Sudafrica">Volver a Sudáfrica</a>
+    </footer>
+</div>

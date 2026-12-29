@@ -589,7 +589,30 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
-    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia, Marruecos, Senegal, Eeuu, Mexico, Peru, Brasil, Antartida, Australia, Madagascar];
+    /// <summary>La vigesimosegunda parada. Solo existe para los demás a partir de <c>Abre</c>. El juego (Safari de Briska) lo hace
+    /// Sonnet. El país tiene doce lenguas oficiales: cada sello va en una distinta (criterio de Arq), todas comprobadas en
+    /// Wikcionario (Seed/mundo/sudafrica/CREDITOS.md).</summary>
+    public static readonly Pais Sudafrica = new("sudafrica", "Sudáfrica", "South Africa", "en-ZA", "/Mundo/Sudafrica")
+    {
+        Parada = "Vigesimosegunda parada", Icono = "mu-suricata", Maestro = "El maestro Meerkat", Lon = 21, Lat = -27, Episodio = 22,   // el Kalahari
+        Abre = new DateTime(2027, 5, 20, 16, 0, 0),
+        Resumen = "El maestro Meerkat, un suricata centinela que habla bajo y no se vuelve; cinco pruebas, seis Briskas y una perra que sale movida en todas las fotos.",
+        Emoji = "📷", SalaTexto = "Seis disfraces más. La de la cámara tiene un carrete entero de fotos de su propia oreja.", BriskaSello = "centinela",
+        Pruebas =
+        [
+            new("arcade", "bona", "bona · ver, en sotho", "La prueba de la vista", "Safari de Briska: fotos desde el todoterreno, con un carrete de 24. Los puntos de todos los paseos se suman.", "/Juegos/Safari?de=mundo", "Vista", "fotografa"),
+            new("puzzles", "linda", "linda · esperar, en zulú", "La prueba de la paciencia", "Tres fotos en trozos. Se mira la pieza, se espera, y ella sola dice dónde va.", "/Mundo/Sudafrica/Puzzles", "Paciencia", "pinguina") { Pronto = true },
+            new("murdokus", "ruik", "ruik · oler, en afrikáans", "La prueba del olfato", "Ha pasado algo en la madriguera. El maestro estaba de guardia, mirando hacia fuera.", "/Mundo/Sudafrica/Murdokus", "Olfato", "chacal") { Pronto = true },
+            new("cuentos", "mamela", "mamela · escuchar, en xhosa", "La prueba del oído", "Dos cuentos muy viejos, con un chacal que es listo y lo sabe.", "/Mundo/Sudafrica/Cuentos", "Oído", "protea") { Pronto = true },
+            new("historia", "khumbula", "khumbula · recordar, en suazi", "La prueba de la memoria", "Un pez que todo el mundo daba por desaparecido, y un día en que un país entero hizo cola.", "/Mundo/Sudafrica/Historia", "Memoria", "celacanta") { Pronto = true },
+        ],
+        Extras =
+        [
+            new("tour", "hamba", "hamba · andar, en zulú", "Un paseo por Sudáfrica", "En cada parada, te paras. Luego miras. En ese orden.", "/Mundo/Sudafrica/Tour") { Pronto = true },
+        ],
+    };
+
+    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia, Marruecos, Senegal, Eeuu, Mexico, Peru, Brasil, Antartida, Australia, Madagascar, Sudafrica];
     /// <summary>
     /// Las que se enseñan en el mapa y en el pasaporte: las que ya puede abrir y, cerrada, solo la siguiente («próximamente»).
     /// De las de más allá no se dice ni el nombre: el destino es sorpresa.
@@ -628,6 +651,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(Grecia.Despedida, "grecia/sello.md", "diario", "De cómo nos sellaron despacio", "Diario de Bripulgosa · Grecia, último día", "ΕΛΛΑΔΑ", "Sellado", "/Mundo", "grecia"),
         new(Senegal.Llegada, "senegal/llegada.md", "diario", "De cómo llegamos a Senegal y Briska se comió el juego", "Diario de Bripulgosa · Senegal, día 1", "tukki", "Leído", "/Mundo/Senegal", "senegal"),
         new(Eeuu.Llegada, "eeuu/llegada.md", "diario", "De cómo llegamos a Estados Unidos y Briska quiso mandar en la bola", "Diario de Bripulgosa · Estados Unidos, día 1", "trip", "Leído", "/Mundo/EstadosUnidos", "eeuu"),
+        new(Sudafrica.Llegada, "sudafrica/llegada.md", "diario", "De cómo llegamos a Sudáfrica y Briska salió movida", "Diario de Bripulgosa · Sudáfrica, día 1", "dumela", "Leído", "/Mundo/Sudafrica", "sudafrica"),
         new(Madagascar.Llegada, "madagascar/llegada.md", "diario", "De cómo llegamos a Madagascar y Briska llegó la primera a ninguna parte", "Diario de Bripulgosa · Madagascar, día 1", "salama", "Leído", "/Mundo/Madagascar", "madagascar"),
         new(Australia.Llegada, "australia/llegada.md", "diario", "De cómo llegamos a Australia y Briska saltó sin mirar", "Diario de Bripulgosa · Australia, día 1", "g'day", "Leído", "/Mundo/Australia", "australia"),
         new(Antartida.Llegada, "antartida/llegada.md", "diario", "De cómo llegamos a la Antártida y Briska no supo parar", "Diario de Bripulgosa · Antártida, día 1", "hielo", "Leído", "/Mundo/Antartida", "antartida"),

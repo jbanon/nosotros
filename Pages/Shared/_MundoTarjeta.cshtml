@@ -23,15 +23,31 @@
     var antartida = Love.Services.MundoBriska.Antartida.YaAbierto;
     var australia = Love.Services.MundoBriska.Australia.YaAbierto;
     var madagascar = Love.Services.MundoBriska.Madagascar.YaAbierto;
+    var sudafrica = Love.Services.MundoBriska.Sudafrica.YaAbierto;
     var nuevoMundo = false;
     if (int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var uidMundo))
     {
         var hechoMundo = await MundoB.Hecho(uidMundo);
         nuevoMundo = !hechoMundo.Contains(Love.Services.MundoBriska.Visto)
-            || (madagascar ? !hechoMundo.Contains(Love.Services.MundoBriska.Madagascar.Llegada) : australia ? !hechoMundo.Contains(Love.Services.MundoBriska.Australia.Llegada) : antartida ? !hechoMundo.Contains(Love.Services.MundoBriska.Antartida.Llegada) : brasil ? !hechoMundo.Contains(Love.Services.MundoBriska.Brasil.Llegada) : peru ? !hechoMundo.Contains(Love.Services.MundoBriska.Peru.Llegada) : mexico ? !hechoMundo.Contains(Love.Services.MundoBriska.Mexico.Llegada) : eeuu ? !hechoMundo.Contains(Love.Services.MundoBriska.Eeuu.Llegada) : senegal ? !hechoMundo.Contains(Love.Services.MundoBriska.Senegal.Llegada) : marruecos ? !hechoMundo.Contains(Love.Services.MundoBriska.Marruecos.Llegada) : grecia ? !hechoMundo.Contains(Love.Services.MundoBriska.Grecia.Llegada) : italia ? !hechoMundo.Contains(Love.Services.MundoBriska.Italia.Llegada) : francia ? !hechoMundo.Contains(Love.Services.MundoBriska.Francia.Llegada) : reinounido ? !hechoMundo.Contains(Love.Services.MundoBriska.ReinoUnido.Llegada) : noruega ? !hechoMundo.Contains(Love.Services.MundoBriska.Noruega.Llegada) : laponia ? !hechoMundo.Contains(Love.Services.MundoBriska.Laponia.Llegada) : rusia ? !hechoMundo.Contains(Love.Services.MundoBriska.Rusia.Llegada) : egipto ? !hechoMundo.Contains(Love.Services.MundoBriska.Egipto.Llegada) : arabia ? !hechoMundo.Contains(Love.Services.MundoBriska.Arabia.Llegada) : india ? !hechoMundo.Contains(Love.Services.MundoBriska.India.Llegada) : japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
+            || (sudafrica ? !hechoMundo.Contains(Love.Services.MundoBriska.Sudafrica.Llegada) : madagascar ? !hechoMundo.Contains(Love.Services.MundoBriska.Madagascar.Llegada) : australia ? !hechoMundo.Contains(Love.Services.MundoBriska.Australia.Llegada) : antartida ? !hechoMundo.Contains(Love.Services.MundoBriska.Antartida.Llegada) : brasil ? !hechoMundo.Contains(Love.Services.MundoBriska.Brasil.Llegada) : peru ? !hechoMundo.Contains(Love.Services.MundoBriska.Peru.Llegada) : mexico ? !hechoMundo.Contains(Love.Services.MundoBriska.Mexico.Llegada) : eeuu ? !hechoMundo.Contains(Love.Services.MundoBriska.Eeuu.Llegada) : senegal ? !hechoMundo.Contains(Love.Services.MundoBriska.Senegal.Llegada) : marruecos ? !hechoMundo.Contains(Love.Services.MundoBriska.Marruecos.Llegada) : grecia ? !hechoMundo.Contains(Love.Services.MundoBriska.Grecia.Llegada) : italia ? !hechoMundo.Contains(Love.Services.MundoBriska.Italia.Llegada) : francia ? !hechoMundo.Contains(Love.Services.MundoBriska.Francia.Llegada) : reinounido ? !hechoMundo.Contains(Love.Services.MundoBriska.ReinoUnido.Llegada) : noruega ? !hechoMundo.Contains(Love.Services.MundoBriska.Noruega.Llegada) : laponia ? !hechoMundo.Contains(Love.Services.MundoBriska.Laponia.Llegada) : rusia ? !hechoMundo.Contains(Love.Services.MundoBriska.Rusia.Llegada) : egipto ? !hechoMundo.Contains(Love.Services.MundoBriska.Egipto.Llegada) : arabia ? !hechoMundo.Contains(Love.Services.MundoBriska.Arabia.Llegada) : india ? !hechoMundo.Contains(Love.Services.MundoBriska.India.Llegada) : japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
     }
 }
-@if (madagascar)
+@if (sudafrica)
+{
+<a class="mu-tarjeta mu-tarjeta-sudafrica" href="/Mundo">
+    <span class="mu-tarjeta-arte" aria-hidden="true">
+    <svg class="mu-tarjeta-farol mu-tarjeta-cupula" viewBox="0 0 48 38" aria-hidden="true"><g stroke="#3a2a1c" stroke-width="1.400" stroke-linejoin="round" stroke-linecap="round"><path d="M8 37q8-5 32 0z" fill="#c8643a" /><path d="M19 35c8 2 14-2 16-8" fill="none" stroke-width="2.600" /><path d="M19 35c-2-8-1-16 1-21h8c2 5 3 13 1 21z" fill="#d8b888" /><path d="M21.500 35c-1-6 0-11 1-14h3c1 3 2 8 1 14z" fill="#f2e2c4" stroke="none" /><path d="M20 22c-2 2-2 5 0 6M28 22c2 2 2 5 0 6" fill="none" /><path d="M18 9c0-4 2.500-6 6-6s6 2 6 6-2 6.500-6 6.500S18 13 18 9z" fill="#d8b888" /><path d="M18.500 6.500l-2-2M29.500 6.500l2-2" stroke-width="2.200" /></g><path d="M19.800 8.500c.8-1.600 3-1.600 3.400 0-.4 1.600-3 1.600-3.400 0zM24.800 8.500c.4-1.600 2.600-1.600 3.400 0-.8 1.600-3 1.600-3.400 0z" fill="#3a2a1c" /><path d="M23 12h2l-1 1.400z" fill="#3a2a1c" /></svg>
+    <span class="mu-tarjeta-hanzi" lang="en-ZA" aria-hidden="true">South Africa</span>
+    </span>
+    <span class="mu-tarjeta-txt">
+        <small>Briska por el mundo@(nuevoMundo ? " · ¡nuevo!" : "")</small>
+        <b>Vigesimosegunda parada: Sudáfrica</b>
+        <span>@(nuevoMundo ? "Una montaña con mantel, un todoterreno, veinticuatro fotos movidas y un centinela." : "El maestro Meerkat, un suricata de guardia; cinco pruebas y una perra que sale movida en todas las fotos.")</span>
+    </span>
+    <span class="mu-tarjeta-ir" aria-hidden="true">›</span>
+</a>
+}
+else if (madagascar)
 {
 <a class="mu-tarjeta mu-tarjeta-madagascar" href="/Mundo">
     <span class="mu-tarjeta-arte" aria-hidden="true">

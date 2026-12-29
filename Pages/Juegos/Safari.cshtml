@@ -11,7 +11,8 @@
 }
 <div class="sf" id="sf" data-mejor="@f.P" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
     <header class="sf-cab">
-        <a class="sf-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        @{ var deMundo = Request.Query["de"] == "mundo"; }
+        <a class="sf-volver" href="@(deMundo ? "/Mundo/Sudafrica" : "/Juegos")" aria-label="@(deMundo ? "Volver a Sudáfrica" : "Volver a Juegos")">‹</a>
         <div><p class="sf-ante">Briska por el mundo</p><h1>Safari de Briska</h1></div>
     </header>
     <p class="sf-entrada">El todoterreno avanza, los animales salen cuando quieren y hay 24 fotos en el carrete. Briska va de ayudante: asoma las orejas delante del objetivo.</p>

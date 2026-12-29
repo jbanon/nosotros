@@ -300,7 +300,18 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("maki", "Briska Maki", "Disfraz de lémur de cola anillada: antifaz negro y una cola larguísima a rayas, bien alta. Así no se pierde nadie. De vez en cuando se vuelve a mirar si la siguen.", Como: "Se gana con el sello de Madagascar en el pasaporte"),
     ];
 
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal, ["eeuu"] = Eeuu, ["mexico"] = Mexico, ["peru"] = Peru, ["brasil"] = Brasil, ["antartida"] = Antartida, ["australia"] = Australia, ["madagascar"] = Madagascar };
+    /// <summary>Las de «Briska por el mundo · Sudáfrica»: cada una se gana con una prueba del maestro Meerkat.</summary>
+    public static readonly Briska[] Sudafrica =
+    [
+        new("fotografa", "Briska Fotógrafa", "Chaleco de muchos bolsillos, sombrero y una cámara colgada. Tiene un carrete entero revelado: veinticuatro fotos de su propia oreja. Dice que es una serie.", Como: "Se gana con la prueba de la vista de Sudáfrica"),
+        new("pinguina", "Briska Pingüina de Playa", "Disfraz de pingüino africano: blanco y negro, con una raya negra en el pecho y una mancha rosa encima del ojo. Estos pingüinos viven en una playa, al sol. Ella ha preguntado dónde está el hielo.", Como: "Se gana montando los puzzles de la prueba de la paciencia de Sudáfrica"),
+        new("chacal", "Briska Chacal", "Orejas grandes de punta, lomo oscuro y una cola con mucho pelo. El chacal de los cuentos es el más listo de la sabana. Ella lleva el disfraz. Lo otro, ya se verá.", Como: "Se gana resolviendo los casos de la prueba del olfato de Sudáfrica"),
+        new("protea", "Briska Protea", "Disfraz de protea, la flor del país: una corona enorme de pétalos rosas alrededor de la cabeza. Es una flor que aguanta el fuego y vuelve a salir. Ella aguanta cinco minutos sin rascarse.", Como: "Se gana escuchando los cuentos del maestro Meerkat"),
+        new("celacanta", "Briska Celacanta", "Disfraz de celacanto: un pez azul con lunares blancos y muchas aletas, que todo el mundo daba por desaparecido hasta que alguien se fijó. A ella también la dan por perdida a veces. Suele estar en la cocina.", Como: "Se gana leyendo la historia de Sudáfrica"),
+        new("centinela", "Briska Centinela", "Disfraz de suricata: de pie, derecha, con antifaz y las patas recogidas delante. Mientras los demás comen, ella vigila. Quieta. Mirando. Es la primera vez que le pasa.", Como: "Se gana con el sello de Sudáfrica en el pasaporte"),
+    ];
+
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal, ["eeuu"] = Eeuu, ["mexico"] = Mexico, ["peru"] = Peru, ["brasil"] = Brasil, ["antartida"] = Antartida, ["australia"] = Australia, ["madagascar"] = Madagascar, ["sudafrica"] = Sudafrica };
     /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
     public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";
