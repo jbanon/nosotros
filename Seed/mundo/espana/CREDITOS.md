@@ -111,3 +111,29 @@ Imágenes (`img/mundo/espana/historia/`), descargadas de Wikimedia Commons el 20
 | `techo.webp` | Dibujo del techo publicado por Sautuola en 1880 (la ficha no trae descripción; el dato sale de sus categorías y del pie del artículo «Cave of Altamira») | <https://commons.wikimedia.org/wiki/File:Altamira-1880.jpg> | Marcelino Sanz de Sautuola | Dominio público |
 | `mapa.webp` | Mapa en español de la primera circunnavegación (2011), PNG de 1280 px del SVG, sobre fondo blanco | <https://commons.wikimedia.org/wiki/File:Magellan_Elcano_Circumnavigation-es.svg> | Sémhur; versión en español de Armando-Martin | CC BY-SA 3.0 |
 | `victoria.webp` | La nao Victoria, detalle de un mapa del Pacífico de Abraham Ortelius (1590) | <https://commons.wikimedia.org/wiki/File:Detail_from_a_map_of_Ortelius_-_Magellan%27s_ship_Victoria.png> | Abraham Ortelius | Dominio público |
+
+## Música (`Seed/mundo/espana/musica/`)
+
+| Fichero | Qué es | Origen | Autor | Intérprete | Licencia |
+|---|---|---|---|---|---|
+| `danza5.m4a` | Danza española n.º 5 («Andaluza»), a la guitarra | <https://commons.wikimedia.org/wiki/File:20091104_Sharon_Isbin_-_Enrique_Granados,_Spanish_Dance_number_5_of_12,_1890.ogg> | Enrique Granados (1867-1916) | Sharon Isbin, concierto para estudiantes en la Casa Blanca, 4-11-2009 | Obra: dominio público. Interpretación: CC BY 3.0 (la ficha añade que es asumible PD-release). Grabación: PD-USGov |
+| `capricho.m4a` | «Capricho árabe» | <https://commons.wikimedia.org/wiki/File:Capricho_%C3%A1rabe_F_Tarrega_Agust%C3%ADn_Barrios_2475e_17-04-28_Ode%C3%B3n_202-A_(ySZzZPVtSVo).ogg> | Francisco Tárrega (1852-1909) | Agustín Barrios (1885-1944), Disco Nacional Odeón n.º 202, lado A, 17-4-1928 | Dominio público (PD-old-70 y PD-US-expired, según la ficha) |
+| `fondo.m4a` | «Recuerdos de la Alhambra» | <https://commons.wikimedia.org/wiki/File:Recuerdos_de_la_Alhambra.ogg> | Francisco Tárrega (1852-1909) | Carlo Alberto Boni, 29-9-2011, obra propia | CC BY-SA 3.0 |
+
+Candidatas buscadas y descargadas de Wikimedia Commons por Atlas; elegidas por Arq el 2026-12-29 entre cinco; Javier puede
+cambiarlas. Fichas leídas enteras en Commons (Atlas y Fable, 2026-12-29), obra e interpretación por separado. Nadie las ha
+podido oír. Cambios: silencio de los extremos recortado y volumen igualado a −19 LUFS. A la danza se le han quitado, además,
+el medio segundo inicial y los aplausos del final (la música acaba en 4:48, siguen casi siete segundos de silencio y luego
+el público): la pieza va entera. `fondo.m4a` (la música de fondo de la portada, apagada por defecto) es «Recuerdos de la
+Alhambra» entera, con fundido de entrada de 1,5 s y de salida de 6 s, en bucle, a −28 LUFS; como su licencia pide atribución,
+el autor, el intérprete y la licencia se dicen en la página de música.
+
+Dos avisos de derechos, para que consten: (1) el disco de 1928 es de dominio público en España (autor muerto en 1909,
+intérprete en 1944, fonograma de hace casi un siglo), pero en Estados Unidos las grabaciones sonoras de 1928 no entran en
+dominio público hasta 2029, así que la etiqueta PD-US-expired de la ficha es discutible; la app es privada y se usa en
+España. (2) El fichero de Commons del disco procede de un vídeo de YouTube que digitaliza el disco.
+
+Datos de los textos (Fable, 2026-12-29), de la Wikipedia en inglés: «Twelve Spanish Dances» (para piano; publicadas y
+estrenadas en 1890; la quinta, «Andaluza»), «Capricho árabe» (1892), «Recuerdos de la Alhambra» (Tárrega, guitarrista y
+compositor) y «Agustín Barrios» (guitarrista y compositor paraguayo, 1885-1944). Que la quinta danza sea «la más conocida»
+y que hoy se oiga más a la guitarra no lo dice esa fuente con esas palabras: se ha quitado del texto.

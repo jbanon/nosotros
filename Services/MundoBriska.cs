@@ -710,6 +710,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Extras =
         [
             new("tour", "paseo", "paseo · por aquí cerca", "Un paseo por España", "Nueve paradas que estaban a la vuelta de la esquina.", "/Mundo/Espana/Tour"),
+            new("musica", "música", "música · de aquí", "Dos guitarras", "Una danza de Granados tocada en un concierto y un «Capricho árabe» de Tárrega en un disco de 1928.", "/Mundo/Espana/Musica"),
         ],
     };
 
