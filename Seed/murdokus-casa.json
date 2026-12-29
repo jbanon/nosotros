@@ -5039,6 +5039,138 @@
         1
       ],
       "explicacion": "Briska no tenía un calcetín a rayas; como de ella vale una cosa o la otra, iba detrás de la maestra. Quien iba detrás de la maestra no tenía una hoja, y Briska tampoco el calcetín: tenía la rama. El sifaka, entonces, no tenía la rama, así que iba en medio de la fila. Al camaleón le queda ir encima de una de la fila, y quien iba encima no tenía el calcetín: tenía la hoja. El calcetín a rayas era del sifaka. Lo encontró tendido en la furgoneta, es del conductor, y se lo puso en la cola, que la suya es blanca y sin gracia. Luego se metió en medio de la fila, andando de lado, con la cola en alto como las demás. Nadie lo notó hasta contar. El camaleón iba de viaje en el lomo de la sexta, tapado con su hoja, y tampoco lo notó nadie, pero él no tiene cola que levantar. El conductor ha recuperado su calcetín. El sifaka ha preguntado si mañana puede venir otra vez, sin calcetín. La maestra ha dicho que entonces serán quince, y que se cuenta igual."
+    },
+    {
+      "id": "huevo-de-la-despensa",
+      "titulo": "El huevo de la despensa",
+      "dificultad": "fácil",
+      "coleccion": "sudafrica",
+      "protagonistas": [
+        "Briska",
+        "el maestro Meerkat"
+      ],
+      "caso": "En la madriguera hay un cuarto fresco, al fondo, donde se guarda lo que sobra. Ayer sobró un huevo. Hoy, a la hora de repartirlo, no estaba: solo el hueco en la arena. El maestro Meerkat estaba arriba, en su montículo, de guardia, mirando hacia fuera. Dice, sin volverse, que por fuera no ha entrado nadie que él no haya visto, y que han entrado tres. Lo de dentro no lo ve: para eso habría que ser dos. Los tres son Briska, un chacal que pasaba y una de las crías. Cada uno estaba en un sitio y cada uno tenía una cosa. Quien tenía un huevo es quien se lo llevó.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El chacal",
+            "La cría"
+          ],
+          "cortos": [
+            "Briska",
+            "Chacal",
+            "Cría"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En la puerta de arriba",
+            "En el túnel largo",
+            "Asomada a la despensa"
+          ],
+          "cortos": [
+            "Puerta",
+            "Túnel",
+            "Despensa"
+          ]
+        },
+        {
+          "nombre": "¿Qué tenía?",
+          "items": [
+            "Un huevo",
+            "Un saltamontes",
+            "Una pluma"
+          ],
+          "cortos": [
+            "Huevo",
+            "Saltamontes",
+            "Pluma"
+          ]
+        }
+      ],
+      "pistas": [
+        "Quien estaba asomada a la despensa no tenía una pluma.",
+        "Briska no estaba en la puerta de arriba. Allí hay que estarse quieta, que es por donde se vigila.",
+        "Briska no estaba en el túnel largo. No cabe: lo ha probado.",
+        "La cría no estaba en la puerta de arriba. Todavía no la dejan.",
+        "De la cría, una cosa o la otra, pero no las dos: o estaba en la puerta de arriba, o tenía un huevo."
+      ],
+      "remate": "Un hueco en la arena del tamaño de un huevo. ¿Quién tenía un huevo?",
+      "solucion": [
+        2,
+        1,
+        0
+      ],
+      "explicacion": "Briska no estaba en la puerta de arriba ni en el túnel largo: estaba asomada a la despensa. La cría no estaba en la puerta de arriba, así que estaba en el túnel largo; y como de ella vale una cosa o la otra, tenía el huevo. Al chacal le queda la puerta de arriba. Quien estaba asomada a la despensa no tenía una pluma, de modo que Briska tenía el saltamontes y la pluma era del chacal. La cría no se lo comió: se lo llevó rodando por el túnel largo, empujándolo con el hocico, porque quería ver qué salía. Lo tenía tapado con arena, calentito. El chacal solo había venido a oler; la pluma se la encontró por el camino. Y Briska metió la cabeza en la despensa detrás de un saltamontes, y allí se quedó, con medio cuerpo fuera, moviendo las patas de atrás. El huevo se ha repartido. A la cría le han explicado que de ese no iba a salir nada. No se lo ha creído del todo."
+    },
+    {
+      "id": "ladrido-de-mentira",
+      "titulo": "El ladrido de mentira",
+      "dificultad": "difícil",
+      "coleccion": "sudafrica",
+      "protagonistas": [
+        "Briska",
+        "el maestro Meerkat"
+      ],
+      "caso": "A media mañana sonó el ladrido: corto, seco, el de «arriba». Los veinte soltaron lo que tenían y se metieron en la madriguera. Pero en el cielo no había nada. Y cuando salieron, faltaba el escorpión más gordo de la mañana, que uno había dejado a medio pelar. El maestro Meerkat estaba en su montículo, mirando hacia fuera. Dice, sin volverse, que él no ha ladrado. Que el ladrido era igual que el suyo, pero venía de más alto. Por allí cerca había tres: Briska, un drongo, que es un pájaro negro con la cola partida, y un springbok. Cada uno estaba en un sitio y cada uno tenía una cosa. Quien tenía un escorpión es quien dio el ladrido de mentira.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El drongo",
+            "El springbok"
+          ],
+          "cortos": [
+            "Briska",
+            "Drongo",
+            "Springbok"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En el cauce seco",
+            "A la sombra de la acacia",
+            "En la rama más alta"
+          ],
+          "cortos": [
+            "Cauce",
+            "Sombra",
+            "Rama"
+          ]
+        },
+        {
+          "nombre": "¿Qué tenía?",
+          "items": [
+            "Un palo",
+            "Un escorpión",
+            "Una mata de hierba"
+          ],
+          "cortos": [
+            "Palo",
+            "Escorpión",
+            "Hierba"
+          ]
+        }
+      ],
+      "pistas": [
+        "Quien estaba en la rama más alta no tenía una mata de hierba.",
+        "Del drongo, una cosa o la otra, pero no las dos: o estaba en el cauce seco, o tenía un escorpión.",
+        "Quien estaba a la sombra de la acacia no tenía una mata de hierba.",
+        "Briska no estaba en el cauce seco. Fue, pero no se quedó.",
+        "Del drongo, una cosa o la otra, pero no las dos: o estaba en la rama más alta, o tenía un palo."
+      ],
+      "remate": "Un ladrido sin águila y un escorpión que falta. ¿Quién tenía un escorpión?",
+      "solucion": [
+        1,
+        2,
+        1
+      ],
+      "explicacion": "La mata de hierba no estaba en la rama más alta ni a la sombra de la acacia: estaba en el cauce seco. Supón que el drongo estaba en el cauce seco. Entonces no tenía el escorpión; y como no estaba en la rama más alta, tendría el palo. Pero en el cauce seco estaba la hierba. No sale. Así que el drongo no estaba en el cauce seco: tenía el escorpión. No tenía, pues, el palo, y por eso estaba en la rama más alta. Briska no estaba en el cauce seco, luego estaba a la sombra de la acacia, y el springbok en el cauce, con su mata de hierba. El palo era de Briska. El drongo sabe imitar el ladrido de alarma de los suricatas, y lo usa: espera a que alguno tenga algo bueno entre las manos, ladra desde arriba, y cuando todos corren a esconderse, baja y se lo lleva. Eso lo hacen los drongos de verdad. El maestro lo sabía desde el principio. Ha dicho que la próxima vez mirará también la rama. Briska ha preguntado si a ella le sale ese ladrido. Lo ha probado. Los veinte ni han levantado la cabeza."
     }
   ]
 }

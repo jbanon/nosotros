@@ -107,6 +107,8 @@ Fuentes de los datos (Wikipedia en inglés, consultada el 2026-12-29):
   el Día de la Libertad), «Nkosi Sikelel' iAfrika» y «National anthem of South Africa» (los dos himnos desde 1994, uno solo
   desde 1997, cinco lenguas), «Flag of South Africa» (seis colores, 27-4-1994) y «Robben Island» (en la bahía de la Mesa).
   Que Mandela votaba por primera vez lo dice la ficha de Commons de la foto. No hay citas de Mandela.
+- Caso «El ladrido de mentira»: que el drongo imita la alarma de los suricatas para quitarles la comida sale de
+  «Fork-tailed drongo» (Wikipedia en inglés, consultada el 2026-12-29).
 
 ## Palabras en las lenguas del país (sellos y diario)
 
