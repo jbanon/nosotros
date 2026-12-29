@@ -681,6 +681,10 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Cuento(Peru, "sapo", "La carrera del sapo y el zorro", "Un cerro muy alto, un zorro que corre sin guardar nada y un sapo con muchísimos primos"),
         Historia(Peru, "caminos", "El camino grande", "Treinta mil kilómetros sin una rueda, unos muchachos que corrían por turnos y un puente de hierba que se hace nuevo cada año"),
         Historia(Peru, "quipus", "Las cuentas con nudos", "Un país enorme sin letras que lo apuntaba todo en cuerdas: los quipus, sus guardianes y los que aún no sabemos leer"),
+        Cuento(Brasil, "mono", "El mono que perdió el rabo", "Un rabo, una navaja, una sardina, un saco de harina y una guitarra: un cuento popular de Brasil que se va cantando"),
+        Cuento(Brasil, "jabuti", "El jabutí y la flauta", "Una tortuga que toca, una caja que no había que abrir y una piedra pintada: un cuento de los pueblos tupíes de la Amazonia"),
+        Historia(Brasil, "dumont", "El señor que aparcaba en el cielo", "Santos-Dumont, su dirigible atado a la puerta de un café, los doscientos veinte metros del 14-bis y la discusión de quién voló primero"),
+        Historia(Brasil, "rio", "El río sin otra orilla", "El Amazonas: de un hilo de agua en el Perú a un mar dulce, el viaje sin vuelta de Orellana, un delfín rosa y una ola que dura media hora"),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen

@@ -58,6 +58,25 @@ de 1,5 s y de salida de 6 s, en bucle, a −28 LUFS.
 Descartadas por Atlas: «Atraente» por Pixinguinha (grabación de 1940), «Escovado» (grabación de 1930), «Dengozo» (interpretación
 de 2026 que puede ser sintetizada), un MIDI y dos piezas cantadas.
 
+## Historia (`brasil/historia/*.md`, imágenes en `img/mundo/brasil/historia/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `14bis.webp` | Santos-Dumont a bordo del 14-bis (1906) | <https://commons.wikimedia.org/wiki/File:14-BIS.jpg> | Autor desconocido | Dominio público |
+| `vuelo.webp` | El 14-bis en vuelo, 12 de noviembre de 1906 | <https://commons.wikimedia.org/wiki/File:14_bis_(1906-11-12).jpg> | Autor desconocido | Dominio público |
+| `demoiselle.webp` | Santos-Dumont con su Demoiselle en el coche (1909) | <https://commons.wikimedia.org/wiki/File:Alberto_Santos-Dumont_with_Demoiselle.jpg> | Bain News Service, Biblioteca del Congreso de EE. UU. | Dominio público |
+| `meandro.webp` | El río Solimões desde un avión (2009) | <https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Amazon_Rainforest.jpg> | lubasi | CC BY-SA 2.0 |
+| `delta.webp` | Desembocadura del Amazonas, satélite Terra (2017) | <https://commons.wikimedia.org/wiki/File:Amazon_River_Delta_(MODIS_2017-09-15).jpg> | Jeff Schmaltz, MODIS Land Rapid Response Team, NASA GSFC | Dominio público |
+| `boto.webp` | Boto o delfín rosado (2019) | <https://commons.wikimedia.org/wiki/File:Boto_cor-de-rosa_-_Pink_dolphin_(46314897644).jpg> | Just a Brazilian man from Brazil | CC BY 2.0 |
+| `nenufar.webp` | Nenúfares gigantes en Manaos (2005) | <https://commons.wikimedia.org/wiki/File:17_Manaos._Nenúfares_gigantes.jpg> | Innomime (DCM) | CC BY-SA 3.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-29 y reducidas a 900 px de ancho como máximo, en WebP, sin más cambios.
+
+Cuentos: «El mono que perdió el rabo» es el cuento popular «O macaco e o rabo», que recogió Sílvio Romero en «Contos populares
+do Brasil» (1885), contado de nuevo y acortado (se han quitado dos de los cambios y se ha suavizado cómo pierde el rabo). «El
+jabutí y la flauta» es uno de los cuentos tupíes del jabutí que puso por escrito Couto de Magalhães en «O Selvagem» (1876), el
+del jabutí y el hombre, contado de nuevo.
+
 ## Las palabras de los sellos (portugués)
 
 Cada palabra está comprobada en el Wikcionario en portugués (<https://pt.wiktionary.org/wiki/>, consultado el 2026-12-29),
