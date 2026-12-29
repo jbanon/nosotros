@@ -143,6 +143,7 @@ y que hoy se oiga más a la guitarra no lo dice esa fuente con esas palabras: se
 Las mismas tres grabaciones, cortadas a la medida de las escenas con `tools/mundo/corto/musica25.sh`: «Recuerdos de la Alhambra» en
 la leyenda y, de un tirón, desde el camino hasta los créditos; «Capricho árabe» en la verdad y la maestra; la Danza n.º 5 en el
 entrenamiento. Autor, intérprete y licencia de las tres van escritos en los créditos del propio vídeo (la de «Recuerdos», CC BY-SA
-3.0, lo pide). Dibujos propios. Los textos salen de `llegada.md` y `sello.md`. Nadie lo ha oído: los cortes de música están hechos
+3.0, lo pide). Dibujos propios. Lo que pasa y lo que dicen los personajes sale de `llegada.md` y `sello.md`; las cartelas del
+entrenamiento, de los textos de las cinco pruebas; la leyenda, la verdad y los créditos son el molde de la serie. Nadie lo ha oído: los cortes de música están hechos
 por tiempos, no de oído.
 

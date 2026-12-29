@@ -1,6 +1,8 @@
 // «El pasaporte de las mil huellas · Episodio 25: España». El último: la vuelta a casa. Mismo molde que los demás (leyenda en
 // pergamino, la verdad, la maestra, el entrenamiento de las cinco pruebas, el momento y el sello) y un remate más largo y más quieto.
-// Cine mudo con música. 1080 × 1920 a 30 fps. El guion sale de Seed/mundo/espana/llegada.md y sello.md: no hay frase que no esté allí.
+// Cine mudo con música. 1080 × 1920 a 30 fps. El guion sale de Seed/mundo/espana/llegada.md y sello.md:
+// lo que dicen los personajes y lo que pasa está allí; las cartelas del entrenamiento salen de los textos de las cinco pruebas, y el
+// «Cuenta la leyenda…», la verdad y los créditos son el molde de la serie.
 // La escena de la familia (`conFamilia`) está hecha pero apagada: la decide Javier. Sin diálogos: solo están en la puerta, esperando.
 import React from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, Series, staticFile, useCurrentFrame, Easing} from 'remotion';
@@ -289,7 +291,7 @@ const SelloFinal = () => {
           </div>
           {/* su pata, con barro, que baja despacio y aprieta */}
           {s >= 60 && s < 110 && <svg width="1080" height="1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}><g transform={`translate(560 ${clave(s, [60, 92, 96, 102, 110], [-300, 760, 1010, 1010, -300], Easing.inOut(Easing.quad))})`}>
-            <rect x="-90" y="-1100" width="180" height="1100" rx="60" fill="#2b2b2e" stroke="#151515" strokeWidth="10" /><path d="M-110 -40q0 -60 110 -60t110 60v40q0 60 -110 60t-110 -60z" fill="#2b2b2e" stroke="#151515" strokeWidth="10" /><path d="M-110 10q0 50 110 50t110 -50" fill="none" stroke={E.barro} strokeWidth="22" strokeLinecap="round" />
+            <path d="M-80 -1100h160v1000q60 20 70 80q0 80 -60 90h-180q-60 -10 -60 -90q10 -60 70 -80z" fill="#2b2b2e" stroke="#151515" strokeWidth="10" strokeLinejoin="round" />{[-88, -30, 30, 88].map(x => <g key={x}><ellipse cx={x} cy={52} rx="30" ry="36" fill="#3d3d42" stroke="#151515" strokeWidth="8" /><path d={`M${x - 8} 84l8 16l8 -16z`} fill="#151515" /><ellipse cx={x} cy={64} rx="22" ry="14" fill={E.barro} /></g>)}<path d="M-50 -60q50 -24 100 0" fill="none" stroke="#6b6b78" strokeWidth="8" strokeLinecap="round" opacity=".6" />
           </g></svg>}
           {s >= 96 && <Huella x={560} y={1090} k={1.25} gira={-9} opacidad={.92} />}
         </Camara>
@@ -357,7 +359,7 @@ const Remate = () => {
   );
 };
 
-export const CREDITO_MUSICA25 = <>Música, a la guitarra: Granados, Danza española n.º 5 (Sharon Isbin, 2009, CC BY 3.0);<br />Tárrega, «Capricho árabe» (Agustín Barrios, disco de 1928, dominio público) y «Recuerdos<br />de la Alhambra» (Carlo Alberto Boni, 2011, CC BY-SA 3.0). Wikimedia Commons</>;
+export const CREDITO_MUSICA25 = <>Música, a la guitarra: Granados, Danza española n.º 5 (Sharon Isbin, 2009, CC BY 3.0); Tárrega, «Capricho árabe» (Agustín Barrios, disco de 1928, dominio público) y «Recuerdos de la Alhambra» (Carlo Alberto Boni, 2011, CC BY-SA 3.0). Wikimedia Commons</>;
 
 const Fin = () => <Creditos musica={CREDITO_MUSICA25} sello="España" fuente={SERIF} tamSello={.6} titulo="Episodio 25: España" briska="milhuellas" con={<>Con Briska, Bripulgosa<br />y veinticuatro maestros</>}
   gracias="Sin ellos, esto no sería casa." sigue="Veinticinco hojas llenas. Fin. (La semilla, todavía no.)" />;
