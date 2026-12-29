@@ -30,3 +30,26 @@ licencia de cada foto van en `tour.json` para enseñarlos junto a la lámina.
 
 Descargadas de Wikimedia Commons el 2026-12-29 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle.
+
+## Música (`Seed/mundo/mexico/musica/`)
+
+| Fichero | Qué es | Origen | Autor | Intérprete | Licencia |
+|---|---|---|---|---|---|
+| `pajarocu.m4a` | «El pájaro cu», son jarocho | <https://commons.wikimedia.org/wiki/File:Los_Baxin_tocando_el_Pajaro_cu.webm> | Tradicional | Los Baxin, Casa de la Música de Xalapa, 16-12-2021; grabación de Koffermejia | CC BY-SA 4.0 (la grabación; la obra es tradicional) |
+| `olas.m4a` | «Sobre las olas» («Über den Wellen») | <https://commons.wikimedia.org/wiki/File:%C3%9Cber_den_Wellen_-_SMV_-_78F_2256B.wav> | Juventino Rosas (1888; murió en 1894) | Saxophon-Orchester Dobbri, disco Parlophon B.12221 de 78 r. p. m. | CC0 (grabación liberada por Statens musikverk, Suecia; obra en dominio público) |
+| `fondo.m4a` | «Sonecito libre» | <https://commons.wikimedia.org/wiki/File:Sonecito_libre_extendido.ogg> | ProtoplasmaKid (2025) | ProtoplasmaKid | CC BY-SA 4.0 (obra y grabación) |
+
+Descargadas de Wikimedia Commons por Atlas. Elegidas por Arq el 2026-12-29 entre seis candidatas; Javier puede cambiarlas.
+Fichas leídas enteras en Commons (Atlas y Fable, 2026-12-29). Nadie las ha oído: ni Atlas ni Fable pueden. Cambios: del vídeo de
+«El pájaro cu» va solo el audio; silencio recortado al principio y al final, volumen igualado a −19 LUFS (loudnorm de ffmpeg en dos
+pasadas) y conversión a AAC (80 kbps). Van enteras, sin cortes. Solo se sirven dentro de la app, con sesión.
+
+En «El pájaro cu», quien da la licencia es quien grabó (Koffermejia), no los músicos: el mismo caso que se aceptó en Senegal.
+
+`musica/fondo.m4a` (la música de fondo de la portada, apagada por defecto) es «Sonecito libre» entera, con fundido de entrada de
+1,5 s y de salida de 6 s, en bucle, a −28 LUFS. Es una pieza nueva inspirada en el son jarocho, no un son tradicional, y así se dice
+en la página.
+
+Descartadas por Atlas: «El gustito» (registrada a nombre de autores del siglo XX), el «Siquisiri» de Tlacotalpan (fiestas de la
+Candelaria: fuera por el criterio de lo religioso), «Cielito lindo» (su autor murió en 1957), una «Paloma» hecha por ordenador y
+una grabación de organillero que no dice qué pieza suena.

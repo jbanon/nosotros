@@ -467,6 +467,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Extras =
         [
             new("tour", "paseo", "paseo · vuelta", "Un paseo por México", "El maestro lo cuenta desde el agua. Tú ve y vuelve.", "/Mundo/Mexico/Tour"),
+            new("musica", "son", "son · música", "La música de la otra barca", "Un son de Veracruz, de los que se cantan en familia, y un vals que dio la vuelta al mundo.", "/Mundo/Mexico/Musica"),
         ],
     };
 
