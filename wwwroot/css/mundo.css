@@ -1207,4 +1207,4 @@ html:has(.mu-eeuu) body {
 .mu-rusty { width: 96px; height: 96px; margin-top: -6px; }
 /* En el mapa: la tarjeta de Estados Unidos, atardecer en el desierto */
 .mu-parada-eeuu { background: radial-gradient(130% 150% at 0% 0%, #e0903a 0%, #b8432a 46%, #1f4a5a 100%); box-shadow: 0 10px 24px rgba(40, 30, 30, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
-.mu-parada-arte .mu-ruta { position: absolute; left: 50%; top: 3px; width: 44px; height: 36px; translate: -50% 0; }
+.mu-parada-arte .mu-escudo66 { position: absolute; left: 50%; top: 3px; width: 44px; height: 36px; translate: -50% 0; }

@@ -429,7 +429,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
     /// Los sellos van en inglés, con la letra del Reino Unido.</summary>
     public static readonly Pais Eeuu = new("eeuu", "Estados Unidos", "USA", "en", "/Mundo/EstadosUnidos")
     {
-        Parada = "Decimoquinta parada", Icono = "mu-ruta", Maestro = "El maestro Rusty", Lon = -111.6, Lat = 35.2, Episodio = 15,   // la Ruta 66 a su paso por Arizona
+        Parada = "Decimoquinta parada", Icono = "mu-escudo66", Maestro = "El maestro Rusty", Lon = -111.6, Lat = 35.2, Episodio = 15,   // la Ruta 66 a su paso por Arizona
         Abre = new DateTime(2027, 4, 1, 16, 0, 0),
         Resumen = "El maestro Rusty, un mapache mecánico de una gasolinera de la Ruta 66 que lo arregla todo con lo que otros tiran; cinco pruebas, seis Briskas y una máquina que se traga las monedas.",
         Emoji = "🛣️", SalaTexto = "Seis disfraces más. La sheriff dice que aquí no ha pasado nada.", BriskaSello = "mapache",
@@ -437,7 +437,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         [
             new("arcade", "play", "play · juego", "La prueba del pulso", "El pinball de la carretera: una bola, dos palas y una regla que a Briska le cuesta: en la bola no mandas.", "/Juegos/Pinball?de=mundo", "Pulso", "pinball"),
             new("puzzles", "picture", "picture · imagen", "La prueba de la paciencia", "Tres fotos en trozos. Primero se miran todas las piezas; luego se monta.", "/Mundo/EstadosUnidos/Puzzles", "Paciencia", "guardabosques"),
-            new("murdokus", "clue", "clue · pista", "La prueba del olfato", "En la gasolinera para todo el mundo y no se queda nadie. Algo ha pasado entre un camión y el siguiente.", "/Mundo/EstadosUnidos/Murdokus", "Olfato", "sheriff") { Pronto = true },
+            new("murdokus", "clue", "clue · pista", "La prueba del olfato", "En la gasolinera para todo el mundo y no se queda nadie. Algo ha pasado entre un camión y el siguiente.", "/Mundo/EstadosUnidos/Murdokus", "Olfato", "sheriff"),
             new("cuentos", "tale", "tale · cuento", "La prueba del oído", "Un cuento de mucho antes que la carretera y otro de un leñador tan grande que su buey era azul.", "/Mundo/EstadosUnidos/Cuentos", "Oído", "bueyazul"),
             new("historia", "memory", "memory · memoria", "La prueba de la memoria", "Dos hermanos que arreglaban bicicletas y un hombre que inventó él solo una manera de escribir.", "/Mundo/EstadosUnidos/Historia", "Memoria", "aviadora"),
         ],
