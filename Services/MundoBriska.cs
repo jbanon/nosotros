@@ -654,14 +654,14 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Pruebas =
         [
             new("arcade", "kimbia", "kimbia · correr", "La prueba del fondo", "La carrera de Briska: correr por la sabana sin parar. Los metros de todas las carreras se suman.", "/Juegos/Carrera?de=mundo", "Fondo", "corredora"),
-            new("puzzles", "tazama", "tazama · mirar", "La prueba de la vista", "Tres fotos en trozos. No se cuentan las piezas: se pone la que hay delante y, luego, la siguiente.", "/Mundo/Kenia/Puzzles", "Vista", "flamencarosa") { Pronto = true },
+            new("puzzles", "tazama", "tazama · mirar", "La prueba de la vista", "Tres fotos en trozos. No se cuentan las piezas: se pone la que hay delante y, luego, la siguiente.", "/Mundo/Kenia/Puzzles", "Vista", "flamencarosa"),
             new("murdokus", "nusa", "nusa · oler", "La prueba del olfato", "Ha pasado algo en la manada. El maestro iba al trote, mirando hacia delante.", "/Mundo/Kenia/Murdokus", "Olfato", "cebra") { Pronto = true },
             new("cuentos", "sikiliza", "sikiliza · escuchar", "La prueba del oído", "Dos cuentos de los que se cuentan aquí desde hace mucho. El final llega solo.", "/Mundo/Kenia/Cuentos", "Oído", "tejedor") { Pronto = true },
             new("historia", "kumbuka", "kumbuka · recordar", "La prueba de la memoria", "Una mujer que plantó un árbol, y otro, y otro; y un corredor de estas tierras altas que ganó en México.", "/Mundo/Kenia/Historia", "Memoria", "plantadora") { Pronto = true },
         ],
         Extras =
         [
-            new("tour", "twende", "twende · vamos", "Un paseo por Kenia", "Nueve paradas, sin correr. El país no se va.", "/Mundo/Kenia/Tour") { Pronto = true },
+            new("tour", "twende", "twende · vamos", "Un paseo por Kenia", "Nueve paradas, sin correr. El país no se va.", "/Mundo/Kenia/Tour"),
         ],
     };
 
