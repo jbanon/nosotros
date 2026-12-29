@@ -702,14 +702,14 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Pruebas =
         [
             new("arcade", "jugar", "jugar · a todo, otra vez", "La prueba del torneo", $"El torneo de la vuelta a casa: una casilla por cada país del viaje. Con {TorneoEspana.CasillasPrueba} selladas, vale.", "/Mundo/Espana/Torneo", "Torneo", "medallas"),
-            new("puzzles", "mirar", "mirar · lo de cerca", "La prueba de la vista", "Tres fotos de aquí al lado, en trozos.", "/Mundo/Espana/Puzzles", "Vista", "botijo") { Pronto = true },
+            new("puzzles", "mirar", "mirar · lo de cerca", "La prueba de la vista", "Tres fotos de aquí al lado, en trozos.", "/Mundo/Espana/Puzzles", "Vista", "botijo"),
             new("murdokus", "oler", "oler · en casa", "La prueba del olfato", "Ha pasado algo en casa, con veinticuatro maestros dentro. Por una vez, Briska tiene coartada.", "/Mundo/Espana/Murdokus", "Olfato", "tortilla") { Pronto = true },
             new("cuentos", "oír", "oír · hasta el final", "La prueba del oído", "Dos cuentos de aquí. Hoy los cuenta ella.", "/Mundo/Espana/Cuentos", "Oído", "quijota") { Pronto = true },
             new("historia", "recordar", "recordar · lo de aquí", "La prueba de la memoria", "Dos capítulos del país de casa, que era el que menos se sabía.", "/Mundo/Espana/Historia", "Memoria", "bisonte") { Pronto = true },
         ],
         Extras =
         [
-            new("tour", "paseo", "paseo · por aquí cerca", "Un paseo por España", "Nueve paradas que estaban a la vuelta de la esquina.", "/Mundo/Espana/Tour") { Pronto = true },
+            new("tour", "paseo", "paseo · por aquí cerca", "Un paseo por España", "Nueve paradas que estaban a la vuelta de la esquina.", "/Mundo/Espana/Tour"),
         ],
     };
 
