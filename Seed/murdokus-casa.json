@@ -4907,6 +4907,138 @@
         2
       ],
       "explicacion": "Supón que Briska estaba en lo alto del depósito. Entonces no tenía la piedra, y como tampoco tenía un palo, tendría el cazo. La cucaburra estaría en el abrevadero o junto al fuego. En el abrevadero no podría tener el palo: tendría la piedra, y el palo sería del primo, junto al fuego, donde no había palo. Y junto al fuego tendría que tener el palo ella, que tampoco puede ser. No sale. Así que Briska no estaba en el depósito: tenía la piedra y, como no estaba junto al fuego, estaba en el abrevadero. La cucaburra no estaba en el abrevadero, luego tenía el palo; y no podía estar junto al fuego, así que estaba en lo alto del depósito. Queda el primo, junto al fuego, con el cazo. Lo cogió para llenar globos: con el cazo se llenan tres de una vez. El agua que oyó la maestra era esa. El cazo ha vuelto a su piedra con un poco de abolladura. Los globos no han vuelto, y Briska todavía no sabe por qué."
+    },
+    {
+      "id": "mango-de-la-merienda",
+      "titulo": "El mango de la merienda",
+      "dificultad": "fácil",
+      "coleccion": "madagascar",
+      "protagonistas": [
+        "Briska",
+        "la maestra Maki"
+      ],
+      "caso": "A media tarde las catorce se reparten un mango: un bocado cada una, por orden de fila. Hoy, al ir a por él, en la piedra solo estaba el hueso. La maestra Maki iba delante, mirando al frente, y no vio nada: lo que pasa detrás lo sabe por las colas, y las colas no dicen quién. Briska ha preguntado quién iba la última, que algo habría visto. Nadie lo sabe: la última tampoco. Cerca de la piedra andaban tres: Briska, el camaleón y la gallina de la furgoneta. Cada uno estaba en un sitio y cada uno tenía una cosa. Quien tenía un mango es quien se lo llevó.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El camaleón",
+            "La gallina"
+          ],
+          "cortos": [
+            "Briska",
+            "Camaleón",
+            "Gallina"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En el tamarindo",
+            "En el charco",
+            "En el techo de la furgoneta"
+          ],
+          "cortos": [
+            "Tamarindo",
+            "Charco",
+            "Techo"
+          ]
+        },
+        {
+          "nombre": "¿Qué tenía?",
+          "items": [
+            "Un mango",
+            "Una pluma",
+            "Una mosca"
+          ],
+          "cortos": [
+            "Mango",
+            "Pluma",
+            "Mosca"
+          ]
+        }
+      ],
+      "pistas": [
+        "Briska no tenía una mosca. Lo intenta, pero no tiene la lengua para eso.",
+        "El camaleón no estaba en el techo de la furgoneta. Subir le habría llevado hasta el jueves.",
+        "Quien estaba en el techo de la furgoneta no tenía una mosca.",
+        "La gallina no tenía una pluma. Suelta, quiero decir: las suyas las llevaba todas puestas.",
+        "De Briska, una cosa o la otra, pero no las dos: o estaba en el charco, o tenía una mosca."
+      ],
+      "remate": "Un hueso pelado en una piedra y catorce que no han merendado. ¿Quién tenía un mango?",
+      "solucion": [
+        2,
+        2,
+        0
+      ],
+      "explicacion": "Briska no tenía una mosca; como de ella vale una cosa o la otra, estaba en el charco. El camaleón no estaba en el techo de la furgoneta, y el charco ya es de Briska: estaba en el tamarindo. A la gallina le queda el techo. Quien estaba en el techo no tenía una mosca, y la gallina tampoco tenía una pluma: tenía el mango. A Briska, que no tenía mosca, le queda la pluma, y la mosca era del camaleón. La gallina vio el mango en la piedra, lo subió al techo a picotazos, entre los sacos de arroz, y allí se lo fue comiendo tranquila, que arriba no la molesta nadie. La pluma de Briska era de la gallina: se le cayó al subir, y Briska la llevaba en la boca desde entonces, muy orgullosa, creyendo que había cazado algo. La dueña de la gallina ha traído otro mango. Las catorce se lo han repartido por orden de fila. A Briska le ha tocado el hueso, que es lo que quería."
+    },
+    {
+      "id": "cola-numero-quince",
+      "titulo": "La cola número quince",
+      "dificultad": "difícil",
+      "coleccion": "madagascar",
+      "protagonistas": [
+        "Briska",
+        "la maestra Maki"
+      ],
+      "caso": "Al llegar al tamarindo se cuentan colas. Son catorce. Esta tarde han salido quince. Se ha contado otra vez: quince. La maestra Maki iba delante, mirando al frente, y dice que por delante no se coló nadie, que de eso se habría enterado. De lo de detrás no dice nada. La cola de más era a rayas, como las otras, pero las rayas eran azules. Con la fila venían tres que no son de la fila: Briska, el sifaka y el camaleón. Cada uno iba en un sitio y cada uno tenía una cosa. Quien tenía un calcetín a rayas es quien hizo de cola número quince.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El sifaka",
+            "El camaleón"
+          ],
+          "cortos": [
+            "Briska",
+            "Sifaka",
+            "Camaleón"
+          ]
+        },
+        {
+          "nombre": "¿Dónde iba?",
+          "items": [
+            "Detrás de la maestra",
+            "En medio de la fila",
+            "Encima de una de la fila"
+          ],
+          "cortos": [
+            "Detrás",
+            "En medio",
+            "Encima"
+          ]
+        },
+        {
+          "nombre": "¿Qué tenía?",
+          "items": [
+            "Una rama",
+            "Un calcetín a rayas",
+            "Una hoja"
+          ],
+          "cortos": [
+            "Rama",
+            "Calcetín",
+            "Hoja"
+          ]
+        }
+      ],
+      "pistas": [
+        "Briska no tenía un calcetín a rayas. Los calcetines le duran poco.",
+        "Quien iba encima de una de la fila no tenía un calcetín a rayas.",
+        "Del sifaka, una cosa o la otra, pero no las dos: o iba en medio de la fila, o tenía una rama.",
+        "Quien iba detrás de la maestra no tenía una hoja.",
+        "De Briska, una cosa o la otra, pero no las dos: o iba detrás de la maestra, o tenía un calcetín a rayas."
+      ],
+      "remate": "Catorce colas de siempre y una con rayas azules. ¿Quién tenía un calcetín a rayas?",
+      "solucion": [
+        1,
+        1,
+        1
+      ],
+      "explicacion": "Briska no tenía un calcetín a rayas; como de ella vale una cosa o la otra, iba detrás de la maestra. Quien iba detrás de la maestra no tenía una hoja, y Briska tampoco el calcetín: tenía la rama. El sifaka, entonces, no tenía la rama, así que iba en medio de la fila. Al camaleón le queda ir encima de una de la fila, y quien iba encima no tenía el calcetín: tenía la hoja. El calcetín a rayas era del sifaka. Lo encontró tendido en la furgoneta, es del conductor, y se lo puso en la cola, que la suya es blanca y sin gracia. Luego se metió en medio de la fila, andando de lado, con la cola en alto como las demás. Nadie lo notó hasta contar. El camaleón iba de viaje en el lomo de la sexta, tapado con su hoja, y tampoco lo notó nadie, pero él no tiene cola que levantar. El conductor ha recuperado su calcetín. El sifaka ha preguntado si mañana puede venir otra vez, sin calcetín. La maestra ha dicho que entonces serán quince, y que se cuenta igual."
     }
   ]
 }

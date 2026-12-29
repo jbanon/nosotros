@@ -621,4 +621,18 @@ CASOS = {
         lambda ab, ac, bc: bc[1] != 1,
         lambda ab, ac, bc: (ab[0] == 0) != (ac[0] == 0),
     ],
+    "mango-de-la-merienda": [
+        lambda ab, ac, bc: ac[0] != 2,
+        lambda ab, ac, bc: ab[1] != 2,
+        lambda ab, ac, bc: bc[2] != 2,
+        lambda ab, ac, bc: ac[2] != 1,
+        lambda ab, ac, bc: (ab[0] == 1) != (ac[0] == 2),
+    ],
+    "cola-numero-quince": [
+        lambda ab, ac, bc: ac[0] != 1,
+        lambda ab, ac, bc: bc[2] != 1,
+        lambda ab, ac, bc: (ab[1] == 1) != (ac[1] == 0),
+        lambda ab, ac, bc: bc[0] != 2,
+        lambda ab, ac, bc: (ab[0] == 0) != (ac[0] == 1),
+    ],
 }
