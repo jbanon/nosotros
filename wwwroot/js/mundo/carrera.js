@@ -202,9 +202,10 @@
     if (!r || r.rechazada) return muestra(cab + `<p>${r ? 'Esta carrera no cuenta: a la sabana no le salen las cuentas.' : 'Sin conexión: se apuntará la próxima vez que abras la carrera.'}</p>` + botones);
     const lineas = [r.record ? '<b>¡Récord tuyo!</b>' : r.mejor ? `Tu récord: ${r.mejor} puntos.` : ''];
     if (n >= PRUEBA && mejor < PRUEBA) lineas.push('Reto de la carrera, <b>superado</b>.'); else if (Math.max(mejor, n) < PRUEBA) lineas.push(`El reto son ${PRUEBA} metros.`);
-    const fiesta = r.record || (n >= PRUEBA && mejor < PRUEBA);
+    const fiesta = r.record || (n >= PRUEBA && mejor < PRUEBA) || (r.briskas || []).length > 0;
     mejor = Math.max(mejor, n);
-    muestra(cab + `<p>${lineas.join(' ')}</p>` + botones);
+    const premio = (r.briskas || []).map(b => `<p class="cr-premio">${b.img ? `<img src="${b.img}" alt="">` : ''}<b>¡${b.nombre}!</b><br>${b.frase}<br>Prueba del maestro, <b>superada</b>.</p>`).join('');
+    muestra(cab + premio + `<p>${lineas.join(' ')}</p>` + botones);
     if (fiesta) { K.confeti(marco, 50); SON.reto(); }
     if (r.dado) setTimeout(() => window.dadoBriska?.(r.dado), 1200);
   }

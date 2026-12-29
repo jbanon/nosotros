@@ -1,0 +1,72 @@
+@page
+@model Love.Pages.Mundo.Kenia.CuentosModel
+@{
+    ViewData["Title"] = "La prueba del oído · Kenia";
+    var leidos = Model.Lista.Count(c => c.Leido);
+    var (pb, pimg, pmia) = Model.Panda;
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosKenia" />
+<div class="mu mu-china mu-kenia mkc">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Kenia" aria-label="Volver a Kenia">‹</a>
+        <span class="mu-sello" lang="sw" title="sikiliza · escuchar">sikiliza</span>
+        <div>
+            <p class="cq-ante">Kenia · Prueba del oído</p>
+            <h1>Cuentos del maestro Nyumbu</h1>
+        </div>
+    </header>
+
+    @if (Model.Nueva)
+    {
+        <div class="pc-briska cu-nueva">@if (pimg != null) { <img src="@pimg" alt="" /> }<p><small>Briska nueva</small><b>@pb.Nombre</b><span>@pb.Frase</span></p></div>
+    }
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-nyumbu" aria-hidden="true"><use href="#mu-nyumbu" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">El maestro Nyumbu <span>cuenta al trote · el final llega solo</span></p>
+            @if (Model.Superada)
+            {
+                <p>«Los dos. Enteros. Sin adelantarte al final.»</p>
+            }
+            else
+            {
+                <p>«Cuentos. Dos, de los que se cuentan aquí desde hace mucho.» <i>(Sin dejar de trotar.)</i> «Un cuento también tiene su paso. No corras al final. El final llega solo.»</p>
+                <p class="mu-acota">Briska ha preguntado cómo acababa el primero antes de que empezara. El maestro ha seguido trotando. Lo hemos tenido que oír andando a su lado.</p>
+            }
+        </div>
+    </section>
+
+    <p class="pc-cuenta"><b>@leidos de @Model.Lista.Count</b> cuentos escuchados <span class="pc-barra"><i style="width:@(100 * leidos / Math.Max(1, Model.Lista.Count))%"></i></span></p>
+
+    <ol class="mkc-lista">
+        @for (var i = 0; i < Model.Lista.Count; i++)
+        {
+            var (l, min, leido) = Model.Lista[i];
+            <li class="mkc-caso @(leido ? "hecho" : "")">
+                <a class="mu-prueba-todo" href="/Mundo/Leer/@l.Id" aria-label="@l.Titulo"></a>
+                <span class="mkc-num">@(i + 1)</span>
+                <span class="mkc-txt">
+                    <small>@min min de lectura</small>
+                    <b>@l.Titulo</b>
+                    <span>@l.Sobre</span>
+                </span>
+                @if (leido) { <span class="mu-sello peq" lang="sw" aria-hidden="true">sikiliza</span> } else { <span class="mkc-ir" aria-hidden="true">›</span> }
+            </li>
+        }
+    </ol>
+
+    <h2 class="mu-seccion"><span>Lo que hay en juego</span></h2>
+    <ul class="mu-briskas cq-premios">
+        <li class="@(pmia ? "mia" : "")">
+            <span class="mu-briska-marco">@if (pimg != null) { <img src="@pimg" alt="" loading="lazy" /> }</span>
+            <b>@pb.Nombre</b>
+            <span>@(pmia ? pb.Frase : $"Escucha todos los cuentos hasta el final ({leidos} de {Model.Lista.Count})")</span>
+        </li>
+    </ul>
+    <p class="cq-nota">Dos cuentos de tradición oral de Kenia, contados de nuevo. Se pueden leer en el orden que se quiera; en voz alta ganan mucho.</p>
+</div>

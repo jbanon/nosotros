@@ -6,19 +6,22 @@ namespace Love.Services;
 /// <summary>
 /// «La carrera de Briska», el juego de la parada de Kenia (Briska por el mundo). Corre en el móvil (js/mundo/carrera*.js);
 /// aquí se guarda lo que lleva cada uno (Config) y el récord va a Marcas. Hasta que abre su parada solo lo ve el
-/// administrador: el destino es sorpresa. Cuando exista el país, se le da la prueba, el sello y las Briskas.
+/// administrador: el destino es sorpresa. Es la prueba del juego de Kenia: con 1.500 metros entre todas las carreras
+/// (para que nadie se quede fuera) da la marca y la Briska Corredora de Fondo; el reto de 600 metros en una sola sigue siendo el de Récords.
 /// </summary>
-public class CarreraKenia(ConfigService cfg, Marcas marcas)
+public class CarreraKenia(ConfigService cfg, Marcas marcas, MundoBriska mundo, Briskas briskas)
 {
     public const string Juego = "carrera";
     public const int MetrosPrueba = 600;
-    public static readonly DateTime Abre = new(2027, 5, 27, 16, 0, 0);
-    public static bool YaAbierto => Reloj.Ahora >= Abre;
-    public static bool Abierto(ClaimsPrincipal u) => YaAbierto || u.EsAdmin();
+    public const int MetrosMaestro = 1500;   // sumando todas las carreras
+    static MundoBriska.Pais Pais => MundoBriska.Kenia;
+    public static bool YaAbierto => Pais.YaAbierto;
+    public static bool Abierto(ClaimsPrincipal u) => Pais.Abierto(u);
 
     /// <summary>Lo que lleva: la carrera más larga y la mejor puntuación, huesos y metros de todas, y carreras hechas.</summary>
     public class Ficha { public int M { get; set; } public int P { get; set; } public int H { get; set; } public int T { get; set; } public int N { get; set; } }
-    public record Resultado(int Puntos, bool Record, int Mejor, bool Superada, object? Dado);
+    public record Premio(string Nombre, string Frase, string? Img);
+    public record Resultado(int Puntos, bool Record, int Mejor, bool Superada, int Suma, List<Premio> Briskas, object? Dado);
 
     static string Clave(int u) => $"carrera:{u}";
 
@@ -43,6 +46,18 @@ public class CarreraKenia(ConfigService cfg, Marcas marcas)
         f.M = Math.Max(f.M, metros); f.P = Math.Max(f.P, puntos);
         await cfg.Set(Clave(u), JsonSerializer.Serialize(f));
         var (record, mejor, dado) = await marcas.Apuntar(u, Juego, puntos, metros >= MetrosPrueba);
-        return new(puntos, record, mejor, f.M >= MetrosPrueba, dado);
+        var nuevas = new List<Premio>();
+        if (f.T >= MetrosMaestro)
+        {
+            await mundo.Marcar(u, Pais.Marca("arcade"));
+            var id = Pais.Prueba("arcade").Premio!;
+            if (await briskas.Desbloquear(u, id))
+            {
+                var b = Pais.Briska(id);
+                nuevas.Add(new(b.Nombre, b.Frase, briskas.Imagen(b)));
+                await marcas.Anunciar(u, "briska:" + id, 0);
+            }
+        }
+        return new(puntos, record, mejor, f.M >= MetrosPrueba, f.T, nuevas, dado);
     }
 }

@@ -1,0 +1,36 @@
+@page
+@model Love.Pages.Mundo.Kenia.TourModel
+@{
+    ViewData["Title"] = "Un paseo por Kenia";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosKenia" />
+<div class="mu mu-china mu-kenia tr">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Kenia" aria-label="Volver a Kenia">‹</a>
+        <span class="mu-sello" lang="sw" title="twende · vamos">twende</span>
+        <div>
+            <p class="cq-ante">Kenia · Pole pole</p>
+            <h1>Un paseo por Kenia</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-nyumbu" aria-hidden="true"><use href="#mu-nyumbu" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">El maestro Nyumbu <span>al trote · ni adelanta ni espera</span></p>
+            <p>«Antes de las pruebas, el país. Son @Model.Laminas.Count paradas. Sin correr. El país no se va.»</p>
+            <p class="mu-acota">Unos cinco minutos. Briska ha hecho las tres primeras paradas a toda velocidad y la cuarta, tumbada. El maestro ha pasado a su lado, al trote, y ha seguido.</p>
+        </div>
+    </section>
+
+    <partial name="_TourLaminas" model="Model" />
+
+    <footer class="tr-fin">
+        <p>«Las nueve. Y te queda aire. Eso es.»</p>
+        <a class="mu-boton" href="/Mundo/Kenia">Volver a Kenia</a>
+    </footer>
+</div>

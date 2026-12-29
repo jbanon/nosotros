@@ -2979,6 +2979,10 @@ button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0
 .mu-tarjeta-egipto .mu-tarjeta-cupula { align-self: center; width: 44px; height: 34px; margin: 0; animation: none; }
 .mu-tarjeta-egipto .mu-tarjeta-hanzi { writing-mode: horizontal-tb; direction: rtl; font-family: 'PincelAr', serif; font-size: 1.25rem; line-height: 1; color: #fff4dc; white-space: nowrap; }
 .mu-tarjeta-egipto .mu-tarjeta-txt small, .mu-tarjeta-egipto .mu-tarjeta-ir { color: #ffe2a0; }
+.mu-tarjeta-kenia { background: radial-gradient(130% 150% at 0% 0%, #f0c452 0%, #b8862a 50%, #3e5424 100%); box-shadow: 0 10px 24px rgba(62, 84, 36, .32), inset 0 0 0 1.5px #fff0c0, inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-tarjeta-kenia .mu-tarjeta-cupula { align-self: center; width: 46px; height: 36px; margin: 0; animation: none; }
+.mu-tarjeta-kenia .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelFi', sans-serif; font-size: .62rem; line-height: 1; color: #fffbe8; white-space: nowrap; }
+.mu-tarjeta-kenia .mu-tarjeta-txt small, .mu-tarjeta-kenia .mu-tarjeta-ir { color: #fff0c0; }
 .mu-tarjeta-sudafrica { background: radial-gradient(130% 150% at 0% 0%, #e8a04a 0%, #b8502c 52%, #5a2416 100%); box-shadow: 0 10px 24px rgba(90, 36, 22, .32), inset 0 0 0 1.5px #ffe0b8, inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-tarjeta-sudafrica .mu-tarjeta-cupula { align-self: center; width: 46px; height: 36px; margin: 0; animation: none; }
 .mu-tarjeta-sudafrica .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelFi', sans-serif; font-size: .4rem; line-height: 1; color: #fff4e0; white-space: nowrap; }

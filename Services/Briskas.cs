@@ -311,7 +311,18 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("centinela", "Briska Centinela", "Disfraz de suricata: de pie, derecha, con antifaz y las patas recogidas delante. Mientras los demás comen, ella vigila. Quieta. Mirando. Es la primera vez que le pasa.", Como: "Se gana con el sello de Sudáfrica en el pasaporte"),
     ];
 
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal, ["eeuu"] = Eeuu, ["mexico"] = Mexico, ["peru"] = Peru, ["brasil"] = Brasil, ["antartida"] = Antartida, ["australia"] = Australia, ["madagascar"] = Madagascar, ["sudafrica"] = Sudafrica };
+    /// <summary>Las de «Briska por el mundo · Kenia»: cada una se gana con una prueba del maestro Nyumbu.</summary>
+    public static readonly Briska[] Kenia =
+    [
+        new("corredora", "Briska Corredora de Fondo", "Camiseta de tirantes, pantalón corto y un dorsal con el número 1, que eligió ella. Sale siempre la primera. Llegar es otra cosa, y en eso está.", Como: "Se gana con la prueba del fondo de Kenia"),
+        new("flamencarosa", "Briska Flamenca Rosa", "Disfraz de flamenco: rosa de arriba abajo, con el cuello largo y el pico curvo. En los lagos del valle del Rift se juntan a miles y aguantan horas sobre una pata. Ella aguanta sobre tres.", Como: "Se gana montando los puzzles de la prueba de la vista de Kenia"),
+        new("cebra", "Briska Cebra", "Rayas blancas y negras de la cabeza a la cola. No hay dos cebras con las mismas rayas. A ella se la reconoce sin mirarlas: es la que viene corriendo.", Como: "Se gana resolviendo los casos de la prueba del olfato de Kenia"),
+        new("tejedor", "Briska Pájaro Tejedor", "Disfraz de pájaro tejedor: amarillo, con antifaz negro y un nido de hierba colgando, hecho nudo a nudo. El pájaro tarda días. Ella ha hecho medio nudo y dice que ya se ve la idea.", Como: "Se gana escuchando los cuentos del maestro Nyumbu"),
+        new("plantadora", "Briska Plantadora", "Sombrero de paja, una regadera y un árbol recién plantado, del tamaño de un lápiz. Plantarlo es un momento. Lo largo es regar y esperar. Ella ya ha ido cuatro veces a ver si ha crecido.", Como: "Se gana leyendo la historia de Kenia"),
+        new("gnu", "Briska Ñu", "Disfraz de ñu: cuernos curvos, barba clara y crin. Los ñus saben correr muchísimo, pero casi nunca lo hacen: van al trote, y así cruzan medio país. Ella ya sabe ir al trote. Le dura un rato, y cada día el rato es más largo.", Como: "Se gana con el sello de Kenia en el pasaporte"),
+    ];
+
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal, ["eeuu"] = Eeuu, ["mexico"] = Mexico, ["peru"] = Peru, ["brasil"] = Brasil, ["antartida"] = Antartida, ["australia"] = Australia, ["madagascar"] = Madagascar, ["sudafrica"] = Sudafrica, ["kenia"] = Kenia };
     /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
     public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";

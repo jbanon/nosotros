@@ -11,7 +11,8 @@
 }
 <div class="cr" id="cr" data-mejor="@f.M" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
     <header class="cr-cab">
-        <a class="cr-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        @{ var deMundo = Request.Query["de"] == "mundo"; }
+        <a class="cr-volver" href="@(deMundo ? "/Mundo/Kenia" : "/Juegos")" aria-label="@(deMundo ? "Volver a Kenia" : "Volver a Juegos")">‹</a>
         <div><p class="cr-ante">Briska por el mundo</p><h1>La carrera de Briska</h1></div>
     </header>
     <p class="cr-entrada">En Kenia se corre muy bien, dicen. Briska ha salido disparada detrás de un olor y no piensa frenar. Delante hay sabana, y en la sabana hay cosas.</p>
