@@ -46,7 +46,7 @@ La pequeña se quedó un momento callada. Las otras cuatro no la interrumpieron.
 
 Briska no se movió.
 
-—Se llamaba **Laika**. Era una perra de la calle, de Moscú. Pequeña: seis kilos. Sin raza. Buscaban perros callejeros porque habían aguantado frío y hambre. Era tranquila.
+—Se llamaba **Laika**. Era una perra de la calle, de Moscú. Pequeña: cinco kilos. Sin raza. Buscaban perros callejeros porque habían aguantado frío y hambre. Era tranquila.
 
 —¿Y fue al espacio?
 

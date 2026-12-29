@@ -22,7 +22,7 @@ Leonardo llevaba siempre un cuaderno colgado del cinturón.
 
 Me he puesto colorada. No se me nota.
 
-Apuntaba todo lo que veía y todo lo que se le ocurría. Se conservan más de **siete mil páginas**, y son solo una parte. En la misma hoja puede haber un caballo, una cuenta, una flor, la cara de un viejo y una máquina.
+Apuntaba todo lo que veía y todo lo que se le ocurría. Se conservan **miles de páginas**, y son solo una parte. En la misma hoja puede haber un caballo, una cuenta, una flor, la cara de un viejo y una máquina.
 
 Y escribía **al revés**. De derecha a izquierda, con las letras dadas la vuelta: para leerlo hay que ponerlo delante de un espejo. Era zurdo, y lo más probable es que escribiera así para no arrastrar la mano por la tinta fresca.
 

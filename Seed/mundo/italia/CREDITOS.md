@@ -65,3 +65,6 @@ con sesión.
 1,5 s y de salida de 6 s, en bucle, a −28 LUFS. Es un directo: puede oírse la sala. La versión así cambiada se comparte con la
 misma licencia que su original (CC BY-SA 4.0).
 
+## Repaso de datos de historia (2026-12-29)
+
+Corregido tras contrastar en Wikipedia en inglés, consultada el 2026-12-29: «Leonardo da Vinci» habla de 13.000 páginas de notas y no da cuántas se conservan (el capítulo decía «más de siete mil»; ahora, «miles»).

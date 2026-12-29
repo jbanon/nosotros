@@ -61,3 +61,13 @@ bucle y AAC a 64 kbps. Sin limitador ni ningún otro proceso. Su crédito comple
 
 Descargadas de Wikimedia Commons el 2026-12-28, reducidas a 1280 px de lado mayor en WebP, sin recortes ni más cambios. El pie de
 cada imagen lleva su autor y su licencia.
+
+## Repaso de datos de historia (2026-12-29)
+
+Fechas, cifras y nombres de los tres capítulos, contrastados en Wikipedia en inglés, consultada el 2026-12-29: «Tokugawa Ieyasu»,
+«Sakoku», «Nanban trade», «Dejima», «Tōkaidō (road)», «Edo», «Tokugawa Tsunayoshi», «Perry Expedition», «Hokusai», «Hokusai Manga»,
+«Thirty-six Views of Mount Fuji», «The Great Wave off Kanagawa», «Hiroshige», «Japonaiserie (Van Gogh)», «Genpei War»,
+«Minamoto no Yoritomo», «Mongol invasions of Japan», «Genkō Bōrui», «Sword Abolishment Edict», «Mount Fuji».
+Corregido: en 1281 la fuente da 140.000 hombres y 3.500 barcos (el capítulo decía «más de cuatro mil barcos»; ahora, «miles»).
+Sin confirmar en esa fuente: las 93 mudanzas de Hokusai (el capítulo ya dice «dicen que»), el elefante de 1728 y el puente
+de Dejima de 2017.

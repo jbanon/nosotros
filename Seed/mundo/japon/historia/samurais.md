@@ -68,7 +68,7 @@ Aquella noche los invasores volvieron a sus barcos. Y se levantó un temporal. P
 
 Nadie en Japón creyó que aquello hubiera terminado. Durante los años siguientes levantaron a lo largo de la bahía de Hakata **un muro de piedra de unos veinte kilómetros**, de la altura de un hombre o algo más, para que los caballos no pudieran salir de la playa. Aún quedan trozos en pie.
 
-En 1281, Kublai mandó dos flotas a la vez. Las crónicas hablan de más de cuatro mil barcos y ciento cuarenta mil hombres. Seguramente exageran, pero fue una de las mayores invasiones por mar de toda la historia.
+En 1281, Kublai mandó dos flotas a la vez. Las crónicas hablan de miles de barcos y ciento cuarenta mil hombres. Seguramente exageran, pero fue una de las mayores invasiones por mar de toda la historia.
 
 Esta vez el muro aguantó. Los barcos pasaron semanas sin poder desembarcar, y de noche los samuráis se acercaban en barquitas, trepaban a bordo y peleaban en cubierta.
 

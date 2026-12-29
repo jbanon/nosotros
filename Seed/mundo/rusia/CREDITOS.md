@@ -60,4 +60,4 @@ fundido de entrada de 1,5 s.
 
 ## Repaso de datos de historia (2026-12-29)
 
-Corregido tras contrastar en Wikipedia en inglés, consultada el 2026-12-29: «Trans-Siberian Railway»: 62.000 trabajadores a la vez (el capítulo decía «cerca de noventa mil»).
+Corregido tras contrastar en Wikipedia en inglés, consultada el 2026-12-29: «Trans-Siberian Railway»: 62.000 trabajadores a la vez (el capítulo decía «cerca de noventa mil»). «Laika»: pesaba 5 kg (el capítulo decía seis).
