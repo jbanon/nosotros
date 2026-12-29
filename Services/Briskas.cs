@@ -289,7 +289,18 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("cangura", "Briska Cangura", "Disfraz de cangura, con su bolsa delante. En la bolsa no lleva una cría: lleva croquetas, una pulga y sitio para más croquetas. Antes de saltar, mira.", Como: "Se gana con el sello de Australia en el pasaporte"),
     ];
 
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal, ["eeuu"] = Eeuu, ["mexico"] = Mexico, ["peru"] = Peru, ["brasil"] = Brasil, ["antartida"] = Antartida, ["australia"] = Australia };
+    /// <summary>Las de «Briska por el mundo · Madagascar»: cada una se gana con una prueba de la maestra Maki.</summary>
+    public static readonly Briska[] Madagascar =
+    [
+        new("mango", "Briska del Mango", "Abrazada a un mango más grande que su cabeza. Subió a por él montada en un lémur. El lémur dice que subió él. Ella dice que ayudó pesando.", Como: "Se gana con la prueba del salto de Madagascar"),
+        new("camaleona", "Briska Camaleona", "Disfraz de camaleón: verde, con la cola enroscada y un ojo para cada lado. Dice que así vigila dos croquetas a la vez. Anda tan despacio que todavía no ha llegado a ninguna.", Como: "Se gana montando los puzzles de la prueba de la paciencia de Madagascar"),
+        new("ayeaye", "Briska Aye-aye", "Disfraz de aye-aye: orejas enormes y un dedo larguísimo. El aye-aye da golpecitos en los troncos y escucha qué hay dentro. Ella da golpecitos en la nevera.", Como: "Se gana resolviendo los casos de la prueba del olfato de Madagascar"),
+        new("baobab", "Briska Baobab", "Disfraz de baobab: un tronco gordísimo y cuatro ramitas arriba, como raíces. Lleva toda la mañana quieta. Nadie la ha encontrado. Nadie la estaba buscando.", Como: "Se gana escuchando los cuentos de la maestra Maki"),
+        new("piragua", "Briska de la Piragua", "Un remo, un sombrero de paja y una piragua con un flotador al lado, para no volcar. Así llegó la gente a la isla, desde muy lejos. Ella rema hacia donde huele a comida.", Como: "Se gana leyendo la historia de Madagascar"),
+        new("maki", "Briska Maki", "Disfraz de lémur de cola anillada: antifaz negro y una cola larguísima a rayas, bien alta. Así no se pierde nadie. De vez en cuando se vuelve a mirar si la siguen.", Como: "Se gana con el sello de Madagascar en el pasaporte"),
+    ];
+
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal, ["eeuu"] = Eeuu, ["mexico"] = Mexico, ["peru"] = Peru, ["brasil"] = Brasil, ["antartida"] = Antartida, ["australia"] = Australia, ["madagascar"] = Madagascar };
     /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
     public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";

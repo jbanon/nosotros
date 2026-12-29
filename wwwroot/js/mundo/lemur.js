@@ -212,7 +212,8 @@
     if (n >= PRUEBA && mejor < PRUEBA) lineas.push('Reto del lémur, <b>superado</b>.'); else if (Math.max(mejor, n) < PRUEBA) lineas.push(`El reto son ${PRUEBA} metros.`);
     const fiesta = r.record || (n >= PRUEBA && mejor < PRUEBA);
     mejor = Math.max(mejor, n);
-    muestra(cab + `<p>${lineas.join(' ')}</p>` + botones);
+    const premio = (r.briskas || []).map(b => `<p class="lm-premio">${b.img ? `<img src="${b.img}" alt="">` : ''}<b>¡${b.nombre}!</b><br>${b.frase}<br>Prueba de la maestra, <b>superada</b>.</p>`).join('');
+    muestra(cab + premio + `<p>${lineas.join(' ')}</p>` + botones);
     if (fiesta) { K.confeti(marco, 50); SON.reto(); }
     if (r.dado) setTimeout(() => window.dadoBriska?.(r.dado), 1200);
   }

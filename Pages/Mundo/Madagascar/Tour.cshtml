@@ -1,0 +1,36 @@
+@page
+@model Love.Pages.Mundo.Madagascar.TourModel
+@{
+    ViewData["Title"] = "Un paseo por Madagascar";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosMadagascar" />
+<div class="mu mu-china mu-madagascar tr">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Madagascar" aria-label="Volver a Madagascar">‹</a>
+        <span class="mu-sello" lang="mg" title="dia · viaje">dia</span>
+        <div>
+            <p class="cq-ante">Madagascar · Todas juntas</p>
+            <h1>Un paseo por Madagascar</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-maki" aria-hidden="true"><use href="#mu-maki" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">La maestra Maki <span>cola en alto · cuenta al llegar</span></p>
+            <p>«Antes de las pruebas, la isla. Son @Model.Laminas.Count paradas. Vamos todas.»</p>
+            <p class="mu-acota">Unos cinco minutos. Briska ha salido la primera y ha llegado a la tercera parada cuando las demás íbamos por la primera. Ha vuelto a preguntar por dónde era.</p>
+        </div>
+    </section>
+
+    <partial name="_TourLaminas" model="Model" />
+
+    <footer class="tr-fin">
+        <p>«Ya estamos. Contamos colas.»</p>
+        <a class="mu-boton" href="/Mundo/Madagascar">Volver a Madagascar</a>
+    </footer>
+</div>

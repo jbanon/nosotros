@@ -856,11 +856,11 @@ html:has(.mu-laponia) {
 html:has(.mu-laponia) body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%232b4f9e' fill-opacity='.1'%3E%3Cpath d='M14 6l1.600 4.400L20 12l-4.400 1.600L14 18l-1.600-4.400L8 12l4.400-1.600zM46 38l1.300 3.700L51 43l-3.700 1.300L46 48l-1.300-3.700L41 43l3.700-1.300z'/%3E%3Ccircle cx='50' cy='12' r='1.200'/%3E%3Ccircle cx='16' cy='48' r='1.200'/%3E%3C/g%3E%3C/svg%3E");
 }
-[lang="fi"].mu-hanzi, [lang="fi"].mu-sello, [lang="fi"].mu-sellazo, .mu-sellos span[lang="fi"], [lang="nb"].mu-hanzi, [lang="nb"].mu-sello, [lang="nb"].mu-sellazo, .mu-sellos span[lang="nb"], [lang="en"].mu-hanzi, [lang="en"].mu-sello, [lang="en"].mu-sellazo, .mu-sellos span[lang="en"], [lang="fr"].mu-hanzi, [lang="fr"].mu-sello, [lang="fr"].mu-sellazo, .mu-sellos span[lang="fr"], [lang="it"].mu-hanzi, [lang="it"].mu-sello, [lang="it"].mu-sellazo, .mu-sellos span[lang="it"], [lang="wo"].mu-hanzi, [lang="wo"].mu-sello, [lang="wo"].mu-sellazo, .mu-sellos span[lang="wo"], [lang="es-MX"].mu-hanzi, [lang="es-MX"].mu-sello, [lang="es-MX"].mu-sellazo, .mu-sellos span[lang="es-MX"], [lang="qu"].mu-hanzi, [lang="qu"].mu-sello, [lang="qu"].mu-sellazo, .mu-sellos span[lang="qu"], [lang="pt-BR"].mu-hanzi, [lang="pt-BR"].mu-sello, [lang="pt-BR"].mu-sellazo, .mu-sellos span[lang="pt-BR"], [lang="es-AQ"].mu-hanzi, [lang="es-AQ"].mu-sello, [lang="es-AQ"].mu-sellazo, .mu-sellos span[lang="es-AQ"], [lang="en-AU"].mu-hanzi, [lang="en-AU"].mu-sello, [lang="en-AU"].mu-sellazo, .mu-sellos span[lang="en-AU"] { font-family: 'PincelFi', 'Nunito', system-ui, sans-serif !important; font-weight: 700; writing-mode: horizontal-tb; letter-spacing: .02em; text-transform: uppercase; }
-.mu-sello[lang="fi"], .mu-sello[lang="nb"], .mu-sello[lang="en"], .mu-sello[lang="fr"], .mu-sello[lang="it"], .mu-sello[lang="wo"], .mu-sello[lang="es-MX"], .mu-sello[lang="qu"], .mu-sello[lang="pt-BR"], .mu-sello[lang="es-AQ"], .mu-sello[lang="en-AU"] { font-size: .62rem; letter-spacing: -.01em; padding-top: .18em; }
-.mu-sello.peq[lang="fi"], .mu-sello.peq[lang="nb"], .mu-sello.peq[lang="en"], .mu-sello.peq[lang="fr"], .mu-sello.peq[lang="it"], .mu-sello.peq[lang="wo"], .mu-sello.peq[lang="es-MX"], .mu-sello.peq[lang="qu"], .mu-sello.peq[lang="pt-BR"], .mu-sello.peq[lang="es-AQ"], .mu-sello.peq[lang="en-AU"] { font-size: .36rem; letter-spacing: -.03em; } .mu-sello.grande[lang="fi"], .mu-sello.grande[lang="nb"], .mu-sello.grande[lang="en"], .mu-sello.grande[lang="fr"], .mu-sello.grande[lang="it"], .mu-sello.grande[lang="wo"], .mu-sello.grande[lang="es-MX"], .mu-sello.grande[lang="qu"], .mu-sello.grande[lang="pt-BR"], .mu-sello.grande[lang="es-AQ"], .mu-sello.grande[lang="en-AU"] { font-size: 1.15rem; }
-.mu-sellazo[lang="fi"], .mu-sellazo[lang="nb"], .mu-sellazo[lang="en"], .mu-sellazo[lang="fr"], .mu-sellazo[lang="it"], .mu-sellazo[lang="wo"], .mu-sellazo[lang="es-MX"], .mu-sellazo[lang="qu"], .mu-sellazo[lang="pt-BR"], .mu-sellazo[lang="es-AQ"], .mu-sellazo[lang="en-AU"] { font-size: 1.15rem; white-space: nowrap; }
-.mu-sellos span[lang="fi"], .mu-sellos span[lang="nb"], .mu-sellos span[lang="en"], .mu-sellos span[lang="fr"], .mu-sellos span[lang="it"], .mu-sellos span[lang="wo"], .mu-sellos span[lang="es-MX"], .mu-sellos span[lang="qu"], .mu-sellos span[lang="pt-BR"], .mu-sellos span[lang="es-AQ"], .mu-sellos span[lang="en-AU"] { font-size: .9rem !important; }
+[lang="fi"].mu-hanzi, [lang="fi"].mu-sello, [lang="fi"].mu-sellazo, .mu-sellos span[lang="fi"], [lang="nb"].mu-hanzi, [lang="nb"].mu-sello, [lang="nb"].mu-sellazo, .mu-sellos span[lang="nb"], [lang="en"].mu-hanzi, [lang="en"].mu-sello, [lang="en"].mu-sellazo, .mu-sellos span[lang="en"], [lang="fr"].mu-hanzi, [lang="fr"].mu-sello, [lang="fr"].mu-sellazo, .mu-sellos span[lang="fr"], [lang="it"].mu-hanzi, [lang="it"].mu-sello, [lang="it"].mu-sellazo, .mu-sellos span[lang="it"], [lang="wo"].mu-hanzi, [lang="wo"].mu-sello, [lang="wo"].mu-sellazo, .mu-sellos span[lang="wo"], [lang="es-MX"].mu-hanzi, [lang="es-MX"].mu-sello, [lang="es-MX"].mu-sellazo, .mu-sellos span[lang="es-MX"], [lang="qu"].mu-hanzi, [lang="qu"].mu-sello, [lang="qu"].mu-sellazo, .mu-sellos span[lang="qu"], [lang="pt-BR"].mu-hanzi, [lang="pt-BR"].mu-sello, [lang="pt-BR"].mu-sellazo, .mu-sellos span[lang="pt-BR"], [lang="es-AQ"].mu-hanzi, [lang="es-AQ"].mu-sello, [lang="es-AQ"].mu-sellazo, .mu-sellos span[lang="es-AQ"], [lang="en-AU"].mu-hanzi, [lang="en-AU"].mu-sello, [lang="en-AU"].mu-sellazo, .mu-sellos span[lang="en-AU"], [lang="mg"].mu-hanzi, [lang="mg"].mu-sello, [lang="mg"].mu-sellazo, .mu-sellos span[lang="mg"] { font-family: 'PincelFi', 'Nunito', system-ui, sans-serif !important; font-weight: 700; writing-mode: horizontal-tb; letter-spacing: .02em; text-transform: uppercase; }
+.mu-sello[lang="fi"], .mu-sello[lang="nb"], .mu-sello[lang="en"], .mu-sello[lang="fr"], .mu-sello[lang="it"], .mu-sello[lang="wo"], .mu-sello[lang="es-MX"], .mu-sello[lang="qu"], .mu-sello[lang="pt-BR"], .mu-sello[lang="es-AQ"], .mu-sello[lang="en-AU"], .mu-sello[lang="mg"] { font-size: .62rem; letter-spacing: -.01em; padding-top: .18em; }
+.mu-sello.peq[lang="fi"], .mu-sello.peq[lang="nb"], .mu-sello.peq[lang="en"], .mu-sello.peq[lang="fr"], .mu-sello.peq[lang="it"], .mu-sello.peq[lang="wo"], .mu-sello.peq[lang="es-MX"], .mu-sello.peq[lang="qu"], .mu-sello.peq[lang="pt-BR"], .mu-sello.peq[lang="es-AQ"], .mu-sello.peq[lang="en-AU"], .mu-sello.peq[lang="mg"] { font-size: .36rem; letter-spacing: -.03em; } .mu-sello.grande[lang="fi"], .mu-sello.grande[lang="nb"], .mu-sello.grande[lang="en"], .mu-sello.grande[lang="fr"], .mu-sello.grande[lang="it"], .mu-sello.grande[lang="wo"], .mu-sello.grande[lang="es-MX"], .mu-sello.grande[lang="qu"], .mu-sello.grande[lang="pt-BR"], .mu-sello.grande[lang="es-AQ"], .mu-sello.grande[lang="en-AU"], .mu-sello.grande[lang="mg"] { font-size: 1.15rem; }
+.mu-sellazo[lang="fi"], .mu-sellazo[lang="nb"], .mu-sellazo[lang="en"], .mu-sellazo[lang="fr"], .mu-sellazo[lang="it"], .mu-sellazo[lang="wo"], .mu-sellazo[lang="es-MX"], .mu-sellazo[lang="qu"], .mu-sellazo[lang="pt-BR"], .mu-sellazo[lang="es-AQ"], .mu-sellazo[lang="en-AU"], .mu-sellazo[lang="mg"] { font-size: 1.15rem; white-space: nowrap; }
+.mu-sellos span[lang="fi"], .mu-sellos span[lang="nb"], .mu-sellos span[lang="en"], .mu-sellos span[lang="fr"], .mu-sellos span[lang="it"], .mu-sellos span[lang="wo"], .mu-sellos span[lang="es-MX"], .mu-sellos span[lang="qu"], .mu-sellos span[lang="pt-BR"], .mu-sellos span[lang="es-AQ"], .mu-sellos span[lang="en-AU"], .mu-sellos span[lang="mg"] { font-size: .9rem !important; }
 .mu-sello[lang="en"] { font-size: .58rem; letter-spacing: -.02em; }
 .mu-sellazo[lang="wo"] { font-size: .8rem; letter-spacing: -.02em; } .mu-sellos span[lang="wo"] { font-size: .66rem !important; letter-spacing: -.02em; }
 .mu-sello.grande[lang="wo"] { font-size: .7rem; letter-spacing: -.02em; }
@@ -878,7 +878,7 @@ html:has(.mu-laponia) body {
 /* En el mapa: la tarjeta de Laponia, noche azul con aurora */
 .mu-parada-laponia { background: radial-gradient(120% 140% at 100% 0%, #2fae84 0%, #1c3f7a 46%, #101c40 100%); box-shadow: 0 10px 24px rgba(16, 28, 64, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-arte .mu-reno { position: absolute; left: 50%; top: 0; width: 44px; height: 40px; translate: -50% 0; }
-.mu-parada-arte [lang="fi"].mu-hanzi, .mu-parada-arte [lang="nb"].mu-hanzi, .mu-parada-arte [lang="en"].mu-hanzi, .mu-parada-arte [lang="fr"].mu-hanzi, .mu-parada-arte [lang="it"].mu-hanzi, .mu-parada-arte [lang="wo"].mu-hanzi, .mu-parada-arte [lang="es-MX"].mu-hanzi, .mu-parada-arte [lang="qu"].mu-hanzi, .mu-parada-arte [lang="pt-BR"].mu-hanzi, .mu-parada-arte [lang="es-AQ"].mu-hanzi, .mu-parada-arte [lang="en-AU"].mu-hanzi { font-size: .95rem; line-height: 1.05; margin: 46px 0 0; text-align: center; writing-mode: horizontal-tb; color: #fff; }
+.mu-parada-arte [lang="fi"].mu-hanzi, .mu-parada-arte [lang="nb"].mu-hanzi, .mu-parada-arte [lang="en"].mu-hanzi, .mu-parada-arte [lang="fr"].mu-hanzi, .mu-parada-arte [lang="it"].mu-hanzi, .mu-parada-arte [lang="wo"].mu-hanzi, .mu-parada-arte [lang="es-MX"].mu-hanzi, .mu-parada-arte [lang="qu"].mu-hanzi, .mu-parada-arte [lang="pt-BR"].mu-hanzi, .mu-parada-arte [lang="es-AQ"].mu-hanzi, .mu-parada-arte [lang="en-AU"].mu-hanzi, .mu-parada-arte [lang="mg"].mu-hanzi { font-size: .95rem; line-height: 1.05; margin: 46px 0 0; text-align: center; writing-mode: horizontal-tb; color: #fff; }
 .mu-parada-arte [lang="wo"].mu-hanzi { font-size: .7rem; letter-spacing: -.01em; }
 
 /* ================= Noruega (octava parada) =================
@@ -1244,7 +1244,7 @@ html:has(.mu-mexico) body {
 /* En el mapa: la tarjeta de México, turquesa y rosa */
 .mu-parada-mexico { background: radial-gradient(130% 150% at 0% 0%, #1fa39a 0%, #c81e6a 52%, #4a1a5a 100%); box-shadow: 0 10px 24px rgba(50, 20, 50, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-arte .mu-pinata { position: absolute; left: 50%; top: 3px; width: 44px; height: 36px; translate: -50% 0; }
-.mu-sello[lang="es-MX"], .mu-sello[lang="qu"], .mu-sello[lang="pt-BR"], .mu-sello[lang="es-AQ"], .mu-sello[lang="en-AU"] { font-size: .5rem; letter-spacing: -.02em; }
+.mu-sello[lang="es-MX"], .mu-sello[lang="qu"], .mu-sello[lang="pt-BR"], .mu-sello[lang="es-AQ"], .mu-sello[lang="en-AU"], .mu-sello[lang="mg"] { font-size: .5rem; letter-spacing: -.02em; }
 .mu-sellazo[lang="es-MX"], .mu-sellazo[lang="pt-BR"] { font-size: .95rem; }
 .mu-sello.grande[lang="es-MX"], .mu-sello.grande[lang="pt-BR"] { font-size: .78rem; letter-spacing: -.02em; }
 
@@ -1347,11 +1347,11 @@ html:has(.mu-antartida) body {
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14'%3E%3Cpath d='M2 14l5-9 6 3 4-6 6 12zM26 14l4-6 5 2 3 4z' fill='%23f4fbff'/%3E%3C/svg%3E") repeat-x 0 0 / 40px 14px; }
 .mu-siete { width: 96px; height: 96px; margin-top: -6px; }
 /* «Antártida» tiene nueve letras: más pequeña en los sellos */
-.mu-sellazo[lang="es-AQ"], .mu-sellazo[lang="en-AU"] { font-size: .68rem; letter-spacing: -.02em; }
-.mu-sello.grande[lang="es-AQ"], .mu-sello.grande[lang="en-AU"] { font-size: .56rem; letter-spacing: -.03em; }
-.mu-sellos span[lang="es-AQ"], .mu-sellos span[lang="en-AU"] { font-size: .58rem !important; letter-spacing: -.03em; }
-.mu-sello[lang="es-AQ"], .mu-sello[lang="en-AU"] { font-size: .46rem; letter-spacing: -.02em; }
-.mu-parada-arte [lang="es-AQ"].mu-hanzi, .mu-parada-arte [lang="en-AU"].mu-hanzi { font-size: .6rem; }
+.mu-sellazo[lang="es-AQ"], .mu-sellazo[lang="en-AU"], .mu-sellazo[lang="mg"] { font-size: .68rem; letter-spacing: -.02em; }
+.mu-sello.grande[lang="es-AQ"], .mu-sello.grande[lang="en-AU"], .mu-sello.grande[lang="mg"] { font-size: .56rem; letter-spacing: -.03em; }
+.mu-sellos span[lang="es-AQ"], .mu-sellos span[lang="en-AU"], .mu-sellos span[lang="mg"] { font-size: .58rem !important; letter-spacing: -.03em; }
+.mu-sello[lang="es-AQ"], .mu-sello[lang="en-AU"], .mu-sello[lang="mg"] { font-size: .46rem; letter-spacing: -.02em; }
+.mu-parada-arte [lang="es-AQ"].mu-hanzi, .mu-parada-arte [lang="en-AU"].mu-hanzi, .mu-parada-arte [lang="mg"].mu-hanzi { font-size: .6rem; }
 /* En el mapa: la tarjeta de la Antártida y la franja de hielo del sur */
 .mu-parada-antartida { background: radial-gradient(130% 150% at 0% 0%, #5aa6d0 0%, #2a5a8a 55%, #16283e 100%); box-shadow: 0 10px 24px rgba(20, 40, 60, .32), inset 0 0 0 1.5px #dff0fa, inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-arte .mu-pinguino { position: absolute; left: 50%; top: 3px; width: 44px; height: 36px; translate: -50% 0; }
@@ -1392,3 +1392,42 @@ html:has(.mu-australia) body {
 /* En el mapa */
 .mu-parada-australia { background: radial-gradient(130% 150% at 0% 0%, #f0b04a 0%, #c2542a 50%, #6e2414 100%); box-shadow: 0 10px 24px rgba(90, 30, 10, .32), inset 0 0 0 1.5px #ffe2b0, inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-arte .mu-canguro { position: absolute; left: 50%; top: 3px; width: 46px; height: 36px; translate: -50% 0; }
+/* ================= Madagascar (vigesimoprimera parada) =================
+   .mu-madagascar cambia la paleta: el naranja y el malva del atardecer de los baobabs, tierra rojiza y verde de selva
+   sobre papel cálido; de noche, cielo de estrellas. Sellos en malgache ('PincelFi'); «Madagasikara» tiene doce letras. */
+html:has(.mu-madagascar) {
+  --mu-papel: #fbf2e6; --mu-papel-2: #f4e2d0; --mu-tarjeta: #fffaf2; --mu-tinta: #2c1a24; --mu-suave: #7a5a62; --mu-linea: #e6ccb8;
+  --mu-rojo: #b04a3a; --mu-rojo-osc: #84301f; --mu-sobre-rojo: #fff4ee;
+  --mu-oro: #d8901a; --mu-oro-texto: #7a4c06; --mu-jade: #4f8a5a; --mu-jade-texto: #2c5f3a; --mu-azul: #7a4a8a;
+  --mu-madera: #2c1620; --mu-sombra: 0 10px 26px rgba(70, 30, 50, .16);
+  --mu-cielo-1: #f08a4a; --mu-cielo-2: #ffe0a8; --mu-niebla: #fff; --mu-monte: #b0586a; --mu-sol: #fff0b0;
+  --mu-tierra: #c8643a; --mu-tierra-2: #e0a070; --mu-mata: #8aa060; --mu-tronco: #8a5a48; --mu-hoja: #5a8a52; --mu-nieve: #f4f4f0; --mu-lemur: #a8a8a4; --mu-estrella: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  html:has(.mu-madagascar) {
+    --mu-papel: #160f14; --mu-papel-2: #1e141b; --mu-tarjeta: #281a24; --mu-tinta: #f8ecea; --mu-suave: #c8a8b0; --mu-linea: #46303c;
+    --mu-rojo: #f09a84; --mu-rojo-osc: #b0543e; --mu-sobre-rojo: #240c06;
+    --mu-oro: #ecb84a; --mu-oro-texto: #f2cc70; --mu-jade: #3a6a48; --mu-jade-texto: #b0d8b4; --mu-azul: #c89ad8;
+    --mu-madera: #0a0508; --mu-sombra: 0 10px 26px rgba(0, 0, 0, .5);
+    --mu-cielo-1: #0a0a2a; --mu-cielo-2: #6a2a4a; --mu-niebla: #5a4a56; --mu-monte: #3a1c30; --mu-sol: #f0ece0;
+    --mu-tierra: #5a2618; --mu-tierra-2: #7a3c26; --mu-mata: #46562e; --mu-tronco: #3c2428; --mu-hoja: #2e4a30; --mu-nieve: #d8d8d0; --mu-lemur: #6a6a68; --mu-estrella: #fff8e0;
+  }
+}
+html:has(.mu-madagascar) body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30'%3E%3Cpath d='M4 26c6-10 14-10 20 0M34 12c6-10 14-10 20 0' fill='none' stroke='%23b04a3a' stroke-opacity='.08' stroke-width='3' stroke-dasharray='3 3'/%3E%3C/svg%3E");
+}
+.mu-madagascar .mu-rotulo { top: 56px; right: 16px; }
+.mu-madagascar .mu-rotulo .mu-hanzi { font-size: 1.35rem; line-height: 1; color: #fff; text-shadow: 0 2px 0 #7a2c1c, 0 0 14px rgba(60, 20, 10, .6); }
+/* La greca: colas a rayas */
+.mu-madagascar .mu-greca { background: #f4f4f0
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14'%3E%3Cpath d='M0 0h12v14H0z' fill='%232a2a30'/%3E%3C/svg%3E") repeat-x 0 0 / 24px 14px; }
+.mu-maki { width: 96px; height: 96px; margin-top: -6px; }
+/* «Madagasikara» tiene doce letras: más pequeña todavía en los sellos */
+.mu-sellazo[lang="mg"] { font-size: .52rem; letter-spacing: -.03em; }
+.mu-sello.grande[lang="mg"] { font-size: .43rem; letter-spacing: -.04em; }
+.mu-sellos span[lang="mg"] { font-size: .45rem !important; letter-spacing: -.04em; }
+.mu-sello[lang="mg"] { font-size: .44rem; letter-spacing: -.02em; }
+.mu-parada-arte [lang="mg"].mu-hanzi { font-size: .46rem; }
+/* En el mapa */
+.mu-parada-madagascar { background: radial-gradient(130% 150% at 0% 0%, #f2a24a 0%, #a8486a 52%, #3c2452 100%); box-shadow: 0 10px 24px rgba(60, 30, 70, .32), inset 0 0 0 1.5px #ffe0c0, inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-parada-arte .mu-lemur { position: absolute; left: 50%; top: 3px; width: 46px; height: 36px; translate: -50% 0; }

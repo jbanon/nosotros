@@ -11,7 +11,8 @@
 }
 <div class="lm" id="lm" data-mejor="@f.M" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
     <header class="lm-cab">
-        <a class="lm-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        @{ var deMundo = Request.Query["de"] == "mundo"; }
+        <a class="lm-volver" href="@(deMundo ? "/Mundo/Madagascar" : "/Juegos")" aria-label="@(deMundo ? "Volver a Madagascar" : "Volver a Juegos")">‹</a>
         <div><p class="lm-ante">Briska por el mundo</p><h1>El salto del lémur</h1></div>
     </header>
     <p class="lm-entrada">Hay un mango en lo alto del baobab. Dicen que hay muchos. El lémur sube a saltos y no sabe parar; Briska va montada encima, que es lo que ella entiende por ayudar.</p>

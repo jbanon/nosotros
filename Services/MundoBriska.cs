@@ -566,7 +566,29 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
-    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia, Marruecos, Senegal, Eeuu, Mexico, Peru, Brasil, Antartida, Australia];
+    /// <summary>La vigesimoprimera parada. Solo existe para los demás a partir de <c>Abre</c>. El juego (El salto del lémur)
+    /// lo hace Sonnet. Sellos en malgache, comprobados en Wikcionario (Seed/mundo/madagascar/CREDITOS.md).</summary>
+    public static readonly Pais Madagascar = new("madagascar", "Madagascar", "Madagasikara", "mg", "/Mundo/Madagascar")
+    {
+        Parada = "Vigesimoprimera parada", Icono = "mu-lemur", Maestro = "La maestra Maki", Lon = 46, Lat = -23.5, Episodio = 21,   // el sur, donde viven los de cola anillada
+        Abre = new DateTime(2027, 5, 13, 16, 0, 0),
+        Resumen = "La maestra Maki, una lémur de cola anillada que va delante y habla en plural; cinco pruebas, seis Briskas y una fila en la que nadie se pierde.",
+        Emoji = "🌴", SalaTexto = "Seis disfraces más. La del árbol lleva toda la mañana sin que nadie la encuentre.", BriskaSello = "maki",
+        Pruebas =
+        [
+            new("arcade", "ambony", "ambony · arriba", "La prueba del salto", "El salto del lémur: subir a saltos por un baobab, a por los mangos, con Briska de paquete. Los metros de todas las subidas se suman.", "/Juegos/Lemur?de=mundo", "Salto", "mango"),
+            new("puzzles", "mijery", "mijery · mirar", "La prueba de la paciencia", "Tres fotos en trozos. Una pieza sola no es nada.", "/Mundo/Madagascar/Puzzles", "Paciencia", "camaleona") { Pronto = true },
+            new("murdokus", "fofona", "fofona · olor", "La prueba del olfato", "Ha pasado algo en el bosque. La maestra iba delante, mirando al frente.", "/Mundo/Madagascar/Murdokus", "Olfato", "ayeaye") { Pronto = true },
+            new("cuentos", "angano", "angano · cuento", "La prueba del oído", "Dos cuentos de los que se cuentan aquí cuando cae el sol. Son de listos.", "/Mundo/Madagascar/Cuentos", "Oído", "baobab") { Pronto = true },
+            new("historia", "tadidy", "tadidy · recuerdo", "La prueba de la memoria", "Cómo llegó la gente en piraguas desde muy lejos, y cómo la isla se quedó sola.", "/Mundo/Madagascar/Historia", "Memoria", "piragua") { Pronto = true },
+        ],
+        Extras =
+        [
+            new("tour", "dia", "dia · viaje", "Un paseo por Madagascar", "Vamos todas. Al llegar se cuentan las colas.", "/Mundo/Madagascar/Tour") { Pronto = true },
+        ],
+    };
+
+    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia, Marruecos, Senegal, Eeuu, Mexico, Peru, Brasil, Antartida, Australia, Madagascar];
     /// <summary>
     /// Las que se enseñan en el mapa y en el pasaporte: las que ya puede abrir y, cerrada, solo la siguiente («próximamente»).
     /// De las de más allá no se dice ni el nombre: el destino es sorpresa.
@@ -605,6 +627,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(Grecia.Despedida, "grecia/sello.md", "diario", "De cómo nos sellaron despacio", "Diario de Bripulgosa · Grecia, último día", "ΕΛΛΑΔΑ", "Sellado", "/Mundo", "grecia"),
         new(Senegal.Llegada, "senegal/llegada.md", "diario", "De cómo llegamos a Senegal y Briska se comió el juego", "Diario de Bripulgosa · Senegal, día 1", "tukki", "Leído", "/Mundo/Senegal", "senegal"),
         new(Eeuu.Llegada, "eeuu/llegada.md", "diario", "De cómo llegamos a Estados Unidos y Briska quiso mandar en la bola", "Diario de Bripulgosa · Estados Unidos, día 1", "trip", "Leído", "/Mundo/EstadosUnidos", "eeuu"),
+        new(Madagascar.Llegada, "madagascar/llegada.md", "diario", "De cómo llegamos a Madagascar y Briska llegó la primera a ninguna parte", "Diario de Bripulgosa · Madagascar, día 1", "salama", "Leído", "/Mundo/Madagascar", "madagascar"),
         new(Australia.Llegada, "australia/llegada.md", "diario", "De cómo llegamos a Australia y Briska saltó sin mirar", "Diario de Bripulgosa · Australia, día 1", "g'day", "Leído", "/Mundo/Australia", "australia"),
         new(Antartida.Llegada, "antartida/llegada.md", "diario", "De cómo llegamos a la Antártida y Briska no supo parar", "Diario de Bripulgosa · Antártida, día 1", "hielo", "Leído", "/Mundo/Antartida", "antartida"),
         new(Brasil.Llegada, "brasil/llegada.md", "diario", "De cómo llegamos a Brasil y Briska ladró donde no tocaba", "Diario de Bripulgosa · Brasil, día 1", "viagem", "Leído", "/Mundo/Brasil", "brasil"),
