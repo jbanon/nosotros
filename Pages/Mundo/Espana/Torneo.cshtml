@@ -1,0 +1,103 @@
+@page
+@model Love.Pages.Mundo.Espana.TorneoModel
+@{
+    ViewData["Title"] = "El torneo de la vuelta a casa · España";
+    var total = Model.Casillas.Count;
+    var falta = TorneoEspana.CasillasPrueba - Model.Llevo;
+}
+@using Love.Services
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosEspana" />
+<div class="mu mu-china mu-espana mkc">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Espana" aria-label="Volver a España">‹</a>
+        <span class="mu-sello" lang="es-ES" title="jugar">jugar</span>
+        <div>
+            <p class="cq-ante">España · Prueba del torneo</p>
+            <h1>El torneo de la vuelta a casa</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-anfitriona" aria-hidden="true"><use href="#mu-anfitriona" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">La maestra Briska <span>juega en casa · con todos mirando</span></p>
+            @if (Model.Llevo >= total)
+            {
+                <p>«Todas. No queda ninguna.» <i>(Mira la tarjeta. Mira a los maestros. Mira la tarjeta.)</i> «¿Y ahora a qué jugamos?»</p>
+            }
+            else if (Model.Superada)
+            {
+                <p>«@Model.Llevo casillas. La prueba ya está. Lo que queda es por gusto, que es como mejor se juega. El maestro Shi dice que él no tiene prisa. Ya lo sabíamos.»</p>
+            }
+            else if (Model.Llevo > 0)
+            {
+                <p>«@Model.Llevo de @total. @(falta == 1 ? "Falta una" : $"Faltan {falta}") para la prueba. Los maestros miran por encima del hombro. Tú, como si no estuvieran.»</p>
+            }
+            else
+            {
+                <p>«Cada maestro ha traído su juego. El de su país, el que ya te sabes. Una casilla por cada uno: se sella cuando cumples su reto, aquí, en casa, con todos mirando. Con @TorneoEspana.CasillasPrueba, vale. Con todas, no sé qué pasa. No lo ha hecho nadie.»</p>
+                <p class="mu-acota">Briska ha preguntado si las partidas de antes cuentan. No cuentan: el torneo empieza hoy. Ha dicho que mejor, que así gana otra vez.</p>
+            }
+        </div>
+    </section>
+
+    <p class="pc-cuenta"><b>@Model.Llevo de @total</b> casillas selladas <span class="pc-barra"><i style="width:@(100 * Model.Llevo / Math.Max(1, total))%"></i></span></p>
+
+    <ol class="mkc-lista tn-lista">
+        @for (var i = 0; i < total; i++)
+        {
+            var (c, dia) = Model.Casillas[i];
+            <li class="mkc-caso @(dia != null ? "hecho" : "")">
+                <a class="mu-prueba-todo" href="@c.Juego.Url" aria-label="@c.Juego.Nombre"></a>
+                <span class="mkc-num">@(i + 1)</span>
+                <span class="mkc-txt">
+                    <small>@c.Pais.Nombre · @c.Pais.Maestro</small>
+                    <b>@c.Juego.Emoji @c.Juego.Nombre</b>
+                    <span>@(dia != null ? $"Sellada el {TorneoModel.Dia(dia)}." : $"El reto: {c.Juego.Reto}.")</span>
+                </span>
+                @if (dia != null) { <span class="mu-sello peq" lang="es-ES" aria-hidden="true">jugar</span> } else { <span class="mkc-ir" aria-hidden="true">›</span> }
+            </li>
+        }
+    </ol>
+
+    <h2 class="mu-seccion"><span>Lo que hay en juego</span></h2>
+    <ul class="mu-briskas cq-premios tn-premios">
+        @foreach (var (n, b, img, mia) in Model.Premios)
+        {
+            <li class="@(mia ? "mia" : "")">
+                <span class="mu-briska-marco">@if (img != null) { <img src="@img" alt="" loading="lazy" /> }</span>
+                <b>@b.Nombre</b>
+                <span>@(mia ? b.Frase : n >= total ? $"Sella todas las casillas ({Model.Llevo} de {total})" : $"Sella {n} casillas ({Model.Llevo} de {n})")</span>
+            </li>
+        }
+    </ul>
+
+    <h2 class="mu-seccion"><span>La tabla de la casa</span></h2>
+    @if (Model.Tabla.Count == 0)
+    {
+        <p class="cq-nota">Todavía no ha sellado nadie. La primera casilla de la casa está por estrenar.</p>
+    }
+    else
+    {
+        <ol class="tn-tabla">
+            @foreach (var (nombre, color, n, yo) in Model.Tabla)
+            {
+                <li class="@(yo ? "yo" : "")"><b style="--c:@color">@nombre</b><span class="pc-barra"><i style="width:@(100 * n / Math.Max(1, total))%"></i></span><em>@n</em></li>
+            }
+            <li class="todos"><b>Entre todos</b><span class="pc-barra"><i style="width:@(100 * Model.EntreTodos / Math.Max(1, total))%"></i></span><em>@Model.EntreTodos</em></li>
+        </ol>
+        <p class="cq-nota">«Entre todos» cuenta las casillas que ha sellado al menos uno de la casa. Aquí no gana nadie a nadie: es para saber cuánto mundo lleváis entre todos.</p>
+    }
+
+    <h2 class="mu-seccion"><span>Cómo va</span></h2>
+    <ul class="cq-reglas">
+        <li>Cada casilla es <b>el juego de un país</b>. Tócala y juega como siempre.</li>
+        <li>La casilla se sella sola cuando cumples <b>su reto</b>, el que ese juego ha tenido siempre.</li>
+        <li>Cuentan las partidas <b>desde que abre el torneo</b>; los récords de antes se quedan donde estaban.</li>
+        <li>Con <b>@TorneoEspana.CasillasPrueba casillas</b> se supera la prueba. El torneo no se cierra nunca: se puede seguir hasta sellarlas todas.</li>
+    </ul>
+</div>

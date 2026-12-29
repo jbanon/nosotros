@@ -333,7 +333,21 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("lobaroja", "Briska Loba Roja", "Disfraz de lobo etíope: pelo rojo, pecho blanco, patas largas y la punta de la cola negra. Quedan muy pocos, y solo aquí. Son primos lejanos suyos. Ella ya ha preguntado a qué hora se come en esa casa.", Como: "Se gana con el sello de Etiopía en el pasaporte"),
     ];
 
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal, ["eeuu"] = Eeuu, ["mexico"] = Mexico, ["peru"] = Peru, ["brasil"] = Brasil, ["antartida"] = Antartida, ["australia"] = Australia, ["madagascar"] = Madagascar, ["sudafrica"] = Sudafrica, ["kenia"] = Kenia, ["etiopia"] = Etiopia };
+    /// <summary>Las de «Briska por el mundo · España», la vuelta a casa: cuatro salen del torneo y las demás, de las pruebas.</summary>
+    public static readonly Briska[] Espana =
+    [
+        new("maleta", "Briska de la Maleta", "Una maleta más grande que ella, llena de pegatinas de veinticuatro países. Dentro lleva un cuenco, una correa y, según la aduana, nada más. Según el olor, algo más.", Como: "Se gana sellando 6 casillas del torneo de la vuelta a casa"),
+        new("medallas", "Briska de las Medallas", "Tantas medallas al cuello que suena al andar. Las ha ganado todas. Alguna la ha mordido, por si era de chocolate. Una lo era.", Como: "Se gana sellando 12 casillas del torneo de la vuelta a casa"),
+        new("copa", "Briska de la Copa", "Una copa dorada, enorme, del torneo de la vuelta a casa. La usa de cuenco. Dice que para eso tiene asas.", Como: "Se gana sellando 18 casillas del torneo de la vuelta a casa"),
+        new("invicta", "Briska Invicta", "Corona de laurel, capa y todas las casillas selladas, una por país. No queda juego del viaje que no haya ganado. Ha preguntado si hay más mundo.", Como: "Se gana sellando todas las casillas del torneo de la vuelta a casa"),
+        new("botijo", "Briska del Botijo", "Un botijo de barro, de los que tienen el agua fresca sin enchufarlos a nada. Se bebe a chorro, sin tocar el pitorro. Ella lo ha conseguido a la tercera. Las dos primeras se ha duchado.", Como: "Se gana montando los puzzles de la prueba de la vista de España"),
+        new("tortilla", "Briska de la Tortilla", "Una tortilla de patatas en un plato y un problema: no sabe si lleva cebolla. Ha decidido probarla para salir de dudas. Ya no hay tortilla. Sigue con la duda.", Como: "Se gana resolviendo los casos de la prueba del olfato de España"),
+        new("quijota", "Briska Quijota", "Una bacía de barbero por casco, una lanza y un molino al fondo. Ha visto gigantes. Eran molinos. Luego ha visto croquetas, y esas sí que eran.", Como: "Se gana escuchando los cuentos de la maestra Briska"),
+        new("bisonte", "Briska del Bisonte", "Las patas rojas de pintura y un bisonte en el techo, como los que alguien pintó en una cueva hace miles de años. El suyo tiene una croqueta al lado. Dice que es el sol.", Como: "Se gana leyendo la historia de España"),
+        new("milhuellas", "Briska de las Mil Huellas", "El pasaporte lleno, abierto por la última hoja, y al cuello un pañuelo con una mancha de cada sitio. Salió de casa siendo aspirante. La Hermandad dice que ya no lo es. Ella dice que lo sabía desde China.", Como: "Se gana con el sello de España en el pasaporte"),
+    ];
+
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal, ["eeuu"] = Eeuu, ["mexico"] = Mexico, ["peru"] = Peru, ["brasil"] = Brasil, ["antartida"] = Antartida, ["australia"] = Australia, ["madagascar"] = Madagascar, ["sudafrica"] = Sudafrica, ["kenia"] = Kenia, ["etiopia"] = Etiopia, ["espana"] = Espana };
     /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
     public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";

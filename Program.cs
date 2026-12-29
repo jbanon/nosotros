@@ -134,6 +134,7 @@ builder.Services.AddScoped<LineaArte>();
 builder.Services.AddScoped<LineaHistoria>();
 builder.Services.AddScoped<Misterio>();
 builder.Services.AddScoped<Briskas>();
+builder.Services.AddScoped<TorneoEspana>();
 builder.Services.AddScoped<Marcas>();
 builder.Services.AddScoped<PuzzleCasa>();
 builder.Services.AddScoped<ResumenAnual>();

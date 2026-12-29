@@ -14,7 +14,7 @@ namespace Love.Services;
 /// Dado: cada juego da como mucho una tirada al día al cumplir su reto, y como mucho entra una Briska nueva al día
 /// (Config["dados:{id}"]): con ~10 juegos, coleccionarlas todas lleva unas semanas.
 /// </summary>
-public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle, MurdokusCasa casos)
+public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle, MurdokusCasa casos, TorneoEspana torneo)
 {
     /// <param name="Formato">nivel · seg (menos es mejor) · aciertos · victorias (partidas ganadas) · pts (más puntos) · puntos (suma de todas las semanas)</param>
     /// <param name="Reto">Qué hay que hacer para ganar la tirada del día (null: no da dado).</param>
@@ -232,6 +232,20 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle, MurdokusCasa c
         if (record) await Anunciar(u, juego, valor);
         var dado = exito && j.Reto != null ? await Tirar(u, juego, $"Por {j.Reto} en {j.Nombre}") : null;
         dado ??= await Constancia(u, juego);
+        // El torneo de la vuelta a casa (España): cumplir el reto de un juego del viaje sella su casilla. Va dentro de «dado»,
+        // que es lo que todos los juegos ya le pasan a window.dadoBriska: así ninguno tiene que saber del torneo.
+        var sellada = exito ? await torneo.Sellar(u, juego) : null;
+        if (sellada != null)
+        {
+            foreach (var b in sellada.Briskas) await Anunciar(u, "briska:" + b.Id, 0);
+            var nodo = dado == null ? new System.Text.Json.Nodes.JsonObject() : JsonSerializer.SerializeToNode(dado, Opc)!.AsObject();
+            nodo["torneo"] = JsonSerializer.SerializeToNode(new
+            {
+                pais = sellada.Casilla.Pais.Nombre, llevo = sellada.Llevo, total = sellada.Total, prueba = sellada.Prueba,
+                briskas = sellada.Briskas.Select(b => new { nombre = b.Nombre, img = briskas.Imagen(b) }),
+            }, Opc);
+            dado = nodo;
+        }
         return (record, m.M, dado);
     }
 

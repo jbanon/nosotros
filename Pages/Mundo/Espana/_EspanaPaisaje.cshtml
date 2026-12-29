@@ -1,0 +1,29 @@
+@* Cabecera de España: la vuelta a casa. Una calle cualquiera al caer la tarde, una casa con la luz encendida y la puerta abierta, un
+   árbol, un felpudo y, sentada delante, una perra negra con pañuelo. No es ningún sitio en concreto: es casa. Dibujo propio (SVG). *@
+<svg class="mu-paisaje" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Una calle al caer la tarde, una casa con la puerta abierta y la luz encendida, y una perra negra con pañuelo sentada delante">
+    <defs>
+        <linearGradient id="mu-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-cielo-1)" /><stop offset=".8" stop-color="var(--mu-cielo-2)" /></linearGradient>
+    </defs>
+    <rect width="390" height="300" fill="url(#mu-cielo)" />
+    <g class="mu-estrellas" fill="var(--mu-estrella)"><circle cx="40" cy="40" r="1.400" /><circle cx="90" cy="70" r="1" /><circle cx="130" cy="30" r="1.600" /><circle cx="170" cy="90" r="1" /><circle cx="60" cy="110" r="1.200" /><circle cx="220" cy="50" r="1.200" /><circle cx="300" cy="30" r="1.400" /><circle cx="350" cy="70" r="1" /></g>
+    <circle cx="70" cy="120" r="20" fill="var(--mu-sol)" opacity=".95" />
+    @* los tejados del fondo *@
+    <path d="M0 214h30l20-18 20 18h40v-24l26-20 26 20v24h60l18-16 18 16h132v60H0z" fill="var(--mu-monte)" />
+    <g stroke="var(--mu-madera)" stroke-width="1.400" stroke-linejoin="round" stroke-linecap="round">
+        <g transform="translate(60 262) scale(1.1)"><path d="M0 0v-26" stroke-width="4" fill="none" /><circle cx="0" cy="-38" r="18" fill="var(--mu-hoja)" /><circle cx="-12" cy="-28" r="11" fill="var(--mu-hoja)" /><circle cx="12" cy="-28" r="11" fill="var(--mu-hoja)" /></g>
+        @* la casa *@
+        <path d="M214 262v-78l60-44 60 44v78z" fill="var(--mu-casa)" />
+        <path d="M204 190l70-52 70 52" fill="none" stroke="var(--mu-teja)" stroke-width="9" />
+        <path d="M204 190l70-52 70 52" fill="none" stroke-width="1.400" transform="translate(0 -5)" />
+        <path d="M306 150v-26h14v37" fill="var(--mu-teja)" />
+        <path d="M232 204h26v24h-26z" fill="var(--mu-luz)" /><path d="M245 204v24M232 216h26" fill="none" />
+        @* la puerta, abierta, con luz dentro *@
+        <path d="M282 262v-52h30v52z" fill="var(--mu-luz)" />
+        <path d="M312 210l16 8v48l-16-4z" fill="var(--mu-puerta)" />
+        <path d="M0 262h390v40H0z" fill="var(--mu-tierra)" />
+        <path d="M274 264h46v7h-46z" fill="var(--mu-teja)" />
+        @* la perra, sentada delante *@
+        <g transform="translate(250 266)" stroke="#000"><path d="M9-2c7 1 12-3 12-9" fill="none" stroke-width="4" /><path d="M-9 0c-2-10 0-18 4-22h10c4 4 6 12 4 22z" fill="var(--mu-perra)" /><path d="M-9-30c-4 1-5 6-4 10 3 0 5-2 6-6zM9-30c4 1 5 6 4 10-3 0-5-2-6-6z" fill="var(--mu-perra)" /><path d="M-8-27c0-5 3-8 8-8s8 3 8 8c0 4-3 8-8 9-5-1-8-5-8-9z" fill="var(--mu-perra)" /><path d="M-6-19c4 2 8 2 12 0l-2 5h-8z" fill="#d8402e" stroke-width="1" /></g>
+    </g>
+    <path d="M0 290c70-6 150-4 220 0s50 2 84-2v12H0z" fill="var(--mu-papel)" />
+</svg>

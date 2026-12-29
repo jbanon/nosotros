@@ -856,11 +856,11 @@ html:has(.mu-laponia) {
 html:has(.mu-laponia) body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%232b4f9e' fill-opacity='.1'%3E%3Cpath d='M14 6l1.600 4.400L20 12l-4.400 1.600L14 18l-1.600-4.400L8 12l4.400-1.600zM46 38l1.300 3.700L51 43l-3.700 1.300L46 48l-1.300-3.700L41 43l3.700-1.300z'/%3E%3Ccircle cx='50' cy='12' r='1.200'/%3E%3Ccircle cx='16' cy='48' r='1.200'/%3E%3C/g%3E%3C/svg%3E");
 }
-[lang="fi"].mu-hanzi, [lang="fi"].mu-sello, [lang="fi"].mu-sellazo, .mu-sellos span[lang="fi"], [lang="nb"].mu-hanzi, [lang="nb"].mu-sello, [lang="nb"].mu-sellazo, .mu-sellos span[lang="nb"], [lang="en"].mu-hanzi, [lang="en"].mu-sello, [lang="en"].mu-sellazo, .mu-sellos span[lang="en"], [lang="fr"].mu-hanzi, [lang="fr"].mu-sello, [lang="fr"].mu-sellazo, .mu-sellos span[lang="fr"], [lang="it"].mu-hanzi, [lang="it"].mu-sello, [lang="it"].mu-sellazo, .mu-sellos span[lang="it"], [lang="wo"].mu-hanzi, [lang="wo"].mu-sello, [lang="wo"].mu-sellazo, .mu-sellos span[lang="wo"], [lang="es-MX"].mu-hanzi, [lang="es-MX"].mu-sello, [lang="es-MX"].mu-sellazo, .mu-sellos span[lang="es-MX"], [lang="qu"].mu-hanzi, [lang="qu"].mu-sello, [lang="qu"].mu-sellazo, .mu-sellos span[lang="qu"], [lang="pt-BR"].mu-hanzi, [lang="pt-BR"].mu-sello, [lang="pt-BR"].mu-sellazo, .mu-sellos span[lang="pt-BR"], [lang="es-AQ"].mu-hanzi, [lang="es-AQ"].mu-sello, [lang="es-AQ"].mu-sellazo, .mu-sellos span[lang="es-AQ"], [lang="en-AU"].mu-hanzi, [lang="en-AU"].mu-sello, [lang="en-AU"].mu-sellazo, .mu-sellos span[lang="en-AU"], [lang="mg"].mu-hanzi, [lang="mg"].mu-sello, [lang="mg"].mu-sellazo, .mu-sellos span[lang="mg"], [lang="en-ZA"].mu-hanzi, [lang="en-ZA"].mu-sello, [lang="en-ZA"].mu-sellazo, .mu-sellos span[lang="en-ZA"], [lang="sw"].mu-hanzi, [lang="sw"].mu-sello, [lang="sw"].mu-sellazo, .mu-sellos span[lang="sw"] { font-family: 'PincelFi', 'Nunito', system-ui, sans-serif !important; font-weight: 700; writing-mode: horizontal-tb; letter-spacing: .02em; text-transform: uppercase; }
-.mu-sello[lang="fi"], .mu-sello[lang="nb"], .mu-sello[lang="en"], .mu-sello[lang="fr"], .mu-sello[lang="it"], .mu-sello[lang="wo"], .mu-sello[lang="es-MX"], .mu-sello[lang="qu"], .mu-sello[lang="pt-BR"], .mu-sello[lang="es-AQ"], .mu-sello[lang="en-AU"], .mu-sello[lang="mg"], .mu-sello[lang="en-ZA"], .mu-sello[lang="sw"] { font-size: .62rem; letter-spacing: -.01em; padding-top: .18em; }
-.mu-sello.peq[lang="fi"], .mu-sello.peq[lang="nb"], .mu-sello.peq[lang="en"], .mu-sello.peq[lang="fr"], .mu-sello.peq[lang="it"], .mu-sello.peq[lang="wo"], .mu-sello.peq[lang="es-MX"], .mu-sello.peq[lang="qu"], .mu-sello.peq[lang="pt-BR"], .mu-sello.peq[lang="es-AQ"], .mu-sello.peq[lang="en-AU"], .mu-sello.peq[lang="mg"], .mu-sello.peq[lang="en-ZA"], .mu-sello.peq[lang="sw"] { font-size: .36rem; letter-spacing: -.03em; } .mu-sello.grande[lang="fi"], .mu-sello.grande[lang="nb"], .mu-sello.grande[lang="en"], .mu-sello.grande[lang="fr"], .mu-sello.grande[lang="it"], .mu-sello.grande[lang="wo"], .mu-sello.grande[lang="es-MX"], .mu-sello.grande[lang="qu"], .mu-sello.grande[lang="pt-BR"], .mu-sello.grande[lang="es-AQ"], .mu-sello.grande[lang="en-AU"], .mu-sello.grande[lang="mg"], .mu-sello.grande[lang="en-ZA"], .mu-sello.grande[lang="sw"] { font-size: 1.15rem; }
-.mu-sellazo[lang="fi"], .mu-sellazo[lang="nb"], .mu-sellazo[lang="en"], .mu-sellazo[lang="fr"], .mu-sellazo[lang="it"], .mu-sellazo[lang="wo"], .mu-sellazo[lang="es-MX"], .mu-sellazo[lang="qu"], .mu-sellazo[lang="pt-BR"], .mu-sellazo[lang="es-AQ"], .mu-sellazo[lang="en-AU"], .mu-sellazo[lang="mg"], .mu-sellazo[lang="en-ZA"], .mu-sellazo[lang="sw"] { font-size: 1.15rem; white-space: nowrap; }
-.mu-sellos span[lang="fi"], .mu-sellos span[lang="nb"], .mu-sellos span[lang="en"], .mu-sellos span[lang="fr"], .mu-sellos span[lang="it"], .mu-sellos span[lang="wo"], .mu-sellos span[lang="es-MX"], .mu-sellos span[lang="qu"], .mu-sellos span[lang="pt-BR"], .mu-sellos span[lang="es-AQ"], .mu-sellos span[lang="en-AU"], .mu-sellos span[lang="mg"], .mu-sellos span[lang="en-ZA"], .mu-sellos span[lang="sw"] { font-size: .9rem !important; }
+[lang="fi"].mu-hanzi, [lang="fi"].mu-sello, [lang="fi"].mu-sellazo, .mu-sellos span[lang="fi"], [lang="nb"].mu-hanzi, [lang="nb"].mu-sello, [lang="nb"].mu-sellazo, .mu-sellos span[lang="nb"], [lang="en"].mu-hanzi, [lang="en"].mu-sello, [lang="en"].mu-sellazo, .mu-sellos span[lang="en"], [lang="fr"].mu-hanzi, [lang="fr"].mu-sello, [lang="fr"].mu-sellazo, .mu-sellos span[lang="fr"], [lang="it"].mu-hanzi, [lang="it"].mu-sello, [lang="it"].mu-sellazo, .mu-sellos span[lang="it"], [lang="wo"].mu-hanzi, [lang="wo"].mu-sello, [lang="wo"].mu-sellazo, .mu-sellos span[lang="wo"], [lang="es-MX"].mu-hanzi, [lang="es-MX"].mu-sello, [lang="es-MX"].mu-sellazo, .mu-sellos span[lang="es-MX"], [lang="qu"].mu-hanzi, [lang="qu"].mu-sello, [lang="qu"].mu-sellazo, .mu-sellos span[lang="qu"], [lang="pt-BR"].mu-hanzi, [lang="pt-BR"].mu-sello, [lang="pt-BR"].mu-sellazo, .mu-sellos span[lang="pt-BR"], [lang="es-AQ"].mu-hanzi, [lang="es-AQ"].mu-sello, [lang="es-AQ"].mu-sellazo, .mu-sellos span[lang="es-AQ"], [lang="en-AU"].mu-hanzi, [lang="en-AU"].mu-sello, [lang="en-AU"].mu-sellazo, .mu-sellos span[lang="en-AU"], [lang="mg"].mu-hanzi, [lang="mg"].mu-sello, [lang="mg"].mu-sellazo, .mu-sellos span[lang="mg"], [lang="en-ZA"].mu-hanzi, [lang="en-ZA"].mu-sello, [lang="en-ZA"].mu-sellazo, .mu-sellos span[lang="en-ZA"], [lang="sw"].mu-hanzi, [lang="sw"].mu-sello, [lang="sw"].mu-sellazo, .mu-sellos span[lang="sw"], [lang="es-ES"].mu-hanzi, [lang="es-ES"].mu-sello, [lang="es-ES"].mu-sellazo, .mu-sellos span[lang="es-ES"] { font-family: 'PincelFi', 'Nunito', system-ui, sans-serif !important; font-weight: 700; writing-mode: horizontal-tb; letter-spacing: .02em; text-transform: uppercase; }
+.mu-sello[lang="fi"], .mu-sello[lang="nb"], .mu-sello[lang="en"], .mu-sello[lang="fr"], .mu-sello[lang="it"], .mu-sello[lang="wo"], .mu-sello[lang="es-MX"], .mu-sello[lang="qu"], .mu-sello[lang="pt-BR"], .mu-sello[lang="es-AQ"], .mu-sello[lang="en-AU"], .mu-sello[lang="mg"], .mu-sello[lang="en-ZA"], .mu-sello[lang="sw"], .mu-sello[lang="es-ES"] { font-size: .62rem; letter-spacing: -.01em; padding-top: .18em; }
+.mu-sello.peq[lang="fi"], .mu-sello.peq[lang="nb"], .mu-sello.peq[lang="en"], .mu-sello.peq[lang="fr"], .mu-sello.peq[lang="it"], .mu-sello.peq[lang="wo"], .mu-sello.peq[lang="es-MX"], .mu-sello.peq[lang="qu"], .mu-sello.peq[lang="pt-BR"], .mu-sello.peq[lang="es-AQ"], .mu-sello.peq[lang="en-AU"], .mu-sello.peq[lang="mg"], .mu-sello.peq[lang="en-ZA"], .mu-sello.peq[lang="sw"], .mu-sello.peq[lang="es-ES"] { font-size: .36rem; letter-spacing: -.03em; } .mu-sello.grande[lang="fi"], .mu-sello.grande[lang="nb"], .mu-sello.grande[lang="en"], .mu-sello.grande[lang="fr"], .mu-sello.grande[lang="it"], .mu-sello.grande[lang="wo"], .mu-sello.grande[lang="es-MX"], .mu-sello.grande[lang="qu"], .mu-sello.grande[lang="pt-BR"], .mu-sello.grande[lang="es-AQ"], .mu-sello.grande[lang="en-AU"], .mu-sello.grande[lang="mg"], .mu-sello.grande[lang="en-ZA"], .mu-sello.grande[lang="sw"] { font-size: 1.15rem; }
+.mu-sellazo[lang="fi"], .mu-sellazo[lang="nb"], .mu-sellazo[lang="en"], .mu-sellazo[lang="fr"], .mu-sellazo[lang="it"], .mu-sellazo[lang="wo"], .mu-sellazo[lang="es-MX"], .mu-sellazo[lang="qu"], .mu-sellazo[lang="pt-BR"], .mu-sellazo[lang="es-AQ"], .mu-sellazo[lang="en-AU"], .mu-sellazo[lang="mg"], .mu-sellazo[lang="en-ZA"], .mu-sellazo[lang="sw"], .mu-sellazo[lang="es-ES"] { font-size: 1.15rem; white-space: nowrap; }
+.mu-sellos span[lang="fi"], .mu-sellos span[lang="nb"], .mu-sellos span[lang="en"], .mu-sellos span[lang="fr"], .mu-sellos span[lang="it"], .mu-sellos span[lang="wo"], .mu-sellos span[lang="es-MX"], .mu-sellos span[lang="qu"], .mu-sellos span[lang="pt-BR"], .mu-sellos span[lang="es-AQ"], .mu-sellos span[lang="en-AU"], .mu-sellos span[lang="mg"], .mu-sellos span[lang="en-ZA"], .mu-sellos span[lang="sw"], .mu-sellos span[lang="es-ES"] { font-size: .9rem !important; }
 .mu-sello[lang="en"] { font-size: .58rem; letter-spacing: -.02em; }
 .mu-sellazo[lang="wo"] { font-size: .8rem; letter-spacing: -.02em; } .mu-sellos span[lang="wo"] { font-size: .66rem !important; letter-spacing: -.02em; }
 .mu-sello.grande[lang="wo"] { font-size: .7rem; letter-spacing: -.02em; }
@@ -878,7 +878,7 @@ html:has(.mu-laponia) body {
 /* En el mapa: la tarjeta de Laponia, noche azul con aurora */
 .mu-parada-laponia { background: radial-gradient(120% 140% at 100% 0%, #2fae84 0%, #1c3f7a 46%, #101c40 100%); box-shadow: 0 10px 24px rgba(16, 28, 64, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-arte .mu-reno { position: absolute; left: 50%; top: 0; width: 44px; height: 40px; translate: -50% 0; }
-.mu-parada-arte [lang="fi"].mu-hanzi, .mu-parada-arte [lang="nb"].mu-hanzi, .mu-parada-arte [lang="en"].mu-hanzi, .mu-parada-arte [lang="fr"].mu-hanzi, .mu-parada-arte [lang="it"].mu-hanzi, .mu-parada-arte [lang="wo"].mu-hanzi, .mu-parada-arte [lang="es-MX"].mu-hanzi, .mu-parada-arte [lang="qu"].mu-hanzi, .mu-parada-arte [lang="pt-BR"].mu-hanzi, .mu-parada-arte [lang="es-AQ"].mu-hanzi, .mu-parada-arte [lang="en-AU"].mu-hanzi, .mu-parada-arte [lang="mg"].mu-hanzi, .mu-parada-arte [lang="en-ZA"].mu-hanzi, .mu-parada-arte [lang="sw"].mu-hanzi { font-size: .95rem; line-height: 1.05; margin: 46px 0 0; text-align: center; writing-mode: horizontal-tb; color: #fff; }
+.mu-parada-arte [lang="fi"].mu-hanzi, .mu-parada-arte [lang="nb"].mu-hanzi, .mu-parada-arte [lang="en"].mu-hanzi, .mu-parada-arte [lang="fr"].mu-hanzi, .mu-parada-arte [lang="it"].mu-hanzi, .mu-parada-arte [lang="wo"].mu-hanzi, .mu-parada-arte [lang="es-MX"].mu-hanzi, .mu-parada-arte [lang="qu"].mu-hanzi, .mu-parada-arte [lang="pt-BR"].mu-hanzi, .mu-parada-arte [lang="es-AQ"].mu-hanzi, .mu-parada-arte [lang="en-AU"].mu-hanzi, .mu-parada-arte [lang="mg"].mu-hanzi, .mu-parada-arte [lang="en-ZA"].mu-hanzi, .mu-parada-arte [lang="sw"].mu-hanzi, .mu-parada-arte [lang="es-ES"].mu-hanzi { font-size: .95rem; line-height: 1.05; margin: 46px 0 0; text-align: center; writing-mode: horizontal-tb; color: #fff; }
 .mu-parada-arte [lang="wo"].mu-hanzi { font-size: .7rem; letter-spacing: -.01em; }
 
 /* ================= Noruega (octava parada) =================
@@ -1244,7 +1244,7 @@ html:has(.mu-mexico) body {
 /* En el mapa: la tarjeta de México, turquesa y rosa */
 .mu-parada-mexico { background: radial-gradient(130% 150% at 0% 0%, #1fa39a 0%, #c81e6a 52%, #4a1a5a 100%); box-shadow: 0 10px 24px rgba(50, 20, 50, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-arte .mu-pinata { position: absolute; left: 50%; top: 3px; width: 44px; height: 36px; translate: -50% 0; }
-.mu-sello[lang="es-MX"], .mu-sello[lang="qu"], .mu-sello[lang="pt-BR"], .mu-sello[lang="es-AQ"], .mu-sello[lang="en-AU"], .mu-sello[lang="mg"], .mu-sello[lang="en-ZA"], .mu-sello[lang="sw"] { font-size: .5rem; letter-spacing: -.02em; }
+.mu-sello[lang="es-MX"], .mu-sello[lang="qu"], .mu-sello[lang="pt-BR"], .mu-sello[lang="es-AQ"], .mu-sello[lang="en-AU"], .mu-sello[lang="mg"], .mu-sello[lang="en-ZA"], .mu-sello[lang="sw"], .mu-sello[lang="es-ES"] { font-size: .5rem; letter-spacing: -.02em; }
 .mu-sellazo[lang="es-MX"], .mu-sellazo[lang="pt-BR"] { font-size: .95rem; }
 .mu-sello.grande[lang="es-MX"], .mu-sello.grande[lang="pt-BR"] { font-size: .78rem; letter-spacing: -.02em; }
 
@@ -1347,11 +1347,11 @@ html:has(.mu-antartida) body {
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14'%3E%3Cpath d='M2 14l5-9 6 3 4-6 6 12zM26 14l4-6 5 2 3 4z' fill='%23f4fbff'/%3E%3C/svg%3E") repeat-x 0 0 / 40px 14px; }
 .mu-siete { width: 96px; height: 96px; margin-top: -6px; }
 /* «Antártida» tiene nueve letras: más pequeña en los sellos */
-.mu-sellazo[lang="es-AQ"], .mu-sellazo[lang="en-AU"], .mu-sellazo[lang="mg"], .mu-sellazo[lang="en-ZA"], .mu-sellazo[lang="sw"] { font-size: .68rem; letter-spacing: -.02em; }
-.mu-sello.grande[lang="es-AQ"], .mu-sello.grande[lang="en-AU"], .mu-sello.grande[lang="mg"], .mu-sello.grande[lang="en-ZA"], .mu-sello.grande[lang="sw"] { font-size: .56rem; letter-spacing: -.03em; }
-.mu-sellos span[lang="es-AQ"], .mu-sellos span[lang="en-AU"], .mu-sellos span[lang="mg"], .mu-sellos span[lang="en-ZA"], .mu-sellos span[lang="sw"] { font-size: .58rem !important; letter-spacing: -.03em; }
-.mu-sello[lang="es-AQ"], .mu-sello[lang="en-AU"], .mu-sello[lang="mg"], .mu-sello[lang="en-ZA"], .mu-sello[lang="sw"] { font-size: .46rem; letter-spacing: -.02em; }
-.mu-parada-arte [lang="es-AQ"].mu-hanzi, .mu-parada-arte [lang="en-AU"].mu-hanzi, .mu-parada-arte [lang="mg"].mu-hanzi, .mu-parada-arte [lang="en-ZA"].mu-hanzi, .mu-parada-arte [lang="sw"].mu-hanzi { font-size: .6rem; }
+.mu-sellazo[lang="es-AQ"], .mu-sellazo[lang="en-AU"], .mu-sellazo[lang="mg"], .mu-sellazo[lang="en-ZA"], .mu-sellazo[lang="sw"], .mu-sellazo[lang="es-ES"] { font-size: .68rem; letter-spacing: -.02em; }
+.mu-sello.grande[lang="es-AQ"], .mu-sello.grande[lang="en-AU"], .mu-sello.grande[lang="mg"], .mu-sello.grande[lang="en-ZA"], .mu-sello.grande[lang="sw"], .mu-sello.grande[lang="es-ES"] { font-size: .56rem; letter-spacing: -.03em; }
+.mu-sellos span[lang="es-AQ"], .mu-sellos span[lang="en-AU"], .mu-sellos span[lang="mg"], .mu-sellos span[lang="en-ZA"], .mu-sellos span[lang="sw"], .mu-sellos span[lang="es-ES"] { font-size: .58rem !important; letter-spacing: -.03em; }
+.mu-sello[lang="es-AQ"], .mu-sello[lang="en-AU"], .mu-sello[lang="mg"], .mu-sello[lang="en-ZA"], .mu-sello[lang="sw"], .mu-sello[lang="es-ES"] { font-size: .46rem; letter-spacing: -.02em; }
+.mu-parada-arte [lang="es-AQ"].mu-hanzi, .mu-parada-arte [lang="en-AU"].mu-hanzi, .mu-parada-arte [lang="mg"].mu-hanzi, .mu-parada-arte [lang="en-ZA"].mu-hanzi, .mu-parada-arte [lang="sw"].mu-hanzi, .mu-parada-arte [lang="es-ES"].mu-hanzi { font-size: .6rem; }
 /* En el mapa: la tarjeta de la Antártida y la franja de hielo del sur */
 .mu-parada-antartida { background: radial-gradient(130% 150% at 0% 0%, #5aa6d0 0%, #2a5a8a 55%, #16283e 100%); box-shadow: 0 10px 24px rgba(20, 40, 60, .32), inset 0 0 0 1.5px #dff0fa, inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-arte .mu-pinguino { position: absolute; left: 50%; top: 3px; width: 44px; height: 36px; translate: -50% 0; }
@@ -1545,3 +1545,45 @@ html:has(.mu-etiopia) body {
 /* En el mapa */
 .mu-parada-etiopia { background: radial-gradient(130% 150% at 0% 0%, #7ab060 0%, #3e6a44 48%, #4a2418 100%); box-shadow: 0 10px 24px rgba(60, 40, 24, .32), inset 0 0 0 1.5px #e8f4d0, inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-arte .mu-loba { position: absolute; left: 50%; top: 3px; width: 46px; height: 36px; translate: -50% 0; }
+
+/* ================= España (última parada: la vuelta a casa) =================
+   .mu-espana cambia la paleta: la luz de la tarde, teja, cal y la puerta verde de casa; de noche, la ventana encendida.
+   Los sellos van en castellano, con la letra de los sellos latinos ('PincelFi'). */
+html:has(.mu-espana) {
+  --mu-papel: #fbf5ea; --mu-papel-2: #f0e4cc; --mu-tarjeta: #fffdf6; --mu-tinta: #2a1c16; --mu-suave: #705c4c; --mu-linea: #e2d2b4;
+  --mu-rojo: #b0452a; --mu-rojo-osc: #7e2c18; --mu-sobre-rojo: #fff4e8;
+  --mu-oro: #d49a22; --mu-oro-texto: #7c5408; --mu-jade: #4a7c52; --mu-jade-texto: #2c5a34; --mu-azul: #2e6a94;
+  --mu-madera: #2e1e14; --mu-sombra: 0 10px 26px rgba(70, 40, 20, .16);
+  --mu-cielo-1: #f6b46a; --mu-cielo-2: #fde6c0; --mu-monte: #c89a78; --mu-sol: #fff2c0;
+  --mu-tierra: #b8a488; --mu-hoja: #4e7c44; --mu-casa: #fff6e2; --mu-teja: #b8482e; --mu-luz: #ffd870; --mu-puerta: #3e6a44; --mu-perra: #26262c; --mu-estrella: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  html:has(.mu-espana) {
+    --mu-papel: #15100c; --mu-papel-2: #1e1710; --mu-tarjeta: #281e16; --mu-tinta: #f6ecdc; --mu-suave: #c4b098; --mu-linea: #46382a;
+    --mu-rojo: #f0a080; --mu-rojo-osc: #b0583c; --mu-sobre-rojo: #2a1008;
+    --mu-oro: #ecb84a; --mu-oro-texto: #f2cc70; --mu-jade: #3e6a44; --mu-jade-texto: #b4d8b0; --mu-azul: #8ac0e4;
+    --mu-madera: #080604; --mu-sombra: 0 10px 26px rgba(0, 0, 0, .5);
+    --mu-cielo-1: #0c1030; --mu-cielo-2: #3a2a48; --mu-monte: #2a2438; --mu-sol: #f0ece0;
+    --mu-tierra: #2e2a30; --mu-hoja: #1e3a24; --mu-casa: #4a3e44; --mu-teja: #6a2e22; --mu-luz: #ffd870; --mu-puerta: #24402c; --mu-perra: #0c0c10; --mu-estrella: #fff8e0;
+  }
+}
+html:has(.mu-espana) body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='%23b0452a' fill-opacity='.07'%3E%3Cellipse cx='12' cy='14' rx='4' ry='5'/%3E%3Ccircle cx='5' cy='6' r='2'/%3E%3Ccircle cx='10' cy='3' r='2'/%3E%3Ccircle cx='15' cy='3' r='2'/%3E%3Ccircle cx='20' cy='6' r='2'/%3E%3C/g%3E%3C/svg%3E");
+}
+.mu-espana .mu-rotulo { top: 56px; right: 16px; }
+.mu-espana .mu-rotulo .mu-hanzi { font-size: 1.1rem; line-height: 1; color: #fff; text-shadow: 0 2px 0 #5a2a14, 0 0 14px rgba(60, 30, 10, .6); }
+/* La greca: huellas, una detrás de otra */
+.mu-espana .mu-greca { background: #fbf5ea
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14'%3E%3Cg fill='%23b0452a'%3E%3Cellipse cx='11' cy='9.500' rx='4' ry='3.400'/%3E%3Ccircle cx='5.500' cy='5.500' r='1.700'/%3E%3Ccircle cx='9' cy='3' r='1.700'/%3E%3Ccircle cx='13' cy='3' r='1.700'/%3E%3Ccircle cx='16.500' cy='5.500' r='1.700'/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 0 / 22px 14px; }
+.mu-anfitriona { width: 96px; height: 96px; margin-top: -6px; }
+/* En el mapa */
+.mu-parada-espana { background: radial-gradient(130% 150% at 0% 0%, #f0b860 0%, #c8603a 50%, #5a2a3a 100%); box-shadow: 0 10px 24px rgba(70, 36, 24, .32), inset 0 0 0 1.5px #ffe8c0, inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-parada-arte .mu-casa { position: absolute; left: 50%; top: 3px; width: 46px; height: 36px; translate: -50% 0; }
+/* El torneo de la vuelta a casa: la tarjeta usa la lista de las lecturas; aquí, solo la tabla de la casa */
+.tn-tabla { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.tn-tabla li { display: grid; grid-template-columns: minmax(0, 6.5em) 1fr 2em; align-items: center; gap: 10px; padding: 10px 14px; background: var(--mu-tarjeta); border: 1px solid var(--mu-linea); border-radius: 14px; }
+.tn-tabla li.yo { border-color: var(--mu-oro); }
+.tn-tabla li.todos { background: transparent; border-style: dashed; }
+.tn-tabla b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; }
+.tn-tabla em { font-style: normal; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.4rem; font-weight: 600; text-align: right; }
+.tn-tabla .pc-barra { margin: 0; }

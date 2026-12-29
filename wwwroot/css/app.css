@@ -1985,6 +1985,15 @@ html.pt-abierta, html.pt-abierta body { overflow: hidden; }
 @keyframes rc-flota { 50% { transform: translateY(-5px) rotate(-6deg); } }
 
 /* Dado de la BriskaFama fuera de la aventura (js/dado.js) */
+/* Aviso de casilla sellada en el torneo de la vuelta a casa (js/dado.js): arriba, sin tapar el juego */
+.torneo-aviso { position: fixed; z-index: 9998; top: calc(env(safe-area-inset-top) + 10px); left: 50%; width: min(340px, calc(100vw - 20px)); display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 16px; background: #fffdf6; color: #2a1c16; text-decoration: none; box-shadow: 0 12px 30px rgba(40, 20, 10, .35), inset 0 0 0 2px #d49a22; translate: -50% -140%; transition: translate .45s cubic-bezier(.2, 1.3, .4, 1); }
+.torneo-aviso.ver { translate: -50% 0; }
+.torneo-aviso img, .torneo-aviso-huella { flex: none; width: 46px; height: 46px; object-fit: contain; display: grid; place-items: center; font-size: 1.6rem; }
+.torneo-aviso > span:last-child { display: grid; min-width: 0; line-height: 1.2; }
+.torneo-aviso small { font-size: .62rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #7c5408; }
+.torneo-aviso b { font-size: .98rem; }
+.torneo-aviso span span { font-size: .82rem; color: #705c4c; }
+@media (prefers-reduced-motion: reduce) { .torneo-aviso { transition: none; } }
 .dado-capa { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 16px; background: rgba(10,8,30,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: dado-aparece .3s; }
 .dado-caja { width: min(360px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; text-align: center; color: #fff; padding: 22px 18px 18px; border-radius: 26px; background: radial-gradient(120% 90% at 50% 0%, #7c3aed 0%, #4c1d95 55%, #1e1b4b 100%); border: 2px solid rgba(253,224,71,.6); box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 40px rgba(124,58,237,.5); }
 .dado-caja .gl-titulo { font-size: 1.25rem; font-weight: 900; margin: 0 0 4px; }
@@ -2990,6 +2999,10 @@ button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0
 .mu-tarjeta-egipto .mu-tarjeta-cupula { align-self: center; width: 44px; height: 34px; margin: 0; animation: none; }
 .mu-tarjeta-egipto .mu-tarjeta-hanzi { writing-mode: horizontal-tb; direction: rtl; font-family: 'PincelAr', serif; font-size: 1.25rem; line-height: 1; color: #fff4dc; white-space: nowrap; }
 .mu-tarjeta-egipto .mu-tarjeta-txt small, .mu-tarjeta-egipto .mu-tarjeta-ir { color: #ffe2a0; }
+.mu-tarjeta-espana { background: radial-gradient(130% 150% at 0% 0%, #f0b860 0%, #c8603a 50%, #5a2a3a 100%); box-shadow: 0 10px 24px rgba(70, 36, 24, .32), inset 0 0 0 1.5px #ffe8c0, inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-tarjeta-espana .mu-tarjeta-cupula { align-self: center; width: 46px; height: 36px; margin: 0; animation: none; }
+.mu-tarjeta-espana .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelFi', sans-serif; font-weight: 700; font-size: .7rem; line-height: 1; letter-spacing: .08em; text-transform: uppercase; color: #fff4dc; white-space: nowrap; }
+.mu-tarjeta-espana .mu-tarjeta-txt small, .mu-tarjeta-espana .mu-tarjeta-ir { color: #ffe8c0; }
 .mu-tarjeta-etiopia { background: radial-gradient(130% 150% at 0% 0%, #7ab060 0%, #3e6a44 48%, #4a2418 100%); box-shadow: 0 10px 24px rgba(60, 40, 24, .32), inset 0 0 0 1.5px #e8f4d0, inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-tarjeta-etiopia .mu-tarjeta-cupula { align-self: center; width: 46px; height: 36px; margin: 0; animation: none; }
 .mu-tarjeta-etiopia .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelAm', sans-serif; font-weight: 700; font-size: .6rem; line-height: 1; color: #f8fbe8; white-space: nowrap; }

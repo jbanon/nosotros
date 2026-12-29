@@ -248,7 +248,29 @@
     addEventListener('keydown', toque, true);
   })();
 
-  window.dadoBriska = d => { if (!d) return Promise.resolve(); cola = cola.then(() => mostrar(d)); return cola; };
+  // El torneo de la vuelta a casa (España): si la partida ha sellado una casilla, el servidor lo manda dentro del dado («torneo»).
+  // Un aviso arriba, que no tapa el juego y se va solo; tocarlo lleva a la tarjeta del torneo.
+  function casilla(t) {
+    const a = document.createElement('a');
+    a.className = 'torneo-aviso'; a.href = '/Mundo/Espana/Torneo'; a.setAttribute('role', 'status');
+    const b = (t.briskas || [])[0];
+    const img = document.createElement(b?.img ? 'img' : 'span');
+    if (b?.img) { img.src = b.img; img.alt = ''; } else { img.textContent = '🐾'; img.className = 'torneo-aviso-huella'; }
+    const txt = document.createElement('span');
+    const s = document.createElement('small'); s.textContent = 'El torneo de la vuelta a casa';
+    const n = document.createElement('b'); n.textContent = `Casilla de ${t.pais}, sellada`;
+    const e = document.createElement('span');
+    e.textContent = b ? `${t.llevo} de ${t.total}. Llega la ${b.nombre}.` : t.prueba ? `${t.llevo} de ${t.total}. Prueba superada.` : `${t.llevo} de ${t.total}.`;
+    txt.append(s, n, e); a.append(img, txt); document.body.append(a);
+    requestAnimationFrame(() => a.classList.add('ver'));
+    setTimeout(() => { a.classList.remove('ver'); setTimeout(() => a.remove(), 500); }, 6500);
+  }
+
+  window.dadoBriska = d => {
+    if (!d) return Promise.resolve();
+    if (d.torneo) { try { casilla(d.torneo); } catch { } if (d.cara == null && !d.sinDado) return cola; }
+    cola = cola.then(() => mostrar(d)); return cola;
+  };
 
   window.marcaJuego = async (juego, valor, exito, espera = 1200) => {
     for (let k = 0; k < 3; k++) {

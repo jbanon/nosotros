@@ -688,7 +688,31 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
-    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia, Marruecos, Senegal, Eeuu, Mexico, Peru, Brasil, Antartida, Australia, Madagascar, Sudafrica, Kenia, Etiopia];
+    /// <summary>La última parada: la vuelta a casa (Arq, 2026-12-29). No hay maestro nuevo: la maestra es Briska y las pruebas las traen los
+    /// maestros del viaje. La de reflejos es el torneo (<see cref="TorneoEspana"/>): no es un juego de <see cref="Marcas.Solos"/>, así que
+    /// <c>Juegos</c> va vacío. «Casa» no se sitúa en ningún pueblo. Sellos en castellano.</summary>
+    public static readonly Pais Espana = new("espana", "España", "España", "es-ES", "/Mundo/Espana")
+    {
+        Juegos = [],
+        Parada = "Última parada", Icono = "mu-casa", Maestro = "La maestra Briska", Lon = -3.7, Lat = 40.4, Episodio = 25,   // el punto «Casa» del mapa
+        Abre = new DateTime(2027, 6, 10, 16, 0, 0),
+        Resumen = "La vuelta a casa: la maestra es Briska, los maestros del viaje han venido todos y queda una hoja por sellar. Cinco pruebas, nueve Briskas y el torneo de todo el viaje.",
+        Emoji = "🏠", SalaTexto = "Nueve disfraces más, los últimos. La de la maleta todavía no la ha deshecho. Dice que por si acaso.", BriskaSello = "milhuellas",
+        Pruebas =
+        [
+            new("arcade", "jugar", "jugar · a todo, otra vez", "La prueba del torneo", $"El torneo de la vuelta a casa: una casilla por cada país del viaje. Con {TorneoEspana.CasillasPrueba} selladas, vale.", "/Mundo/Espana/Torneo", "Torneo", "medallas"),
+            new("puzzles", "mirar", "mirar · lo de cerca", "La prueba de la vista", "Tres fotos de aquí al lado, en trozos.", "/Mundo/Espana/Puzzles", "Vista", "botijo") { Pronto = true },
+            new("murdokus", "oler", "oler · en casa", "La prueba del olfato", "Ha pasado algo en casa, con veinticuatro maestros dentro. Por una vez, Briska tiene coartada.", "/Mundo/Espana/Murdokus", "Olfato", "tortilla") { Pronto = true },
+            new("cuentos", "oír", "oír · hasta el final", "La prueba del oído", "Dos cuentos de aquí. Hoy los cuenta ella.", "/Mundo/Espana/Cuentos", "Oído", "quijota") { Pronto = true },
+            new("historia", "recordar", "recordar · lo de aquí", "La prueba de la memoria", "Dos capítulos del país de casa, que era el que menos se sabía.", "/Mundo/Espana/Historia", "Memoria", "bisonte") { Pronto = true },
+        ],
+        Extras =
+        [
+            new("tour", "paseo", "paseo · por aquí cerca", "Un paseo por España", "Nueve paradas que estaban a la vuelta de la esquina.", "/Mundo/Espana/Tour") { Pronto = true },
+        ],
+    };
+
+    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia, Marruecos, Senegal, Eeuu, Mexico, Peru, Brasil, Antartida, Australia, Madagascar, Sudafrica, Kenia, Etiopia, Espana];
     /// <summary>
     /// Las que se enseñan en el mapa y en el pasaporte: las que ya puede abrir y, cerrada, solo la siguiente («próximamente»).
     /// De las de más allá no se dice ni el nombre: el destino es sorpresa.
@@ -738,6 +762,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(Grecia.Despedida, "grecia/sello.md", "diario", "De cómo nos sellaron despacio", "Diario de Bripulgosa · Grecia, último día", "ΕΛΛΑΔΑ", "Sellado", "/Mundo", "grecia"),
         new(Senegal.Llegada, "senegal/llegada.md", "diario", "De cómo llegamos a Senegal y Briska se comió el juego", "Diario de Bripulgosa · Senegal, día 1", "tukki", "Leído", "/Mundo/Senegal", "senegal"),
         new(Eeuu.Llegada, "eeuu/llegada.md", "diario", "De cómo llegamos a Estados Unidos y Briska quiso mandar en la bola", "Diario de Bripulgosa · Estados Unidos, día 1", "trip", "Leído", "/Mundo/EstadosUnidos", "eeuu"),
+        new(Espana.Llegada, "espana/llegada.md", "diario", "De cómo volvimos a casa y la casa se llenó de maestros", "Diario de Bripulgosa · España, día 1", "hola", "Leído", "/Mundo/Espana", "espana"),
         new(Etiopia.Llegada, "etiopia/llegada.md", "diario", "De cómo llegamos a Etiopía y Briska encontró una prima", "Diario de Bripulgosa · Etiopía, día 1", "ሰላም", "Leído", "/Mundo/Etiopia", "etiopia"),
         new(Kenia.Llegada, "kenia/llegada.md", "diario", "De cómo llegamos a Kenia y Briska ganó los primeros doscientos metros", "Diario de Bripulgosa · Kenia, día 1", "jambo", "Leído", "/Mundo/Kenia", "kenia"),
         new(Sudafrica.Llegada, "sudafrica/llegada.md", "diario", "De cómo llegamos a Sudáfrica y Briska salió movida", "Diario de Bripulgosa · Sudáfrica, día 1", "dumela", "Leído", "/Mundo/Sudafrica", "sudafrica"),

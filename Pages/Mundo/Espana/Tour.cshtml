@@ -1,0 +1,36 @@
+@page
+@model Love.Pages.Mundo.Espana.TourModel
+@{
+    ViewData["Title"] = "Un paseo por España";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosEspana" />
+<div class="mu mu-china mu-espana tr">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Espana" aria-label="Volver a España">‹</a>
+        <span class="mu-sello" lang="es-ES" title="paseo">paseo</span>
+        <div>
+            <p class="cq-ante">España · Aquí al lado</p>
+            <h1>Un paseo por España</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-anfitriona" aria-hidden="true"><use href="#mu-anfitriona" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">La maestra Briska <span>enseña el paseo · es su primera vez</span></p>
+            <p>«Antes de las pruebas, el país. Son @Model.Laminas.Count paradas. Este me lo sé. Bueno, me sé el pasillo. Lo demás lo vemos juntos.»</p>
+            <p class="mu-acota">Unos cinco minutos. Briska ha dado la vuelta al mundo y de su país conocía la cocina, el parque y poco más. Ha mirado cada foto mucho rato. Dice que no está impresionada. Está impresionada.</p>
+        </div>
+    </section>
+
+    <partial name="_TourLaminas" model="Model" />
+
+    <footer class="tr-fin">
+        <p>«Las nueve. No sabía que tenía todo esto tan cerca.»</p>
+        <a class="mu-boton" href="/Mundo/Espana">Volver a España</a>
+    </footer>
+</div>
