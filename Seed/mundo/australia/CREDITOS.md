@@ -68,3 +68,7 @@ solo explica el título, por el dicho italiano «se son rose, fioriranno».
 
 En inglés, comprobadas en el Wikcionario inglés (en.wiktionary.org, 2026-12-29): *g'day* (saludo coloquial de Australia:
 «hola»), *splash* (chapuzón, salpicadura), *look* (mirar), *sniff* (olfatear), *listen* (escuchar), *recall* (recordar) *wander* (pasear sin rumbo) y *voice* (voz). No se usa *walkabout*, que tiene un sentido propio para los pueblos aborígenes.
+
+## Repaso de datos de historia (2026-12-29)
+
+Repaso de datos de historia (2026-12-29), contrastados en Wikipedia en inglés: «Budj Bim heritage areas», «Budj Bim», «Short-finned eel», «Lake Condah», «Platypus», «William Hay Caldwell». Sin fuente todavía: los tres mil kilómetros de la anguila, la moneda de veinte céntimos y los más de cien ayudantes de Caldwell. Consultado todo el 2026-12-29.

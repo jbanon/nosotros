@@ -57,3 +57,7 @@ Enteras, sin cortes. Solo se sirven dentro de la app, con sesión; autor, intér
 
 `musica/fondo.m4a` (la música de fondo de la portada, apagada por defecto) es `oud.m4a`, entera y en bucle, a −28 LUFS, con un
 fundido de entrada de 1,5 s.
+
+## Repaso de datos de historia (2026-12-29)
+
+Segunda fuente de datos menores: las 48 constelaciones, «Constellation»; la fabricante de astrolabios de Alepo, «Mariam al-Asturlabi»; la traducción en Toledo, «Toledo School of Translators»; la ciudad redonda de 2 km, «Baghdad» (Wikipedia en inglés); el plano trazado con ceniza, archnet.org («Madina al-Mansur al-Mudawwara»); los más de cien libreros de Bagdad (año 891), M. Harris, «History of Libraries in the Western World», citado en historyofinformation.com. Sin fuente todavía: la medida del grado y los 40.000 km. Consultado todo el 2026-12-29.

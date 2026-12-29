@@ -68,3 +68,5 @@ misma licencia que su original (CC BY-SA 4.0).
 ## Repaso de datos de historia (2026-12-29)
 
 Corregido tras contrastar en Wikipedia en inglés, consultada el 2026-12-29: «Leonardo da Vinci» habla de 13.000 páginas de notas y no da cuántas se conservan (el capítulo decía «más de siete mil»; ahora, «miles»).
+
+Segunda fuente de datos menores: las panaderías (al menos 31) y los habitantes, «Pompeii»; el bar de 2020, «Thermopolium» (Wikipedia en inglés); los 81 panes, National Geographic («Re-creating 2,000-year-old bread found in Pompeii»); los más de 11.000 letreros, Smithsonian Magazine («Reading the writing on Pompeii's walls»). Corregido: el capítulo decía «unos ciento cincuenta bares»; las fuentes encontradas dan más de ochenta. Sin fuente todavía: el paracaídas del año 2000. Consultado todo el 2026-12-29.

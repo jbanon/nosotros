@@ -63,3 +63,7 @@ fundido de entrada de 1,5 s.
 ## El corto (`laponia/episodio7.mp4`)
 
 Las mismas dos grabaciones, cortadas a la medida de las escenas con `tools/mundo/corto/musica7.sh`. Dibujos propios.
+
+## Repaso de datos de historia (2026-12-29)
+
+Repaso de datos de historia (2026-12-29), contrastados en Wikipedia en inglés: «Solar wind», «Aurora», «Carrington Event», «Kristian Birkeland», «Sámi», «May 2024 solar storms» (aurora vista en Gran Canaria). Los chasquidos a unos 70 metros: Universidad Aalto, «Acoustics researcher finds explanation for auroral sounds» (U. K. Laine). Sin fuente todavía: el rojo por encima de 200 km, el anillo de 2.000 km, el cierre de la frontera en 1852 y los cien años de internados. Consultado todo el 2026-12-29.

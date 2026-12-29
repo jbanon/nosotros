@@ -75,3 +75,5 @@ una grabación de organillero que no dice qué pieza suena.
 ## Repaso de datos de historia (2026-12-29)
 
 Corregido tras contrastar en Wikipedia en inglés, consultada el 2026-12-29: «Maya peoples»: más de 11 millones de mayas en 2022 (el capítulo decía «más de seis millones», que es el número de hablantes según «Mayan languages»).
+
+También contrastados en Wikipedia en inglés: «Maize», «Cocoa bean», «Tomato», «Maya numerals», «Maya codices», «Maya calendar», «Mayan languages» (treinta lenguas), «Venus» (583,92 días). Sin fuente todavía: las sesenta clases de maíz y los precios en cacao. Consultado todo el 2026-12-29.

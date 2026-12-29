@@ -40,7 +40,7 @@ La maestra se quitó el delantal, lo dobló y se lo volvió a poner. No dijo nad
 
 ## El bar
 
-Los romanos de Pompeya casi no cocinaban en casa. Comían en la calle. Se han contado unos ciento cincuenta bares: un mostrador de piedra en forma de ele, abierto a la acera, con grandes tinajas metidas dentro. En las tinajas iba la comida caliente. Uno llegaba, pedía, y le servían con un cucharón.
+Los romanos de Pompeya casi no cocinaban en casa. Comían en la calle. Se han desenterrado más de ochenta bares: un mostrador de piedra en forma de ele, abierto a la acera, con grandes tinajas metidas dentro. En las tinajas iba la comida caliente. Uno llegaba, pedía, y le servían con un cucharón.
 
 ![El mostrador de un bar de Pompeya. En los agujeros iban encajadas las tinajas con la comida. | Diego Delso, CC BY-SA 4.0](/img/mundo/italia/historia/mostrador.webp)
 

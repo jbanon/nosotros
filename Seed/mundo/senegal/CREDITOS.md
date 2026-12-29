@@ -66,3 +66,5 @@ colección Margit Cronmueller Smith (Universidad de Maine en Augusta), con graba
 ## Repaso de datos de historia (2026-12-29)
 
 Contrastado en Wikipedia en inglés, consultada el 2026-12-29: «Adansonia digitata» recoge baobabs datados con carbono 14 en más de mil años y uno, el de Panke (Zimbabue), en unos 2.450. La frase del capítulo se queda como estaba.
+
+También contrastados en Wikipedia en inglés: «Michel Adanson», «Sundiata Keita», «Kora (instrument)», «Mali Empire» (visita de Ibn Battuta). Consultado todo el 2026-12-29.

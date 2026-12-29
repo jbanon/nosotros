@@ -71,3 +71,5 @@ Fechas, cifras y nombres de los tres capítulos, contrastados en Wikipedia en in
 Corregido: en 1281 la fuente da 140.000 hombres y 3.500 barcos (el capítulo decía «más de cuatro mil barcos»; ahora, «miles»).
 El puente de Dejima reconstruido en 2017 sale en «Dejima» (puente de Omotemon). Sin confirmar en esas fuentes: las 93 mudanzas
 de Hokusai (el capítulo ya dice «dicen que») y el elefante de 1728.
+
+Segunda fuente de datos menores: las 93 mudanzas de Hokusai, Biblioteca Nacional de la Dieta de Japón («Katsushika Hokusai»); el elefante de 1728, que salió de Nagasaki en marzo de 1729 y llegó a Edo en mayo, Biblioteca Nacional de la Dieta («ndl.go.jp/en/nature/c5»). Consultado todo el 2026-12-29.

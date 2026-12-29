@@ -74,3 +74,7 @@ Los textos de los cuentos y de la historia son propios. «El peor viaje del mund
 
 En la Antártida no hay lengua del lugar, porque no hay gente de allí: los sellos van en español (hielo, patinar, calma,
 rastro, escucha, diario, vuelta, voces).
+
+## Repaso de datos de historia (2026-12-29)
+
+Repaso de datos de historia (2026-12-29), contrastados en Wikipedia en inglés: «Imperial Trans-Antarctic Expedition», «Endurance (1912 ship)», «Roald Amundsen», «Leonard Hussey», «Voyage of the James Caird», «Antarctic Treaty System», «Antarctica», «International Geophysical Year», «Ice core», «Ozone depletion», «Lake Vostok». Los 497 días: Royal Geographical Society, cronología de la expedición. Sin fuente todavía: el peso del banjo y las cincuenta bases de 1957. Consultado todo el 2026-12-29.

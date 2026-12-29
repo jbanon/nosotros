@@ -58,3 +58,7 @@ a AAC (80 kbps). Enteras, sin cortes. Solo se sirven dentro de la app, con sesi�
 
 `musica/fondo.m4a` (la música de fondo de la portada, apagada por defecto) es «La mañana» entera y en bucle, a −28 LUFS, con un
 fundido de entrada de 1,5 s.
+
+## Repaso de datos de historia (2026-12-29)
+
+Repaso de datos de historia (2026-12-29), contrastados en Wikipedia en inglés: «Atlantic cod», «Pietro Querini», «Dried and salted cod», «Gjermundbu helmet», «Viking Age», «Althing», «L'Anse aux Meadows», «Horned helmet», «List of English words of Old Norse origin», «Bluetooth». Sin fuente todavía: los mil kilómetros y la edad del skrei, y «ocho de cada diez». Consultado todo el 2026-12-29.

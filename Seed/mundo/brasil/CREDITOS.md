@@ -94,3 +94,7 @@ que la da como palabra portuguesa con este sentido:
 | choro | música | género de música brasileña, sobre todo instrumental («o mesmo que chorinho») |
 
 «Tatu» es armadillo en portugués; «um, dois» es «uno, dos». El surdo es el tambor grave de la samba.
+
+## Repaso de datos de historia (2026-12-29)
+
+Repaso de datos de historia (2026-12-29), contrastados en Wikipedia en inglés: «Alberto Santos-Dumont», «Amazon River», «Francisco de Orellana», «Victoria amazonica», «Pororoca». Sin fuente todavía: la locomotora a los doce años, la talla y el peso de Santos-Dumont, los planos regalados, los más de mil afluentes, los cien kilómetros mar adentro y la media hora de la ola. Consultado todo el 2026-12-29.

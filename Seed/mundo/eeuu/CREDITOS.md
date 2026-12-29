@@ -70,3 +70,7 @@ y de salida de 6 s, en bucle, a −28 LUFS.
 Descartada a propósito «Salt Creek» (The Rogue Bluegrass Band, en directo, 2008): la banda cede su grabación al dominio público,
 pero la pieza está registrada a nombre de Bill Monroe y Bradford Keith, y la composición no es suya para cederla. Por lo mismo no se
 usa «Cherokee Shuffle», del mismo concierto, sin comprobar antes de quién es.
+
+## Repaso de datos de historia (2026-12-29)
+
+Repaso de datos de historia (2026-12-29), contrastados en Wikipedia en inglés: «Sequoyah», «Cherokee Phoenix», «Cherokee Nation», «Wright brothers», «Wright Glider». Sin fuente todavía: el texto del telegrama. Consultado todo el 2026-12-29.

@@ -62,3 +62,7 @@ comparten con la misma licencia que su original (CC BY-SA 2.0 y CC BY 3.0). Solo
 `musica/fondo.m4a` (la música de fondo de la portada, apagada por defecto) es el primer movimiento de la serenata: el fichero de
 Commons trae la obra entera (12 min 37 s) y se ha cortado en la pausa tras el primer movimiento (0:00–3:17), con fundido de
 entrada de 1,5 s y de salida de 6 s, en bucle, a −28 LUFS.
+
+## Repaso de datos de historia (2026-12-29)
+
+Repaso de datos de historia (2026-12-29), contrastados en Wikipedia en inglés: «Mary Anning», «Statue of Mary Anning», «Duria Antiquior», «Guide dog», «Morris Frank», «Dorothy Harrison Eustis». La escuela de Oldenburg de 1916: International Guide Dog Federation, «Guide Dogs Through the Ages». Sin fuente todavía: el hallazgo de 1823. Consultado todo el 2026-12-29.

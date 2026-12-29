@@ -62,3 +62,5 @@ y de salida de 6 s, en bucle, a −28 LUFS. La versión así cambiada se compart
 ## Repaso de datos de historia (2026-12-29)
 
 Corregido tras contrastar en Wikipedia en inglés, consultada el 2026-12-29: «Olympia, Greece»: el yacimiento quedó bajo sedimentos de hasta 8 metros (el capítulo decía «cuatro metros»).
+
+Segunda fuente de datos menores: Stadiatis y los 45 metros, «Antikythera wreck»; Valerios Stais el 17-5-1902, «Antikythera mechanism»; el récord de Leónidas batido en 2016, «Leonidas of Rhodes» (Wikipedia en inglés); el maratón de 40 km de 1896, Comité Olímpico Internacional («The inaugural modern Olympic marathon»). Sin fuente todavía: las más de tres mil letras y las veinte vueltas (la fuente dice de 12 a 24 largos). Consultado todo el 2026-12-29.

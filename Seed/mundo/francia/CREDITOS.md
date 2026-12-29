@@ -62,3 +62,7 @@ dentro de la app, con sesión.
 
 `musica/fondo.m4a` (la música de fondo de la portada, apagada por defecto) es la pieza entera, con fundido de entrada de 1,5 s
 y de salida de 6 s, en bucle, a −28 LUFS.
+
+## Repaso de datos de historia (2026-12-29)
+
+Repaso de datos de historia (2026-12-29), contrastados en Wikipedia en inglés: «Louis Braille», «Braille», «Lascaux». Los cerca de 1.500 grabados y las más de cien lámparas: Ministerio de Cultura de Francia (archeologie.culture.gouv.fr/lascaux). Consultado todo el 2026-12-29.

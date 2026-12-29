@@ -61,3 +61,5 @@ fundido de entrada de 1,5 s.
 ## Repaso de datos de historia (2026-12-29)
 
 Corregido tras contrastar en Wikipedia en inglés, consultada el 2026-12-29: «Trans-Siberian Railway»: 62.000 trabajadores a la vez (el capítulo decía «cerca de noventa mil»). «Laika»: pesaba 5 kg (el capítulo decía seis).
+
+Segunda fuente de datos menores: Pushinka, Biblioteca JFK («Doggie détente») y «Pushinka» (Wikipedia en inglés); la ceremonia de Vladivostok del 31 de mayo de 1891 con la carretilla, History Today («The Trans-Siberian Railway»); 89 km y 38 túneles, «Circum-Baikal railway»; puente abierto el 5 de octubre de 1916 del calendario antiguo (18 del nuestro), «Khabarovsk Bridge»; hora de Moscú en los trenes hasta el 1-8-2018, «Moscow Time» (Wikipedia en inglés). Sin fuente todavía: los 600 km al año. Consultado todo el 2026-12-29.

@@ -59,3 +59,7 @@ Enteras, sin cortes. Solo se sirven dentro de la app, con sesión; autor, intér
 
 `musica/fondo.m4a` (la música de fondo de la portada, apagada por defecto) es `bashraf.m4a`, entera y en bucle, a −28 LUFS, con un
 fundido de entrada de 1,5 s.
+
+## Repaso de datos de historia (2026-12-29)
+
+Segunda fuente de datos menores: el caballo de 1990, Z. Hawass, «The Tombs of the Pyramid Builders» (archivo de Guiza de Harvard) y Smithsonian Magazine; la arena mojada (2014), Universidad de Ámsterdam, Physical Review Letters; el viaje de Champollion (llegó en agosto de 1828), sus «Lettres écrites d'Égypte et de Nubie en 1828 et 1829». Consultado todo el 2026-12-29.

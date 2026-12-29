@@ -90,3 +90,5 @@ Comprobadas una a una. Fuente: Wikcionario en inglés (<https://en.wiktionary.or
 ## Repaso de datos de historia (2026-12-29)
 
 Corregido tras contrastar en Wikipedia en inglés, consultada el 2026-12-29: «Aepyornis»: el huevo equivale a unos 160 de gallina (el capítulo decía 150).
+
+También contrastados en Wikipedia en inglés: «Malagasy language», «Madagascar», «Lemur», «Elephant bird», «Mozambique Channel» (419 km). Sin fuente todavía: los seis mil kilómetros a Borneo y los 50 o 60 millones de años. Consultado todo el 2026-12-29.
