@@ -22,7 +22,7 @@ No se habían equivocado. Aquí el día se empieza a contar cuando sale el sol. 
 
 —La una es la hora de comer.
 
-Y lo tercero, el año. El calendario de aquí tiene trece meses: doce de treinta días y uno pequeñito, de cinco o seis, al final. Y lleva la cuenta por su lado, así que van siete años por detrás de nosotras.
+Y lo tercero, el año. El calendario de aquí tiene trece meses: doce de treinta días y uno pequeñito, de cinco o seis, al final. Y lleva la cuenta por su lado, así que van siete u ocho años por detrás de nosotras, según el mes.
 
 Briska lo pensó un buen rato.
 
@@ -38,17 +38,17 @@ Dormimos en una casa del camino. La señora de la casa dijo que había que tomar
 
 No. Aquí el café no es una taza. Es una tarde.
 
-Primero echó hierba fresca por el suelo. Luego sacó los granos, que estaban verdes. Verdes de verdad: yo no sabía que el café empezaba verde. Los lavó. Los puso en una sartén, encima de unas brasas, y los fue moviendo hasta que se pusieron marrones y luego casi negros, y empezaron a echar humo.
+Primero echó hierba fresca por el suelo. Luego sacó los granos, que estaban verdes. Verdes de verdad: yo no sabía que el café empezaba verde. Los puso en una sartén, encima de unas brasas, y los fue moviendo hasta que se pusieron marrones y luego casi negros, y empezaron a echar humo.
 
 Entonces hizo una cosa que he apuntado dos veces: pasó con la sartén por delante de cada uno, para que oliéramos. A Briska se la puso un rato más. Briska cerró los ojos.
 
-Después los molió a mano, en un mortero de madera. Después puso agua a hervir en una cafetera de barro negro, de cuello largo, que se llama jebena. Después esperó. Después sirvió, desde muy arriba, en unas tazas pequeñas, sin asa, todas en fila.
+Después los molió a mano, en un mortero de madera. Después puso agua a hervir en una cafetera de barro, de cuello largo, que se llama jebena. Después esperó. Después sirvió, desde muy arriba, en unas tazas pequeñas, sin asa, todas en fila.
 
 Y con el café, un cuenco de palomitas.
 
 Briska llevaba un rato muy largo portándose bien. Lo sé porque le temblaba una pata. Cuando vio el cuenco, se le acabó.
 
-Se saltó el lavado, el tostado, el molido, la jebena y la espera, y fue derecha a las palomitas.
+Se saltó la hierba, el tostado, el molido, la jebena y la espera, y fue derecha a las palomitas.
 
 La señora levantó el cuenco sin mirar, como quien lo ha hecho mil veces, y lo dejó en un estante.
 

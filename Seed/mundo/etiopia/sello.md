@@ -20,7 +20,7 @@ Y ha preguntado todos los días por qué son tres tazas y no una grande. La señ
 
 Hoy había gente. Vecinos, una tía, dos niños y la abuela de la casa, que es muy vieja y se sienta en el mejor sitio sin que nadie se lo discuta.
 
-La señora lavó los granos. Briska miró.
+La señora sacó los granos. Briska miró.
 
 Los tostó. Pasó con la sartén para que oliéramos todos. Briska cerró los ojos y no se movió.
 
