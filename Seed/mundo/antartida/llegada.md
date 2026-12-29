@@ -8,7 +8,7 @@ Al cuarto día vimos el primer hielo flotando: un trozo blanco, del tamaño de u
 
 ## El sitio
 
-La Antártida no es de ningún país. No tiene ciudades, ni carreteras, ni un solo árbol. Lo he mirado bien: ni uno. Aquí no ha nacido nadie. La gente que hay viene a estudiar el hielo, el aire y los animales, se queda unos meses y se va, y entonces vienen otros.
+La Antártida no es de ningún país. No tiene ciudades, ni carreteras, ni un solo árbol. Lo he mirado bien: ni uno. Nadie es de aquí. La gente que hay viene a estudiar el hielo, el aire y los animales, se queda unos meses y se va, y entonces vienen otros.
 
 Viven en una base. La nuestra es roja, larga, y está subida en unas patas de hierro para que la nieve pase por debajo y no la entierre. Dentro huele a sopa y a calcetín. Fuera no huele a nada, y eso a Briska la tiene muy desconcertada.
 
