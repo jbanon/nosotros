@@ -740,6 +740,10 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Cuento(Antartida, "huevo", "El peor viaje del mundo", "Una historia verdadera de 1911: tres hombres, cinco huevos, sesenta grados bajo cero y una tienda que se llevó el viento"),
         Historia(Antartida, "endurance", "El barco que se llamaba Aguante", "Shackleton y el Endurance: un barco atrapado en el hielo, un bote de siete metros, un banjo y veintiocho hombres que volvieron todos"),
         Historia(Antartida, "tratado", "El sitio que no es de nadie", "El Tratado Antártico: siete porciones de tarta en un cajón, catorce reglas, y para qué sirve el hielo de hace ochocientos mil años"),
+        Cuento(Australia, "bicicleta", "La bicicleta de Mulga Bill", "El mejor jinete de Walgett al mar se compra una máquina de dos ruedas y la monta sin mirarla: un poema de Banjo Paterson, de 1896, contado junto al fuego"),
+        Cuento(Australia, "bicho", "El triantiwontigongolope", "Ni araña ni mosca, come bocadillos de jabón y ronronea si lo llamas bien: un poema de C. J. Dennis, de 1921, con notas de una pulga que de bichos entiende"),
+        Historia(Australia, "anguilas", "Los canales de las anguilas", "Budj Bim: un volcán, un pez que viene de tres mil kilómetros y las obras de piedra del pueblo gunditjmara, más viejas que las pirámides"),
+        Historia(Australia, "ornitorrinco", "El animal que nadie se creyó", "Una piel que llegó a Londres en 1799, un sabio con tijeras buscando las costuras y un telegrama de cuatro palabras, ochenta y cinco años después"),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen

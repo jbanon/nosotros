@@ -31,6 +31,23 @@ licencia de cada foto van en `tour.json` para enseñarlos junto a la lámina.
 Descargadas de Wikimedia Commons el 2026-12-29 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle.
 
+## Historia y cuentos
+
+Fotos de Wikimedia Commons, reducidas a 900 px de ancho.
+
+| Imagen | Qué es | Autor | Licencia | Fuente |
+|---|---|---|---|---|
+| `historia/lago.webp` | Lago Surprise, en el cráter de Budj Bim (2009) | Dhx1 | CC0 | https://commons.wikimedia.org/wiki/File:Budj_Bim_‐_Mt_Eccles_National_Park,_Victoria,_Australia_15.jpg |
+| `historia/anguila.webp` | Anguila de aleta corta, *Anguilla australis* (2022; fotografiada en Nueva Zelanda, misma especie) | Joss Simpson (iNaturalist) | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Anguilla_australis_248909914.jpg |
+| `historia/piedras.webp` | Disposición de piedras en «Stony Peninsula», junto a Budj Bim; la ficha dice «possibly the remains of an Aboriginal multi-room dwelling» (2012) | Rupert Gerritsen | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Complex_Stone_Arrangement_-_Stony_Peninsula_001.jpg |
+| `historia/lamina.webp` | Ornitorrinco, lámina de «The Zoological Miscellany» de W. E. Leach (1815) | R. P. Nodder; digitalizada por la Biodiversity Heritage Library | Dominio público | https://commons.wikimedia.org/wiki/File:The_zoological_miscellany_(platypus).jpg |
+| `historia/nadando.webp` | Ornitorrinco en Scottsdale, Tasmania (2023) | Charles J. Sharp | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Duck-billed_platypus_(Ornithorhynchus_anatinus)_Scottsdale.jpg |
+| `historia/nido.webp` | Nido de ornitorrinco con huevos, réplica del MUSE de Trento | Matteo De Stefano / MUSE | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Ornithorhynchus_anatinus_-_nest_with_eggs_-_MUSE.JPG |
+| `historia/equidna.webp` | Equidna (2016) | gabecollett | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:A_Portrait_of_An_Echidna.jpg |
+
+Los cuentos recuentan en prosa, con texto propio, dos poemas en dominio público: «Mulga Bill's Bicycle» (1896), de A. B. «Banjo»
+Paterson (1864-1941), y «The Triantiwontigongolope», de «A Book for Kids» (1921), de C. J. Dennis (1876-1938). Los textos de
+historia son propios.
 ## Música (`Seed/mundo/australia/musica/`)
 
 | Fichero | Qué es | Origen | Autor | Intérprete | Licencia |
