@@ -1,0 +1,22 @@
+{
+  "puzzles": [
+    {
+      "id": "botijo", "titulo": "El botijo", "lugar": "Botijo de Moveros (Zamora)", "w": 1280, "h": 853,
+      "dato": "Es un botijo, y este lo hicieron los alfareros de Moveros, en Zamora. Sirve para tener agua fresca sin nevera ni enchufe. El truco está en el barro, que es poroso: deja salir un poquito de agua, esa agua se evapora por fuera y, al evaporarse, enfría la de dentro. Tiene la panza ancha, una boca para llenarlo y un pitorro para beber.",
+      "pulga": "Briska lo ha olido entero y ha dicho que no huele a nada. Es que es agua. Ha preguntado cuál es el agujero bueno. El pequeño es para beber y el grande, para llenar. Ha metido la lengua por el grande. No llega. Ha probado por el pequeño. Tampoco. Se ha sentado delante, muy quieta, a esperar a que alguien lo incline. Eso es nuevo. Antes lo habría tirado.",
+      "autor": "Lourdes Cardenal", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Alfareria_de_Moveros_botijo_lou.jpg"
+    },
+    {
+      "id": "lince", "titulo": "El de los pinceles", "lugar": "Lince ibérico", "w": 975, "h": 653,
+      "dato": "El lince ibérico solo vive en la península ibérica. Tiene pinceles de pelo en la punta de las orejas, barbas a los lados de la cara, las patas largas y el rabo corto. Su comida principal es el conejo. En 2002 solo quedaban 94, en dos rincones de Andalucía, y estuvo a punto de desaparecer. Desde entonces se ha trabajado mucho para salvarlo, y hoy está mejor: ha pasado a la lista de los «vulnerables». Este de la foto es de un programa de conservación.",
+      "pulga": "Briska lo ha mirado mucho. Ha dicho que es un gato. Un gato grande, le he dicho. Ha dicho que tiene las orejas despeinadas. Son pinceles. Ha preguntado si pinta. No. Ha preguntado qué come. Conejos. Ha preguntado si croquetas también. No consta. Luego se ha puesto seria y ha dicho que noventa y cuatro caben en dos autobuses. Se ha quedado mirándolo otro rato, sin decir nada.",
+      "autor": "Programa de Conservación Ex-situ del Lince Ibérico (lynxexsitu.es)", "licencia": "CC BY 3.0 es", "fuente": "https://commons.wikimedia.org/wiki/File:Iberian_Lynx_endrino03.JPG"
+    },
+    {
+      "id": "dehesa", "titulo": "El bosque con sitio", "lugar": "Dehesa en la provincia de Badajoz", "w": 1152, "h": 720,
+      "dato": "Una dehesa es un bosque con mucho sitio: árboles sueltos, sobre todo encinas y alcornoques, y hierba entre ellos para el ganado. Esta está en la provincia de Badajoz. Los árboles se cuidan y se podan para que den bellotas, y en otoño esas bellotas se las comen los cerdos ibéricos, que son negros. Del alcornoque sale el corcho. Y de las dehesas salen también setas, miel y leña.",
+      "pulga": "Briska ha preguntado de quién son las bellotas. De los cerdos, en otoño. Ha preguntado si se las sirven o se las buscan ellos. Se las buscan. Ha dicho que eso es un restaurante en el que hay que encontrar la comida, y que no le parece mal. Ha preguntado cuál es la cocina. Toda. Se ha quedado callada, mirando la hierba. Por fin algo de su país le ha parecido bien pensado.",
+      "autor": "José Luis Filpo Cabana", "licencia": "CC BY 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Dehesa_en_Extremadura,_Espa%C3%B1a.jpg"
+    }
+  ]
+}
