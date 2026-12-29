@@ -87,6 +87,7 @@ public class PuzzlesMundo(IWebHostEnvironment env, ConfigService cfg, MundoBrisk
                 await marcas.Anunciar(u, "briska:" + premio, 0);
             }
         }
+        if (!pais.YaAbierto) return new(primera, prog.Count, superada, false, 0, nuevas, null);   // probándolo antes de que abra: ni récord ni partida
         var (record, mejor, dado) = await marcas.Apuntar(u, $"puzzle{n}", seg, true);
         return new(primera, prog.Count, superada, record, mejor, nuevas, dado);
     }
