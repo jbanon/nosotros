@@ -3,6 +3,36 @@
 Los dibujos de la parada (el maestro Tatu, el paisaje de la cabecera, el tambor del mapa y las seis Briskas) son propios.
 El juego «Ritmo de samba» y su música están anotados en `Seed/mundo/CREDITOS.md`.
 
+## Un paseo por Brasil (`brasil/tour.json`, imágenes en `img/mundo/brasil/tour/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `rio.webp` | El Pan de Azúcar y la bahía de Guanabara (2014) | <https://commons.wikimedia.org/wiki/File:Ba%C3%ADa_de_Guanabara_vista_do_alto_do_P%C3%A3o_de_A%C3%A7%C3%BAcar.jpg> | Vanessa Marques | CC BY-SA 3.0 |
+| `iguazu.webp` | Vista aérea de las cataratas de Iguazú (2018) | <https://commons.wikimedia.org/wiki/File:Iguaz%C3%BA_Falls_01.jpg> | Bernard Gagnon | CC BY-SA 4.0 |
+| `encuentro.webp` | Encuentro del río Negro y el Solimões (2014) | <https://commons.wikimedia.org/wiki/File:Encuentro_de_aguas.jpg> | Vicko27 | CC BY-SA 4.0 |
+| `amazonia.webp` | Casa sobre pilotes en la selva amazónica (2026) | <https://commons.wikimedia.org/wiki/File:Amazon_rainforest,_Brazil_-_2026.jpg> | flowcomm | CC BY 4.0 |
+| `pantanal.webp` | Jabirú al atardecer en el Pantanal (2019) | <https://commons.wikimedia.org/wiki/File:21_08_21_Jabiru.jpg> | Lowcarb23 | CC BY-SA 4.0 |
+| `lencois.webp` | Dunas y lagunas de los Lençóis Maranhenses (2011) | <https://commons.wikimedia.org/wiki/File:Dunas_e_lagoas_nos_Len%C3%A7%C3%B3is_Maranhenses.jpg> | Bruno Lenharo | CC BY-SA 4.0 |
+| `pelourinho.webp` | Calle del centro histórico de Salvador (2021) | <https://commons.wikimedia.org/wiki/File:Centro_Hist%C3%B3rico_Salvador_2021-6211.jpg> | Paul R. Burley | CC BY-SA 4.0 |
+| `ouropreto.webp` | Ouro Preto con niebla (2009) | <https://commons.wikimedia.org/wiki/File:Ouro_Preto_November_2009-10a.jpg> | Alvesgaspar | CC BY-SA 3.0 |
+| `noronha.webp` | Morro Dois Irmãos, Fernando de Noronha (2015) | <https://commons.wikimedia.org/wiki/File:111_Morro_dois_irm%C3%A3os_01.jpg> | Adelano Lázaro | CC BY-SA 4.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-29 (la miniatura de 1280 px que sirve Commons; `encuentro.webp`, el original de
+720×960), pasadas a WebP, sin más cambios (salvo `rio.webp`, recortada unos píxeles a 1280×853 para la tarjeta del paseo). El
+autor y la licencia de cada foto van en `tour.json` para enseñarlos junto a la lámina.
+
+## Puzzles (`img/mundo/brasil/puzzles/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `tucan.webp` | Tucán toco, parque estatal Encontro das Águas (2024) | <https://commons.wikimedia.org/wiki/File:090_Toco_toucan_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent.jpg> | Giles Laurent | CC BY-SA 4.0 |
+| `capibara.webp` | Capibara con su cría, parque estatal Encontro das Águas (2024) | <https://commons.wikimedia.org/wiki/File:073_Capybara_mother_and_baby_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent.jpg> | Giles Laurent | CC BY-SA 4.0 |
+| `guacamayo.webp` | Guacamayo azul y amarillo en vuelo (2009; fotografiado en Bélgica) | <https://commons.wikimedia.org/wiki/File:Ara_ararauna_Luc_Viatour.jpg> | Luc Viatour | CC BY 2.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-29 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
+sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle. Las dos de Giles Laurent piden
+el crédito «© Giles Laurent, gileslaurent.com, License CC BY-SA».
+
 ## Las palabras de los sellos (portugués)
 
 Cada palabra está comprobada en el Wikcionario en portugués (<https://pt.wiktionary.org/wiki/>, consultado el 2026-12-29),

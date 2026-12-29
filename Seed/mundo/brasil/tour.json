@@ -1,0 +1,58 @@
+{
+  "laminas": [
+    {
+      "id": "rio", "titulo": "La ciudad con cerros en medio", "lugar": "Pan de Azúcar, Río de Janeiro", "w": 1280, "h": 853,
+      "texto": "Esa roca redonda se llama Pan de Azúcar. Mide casi cuatrocientos metros y es de una pieza: granito, liso como un huevo. Se sube en un teleférico que funciona desde 1912, uno de los primeros del mundo. Abajo está la bahía de Guanabara. Los navegantes portugueses entraron en ella un mes de enero, hace más de quinientos años, creyeron que era la boca de un río y la llamaron «río de enero»: Río de Janeiro. No había río, pero el nombre se quedó. En otro cerro, enfrente, hay una estatua enorme con los brazos abiertos que se ve desde toda la ciudad. Y cada año, durante unos días, la ciudad entera sale a la calle a bailar: es el carnaval.",
+      "pulga": "He apuntado: «ciudad con nombre de río, sin río». Me gusta que nadie lo haya corregido en quinientos años. En el teleférico hay que esperar a que la cabina pare y abran la puerta. Briska ha entrado antes de que abrieran. Se ha dado con el cristal, ha dicho que estaba comprobando si estaba limpio, y ha subido los cuatrocientos metros mirando para otro lado.",
+      "autor": "Vanessa Marques", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Ba%C3%ADa_de_Guanabara_vista_do_alto_do_P%C3%A3o_de_A%C3%A7%C3%BAcar.jpg"
+    },
+    {
+      "id": "iguazu", "titulo": "El agua grande", "lugar": "Cataratas de Iguazú, Paraná", "w": 1280, "h": 854,
+      "texto": "No es una cascada: son unas doscientas setenta y cinco, puestas en fila a lo largo de casi tres kilómetros, justo en la frontera entre Brasil y Argentina. La más grande tiene forma de herradura, cae desde unos ochenta metros y levanta una nube de agua que se ve desde muy lejos y que casi siempre lleva un arcoíris dentro. El nombre se lo puso el pueblo guaraní, que vive aquí desde mucho antes de que hubiera frontera, y en su lengua es lo más sencillo del mundo: «y» es agua y «guasu» es grande. Iguazú: agua grande. Cae tanta que cada dos segundos se llenaría una piscina de las de competición.",
+      "pulga": "Hay una pasarela que llega casi hasta el borde. El ruido es tan gordo que no se oye nada más. Briska ha ladrado a la catarata. No se ha oído. Ha ladrado más fuerte. Tampoco. Dice que la catarata no deja hablar a nadie y que así no se puede. He apuntado que por fin ha encontrado a alguien que entra en todos los huecos. No se lo he leído.",
+      "autor": "Bernard Gagnon", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Iguaz%C3%BA_Falls_01.jpg"
+    },
+    {
+      "id": "encuentro", "titulo": "Los dos ríos que no se mezclan", "lugar": "Encuentro de las aguas, Manaos", "w": 720, "h": 960,
+      "texto": "Aquí se juntan dos ríos enormes. Uno es el Negro, oscuro como el té, porque viene de la selva y trae hojas deshechas. El otro, el Solimões, es de color café con leche: baja de los Andes cargado de barro. Se encuentran delante de la ciudad de Manaos y, en lugar de mezclarse, corren uno al lado del otro unos seis kilómetros, con una raya en medio. No se mezclan enseguida porque no se parecen en nada: el Negro es más caliente, más lento y más ligero; el otro es más frío, más rápido y más pesado. Después de esos seis kilómetros ya van juntos, y a partir de ahí todo el mundo lo llama Amazonas.",
+      "pulga": "El Solimões es el mismo río que vimos nacer en Perú, con otro nombre. Le he dicho hola. Desde la barca se puede meter una mano en cada río: una sale más caliente que la otra. Briska ha metido una pata en cada uno a la vez, antes de que el barquero parase, y casi la tenemos que recoger en el tercero, que es el de después. Dice que ella ya los ha mezclado un poco.",
+      "autor": "Vicko27", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Encuentro_de_aguas.jpg"
+    },
+    {
+      "id": "amazonia", "titulo": "La casa con zancos", "lugar": "Selva amazónica, Brasil", "w": 1280, "h": 854,
+      "texto": "La selva amazónica es el bosque más grande de la Tierra, y más de la mitad está en Brasil. Aquí llueve tanto que el río no se está quieto: entre la época seca y la de lluvias, el agua sube y baja más de diez metros, como un edificio de tres pisos. Por eso las casas de la orilla están sobre zancos, y por eso no hay carreteras: se va a todas partes en barca. La gente que vive así se llama ribereña. Durante medio año, el bosque de alrededor se queda con los troncos dentro del agua, y los peces nadan entre los árboles y se comen la fruta que cae.",
+      "pulga": "He apuntado: «aquí los peces comen fruta y las casas llevan zancos». Parece que lo he escrito al revés, pero no. Briska ha visto la escalera de la casa, que baja hasta el agua, y ha preguntado dónde estaba la puerta de la calle. Es esa. Ha bajado tres escalones para comprobarlo y en el cuarto ya no había escalón. Había río. Dice que la calle está muy mal acabada.",
+      "autor": "flowcomm", "licencia": "CC BY 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Amazon_rainforest,_Brazil_-_2026.jpg"
+    },
+    {
+      "id": "pantanal", "titulo": "El campo que se inunda", "lugar": "Pantanal, Mato Grosso", "w": 1280, "h": 853,
+      "texto": "El Pantanal es el humedal más grande del mundo: una llanura más grande que Grecia entera que cada año, con las lluvias, se queda debajo del agua casi entera. Luego el agua se va retirando despacio y deja charcas llenas de peces, y alrededor de las charcas se junta todo el mundo: capibaras, caimanes, nutrias gigantes y miles de aves. La del árbol es un jabirú, que aquí llaman tuiuiú. Es una cigüeña de casi metro y medio de alta, con el cuello negro y un collar rojo, y es el símbolo del Pantanal. Hace el nido en lo más alto del árbol más alto, y lo usa año tras año.",
+      "pulga": "Para ver animales aquí hay que estarse quieta y callada al atardecer, que es cuando salen. Lo ponía en un cartel. Yo me he estado quieta. Briska se ha estado quieta casi un minuto, que es su marca, y entonces ha visto al jabirú y lo ha saludado. El jabirú se ha ido. Las capibaras se han ido. Un caimán ha abierto un ojo y lo ha cerrado. He contado: cero animales y un perro.",
+      "autor": "Lowcarb23", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:21_08_21_Jabiru.jpg"
+    },
+    {
+      "id": "lencois", "titulo": "El desierto con piscinas", "lugar": "Lençóis Maranhenses, Maranhão", "w": 1280, "h": 857,
+      "texto": "«Lençóis» quiere decir «sábanas», y es lo que parece desde arriba: una sábana blanca arrugada, de más de mil kilómetros cuadrados de dunas de arena. Sería un desierto si no fuera porque aquí llueve muchísimo, todo junto, entre enero y junio. El agua no se cuela, porque debajo de la arena hay una capa que no la deja pasar, y se queda entre las dunas formando miles de lagunas azules y verdes, de agua dulce, templadas. Hacia septiembre el sol las ha secado casi todas. Y al año siguiente vuelven a llenarse, en otro sitio, porque el viento ha movido las dunas.",
+      "pulga": "En las lagunas hay peces. Lo he preguntado dos veces. Llegan cuando las lluvias las juntan con los ríos, y alguno aguanta la sequía enterrado en el barro. Briska ha visto la primera laguna desde lo alto de una duna y se ha tirado rodando sin esperar a nadie. Era más honda de lo que parecía. Ha salido diciendo que el agua estaba buenísima y que ya lo sabía.",
+      "autor": "Bruno Lenharo", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Dunas_e_lagoas_nos_Len%C3%A7%C3%B3is_Maranhenses.jpg"
+    },
+    {
+      "id": "pelourinho", "titulo": "Las casas de colores", "lugar": "Centro histórico de Salvador de Bahía", "w": 960, "h": 1440,
+      "texto": "Salvador fue la primera capital de Brasil, durante más de doscientos años. El barrio viejo está en lo alto, con calles de piedra en cuesta y casas pintadas de todos los colores, una pegada a otra. Aquí hay que contar una cosa seria. Durante tres siglos trajeron a Brasil, a la fuerza y en barcos, a millones de personas de África para hacerlas trabajar como esclavas, y muchas llegaron por este puerto. Eso se acabó en 1888. Sus bisnietos y tataranietos siguen aquí, y de ellos vienen buena parte de la música, de la comida y de las palabras de todo el país.",
+      "pulga": "He apuntado la fecha, 1888, y la he subrayado. Luego he apuntado los colores de una sola calle: once. Las piedras del suelo son redondas y resbalan. Briska ha echado a correr cuesta abajo antes de mirar la cuesta, las patas se le han ido cada una por su lado y ha llegado abajo sentada. Una señora que vendía buñuelos le ha dado uno. No ha sido por pena, creo. Ha sido por la llegada.",
+      "autor": "Paul R. Burley", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Centro_Hist%C3%B3rico_Salvador_2021-6211.jpg"
+    },
+    {
+      "id": "ouropreto", "titulo": "La ciudad del oro negro", "lugar": "Ouro Preto, Minas Gerais", "w": 1280, "h": 571,
+      "texto": "«Ouro Preto» quiere decir «oro negro». Hace algo más de trescientos años, unos buscadores encontraron en estos ríos unas piedrecitas oscuras. Al rasparlas, debajo de una capa negra de hierro, había oro. Vino tanta gente a buscarlo que en pocos años esta ciudad, perdida entre montañas, llegó a ser una de las más grandes de América. El oro se acabó. La ciudad se quedó como estaba, con sus tejados de teja, sus fuentes y sus calles tan empinadas que algunas tienen escalones. Por las mañanas suele entrar la niebla y tapa los tejados; a mediodía se ha ido.",
+      "pulga": "Aquí no hay una calle llana. Lo he comprobado con una canica que me han prestado: la he soltado en nueve calles y en las nueve se ha ido. Briska ha salido detrás de la canica las nueve veces, antes de que yo dijera ya. En la novena, la canica se ha parado en un escalón y Briska no. He apuntado: «nueve calles en cuesta y un perro con la lengua fuera». La canica está bien.",
+      "autor": "Alvesgaspar", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Ouro_Preto_November_2009-10a.jpg"
+    },
+    {
+      "id": "noronha", "titulo": "Las islas de los delfines", "lugar": "Fernando de Noronha, Pernambuco", "w": 1280, "h": 853,
+      "texto": "A unos trescientos cincuenta kilómetros de la costa, en mitad del Atlántico, hay veintiuna islas pequeñas que son las puntas de un volcán apagado. Esas dos rocas gemelas se llaman Dos Hermanos. Vive muy poca gente y solo se deja entrar a unos cientos de visitantes a la vez, porque los verdaderos vecinos son otros. Cada mañana, al amanecer, entran en una de las bahías cientos de delfines giradores, que se llaman así porque saltan dando vueltas como una peonza. Vienen a descansar después de pasar la noche pescando. Y en las playas ponen sus huevos las tortugas verdes.",
+      "pulga": "Los delfines se ven desde un mirador, arriba, en silencio, porque están durmiendo. Duermen nadando, con medio cerebro cada vez. Lo he apuntado dos veces porque la primera no me lo he creído. Briska ha preguntado en voz alta cuándo saltaban. Le han dicho «chsss» seis personas. Luego ha saltado uno, girando, y Briska ha ladrado justo cuando caía. Dice que le ha puesto el final.",
+      "autor": "Adelano Lázaro", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:111_Morro_dois_irm%C3%A3os_01.jpg"
+    }
+  ]
+}
