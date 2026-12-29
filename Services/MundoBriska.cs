@@ -924,6 +924,10 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Cuento(Kenia, "voces", "Lo que dicen los animales", "La gallina de Guinea avisa de la siembra, el gato montés dice que es grande y la rata cambia de idea en la trampa. Lo que los nandi oyen en cada voz."),
         Historia(Kenia, "maathai", "La mujer que plantó siete árboles", "Wangari Maathai vio que faltaban la leña, el agua y la tierra buena, y empezó por lo más pequeño. De siete árboles a cincuenta y un millones, y un Nobel de la Paz."),
         Historia(Kenia, "keino", "El corredor que llegó corriendo a su carrera", "México, 1968: Kip Keino está enfermo, su autobús se queda en un atasco y delante tiene al del récord del mundo. Y por qué en Iten se corre al amanecer."),
+        Cuento(Etiopia, "ratones", "El hijo del rey de los ratones", "El rey de los ratones busca para su hijo la novia más grande del mundo: pregunta a la niebla, al viento y a la montaña. Un cuento en escalera, contado en Oromía."),
+        Cuento(Etiopia, "arboles", "Los árboles y el hacha", "Todos los árboles del mundo se reúnen para librarse del hacha, y un eucalipto levanta una rama. Un cuento corto, contado en la región de Amhara."),
+        Historia(Etiopia, "lucy", "Lucy, la que andaba de pie", "Una mañana de 1974, en un barranco de Hadar, asoma un trocito de hueso. Tres semanas después hay un esqueleto de 3,2 millones de años, con nombre de canción."),
+        Historia(Etiopia, "cafe", "La fruta roja", "Un arbusto de los bosques de Etiopía, la leyenda de un pastor y sus cabras, un puerto que se llamaba Moca y cómo dos semillas acabaron en las tazas de medio mundo."),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen

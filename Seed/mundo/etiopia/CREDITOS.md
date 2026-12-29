@@ -95,3 +95,49 @@ récord del mundo; la carrera salió a última hora de la tarde por el calor y a
 (2.355 m; «flor nueva»; sede de la Unión Africana) y «Addis Ababa Light Rail» (inaugurado el 20 de septiembre de 2015; dos
 líneas y 39 estaciones; eléctrico; el primer tren ligero del África subsahariana). Que el agua de las cataratas baje marrón
 en julio es lo que se ve en la foto. Que el café es originario de Etiopía se contrasta en el capítulo de historia.
+
+## Historia y cuentos (`etiopia/cuentos/`, `etiopia/historia/`, imágenes en `img/mundo/etiopia/historia/`)
+
+Los dos cuentos son de tradición oral, contados de nuevo con estructura y palabras propias a partir de la colección
+«Ethiopian Folktales» (<https://ethiopianfolktales.com/>): casi trescientos cuentos recogidos de viva voz por toda Etiopía
+entre 1997 y 2001 por Elizabeth Laird, con el Ministerio de Educación de Etiopía y el British Council. La colección no es
+de dominio público; su página de derechos dice: «There is no copyright in folk stories. They may be retold by anyone in
+their own words. However these versions of the story are copyright protected». No se copia ni se parafrasea su texto.
+Criterio de Arq del 2026-12-29, en `.arq/decisiones.md`. El `robots.txt` del sitio lo permite todo; consultado el 2026-12-29.
+- «El hijo del rey de los ratones»: «The Rat King's Son», región de Oromía, contado por Merga Debelo. En la fuente la cadena
+  tiene un escalón más al principio, que aquí no se cuenta (decisión de Fable); empieza en la niebla. La fuente no cuenta la
+  boda, y aquí tampoco. Que Oromía es la región más grande de Etiopía: «Oromia», Wikipedia en inglés.
+- «Los árboles y el hacha»: «The Trees», región de Amhara, contado por Chilot Amara. Las notas de la colección explican que
+  el hacha etíope se hace con un trozo de madera doblado de forma natural y que el eucalipto llegó de Australia a finales
+  del siglo XIX («Eucalyptus», Wikipedia en inglés: 1894 o 1895). Amhara, región del lago Tana y de los montes Simien:
+  «Amhara Region». Mortero y mazo de madera: «Coffee ceremony of Ethiopia and Eritrea».
+La fuente da región y narrador de cada cuento, no pueblo: por eso no se dice «cuento oromo» ni «cuento amhara».
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `lucy.webp` | Lucy en el Museo Nacional de Etiopía (2012) | <https://commons.wikimedia.org/wiki/File:Lucy_(Australopithecus)_National_Museum_of_Ethiopia.jpg> | Radosław Botev | CC BY 3.0 PL |
+| `depie.webp` | Lucy en el Museo de Historia Natural de Cleveland (2007) | <https://commons.wikimedia.org/wiki/File:Lucy_Skeleton.jpg> | Andrew (Cleveland, Ohio) | CC BY-SA 2.0 |
+| `cerezas.webp` | Frutas y semillas de café, «Coffea arabica» (2015) | <https://commons.wikimedia.org/wiki/File:Coffea_arabica_Caf%C3%A9_5_(20948094413).jpg> | RVCTA Imágenes | CC0 |
+| `tueste.webp` | Tueste de granos de café, Etiopía (2014) | <https://commons.wikimedia.org/wiki/File:Coffee_Bean_Roasting,_Ethiopia_(11815309196).jpg> | Rod Waddington | CC BY-SA 2.0 |
+| `cestos.webp` | Granos de café en Adís Abeba (2017) | <https://commons.wikimedia.org/wiki/File:Coffee_beans_in_Ethiopia.jpg> | Ninaras | CC BY-SA 4.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-29 (miniatura de 1280 px; 960 px las verticales), pasadas a WebP, sin recortes.
+
+Fuentes de los datos, leídas en el artículo de la Wikipedia en inglés el 2026-12-29:
+- «Lucy, la que andaba de pie»: «Lucy (Australopithecus)» (Hadar, valle del Awash, triángulo de Afar; 24 de noviembre de
+  1974; Donald Johanson y Tom Gray; las dos horas de búsqueda, el barranco ya mirado dos veces, el hueso del brazo, el
+  cráneo, el fémur y los demás; tres semanas de excavación; varios cientos de fragmentos sin repetir; 40 % del esqueleto;
+  la canción de los Beatles en un magnetófono y el nombre, puesto por Pamela Alderman; «Dinkinesh», «eres maravillosa»;
+  3,2 millones de años; 1,1 m y 29 kg; hembra por la pelvis; adulta joven por los terceros molares; cerebro pequeño y
+  marcha erguida, que apoya que andar de pie fue antes que el cerebro grande; reconstrucción en Cleveland con permiso del
+  gobierno etíope y vuelta a Etiopía; el original en una cámara del Museo Nacional y una réplica expuesta),
+  «Australopithecus afarensis» (hace entre 3,9 y 2,9 millones de años) y «Selam (Australopithecus)» (Dikika, año 2000,
+  Zeresenay Alemseged; niña de unos tres años; unos 100.000 años más antigua que Lucy; «selam», paz en amárico).
+- «La fruta roja»: «Coffea arabica» (endémica de las tierras altas del suroeste de Etiopía; fruto de 10 a 15 mm, rojo al
+  madurar, con dos semillas; 60 % de la producción mundial; decenas de países entre los trópicos), «Coffee production in
+  Ethiopia» (café de bosque, silvestre, entre 1.400 y 2.100 m; primer productor de África y quinto del mundo en 2022),
+  «Kaldi» (leyenda del cabrero, año 850; probablemente apócrifa; primera versión escrita, de Antoine Faustus Nairon, Roma,
+  1671, con un pastor en Arabia), «History of coffee» (la bebida, en Yemen en el siglo XV; el puerto de Moca, única salida
+  del café hasta finales del siglo XVII; La Meca, El Cairo, Damasco, Bagdad; cafés en Constantinopla en 1554; Gabriel de
+  Clieu y Martinica, 1720; Brasil primer productor desde 1852; Kaffa como una de las etimologías propuestas) y «Coffee»
+  («qahwah», «kahve», «koffie», «caffè», «café»). La parte religiosa de la leyenda de Kaldi y del café en Yemen no se cuenta.
