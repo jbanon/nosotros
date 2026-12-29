@@ -711,6 +711,10 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Cuento(Brasil, "jabuti", "El jabutí y la flauta", "Una tortuga que toca, una caja que no había que abrir y una piedra pintada: un cuento de los pueblos tupíes de la Amazonia"),
         Historia(Brasil, "dumont", "El señor que aparcaba en el cielo", "Santos-Dumont, su dirigible atado a la puerta de un café, los doscientos veinte metros del 14-bis y la discusión de quién voló primero"),
         Historia(Brasil, "rio", "El río sin otra orilla", "El Amazonas: de un hilo de agua en el Perú a un mar dulce, el viaje sin vuelta de Orellana, un delfín rosa y una ola que dura media hora"),
+        Cuento(Antartida, "emperador", "El año del emperador", "Cien kilómetros andando, un solo huevo, dos meses de pie a oscuras y una voz entre miles: lo cuenta el maestro, que lo ha hecho tres veces"),
+        Cuento(Antartida, "huevo", "El peor viaje del mundo", "Una historia verdadera de 1911: tres hombres, cinco huevos, sesenta grados bajo cero y una tienda que se llevó el viento"),
+        Historia(Antartida, "endurance", "El barco que se llamaba Aguante", "Shackleton y el Endurance: un barco atrapado en el hielo, un bote de siete metros, un banjo y veintiocho hombres que volvieron todos"),
+        Historia(Antartida, "tratado", "El sitio que no es de nadie", "El Tratado Antártico: siete porciones de tarta en un cajón, catorce reglas, y para qué sirve el hielo de hace ochocientos mil años"),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen

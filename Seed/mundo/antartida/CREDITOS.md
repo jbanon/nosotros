@@ -55,6 +55,21 @@ Polo; les faltaron unas cincuenta libras de comida; el Polo Sur magnético; la s
 sale de las transcripciones y notas publicadas (Open Culture, Osher Map Library, National Film and Sound Archive de
 Australia), no de haberlo oído: aquí nadie puede escuchar el audio.
 
+## Historia
+
+Fotos de Wikimedia Commons, reducidas a 900 px de ancho.
+
+| Imagen | Qué es | Autor | Licencia | Fuente |
+|---|---|---|---|---|
+| `historia/endurance.webp` | El Endurance atrapado en el hielo, febrero de 1915 | Frank Hurley (1885-1962) | Dominio público | https://commons.wikimedia.org/wiki/File:Endurance_trapped_in_pack_ice.jpg |
+| `historia/bote.webp` | Botadura del James Caird en la isla Elefante, 24 de abril de 1916 | Probablemente Frank Hurley; publicada en «South» (1919) | Dominio público | https://commons.wikimedia.org/wiki/File:LaunchingTheJamesCaird2.jpg |
+| `historia/rescate.webp` | Los que se quedan despiden al James Caird, 24 de abril de 1916 (placa de la State Library of New South Wales) | Frank Hurley (1885-1962) | Dominio público | https://commons.wikimedia.org/wiki/File:AllSafeAllWell.jpg |
+| `historia/banderas.webp` | El Polo Sur ceremonial con las banderas de los doce firmantes del Tratado, 1999 | NSF / Josh Landis | Dominio público (obra del Gobierno de EE. UU.) | https://commons.wikimedia.org/wiki/File:Ceremonial_South_Pole.jpg |
+| `historia/testigo.webp` | Testigo de hielo en el campamento WAIS Divide, 2012 | Eli Duke | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Antarctica_WAIS_Divide_Field_Camp_10.jpg |
+| `historia/burbujas.webp` | Lámina de hielo antártico con burbujas de aire, bajo luz polarizada | Atmospheric Research, CSIRO | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_518_Air_Bubbles_Trapped_in_Ice.jpg |
+
+Los textos de los cuentos y de la historia son propios. «El peor viaje del mundo» sigue el relato de Apsley Cherry-Garrard (*The Worst Journey in the World*, 1922), sin citas literales largas.
+
 ## Las palabras de los sellos
 
 En la Antártida no hay lengua del lugar, porque no hay gente de allí: los sellos van en español (hielo, patinar, calma,
