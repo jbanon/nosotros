@@ -56,8 +56,6 @@ Las personas andamos de pie y tenemos un cerebro grande. ¿Cuál de las dos cosa
 
 Lucy ayuda a contestarlo: cabeza pequeña, piernas de andar. Primero fue andar de pie. El cerebro grande vino después.
 
-Tiene su orden, como todo aquí.
-
 Los de su especie se llaman «Australopithecus afarensis», un nombre largo que lleva dentro el de los afar, la gente de la tierra donde apareció. Vivieron hace entre 3,9 y 2,9 millones de años.
 
 ## Dónde está ahora
@@ -78,6 +76,6 @@ Se lo he dicho a Briska. Ha mirado la vitrina y luego a mí.
 
 —Supongo que sí.
 
-No lo ha dicho. Pero se ha quedado un buen rato sentada delante, sin moverse, que en ella es una manera de decirlo.
+No lo ha dicho. Pero se ha quedado un buen rato sentada delante, sin moverse.
 
 > Para el archivo: los datos de este capítulo salen de los artículos «Lucy (Australopithecus)», «Australopithecus afarensis» y «Selam (Australopithecus)» de la Wikipedia en inglés. La escena del hallazgo es la que contó después el propio Johanson.
