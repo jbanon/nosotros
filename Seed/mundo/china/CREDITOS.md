@@ -71,3 +71,15 @@ de guqin. «Lluvia sobre el platanero» fue la música de la primera versión de
   privadas: no van a `wwwroot`).
 - **Letras**: Ma Shan Zheng, Cormorant Garamond y Nunito (SIL Open Font License).
 - **Herramienta**: Remotion 4 (licencia gratuita para uso personal). Fuentes del corto en `tools/mundo/corto/`.
+
+## Repaso de datos de historia (2026-12-29)
+
+Fechas, cifras y nombres de los ocho capítulos, contrastados en Wikipedia en inglés, consultada el 2026-12-29, sin que haya
+hecho falta corregir nada: «Forbidden City», «Puyi», «Qin's wars of unification», «Qin Shi Huang», «Terracotta Army»,
+«Oracle bone», «Oracle bone script», «Fu Hao», «Cai Lun», «History of paper», «Diamond Sutra», «Bi Sheng», «Compass»,
+«Gunpowder», «Four Great Inventions», «Great Wall of China», «Zhang Qian», «Silk Road», «Ferghana horse», «Tang dynasty»,
+«Chang'an», «Tang poetry», «Du Fu», «Li Bai», «Zheng He», «Chinese treasure ship», «Santa María (ship)». Del cuento de la
+serpiente blanca, la caída de la pagoda en 1924: «Leifeng Pagoda».
+Sin confirmar en esas fuentes: la cantera a setenta kilómetros y la piedra de más de doscientas toneladas (Ciudad Prohibida),
+el mes de marzo de 1974, los seis metros de ancho de la muralla y las señales de humo, Meng Jiangnü, los más de cien barrios
+de Chang'an y la jirafa de 1414.

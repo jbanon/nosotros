@@ -69,5 +69,5 @@ Fechas, cifras y nombres de los tres capítulos, contrastados en Wikipedia en in
 «Thirty-six Views of Mount Fuji», «The Great Wave off Kanagawa», «Hiroshige», «Japonaiserie (Van Gogh)», «Genpei War»,
 «Minamoto no Yoritomo», «Mongol invasions of Japan», «Genkō Bōrui», «Sword Abolishment Edict», «Mount Fuji».
 Corregido: en 1281 la fuente da 140.000 hombres y 3.500 barcos (el capítulo decía «más de cuatro mil barcos»; ahora, «miles»).
-Sin confirmar en esa fuente: las 93 mudanzas de Hokusai (el capítulo ya dice «dicen que»), el elefante de 1728 y el puente
-de Dejima de 2017.
+El puente de Dejima reconstruido en 2017 sale en «Dejima» (puente de Omotemon). Sin confirmar en esas fuentes: las 93 mudanzas
+de Hokusai (el capítulo ya dice «dicen que») y el elefante de 1728.
