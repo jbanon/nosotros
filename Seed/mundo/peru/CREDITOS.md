@@ -102,4 +102,4 @@ aparecían en el glosario («pukllay», «tapuy») no se han usado. El sello del
 
 Corregido tras contrastar en Wikipedia en inglés, consultada el 2026-12-29: «Quipu»: se conocen casi 1.400 quipus (el capítulo decía «cerca de mil»; ahora, «más de mil»).
 
-También contrastados en Wikipedia en inglés: «Inca road system», «Chasqui», «Queshuachaca». Sin fuente todavía: los casi treinta metros del puente. Consultado todo el 2026-12-29.
+También contrastados en Wikipedia en inglés: «Inca road system», «Chasqui», «Queshuachaca». El puente mide 28 m: «Queshuachaca». Consultado todo el 2026-12-29.
