@@ -31,8 +31,23 @@ licencia de cada foto van en `tour.json` para enseñarlos junto a la lámina.
 Descargadas de Wikimedia Commons el 2026-12-29 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle.
 
+## Música (`Seed/mundo/australia/musica/`)
+
+| Fichero | Qué es | Origen | Autor | Intérprete | Licencia |
+|---|---|---|---|---|---|
+| `cucaburra.m4a` | Canto de una cucaburra común (*Dacelo novaeguineae*), suroeste de Australia | <https://commons.wikimedia.org/wiki/File:LaughingKookaburra.ogg> | — | Grabación del usuario Kuco, diciembre de 2007 | Dominio público (cedida por su autor, PD-self) |
+| `melba.m4a` | «Se saran rose», vals cantado | <https://commons.wikimedia.org/wiki/File:Arditi_-_Melba_-_Se_saran_rose_(Melba's_waltz)_-_1910.ogg> | Luigi Arditi (1822-1903) | Nellie Melba (1861-1931), 1910 | Dominio público |
+
+Descargadas de Wikimedia Commons por Atlas. Elegidas por Arq el 2026-12-29 entre seis candidatas; Javier puede cambiarlas.
+Fichas leídas enteras en Commons (Atlas y Fable, 2026-12-29). Van enteras, con el silencio de los extremos recortado y el
+volumen igualado a −19 LUFS. **En esta parada no hay música de fondo** (decisión de Arq). Arq descartó dos versiones de
+«Waltzing Matilda» por si eran sintetizadas (nadie ha podido oírlas). El didyeridú no se propuso: tiene uso ceremonial.
+
+Sobre los derechos: la obra es de Arditi, muerto en 1903; la grabación es de 1910 y la ficha la marca en dominio público
+(intérprete muerta en 1931). La ficha dice que la copia se sacó de YouTube. La letra del vals no se ha revisado: el texto
+solo explica el título, por el dicho italiano «se son rose, fioriranno».
+
 ## Las palabras de los sellos
 
 En inglés, comprobadas en el Wikcionario inglés (en.wiktionary.org, 2026-12-29): *g'day* (saludo coloquial de Australia:
-«hola»), *splash* (chapuzón, salpicadura), *look* (mirar), *sniff* (olfatear), *listen* (escuchar), *recall* (recordar) y
-*wander* (pasear sin rumbo). No se usa *walkabout*, que tiene un sentido propio para los pueblos aborígenes.
+«hola»), *splash* (chapuzón, salpicadura), *look* (mirar), *sniff* (olfatear), *listen* (escuchar), *recall* (recordar) *wander* (pasear sin rumbo) y *voice* (voz). No se usa *walkabout*, que tiene un sentido propio para los pueblos aborígenes.

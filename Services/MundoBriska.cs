@@ -562,6 +562,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Extras =
         [
             new("tour", "wander", "wander · paseo", "Un paseo por Australia", "Es grande. Con este sol, andando y por la sombra.", "/Mundo/Australia/Tour"),
+            new("musica", "voices", "voices · voces", "Dos voces de aquí", "La risa de la cucaburra, el pájaro que despierta al campo, y Nellie Melba, de Melbourne, en un disco de 1910.", "/Mundo/Australia/Musica"),
         ],
     };
 
