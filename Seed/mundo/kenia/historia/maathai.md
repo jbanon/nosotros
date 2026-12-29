@@ -54,7 +54,7 @@ No fue fácil. A los que mandaban entonces en Kenia no les gustaba que alguien l
 
 En 2004 le dieron el Premio Nobel de la Paz. Fue la primera mujer africana que lo recibió, y la primera persona a la que se lo daban por cuidar de la naturaleza.
 
-Hubo quien preguntó qué tenían que ver los árboles con la paz. Los que dan el premio dijeron que era por su trabajo por un mundo que dure, por la democracia y por la paz. Yo lo entiendo así: donde hay leña, agua y comida para todos, la gente tiene menos por lo que pelearse.
+Hubo quien preguntó qué tenían que ver los árboles con la paz. Los que dan el premio dijeron que era por su trabajo por un mundo que dure, por la democracia y por la paz.
 
 Por aquellos años fue también diputada, elegida por sus vecinos, y trabajó en el ministerio que cuida de la naturaleza del país.
 

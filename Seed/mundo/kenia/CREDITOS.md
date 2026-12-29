@@ -126,9 +126,9 @@ Fuentes de los datos (consultadas el 2026-12-29):
   La enfermedad y el consejo del médico: «The First Kipchoge», Tracksmith Journal (<https://www.tracksmith.com/journal/article/the-first-kipchoge>), y Mozzart Sport (vesícula); ESPN dice
   vejiga, y el capítulo dice solo «una infección». El autobús en el atasco y el trozo corriendo: ficha de Kip Keino en la
   Laureus World Sports Academy (<https://www.laureus.com/world-sports-academy/members/kip-keino>, una milla) y Tracksmith (unos dos kilómetros); el capítulo dice «más de un kilómetro». La
-  rutina de Iten (5:30, salida a las 6:00, menos de una hora, suave, desayuno después): Running Magazine (<https://runningmagazine.ca/?p=5142>) y el reportaje sobre Iten publicado por CBC en 2025
+  rutina de Iten (5:30, salida a las 6:00, menos de una hora, suave, desayuno después): Running Magazine (<https://runningmagazine.ca/?p=5142>) y el reportaje sobre Iten publicado por CBC en 2025 [Retirado del capítulo: las horas y las temperaturas no se leyeron en la fuente entera; queda «muy temprano, con el fresco».]
   (<https://amp.cbc.ca/sports/olympics/summer/athletics/high-altitude-kenyan-town-iten-draws-olympic-champions-and-amateurs-1.7473288>);
-  temperaturas de la comarca (10-12 °C de madrugada, 22-26 °C de día): World Athletics,
+  temperaturas de la comarca (10-12 °C de madrugada, 22-26 °C de día): World Athletics, [Retirado del capítulo: las horas y las temperaturas no se leyeron en la fuente entera; queda «muy temprano, con el fresco».]
   <https://worldathletics.org/be-active/performance/kenyan-distance-running-reasons-success> (2022). Estas páginas se han
   consultado a través del buscador, por su resumen, no leídas enteras. De por qué ganan solo se dice altura, costumbre y trabajo.
 - Casos (`Seed/murdokus-casa.json`, colección `kenia`): «La charca revuelta» y «La fila cortada», propios. Que el facóquero

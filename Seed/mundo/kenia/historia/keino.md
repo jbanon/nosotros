@@ -1,6 +1,6 @@
 Este capítulo lo hemos oído andando, porque es de uno que corre y no había manera de tener a Briska sentada.
 
-Va de una carrera de hace casi sesenta años. Y de por qué aquí la gente sale a correr cuando todavía es de noche.
+Va de una carrera de hace casi sesenta años. Y de por qué aquí la gente sale a correr tan temprano.
 
 ## Un chico de las colinas
 
@@ -64,9 +64,9 @@ Y ahora lo de madrugar, que es lo que quería saber Briska.
 
 Iten está a 2.400 metros, más alto todavía que la Ciudad de México. Los que viven y entrenan aquí respiran todos los días ese aire fino. El cuerpo se acostumbra: fabrica más glóbulos rojos, que son los que llevan el oxígeno por la sangre. Los entrenadores cuentan con que, al bajar a correr a un sitio llano, eso se nota.
 
-Lo de la hora es más sencillo. En esta comarca, tan cerca del ecuador y tan arriba, el día es templado pero la primera hora de la mañana es fresca: diez o doce grados. Es buena hora para correr. Así que los corredores se levantan a las cinco y media y a las seis ya están juntos en el punto de salida.
+Lo de la hora es más sencillo. En esta comarca, tan cerca del ecuador y tan arriba, el día es templado pero la primera hora de la mañana es fresca. Es buena hora para correr. Así que los corredores se levantan muy temprano y salen juntos, con el fresco.
 
-Esa primera carrera del día dura menos de una hora y es suave. Sirve para despertar el cuerpo. Luego desayunan, descansan, y el entrenamiento fuerte viene después.
+Esa primera carrera del día es suave. Sirve para despertar el cuerpo. El entrenamiento fuerte viene después.
 
 Altura, costumbre y trabajo. Todos los días.
 
