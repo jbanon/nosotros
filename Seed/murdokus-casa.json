@@ -4379,6 +4379,138 @@
         2
       ],
       "explicacion": "Empieza por el pato. Supón que no estaba en el borde: de su pareja valdría entonces la mazorca. Briska no tenía cuerda, y la mazorca ya sería del pato, así que Briska tendría la flor, y el vendedor, la cuerda. Si el vendedor no tenía flor, de su pareja vale la otra cosa: estaba en la canoa. A Briska, que no estaba en el borde, solo le quedaría el ahuejote. Pero Briska tendría una flor, y bajo el ahuejote nadie tenía flor. No puede ser. El pato estaba en el borde, y entonces no tenía la mazorca. Quedan la canoa y el ahuejote para Briska y el vendedor. Si el vendedor estuviera bajo el ahuejote, no estaría en la canoa, y de su pareja tendría que valer la flor; pero bajo el ahuejote nadie tenía flor. Así que el vendedor estaba en la canoa, y entonces no tenía la flor. Briska estaba bajo el ahuejote: tampoco tenía flor. La flor es del pato. Briska no tenía cuerda: tenía la mazorca. La cuerda, el vendedor. Culpable: el pato. Vio el sombrero boca arriba en el borde y le pareció lo que le habría parecido a cualquiera con sus medidas: un barco. Se metió dentro. Dio dos vueltas para acomodarse. Con la segunda, el sombrero resbaló, hizo «plof» y salió navegando, con el pato sentado en medio y una flor en el pico, que había cogido para la ocasión. El vendedor estaba en su canoa, amarrándola. Briska estaba bajo el ahuejote con una mazorca que le habían dado por pesada. El señor del palo gritó desde la orilla, el vendedor gritó desde la canoa y unos niños gritaron desde una trajinera, cada uno una cosa. El pato no hizo caso a nadie. Briska ha dicho que eso le suena. El sombrero ha vuelto esa tarde, él solo, con la corriente. El pato venía dentro, dormido. El señor del palo se lo ha puesto igual. Mojado, pero se lo ha puesto."
+    },
+    {
+      "id": "manta-cuesta-abajo",
+      "titulo": "La manta que se fue cuesta abajo",
+      "dificultad": "fácil",
+      "coleccion": "peru",
+      "protagonistas": [
+        "Briska",
+        "la maestra Sumaq"
+      ],
+      "caso": "El guardián de las terrazas tiende su manta al sol todas las mañanas, bien estirada encima del muro de arriba. Hoy, a mediodía, la manta estaba siete terrazas más abajo, hecha un rollo, con una mata de hierba dentro. La maestra Sumaq estaba comiendo y no ha levantado la cabeza. Dice que oyó algo blando que pasaba rodando, que pensó «manta» y que siguió con lo suyo, porque a ella las mantas no le han hecho nunca nada. En la terraza de arriba había tres: Briska, la sobrina de la maestra y una vizcacha, que es como un conejo con cola de ardilla y cara de sueño. Cada una estaba en un sitio y cada una hacía una cosa. Quien estaba encima del muro empujó la manta.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "La sobrina",
+            "La vizcacha"
+          ],
+          "cortos": [
+            "Briska",
+            "Sobrina",
+            "Vizcacha"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Encima del muro",
+            "En la escalera",
+            "Junto a la piedra grande"
+          ],
+          "cortos": [
+            "Muro",
+            "Escalera",
+            "Piedra"
+          ]
+        },
+        {
+          "nombre": "¿Qué hacía?",
+          "items": [
+            "Dormía",
+            "Comía hierba",
+            "Se rascaba"
+          ],
+          "cortos": [
+            "Dormía",
+            "Comía",
+            "Se rascaba"
+          ]
+        }
+      ],
+      "pistas": [
+        "La sobrina no estaba en la escalera. Las escaleras le parecen mucho trabajo.",
+        "Quien estaba encima del muro no comía hierba. Encima del muro no crece.",
+        "Briska no dormía. Lo ha intentado, pero aquí arriba le cuesta.",
+        "De la sobrina, una cosa o la otra, pero no las dos: o estaba en la escalera, o comía hierba.",
+        "La vizcacha no estaba en la escalera. Las vizcachas van por las piedras, no por los escalones."
+      ],
+      "remate": "Una manta que rueda sola siete terrazas. ¿Quién estaba encima del muro?",
+      "solucion": [
+        2,
+        0,
+        0
+      ],
+      "explicacion": "Ni la sobrina ni la vizcacha estaban en la escalera, así que en la escalera estaba Briska. De la sobrina vale una cosa o la otra: como no estaba en la escalera, comía hierba. Quien estaba encima del muro no comía hierba, luego la sobrina no estaba en el muro: estaba junto a la piedra grande. Para el muro solo queda la vizcacha. Briska no dormía y la hierba era cosa de la sobrina, así que Briska se rascaba (yo no he sido), y la vizcacha dormía. Se dio la vuelta dormida, encima de la manta, y la manta echó a rodar. No se ha despertado todavía. El guardián ha subido la manta y la ha tendido otra vez, un poco más allá de la vizcacha."
+    },
+    {
+      "id": "nudo-que-sobraba",
+      "titulo": "El nudo que sobraba",
+      "dificultad": "difícil",
+      "coleccion": "peru",
+      "protagonistas": [
+        "Briska",
+        "la maestra Sumaq"
+      ],
+      "caso": "El guardián de las terrazas lleva la cuenta de las llamas en una cuerda de lana, con un nudo por cada una, como se ha hecho aquí siempre. La deja colgada de una estaca. Esta tarde ha contado los nudos y le han salido doce. Ha contado las llamas y le han salido once. Las ha vuelto a contar, por si se le había perdido una, y no: lo que sobra es un nudo, gordo y mal hecho. La maestra Sumaq estaba comiendo y no ha levantado la cabeza. Dice que ella es una de las once y que con eso le basta. Cerca de la estaca había tres: Briska, la sobrina de la maestra y un cuy. Cada uno estaba en un sitio y cada uno llevaba algo encima. Quien tenía lana enredada en una pata hizo el nudo.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "La sobrina",
+            "El cuy"
+          ],
+          "cortos": [
+            "Briska",
+            "Sobrina",
+            "Cuy"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto a la estaca",
+            "En la escalera",
+            "En la fuente"
+          ],
+          "cortos": [
+            "Estaca",
+            "Escalera",
+            "Fuente"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba encima?",
+          "items": [
+            "Lana enredada en una pata",
+            "Barro en el hocico",
+            "Una brizna en la oreja"
+          ],
+          "cortos": [
+            "Lana",
+            "Barro",
+            "Brizna"
+          ]
+        }
+      ],
+      "pistas": [
+        "La sobrina no tenía barro en el hocico. No se agacha tanto.",
+        "De Briska, una cosa o la otra, pero no las dos: o estaba en la escalera, o tenía lana enredada en una pata.",
+        "Briska no estaba en la escalera. La había subido corriendo un rato antes y aún no quería verla.",
+        "De la sobrina, también una cosa o la otra, pero no las dos: o estaba en la escalera, o tenía una brizna en la oreja.",
+        "Quien estaba en la fuente no tenía una brizna en la oreja. Se le habría caído al beber."
+      ],
+      "remate": "Doce nudos y once llamas. ¿Quién tenía lana enredada en una pata?",
+      "solucion": [
+        0,
+        2,
+        0
+      ],
+      "explicacion": "Empieza por Briska. No estaba en la escalera, así que de su pareja vale la otra cosa: tenía lana enredada en una pata. La sobrina no tenía barro y la lana ya es de Briska: tenía la brizna en la oreja, y el barro era del cuy. Si la sobrina tenía la brizna, de su pareja no vale la escalera. Tampoco estaba en la fuente, porque allí nadie tenía brizna. Estaba junto a la estaca, tumbada, sin tocar nada. A Briska, que no estaba en la escalera, le queda la fuente, y al cuy, la escalera. Briska había pasado antes junto a la cuerda, se le enganchó una pata, tiró para soltarse y, de tanto tirar, hizo un nudo. Luego se fue a beber con un hilo de lana colgando. El guardián ha deshecho el nudo. Briska ha preguntado si, ya que estaba hecho, no podía contar como llama."
     }
   ]
 }

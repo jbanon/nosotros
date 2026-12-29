@@ -565,4 +565,18 @@ CASOS = {
         lambda ab, ac, bc: ab[0] != 0,
         lambda ab, ac, bc: (ab[1] == 1) != (ac[1] == 2),
     ],
+    "manta-cuesta-abajo": [
+        lambda ab, ac, bc: ab[1] != 1,
+        lambda ab, ac, bc: bc[0] != 1,
+        lambda ab, ac, bc: ac[0] != 0,
+        lambda ab, ac, bc: (ab[1] == 1) != (ac[1] == 1),
+        lambda ab, ac, bc: ab[2] != 1,
+    ],
+    "nudo-que-sobraba": [
+        lambda ab, ac, bc: ac[1] != 1,
+        lambda ab, ac, bc: (ab[0] == 1) != (ac[0] == 0),
+        lambda ab, ac, bc: ab[0] != 1,
+        lambda ab, ac, bc: (ab[1] == 1) != (ac[1] == 2),
+        lambda ab, ac, bc: bc[2] != 2,
+    ],
 }
