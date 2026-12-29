@@ -519,7 +519,30 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
-    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia, Marruecos, Senegal, Eeuu, Mexico, Peru, Brasil];
+    /// <summary>La decimonovena parada. Solo existe para los demás a partir de <c>Abre</c>. El juego (Briska sobre hielo) lo
+    /// hace Sonnet. Aquí no hay lengua del lugar: los sellos van en español (lengua «es-AQ», para darles su tamaño en mundo.css). En el mapa cae por debajo del borde de
+    /// tierra.svg (60° S): Pages/Mundo/Index.cshtml alarga el mapa y pinta una franja de hielo cuando esta parada se ve.</summary>
+    public static readonly Pais Antartida = new("antartida", "Antártida", "Antártida", "es-AQ", "/Mundo/Antartida")
+    {
+        Parada = "Decimonovena parada", Icono = "mu-pinguino", Maestro = "El maestro Siete", Lon = -60, Lat = -58.5, Episodio = 19,   // la punta de la península, subida al borde del mapa
+        Abre = new DateTime(2027, 4, 29, 16, 0, 0),
+        Resumen = "El maestro Siete, un pingüino emperador con una anilla en la aleta que habla lo justo; cinco pruebas, seis Briskas y un corro donde el calor se reparte por turnos.",
+        Emoji = "🐧", SalaTexto = "Seis disfraces más. La del huevo lleva desde el desayuno sin mover los pies.", BriskaSello = "emperadora",
+        Pruebas =
+        [
+            new("arcade", "patinar", "patinar · resbalar", "La prueba del equilibrio", "Briska sobre hielo: aquí no se anda, se resbala hasta que algo te para. Hay que recoger los peces y llegar a la base.", "/Juegos/Hielo?de=mundo", "Equilibrio", "patinadora"),
+            new("puzzles", "calma", "calma · paciencia", "La prueba de la paciencia", "Tres fotos en trozos. Júntalos: aquí, lo que no se junta se enfría.", "/Mundo/Antartida/Puzzles", "Paciencia", "foca") { Pronto = true },
+            new("murdokus", "rastro", "rastro · pista", "La prueba del olfato", "Ha pasado algo en la base. El maestro estaba en el corro, de espaldas.", "/Mundo/Antartida/Murdokus", "Olfato", "cientifica") { Pronto = true },
+            new("cuentos", "escucha", "escucha · oído", "La prueba del oído", "Aquí no hay cuentos de siempre. Hay dos historias de verdad, y una es la del maestro.", "/Mundo/Antartida/Cuentos", "Oído", "huevo") { Pronto = true },
+            new("historia", "diario", "diario · memoria", "La prueba de la memoria", "Un barco atrapado en el hielo del que volvieron todos, y por qué este sitio no es de nadie.", "/Mundo/Antartida/Historia", "Memoria", "polar") { Pronto = true },
+        ],
+        Extras =
+        [
+            new("tour", "vuelta", "vuelta · paseo", "Un paseo por la Antártida", "Abrígate. Y no corras, que resbala.", "/Mundo/Antartida/Tour") { Pronto = true },
+        ],
+    };
+
+    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia, Marruecos, Senegal, Eeuu, Mexico, Peru, Brasil, Antartida];
     /// <summary>
     /// Las que se enseñan en el mapa y en el pasaporte: las que ya puede abrir y, cerrada, solo la siguiente («próximamente»).
     /// De las de más allá no se dice ni el nombre: el destino es sorpresa.
@@ -558,6 +581,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(Grecia.Despedida, "grecia/sello.md", "diario", "De cómo nos sellaron despacio", "Diario de Bripulgosa · Grecia, último día", "ΕΛΛΑΔΑ", "Sellado", "/Mundo", "grecia"),
         new(Senegal.Llegada, "senegal/llegada.md", "diario", "De cómo llegamos a Senegal y Briska se comió el juego", "Diario de Bripulgosa · Senegal, día 1", "tukki", "Leído", "/Mundo/Senegal", "senegal"),
         new(Eeuu.Llegada, "eeuu/llegada.md", "diario", "De cómo llegamos a Estados Unidos y Briska quiso mandar en la bola", "Diario de Bripulgosa · Estados Unidos, día 1", "trip", "Leído", "/Mundo/EstadosUnidos", "eeuu"),
+        new(Antartida.Llegada, "antartida/llegada.md", "diario", "De cómo llegamos a la Antártida y Briska no supo parar", "Diario de Bripulgosa · Antártida, día 1", "hielo", "Leído", "/Mundo/Antartida", "antartida"),
         new(Brasil.Llegada, "brasil/llegada.md", "diario", "De cómo llegamos a Brasil y Briska ladró donde no tocaba", "Diario de Bripulgosa · Brasil, día 1", "viagem", "Leído", "/Mundo/Brasil", "brasil"),
         new(Peru.Llegada, "peru/llegada.md", "diario", "De cómo llegamos a Perú y Briska metió una piedra en un rincón", "Diario de Bripulgosa · Perú, día 1", "ñan", "Leído", "/Mundo/Peru", "peru"),
         new(Mexico.Llegada, "mexico/llegada.md", "diario", "De cómo llegamos a México y Briska le dio a todo menos a la piñata", "Diario de Bripulgosa · México, día 1", "viaje", "Leído", "/Mundo/Mexico", "mexico"),

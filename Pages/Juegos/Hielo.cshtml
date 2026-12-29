@@ -11,7 +11,8 @@
 }
 <div class="hi" id="hi" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
     <header class="hi-cab">
-        <a class="hi-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        @{ var deMundo = Request.Query["de"] == "mundo"; }
+        <a class="hi-volver" href="@(deMundo ? "/Mundo/Antartida" : "/Juegos")" aria-label="@(deMundo ? "Volver a la Antártida" : "Volver a Juegos")">‹</a>
         <div><p class="hi-ante">Briska por el mundo</p><h1>Briska sobre hielo</h1></div>
     </header>
     <p class="hi-entrada">En la Antártida no se anda: se patina hasta que algo te para. Briska tiene que recoger los peces y meterse en la base. Los pingüinos ayudan sin querer.</p>

@@ -267,7 +267,18 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("tatu", "Briska Tatu", "Disfraz de armadillo: un caparazón de tres bandas y las orejitas tiesas. Ha aprendido a hacerse una bola. A deshacerse, todavía no.", Como: "Se gana con el sello de Brasil en el pasaporte"),
     ];
 
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal, ["eeuu"] = Eeuu, ["mexico"] = Mexico, ["peru"] = Peru, ["brasil"] = Brasil };
+    /// <summary>Las de «Briska por el mundo · Antártida»: cada una se gana con una prueba del maestro Siete.</summary>
+    public static readonly Briska[] Antartida =
+    [
+        new("patinadora", "Briska Patinadora", "Gorro con pompón, bufanda y cuatro patas que van cada una a un sitio. En el hielo no se anda: se resbala hasta que algo te para. A ella la para siempre lo mismo: un pingüino.", Como: "Se gana con la prueba del equilibrio de la Antártida"),
+        new("foca", "Briska Foca", "Disfraz de foca: gris, redonda y con bigotes. Las focas duermen encima del hielo sin enterarse de nada. Es el disfraz que mejor le ha salido.", Como: "Se gana montando los puzzles de la prueba de la paciencia de la Antártida"),
+        new("cientifica", "Briska Científica", "Anorak rojo, gafas de ventisca y un termómetro. Ha medido la temperatura de la nieve, del aire y de una galleta. La galleta ya no está.", Como: "Se gana resolviendo los casos de la prueba del olfato de la Antártida"),
+        new("huevo", "Briska del Huevo", "Un huevo encima de las patas, tapado con la barriga, como hacen los emperadores. No se puede mover hasta que nazca. El huevo es de madera, pero nadie se lo ha dicho.", Como: "Se gana escuchando las historias del maestro Siete"),
+        new("polar", "Briska Polar", "Capucha de piel, gafas de ventisca y un trineo detrás. Así iban los que cruzaban el hielo hace más de cien años. En el trineo lleva lo imprescindible: croquetas.", Como: "Se gana leyendo la historia de la Antártida"),
+        new("emperadora", "Briska Emperadora", "Disfraz de pingüino emperador: frac negro, pechera blanca y una mancha amarilla en el cuello. Anda sin doblar las rodillas. Ya le han dejado sitio en el corro.", Como: "Se gana con el sello de la Antártida en el pasaporte"),
+    ];
+
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal, ["eeuu"] = Eeuu, ["mexico"] = Mexico, ["peru"] = Peru, ["brasil"] = Brasil, ["antartida"] = Antartida };
     /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
     public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";

@@ -7,20 +7,23 @@ namespace Love.Services;
 /// «Briska sobre hielo», el juego de la parada de la Antártida (Briska por el mundo): patinar hasta chocar, comerse los
 /// peces y llegar a la base. Niveles propios en Seed/hielo-niveles.json (tools/mundo/hielo-genera.js); el móvil manda las
 /// jugadas de cada solución y aquí se vuelven a jugar (mismas reglas que js/mundo/hielo-motor.js). Hasta que abre su
-/// parada solo lo ve el administrador: el destino es sorpresa.
+/// parada solo lo ve el administrador: el destino es sorpresa. Es la prueba del juego de la Antártida: con tres niveles
+/// resueltos (para que nadie se quede fuera) da la marca y la Briska Patinadora; el reto del juego sigue siendo resolver ocho.
 /// </summary>
-public class HieloAntartida(ConfigService cfg, Marcas marcas, IWebHostEnvironment env)
+public class HieloAntartida(ConfigService cfg, Marcas marcas, IWebHostEnvironment env, MundoBriska mundo, Briskas briskas)
 {
     public const string Juego = "hielo";
     public const int NivelesPrueba = 8;
-    public static readonly DateTime Abre = new(2027, 4, 29, 16, 0, 0);
-    public static bool YaAbierto => Reloj.Ahora >= Abre;
-    public static bool Abierto(ClaimsPrincipal u) => YaAbierto || u.EsAdmin();
+    public const int NivelesMaestro = 3;
+    static MundoBriska.Pais Pais => MundoBriska.Antartida;
+    public static bool YaAbierto => Pais.YaAbierto;
+    public static bool Abierto(ClaimsPrincipal u) => Pais.Abierto(u);
 
     public record Nivel(string Nombre, int Par, string[] Filas);
     /// <summary>Lo que lleva: las jugadas de la mejor solución de cada nivel resuelto (por número).</summary>
     public class Ficha { public Dictionary<int, int> N { get; set; } = []; }
-    public record Resultado(int Puntos, int Total, int Estrellas, bool Record, bool Superada, object? Dado);
+    public record Premio(string Nombre, string Frase, string? Img);
+    public record Resultado(int Puntos, int Total, int Estrellas, bool Record, bool Superada, List<Premio> Briskas, object? Dado);
 
     static string Clave(int u) => $"hielo:{u}";
     static List<Nivel>? _niveles;
@@ -93,6 +96,18 @@ public class HieloAntartida(ConfigService cfg, Marcas marcas, IWebHostEnvironmen
         var total = Total(f); var prueba = f.N.Count >= NivelesPrueba;
         var (record, _, dado) = await marcas.Apuntar(u, Juego, total, prueba);
         var par = Niveles[nivel].Par;
-        return new(Puntos(jugadas.Length, par), total, Estrellas(jugadas.Length, par), record, prueba, dado);
+        var nuevas = new List<Premio>();
+        if (f.N.Count >= NivelesMaestro)
+        {
+            await mundo.Marcar(u, Pais.Marca("arcade"));
+            var id = Pais.Prueba("arcade").Premio!;
+            if (await briskas.Desbloquear(u, id))
+            {
+                var b = Pais.Briska(id);
+                nuevas.Add(new(b.Nombre, b.Frase, briskas.Imagen(b)));
+                await marcas.Anunciar(u, "briska:" + id, 0);
+            }
+        }
+        return new(Puntos(jugadas.Length, par), total, Estrellas(jugadas.Length, par), record, prueba, nuevas, dado);
     }
 }

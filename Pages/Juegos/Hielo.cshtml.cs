@@ -31,6 +31,6 @@ public class HieloModel(HieloAntartida hielo) : PageModel
         try { nivel = (int)(m["nivel"]?.GetValue<double>() ?? -1); jugadas = m["jugadas"]?.GetValue<string>(); }
         catch (Exception e) when (e is InvalidOperationException or FormatException or OverflowException) { return BadRequest(); }
         var r = await hielo.Fin(Yo, nivel, jugadas);
-        return r == null ? BadRequest() : new JsonResult(new { puntos = r.Puntos, total = r.Total, estrellas = r.Estrellas, record = r.Record, superada = r.Superada, dado = r.Dado });
+        return r == null ? BadRequest() : new JsonResult(new { puntos = r.Puntos, total = r.Total, estrellas = r.Estrellas, record = r.Record, superada = r.Superada, briskas = r.Briskas.Select(b => new { nombre = b.Nombre, frase = b.Frase, img = b.Img }), dado = r.Dado });
     }
 }

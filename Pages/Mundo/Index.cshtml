@@ -6,9 +6,18 @@
     var ci = System.Globalization.CultureInfo.InvariantCulture;
     (double X, double Y) En(double lon, double lat) => ((lon + 180) / 360 * 1000, (84 - lat) / 144 * 400);
     string N(double v) => v.ToString("0.#", ci);
-    var cn = Love.Services.MundoBriska.China; var cnSellada = Model.Sellado(cn);
+    var cn = Love.Services.MundoBriska.China;
     var casa = En(-3.7, 40.4);
     var visibles = Love.Services.MundoBriska.Visibles(User).ToList();   // las abiertas y, cerrada, solo la siguiente
+    // El pie del pasaporte cambia con los sellos que lleva: ninguno, el primero, varios, más de medio viaje, casi en casa, todos
+    var nSellos = visibles.Count(p => p.Abierto(User) && Model.Sellado(p)); const int total = 25;   // las paradas del viaje entero
+    var notaPasaporte = nSellos == 0 ? "Cada país, un sello. Y no hace falta acabar uno para empezar el siguiente: Briska tampoco acaba un hueso antes de empezar otro."
+        : nSellos == 1 ? "Primer sello. La Hermandad está deliberando el siguiente destino: se ha oído la palabra «empanadilla» y a alguien roncar."
+        : nSellos >= total ? "Todos los sellos. No cabe ni uno más. Briska ha pedido otro pasaporte, por si acaso; la Hermandad dice que primero duerma."
+        : nSellos >= total - 3 ? $"{nSellos} sellos. Casi en casa. Briska dice que ya huele el camino de vuelta. Huele igual que el de ida, pero no se lo vamos a discutir."
+        : nSellos * 2 >= total ? $"{nSellos} sellos: más de medio viaje. A la pulga se le acaba el cuaderno y escribe cada vez más pequeño."
+        : $"{nSellos} sellos. Briska ya enseña el pasaporte ella sola en las fronteras. Lo enseña del revés, pero lo enseña.";
+    var profesion = nSellos == 0 ? "Perra guía (en prácticas)" : nSellos == 1 ? "Perra guía (de un país, de momento)" : $"Perra guía (de {nSellos} países, de momento)";
 }
 @section Head {
     <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
@@ -36,11 +45,14 @@
         // en casa, en la actual y en la siguiente; las demás lo enseñan al tocarlas (js/mundo/mapa.js).
         var actual = visibles.LastOrDefault(p => p.Abierto(User)) ?? cn;
         var centro = En(actual.Lon, actual.Lat);
+        // La Antártida cae por debajo de tierra.svg (acaba en 60° S): si se ve, el mapa se alarga un poco por abajo; abierta, lleva su hielo
+        var sur = visibles.Contains(Love.Services.MundoBriska.Antartida); var hielo = sur && Love.Services.MundoBriska.Antartida.Abierto(User);
     }
     <figure class="mu-mapa">
         <div class="mu-mapa-rollo" id="mu-mapa" data-x="@((centro.X / 1000).ToString("0.####", ci))" tabindex="0" role="group" aria-label="Mapa del viaje: se desliza de lado">
-        <svg viewBox="0 14 1000 372" role="img" aria-label="Mapa del mundo con la ruta de Briska, desde casa, en España">
+        <svg viewBox="0 14 1000 @(sur ? 396 : 372)" role="img" aria-label="Mapa del mundo con la ruta de Briska, desde casa, en España">
             <use href="/img/mundo/tierra.svg#t" x="0" y="0" width="1000" height="400" class="mu-tierra" />
+            @if (hielo) { <path class="mu-hielo-sur" d="M0 410V402q40-5 90-2t100-4 80 2 50-6q8-6 14-12 4 6 2 12 30 6 80 2t110 4 120-4 130 2 110-2 114 4v12z" /> }
             <g transform="translate(@N(casa.X) @N(casa.Y))">
                 <circle r="4.5" class="mu-punto-casa" />
                 <text class="mu-rot" x="-9" y="5" text-anchor="end">Casa</text>
@@ -110,7 +122,7 @@
         </div>
         <dl class="mu-pas-datos">
             <div><dt>Titular</dt><dd>Briska</dd></div>
-            <div><dt>Profesión</dt><dd>@(cnSellada ? "Perra guía (de China, de momento)" : "Perra guía (en prácticas)")</dd></div>
+            <div><dt>Profesión</dt><dd>@profesion</dd></div>
             <div><dt>Señas</dt><dd>Negra, brillante, huele a croqueta</dd></div>
             <div><dt>Equipaje</dt><dd>Una pulga que no consta</dd></div>
         </dl>
@@ -122,7 +134,7 @@
             }
             @for (var i = visibles.Count; i < Love.Pages.Mundo.IndexModel.Sellos; i++) { <li class="vacio"><span>?</span><small>destino<br />secreto</small></li> }
         </ul>
-        <p class="mu-pas-nota">@(cnSellada ? "Primer sello. La Hermandad está deliberando el siguiente destino: se ha oído la palabra «empanadilla» y a alguien roncar." : "Cada país, un sello. Y no hace falta acabar uno para empezar el siguiente: Briska tampoco acaba un hueso antes de empezar otro.")</p>
+        <p class="mu-pas-nota">@notaPasaporte</p>
     </section>
 </div>
 

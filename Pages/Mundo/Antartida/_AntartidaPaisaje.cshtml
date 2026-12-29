@@ -1,0 +1,35 @@
+@* Cabecera de la Antártida: un mar con témpanos, un iceberg de mesa, montañas blancas al fondo, una base roja sobre
+   patas y, delante, unos cuantos pingüinos emperador en el hielo. De noche (modo oscuro) el cielo lleva aurora.
+   Dibujo propio (SVG). *@
+<svg class="mu-paisaje" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Un mar con hielos, un iceberg plano, montañas nevadas, una base roja sobre patas y pingüinos emperador en el hielo">
+    <defs>
+        <linearGradient id="mu-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-cielo-1)" /><stop offset=".8" stop-color="var(--mu-cielo-2)" /></linearGradient>
+    </defs>
+    <rect width="390" height="300" fill="url(#mu-cielo)" />
+    @* la aurora (solo se ve de noche) *@
+    <g class="mu-aurora" fill="none" stroke="var(--mu-aurora)" stroke-linecap="round"><path d="M20 70q60-40 120-10t120-20 110 10" stroke-width="14" opacity=".35" /><path d="M40 96q70-30 130-6t110-16 90 12" stroke-width="8" opacity=".3" /></g>
+    <circle cx="70" cy="150" r="20" fill="var(--mu-sol)" opacity=".95" />
+    @* montañas nevadas *@
+    <g stroke="var(--mu-madera)" stroke-width="1.200" stroke-linejoin="round"><path d="M0 204l40-50 30 26 40-66 44 70 36-40 50 60 40-44 50 44 60-56v76H0z" fill="var(--mu-monte)" /><path d="M110 114l-16 28 12 6 8-10 10 12 12-6zM40 154l-12 16 12-4 8 8 6-6zM280 160l-12 14 10-2 6 6 8-8zM390 148l-24 24 12-2 12 8z" fill="var(--mu-nieve)" /></g>
+    @* el mar *@
+    <path d="M0 200h390v48H0z" fill="var(--mu-mar-1)" />
+    @* iceberg de mesa *@
+    <g stroke="var(--mu-madera)" stroke-width="1.200" stroke-linejoin="round"><path d="M30 214v-26l70-4 30 6v24z" fill="var(--mu-nieve)" /><path d="M30 214v-10c30 4 70 4 100 0v10z" fill="var(--mu-hielo)" /></g>
+    <g fill="var(--mu-nieve)" stroke="var(--mu-madera)" stroke-width="1"><path d="M170 226l10-8 14 2 6 6z" /><path d="M236 216l8-6 10 2 4 4z" /><path d="M150 240l12-6 16 2 4 4z" /></g>
+    @* la orilla de hielo *@
+    <path d="M0 250c40-10 90-12 140-8s110-10 250-2v60H0z" fill="var(--mu-nieve)" stroke="var(--mu-madera)" stroke-width="1.200" />
+    <path d="M20 268q30-6 60 0M200 262q40-8 80 0M300 276q30-6 60 0" fill="none" stroke="var(--mu-hielo)" stroke-width="2" stroke-linecap="round" />
+    @* la base, roja y sobre patas *@
+    <g stroke="var(--mu-madera)" stroke-width="1.200" stroke-linejoin="round">
+        <path d="M286 246v-12M306 246v-12M334 246v-12M354 246v-12" stroke-width="2.400" />
+        <path d="M276 234v-22q0-6 6-6h76q6 0 6 6v22z" fill="var(--mu-rojo-base)" /><path d="M288 214h12v10h-12zM308 214h12v10h-12zM328 214h12v10h-12z" fill="var(--mu-ventana)" /><path d="M346 206v-22" stroke-width="1.600" /><path d="M346 184l12 4-12 4z" fill="var(--mu-sol)" />
+    </g>
+    @* los emperadores *@
+    <g stroke="var(--mu-madera)" stroke-width="1.200" stroke-linejoin="round">
+        <g transform="translate(96 262)"><path d="M-9 0c-3-12-2-24 2-30 3-4 11-4 14 0 4 6 5 18 2 30z" fill="var(--mu-frac)" /><path d="M-5 0c-2-9-1-17 1-22 2-3 6-3 8 0 2 5 3 13 1 22z" fill="var(--mu-nieve)" /><path d="M-3-22q3-3 6 0-3 3-6 0z" fill="var(--mu-sol)" stroke="none" /></g>
+        <g transform="translate(118 268) scale(1.150)"><path d="M-9 0c-3-12-2-24 2-30 3-4 11-4 14 0 4 6 5 18 2 30z" fill="var(--mu-frac)" /><path d="M-5 0c-2-9-1-17 1-22 2-3 6-3 8 0 2 5 3 13 1 22z" fill="var(--mu-nieve)" /><path d="M-3-22q3-3 6 0-3 3-6 0z" fill="var(--mu-sol)" stroke="none" /></g>
+        <g transform="translate(142 264)"><path d="M-9 0c-3-12-2-24 2-30 3-4 11-4 14 0 4 6 5 18 2 30z" fill="var(--mu-frac)" /><path d="M-5 0c-2-9-1-17 1-22 2-3 6-3 8 0 2 5 3 13 1 22z" fill="var(--mu-nieve)" /><path d="M-3-22q3-3 6 0-3 3-6 0z" fill="var(--mu-sol)" stroke="none" /></g>
+        <g transform="translate(206 270) scale(.9)"><path d="M-9 0c-3-12-2-24 2-30 3-4 11-4 14 0 4 6 5 18 2 30z" fill="var(--mu-frac)" /><path d="M-5 0c-2-9-1-17 1-22 2-3 6-3 8 0 2 5 3 13 1 22z" fill="var(--mu-nieve)" /><path d="M-3-22q3-3 6 0-3 3-6 0z" fill="var(--mu-sol)" stroke="none" /></g>
+    </g>
+    <path d="M0 290c70-6 150-4 220 0s50 2 84-2v12H0z" fill="var(--mu-papel)" />
+</svg>

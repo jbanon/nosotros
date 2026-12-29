@@ -2979,6 +2979,10 @@ button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0
 .mu-tarjeta-egipto .mu-tarjeta-cupula { align-self: center; width: 44px; height: 34px; margin: 0; animation: none; }
 .mu-tarjeta-egipto .mu-tarjeta-hanzi { writing-mode: horizontal-tb; direction: rtl; font-family: 'PincelAr', serif; font-size: 1.25rem; line-height: 1; color: #fff4dc; white-space: nowrap; }
 .mu-tarjeta-egipto .mu-tarjeta-txt small, .mu-tarjeta-egipto .mu-tarjeta-ir { color: #ffe2a0; }
+.mu-tarjeta-antartida { background: radial-gradient(130% 150% at 0% 0%, #5aa6d0 0%, #2a5a8a 55%, #16283e 100%); box-shadow: 0 10px 24px rgba(20, 40, 60, .32), inset 0 0 0 1.5px #dff0fa, inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-tarjeta-antartida .mu-tarjeta-cupula { align-self: center; width: 44px; height: 35px; margin: 0; animation: none; }
+.mu-tarjeta-antartida .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelFi', sans-serif; font-size: .52rem; line-height: 1; color: #f4fbff; white-space: nowrap; }
+.mu-tarjeta-antartida .mu-tarjeta-txt small, .mu-tarjeta-antartida .mu-tarjeta-ir { color: #dff0fa; }
 .mu-tarjeta-brasil { background: radial-gradient(130% 150% at 0% 0%, #1f8a5a 0%, #1f6a8a 55%, #2a2a4a 100%); box-shadow: 0 10px 24px rgba(20, 40, 50, .32), inset 0 0 0 1.5px #f0c030, inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-tarjeta-brasil .mu-tarjeta-cupula { align-self: center; width: 44px; height: 35px; margin: 0; animation: none; }
 .mu-tarjeta-brasil .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelFi', sans-serif; font-size: .7rem; line-height: 1; color: #fff4dc; white-space: nowrap; }
