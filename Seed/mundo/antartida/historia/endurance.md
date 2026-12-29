@@ -50,7 +50,7 @@ Pero hubo una cosa que mandó salvar aunque pesaba más de cinco kilos: **el ban
 
 Hurley se metió en el barco medio hundido, con el agua por la cintura, a sacar sus fotos. Eran de cristal y pesaban una barbaridad. Shackleton y él se sentaron en el hielo y escogieron ciento veinte. Las demás, unas cuatrocientas, las rompió el propio Hurley, para no tener la tentación de volver a por ellas.
 
-Las ciento veinte son las que ves aquí.
+Por esas ciento veinte sabemos hoy cómo era el barco en el hielo. La de arriba es una.
 
 Un mes después, el *Endurance* se hundió. Shackleton lo vio irse desde lejos y lo apuntó en su diario en pocas palabras.
 

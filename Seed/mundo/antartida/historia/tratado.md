@@ -74,7 +74,7 @@ En verano viven aquí unas cinco mil personas, repartidas en unas setenta bases.
 
 Así se sabe cómo era el aire cuando no había nadie para medirlo. Y así se sabe también que el de ahora ha cambiado, y que parte del hielo de la Antártida se está perdiendo: aquí es donde se mide.
 
-**Un agujero en el cielo.** En 1985, tres científicos de una base inglesa se dieron cuenta de que encima de la Antártida faltaba ozono, que es un gas que hay muy arriba y que nos tapa del sol que quema. Lo estaban gastando unos gases que se usaban en las neveras y en los botes de espray. Dos años después, casi todos los países del mundo acordaron dejar de fabricarlos. El agujero se está cerrando, poco a poco. Tardará todavía, pero va bien.
+**Un agujero en el cielo.** En 1985, tres científicos de una base británica se dieron cuenta de que encima de la Antártida faltaba ozono, que es un gas que hay muy arriba y que nos tapa del sol que quema. Lo estaban gastando unos gases que se usaban en las neveras y en los botes de espray. Dos años después, casi todos los países del mundo acordaron dejar de fabricarlos. El agujero se está cerrando, poco a poco. Tardará todavía, pero va bien.
 
 **Piedras del espacio.** Aquí es donde más meteoritos se encuentran. No es que caigan más: es que una piedra negra encima de hielo blanco se ve desde lejos, y no hay hierba que la tape.
 
