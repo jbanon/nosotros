@@ -1,0 +1,28 @@
+[
+  {
+    "id": "odeon",
+    "hanzi": "",
+    "titulo": "Odeon",
+    "instrumento": "Tango brasileño · piano y flautín · disco de 1913",
+    "seg": 209,
+    "nota": "Antes del samba, en Río ya sonaba otra música: el choro. Se toca con pocos instrumentos, deprisa y con mucha gracia, y casi nunca lleva letra. Esta pieza es de Ernesto Nazareth, que era pianista. En la partitura pone «tango brasileño», que es como llamaban entonces a piezas así. Se llama «Odeon» por un cine de Río que se llamaba así: Nazareth tocaba el piano en la sala de espera, y cuentan que había quien iba al cine solo para oírlo y no entraba a la película. Aquí la toca él mismo, con un flautín que le acompaña, en un disco de 1913. Suena a disco muy antiguo, con su ruido. Es el compositor tocando su propia pieza, hace más de ciento diez años.",
+    "pulga": "El maestro Tatu dice que en el choro el hueco está por todas partes, que por eso es difícil. Briska ha escuchado la pieza entera sin ladrar. Luego ha preguntado dónde estaba el tambor. No hay. Dice que entonces no vale, que así cualquiera se calla.",
+    "autor": "Ernesto Nazareth (1863-1934)",
+    "interprete": "Ernesto Nazareth, piano, y Pedro de Alcântara, flautín (1913)",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Odeon.ogg"
+  },
+  {
+    "id": "cortajaca",
+    "hanzi": "",
+    "titulo": "Corta-jaca",
+    "instrumento": "Choro · flauta, guitarra y cavaquinho · disco de hacia 1911",
+    "seg": 174,
+    "nota": "La compuso en 1895 Chiquinha Gonzaga, pianista, compositora y directora de orquesta, en un tiempo en que casi nadie dejaba a una mujer ser ninguna de las tres cosas. Escribió muchísimas piezas, y esta es de las más famosas: un choro para bailar. La toca un grupo que llevaba su nombre: una flauta, una guitarra y un cavaquinho, que es una guitarrita de cuatro cuerdas que suena aguda y rápida. El disco se grabó entre 1910 y 1912. Fíjate en cómo se persiguen la flauta y la guitarra.",
+    "pulga": "He contado los instrumentos: tres. Suenan a seis. Briska ha intentado seguir a la flauta con el rabo y a la guitarra con una oreja. Se le han cruzado. El maestro ha dicho «Um» y no ha dicho «dois». Creo que estaba escuchando él también.",
+    "autor": "Chiquinha Gonzaga (1847-1935)",
+    "interprete": "Grupo Chiquinha Gonzaga: Antonio Passos, flauta; Tute, guitarra; Nelson Alves, cavaquinho (1910-1912)",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Corta_jaca_1912.ogg"
+  }
+]

@@ -33,6 +33,31 @@ Descargadas de Wikimedia Commons el 2026-12-29 a 1280 px de lado mayor (más una
 sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle. Las dos de Giles Laurent piden
 el crédito «© Giles Laurent, gileslaurent.com, License CC BY-SA».
 
+## Música (`Seed/mundo/brasil/musica/`)
+
+| Fichero | Qué es | Origen | Autor | Intérprete | Licencia |
+|---|---|---|---|---|---|
+| `odeon.m4a` | «Odeon», tango brasileño (choro) | <https://commons.wikimedia.org/wiki/File:Odeon.ogg> | Ernesto Nazareth (1863-1934) | Ernesto Nazareth, piano, y Pedro de Alcântara, flautín; disco Odeon R 108791, 1913 | Dominio público |
+| `cortajaca.m4a` | «Corta-jaca», choro (maxixe), 1895 | <https://commons.wikimedia.org/wiki/File:Corta_jaca_1912.ogg> | Chiquinha Gonzaga (1847-1935) | Grupo Chiquinha Gonzaga (Antonio Passos, flauta; Tute, guitarra; Nelson Alves, cavaquinho), 1910-1912 | Dominio público |
+| `fondo.m4a` | «Plangente», vals-choro, 1877 | <https://commons.wikimedia.org/wiki/File:PLANGENTE_(Chiquinha_Gonzaga)_Grupo_Chiquinha_Gonzaga_1912.ogg> | Chiquinha Gonzaga (1847-1935) | Grupo Chiquinha Gonzaga (los mismos), 1912 | Dominio público |
+
+Descargadas de Wikimedia Commons por Atlas. Elegidas por Arq el 2026-12-29 entre siete candidatas, todas instrumentales; Javier
+puede cambiarlas. Fichas leídas enteras en Commons (Atlas y Fable, 2026-12-29). No se repite «Tico-Tico no Fubá», que suena en
+el juego.
+
+Sobre los derechos: la **obra** es de autores muertos hace más de ochenta años (Nazareth en 1934, Gonzaga en 1935): dominio
+público en Brasil y en España. La **grabación** es de 1910-1913: las fichas citan la ley brasileña 9.610 (art. 96, setenta años
+desde la fijación para los fonogramas) y la de «Odeon» lleva además la marca de dominio público (PDM). Las dos fichas de
+Chiquinha Gonzaga ponen como fuente solo «Public domain», sin decir de qué disco salió la copia; la de «Odeon» sí da el disco.
+
+Nadie las ha oído: ni Atlas ni Fable pueden. Cambios: silencio recortado al principio y al final, volumen igualado a −19 LUFS
+(loudnorm de ffmpeg en dos pasadas) y conversión a AAC (80 kbps). Van enteras, sin cortes. Solo se sirven dentro de la app, con
+sesión. `musica/fondo.m4a` (la música de fondo de la portada, apagada por defecto) es «Plangente» entera, con fundido de entrada
+de 1,5 s y de salida de 6 s, en bucle, a −28 LUFS.
+
+Descartadas por Atlas: «Atraente» por Pixinguinha (grabación de 1940), «Escovado» (grabación de 1930), «Dengozo» (interpretación
+de 2026 que puede ser sintetizada), un MIDI y dos piezas cantadas.
+
 ## Las palabras de los sellos (portugués)
 
 Cada palabra está comprobada en el Wikcionario en portugués (<https://pt.wiktionary.org/wiki/>, consultado el 2026-12-29),

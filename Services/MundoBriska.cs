@@ -515,6 +515,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Extras =
         [
             new("tour", "passeio", "passeio · paseo", "Un paseo por Brasil", "Es muy grande: no corras, que no se acaba antes.", "/Mundo/Brasil/Tour"),
+            new("musica", "choro", "choro · música", "Antes del samba", "Dos discos de hace más de cien años: Nazareth tocando su «Odeon» y el «Corta-jaca» de Chiquinha Gonzaga.", "/Mundo/Brasil/Musica"),
         ],
     };
 
