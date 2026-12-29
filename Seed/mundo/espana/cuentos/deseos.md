@@ -2,7 +2,7 @@ El segundo cuento lo ha contado después de cenar, que es la hora en la que pasa
 
 Lo digo porque en este cuento hay una morcilla, y yo no las tenía todas conmigo.
 
-El maestro Laqlaq escuchaba desde el tejado, sobre una pata, al lado de la chimenea. El maestro Tacho, desde su cubo. Los demás, donde han cabido.
+El maestro Laqlaq escuchaba desde el tejado, sobre una pata, al lado de la chimenea. Los demás, donde han cabido.
 
 —Este tiene tres deseos —ha dicho Briska—. Y los voy a contar los tres. Por orden.
 

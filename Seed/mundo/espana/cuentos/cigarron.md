@@ -130,6 +130,4 @@ Briska ha movido el rabo. Esta vez no lo ha parado.
 
 El maestro Gunnar ha dicho que sin pescado y todo no estaba mal.
 
-El maestro Shi se ha reído al cabo de un rato. Era por lo de la hora de comer.
-
 > Para el archivo: este cuento lo recogió Fernán Caballero, que es el nombre con el que firmaba la escritora Cecilia Böhl de Faber (1796-1877). Está en su libro «Cuentos, oraciones, adivinas y refranes populares e infantiles», en la edición de 1878. Es un cuento de los que la gente se contaba de viva voz, y aquí va contado con las palabras de Briska, que son suyas. Las tres quejas del adivino las hemos rimado nosotras; en el libro son otras. Y en el libro el rey amenaza con algo peor que echarlo del reino. Briska dijo que con echarlo ya se entendía.
