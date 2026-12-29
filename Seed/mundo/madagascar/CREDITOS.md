@@ -86,3 +86,7 @@ Comprobadas una a una. Fuente: Wikcionario en inglés (<https://en.wiktionary.or
 | dia | el paseo | paso; viaje |
 | hira | la música | música |
 | miaraka | diario de llegada | acompañar, ir con alguien |
+
+## Repaso de datos de historia (2026-12-29)
+
+Corregido tras contrastar en Wikipedia en inglés, consultada el 2026-12-29: «Aepyornis»: el huevo equivale a unos 160 de gallina (el capítulo decía 150).

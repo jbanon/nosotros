@@ -68,7 +68,7 @@ Briska ya había metido la pata entre las cuerdas. Se le enredaron tres. Tiró p
 
 ## Lo que no sabemos leer
 
-Quedan en el mundo cerca de **mil quipus**, guardados en museos. Los demás se perdieron o se quemaron.
+Quedan en el mundo más de **mil quipus**, guardados en museos. Los demás se perdieron o se quemaron.
 
 Los de números los sabemos leer desde hace poco más de cien años, cuando un estudioso se puso a sumar nudos y vio que la cuerda de arriba daba siempre el total de las de abajo.
 
@@ -86,6 +86,6 @@ En Senegal, los griots lo guardan todo en la cabeza, sin escribir nada, y no se 
 
 Son tres maneras de no olvidar. La mía es la cuarta, y la más fácil: ya me lo dieron inventado.
 
-> Para el archivo: un quipu es una cuerda con cuerdas colgando, y cada cuerda es un número. Abajo las unidades, encima las decenas, encima las centenas. Donde no hay nada, no hay nudo: ese hueco es el cero. Los colores dicen de qué se habla. Quedan unos mil, y los que no son de números todavía no los ha leído nadie. He intentado apuntar mi edad en un pelo de Briska. No tiene sitio para las decenas.
+> Para el archivo: un quipu es una cuerda con cuerdas colgando, y cada cuerda es un número. Abajo las unidades, encima las decenas, encima las centenas. Donde no hay nada, no hay nudo: ese hueco es el cero. Los colores dicen de qué se habla. Quedan más de mil, y los que no son de números todavía no los ha leído nadie. He intentado apuntar mi edad en un pelo de Briska. No tiene sitio para las decenas.
 
 La maestra ha preguntado qué quiere decir *khipu*, dónde van las unidades y qué se hace cuando no hay decenas. Briska ha contestado «nudo», «abajo» y «nada, se deja». Tres de tres. Luego ha querido apuntar en una hierba las piedras que lleva empujadas. Ha hecho un nudo. Ha mirado hacia el rincón de la terraza de abajo y lo ha deshecho. Dice que ha dejado el hueco.

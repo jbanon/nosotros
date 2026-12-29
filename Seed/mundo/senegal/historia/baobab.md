@@ -14,7 +14,7 @@ Con casi todos los árboles, la edad se puede saber: cada año les sale un anill
 
 El baobab, no. Su madera es blanda y esponjosa, hay años que no hace anillo y, con el tiempo, el tronco se va quedando hueco por dentro. No hay nada que contar.
 
-Durante mucho tiempo se calculó a ojo. Hoy los científicos sacan un trocito de madera del centro y lo analizan en un laboratorio. Así se ha sabido que hay baobabs que pasan de los mil años.
+Durante mucho tiempo se calculó a ojo. Hoy los científicos sacan un trocito de madera del centro y lo analizan en un laboratorio. Así se ha sabido que los baobabs grandes pasan de los mil años, y que alguno ha llegado a los dos mil.
 
 —O sea, que este ya estaba aquí cuando lo de Sunyata —dijo Briska.
 

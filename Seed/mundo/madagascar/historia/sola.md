@@ -54,7 +54,7 @@ Cuando llegaron las primeras personas, en la isla vivían lémures tan grandes c
 
 Medía tres metros de alto. Pesaba más de quinientos kilos, como siete u ocho personas mayores juntas. Es uno de los pájaros más grandes que ha habido nunca.
 
-Y ponía el huevo más grande que se conoce de un pájaro: de más de treinta centímetros, como un balón de rugby. Dentro cabe lo que cabe en ciento cincuenta huevos de gallina.
+Y ponía el huevo más grande que se conoce de un pájaro: de más de treinta centímetros, como un balón de rugby. Dentro cabe lo que cabe en ciento sesenta huevos de gallina.
 
 ![Un huevo de ave elefante en un museo de Hungría, con un teléfono al lado para comparar | Kuruc, dominio público](/img/mundo/madagascar/historia/huevo.webp)
 

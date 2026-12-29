@@ -65,4 +65,4 @@ colección Margit Cronmueller Smith (Universidad de Maine en Augusta), con graba
 
 ## Repaso de datos de historia (2026-12-29)
 
-Corregido tras contrastar en Wikipedia en inglés, consultada el 2026-12-29: «Adansonia digitata»: el carbono 14 ha dado al menos un ejemplar de 1.275 años (el capítulo decía que alguno llegaba a dos mil).
+Contrastado en Wikipedia en inglés, consultada el 2026-12-29: «Adansonia digitata» recoge baobabs datados con carbono 14 en más de mil años y uno, el de Panke (Zimbabue), en unos 2.450. La frase del capítulo se queda como estaba.
