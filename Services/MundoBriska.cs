@@ -484,7 +484,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         [
             new("arcade", "rumi", "rumi · piedra", "La prueba de la cabeza", "La llama de Briska: empujar piedras a su sitio. Se empujan, no se traen de vuelta. Y en medio está tumbada la sobrina de la maestra.", "/Juegos/Llama?de=mundo", "Cabeza", "pedrera"),
             new("puzzles", "maskay", "maskay · buscar", "La prueba de la paciencia", "Tres fotos en trozos. Los muros de aquí encajan con piedras de veinte esquinas; lo tuyo son cuadraditos.", "/Mundo/Peru/Puzzles", "Paciencia", "tejedora"),
-            new("murdokus", "watuchi", "watuchi · acertijo", "La prueba del olfato", "Ha pasado algo en las terrazas. La maestra estaba comiendo y no ha levantado la cabeza.", "/Mundo/Peru/Murdokus", "Olfato", "chasqui") { Pronto = true },
+            new("murdokus", "watuchi", "watuchi · acertijo", "La prueba del olfato", "Ha pasado algo en las terrazas. La maestra estaba comiendo y no ha levantado la cabeza.", "/Mundo/Peru/Murdokus", "Olfato", "chasqui"),
             new("cuentos", "uyariy", "uyariy · escuchar", "La prueba del oído", "Dos cuentos con zorro, que aquí es el de siempre. La maestra los cuenta masticando, así que van despacio.", "/Mundo/Peru/Cuentos", "Oído", "condor"),
             new("historia", "yuyay", "yuyay · recordar", "La prueba de la memoria", "Unos caminos que cruzaban las montañas, y una gente que guardaba las cuentas en cuerdas con nudos.", "/Mundo/Peru/Historia", "Memoria", "quipu"),
         ],
