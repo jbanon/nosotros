@@ -44,7 +44,7 @@ Los Juegos eran tan importantes que los griegos contaban los años con ellos. No
 
 ## Más pruebas
 
-Poco a poco fueron añadiendo cosas. Una carrera de ida y vuelta. Una larga, de unas veinte vueltas. Lucha. Salto de longitud, que se hacía con una pesa de piedra en cada mano, para llegar más lejos. Lanzamiento de disco y de jabalina. Carreras de carros con cuatro caballos. Y una carrera que a la maestra le hace mucha gracia: la de los soldados, que corrían con casco y escudo.
+Poco a poco fueron añadiendo cosas. Una carrera de ida y vuelta. Una larga, de muchas veces el estadio. Lucha. Salto de longitud, que se hacía con una pesa de piedra en cada mano, para llegar más lejos. Lanzamiento de disco y de jabalina. Carreras de carros con cuatro caballos. Y una carrera que a la maestra le hace mucha gracia: la de los soldados, que corrían con casco y escudo.
 
 —¿Por qué le hace gracia?
 
