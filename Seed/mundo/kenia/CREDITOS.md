@@ -63,8 +63,7 @@ Descargadas de Wikimedia Commons el 2026-12-29 a 1280 px de lado mayor (más una
 Contrastados el 2026-12-29 en la Wikipedia en inglés, artículos: «Ol Pejeta Conservancy» (está en el ecuador, al oeste de
 Nanyuki, entre los Aberdare y el monte Kenia; la altura de 1.826 m es la que pone el propio cartel de la foto), «Great Rift Valley»
 (unos 6.500 km, del norte de Siria a Mozambique), «Great Rift Valley, Kenya» (lagos y volcanes), «East African Rift» (África
-se parte en dos placas que se separan 8 o 9 mm al año), «Nail (anatomy)» (la uña de la mano crece unos 3,5 mm al mes), «Iten» (2.400 m; «Home of Champions»; el colegio St. Patrick's; más de
-5.000 atletas entrenando cada día; corredores de todo el mundo), «Lake Nakuru» (lago alcalino sin salida; algas; a menudo más de
+se parte en dos placas que se separan 8 o 9 mm al año), «Nail (anatomy)» (la uña de la mano crece unos 3,5 mm al mes), «Iten» (2.400 m; «Home of Champions»; el colegio St. Patrick's; miles de atletas entrenando cada día: el artículo dice más de 5.000 y otras fuentes, unos 2.000, y la lámina dice «miles»; corredores de todo el mundo), «Lake Nakuru» (lago alcalino sin salida; algas; a menudo más de
 un millón de flamencos), «Lesser flamingo» (el flamenco más pequeño; se alimenta de algas de lagos muy alcalinos), «Flamingo»
 (el color viene de los carotenoides de la comida; comen con el pico del revés), «Mount Kenya» (5.199 m; aclimatación; segunda montaña de África; da nombre al país; volcán
 extinto, última erupción hace 2,6 a 3,1 millones de años; 11 glaciares pequeños que menguan; Patrimonio Mundial en 1997),
@@ -78,3 +77,57 @@ latina o casi; al sur con el monzón de invierno y vuelta a Arabia al cambiar el
 botánico Hedberg; las hojas se cierran con el frío y las secas se quedan de aislante) y «Helmeted guineafowl» (casco óseo;
 bandos de unas 25 que duermen juntas; corre antes que volar; come semillas, tubérculos e invertebrados, garrapatas incluidas; domesticada y llevada a muchos países). Lo que la gallina de Guinea «dice» en época de
 siembra es de A. C. Hollis, «The Nandi» (1909), p. 110.
+
+## Historia y cuentos (`kenia/cuentos/`, `kenia/historia/`, imágenes en `img/mundo/kenia/historia/`)
+
+Los dos cuentos son de tradición oral del pueblo nandi (tierras altas del oeste de Kenia), contados de nuevo con estructura y
+palabras propias a partir de A. C. Hollis, «The Nandi: their language and folk-lore» (Oxford, Clarendon Press, 1909), ejemplar
+digitalizado en Internet Archive (`cu31924029888777`). Hollis murió en 1961: su redacción no es de dominio público en España
+y no se copia ni se parafrasea frase a frase; el cuento es de los nandi. Criterio de Arq del 2026-12-29, en `.arq/decisiones.md`.
+- «El pájaro tapkos»: «The Story of the Tapkos Bird and the Child» (p. 104). En el original el muchacho dice a qué venía; aquí
+  no. El libro no identifica el pájaro. El grano es eleusine, el mijo africano («Eleusine coracana», Wikipedia en inglés).
+- «Lo que dicen los animales»: «The Sayings of Animals and Birds» (pp. 109-111). Se han escogido la gallina de Guinea, el
+  gorrión de las casas, el pájaro de la palma de la mano, el del nido en el suelo, la alondra, los cálaos de tierra, el gato
+  montés, la rata y el lagarto de los árboles, ordenados como un día. Se han dejado fuera la liebre y la hiena (ya salen en
+  Senegal), el león, el perro y los dichos groseros o con burlas. Las palabras nandi («o-kol», «rubei», «a-oo») y las
+  traducciones siguen a Hollis. «Ya voy, ya voy» es nuestro, y el texto lo dice.
+- Quiénes son los nandi: «Nandi people» (Wikipedia en inglés): pueblo kalenjin de las tierras altas del valle del Rift,
+  hoy condado de Nandi; de ellos es Kip Keino.
+
+| Fichero | Qué es | Fuente | Autor | Licencia |
+|---|---|---|---|---|
+| `maathai.webp` | Wangari Maathai en el Capitolio, Washington D. C., 2005 (el nombre del fichero dice 2001; la ficha, 2005) | <https://commons.wikimedia.org/wiki/File:Wangari_Maathai_in_2001.jpg> | Kingkongphoto & www.celebrity-photos.com (John Mathew Smith) | CC BY-SA 2.0 |
+| `karura.webp` | Camino del bosque de Karura con raíces de árbol haciendo de pared (2019) | <https://commons.wikimedia.org/wiki/File:Karura_forest_path.jpg> | Mekami | CC BY-SA 4.0 |
+| `uhuru.webp` | Nairobi desde el parque Uhuru: a la izquierda el centro de conferencias KICC, a la derecha la Times Tower (2014) | <https://commons.wikimedia.org/wiki/File:Nairobi_skyline_from_Uhuru_Park.jpg> | Ephymbaya | CC BY-SA 4.0 |
+| `keino.webp` | Cromo italiano «Campioni dello Sport 1968/69», n.º 42, Keino | <https://commons.wikimedia.org/wiki/File:Kipchoge_Keino_c1968.jpg> | Autor desconocido | Dominio público (Italia: fotografía simple de más de 20 años, según la ficha) |
+| `iten.webp` | «Training for the 800m», Iten, 29-10-2009 | <https://commons.wikimedia.org/wiki/File:Iten,_Kenya_(4201358841).jpg> | edskoch | CC BY 2.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-29, pasadas a WebP sin recortes; las tres pequeñas van a su tamaño original. Los
+pies solo nombran lo que nombra cada ficha.
+
+Fuentes de los datos (consultadas el 2026-12-29):
+- «La mujer que plantó siete árboles»: Wikipedia en inglés, «Wangari Maathai» (1-4-1940, Ihithe, familia kikuyu, colonia;
+  Kansas y Pittsburgh; doctorado en anatomía veterinaria en 1971, primera mujer de África oriental; primera mujer en sus
+  puestos de la universidad; el 5-6-1977, la marcha al parque Kamukunji y los siete árboles; los viveros, las semillas de
+  los bosques cercanos y el pequeño pago por plantón; la torre de 60 pisos del parque Uhuru en 1989, las cartas y la
+  retirada de los inversores en enero de 1990; Karura en 1998; diputada y viceministra de Medio Ambiente; Nobel de 2004,
+  primera africana y primera ecologista, con el motivo del comité; murió el 25-9-2011 en Nairobi), «Green Belt Movement»
+  (1977; filas largas de plantones que forman cinturones verdes; más de 51 millones de árboles; más de 30.000 mujeres
+  formadas), «Karura Forest» (la campaña; 1.041 hectáreas) y «Uhuru Park». Lo que contaban las mujeres del campo (leña,
+  agua limpia, comida) es de la biografía de la Fundación Nobel, <https://www.nobelprize.org/prizes/peace/2004/maathai/biographical/>;
+  que los árboles sujetan la tierra y guardan el agua, de «Women at a tree nursery», Google Arts & Culture. La Fundación Nobel
+  da cifras de árboles más bajas (20 o 30 millones) porque son de 2004. No hay citas literales de ella.
+- «El corredor que llegó corriendo a su carrera»: Wikipedia en inglés, «Kipchoge Keino» (1940, Kipsamo, Nandi; huérfano,
+  criado por una tía; policía; rugby; 1962; Tokio 1964; los dos récords de 1965; México 1968 y Múnich 1972; se retiró en
+  1973; con Phyllis Keino, la casa de acogida y las escuelas de 1999 y 2009 en Eldoret; «among the first in a long line»),
+  «Athletics at the 1968 Summer Olympics – Men's 1500 metres» (Jipcho, las dos vueltas, los 30 metros, Ryun y su última
+  vuelta, los 20 metros, 3:34,91 récord olímpico, 20-10-1968, primera medalla de Kenia en la distancia), «Mexico City»
+  (2.240 m), «Iten» (2.400 m) y «Altitude training» (glóbulos rojos; lo del llano va como creencia de los entrenadores).
+  La enfermedad y el consejo del médico: «The First Kipchoge», Tracksmith Journal (<https://www.tracksmith.com/journal/article/the-first-kipchoge>), y Mozzart Sport (vesícula); ESPN dice
+  vejiga, y el capítulo dice solo «una infección». El autobús en el atasco y el trozo corriendo: ficha de Kip Keino en la
+  Laureus World Sports Academy (<https://www.laureus.com/world-sports-academy/members/kip-keino>, una milla) y Tracksmith (unos dos kilómetros); el capítulo dice «más de un kilómetro». La
+  rutina de Iten (5:30, salida a las 6:00, menos de una hora, suave, desayuno después): Running Magazine (<https://runningmagazine.ca/?p=5142>) y el reportaje sobre Iten publicado por CBC en 2025
+  (<https://amp.cbc.ca/sports/olympics/summer/athletics/high-altitude-kenyan-town-iten-draws-olympic-champions-and-amateurs-1.7473288>);
+  temperaturas de la comarca (10-12 °C de madrugada, 22-26 °C de día): World Athletics,
+  <https://worldathletics.org/be-active/performance/kenyan-distance-running-reasons-success> (2022). Estas páginas se han
+  consultado a través del buscador, por su resumen, no leídas enteras. De por qué ganan solo se dice altura, costumbre y trabajo.

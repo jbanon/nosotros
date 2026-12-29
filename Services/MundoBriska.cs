@@ -921,6 +921,8 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Historia(Sudafrica, "colas", "El día que un país hizo cola", "Qué era el apartheid, los veintisiete años de Nelson Mandela y los días de abril de 1994 en que todos votaron por primera vez."),
         Cuento(Kenia, "tapkos", "El pájaro tapkos", "Un pájaro le dice a una niña que deje el campo y lo siga. Ella lo sigue, leguas y leguas, hasta una llanura donde ya no hay pájaro. Un cuento nandi."),
         Cuento(Kenia, "voces", "Lo que dicen los animales", "La gallina de Guinea avisa de la siembra, el gato montés dice que es grande y la rata cambia de idea en la trampa. Lo que los nandi oyen en cada voz."),
+        Historia(Kenia, "maathai", "La mujer que plantó siete árboles", "Wangari Maathai vio que faltaban la leña, el agua y la tierra buena, y empezó por lo más pequeño. De siete árboles a cincuenta y un millones, y un Nobel de la Paz."),
+        Historia(Kenia, "keino", "El corredor que llegó corriendo a su carrera", "México, 1968: Kip Keino está enfermo, su autobús se queda en un atasco y delante tiene al del récord del mundo. Y por qué en Iten se corre al amanecer."),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen
