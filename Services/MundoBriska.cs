@@ -512,6 +512,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(Mexico.Llegada, "mexico/llegada.md", "diario", "De cómo llegamos a México y Briska le dio a todo menos a la piñata", "Diario de Bripulgosa · México, día 1", "viaje", "Leído", "/Mundo/Mexico", "mexico"),
         new(Marruecos.Despedida, "marruecos/sello.md", "diario", "De cómo nos sellaron con una estrella", "Diario de Bripulgosa · Marruecos, último día", "المغرب", "Sellado", "/Mundo", "marruecos"),
         new(Senegal.Despedida, "senegal/sello.md", "diario", "De cómo nos sellaron con cuatro semillas", "Diario de Bripulgosa · Senegal, último día", "Senegaal", "Sellado", "/Mundo", "senegal"),
+        new(Mexico.Despedida, "mexico/sello.md", "diario", "De cómo nos sellaron con los ojos tapados", "Diario de Bripulgosa · México, último día", "México", "Sellado", "/Mundo", "mexico"),
         new(Eeuu.Despedida, "eeuu/sello.md", "diario", "De cómo nos sellaron con una llave inglesa", "Diario de Bripulgosa · Estados Unidos, último día", "USA", "Sellado", "/Mundo", "eeuu"),
         new(Italia.Despedida, "italia/sello.md", "diario", "De cómo nos sellaron con tomate", "Diario de Bripulgosa · Italia, último día", "Italia", "Sellado", "/Mundo", "italia"),
         new(Francia.Despedida, "francia/sello.md", "diario", "De cómo nos sellaron con una trufa", "Diario de Bripulgosa · Francia, último día", "France", "Sellado", "/Mundo", "francia"),
