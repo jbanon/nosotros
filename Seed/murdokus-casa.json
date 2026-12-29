@@ -5171,6 +5171,138 @@
         1
       ],
       "explicacion": "La mata de hierba no estaba en la rama más alta ni a la sombra de la acacia: estaba en el cauce seco. Supón que el drongo estaba en el cauce seco. Entonces no tenía el escorpión; y como no estaba en la rama más alta, tendría el palo. Pero en el cauce seco estaba la hierba. No sale. Así que el drongo no estaba en el cauce seco: tenía el escorpión. No tenía, pues, el palo, y por eso estaba en la rama más alta. Briska no estaba en el cauce seco, luego estaba a la sombra de la acacia, y el springbok en el cauce, con su mata de hierba. El palo era de Briska. El drongo sabe imitar el ladrido de alarma de los suricatas, y lo usa: espera a que alguno tenga algo bueno entre las manos, ladra desde arriba, y cuando todos corren a esconderse, baja y se lo lleva. Eso lo hacen los drongos de verdad. El maestro lo sabía desde el principio. Ha dicho que la próxima vez mirará también la rama. Briska ha preguntado si a ella le sale ese ladrido. Lo ha probado. Los veinte ni han levantado la cabeza."
+    },
+    {
+      "id": "charca-revuelta",
+      "titulo": "La charca revuelta",
+      "dificultad": "fácil",
+      "coleccion": "kenia",
+      "protagonistas": [
+        "Briska",
+        "el maestro Nyumbu"
+      ],
+      "caso": "La manada bebe a media mañana en una charca pequeña, de agua clara, que hay junto a una acacia. Hoy, cuando ha llegado la fila, el agua era chocolate: alguien se había metido dentro y lo había revuelto todo. Ha habido que esperar a que el barro bajara. El maestro Nyumbu venía al trote, mirando hacia delante. Dice, sin pararse, que cuando él ha llegado el agua ya estaba así, y que por allí solo había tres. Los tres son Briska, una cebra y un facóquero, que es un cerdo salvaje con colmillos y con el rabo tieso. Cada uno estaba en un sitio y cada uno llevaba una cosa encima. Quien llevaba barro hasta las orejas es quien revolvió la charca.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "La cebra",
+            "El facóquero"
+          ],
+          "cortos": [
+            "Briska",
+            "Cebra",
+            "Facóquero"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En la orilla",
+            "Debajo de la acacia",
+            "Dentro de la charca"
+          ],
+          "cortos": [
+            "Orilla",
+            "Acacia",
+            "Charca"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba?",
+          "items": [
+            "Barro hasta las orejas",
+            "Polvo en el lomo",
+            "Una mata de hierba"
+          ],
+          "cortos": [
+            "Barro",
+            "Polvo",
+            "Hierba"
+          ]
+        }
+      ],
+      "pistas": [
+        "Quien estaba en la orilla no llevaba una mata de hierba.",
+        "El facóquero no estaba en la orilla. En la orilla no cabe tumbado.",
+        "Briska no llevaba barro hasta las orejas. Hasta las orejas, no.",
+        "De la cebra, una cosa o la otra, pero no las dos: o estaba dentro de la charca, o llevaba una mata de hierba.",
+        "El facóquero no llevaba una mata de hierba."
+      ],
+      "remate": "Agua de chocolate y una fila esperando. ¿Quién llevaba barro hasta las orejas?",
+      "solucion": [
+        2,
+        2,
+        0
+      ],
+      "explicacion": "El facóquero no llevaba la mata de hierba, así que la llevaba Briska o la cebra. Supón que la cebra estaba dentro de la charca. Entonces, como de ella vale una cosa o la otra, no llevaba la hierba, y la llevaría Briska. Pero quien estaba en la orilla no llevaba hierba, de modo que Briska estaría debajo de la acacia y al facóquero le tocaría la orilla, donde no estaba. No sale. Así que la cebra no estaba en la charca y llevaba la mata de hierba; y como en la orilla no había hierba, estaba debajo de la acacia. El facóquero no estaba en la orilla: estaba dentro de la charca. A Briska le queda la orilla. Briska no llevaba barro hasta las orejas ni hierba: llevaba polvo en el lomo. El barro era del facóquero. Los facóqueros se revuelcan en el barro cuando aprieta el calor: es su manera de refrescarse. No lo hizo por fastidiar. La cebra comía a la sombra. Y Briska se había revolcado en la tierra seca de la orilla, que también le gusta, y por una vez no se metió en el agua: dice que estaba esperando a la fila. El maestro ha bebido cuando el agua se ha aclarado. No ha tenido prisa."
+    },
+    {
+      "id": "fila-cortada",
+      "titulo": "La fila cortada",
+      "dificultad": "difícil",
+      "coleccion": "kenia",
+      "protagonistas": [
+        "Briska",
+        "el maestro Nyumbu"
+      ],
+      "caso": "La manada iba en fila, al trote, hacia la hierba nueva. A media tarde el maestro Nyumbu ha notado que detrás se oían menos pezuñas. Ha mirado, sin pararse: de la mitad para atrás no había nadie. Alguien se había cruzado por medio, la fila se había partido en dos, y los de atrás se habían ido siguiendo a quien no era. Los hemos encontrado dando vueltas a un termitero, en orden, muy serios. El maestro dice que él iba en su sitio, mirando hacia delante, y que con la manada iban tres que no son ñus: Briska, una cebra y un avestruz. Cada uno iba en una parte de la fila y cada uno iba con una cosa. Quien iba detrás de una mariposa es quien cortó la fila.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "La cebra",
+            "El avestruz"
+          ],
+          "cortos": [
+            "Briska",
+            "Cebra",
+            "Avestruz"
+          ]
+        },
+        {
+          "nombre": "¿Dónde iba?",
+          "items": [
+            "En la cabeza de la fila",
+            "En medio de la fila",
+            "Al final de la fila"
+          ],
+          "cortos": [
+            "Cabeza",
+            "Medio",
+            "Final"
+          ]
+        },
+        {
+          "nombre": "¿Con qué iba?",
+          "items": [
+            "Detrás de una mariposa",
+            "Con una mata de hierba",
+            "Con un picabueyes encima"
+          ],
+          "cortos": [
+            "Mariposa",
+            "Hierba",
+            "Picabueyes"
+          ]
+        }
+      ],
+      "pistas": [
+        "De Briska, una cosa o la otra, pero no las dos: o iba en medio de la fila, o iba con una mata de hierba.",
+        "De la cebra, una cosa o la otra, pero no las dos: o iba en medio de la fila, o iba con un picabueyes encima.",
+        "El avestruz no iba al final de la fila.",
+        "El avestruz no iba detrás de una mariposa. Él mira desde muy arriba.",
+        "La cebra no iba detrás de una mariposa."
+      ],
+      "remate": "Media manada alrededor de un termitero. ¿Quién iba detrás de una mariposa?",
+      "solucion": [
+        0,
+        1,
+        0
+      ],
+      "explicacion": "Ni el avestruz ni la cebra iban detrás de una mariposa: iba Briska. Entonces Briska no iba con la mata de hierba y, como de ella vale una cosa o la otra, iba en medio de la fila. La cebra, por tanto, no iba en medio: iba con el picabueyes encima. Al avestruz le queda la mata de hierba. El avestruz no iba al final ni en medio, que era el sitio de Briska: iba en la cabeza. Y la cebra, al final. Briska iba bien. Iba en medio, al trote, a su paso. Yo llevaba la cuenta desde la oreja y era una cuenta buena. Entonces pasó la mariposa, de lado a lado, y ella se fue detrás, cruzando la fila. Los ñus de atrás siguen al que tienen delante, y lo que tenían delante era Briska. La mariposa dio tres vueltas al termitero. El picabueyes es un pájaro que va subido en las cebras y les quita las garrapatas: ese no se movió de su sitio. El maestro no ha reñido a nadie. Ha dado una vuelta alrededor del termitero, al trote, y media manada se ha ido detrás de él, a su sitio. Briska también. La mariposa, no."
     }
   ]
 }

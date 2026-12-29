@@ -131,3 +131,6 @@ Fuentes de los datos (consultadas el 2026-12-29):
   temperaturas de la comarca (10-12 °C de madrugada, 22-26 °C de día): World Athletics,
   <https://worldathletics.org/be-active/performance/kenyan-distance-running-reasons-success> (2022). Estas páginas se han
   consultado a través del buscador, por su resumen, no leídas enteras. De por qué ganan solo se dice altura, costumbre y trabajo.
+- Casos (`Seed/murdokus-casa.json`, colección `kenia`): «La charca revuelta» y «La fila cortada», propios. Que el facóquero
+  se revuelca en el barro para aguantar el calor sale de «Common warthog», y que el picabueyes va sobre las cebras y les
+  quita las garrapatas, de «Oxpecker» (Wikipedia en inglés, consultada el 2026-12-29).

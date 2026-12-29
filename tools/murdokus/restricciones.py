@@ -649,4 +649,18 @@ CASOS = {
         lambda ab, ac, bc: ab[0] != 0,
         lambda ab, ac, bc: (ab[1] == 2) != (ac[1] == 0),
     ],
+    "charca-revuelta": [
+        lambda ab, ac, bc: bc[0] != 2,
+        lambda ab, ac, bc: ab[2] != 0,
+        lambda ab, ac, bc: ac[0] != 0,
+        lambda ab, ac, bc: (ab[1] == 2) != (ac[1] == 2),
+        lambda ab, ac, bc: ac[2] != 2,
+    ],
+    "fila-cortada": [
+        lambda ab, ac, bc: (ab[0] == 1) != (ac[0] == 1),
+        lambda ab, ac, bc: (ab[1] == 1) != (ac[1] == 2),
+        lambda ab, ac, bc: ab[2] != 2,
+        lambda ab, ac, bc: ac[2] != 0,
+        lambda ab, ac, bc: ac[1] != 0,
+    ],
 }
