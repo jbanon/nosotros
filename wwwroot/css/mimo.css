@@ -23,5 +23,5 @@
 @keyframes mm-tiembla { 25% { transform: translate(3px, 2px); } 50% { transform: translate(-3px, -1px); } 75% { transform: translate(2px, -2px); } }
 @media (prefers-reduced-motion: reduce) { .mm-cara, .mm-tiembla, .mm-globo.sale, .mm-guia.sale { animation: none !important; } }
 
-/* carteles de los juegos: si el final no cabe (móvil pequeño, premio, álbum), «otra vez» se queda a la vista y lo demás se desplaza */
-[class*="-cartel"] > [class*="-boton"][data-va="otra"] { position: sticky; bottom: 0; z-index: 2; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }
+/* carteles de los juegos: si el final no cabe (móvil pequeño, premio, álbum), «otra vez» o «siguiente» se quedan a la vista y lo demás se desplaza */
+[class*="-cartel"] > [class*="-boton"][data-va="otra"], [class*="-cartel"] > [class*="-boton"][data-va="sigue"] { position: sticky; bottom: 0; z-index: 2; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }

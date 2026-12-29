@@ -251,6 +251,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 - 2026-12-28 · Cacas al cubo: palanca en los dos apeaderos de abajo, que abre por un cable la tolva de abajo de su lado (2 puntos); la de la planta sigue. Pruebas, simulador y reglas al día (Opus).
 - 2026-12-28 · Briskabola 2-3, 2-5 y 2-7: giros altos más suaves. Puzzle de la torre de Noel, oculto hasta el 6 de enero.
 - 2026-12-28 · La música del patio: las seis piezas igualadas a −19 LUFS desde los originales, con ganancia fija por pieza y sin comprimir (a −16 el guqin no cabía y loudnorm lo aplastaba) (Fable).
+| 2026-12-29 | Llama como prueba de Perú revisada a toques: en móvil pequeño «Siguiente nivel» se quedaba fuera del cartel con la Briska (regla común de `mimo.css`) | — |
 - 2026-12-28 · Briska por el mundo: sello de China. Con las cinco pruebas superadas se estampa el sello en el pasaporte, llega la Briska Emperatriz y se abre la despedida del diario de Bripulgosa (Fable).
 - 2026-12-28 · Briska por el mundo: «La música del patio» de China, seis piezas tradicionales libres (gaohu, erhu y guqin, unos 29 min) con reproductor propio, nota de cada pieza y créditos (Fable).
 - 2026-12-28 · Briska por el mundo: prueba de la memoria de China, la historia en ocho capítulos de unos 5 min con fotos y obras (huesos oraculares, Primer Emperador, Ruta de la Seda, inventos, Gran Muralla, los Tang, Zheng He y la Ciudad Prohibida); leerlos da la Briska Rey Mono (Fable).
