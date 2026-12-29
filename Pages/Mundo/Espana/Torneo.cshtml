@@ -84,13 +84,13 @@
     else
     {
         <ol class="tn-tabla">
-            @foreach (var (nombre, color, n, yo) in Model.Tabla)
+            @foreach (var (puesto, nombre, color, n, yo) in Model.Tabla)
             {
-                <li class="@(yo ? "yo" : "")"><b style="--c:@color">@nombre</b><span class="pc-barra"><i style="width:@(100 * n / Math.Max(1, total))%"></i></span><em>@n</em></li>
+                <li class="@(yo ? "yo" : "")"><small aria-label="Puesto @puesto">@puesto</small><b style="--c:@color">@nombre</b><span class="pc-barra"><i style="width:@(100 * n / Math.Max(1, total))%"></i></span><em>@n</em></li>
             }
-            <li class="todos"><b>Entre todos</b><span class="pc-barra"><i style="width:@(100 * Model.EntreTodos / Math.Max(1, total))%"></i></span><em>@Model.EntreTodos</em></li>
+            <li class="todos"><small></small><b>Entre todos</b><span class="pc-barra"><i style="width:@(100 * Model.EntreTodos / Math.Max(1, total))%"></i></span><em>@Model.EntreTodos</em></li>
         </ol>
-        <p class="cq-nota">«Entre todos» cuenta las casillas que ha sellado al menos uno de la casa. Aquí no gana nadie a nadie: es para saber cuánto mundo lleváis entre todos.</p>
+        <p class="cq-nota">«Entre todos» cuenta las casillas que ha sellado al menos uno de la casa. Quien lleva las mismas casillas comparte puesto. Aquí no gana nadie a nadie: es para saber cuánto mundo lleváis entre todos.</p>
     }
 
     @if (Model.EnDesarrollo) { @Html.AntiForgeryToken() }

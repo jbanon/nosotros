@@ -1581,9 +1581,10 @@ html:has(.mu-espana) body {
 .mu-parada-arte .mu-casa { position: absolute; left: 50%; top: 3px; width: 46px; height: 36px; translate: -50% 0; }
 /* El torneo de la vuelta a casa: la tarjeta usa la lista de las lecturas; aquí, solo la tabla de la casa */
 .tn-tabla { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
-.tn-tabla li { display: grid; grid-template-columns: minmax(0, 6.5em) 1fr 2em; align-items: center; gap: 10px; padding: 10px 14px; background: var(--mu-tarjeta); border: 1px solid var(--mu-linea); border-radius: 14px; }
+.tn-tabla li { display: grid; grid-template-columns: 1.1em minmax(0, 6.5em) 1fr 2em; align-items: center; gap: 10px; padding: 10px 14px; background: var(--mu-tarjeta); border: 1px solid var(--mu-linea); border-radius: 14px; }
 .tn-tabla li.yo { border-color: var(--mu-oro); }
 .tn-tabla li.todos { background: transparent; border-style: dashed; }
+.tn-tabla small { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.15rem; font-weight: 600; color: var(--mu-tinta-2, inherit); opacity: .75; text-align: center; }
 .tn-tabla b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; }
 .tn-tabla em { font-style: normal; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.4rem; font-weight: 600; text-align: right; }
 .tn-tabla .pc-barra { margin: 0; }

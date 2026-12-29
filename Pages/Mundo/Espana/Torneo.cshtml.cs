@@ -17,9 +17,10 @@ public class TorneoModel(TorneoEspana torneo, Briskas briskas, AppDb db, IWebHos
     public int Llevo => Casillas.Count(c => c.Dia != null);
     public bool Superada => Llevo >= TorneoEspana.CasillasPrueba;
     public List<(int Casillas, Briskas.Briska B, string? Img, bool Mia)> Premios { get; private set; } = [];
-    /// <summary>La tabla de la casa: quien lleva alguna casilla, de más a menos (a igualdad, quien llegó antes).</summary>
-    public List<(string Nombre, string Color, int Casillas, bool Yo)> Tabla { get; private set; } = [];
-    /// <summary>Casillas que ha sellado al menos uno de la casa.</summary>
+    /// <summary>La tabla de la casa: solo la familia (los invitados tienen su tarjeta, pero no salen aquí), de más a menos casillas.
+    /// Quien empata comparte puesto: no se desempata por nada (Arq).</summary>
+    public List<(int Puesto, string Nombre, string Color, int Casillas, bool Yo)> Tabla { get; private set; } = [];
+    /// <summary>Casillas que ha sellado al menos uno de la familia.</summary>
     public int EntreTodos { get; private set; }
 
     public async Task OnGetAsync()
@@ -31,10 +32,12 @@ public class TorneoModel(TorneoEspana torneo, Briskas briskas, AppDb db, IWebHos
         Casillas = TorneoEspana.Casillas.Select(c => new Fila(c, mia.C.GetValueOrDefault(c.Juego.Id))).ToList();
         var mias = await briskas.Desbloqueadas(yo);
         Premios = TorneoEspana.Premios.Select(p => (p.Casillas, Pais.Briska(p.Briska), briskas.Imagen(Pais.Briska(p.Briska)), mias.Contains(p.Briska))).ToList();
-        Tabla = usuarios.Where(u => tarjetas.ContainsKey(u.Id))
-            .Select(u => (u, t: tarjetas[u.Id])).OrderByDescending(x => x.t.C.Count).ThenBy(x => x.t.C.Values.Max())
-            .Select(x => (x.u.Nombre, Marcas.ColorDe(x.u.Rol), x.t.C.Count, x.u.Id == yo)).ToList();
-        EntreTodos = tarjetas.Values.SelectMany(t => t.C.Keys).Distinct().Count(k => TorneoEspana.Casillas.Any(c => c.Juego.Id == k));
+        // En desarrollo entran también los usuarios de prueba (que son invitados), para poder ver la tabla sin sembrar a nadie de la familia.
+        var casa = usuarios.Where(u => (u.Rol != Models.Rol.Invitado || (env.IsDevelopment() && u.Nombre.StartsWith("I-Prueba"))) && tarjetas.ContainsKey(u.Id))
+            .Select(u => (u, n: tarjetas[u.Id].C.Keys.Count(k => TorneoEspana.Casillas.Any(c => c.Juego.Id == k)))).Where(x => x.n > 0).ToList();
+        Tabla = casa.OrderByDescending(x => x.n).ThenBy(x => x.u.Nombre, StringComparer.Create(new System.Globalization.CultureInfo("es-ES"), true))
+            .Select(x => (1 + casa.Count(o => o.n > x.n), x.u.Nombre, Marcas.ColorDe(x.u.Rol), x.n, x.u.Id == yo)).ToList();
+        EntreTodos = casa.SelectMany(x => tarjetas[x.u.Id].C.Keys).Distinct().Count(k => TorneoEspana.Casillas.Any(c => c.Juego.Id == k));
     }
 
     /// <summary>Solo en desarrollo (tools/mundo/torneo-prueba.sh): sella las «n» primeras casillas que falten, por el mismo camino que una
