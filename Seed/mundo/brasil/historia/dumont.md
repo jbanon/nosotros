@@ -80,7 +80,7 @@ El último avión de Alberto fue el que más le gustaba. Era tan pequeño y tan 
 
 Y aquí hizo lo contrario que los hermanos de la playa. No lo guardó, ni lo escondió. Publicó los planos en una revista, **gratis**, para que se lo hiciera en casa quien quisiera. Decía que el cielo era de todos.
 
-Medía poco más de metro y medio, pesaba cincuenta kilos y no se quitaba el sombrero ni para volar. En Brasil lo llaman el padre de la aviación, y su cara ha salido en los billetes.
+Alberto medía poco más de metro y medio, pesaba cincuenta kilos y no se quitaba el sombrero ni para volar. En Brasil lo llaman el padre de la aviación, y su cara ha salido en los billetes.
 
 ## Lo que pregunta el maestro
 

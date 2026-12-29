@@ -52,7 +52,7 @@ La miré. Ella miraba la corriente de la calle.
 
 —Ah. Entonces vale.
 
-Con ellos iba un fraile, Gaspar de Carvajal, que lo apuntó todo. Los frailes de entonces eran un poco como yo. Y apuntó dos cosas que luego dieron mucho que hablar.
+Con ellos iba Gaspar de Carvajal, que era el que escribía, y lo apuntó todo. Un poco como yo. Y apuntó dos cosas que luego dieron mucho que hablar.
 
 La primera: que un día pelearon contra unos guerreros entre los que había mujeres, altas y muy valientes. A los españoles les recordó a las **amazonas**, unas guerreras de los cuentos antiguos de Grecia. Nadie más las vio nunca. Pero el nombre se le quedó al río.
 
