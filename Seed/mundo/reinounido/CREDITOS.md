@@ -8,7 +8,7 @@ Origen, autor y licencia de cada fichero que no es nuestro. Solo dominio públic
 |---|---|---|---|---|
 | `viaducto.webp` | Tren de vapor en el viaducto de Glenfinnan | <https://commons.wikimedia.org/wiki/File:Glenfinnan_Viaduct.jpg> | Nicolas17 | CC BY-SA 2.5 |
 | `ness.webp` | Castillo de Urquhart y lago Ness | <https://commons.wikimedia.org/wiki/File:Urquhart_Castle_and_Loch_Ness.jpg> | Nilfanion | CC BY-SA 3.0 |
-| `vaca.webp` | Vacas de las Tierras Altas | <https://commons.wikimedia.org/wiki/File:Highland_Cattle_4.jpg> | Aconcagua | CC BY-SA 3.0 |
+| `vaca.webp` | Vacas de las Tierras Altas, fotografiadas en Austria (2008) | <https://commons.wikimedia.org/wiki/File:Highland_Cattle_4.jpg> | Aconcagua | CC BY-SA 3.0 |
 | `calzada.webp` | Columnas de basalto de la Calzada del Gigante | <https://commons.wikimedia.org/wiki/File:Giant's_Causeway_2006_08.jpg> | Man vyi | Public domain |
 | `muro.webp` | Muro de Adriano al oeste de Housesteads | <https://commons.wikimedia.org/wiki/File:Hadrian's_Wall_west_of_Housesteads_3.jpg> | Steven Fruitsmaak | Public domain |
 | `lagos.webp` | Keswick y Derwentwater desde Walla Crag | <https://commons.wikimedia.org/wiki/File:Keswick_Panorama_-_Oct_2009.jpg> | David Iliff (Diliff) | CC BY-SA 3.0 |

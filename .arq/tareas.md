@@ -84,6 +84,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-29 · Pies de foto de «Briska por el mundo» (374) contra su ficha de Commons: licencias correctas; corregidos nueve (la foto de «Atenas 1896» es la de los Juegos de 1906; la vaca de las Tierras Altas está hecha en Austria; lugar, mes o año que la ficha no decía en los demás).
 - 2026-12-29 · Café de Etiopía: la tercera taza ya no se nombra dentro del juego («tercera»); los tres nombres quedan una vez en las reglas, sin traducir.
 - 2026-12-29 · Calcetín perdido, capítulo 2 «Debajo del sofá» (se abre el 9-1-2027): cuatro escenas a tamaño de pulga, mando gigante, museo y un panel nuevo de escuchar y repetir; dibujos por capítulo en `_CalcetinCapN.cshtml` (Opus).
 - 2026-12-29 · Auditoría de sorpresas de «Briska por el mundo»: cada país declara sus juegos en `MundoBriska.Pais.Juegos` (obligatorio) y de ahí sale lo que se tapa; tampoco cuentan en «Nuestro 2026» ni en Récords los murdokus y Briskas de paradas cerradas. Repaso al arrancar en desarrollo (`Services/Sorpresas.cs`, `dotnet run -- --sorpresas`) y recorrido de la app como alguien de la familia (`tools/mundo/sorpresas.js`) (Opus).

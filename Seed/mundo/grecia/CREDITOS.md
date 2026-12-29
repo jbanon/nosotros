@@ -36,7 +36,7 @@ sin más cambios; en la app se trocean como puzzle. La atribución se enseña al
 |---|---|---|---|---|
 | `salida.webp` | Línea de salida del estadio de Olimpia | <https://commons.wikimedia.org/wiki/File:Grece_Olympie_Stade_Ligne_Depart_-_panoramio.jpg> | René Boulay | CC BY-SA 3.0 |
 | `arco.webp` | Entrada abovedada del estadio de Olimpia | <https://commons.wikimedia.org/wiki/File:Olympia_-_Stadium_-_5.jpg> | Annatsach | CC BY-SA 4.0 |
-| `atenas1896.webp` | Inauguración de los Juegos Olímpicos de Atenas, 1896 | <https://commons.wikimedia.org/wiki/File:1896_Olympic_opening_ceremony.jpg> | Autor desconocido | Dominio público |
+| `atenas1896.webp` | Inauguración de los Juegos de 1906 en el estadio de Atenas (el archivo se llamaba «1896 Olympic opening ceremony» y Commons lo renombró) | <https://commons.wikimedia.org/wiki/File:1906_Intercalated_Olympic_Games_Opening_Ceremony.jpg> | Autor desconocido | Dominio público |
 | `fragmento.webp` | Fragmento principal del mecanismo de Anticitera (Museo Arqueológico Nacional, Atenas) | <https://commons.wikimedia.org/wiki/File:NAMA_Machine_d%27Anticyth%C3%A8re_1.jpg> | Marsyas | CC BY 2.5 |
 | `modelo.webp` | Reconstrucción del mecanismo de Anticitera (2007) | <https://commons.wikimedia.org/wiki/File:Antikythera_model_front_panel_Mogi_Vicentini_2007.JPG> | Mogi Vicentini | CC BY 2.5 |
 

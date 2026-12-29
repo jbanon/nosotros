@@ -37,7 +37,7 @@ sin más cambios; en la app se trocean como puzzle. La atribución se enseña al
 |---|---|---|---|---|
 | `camino.webp` | Tramo del camino inca entre Valle Colorado y Santa Ana, Argentina (2017) | <https://commons.wikimedia.org/wiki/File:Camino_inca.jpg> | Victoriacruz | CC BY-SA 4.0 |
 | `chasqui.webp` | Chasqui con pututu y quipu, dibujo a partir de Guamán Poma de Ayala | <https://commons.wikimedia.org/wiki/File:Chaski.jpg> | Peruvian19, a partir de Felipe Guamán Poma de Ayala (hacia 1615) | Dominio público |
-| `puente.webp` | Puente colgante sobre el Apurímac, grabado | <https://commons.wikimedia.org/wiki/File:Inca_bridge.jpg> | Ephraim George Squier (1877) | Dominio público |
+| `puente.webp` | Puente colgante sobre el Apurímac, grabado | <https://commons.wikimedia.org/wiki/File:Inca_bridge.jpg> | Ephraim George Squier | Dominio público |
 | `quipu.webp` | Quipu inca, Museo Larco, Lima (2014) | <https://commons.wikimedia.org/wiki/File:52_Quipu_Inca_Larco_Museum_Lima_Peru_1840.jpg> | bobistraveling | CC BY 2.0 |
 
 Descargadas de Wikimedia Commons el 2026-12-29 y reducidas a 900 px de ancho como máximo, en WebP, sin más cambios.

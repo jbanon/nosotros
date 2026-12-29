@@ -58,7 +58,7 @@ Morris Frank dijo: «Buddy, adelante».
 
 Cruzaron. Ella paró cuando había que parar y tiró cuando había que tirar. Él contó después que no supo cómo lo habían hecho: que solo se agarró al arnés y la siguió. Al llegar al otro bordillo se agachó y la abrazó. Los periodistas seguían en la otra acera.
 
-![Morris Frank y Buddy cruzando una calle de Nueva York en 1928, delante de los periodistas. | Autor desconocido, 1928, dominio público](/img/mundo/reinounido/historia/frank.webp)
+![Morris Frank y Buddy cruzando una calle de Nueva York en 1928, con un grupo de hombres alrededor. | Autor desconocido, 1928, dominio público](/img/mundo/reinounido/historia/frank.webp)
 
 Dicen que ese día le mandó a la señora Eustis un telegrama con una sola palabra: «Éxito».
 

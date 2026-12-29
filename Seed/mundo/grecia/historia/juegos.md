@@ -90,7 +90,7 @@ La encontraron en 1766 y la desenterraron cien años después. Y a un francés q
 
 Se volvieron a hacer en **1896**, en Atenas, en un estadio de mármol. Vinieron unos doscientos cuarenta atletas de catorce países.
 
-![La inauguración de los primeros Juegos Olímpicos modernos, en Atenas, en 1896. | Autor desconocido, 1896, dominio público](/img/mundo/grecia/historia/atenas1896.webp)
+![El mismo estadio de Atenas, lleno, en la inauguración de los Juegos de 1906, diez años después. | Autor desconocido, dominio público](/img/mundo/grecia/historia/atenas1896.webp)
 
 La carrera más esperada era nueva: cuarenta kilómetros, desde un pueblo llamado Maratón hasta el estadio. La ganó un griego, **Spiridon Louis**, que se ganaba la vida llevando agua con un carro. Cuentan que a mitad de carrera paró en una taberna, se tomó un vaso y dijo que no había prisa, que los alcanzaría a todos.
 

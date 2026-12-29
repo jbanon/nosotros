@@ -62,7 +62,7 @@ Hicieron puentes **colgantes, de hierba**.
 
 En la puna crece una hierba dura y larga. Se retuerce un puñado y sale una cuerdecita del grosor de un dedo. Se trenzan muchas cuerdecitas y sale una soga. Se trenzan muchas sogas y sale un cable tan gordo como el cuerpo de una persona. Con cuatro cables de esos para el suelo y dos para las barandillas, bien atados a unos pilares de piedra a cada lado, se cruza un río.
 
-![Un puente colgante inca sobre el río Apurímac, dibujado por un viajero. | E. G. Squier, 1877, dominio público](/img/mundo/peru/historia/puente.webp)
+![Un puente colgante inca sobre el río Apurímac, dibujado por un viajero. | E. G. Squier, siglo XIX, dominio público](/img/mundo/peru/historia/puente.webp)
 
 Los viajeros que los vieron no se lo creían. Se movían con el viento. Pero aguantaban a una fila de llamas cargadas.
 
