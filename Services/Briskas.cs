@@ -278,7 +278,18 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("emperadora", "Briska Emperadora", "Disfraz de pingüino emperador: frac negro, pechera blanca y una mancha amarilla en el cuello. Anda sin doblar las rodillas. Ya le han dejado sitio en el corro.", Como: "Se gana con el sello de la Antártida en el pasaporte"),
     ];
 
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal, ["eeuu"] = Eeuu, ["mexico"] = Mexico, ["peru"] = Peru, ["brasil"] = Brasil, ["antartida"] = Antartida };
+    /// <summary>Las de «Briska por el mundo · Australia»: cada una se gana con una prueba de la maestra Ru.</summary>
+    public static readonly Briska[] Australia =
+    [
+        new("globera", "Briska de los Globos", "Un globo de agua en cada pata y otro en la boca, por si acaso. Dice que ella no empezó la guerra. Mojó primero, pero fue sin querer.", Como: "Se gana con la prueba de la puntería de Australia"),
+        new("koala", "Briska Koala", "Disfraz de koala: orejas redondas, nariz grande y abrazada a un tronco. Los koalas duermen veinte horas al día. Ella dice que eso lo hace sin disfraz.", Como: "Se gana montando los puzzles de la prueba de la paciencia de Australia"),
+        new("cucaburra", "Briska Cucaburra", "Disfraz de cucaburra, el pájaro que se ríe a carcajadas al amanecer. Ha ensayado la risa toda la noche. Los vecinos no se han reído.", Como: "Se gana resolviendo los casos de la prueba del olfato de Australia"),
+        new("corchos", "Briska del Sombrero", "Sombrero de ala ancha con corchos colgando, que se mueven y espantan las moscas. Ella persigue los corchos. Las moscas, tan tranquilas.", Como: "Se gana escuchando los cuentos de la maestra Ru"),
+        new("ornitorrinca", "Briska Ornitorrinca", "Pico de pato, cola de castor y pies de nadar. Cuando vieron el primer ornitorrinco, los sabios creyeron que era una broma. A ella le pasa a menudo.", Como: "Se gana leyendo la historia de Australia"),
+        new("cangura", "Briska Cangura", "Disfraz de cangura, con su bolsa delante. En la bolsa no lleva una cría: lleva croquetas, una pulga y sitio para más croquetas. Antes de saltar, mira.", Como: "Se gana con el sello de Australia en el pasaporte"),
+    ];
+
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal, ["eeuu"] = Eeuu, ["mexico"] = Mexico, ["peru"] = Peru, ["brasil"] = Brasil, ["antartida"] = Antartida, ["australia"] = Australia };
     /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
     public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";

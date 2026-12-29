@@ -1,0 +1,36 @@
+@page
+@model Love.Pages.Mundo.Australia.TourModel
+@{
+    ViewData["Title"] = "Un paseo por Australia";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosAustralia" />
+<div class="mu mu-china mu-australia tr">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Australia" aria-label="Volver a Australia">‹</a>
+        <span class="mu-sello" lang="en-AU" title="wander · paseo">wander</span>
+        <div>
+            <p class="cq-ante">Australia · Mira y salta</p>
+            <h1>Un paseo por Australia</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-ru" aria-hidden="true"><use href="#mu-ru" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">La maestra Ru <span>a mediodía, sombra · al atardecer, saltos</span></p>
+            <p>«Antes de las pruebas, el sitio. Son @Model.Laminas.Count paradas. Es grande.»</p>
+            <p class="mu-acota">Unos cinco minutos. Briska ha preguntado si se puede ir saltando. La cría ha dicho que sí. La maestra ha dicho que con este sol, andando y por la sombra.</p>
+        </div>
+    </section>
+
+    <partial name="_TourLaminas" model="Model" />
+
+    <footer class="tr-fin">
+        <p>«Ya está. A la sombra.»</p>
+        <a class="mu-boton" href="/Mundo/Australia">Volver a Australia</a>
+    </footer>
+</div>

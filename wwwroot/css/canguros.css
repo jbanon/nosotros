@@ -52,3 +52,7 @@
 .cg-armas button.puesta { background: #d2601a; border-color: #ffd23f; box-shadow: 0 0 0 2px #ffd23f; }
 .cg-armas button:disabled { opacity: .35; }
 .cg-cartel { z-index: 5; }
+
+/* La Briska que da la prueba de Australia, en el cartel de batalla ganada */
+.cg-premio { margin: 8px 0; font-size: .92rem; line-height: 1.3; }
+.cg-premio img { width: 72px; height: auto; display: block; margin: 0 auto 4px; }

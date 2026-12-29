@@ -11,7 +11,8 @@
 }
 <div class="cg" id="cg" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
     <header class="cg-cab">
-        <a class="cg-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        @{ var deMundo = Request.Query["de"] == "mundo"; }
+        <a class="cg-volver" href="@(deMundo ? "/Mundo/Australia" : "/Juegos")" aria-label="@(deMundo ? "Volver a Australia" : "Volver a Juegos")">‹</a>
         <div><p class="cg-ante">Briska por el mundo</p><h1>La batalla de los canguros</h1></div>
     </header>
     <p class="cg-entrada">En el desierto rojo, unos canguros han declarado la guerra de globos de agua. Briska no la empezó. Bueno. Briska mojó primero, pero fue sin querer.</p>

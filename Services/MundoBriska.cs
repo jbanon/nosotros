@@ -543,7 +543,29 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
-    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia, Marruecos, Senegal, Eeuu, Mexico, Peru, Brasil, Antartida];
+    /// <summary>La vigésima parada. Solo existe para los demás a partir de <c>Abre</c>. El juego (La batalla de los canguros)
+    /// lo hace Sonnet. Sellos en inglés, comprobados en Wikcionario (Seed/mundo/australia/CREDITOS.md).</summary>
+    public static readonly Pais Australia = new("australia", "Australia", "Australia", "en-AU", "/Mundo/Australia")
+    {
+        Parada = "Vigésima parada", Icono = "mu-canguro", Maestro = "La maestra Ru", Lon = 133.8, Lat = -23.7, Episodio = 20,   // el centro rojo
+        Abre = new DateTime(2027, 5, 6, 16, 0, 0),
+        Resumen = "La maestra Ru, una cangura roja que habla a saltos, y su cría, que opina desde la bolsa; cinco pruebas, seis Briskas y un salto que hay que mirar antes.",
+        Emoji = "🦘", SalaTexto = "Seis disfraces más. La de la bolsa lleva dentro algo que no es una cría.", BriskaSello = "cangura",
+        Pruebas =
+        [
+            new("arcade", "splash", "splash · chapuzón", "La prueba de la puntería", "La batalla de los canguros: globos de agua por turnos en la tierra roja. Briska mojó primero, pero fue sin querer.", "/Juegos/Canguros?de=mundo", "Puntería", "globera"),
+            new("puzzles", "look", "look · mirar", "La prueba de la paciencia", "Tres fotos en trozos. Primero se mira el hueco y luego se pone la pieza.", "/Mundo/Australia/Puzzles", "Paciencia", "koala") { Pronto = true },
+            new("murdokus", "sniff", "sniff · olfato", "La prueba del olfato", "Ha pasado algo en el campamento. La maestra estaba lejos, a la sombra.", "/Mundo/Australia/Murdokus", "Olfato", "cucaburra") { Pronto = true },
+            new("cuentos", "listen", "listen · oír", "La prueba del oído", "Dos cuentos de los que se cuentan aquí junto al fuego. Son de risa.", "/Mundo/Australia/Cuentos", "Oído", "corchos") { Pronto = true },
+            new("historia", "recall", "recall · recordar", "La prueba de la memoria", "La gente que lleva aquí más tiempo que nadie, y un animal que nadie se creyó.", "/Mundo/Australia/Historia", "Memoria", "ornitorrinca") { Pronto = true },
+        ],
+        Extras =
+        [
+            new("tour", "wander", "wander · paseo", "Un paseo por Australia", "Es grande. Con este sol, andando y por la sombra.", "/Mundo/Australia/Tour") { Pronto = true },
+        ],
+    };
+
+    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia, Marruecos, Senegal, Eeuu, Mexico, Peru, Brasil, Antartida, Australia];
     /// <summary>
     /// Las que se enseñan en el mapa y en el pasaporte: las que ya puede abrir y, cerrada, solo la siguiente («próximamente»).
     /// De las de más allá no se dice ni el nombre: el destino es sorpresa.
@@ -582,6 +604,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(Grecia.Despedida, "grecia/sello.md", "diario", "De cómo nos sellaron despacio", "Diario de Bripulgosa · Grecia, último día", "ΕΛΛΑΔΑ", "Sellado", "/Mundo", "grecia"),
         new(Senegal.Llegada, "senegal/llegada.md", "diario", "De cómo llegamos a Senegal y Briska se comió el juego", "Diario de Bripulgosa · Senegal, día 1", "tukki", "Leído", "/Mundo/Senegal", "senegal"),
         new(Eeuu.Llegada, "eeuu/llegada.md", "diario", "De cómo llegamos a Estados Unidos y Briska quiso mandar en la bola", "Diario de Bripulgosa · Estados Unidos, día 1", "trip", "Leído", "/Mundo/EstadosUnidos", "eeuu"),
+        new(Australia.Llegada, "australia/llegada.md", "diario", "De cómo llegamos a Australia y Briska saltó sin mirar", "Diario de Bripulgosa · Australia, día 1", "g'day", "Leído", "/Mundo/Australia", "australia"),
         new(Antartida.Llegada, "antartida/llegada.md", "diario", "De cómo llegamos a la Antártida y Briska no supo parar", "Diario de Bripulgosa · Antártida, día 1", "hielo", "Leído", "/Mundo/Antartida", "antartida"),
         new(Brasil.Llegada, "brasil/llegada.md", "diario", "De cómo llegamos a Brasil y Briska ladró donde no tocaba", "Diario de Bripulgosa · Brasil, día 1", "viagem", "Leído", "/Mundo/Brasil", "brasil"),
         new(Peru.Llegada, "peru/llegada.md", "diario", "De cómo llegamos a Perú y Briska metió una piedra en un rincón", "Diario de Bripulgosa · Perú, día 1", "ñan", "Leído", "/Mundo/Peru", "peru"),
