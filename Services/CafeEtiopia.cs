@@ -7,15 +7,17 @@ namespace Love.Services;
 /// «La ceremonia del café», el juego de la parada de Etiopía (Briska por el mundo): tostar, moler, poner la jebena y servir las
 /// tres rondas (abol, tona y bereka) sin que nadie se vaya, con Briska rondando las palomitas. Los días, en Seed/cafe-dias.json
 /// (la curva se comprueba con tools/mundo/cafe-sim.js). El juego corre en el móvil; aquí se descarta lo imposible y se apunta.
-/// Hasta que abre su parada solo lo ve el administrador: el destino es sorpresa.
+/// Hasta que abre su parada solo lo ve el administrador: el destino es sorpresa. Es la prueba del juego de Etiopía: con dos días
+/// superados (para que nadie se quede fuera) da la marca y la Briska de la Jebena; el reto de cuatro días sigue siendo el de Récords.
 /// </summary>
-public class CafeEtiopia(ConfigService cfg, Marcas marcas, IWebHostEnvironment env)
+public class CafeEtiopia(ConfigService cfg, Marcas marcas, IWebHostEnvironment env, MundoBriska mundo, Briskas briskas)
 {
     public const string Juego = "cafe";
     public const int DiasPrueba = 4;
-    public static readonly DateTime Abre = new(2027, 6, 3, 16, 0, 0);
-    public static bool YaAbierto => Reloj.Ahora >= Abre;
-    public static bool Abierto(ClaimsPrincipal u) => YaAbierto || u.EsAdmin();
+    public const int DiasMaestra = 2;
+    static MundoBriska.Pais Pais => MundoBriska.Etiopia;
+    public static bool YaAbierto => Pais.YaAbierto;
+    public static bool Abierto(ClaimsPrincipal u) => Pais.Abierto(u);
 
     public record Dia(string Nombre, int Invitados, int Rondas, double Cada, int Paciencia, bool Palomitas, bool Briska, int Meta)
     {
@@ -23,7 +25,8 @@ public class CafeEtiopia(ConfigService cfg, Marcas marcas, IWebHostEnvironment e
     }
     /// <summary>Lo que lleva: los mejores puntos de cada día superado (por número).</summary>
     public class Ficha { public Dictionary<int, int> D { get; set; } = []; }
-    public record Resultado(int Puntos, int Total, bool Record, bool Superada, object? Dado);
+    public record Premio(string Nombre, string Frase, string? Img);
+    public record Resultado(int Puntos, int Total, bool Record, bool Superada, List<Premio> Briskas, object? Dado);
 
     static string Clave(int u) => $"cafe:{u}";
     static List<Dia>? _dias;
@@ -49,6 +52,18 @@ public class CafeEtiopia(ConfigService cfg, Marcas marcas, IWebHostEnvironment e
         await cfg.Set(Clave(u), JsonSerializer.Serialize(f));
         var total = f.D.Values.Sum(); var prueba = f.D.Count >= DiasPrueba;
         var (record, _, dado) = await marcas.Apuntar(u, Juego, total, prueba);
-        return new(puntos, total, record, prueba, dado);
+        var nuevas = new List<Premio>();
+        if (f.D.Count >= DiasMaestra)
+        {
+            await mundo.Marcar(u, Pais.Marca("arcade"));
+            var id = Pais.Prueba("arcade").Premio!;
+            if (await briskas.Desbloquear(u, id))
+            {
+                var b = Pais.Briska(id);
+                nuevas.Add(new(b.Nombre, b.Frase, briskas.Imagen(b)));
+                await marcas.Anunciar(u, "briska:" + id, 0);
+            }
+        }
+        return new(puntos, total, record, prueba, nuevas, dado);
     }
 }

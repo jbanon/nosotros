@@ -322,7 +322,18 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("gnu", "Briska Ñu", "Disfraz de ñu: cuernos curvos, barba clara y crin. Los ñus saben correr muchísimo, pero casi nunca lo hacen: van al trote, y así cruzan medio país. Ella ya sabe ir al trote. Le dura un rato, y cada día el rato es más largo.", Como: "Se gana con el sello de Kenia en el pasaporte"),
     ];
 
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal, ["eeuu"] = Eeuu, ["mexico"] = Mexico, ["peru"] = Peru, ["brasil"] = Brasil, ["antartida"] = Antartida, ["australia"] = Australia, ["madagascar"] = Madagascar, ["sudafrica"] = Sudafrica, ["kenia"] = Kenia };
+    /// <summary>Las de «Briska por el mundo · Etiopía»: cada una se gana con una prueba de la maestra Kebero.</summary>
+    public static readonly Briska[] Etiopia =
+    [
+        new("jebena", "Briska de la Jebena", "Delantal blanco con una cenefa de colores y, entre las patas, la jebena: la cafetera de barro negro, de cuello largo, con la que aquí se sirve el café. Ha servido tres rondas sin derramar. La cuarta no existe, pero ella la ha servido igual.", Como: "Se gana con la prueba del café de Etiopía"),
+        new("gelada", "Briska Gelada", "Disfraz de gelada, un mono que solo vive en las montañas de Etiopía: melena larga y una mancha roja en el pecho. Los geladas se pasan el día sentados, comiendo hierba y charlando. Ella lo ha probado. Lo de charlar le sale.", Como: "Se gana montando los puzzles de la prueba de la vista de Etiopía"),
+        new("palomitas", "Briska de las Palomitas", "Un cuenco enorme de palomitas, que aquí se sirven con el café, y una en la punta de la nariz. Las lleva para los invitados. Faltan unas cuantas. Ella no sabe nada.", Como: "Se gana resolviendo los casos de la prueba del olfato de Etiopía"),
+        new("ibice", "Briska Íbice", "Disfraz de íbice de las montañas Simien: dos cuernos enormes, curvados hacia atrás, y barbita. Trepa por paredes donde no cabe una pata. Ella se ha subido a una silla y pide que la bajen.", Como: "Se gana escuchando los cuentos de la maestra Kebero"),
+        new("buscahuesos", "Briska Buscahuesos", "Sombrero, pincel y un hueso recién desenterrado, de los de hace millones de años. Hay que limpiarlo despacio, pelo a pelo, sin morderlo. Sin morderlo. Ya van dos veces que se lo dicen.", Como: "Se gana leyendo la historia de Etiopía"),
+        new("lobaroja", "Briska Loba Roja", "Disfraz de lobo etíope: pelo rojo, pecho blanco, patas largas y la punta de la cola negra. Quedan muy pocos, y solo aquí. Son primos lejanos suyos. Ella ya ha preguntado a qué hora se come en esa casa.", Como: "Se gana con el sello de Etiopía en el pasaporte"),
+    ];
+
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal, ["eeuu"] = Eeuu, ["mexico"] = Mexico, ["peru"] = Peru, ["brasil"] = Brasil, ["antartida"] = Antartida, ["australia"] = Australia, ["madagascar"] = Madagascar, ["sudafrica"] = Sudafrica, ["kenia"] = Kenia, ["etiopia"] = Etiopia };
     /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
     public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";

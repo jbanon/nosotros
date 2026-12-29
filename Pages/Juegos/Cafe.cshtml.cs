@@ -34,6 +34,6 @@ public class CafeModel(CafeEtiopia cafe) : PageModel
         }
         catch (Exception e) when (e is InvalidOperationException or FormatException or OverflowException) { return BadRequest(); }
         var r = await cafe.Fin(Yo, dia, puntos, segundos);
-        return r == null ? BadRequest() : new JsonResult(new { puntos = r.Puntos, total = r.Total, record = r.Record, superada = r.Superada, dado = r.Dado });
+        return r == null ? BadRequest() : new JsonResult(new { puntos = r.Puntos, total = r.Total, record = r.Record, superada = r.Superada, briskas = r.Briskas.Select(b => new { nombre = b.Nombre, frase = b.Frase, img = b.Img }), dado = r.Dado });
     }
 }

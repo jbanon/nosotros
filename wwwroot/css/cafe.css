@@ -80,3 +80,5 @@
 .cf-sala { padding-bottom: 72px; }
 .cf-briska { bottom: 186px; }
 @media (max-height: 640px) { .cf-briska { bottom: 170px; } }
+.cf-premio { margin: 8px 0; font-size: .92rem; line-height: 1.3; }
+.cf-premio img { width: 72px; height: auto; display: block; margin: 0 auto 4px; }

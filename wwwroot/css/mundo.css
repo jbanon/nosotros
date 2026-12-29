@@ -1505,3 +1505,43 @@ html:has(.mu-kenia) body {
 /* En el mapa */
 .mu-parada-kenia { background: radial-gradient(130% 150% at 0% 0%, #f0c452 0%, #b8862a 50%, #3e5424 100%); box-shadow: 0 10px 24px rgba(62, 84, 36, .32), inset 0 0 0 1.5px #fff0c0, inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-arte .mu-nu { position: absolute; left: 50%; top: 3px; width: 46px; height: 36px; translate: -50% 0; }
+
+/* ================= Etiopía (vigesimocuarta parada) =================
+   .mu-etiopia cambia la paleta: el verde de las tierras altas y el rojo oscuro del café sobre papel claro; de noche, estrellas.
+   Los sellos van en amárico, con su escritura (Noto Sans Ethiopic 700 recortada, 'PincelAm'), en horizontal. */
+html:has(.mu-etiopia) {
+  --mu-papel: #f8f5e8; --mu-papel-2: #ece6cc; --mu-tarjeta: #fffdf2; --mu-tinta: #241a12; --mu-suave: #6a5c48; --mu-linea: #dcd0b0;
+  --mu-rojo: #7a2e1e; --mu-rojo-osc: #561c10; --mu-sobre-rojo: #fff4ea;
+  --mu-oro: #d0941e; --mu-oro-texto: #7a5206; --mu-jade: #4e8a4a; --mu-jade-texto: #2c5f2a; --mu-azul: #2a6a8a;
+  --mu-madera: #2a1c10; --mu-sombra: 0 10px 26px rgba(60, 40, 20, .16);
+  --mu-cielo-1: #8cc0e0; --mu-cielo-2: #e8f0d0; --mu-monte: #8aa8a0; --mu-monte-2: #6a9070; --mu-sol: #fff6c8;
+  --mu-tierra: #6a9a48; --mu-tierra-2: #8ab660; --mu-hoja: #3e6a34; --mu-loba: #c8683a; --mu-estrella: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  html:has(.mu-etiopia) {
+    --mu-papel: #12110b; --mu-papel-2: #1a180f; --mu-tarjeta: #242014; --mu-tinta: #f4eedc; --mu-suave: #c0b494; --mu-linea: #423a24;
+    --mu-rojo: #eaa088; --mu-rojo-osc: #a85a44; --mu-sobre-rojo: #260e06;
+    --mu-oro: #ecb84a; --mu-oro-texto: #f2cc70; --mu-jade: #3e6a38; --mu-jade-texto: #b4d8a8; --mu-azul: #8ac4e0;
+    --mu-madera: #080602; --mu-sombra: 0 10px 26px rgba(0, 0, 0, .5);
+    --mu-cielo-1: #0a1030; --mu-cielo-2: #26304a; --mu-monte: #26324a; --mu-monte-2: #1e3030; --mu-sol: #f0ece0;
+    --mu-tierra: #24401e; --mu-tierra-2: #305028; --mu-hoja: #1e3a1c; --mu-loba: #9a4e2c; --mu-estrella: #fff8e0;
+  }
+}
+html:has(.mu-etiopia) body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='30'%3E%3Cg fill='none' stroke='%237a2e1e' stroke-opacity='.08' stroke-width='2'%3E%3Cellipse cx='11' cy='9' rx='6' ry='4' transform='rotate(-30 11 9)'/%3E%3Cellipse cx='33' cy='22' rx='6' ry='4' transform='rotate(30 33 22)'/%3E%3C/g%3E%3C/svg%3E");
+}
+.mu-etiopia .mu-rotulo { top: 56px; right: 16px; }
+.mu-etiopia .mu-rotulo .mu-hanzi { font-size: 1.5rem; line-height: 1; color: #fff; text-shadow: 0 2px 0 #3a2410, 0 0 14px rgba(30, 30, 10, .6); }
+/* La greca: granos de café */
+.mu-etiopia .mu-greca { background: #f8f5e8
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14'%3E%3Cellipse cx='11' cy='7' rx='7' ry='5' fill='%237a2e1e'/%3E%3Cpath d='M5 8q6-5 12-2' fill='none' stroke='%23f8f5e8' stroke-width='1.600'/%3E%3C/svg%3E") repeat-x 0 0 / 22px 14px; }
+.mu-kebero { width: 96px; height: 96px; margin-top: -6px; }
+[lang="am"].mu-hanzi, [lang="am"].mu-sello, [lang="am"].mu-sellazo, .mu-sellos span[lang="am"] { font-family: 'PincelAm', 'Nunito', sans-serif !important; font-weight: 700; writing-mode: horizontal-tb; letter-spacing: 0; }
+.mu-sello[lang="am"] { font-size: .86rem; }
+.mu-sello.peq[lang="am"] { font-size: .62rem; } .mu-sello.grande[lang="am"] { font-size: 1.3rem; }
+.mu-sellazo[lang="am"] { font-size: 1rem; white-space: nowrap; }
+.mu-sellos span[lang="am"] { font-size: .95rem !important; }
+.mu-parada-arte [lang="am"].mu-hanzi { font-size: .82rem; line-height: 1.05; margin: 44px 0 0; text-align: center; writing-mode: horizontal-tb; }
+/* En el mapa */
+.mu-parada-etiopia { background: radial-gradient(130% 150% at 0% 0%, #7ab060 0%, #3e6a44 48%, #4a2418 100%); box-shadow: 0 10px 24px rgba(60, 40, 24, .32), inset 0 0 0 1.5px #e8f4d0, inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-parada-arte .mu-loba { position: absolute; left: 50%; top: 3px; width: 46px; height: 36px; translate: -50% 0; }

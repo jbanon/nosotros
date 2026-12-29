@@ -665,7 +665,30 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
-    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia, Marruecos, Senegal, Eeuu, Mexico, Peru, Brasil, Antartida, Australia, Madagascar, Sudafrica, Kenia];
+    /// <summary>La vigesimocuarta parada. Solo existe para los demás a partir de <c>Abre</c>. El juego (La ceremonia del café) no es
+    /// de Fable. Sellos en amárico, con su escritura, comprobados en Wikcionario (Seed/mundo/etiopia/CREDITOS.md).</summary>
+    public static readonly Pais Etiopia = new("etiopia", "Etiopía", "ኢትዮጵያ", "am", "/Mundo/Etiopia")
+    {
+        Juegos = [CafeEtiopia.Juego],
+        Parada = "Vigesimocuarta parada", Icono = "mu-loba", Maestro = "La maestra Kebero", Lon = 39.7, Lat = 7, Episodio = 24,   // las montañas de Bale
+        Abre = new DateTime(2027, 6, 3, 16, 0, 0),
+        Resumen = "La maestra Kebero, una loba roja que es prima lejana de Briska; cinco pruebas, seis Briskas y un café que no se puede tomar con prisa.",
+        Emoji = "☕", SalaTexto = "Seis disfraces más. La de la cafetera ha servido tres rondas y no ha probado ninguna. Dice que con el olor le vale. No le vale.", BriskaSello = "lobaroja",
+        Pruebas =
+        [
+            new("arcade", "ቡና", "ቡና · buna, café", "La prueba del café", "La ceremonia del café: tostar, moler y servir las rondas sin que nadie se vaya. Con dos días superados, vale.", "/Juegos/Cafe?de=mundo", "Café", "jebena"),
+            new("puzzles", "ዓይን", "ዓይን · ayn, ojo", "La prueba de la vista", "Tres fotos en trozos. Primero las esquinas, luego los bordes, luego lo demás.", "/Mundo/Etiopia/Puzzles", "Vista", "gelada") { Pronto = true },
+            new("murdokus", "አፍንጫ", "አፍንጫ · afincha, nariz", "La prueba del olfato", "Ha pasado algo durante el café. La maestra estaba sentada, esperando su taza.", "/Mundo/Etiopia/Murdokus", "Olfato", "palomitas") { Pronto = true },
+            new("cuentos", "ጆሮ", "ጆሮ · joro, oreja", "La prueba del oído", "Dos cuentos de los que se cuentan mientras se hace el café, que da tiempo.", "/Mundo/Etiopia/Cuentos", "Oído", "ibice") { Pronto = true },
+            new("historia", "ታሪክ", "ታሪክ · tarik, historia", "La prueba de la memoria", "Unos huesos de hace más de tres millones de años, y una fruta roja que acabó en las tazas de medio mundo.", "/Mundo/Etiopia/Historia", "Memoria", "buscahuesos") { Pronto = true },
+        ],
+        Extras =
+        [
+            new("tour", "ጉዞ", "ጉዞ · guzo, viaje", "Un paseo por Etiopía", "Nueve paradas, por orden. La cuarta va después de la tercera.", "/Mundo/Etiopia/Tour") { Pronto = true },
+        ],
+    };
+
+    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia, Marruecos, Senegal, Eeuu, Mexico, Peru, Brasil, Antartida, Australia, Madagascar, Sudafrica, Kenia, Etiopia];
     /// <summary>
     /// Las que se enseñan en el mapa y en el pasaporte: las que ya puede abrir y, cerrada, solo la siguiente («próximamente»).
     /// De las de más allá no se dice ni el nombre: el destino es sorpresa.
@@ -683,7 +706,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
 
     /// <summary>Juegos hechos antes que su país (todavía no está en <see cref="Paises"/>), con su fecha. Al añadir el país pasan a sus <see cref="Pais.Juegos"/>.</summary>
     public static readonly (string Juego, DateTime Abre)[] JuegosSinPais =
-        [(CafeEtiopia.Juego, CafeEtiopia.Abre)];
+        [];
 
     /// <summary>¿Es de una parada que aún no ha abierto? Vale para el id de un juego y para «briska:{id}». Lo de una parada cerrada es sorpresa: no se
     /// enseña en ningún sitio común, aunque el administrador ya lo haya jugado.</summary>
@@ -715,6 +738,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(Grecia.Despedida, "grecia/sello.md", "diario", "De cómo nos sellaron despacio", "Diario de Bripulgosa · Grecia, último día", "ΕΛΛΑΔΑ", "Sellado", "/Mundo", "grecia"),
         new(Senegal.Llegada, "senegal/llegada.md", "diario", "De cómo llegamos a Senegal y Briska se comió el juego", "Diario de Bripulgosa · Senegal, día 1", "tukki", "Leído", "/Mundo/Senegal", "senegal"),
         new(Eeuu.Llegada, "eeuu/llegada.md", "diario", "De cómo llegamos a Estados Unidos y Briska quiso mandar en la bola", "Diario de Bripulgosa · Estados Unidos, día 1", "trip", "Leído", "/Mundo/EstadosUnidos", "eeuu"),
+        new(Etiopia.Llegada, "etiopia/llegada.md", "diario", "De cómo llegamos a Etiopía y Briska encontró una prima", "Diario de Bripulgosa · Etiopía, día 1", "ሰላም", "Leído", "/Mundo/Etiopia", "etiopia"),
         new(Kenia.Llegada, "kenia/llegada.md", "diario", "De cómo llegamos a Kenia y Briska ganó los primeros doscientos metros", "Diario de Bripulgosa · Kenia, día 1", "jambo", "Leído", "/Mundo/Kenia", "kenia"),
         new(Sudafrica.Llegada, "sudafrica/llegada.md", "diario", "De cómo llegamos a Sudáfrica y Briska salió movida", "Diario de Bripulgosa · Sudáfrica, día 1", "dumela", "Leído", "/Mundo/Sudafrica", "sudafrica"),
         new(Madagascar.Llegada, "madagascar/llegada.md", "diario", "De cómo llegamos a Madagascar y Briska llegó la primera a ninguna parte", "Diario de Bripulgosa · Madagascar, día 1", "salama", "Leído", "/Mundo/Madagascar", "madagascar"),

@@ -11,7 +11,8 @@
 }
 <div class="cf" id="cf" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
     <header class="cf-cab">
-        <a class="cf-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        @{ var deMundo = Request.Query["de"] == "mundo"; }
+        <a class="cf-volver" href="@(deMundo ? "/Mundo/Etiopia" : "/Juegos")" aria-label="@(deMundo ? "Volver a Etiopía" : "Volver a Juegos")">‹</a>
         <div><p class="cf-ante">Briska por el mundo</p><h1>La ceremonia del café</h1></div>
     </header>
     <p class="cf-entrada">En Etiopía el café no se toma: se celebra. Se tuesta delante de las visitas, se muele a mano y se sirve tres veces. Briska ayuda con las palomitas. Ayuda a que no sobren.</p>

@@ -2943,6 +2943,17 @@ button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0
 @font-face { font-family: 'PincelJa'; src: url('/fonts/yujisyuku-mundo.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'PincelFi'; src: url('/fonts/josefin-mundo.woff2') format('woff2'); font-weight: 700; font-display: swap; }   /* Laponia: Josefin Sans 700 recortada */
 @font-face { font-family: 'PincelEl'; src: url('/fonts/adventpro-mundo.woff2') format('woff2'); font-weight: 700; font-display: swap; }   /* Grecia: Advent Pro 700 recortada a las mayúsculas griegas */
+@font-face { font-family: 'PincelAm'; src: url('/fonts/notoetiopico-mundo.woff2') format('woff2'); font-weight: 700; font-display: swap; }   /* Etiopía: Noto Sans Ethiopic 700 recortada a las letras de los sellos */
+/* Las letras etíopes sueltas en el texto (el diario, las etiquetas): la misma fuente, para los móviles que no las traen */
+/* (una por cada peso y estilo que carga la app: el navegador solo las junta si coinciden) */
+@font-face { font-family: 'Cormorant Garamond'; src: url('/fonts/notoetiopico-mundo.woff2') format('woff2'); font-weight: 500; font-style: normal; unicode-range: U+1200-137F; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('/fonts/notoetiopico-mundo.woff2') format('woff2'); font-weight: 600; font-style: normal; unicode-range: U+1200-137F; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('/fonts/notoetiopico-mundo.woff2') format('woff2'); font-weight: 500; font-style: italic; unicode-range: U+1200-137F; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('/fonts/notoetiopico-mundo.woff2') format('woff2'); font-weight: 600; font-style: italic; unicode-range: U+1200-137F; font-display: swap; }
+@font-face { font-family: 'Nunito'; src: url('/fonts/notoetiopico-mundo.woff2') format('woff2'); font-weight: 400; font-style: normal; unicode-range: U+1200-137F; font-display: swap; }
+@font-face { font-family: 'Nunito'; src: url('/fonts/notoetiopico-mundo.woff2') format('woff2'); font-weight: 600; font-style: normal; unicode-range: U+1200-137F; font-display: swap; }
+@font-face { font-family: 'Nunito'; src: url('/fonts/notoetiopico-mundo.woff2') format('woff2'); font-weight: 700; font-style: normal; unicode-range: U+1200-137F; font-display: swap; }
+@font-face { font-family: 'Nunito'; src: url('/fonts/notoetiopico-mundo.woff2') format('woff2'); font-weight: 800; font-style: normal; unicode-range: U+1200-137F; font-display: swap; }
 @font-face { font-family: 'PincelRu'; src: url('/fonts/ruslan-mundo.woff2') format('woff2'); font-display: swap; }   /* Rusia: Ruslan Display recortada */
 @font-face { font-family: 'PincelAr'; src: url('/fonts/arefruqaa-mundo.woff2') format('woff2'); font-display: swap; }   /* Arabia: Aref Ruqaa recortada */
 @font-face { font-family: 'PincelHi'; src: url('/fonts/yatraone-mundo.woff2') format('woff2'); font-display: swap; }   /* India: Yatra One recortada */
@@ -2979,6 +2990,10 @@ button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0
 .mu-tarjeta-egipto .mu-tarjeta-cupula { align-self: center; width: 44px; height: 34px; margin: 0; animation: none; }
 .mu-tarjeta-egipto .mu-tarjeta-hanzi { writing-mode: horizontal-tb; direction: rtl; font-family: 'PincelAr', serif; font-size: 1.25rem; line-height: 1; color: #fff4dc; white-space: nowrap; }
 .mu-tarjeta-egipto .mu-tarjeta-txt small, .mu-tarjeta-egipto .mu-tarjeta-ir { color: #ffe2a0; }
+.mu-tarjeta-etiopia { background: radial-gradient(130% 150% at 0% 0%, #7ab060 0%, #3e6a44 48%, #4a2418 100%); box-shadow: 0 10px 24px rgba(60, 40, 24, .32), inset 0 0 0 1.5px #e8f4d0, inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-tarjeta-etiopia .mu-tarjeta-cupula { align-self: center; width: 46px; height: 36px; margin: 0; animation: none; }
+.mu-tarjeta-etiopia .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelAm', sans-serif; font-weight: 700; font-size: .6rem; line-height: 1; color: #f8fbe8; white-space: nowrap; }
+.mu-tarjeta-etiopia .mu-tarjeta-txt small, .mu-tarjeta-etiopia .mu-tarjeta-ir { color: #e8f4d0; }
 .mu-tarjeta-kenia { background: radial-gradient(130% 150% at 0% 0%, #f0c452 0%, #b8862a 50%, #3e5424 100%); box-shadow: 0 10px 24px rgba(62, 84, 36, .32), inset 0 0 0 1.5px #fff0c0, inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-tarjeta-kenia .mu-tarjeta-cupula { align-self: center; width: 46px; height: 36px; margin: 0; animation: none; }
 .mu-tarjeta-kenia .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelFi', sans-serif; font-size: .62rem; line-height: 1; color: #fffbe8; white-space: nowrap; }

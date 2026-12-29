@@ -1,0 +1,36 @@
+@page
+@model Love.Pages.Mundo.Etiopia.TourModel
+@{
+    ViewData["Title"] = "Un paseo por Etiopía";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosEtiopia" />
+<div class="mu mu-china mu-etiopia tr">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Etiopia" aria-label="Volver a Etiopía">‹</a>
+        <span class="mu-sello" lang="am" title="ጉዞ · guzo, viaje">ጉዞ</span>
+        <div>
+            <p class="cq-ante">Etiopía · Por su orden</p>
+            <h1>Un paseo por Etiopía</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-kebero" aria-hidden="true"><use href="#mu-kebero" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">La maestra Kebero <span>la primera, primero · sin saltos</span></p>
+            <p>«Antes de las pruebas, el país. Son @Model.Laminas.Count paradas. Por orden. La cuarta va después de la tercera, prima.»</p>
+            <p class="mu-acota">Unos cinco minutos. Briska ha querido empezar por la última, por si era la mejor. La maestra la ha esperado sentada en la primera, sin moverse, hasta que ha vuelto.</p>
+        </div>
+    </section>
+
+    <partial name="_TourLaminas" model="Model" />
+
+    <footer class="tr-fin">
+        <p>«Las nueve, y en fila. Así sí.»</p>
+        <a class="mu-boton" href="/Mundo/Etiopia">Volver a Etiopía</a>
+    </footer>
+</div>

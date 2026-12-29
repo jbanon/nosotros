@@ -1,0 +1,21 @@
+@* Cabecera de Etiopía: las tierras altas, con montañas en escalones una detrás de otra, lobelias gigantes (esas plantas de
+   penacho que solo crecen allí arriba) y, sentada en la hierba, una loba roja. De noche, estrellas. Dibujo propio (SVG). *@
+<svg class="mu-paisaje" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Montañas en escalones, unas plantas altas con penacho y una loba roja sentada en la hierba">
+    <defs>
+        <linearGradient id="mu-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-cielo-1)" /><stop offset=".8" stop-color="var(--mu-cielo-2)" /></linearGradient>
+    </defs>
+    <rect width="390" height="300" fill="url(#mu-cielo)" />
+    <g class="mu-estrellas" fill="var(--mu-estrella)"><circle cx="40" cy="40" r="1.400" /><circle cx="90" cy="70" r="1" /><circle cx="130" cy="30" r="1.600" /><circle cx="170" cy="90" r="1" /><circle cx="60" cy="110" r="1.200" /><circle cx="220" cy="50" r="1.200" /><circle cx="270" cy="100" r="1" /><circle cx="310" cy="40" r="1.400" /><circle cx="350" cy="80" r="1" /></g>
+    <circle cx="90" cy="130" r="20" fill="var(--mu-sol)" opacity=".95" />
+    @* las montañas, en escalones *@
+    <path d="M0 200l40-30h50l20-26h60l24 30h50l30-40h70l46 50v30H0z" fill="var(--mu-monte)" />
+    <path d="M0 224l60-24h70l30-20h80l40 26h60l50-14v60H0z" fill="var(--mu-monte-2)" />
+    <g stroke="var(--mu-madera)" stroke-width="1.200" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M0 240c60-14 130-14 200-6s130 6 190-8v74H0z" fill="var(--mu-tierra-2)" />
+        <g transform="translate(60 244) scale(1.2)"><path d="M0 0v-30" stroke-width="3" fill="none" /><path d="M0-30l-12-10M0-30l-14-2M0-30l-8-16M0-30l0-18M0-30l8-16M0-30l14-2M0-30l12-10" stroke="var(--mu-hoja)" stroke-width="3.400" fill="none" /></g><g transform="translate(330 238) scale(1)"><path d="M0 0v-30" stroke-width="3" fill="none" /><path d="M0-30l-12-10M0-30l-14-2M0-30l-8-16M0-30l0-18M0-30l8-16M0-30l14-2M0-30l12-10" stroke="var(--mu-hoja)" stroke-width="3.400" fill="none" /></g><g transform="translate(290 246) scale(0.7)"><path d="M0 0v-30" stroke-width="3" fill="none" /><path d="M0-30l-12-10M0-30l-14-2M0-30l-8-16M0-30l0-18M0-30l8-16M0-30l14-2M0-30l12-10" stroke="var(--mu-hoja)" stroke-width="3.400" fill="none" /></g>
+        <path d="M0 266c80-12 160-10 230-4s110 4 160-6v44H0z" fill="var(--mu-tierra)" />
+        @* la loba, sentada *@
+        <g transform="translate(196 268)"><path d="M10-2c8 2 14-2 15-9" fill="none" stroke-width="4" /><path d="M-8 0c-2-10 0-18 4-22h8c4 4 6 12 4 22z" fill="var(--mu-loba)" /><path d="M-6-22l-3-9 6 4zM6-22l3-9-6 4z" fill="var(--mu-loba)" /><path d="M-7-20c0-5 3-7 7-7s7 2 7 7c0 4-4 6-7 10-3-4-7-6-7-10z" fill="var(--mu-loba)" /></g>
+    </g>
+    <path d="M0 290c70-6 150-4 220 0s50 2 84-2v12H0z" fill="var(--mu-papel)" />
+</svg>
