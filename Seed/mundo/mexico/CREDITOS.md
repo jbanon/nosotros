@@ -31,6 +31,24 @@ licencia de cada foto van en `tour.json` para enseñarlos junto a la lámina.
 Descargadas de Wikimedia Commons el 2026-12-29 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle.
 
+## Historia (`mexico/historia/*.md`, imágenes en `img/mundo/mexico/historia/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `teosinte.webp` | Teosinte, híbrido de maíz y teosinte, y maíz | <https://commons.wikimedia.org/wiki/File:Maize-teosinte.jpg> | John Doebley | CC BY 3.0 |
+| `mazorcas.webp` | Mazorcas de maíz de colores (2005) | <https://commons.wikimedia.org/wiki/File:Corncobs.jpg> | Sam Fentress (usuario Asbestos) | CC BY-SA 2.0 |
+| `cacao.webp` | Fruto del cacao en sección, con las semillas | <https://commons.wikimedia.org/wiki/File:Cacao-pod-k4636-14.jpg> | Keith Weller, Servicio de Investigación Agrícola, Departamento de Agricultura de EE. UU. | Dominio público |
+| `numeros.webp` | Los números mayas del 0 al 19 | <https://commons.wikimedia.org/wiki/File:Maya.svg> | Neuromancer2K4 (original) y Bryan Derksen (vector) | CC BY-SA 3.0 |
+| `caracol.webp` | El Caracol, Chichén Itzá (2008) | <https://commons.wikimedia.org/wiki/File:Chichen_Itza_Observatory_2_1.jpg> | Fcb981 | CC BY-SA 3.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-29 y reducidas a 1000 px de ancho como máximo, en WebP, sin más cambios. Salvo
+`numeros.webp`: el original es un dibujo vectorial; se ha pasado a imagen, con fondo blanco y un margen alrededor.
+
+Cuentos: «El conejo y el coyote» es un cuento tradicional de los zapotecos de Oaxaca, contado de nuevo; hay una versión bilingüe muy
+conocida, en zapoteco del Istmo y en español, «Didxaguca' sti' Lexu ne Gueu'» (Gloria y Víctor de la Cruz). «Pedro de Urdemalas» es
+un pícaro de la tradición oral española e hispanoamericana, sin autor (Cervantes le dedicó una comedia en 1615); los episodios de la
+olla y del árbol de monedas son de las versiones populares de México, contados de nuevo.
+
 ## Música (`Seed/mundo/mexico/musica/`)
 
 | Fichero | Qué es | Origen | Autor | Intérprete | Licencia |

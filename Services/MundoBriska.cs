@@ -621,6 +621,10 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Cuento(Eeuu, "bunyan", "Paul Bunyan y el buey azul", "Un cuento de exagerar de los leñadores: un gigante, un buey azul y diez mil lagos que son pisadas"),
         Historia(Eeuu, "wright", "Doce segundos", "Wilbur y Orville Wright, mecánicos de bicicletas: mil caídas en una playa y el primer vuelo, en 1903"),
         Historia(Eeuu, "sequoyah", "El hombre que inventó las letras él solo", "Sequoyah, platero cheroqui que no sabía leer: doce años, ochenta y cinco signos y una hija de seis años"),
+        Cuento(Mexico, "conejo", "El conejo y el coyote", "Una peña que no se caía, un queso en una laguna y una escalera hasta la luna: un cuento de los zapotecos de Oaxaca"),
+        Cuento(Mexico, "urdemalas", "Pedro de Urdemalas y la olla que hervía sola", "Un pícaro que llegó en barco hace quinientos años, una olla sin lumbre y un árbol que daba monedas"),
+        Historia(Mexico, "maiz", "La merienda que salió de aquí", "El maíz, que antes fue una hierba; el chocolate, que era amargo y era dinero; y el tomate, que estuvo doscientos años de adorno"),
+        Historia(Mexico, "mayas", "El cero, otra vez", "Los mayas contaban de veinte en veinte, miraban el cielo sin un cristal e inventaron el cero por su cuenta, al otro lado del mundo"),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen
