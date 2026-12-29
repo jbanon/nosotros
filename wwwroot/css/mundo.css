@@ -1245,3 +1245,5 @@ html:has(.mu-mexico) body {
 .mu-parada-mexico { background: radial-gradient(130% 150% at 0% 0%, #1fa39a 0%, #c81e6a 52%, #4a1a5a 100%); box-shadow: 0 10px 24px rgba(50, 20, 50, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-arte .mu-pinata { position: absolute; left: 50%; top: 3px; width: 44px; height: 36px; translate: -50% 0; }
 .mu-sello[lang="es-MX"] { font-size: .5rem; letter-spacing: -.02em; }
+.mu-sellazo[lang="es-MX"] { font-size: .95rem; }
+.mu-sello.grande[lang="es-MX"] { font-size: .78rem; letter-spacing: -.02em; }
