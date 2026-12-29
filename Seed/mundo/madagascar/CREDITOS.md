@@ -3,6 +3,34 @@
 Los dibujos de la parada (la maestra Maki, el paisaje de la cabecera, el lémur del mapa y las seis Briskas) son propios.
 El juego «El salto del lémur» es de Sonnet.
 
+## Un paseo por Madagascar (`madagascar/tour.json`, imágenes en `img/mundo/madagascar/tour/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `baobabs.webp` | Avenida de los Baobabs tras la puesta de sol, Morondava (2011) | <https://commons.wikimedia.org/wiki/File:After_Sunset_on_Avenue_of_the_Baobabs.jpg> | Gavinevans | CC BY-SA 3.0 |
+| `tsingy.webp` | Tsingy de Bemaraha (2023) | <https://commons.wikimedia.org/wiki/File:Bemaraha_Tsingy,_Madagascar.jpg> | Rod Waddington | CC BY-SA 2.0 |
+| `lemures.webp` | Lémur de cola anillada, Andasibe (2018) | <https://commons.wikimedia.org/wiki/File:Ring-tailed_lemur_(Lemur_catta).jpg> | Charles J. Sharp | CC BY-SA 4.0 |
+| `indri.webp` | Hembra de indri cantando, Andasibe (2008) | <https://commons.wikimedia.org/wiki/File:Female_Indri_calling,_Andasibe,_Madagascar_(3897169125).jpg> | Frank Vassen | CC BY 2.0 |
+| `camaleon.webp` | Camaleón pantera macho, reserva de Lokobe, Nosy Be (2018) | <https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg> | Charles J. Sharp | CC BY-SA 4.0 |
+| `arrozales.webp` | Arrozales en Madagascar (2009) | <https://commons.wikimedia.org/wiki/File:Rice_Paddys,_Madagascar_(3953822014).jpg> | Antony Stanley | CC BY-SA 2.0 |
+| `playa.webp` | Nosy Iranja (2025) | <https://commons.wikimedia.org/wiki/File:Nosy_Iranja,_Madagascar,_2025-09-17,_DD_21.jpg> | Diego Delso | CC BY-SA 4.0 |
+| `espinoso.webp` | Didiereáceas en flor, bosque seco del sur, región de Atsimo-Andrefana (2023) | <https://commons.wikimedia.org/wiki/File:P%C3%A9riode_de_floraison_de_Didiereaceae,_foret_s%C3%A8che_dans_le_sud_de_Madagascar.jpg> | Anai171 | CC BY-SA 4.0 |
+| `selva.webp` | Río en la selva húmeda, Andasibe (2025) | <https://commons.wikimedia.org/wiki/File:Rivi%C3%A8re_dans_la_for%C3%AAt_humide_de_Madagascar.jpg> | Anai171 | CC BY-SA 4.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-29 (la miniatura de 1280 px que sirve Commons), pasadas a WebP, sin más cambios. El autor y la
+licencia de cada foto van en `tour.json` para enseñarlos junto a la lámina.
+
+## Puzzles (`img/mundo/madagascar/puzzles/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `lemur.webp` | Lémur de cola anillada en un árbol, reserva comunitaria de Anja (2018) | <https://commons.wikimedia.org/wiki/File:Ring-tailed_lemur_(Lemur_catta)_in_tree.jpg> | Charles J. Sharp | CC BY-SA 4.0 |
+| `camaleon.webp` | Camaleón de Parson hembra, Andasibe (2018) | <https://commons.wikimedia.org/wiki/File:Parson's_chameleon_(Calumma_parsonii_cristifer)_female_Andasibe_2.jpg> | Charles J. Sharp | CC BY-SA 4.0 |
+| `sifaka.webp` | Sifaka de Verreaux cerca de la reserva Peyrieras (2018) | <https://commons.wikimedia.org/wiki/File:Verreaux's_sifaka_(Propithecus_verreauxi)_Peyrieras.jpg> | Charles J. Sharp | CC BY-SA 4.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-29 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
+sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle.
+
 ## Palabras en malgache (sellos y diario)
 
 Comprobadas una a una. Fuente: Wikcionario en inglés (<https://en.wiktionary.org/wiki/>), salvo donde se dice otra.

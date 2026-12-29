@@ -1,0 +1,22 @@
+{
+  "puzzles": [
+    {
+      "id": "lemur", "titulo": "Los ojos de naranja", "lugar": "Lémur de cola anillada, reserva de Anja", "w": 1280, "h": 1065,
+      "dato": "Los lémures no son monos: son parientes lejanos, de una rama más antigua, que solo siguió adelante en Madagascar. Tienen el hocico húmedo, como un perro, y huelen muy bien. En la boca llevan un peine: los dientes de abajo, finos y juntos, con los que se arreglan el pelo unos a otros. Y por las mañanas, cuando hace fresco, se sientan cara al sol con los brazos abiertos y la tripa al aire hasta que entran en calor. Los machos discuten sin tocarse: se frotan la cola con su olor y la agitan delante del otro. Gana el que huele más.",
+      "pulga": "Este me ha mirado a mí. No a Briska: a mí. Tienen tan buena vista y tan buen olfato que saben quién va encima de quién. Me he puesto de pie y he saludado. Ha sido el mejor momento del viaje, y Briska no se ha enterado, porque ya iba por la tercera roca. En la reserva hay que subir todos juntos, detrás del guía. El guía se ha parado a esperar. A Briska no: a una señora que se ataba una bota. Briska ha llegado arriba, ha dicho «¡primera!» y se ha puesto a explicar las vistas. No había a quién.",
+      "autor": "Charles J. Sharp", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Ring-tailed_lemur_(Lemur_catta)_in_tree.jpg"
+    },
+    {
+      "id": "camaleon", "titulo": "El abuelo verde", "lugar": "Camaleón de Parson, Andasibe", "w": 1280, "h": 853,
+      "dato": "El camaleón de Parson es uno de los más grandes del mundo: los machos llegan a medir como un gato, con la cola. Vive despacio. Puede pasarse un día entero en la misma rama, y llega a cumplir más de diez años, que para un camaleón es muchísimo. La hembra entierra los huevos y se va. Los huevos tardan más de un año en abrirse, a veces casi dos: ningún otro reptil espera tanto. De noche duerme en la punta de una rama fina, con la cola enrollada como un caracol. Si algo sube por la rama, la rama tiembla, y él se entera.",
+      "pulga": "Lo hemos encontrado de noche, con linterna, dormido en su punta de rama, enrollado y de un verde clarito, que es su color de pijama. Hay que mirarlo sin tocar la rama. Briska no ha tocado la rama. Ha tocado el árbol: ha llegado la primera, a oscuras, y ha frenado con el tronco. El camaleón ha abierto un ojo. Solo uno. Con ese ha mirado a Briska un rato largo, y con el otro ha seguido durmiendo. He apuntado que eso es saber descansar. Briska dice que la ha mirado mal. Yo creo que la ha mirado a medias.",
+      "autor": "Charles J. Sharp", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Parson's_chameleon_(Calumma_parsonii_cristifer)_female_Andasibe_2.jpg"
+    },
+    {
+      "id": "sifaka", "titulo": "El que baila de lado", "lugar": "Sifaka de Verreaux", "w": 1280, "h": 1029,
+      "dato": "El sifaka tiene las patas de atrás tan largas y fuertes que entre los árboles vuela: se impulsa de un tronco y llega a otro que está a diez metros, de pie, sin soltar un ruido. Pero en el suelo esas mismas patas no le dejan andar a cuatro como los demás. Así que cruza los claros de pie, dando saltos de lado, con los brazos abiertos para no caerse, como si bailara. Su nombre es su voz: cuando se asusta, da un grito que suena «shi-fak». Lleva a la cría agarrada a la tripa las primeras semanas, y luego subida a la espalda.",
+      "pulga": "Ha cruzado el claro delante de nosotras, a saltitos de lado, con los brazos en alto. Detrás iba otro. Y otro. Cada uno esperaba a que el anterior llegara al árbol antes de salir. Briska ha querido cruzar igual. De pie no sabe. De lado, tampoco. Ha salido una cosa entre cangrejo y silla. Pero ha llegado al otro lado la primera, eso sí, antes que el último sifaka, que se ha apartado para dejarla pasar. Luego ha seguido bailando ella sola por el bosque, hacia donde no era. Se la oía, que es otra forma de saber dónde está.",
+      "autor": "Charles J. Sharp", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Verreaux's_sifaka_(Propithecus_verreauxi)_Peyrieras.jpg"
+    }
+  ]
+}
