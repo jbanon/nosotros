@@ -28,6 +28,15 @@ Wikipedia en inglés (consultado el 2026-12-29); `ቀበሮ` (zorro, chacal) y `
 
 ## Datos del diario de llegada
 
-De memoria, pendientes de que Atlas los contraste en fuente y lo apunte aquí: el alfabeto de más de doscientas letras, la
-hora contada desde el amanecer, el calendario de trece meses y siete años de diferencia, y los pasos de la ceremonia del
-café (granos verdes, tostado, mortero, jebena, tres tazas, palomitas, hierba en el suelo).
+Contrastados por Atlas el 2026-12-29 en la Wikipedia en inglés (artículos leídos, no resúmenes):
+- Las letras: «Amharic» (34 letras básicas con siete formas cada una, más 49 de la serie «wa»; en total unas 288).
+- La hora: «Time in Ethiopia» (reloj de doce horas que empieza al amanecer; la una es las 7:00 de nuestra cuenta).
+- El calendario: «Ethiopian calendar» (doce meses de treinta días y un decimotercero de cinco o seis). La diferencia de años
+  es de **ocho** del 1 de enero al 10 u 11 de septiembre y de **siete** el resto del año: en junio, la fecha de la parada,
+  son ocho. El diario dice «siete»: avisada Fable.
+- «El techo de África»: «Ethiopian Highlands» («sometimes called the "Roof of Africa"»).
+- La ceremonia del café: «Coffee ceremony of Ethiopia and Eritrea» y «Jebena» (hierba suelta por el suelo; granos verdes
+  tostados en sartén; el olor del tostado se ofrece a los invitados; molido en mortero de madera; jebena de barro, de base
+  redonda, con cuello, pico y asa; se sirve desde un palmo de alto en tazas pequeñas sin asa; el mismo café se hierve tres
+  veces, tres rondas; palomitas u otro bocado). No he encontrado en esos artículos que los granos se laven ni que la jebena
+  sea negra: avisada Fable.
