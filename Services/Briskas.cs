@@ -238,7 +238,7 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
     public static readonly Briska[] Mexico =
     [
         new("pinatera", "Briska Piñatera", "Un pañuelo en la frente, un palo forrado de papel y confeti hasta en las orejas. Dice que le dio a la primera. Le dio a la cuarta, y a un farol.", Como: "Se gana con la prueba del tino de México"),
-        new("trajinera", "Briska Trajinera", "Sombrero de paja con flores, una pértiga larga y una barca pintada. Rema de pie, como se hace aquí. La barca da vueltas. Ella dice que es el paseo largo.", Como: "Se gana montando los puzzles de la prueba de la paciencia de México"),
+        new("trajinera", "Briska Trajinera", "Sombrero de paja con flores, una pértiga larga y una barca pintada. Empuja de pie, como se hace aquí, que remar no se rema. La barca da vueltas. Ella dice que es el paseo largo.", Como: "Se gana montando los puzzles de la prueba de la paciencia de México"),
         new("tamalera", "Briska Tamalera", "Delantal, una olla que echa vapor y un cesto de tamales envueltos en su hoja. Los vende a pares. De cada par, uno no llega al cliente.", Como: "Se gana resolviendo los casos de la prueba del olfato de México"),
         new("coyote", "Briska Coyote", "Disfraz de coyote, con las orejas en punta y el hocico largo. En el cuento, el coyote se cree todo lo que le dice el conejo. Ella, de momento, también.", Como: "Se gana escuchando los cuentos del maestro Tacho"),
         new("mazorca", "Briska Mazorca", "Disfraz de mazorca de maíz, con sus hojas verdes y los granos en fila. Dice que no es comida, que es cultura. Se ha mordido una manga, por comprobar.", Como: "Se gana leyendo la historia de México"),
