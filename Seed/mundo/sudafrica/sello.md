@@ -40,7 +40,7 @@ Se sentó.
 
 Abajo, veinte suricatas la miraron. Luego se miraron entre ellos. Y luego, uno por uno, metieron la cabeza en la arena y se pusieron a escarbar.
 
-Esto hay que entenderlo. Un suricata con la cabeza en un agujero no ve nada ni oye casi nada. Si la mete, es porque se fía de quien está arriba. Y arriba estaba una perra negra que el lunes confundió un elefante con una roca.
+Esto hay que entenderlo. Un suricata con la cabeza en un agujero no ve nada ni oye casi nada. Si la mete, es porque se fía de quien está arriba. Y arriba estaba una perra negra que el lunes confundió una roca con un elefante.
 
 Yo iba en su oreja. No dije ni pío, que tampoco sé.
 
