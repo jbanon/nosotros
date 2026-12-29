@@ -76,7 +76,7 @@ Hay un nenúfar gigante con hojas redondas de más de dos metros, con el borde l
 
 —El de una pulga, seguro.
 
-Y en la boca del río, cuando hay luna llena o luna nueva y las mareas son más fuertes, pasa una cosa que me gusta mucho. El mar sube y empuja. El río empuja para el otro lado. Y cuando el mar gana, entra río arriba una ola sola, larguísima, que avanza kilómetros y kilómetros sin romperse. Se llama **pororoca**, una palabra tupí que quiere decir algo así como «gran estruendo», porque se la oye venir media hora antes de verla.
+Y en la boca del río, cuando hay luna llena o luna nueva y las mareas son más fuertes, pasa una cosa que me gusta mucho. El mar sube y empuja. El río empuja para el otro lado. Y cuando el mar gana, entra río arriba una ola sola, larguísima, que avanza kilómetros y kilómetros sin romperse. Se llama **pororoca**, una palabra tupí que quiere decir algo así como «gran estruendo», porque se la oye venir mucho antes de verla.
 
 Hay quien la espera con una tabla y se sube encima. Una ola del mar dura unos segundos. Sobre esta hay quien aguanta de pie tanto rato que le da tiempo a aburrirse.
 

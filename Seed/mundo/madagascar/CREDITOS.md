@@ -91,4 +91,4 @@ Comprobadas una a una. Fuente: Wikcionario en inglés (<https://en.wiktionary.or
 
 Corregido tras contrastar en Wikipedia en inglés, consultada el 2026-12-29: «Aepyornis»: el huevo equivale a unos 160 de gallina (el capítulo decía 150).
 
-También contrastados en Wikipedia en inglés: «Malagasy language», «Madagascar», «Lemur», «Elephant bird», «Mozambique Channel» (419 km). Sin fuente todavía: los seis mil kilómetros a Borneo y los 50 o 60 millones de años. Consultado todo el 2026-12-29.
+También contrastados en Wikipedia en inglés: «Malagasy language», «Madagascar», «Lemur», «Elephant bird», «Mozambique Channel» (419 km). La distancia a Borneo (de 6.400 a 7.200 km según la fuente): Instituto Wellcome Sanger («The cryptic past of Madagascar») y Mongabay. La llegada de los antepasados de los lémures hace 50 o 60 millones de años: National Geographic («How rafting lemurs colonized Madagascar»). Consultado todo el 2026-12-29.

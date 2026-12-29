@@ -61,4 +61,4 @@ fundido de entrada de 1,5 s.
 
 ## Repaso de datos de historia (2026-12-29)
 
-Segunda fuente de datos menores: la prohibición de los números nuevos en Florencia (1299), estatutos del Arte del Cambio, en «Algorists vs. the abacists» (Cambridge University Press) y cairn.info; la enfermedad de Shah Jahan en 1657, «Shah Jahan» (Wikipedia en inglés). Sin fuente todavía: la distancia de Makrana a Agra. Consultado todo el 2026-12-29.
+Segunda fuente de datos menores: la prohibición de los números nuevos en Florencia (1299), estatutos del Arte del Cambio, en «Algorists vs. the abacists» (Cambridge University Press) y cairn.info; la enfermedad de Shah Jahan en 1657, «Shah Jahan» (Wikipedia en inglés). Retirado del capítulo por no encontrar fuente: la distancia de Makrana a Agra. Consultado todo el 2026-12-29.

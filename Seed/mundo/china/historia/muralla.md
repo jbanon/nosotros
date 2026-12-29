@@ -28,7 +28,7 @@ Y la que sale en las fotos, la de piedra y ladrillo con almenas y torres, es la 
 
 No se ve. Ni desde la Luna ni, a simple vista, desde una nave que dé vueltas a la Tierra.
 
-Es muy larga, sí, pero mide unos seis metros de ancho y tiene el color del monte que la rodea. Verla desde el espacio sería como ver un pelo a tres kilómetros. El primer astronauta chino, **Yang Liwei**, subió en 2003 y cuando bajó se lo preguntaron. Dijo la verdad: que no la había visto. Hubo quien se llevó un disgusto, y hasta se habló de cambiar los libros del colegio.
+Es muy larga, sí, pero es estrecha y tiene el color del monte que la rodea. Verla desde el espacio sería como ver un pelo a tres kilómetros. El primer astronauta chino, **Yang Liwei**, subió en 2003 y cuando bajó se lo preguntaron. Dijo la verdad: que no la había visto. Hubo quien se llevó un disgusto, y hasta se habló de cambiar los libros del colegio.
 
 > Briska dice que ella tampoco ve la pelota cuando se la esconden debajo de un cojín y que no por eso deja de ser una pelota importantísima. Me parece un argumento.
 
@@ -38,7 +38,7 @@ Un muro solo no para a nadie. Si no hay quien lo vigile, se salta.
 
 La muralla era un **sistema**. Cada pocos cientos de metros, una torre con soldados. En los pasos de montaña, fortalezas con puertas, cuarteles y almacenes. Y por arriba, un camino ancho, lo bastante para que pasaran cinco caballos uno al lado del otro: la muralla era también una carretera por la cresta de los montes.
 
-Y tenía un sistema de avisos. Cuando un vigía veía venir enemigos, encendía una hoguera: de día con mucho **humo**, de noche con llama. La torre siguiente la veía y encendía la suya. Y la siguiente. Según cuántas hogueras, tantos enemigos: una, menos de cien; cinco, más de diez mil. El aviso corría cientos de kilómetros en unas horas, mucho más deprisa que un caballo.
+Y tenía un sistema de avisos. Cuando un vigía veía venir enemigos, encendía una hoguera: de día con mucho **humo**, de noche con llama. La torre siguiente la veía y encendía la suya. Y la siguiente. Según cuántas hogueras, tantos enemigos. El aviso corría cientos de kilómetros en unas horas, mucho más deprisa que un caballo.
 
 —¿Y con qué hacían el humo?
 

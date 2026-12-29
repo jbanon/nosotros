@@ -63,4 +63,4 @@ y de salida de 6 s, en bucle, a −28 LUFS. La versión así cambiada se compart
 
 ## Repaso de datos de historia (2026-12-29)
 
-Repaso de datos de historia (2026-12-29), contrastados en Wikipedia en inglés: «Ibn Battuta» (117.000 km), «University of al-Qarawiyyin», «Dar al-Magana». Sin fuente todavía: los más de cuarenta países y los cuatro mil manuscritos. Consultado todo el 2026-12-29.
+Repaso de datos de historia (2026-12-29), contrastados en Wikipedia en inglés: «Ibn Battuta» (117.000 km), «University of al-Qarawiyyin», «Dar al-Magana». Retirado del capítulo por no encontrar fuente: los más de cuarenta países y los cuatro mil manuscritos. Consultado todo el 2026-12-29.

@@ -4,7 +4,7 @@ El maestro Shi dice que hay una época de China que todos los chinos, si pudiera
 
 Entre los años 618 y 907 mandó en China la dinastía **Tang**. Su capital, **Chang'an**, donde hoy está Xi'an, tenía cerca de un **millón de habitantes** cuando casi ninguna ciudad de Europa llegaba a cincuenta mil.
 
-Era un rectángulo perfecto, rodeado de muralla, con las calles en cuadrícula: once de norte a sur, catorce de este a oeste. La avenida central medía ciento cincuenta metros de ancho. La ciudad estaba partida en más de cien barrios, cada uno con su tapia y sus puertas, que se cerraban de noche al toque de tambor.
+Era un rectángulo perfecto, rodeado de muralla, con las calles en cuadrícula: once de norte a sur, catorce de este a oeste. La avenida central medía ciento cincuenta metros de ancho. La ciudad estaba partida en barrios, cada uno con su tapia y sus puertas, que se cerraban de noche al toque de tambor.
 
 Y era el final de la Ruta de la Seda. En el Mercado del Oeste había persas, sogdianos, árabes, coreanos, japoneses, indios. Se vendían especias, vidrio, caballos, músicas que nadie había oído. Las damas de la corte montaban a caballo y jugaban al **polo**, que había llegado de Persia. Estaba de moda todo lo extranjero.
 

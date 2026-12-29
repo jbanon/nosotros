@@ -80,6 +80,8 @@ hecho falta corregir nada: «Forbidden City», «Puyi», «Qin's wars of unifica
 «Gunpowder», «Four Great Inventions», «Great Wall of China», «Zhang Qian», «Silk Road», «Ferghana horse», «Tang dynasty»,
 «Chang'an», «Tang poetry», «Du Fu», «Li Bai», «Zheng He», «Chinese treasure ship», «Santa María (ship)». Del cuento de la
 serpiente blanca, la caída de la pagoda en 1924: «Leifeng Pagoda».
-Sin confirmar en esas fuentes: la cantera a setenta kilómetros y la piedra de más de doscientas toneladas (Ciudad Prohibida),
-el mes de marzo de 1974, los seis metros de ancho de la muralla y las señales de humo, Meng Jiangnü, los más de cien barrios
-de Chang'an y la jirafa de 1414.
+Segunda fuente de datos menores: la cantera de Fangshan a 70 km y la losa de 200 toneladas, Rachel Carson Center («Distant
+roots of Beijing's palaces») y South China Morning Post; el hallazgo de marzo de 1974, BBC History Magazine; Meng Jiangnü,
+«Lady Meng Jiang» (Wikipedia en inglés); la jirafa llegada de Bengala en 1414, Museo Metropolitano de Nueva York («Giraffe
+with Two Keepers») y Smithsonian Magazine. Retirado por no encontrar fuente: los seis metros de ancho de la muralla, el
+código de las hogueras (una, menos de cien; cinco, más de diez mil) y los «más de cien barrios» de Chang'an.
