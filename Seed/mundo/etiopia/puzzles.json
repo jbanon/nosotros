@@ -1,0 +1,22 @@
+{
+  "puzzles": [
+    {
+      "id": "jebenas", "titulo": "Dos jebenas", "lugar": "Jebenas del centro de Etiopía", "w": 1280, "h": 1071,
+      "dato": "La jebena es la cafetera de Etiopía, y está hecha de barro. Tiene la panza redonda, un cuello largo, un asa que va del cuello a la panza y, en las de aquí, un pico aparte para servir. Dentro se pone el agua a hervir y luego se echa el café molido. Como el fondo es redondo, se apoya en un aro, igual que la de la izquierda. Y la tapa no es de barro. Es un tapón de paja.",
+      "pulga": "Son dos y no son iguales, aunque lo parecen. He mirado los picos: uno apunta a un lado y el otro, al otro, como dos que no se hablan. Briska ha metido la nariz en la más oscura para ver si quedaba algo. Queda el olor. Ha dicho que con el olor le vale, y ha vuelto a meterla. Tres veces. A la tercera se ha quedado dentro un rato, pensando, con la jebena puesta.",
+      "autor": "O.Mustafin", "licencia": "CC0", "fuente": "https://commons.wikimedia.org/wiki/File:Jebenas.jpg"
+    },
+    {
+      "id": "loba", "titulo": "La cazadora de la meseta", "lugar": "Lobo etíope en la meseta de Sanetti, montes Bale", "w": 1280, "h": 853,
+      "dato": "Más de la mitad de los lobos etíopes que quedan viven en los montes Bale, y este va cruzando una de sus mesetas. Tiene el pelo rojo y blanco y la cabeza larga y estrecha, que le viene bien para lo suyo: cazar roedores. Su presa preferida aquí es una rata topo de cabeza grande que vive en madrigueras. Los lobos etíopes viven en familia, en grupos que suelen ser de unos seis.",
+      "pulga": "Va andando entre esas matas grises, que parecen ovejas tumbadas y no lo son: lo he comprobado. No corre. Pone una pata, luego otra, con la cabeza baja, escuchando el suelo. Briska ha querido hacer lo mismo. Ha puesto una pata. Ha puesto otra. A la tercera ha pisado una mata, se ha asustado de la mata y ha salido corriendo en la dirección que no era. La loba ni se ha vuelto.",
+      "autor": "Laika ac", "licencia": "CC BY-SA 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Ethiopian_Wolf_(16131761899).jpg"
+    },
+    {
+      "id": "lobelias", "titulo": "Las plantas del penacho", "lugar": "Lobelias gigantes en los montes Simien", "w": 1280, "h": 912,
+      "dato": "Parecen palmeras y no lo son. Son lobelias gigantes, unas plantas que solo crecen en Etiopía, en lo alto de los montes Simien y de los montes Bale. Tienen un tronco grueso y, arriba, un penacho de hojas. Cuando florecen les sale del centro una espiga de flores violetas que puede medir tres metros y medio; con ella, la planta entera llega a los seis y medio. Y crece muy arriba, en la montaña.",
+      "pulga": "Las he contado y lo he dejado en treinta y tantas, porque las del fondo son muy pequeñas o están muy lejos, y eso desde aquí no se distingue. Briska se ha puesto debajo de la grande y ha mirado hacia arriba hasta caerse sentada. Ha preguntado si da cocos. No da. Ha preguntado entonces para qué es tan alta. No he sabido qué decirle. Se ha quedado debajo igual, por la sombra.",
+      "autor": "Bernard Gagnon", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Giant_lobelias.jpg"
+    }
+  ]
+}
