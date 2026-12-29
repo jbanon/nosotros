@@ -12,7 +12,7 @@ Esta mañana el maestro Baozi nos ha reunido para decirnos una cosa importante. 
 
 Y entonces vino el problema. El sello de Japón lo guarda el maestro de cada santuario, y nuestro maestro no sabía dónde lo había puesto.
 
-Lo buscamos en el altar. Lo buscamos debajo del torii. Lo buscamos dentro de la máquina de bebidas, que no tenía por qué, pero Briska quería mirar. Miramos en la caja de los farolillos, por si acaso, y solo había farolillos y un pelo mío de la ida.
+Lo buscamos en la escalera, peldaño a peldaño. Lo buscamos debajo del banco del patio. Lo buscamos dentro de la máquina de bebidas, que no tenía por qué, pero Briska quería mirar. Miramos en la caja de los farolillos, por si acaso, y solo había farolillos y un pelo mío de la ida.
 
 —Piense, maestro —dije yo—. ¿Cuándo lo vio por última vez?
 
