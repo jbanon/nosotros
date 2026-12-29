@@ -651,6 +651,10 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Cuento(Mexico, "urdemalas", "Pedro de Urdemalas y la olla que hervía sola", "Un pícaro que llegó en barco hace quinientos años, una olla sin lumbre y un árbol que daba monedas"),
         Historia(Mexico, "maiz", "La merienda que salió de aquí", "El maíz, que antes fue una hierba; el chocolate, que era amargo y era dinero; y el tomate, que estuvo doscientos años de adorno"),
         Historia(Mexico, "mayas", "El cero, otra vez", "Los mayas contaban de veinte en veinte, miraban el cielo sin un cristal e inventaron el cero por su cuenta, al otro lado del mundo"),
+        Cuento(Peru, "condor", "El zorro que subió a las nubes", "Un zorro con prisa, un cóndor con paciencia y una fiesta de la que cayeron el maíz y las papas: un cuento de los quechuas de los Andes"),
+        Cuento(Peru, "sapo", "La carrera del sapo y el zorro", "Un cerro muy alto, un zorro que corre sin guardar nada y un sapo con muchísimos primos"),
+        Historia(Peru, "caminos", "El camino grande", "Treinta mil kilómetros sin una rueda, unos muchachos que corrían por turnos y un puente de hierba que se hace nuevo cada año"),
+        Historia(Peru, "quipus", "Las cuentas con nudos", "Un país enorme sin letras que lo apuntaba todo en cuerdas: los quipus, sus guardianes y los que aún no sabemos leer"),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen

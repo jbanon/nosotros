@@ -31,6 +31,22 @@ Descargadas de Wikimedia Commons el 2026-12-29 (la miniatura de 1280 px que sirv
 Descargadas de Wikimedia Commons el 2026-12-29 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle.
 
+## Historia (`peru/historia/*.md`, imágenes en `img/mundo/peru/historia/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `camino.webp` | Tramo del camino inca entre Valle Colorado y Santa Ana, Argentina (2017) | <https://commons.wikimedia.org/wiki/File:Camino_inca.jpg> | Victoriacruz | CC BY-SA 4.0 |
+| `chasqui.webp` | Chasqui con pututu y quipu, dibujo a partir de Guamán Poma de Ayala | <https://commons.wikimedia.org/wiki/File:Chaski.jpg> | Peruvian19, a partir de Felipe Guamán Poma de Ayala (hacia 1615) | Dominio público |
+| `puente.webp` | Puente colgante sobre el Apurímac, grabado | <https://commons.wikimedia.org/wiki/File:Inca_bridge.jpg> | Ephraim George Squier (1877) | Dominio público |
+| `quipu.webp` | Quipu inca, Museo Larco, Lima (2014) | <https://commons.wikimedia.org/wiki/File:52_Quipu_Inca_Larco_Museum_Lima_Peru_1840.jpg> | bobistraveling | CC BY 2.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-29 y reducidas a 900 px de ancho como máximo, en WebP, sin más cambios.
+
+Cuentos: «El zorro que subió a las nubes» es el cuento quechua del zorro y el cóndor (el viaje del zorro al cielo), contado de
+nuevo y suavizado; lo estudió Efraín Morote Best («El tema del viaje al cielo», 1958) y hay una versión para niños de la Casa de
+la Literatura Peruana. «La carrera del sapo y el zorro» es un cuento popular quechua de los Andes («Atuqmantawan
+jamp'atumantawan»); una versión peruana figura en «Cuento popular andino», de Mario Razzeto. Contado de nuevo.
+
 ## Música (`Seed/mundo/peru/musica/`)
 
 | Fichero | Qué es | Origen | Autor | Intérprete | Licencia |
@@ -55,6 +71,7 @@ de 1,5 s y de salida de 6 s, en bucle, a −28 LUFS.
 
 Descartadas por Atlas: «El cóndor pasa» (Daniel Alomía Robles murió en 1942; en España aún tiene derechos), tres grabaciones
 modernas de charango y zampoña que no dicen qué pieza suena, y un huayno de fuente dudosa.
+
 
 ## Las palabras de los sellos (quechua)
 
