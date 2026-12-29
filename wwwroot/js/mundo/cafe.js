@@ -3,6 +3,7 @@
 (function () {
   const raiz = document.getElementById('cf'); if (!raiz) return;
   const M = window.CafeMotor, R = M.R;
+  const ROTULOS = ['abol', 'tona', 'tercera'];   // la tercera taza no se nombra en el juego (Arq): su nombre solo va en las reglas
   const $ = id => document.getElementById(id);
   const pantalla = $('cf-pantalla'), marco = $('cf-marco'), sala = $('cf-sala'), cartel = $('cf-cartel'), fila = $('cf-invitados'), briska = $('cf-briska');
   const D = JSON.parse($('cf-datos').textContent), DIAS = D.dias, hechos = D.hechos || {};
@@ -57,7 +58,7 @@
   function dice(t) { $('cf-dice').textContent = t; tDice = 2; }
   function flota(el, txt) { const a = sala.getBoundingClientRect(), r = el.getBoundingClientRect(), f = document.createElement('span'); f.className = 'cf-flota'; f.textContent = txt; f.style.left = Math.max(56, Math.min(a.width - 56, r.left - a.left + r.width / 2)) + 'px'; f.style.top = Math.max(2, r.top - a.top + 4) + 'px'; sala.appendChild(f); setTimeout(() => f.remove(), 900); }
   const PALABRA = { sarten: { vacia: () => 'Tostar', fuego: s => (s.t >= R.tueste ? '¡Dorado!' : 'Verde…'), quemado: () => 'Quemado' }, mortero: { vacio: () => '', grano: m => `${m.n}/${R.golpes} golpes`, molido: () => 'A la jebena' },
-    jebena: { vacia: () => 'Vacía', fuego: j => M.RONDAS[j.ronda] + '…', lista: j => `${M.RONDAS[j.ronda]} ×${j.tazas}`, posos: () => 'Echar agua' }, palomitas: { vacia: () => 'Hacer', fuego: () => '¡Pop! ¡Pop!', lista: p => `×${p.n}` } };
+    jebena: { vacia: () => 'Vacía', fuego: j => ROTULOS[j.ronda] + '…', lista: j => `${ROTULOS[j.ronda]} ×${j.tazas}`, posos: () => 'Echar agua' }, palomitas: { vacia: () => 'Hacer', fuego: () => '¡Pop! ¡Pop!', lista: p => `×${p.n}` } };
   /** El siguiente toque que tendría sentido (para señalarlo mientras se aprende). */
   function sugiere() {
     const { sarten: S, mortero: Mo, jebena: J } = st;
@@ -88,7 +89,7 @@
       const humor = g.e === 'bebe' ? 'bien' : g.pac < g.max * .3 ? 'mal' : '';
       pon(el.firstElementChild, 'g' + i, svg(BICHOS[g.quien](humor)));
       const p = el.querySelector('.cf-pide'); p.hidden = false;
-      p.textContent = g.e === 'palomitas' ? '🍿 palomitas' : g.e === 'bebe' ? 'mmm… ' + M.RONDAS[g.ronda - 1] : `☕ ${g.ronda + 1} de ${g.rondas}`;
+      p.textContent = g.e === 'palomitas' ? '🍿 palomitas' : g.e === 'bebe' ? 'mmm… ' + ROTULOS[g.ronda - 1] : `☕ ${g.ronda + 1} de ${g.rondas}`;
       barra(el, g.e === 'bebe' ? null : g.pac / g.max, g.pac < g.max * .3 ? 'mal' : g.pac < g.max * .6 ? 'ojo' : '');
     });
     briska.hidden = st.briska.e !== 'acecha';
@@ -102,7 +103,7 @@
       const el = e.en && elemento(e.en);
       if (PASOS[e.k]) guia.paso(PASOS[e.k]);
       if (e.k === 'sirve') { flota(el, `+${e.v}`); navigator.vibrate?.(20); }
-      else if (e.k === 'bereka') { flota(el, '¡Bendición! +40'); K.confeti(marco, 25, ['#ffd23f', '#1f7a4a', '#d2321e']); navigator.vibrate?.([30, 40, 30]); }
+      else if (e.k === 'bereka') { flota(el, '¡Tercera ronda! +40'); K.confeti(marco, 25, ['#ffd23f', '#1f7a4a', '#d2321e']); navigator.vibrate?.([30, 40, 30]); }
       else if (e.k === 'golpe') { el.classList.add('golpe'); setTimeout(() => el.classList.remove('golpe'), 80); navigator.vibrate?.(12); }
       else if (e.k === 'quemado') dice('Huele a chamusquina.');
       else if (e.k === 'rebosa') { flota(el, '¡Se sale!'); }
@@ -142,7 +143,7 @@
     dia = k; st = M.crear(DIAS[k], k + 1); fase = 'juego'; pausado = false; dibujado = {}; tDice = 0; cartel.hidden = true; $('cf-pausa').classList.remove('puesta');
     fila.innerHTML = Array.from({ length: R.sitios }, (_, i) => `<button type="button" class="cf-invitado libre" data-id="g${i}" aria-label="Invitado ${i + 1}"><span style="display:contents"></span><span class="cf-pide" hidden></span><i class="cf-barra"><u></u></i></button>`).join('');
     sala.querySelectorAll('.cf-flota').forEach(f => f.remove()); $('cf-dice').textContent = ''; $('cf-meta').textContent = 'meta ' + DIAS[k].meta;
-    $('cf-cual').textContent = `Día ${k + 1} · ${DIAS[k].nombre}`; K.callaGlobo(marco); guia.quita(); if (k === 0) guia.empieza(); else K.globo(marco, 'etiopia', ['Hoy piden palomitas. Qué casualidad.', 'Yo vigilo las palomitas. De muy cerca.', 'Tres rondas: abol, tona y bereka. Echa agua.', 'Vienen los vecinos. Todos a la vez, claro.', 'Hoy hay mercado y sed.', 'Fiesta. Que no falte café.', 'Ha venido el barrio entero. Respira.'][k - 1], 2600);
+    $('cf-cual').textContent = `Día ${k + 1} · ${DIAS[k].nombre}`; K.callaGlobo(marco); guia.quita(); if (k === 0) guia.empieza(); else K.globo(marco, 'etiopia', ['Hoy piden palomitas. Qué casualidad.', 'Yo vigilo las palomitas. De muy cerca.', 'Hoy hay tercera ronda. Echa agua.', 'Vienen los vecinos. Todos a la vez, claro.', 'Hoy hay mercado y sed.', 'Fiesta. Que no falte café.', 'Ha venido el barrio entero. Respira.'][k - 1], 2600);
     pinta();
   }
   function abre(k) { pantalla.hidden = false; document.documentElement.classList.add('cf-jugando'); monta(k); cancelAnimationFrame(raf); antes = performance.now(); raf = requestAnimationFrame(cuadro); }

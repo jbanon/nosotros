@@ -84,6 +84,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-29 · Café de Etiopía: la tercera taza ya no se nombra dentro del juego («tercera»); los tres nombres quedan una vez en las reglas, sin traducir.
 - 2026-12-29 · Calcetín perdido, capítulo 2 «Debajo del sofá» (se abre el 9-1-2027): cuatro escenas a tamaño de pulga, mando gigante, museo y un panel nuevo de escuchar y repetir; dibujos por capítulo en `_CalcetinCapN.cshtml` (Opus).
 - 2026-12-29 · Auditoría de sorpresas de «Briska por el mundo»: cada país declara sus juegos en `MundoBriska.Pais.Juegos` (obligatorio) y de ahí sale lo que se tapa; tampoco cuentan en «Nuestro 2026» ni en Récords los murdokus y Briskas de paradas cerradas. Repaso al arrancar en desarrollo (`Services/Sorpresas.cs`, `dotnet run -- --sorpresas`) y recorrido de la app como alguien de la familia (`tools/mundo/sorpresas.js`) (Opus).
 - 2026-12-29 · El Rally estaba fuera de los juegos de parada cerrada: su récord habría salido en Récords y en las noticias antes del 4-3. Añadido; y el cómic tampoco cuenta nada de una parada cerrada (Opus).
