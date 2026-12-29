@@ -1,8 +1,8 @@
-En el pueblo del molino hay una señora que lleva el correo y que es del sur, de la parte verde, donde llueve. Es gunditjmara. Me lo ha dicho ella, y me lo ha escrito en el cuaderno con su letra, para que no lo ponga mal.
+En la oficina de correos del pueblo del molino hay un mapa de Australia clavado en la pared, grande, con chinchetas. Abajo del todo, en la parte verde, donde llueve, hay una chincheta roja y un nombre: Budj Bim. Al lado han puesto un folleto de la UNESCO, que es la gente que lleva la lista de las cosas del mundo que hay que cuidar.
 
-Le he preguntado qué hay en su tierra. Me ha dicho que piedras, agua y anguilas. Y que con esas tres cosas su gente hizo algo que hoy vienen a ver ingenieros de todo el mundo.
+Me lo he leído entero, que para eso soy archivera. Habla de la tierra del pueblo gunditjmara. Dice que allí hay piedras, agua y anguilas, y que con esas tres cosas los gunditjmara hicieron algo que hoy vienen a ver ingenieros de todo el mundo.
 
-Briska ha preguntado si las anguilas se comen. La señora ha dicho que de eso iba la cosa.
+Briska ha preguntado si las anguilas se comen. Le he dicho que de eso iba la cosa.
 
 ## El volcán
 
@@ -50,7 +50,7 @@ Yo lo he mirado, porque soy archivera: las pirámides de Egipto, que vimos hace 
 
 —¿Y siguen? —preguntó Briska.
 
-—Algunos se pueden ver. Y el lago grande, que lo habían secado hace setenta años para poner vacas, lo han vuelto a llenar. Lo pidió mi gente, y lo arreglaron en 2010. Las anguilas volvieron solas.
+—Algunos se pueden ver. Y el lago grande, que lo habían secado hace unos setenta años para poner vacas, lo han vuelto a llenar. Lo pidieron los gunditjmara, y se arregló en 2010. Las anguilas volvieron solas.
 
 ## Las casas
 
@@ -64,7 +64,7 @@ Briska ha olido el aire.
 
 —¿Ahumadas a qué huelen?
 
-—A que te quedas —ha dicho la señora del correo.
+—A humo. Y a que de allí no te mueves, me imagino.
 
 ## Hoy
 
@@ -72,9 +72,9 @@ En 2019, Budj Bim entró en la lista del **Patrimonio de la Humanidad**, que es 
 
 Fue el primer sitio de Australia que entró en esa lista solo por lo que hizo allí un pueblo aborigen.
 
-Lo cuidan los propios gunditjmara. Tienen guardas, que son gente suya, y enseñan los canales a quien va. Y siguen tejiendo nasas con las mismas hierbas: la señora del correo sabe. Dice que su abuela la enseñó, y que a su abuela, la suya.
+Lo cuidan los propios gunditjmara. Tienen guardas, que son gente suya, y enseñan los canales a quien va. Y siguen tejiendo nasas con las hierbas de allí: es un saber que ha pasado de mayores a pequeños todo este tiempo.
 
-—¿Cuántas abuelas son seis mil seiscientos años? —preguntó Briska.
+—¿Cuántas abuelas seguidas son seis mil seiscientos años? —preguntó Briska.
 
 Hice la cuenta en el margen. Salen más de doscientas, una detrás de otra.
 
@@ -82,7 +82,7 @@ Briska intentó imaginarse doscientas abuelas en fila. Dice que llegó a once.
 
 ## Lo que pregunta la maestra
 
-La maestra Ru había escuchado a la sombra del árbol blanco, mirando hacia el sur, que es de donde es la señora.
+La maestra Ru había escuchado a la sombra del árbol blanco, mirando hacia el sur, que es hacia donde cae la chincheta roja.
 
 —Qué había —dijo.
 
@@ -104,6 +104,6 @@ Pausa. De las largas. La cría asomó.
 
 —Ya.
 
-> Para el archivo: en Budj Bim, en el sur de Australia, el pueblo gunditjmara hizo con la piedra de un volcán canales, presas y trampas para criar anguilas. El canal más antiguo que se ha medido tiene unos seis mil seiscientos años. Es Patrimonio de la Humanidad desde 2019 y lo cuidan ellos. La señora del correo dice que en su tierra nunca hubo que ir a buscar la comida: la comida venía, dos veces al año, y ellos le decían por dónde.
+> Para el archivo: en Budj Bim, en el sur de Australia, el pueblo gunditjmara hizo con la piedra de un volcán canales, presas y trampas para criar anguilas. El canal más antiguo que se ha medido tiene unos seis mil seiscientos años. Es Patrimonio de la Humanidad desde 2019 y lo cuidan ellos. He apuntado lo que más me ha gustado: allí no había que ir a buscar la comida. La comida venía, dos veces al año, y ellos le decían por dónde.
 
 Al lado del depósito de agua hay un reguero que va hasta el abrevadero. Briska se ha pasado la tarde poniéndole piedras, para llevar el agua hacia la sombra. Le ha salido un canal bastante decente. Luego ha querido pasar al otro lado, lo ha saltado sin mirar y ha caído dentro, de plano, en su propia obra. Dice que estaba probando si aguantaba. Aguantó. Los primos han tomado nota de dónde está.
