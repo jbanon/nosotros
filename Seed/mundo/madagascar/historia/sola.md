@@ -50,7 +50,7 @@ Eso pasa mucho en esta isla: como faltaban muchos animales, los que había se re
 
 Y había otros que ya no están.
 
-Cuando llegaron las primeras personas, en la isla vivían lémures tan grandes como un gorila, que andaban despacio por las ramas gordas. Y vivía un pájaro que no volaba: el ave elefante.
+Cuando llegaron las primeras personas, en la isla vivían lémures tan grandes como un gorila. Y vivía un pájaro que no volaba: el ave elefante.
 
 Medía tres metros de alto. Pesaba más de quinientos kilos, como siete u ocho personas mayores juntas. Es uno de los pájaros más grandes que ha habido nunca.
 
