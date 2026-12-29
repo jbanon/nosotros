@@ -33,6 +33,24 @@ Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de lado mayor (más una
 sin más cambios;
 en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle.
 
+## Historia (`eeuu/historia/*.md`, imágenes en `img/mundo/eeuu/historia/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `planeador.webp` | Tercer planeador de los Wright, Kill Devil Hills, 10 de octubre de 1902 | <https://commons.wikimedia.org/wiki/File:1902_Wright_Brothers'_Glider_Tests_(13066000785).jpg> | NASA (en «The Commons» de Flickr) | Sin restricciones de derechos conocidas |
+| `vuelo.webp` | Primer vuelo del Wright Flyer, 17 de diciembre de 1903 | <https://commons.wikimedia.org/wiki/File:First_flight2.jpg> | John T. Daniels (Biblioteca del Congreso) | Dominio público |
+| `hermanos.webp` | Los hermanos Wright en Belmont Park, octubre de 1910 | <https://commons.wikimedia.org/wiki/File:Wright_Brothers_in_1910.jpg> | Cole & Co. (Biblioteca del Congreso) | Dominio público |
+| `silabario.webp` | Silabario cheroqui en el orden original de Sequoyah | <https://commons.wikimedia.org/wiki/File:Sequoyah_Arranged_Syllabary.png> | Robfergusonjr, modificado por AmazingJus | Dominio público |
+| `sequoyah.webp` | Sequoyah con su silabario, litografía del siglo XIX | <https://commons.wikimedia.org/wiki/File:Sequoyah.jpg> | Lehman y Duval, según Henry Inman, copia de un retrato de Charles Bird King | Dominio público |
+| `imprenta.webp` | Prensa histórica en New Echota, Georgia | <https://commons.wikimedia.org/wiki/File:Historic_Cherokee_printing_press_at_New_Echota_in_Gordon_County,_Georgia_(4b7483b1-e7da-4420-ba1f-d74a3588ed06).JPG> | Servicio de Parques Nacionales de EE. UU. | Dominio público |
+
+Descargadas de Wikimedia Commons el 2026-12-29 y reducidas a 1000 px de ancho como máximo, en WebP, sin más cambios (salvo `imprenta.webp`, recortada por arriba y por abajo).
+
+Cuentos: «Por qué la ardilla tiene rayas» es un relato tradicional de los pueblos haudenosaunee (iroqueses), contado de nuevo; hay
+versiones recogidas por escrito desde el siglo XIX (entre otras, «The Chipmunk's Stripes», en «Seneca Myths and Folk Tales», 1923,
+de Arthur C. Parker, él mismo seneca, en dominio público); cambian en los detalles de una a otra. «Paul Bunyan y el buey azul» viene de los cuentos de exagerar de los campamentos de
+leñadores del norte, sin autor, contado de nuevo.
+
 ## Música (`Seed/mundo/eeuu/musica/`)
 
 | Fichero | Qué es | Origen | Autor | Intérprete | Licencia |

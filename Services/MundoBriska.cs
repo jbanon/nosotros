@@ -592,6 +592,10 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Cuento(Senegal, "alreves", "El árbol plantado del revés", "Por qué el baobab tiene las raíces arriba, contado de dos maneras, para elegir"),
         Historia(Senegal, "griots", "La gente que se acuerda de todo", "Los griots, la kora de veintiuna cuerdas y Sunyata, el niño que no andaba y fundó un imperio"),
         Historia(Senegal, "baobab", "El vecino más viejo del pueblo", "El baobab: mil años sin llevar la cuenta, agua en el tronco, pan de mono y una flor que dura una noche"),
+        Cuento(Eeuu, "ardilla", "Por qué la ardilla tiene rayas", "Un oso que lo podía todo, una ardilla que esperó toda la noche y lo estropeó al final: un cuento de los pueblos haudenosaunee"),
+        Cuento(Eeuu, "bunyan", "Paul Bunyan y el buey azul", "Un cuento de exagerar de los leñadores: un gigante, un buey azul y diez mil lagos que son pisadas"),
+        Historia(Eeuu, "wright", "Doce segundos", "Wilbur y Orville Wright, mecánicos de bicicletas: mil caídas en una playa y el primer vuelo, en 1903"),
+        Historia(Eeuu, "sequoyah", "El hombre que inventó las letras él solo", "Sequoyah, platero cheroqui que no sabía leer: doce años, ochenta y cinco signos y una hija de seis años"),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen
