@@ -1,0 +1,22 @@
+{
+  "puzzles": [
+    {
+      "id": "koala", "titulo": "El que duerme veinte horas", "lugar": "Koala en un eucalipto", "w": 1280, "h": 853,
+      "dato": "El koala no es un oso, aunque lo parezca: es un marsupial, pariente del canguro, y lleva a la cría en una bolsa. Come solo hojas de eucalipto, que alimentan muy poco y además son venenosas para casi todos los demás. A él no le hacen daño, pero tiene que digerirlas muy despacio, y para gastar lo menos posible duerme hasta veinte horas al día, encajado en una horquilla. Casi no baja a beber: el agua la saca de las hojas. Y tiene en los dedos unas huellas tan parecidas a las nuestras que cuesta distinguirlas.",
+      "pulga": "Lo hemos encontrado gracias a mí, que miro hacia arriba. Estaba dormido. Briska ha querido despertarlo para saludar y ha saltado contra el tronco, sin fijarse en cuál. Era el árbol de al lado. Ha estado un rato ladrándole a un eucalipto vacío. El koala ha abierto un ojo, ha visto de qué se trataba y lo ha cerrado. He apuntado: «veinte horas de sueño y cuatro de no hacer caso». Briska dice que dormir tanto es perder el tiempo. Lo ha dicho bostezando.",
+      "autor": "Vovogov90", "licencia": "CC0", "fuente": "https://commons.wikimedia.org/wiki/File:Koala_Resting_in_a_Tree.jpg"
+    },
+    {
+      "id": "quokka", "titulo": "El que parece que sonríe", "lugar": "Quokka en la isla Rottnest", "w": 1280, "h": 960,
+      "dato": "El quokka es un canguro en pequeño, del tamaño de un gato, con las orejas redondas y una boca que parece estar siempre sonriendo. Vive casi solo en una isla que hay frente a la ciudad de Perth. En 1696 llegó allí un capitán holandés, vio el suelo lleno de quokkas, creyó que eran ratas enormes y llamó a la isla Rottnest, que quiere decir «nido de ratas». El nombre se quedó. En la isla no hay coches, solo bicicletas, y a los quokkas no se les puede tocar ni dar de comer: se acercan ellos.",
+      "pulga": "Este se acercó él. Vino derecho, a saltitos, hasta ponerle el hocico delante a Briska, que no se lo esperaba. Briska dio un salto hacia atrás, que es una dirección en la que tampoco mira. Detrás había un aparcamiento de bicicletas. Cayeron once, una detrás de otra, muy despacio, como fichas. El quokka no se movió. Seguía sonriendo. Briska dice que se reía de ella. Yo creo que es la cara que tiene, pero en este caso no pondría la pata en el fuego.",
+      "autor": "Matthew.crompton", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Curious_Quokka.jpg"
+    },
+    {
+      "id": "wombat", "titulo": "El de la caca cuadrada", "lugar": "Wombat joven en la isla Maria, Tasmania", "w": 1280, "h": 1114,
+      "dato": "El wombat parece un oso pequeño con las patas cortas, y es el mejor excavador de Australia: hace túneles de veinte metros o más, con varias habitaciones. Su bolsa se abre hacia atrás, para que a la cría no le entre tierra cuando la madre cava. Tiene el trasero duro como una tabla, y si algo lo persigue se mete en la madriguera y tapa la entrada con él. Y hace una cosa que no hace ningún otro animal del mundo: la caca en forma de cubo, como dados. La deja encima de las piedras para decir que por ahí vive él, y así no rueda.",
+      "pulga": "He encontrado seis dados encima de un tronco y los he medido: dos centímetros de lado. Los he apuntado como hallazgo científico. Briska los ha olido y ha dicho que de científico, nada. Luego ha visto una piedra gris y redonda en mitad del prado y la ha saltado sin mirar. La piedra ha levantado la cabeza. Briska ha caído al otro lado, sentada en la puerta de una madriguera, que tenía su medida justa. Ha habido que tirar. El wombat ha esperado a que acabáramos para entrar en su casa.",
+      "autor": "Charles J. Sharp", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Common_wombat_(Vombatus_ursinus_tasmaniensis)_juvenile_Maria_Island.jpg"
+    }
+  ]
+}

@@ -3,6 +3,34 @@
 Los dibujos de la parada (la maestra Ru y su cría, el paisaje de la cabecera, el canguro del mapa y las seis Briskas) son
 propios. El juego «La batalla de los canguros» es de Sonnet.
 
+## Un paseo por Australia (`australia/tour.json`, imágenes en `img/mundo/australia/tour/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `canguros.webp` | Canguros grises de Forester en el parque nacional de Narawntapu, Tasmania (2005) | <https://commons.wikimedia.org/wiki/File:Forrester-Kangaroo-mob.jpg> | PanBK | CC BY-SA 3.0 |
+| `uluru.webp` | Uluru al atardecer (2018) | <https://commons.wikimedia.org/wiki/File:Golden_Uluru_Sunset.jpg> | Matheus Hobold Sovernigo | CC BY-SA 4.0 |
+| `arrecife.webp` | Corales cerca del arrecife Michaelmas, Gran Barrera (2017) | <https://commons.wikimedia.org/wiki/File:Great_Barrier_Reef_Corals.jpg> | Gökhan Tolun | CC BY-SA 4.0 |
+| `opera.webp` | La Ópera de Sídney desde el transbordador (2009) | <https://commons.wikimedia.org/wiki/File:Sydney_-_Sydney_Opera_House_from_Ferry_(4158142457).jpg> | eyeintim | CC BY 2.0 |
+| `daintree.webp` | Cabo Tribulation, selva de Daintree (2017) | <https://commons.wikimedia.org/wiki/File:Cape_tribulation.jpg> | Mwarnes | CC BY-SA 4.0 |
+| `kakadu.webp` | Billabong en el parque nacional de Kakadu (2010) | <https://commons.wikimedia.org/wiki/File:Billabong,_Kakadu_National_Park,_Northern_Territory,_Australia_(10226114594).jpg> | Romain Pontida | CC BY-SA 2.0 |
+| `bungle.webp` | Cúpulas del parque nacional de Purnululu (2007) | <https://commons.wikimedia.org/wiki/File:00_2117_Purnululu_National_Park_(Australia).jpg> | W. Bulach | CC BY-SA 4.0 |
+| `hillier.webp` | Lago Hillier, isla Middle (2016) | <https://commons.wikimedia.org/wiki/File:Pink_Lake_(Lake_Hillier)_on_Middle_Island_off_the_coast_of_Esperance_Western_Australia.jpg> | Yodaobione | CC BY-SA 4.0 |
+| `tasmania.webp` | El monte Cradle tras el lago Dove (2008) | <https://commons.wikimedia.org/wiki/File:Cradle_Mountain_Behind_Dove_Lake.jpg> | Bjørn Christian Tørrissen | CC BY-SA 3.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-29 (la miniatura de 1280 px que sirve Commons), pasadas a WebP, sin más cambios. El autor y la
+licencia de cada foto van en `tour.json` para enseñarlos junto a la lámina.
+
+## Puzzles (`img/mundo/australia/puzzles/`)
+
+| Fichero | Qué es | Origen | Autor | Licencia |
+|---|---|---|---|---|
+| `koala.webp` | Koala descansando en un árbol (2025) | <https://commons.wikimedia.org/wiki/File:Koala_Resting_in_a_Tree.jpg> | Vovogov90 | CC0 |
+| `quokka.webp` | Quokka en la isla Rottnest (2014) | <https://commons.wikimedia.org/wiki/File:Curious_Quokka.jpg> | Matthew.crompton | CC BY-SA 4.0 |
+| `wombat.webp` | Wombat joven en la isla Maria, Tasmania (2023) | <https://commons.wikimedia.org/wiki/File:Common_wombat_(Vombatus_ursinus_tasmaniensis)_juvenile_Maria_Island.jpg> | Charles J. Sharp | CC BY-SA 4.0 |
+
+Descargadas de Wikimedia Commons el 2026-12-29 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
+sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle.
+
 ## Las palabras de los sellos
 
 En inglés, comprobadas en el Wikcionario inglés (en.wiktionary.org, 2026-12-29): *g'day* (saludo coloquial de Australia:
