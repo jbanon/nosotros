@@ -4511,6 +4511,138 @@
         0
       ],
       "explicacion": "Empieza por Briska. No estaba en la escalera, así que de su pareja vale la otra cosa: tenía lana enredada en una pata. La sobrina no tenía barro y la lana ya es de Briska: tenía la brizna en la oreja, y el barro era del cuy. Si la sobrina tenía la brizna, de su pareja no vale la escalera. Tampoco estaba en la fuente, porque allí nadie tenía brizna. Estaba junto a la estaca, tumbada, sin tocar nada. A Briska, que no estaba en la escalera, le queda la fuente, y al cuy, la escalera. Briska había pasado antes junto a la cuerda, se le enganchó una pata, tiró para soltarse y, de tanto tirar, hizo un nudo. Luego se fue a beber con un hilo de lana colgando. El guardián ha deshecho el nudo. Briska ha preguntado si, ya que estaba hecho, no podía contar como llama."
+    },
+    {
+      "id": "baqueta-que-faltaba",
+      "titulo": "La baqueta que faltaba",
+      "dificultad": "fácil",
+      "coleccion": "brasil",
+      "protagonistas": [
+        "Briska",
+        "el maestro Tatu"
+      ],
+      "caso": "Los tambores pequeños se tocan con dos palos finos, uno en cada mano. Hoy, al empezar el ensayo, un vecino ha abierto su funda y solo había uno. Con un palo solo se puede tocar, pero suena a la mitad. El maestro Tatu estaba detrás del tambor grande, que es más alto que él, y desde ahí no se ve nada. Dice que oyó un «clac» de madera y un aleteo, que contó «um, dois» y que siguió a lo suyo. En la calle había tres: Briska, el niño que enseña a mover los hombros y el loro de la vecina del segundo. Cada uno estaba en un sitio y cada uno tenía una cosa. Quien tenía un palo se llevó la baqueta.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El niño",
+            "El loro"
+          ],
+          "cortos": [
+            "Briska",
+            "Niño",
+            "Loro"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto a los tambores",
+            "En la ventana",
+            "En la escalera"
+          ],
+          "cortos": [
+            "Tambores",
+            "Ventana",
+            "Escalera"
+          ]
+        },
+        {
+          "nombre": "¿Qué tenía?",
+          "items": [
+            "Un palo",
+            "Una galleta",
+            "Una cuerda"
+          ],
+          "cortos": [
+            "Palo",
+            "Galleta",
+            "Cuerda"
+          ]
+        }
+      ],
+      "pistas": [
+        "El loro no estaba en la escalera. No le gusta el suelo.",
+        "El niño no tenía un palo. Tenía las dos manos ocupadas en otra cosa.",
+        "El niño no estaba en la escalera. Desde allí no se ven bien los hombros.",
+        "El loro no estaba junto a los tambores. Le asustan cuando arrancan.",
+        "De Briska, una cosa o la otra, pero no las dos: o estaba en la ventana, o tenía una galleta."
+      ],
+      "remate": "Un «clac», un aleteo y una baqueta de menos. ¿Quién tenía un palo?",
+      "solucion": [
+        2,
+        1,
+        0
+      ],
+      "explicacion": "El loro no estaba en la escalera ni junto a los tambores: estaba en la ventana. El niño tampoco estaba en la escalera, y la ventana ya es del loro, así que estaba junto a los tambores. Para la escalera queda Briska. De Briska vale una cosa o la otra: como no estaba en la ventana, tenía una galleta. El niño no tenía un palo y la galleta es de Briska: tenía una cuerda. El palo era del loro. Bajó, lo cogió con el pico y se lo subió a la ventana, donde lleva toda la tarde dándole golpecitos a la reja. La vecina del segundo ha devuelto la baqueta. Dice que el loro, de compás, no va mal."
+    },
+    {
+      "id": "cosa-que-no-rascaba",
+      "titulo": "La cosa que rasca, que no rascaba",
+      "dificultad": "difícil",
+      "coleccion": "brasil",
+      "protagonistas": [
+        "Briska",
+        "el maestro Tatu"
+      ],
+      "caso": "La cosa que rasca se llama reco-reco: es un tubo con rayas, y se toca pasándole un palito por encima. Hoy no rascaba. El palito se quedaba pegado a la mitad y, en vez de «rac-rac», hacía «ñic». Alguien había dejado las rayas llenas de algo dulce, rojo y muy pegajoso. El maestro Tatu estaba detrás del tambor grande y desde ahí no se ve nada. Dice que olió a guayaba, que le pareció buena señal y que contó «um, dois». Durante el descanso había tres cerca del reco-reco: Briska, la señora del pandero y el niño que enseña a mover los hombros. Cada uno estaba en un sitio y cada uno tenía una cosa. Quien tenía dulce de guayaba en los dedos pringó el reco-reco.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "La señora del pandero",
+            "El niño"
+          ],
+          "cortos": [
+            "Briska",
+            "Señora",
+            "Niño"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En el bordillo",
+            "Junto a los panderos",
+            "En la ventana"
+          ],
+          "cortos": [
+            "Bordillo",
+            "Panderos",
+            "Ventana"
+          ]
+        },
+        {
+          "nombre": "¿Qué tenía?",
+          "items": [
+            "Una pelota",
+            "Un abanico",
+            "Dulce de guayaba"
+          ],
+          "cortos": [
+            "Pelota",
+            "Abanico",
+            "Guayaba"
+          ]
+        }
+      ],
+      "pistas": [
+        "El niño no estaba en la ventana. Lo habían llamado dos veces para que subiera, y nada.",
+        "De la señora del pandero, una cosa o la otra, pero no las dos: o estaba en el bordillo, o tenía un abanico.",
+        "Briska no tenía un abanico. Lo probó una vez y se dio en el hocico.",
+        "De Briska, también una cosa o la otra, pero no las dos: o estaba junto a los panderos, o tenía un abanico.",
+        "El niño no tenía una pelota. Se la habían quitado por botarla a destiempo."
+      ],
+      "remate": "Un «ñic» donde iba un «rac» y olor a guayaba. ¿Quién tenía dulce en los dedos?",
+      "solucion": [
+        2,
+        0,
+        2
+      ],
+      "explicacion": "Empieza por Briska. No tenía un abanico, así que de su pareja vale la otra cosa: estaba junto a los panderos. El niño no estaba en la ventana, y los panderos ya son de Briska: estaba en el bordillo. Para la ventana queda la señora del pandero. Si la señora no estaba en el bordillo, de su pareja vale el abanico. El niño no tenía una pelota y el abanico es de la señora: tenía dulce de guayaba. La pelota era de Briska. El niño se había comido el dulce en el bordillo y luego quiso probar el reco-reco sin lavarse las manos. No lo hizo por fastidiar: dice que quería ver si sonaba más dulce. Lo han lavado con agua, al reco-reco y al niño. Briska se ha ofrecido a limpiar las rayas con la lengua, y ha empezado antes de que nadie le contestara."
     }
   ]
 }

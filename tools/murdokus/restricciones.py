@@ -579,4 +579,18 @@ CASOS = {
         lambda ab, ac, bc: (ab[1] == 1) != (ac[1] == 2),
         lambda ab, ac, bc: bc[2] != 2,
     ],
+    "baqueta-que-faltaba": [
+        lambda ab, ac, bc: ab[2] != 2,
+        lambda ab, ac, bc: ac[1] != 0,
+        lambda ab, ac, bc: ab[1] != 2,
+        lambda ab, ac, bc: ab[2] != 0,
+        lambda ab, ac, bc: (ab[0] == 1) != (ac[0] == 1),
+    ],
+    "cosa-que-no-rascaba": [
+        lambda ab, ac, bc: ab[2] != 2,
+        lambda ab, ac, bc: (ab[1] == 0) != (ac[1] == 1),
+        lambda ab, ac, bc: ac[0] != 1,
+        lambda ab, ac, bc: (ab[0] == 1) != (ac[0] == 1),
+        lambda ab, ac, bc: ac[2] != 0,
+    ],
 }
