@@ -1,0 +1,22 @@
+{
+  "puzzles": [
+    {
+      "id": "alpacas", "titulo": "Las de la lana", "lugar": "Alpacas en Vinicunca", "w": 1280, "h": 842,
+      "dato": "Estas dos son alpacas. Se parecen a las llamas, pero son más pequeñas, tienen la cara más corta y las orejas rectas, y sobre todo tienen lana: tanta que hay que esquilarlas cada año, y tan fina y tan caliente que con ella se hacen los jerséis y las mantas de la montaña. La llama es más alta, tiene las orejas curvadas hacia dentro y sirve para llevar carga. Las dos son primas del camello, sin joroba, y las dos las criaron los pueblos de los Andes hace unos seis mil años a partir de sus parientes salvajes: el guanaco y la vicuña. Los pompones de colores no son de adorno: cada familia pone los suyos, para saber de quién es cada una.",
+      "pulga": "Briska ha preguntado si estas también escupen. Sí: escupen todas las de la familia. Entre ellas, sobre todo, para decirse «eso es mío». Ha dado un paso atrás. Luego ha preguntado por qué ella no tiene pompones. Le he dicho que nadie duda de quién es. He mirado la lana con la lupa. Es finísima. Ahí dentro tiene que vivirse muy bien. No he preguntado.",
+      "autor": "Alec Gamoff", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Alpacas_in_Vinicunca.jpg"
+    },
+    {
+      "id": "machupicchu", "titulo": "La montaña vieja", "lugar": "Machu Picchu al atardecer", "w": 1280, "h": 1249,
+      "dato": "El nombre es quechua y quiere decir, más o menos, «montaña vieja». El pico de detrás, el que parece un colmillo, es Huayna Picchu, «montaña joven». Los incas no dejaron escrito cómo llamaban ellos a la ciudad. Durante casi cuatrocientos años, fuera de estos valles no la conoció casi nadie. Los campesinos de la zona sí: sabían de sobra que estaba ahí, y algunas familias sembraban en sus terrazas. En 1911, un niño de aquí guio hasta arriba a un profesor de Estados Unidos, Hiram Bingham, que hizo fotos y lo contó en una revista. Entonces se enteró el resto del mundo. Hoy la visitan más de un millón de personas al año, y hay que pedir turno.",
+      "pulga": "He apuntado «descubierta en 1911» y lo he tachado. No se puede descubrir un sitio donde ya hay gente sembrando maíz. He puesto: «en 1911 se lo enseñaron a uno de fuera». Briska dice que a ella también se lo ha enseñado una de dentro, la maestra, y que por lo tanto la ha descubierto ella. No le he discutido: estaba tumbada, recuperando el aire.",
+      "autor": "Martin St-Amant (S23678)", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:80_-_Machu_Picchu_-_Juin_2009_-_edit.jpg"
+    },
+    {
+      "id": "condor", "titulo": "Tres metros de alas", "lugar": "Cóndor joven sobre el Colca", "w": 1280, "h": 853,
+      "dato": "Este cóndor es joven: por eso es pardo. De mayor se volverá negro, con un collar de plumas blancas como una bufanda y una mancha blanca en cada ala. Tarda unos seis años en cambiar de color. Las plumas de las puntas, abiertas como dedos, le sirven para notar el aire y girar sin esfuerzo. La cabeza no tiene plumas, y eso tiene su explicación: el cóndor no caza, come animales que ya han muerto, y una cabeza pelada se limpia mejor. Hace un trabajo que nadie más quiere: deja la montaña limpia. Las parejas ponen un solo huevo cada dos años, y cuidan del pollo entre los dos durante más de un año.",
+      "pulga": "Briska ha preguntado si se le puede llamar para que baje. No baja: va a lo suyo, mirando el suelo desde muy arriba. Ve un animal caído desde lejísimos. Me he metido debajo de la oreja de Briska, por si ve pulgas. He pensado en lo de limpiar la montaña. Las que hacemos trabajos pequeños que nadie agradece tendríamos que tener también tres metros de alas.",
+      "autor": "Thomas Fuhrmann", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Andean_condor_(Vultur_gryphus)_at_Colca_Canyon.jpg"
+    }
+  ]
+}
