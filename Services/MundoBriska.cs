@@ -928,6 +928,10 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Cuento(Etiopia, "arboles", "Los árboles y el hacha", "Todos los árboles del mundo se reúnen para librarse del hacha, y un eucalipto levanta una rama. Un cuento corto, contado en la región de Amhara."),
         Historia(Etiopia, "lucy", "Lucy, la que andaba de pie", "Una mañana de 1974, en un barranco de Hadar, asoma un trocito de hueso. Tres semanas después hay un esqueleto de 3,2 millones de años, con nombre de canción."),
         Historia(Etiopia, "cafe", "La fruta roja", "Un arbusto de los bosques de Etiopía, la leyenda de un pastor y sus cabras, un puerto que se llamaba Moca y cómo dos semillas acabaron en las tazas de medio mundo."),
+        Cuento(Espana, "cigarron", "Juan Cigarrón", "Un adivino que no adivina nada, un rey sin plata, tres días de encierro y un saltamontes en una mano cerrada. Lo cuenta Briska, de principio a fin."),
+        Cuento(Espana, "deseos", "Los deseos", "Un hada baja por la chimenea y regala tres deseos a dos viejos. El primero se gasta en una morcilla. Lo cuenta Briska, y eso tiene mérito."),
+        Historia(Espana, "altamira", "La niña que miró al techo", "Un perro atrapado entre unas rocas, una cueva cerrada trece mil años y una niña de ocho que mira hacia arriba y ve bisontes. Altamira, 1879."),
+        Historia(Espana, "vuelta", "Dieciocho", "Cinco barcos salen de Sevilla en 1519 a buscar unas islas. Tres años después vuelve uno, con dieciocho hombres y un día de menos: la primera vuelta al mundo."),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen
