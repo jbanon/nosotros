@@ -471,7 +471,30 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
-    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia, Marruecos, Senegal, Eeuu, Mexico];
+    /// <summary>La decimoséptima parada. Solo existe para los demás a partir de <c>Abre</c>. El juego (la llama) lo hace Sonnet.
+    /// Los sellos van en quechua con letras latinas, cada palabra comprobada en el glosario básico de quechua de la Dirección
+    /// de Cultura de Cusco (ver Seed/mundo/peru/CREDITOS.md).</summary>
+    public static readonly Pais Peru = new("peru", "Perú", "Perú", "qu", "/Mundo/Peru")
+    {
+        Parada = "Decimoséptima parada", Icono = "mu-llama", Maestro = "La maestra Sumaq", Lon = -72.5, Lat = -13.2, Episodio = 17, RotuloAbajo = true,   // Machu Picchu
+        Abre = new DateTime(2027, 4, 15, 16, 0, 0),
+        Resumen = "La maestra Sumaq, una llama de las terrazas que mastica mientras piensa y escupe solo si le meten prisa; cinco pruebas, seis Briskas y unas piedras que, una vez empujadas, no vuelven.",
+        Emoji = "🦙", SalaTexto = "Seis disfraces más. La del cóndor ha intentado despegar desde un muro.", BriskaSello = "llama",
+        Pruebas =
+        [
+            new("arcade", "rumi", "rumi · piedra", "La prueba de la cabeza", "La llama de Briska: empujar piedras a su sitio. Se empujan, no se traen de vuelta. Y en medio está tumbada la sobrina de la maestra.", "/Juegos/Llama?de=mundo", "Cabeza", "pedrera"),
+            new("puzzles", "maskay", "maskay · buscar", "La prueba de la paciencia", "Tres fotos en trozos. Los muros de aquí encajan con piedras de veinte esquinas; lo tuyo son cuadraditos.", "/Mundo/Peru/Puzzles", "Paciencia", "tejedora") { Pronto = true },
+            new("murdokus", "watuchi", "watuchi · acertijo", "La prueba del olfato", "Ha pasado algo en las terrazas. La maestra estaba comiendo y no ha levantado la cabeza.", "/Mundo/Peru/Murdokus", "Olfato", "chasqui") { Pronto = true },
+            new("cuentos", "uyariy", "uyariy · escuchar", "La prueba del oído", "Cuentos de los Andes. La maestra los cuenta masticando, así que van despacio.", "/Mundo/Peru/Cuentos", "Oído", "condor") { Pronto = true },
+            new("historia", "yuyay", "yuyay · recordar", "La prueba de la memoria", "Unos caminos que cruzaban las montañas, y una gente que guardaba las cuentas en cuerdas con nudos.", "/Mundo/Peru/Historia", "Memoria", "quipu") { Pronto = true },
+        ],
+        Extras =
+        [
+            new("tour", "puriy", "puriy · caminar", "Un paseo por Perú", "Unas paradas están muy arriba y otras muy abajo. A las de arriba, despacio.", "/Mundo/Peru/Tour") { Pronto = true },
+        ],
+    };
+
+    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia, Marruecos, Senegal, Eeuu, Mexico, Peru];
     /// <summary>
     /// Las que se enseñan en el mapa y en el pasaporte: las que ya puede abrir y, cerrada, solo la siguiente («próximamente»).
     /// De las de más allá no se dice ni el nombre: el destino es sorpresa.
@@ -510,6 +533,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(Grecia.Despedida, "grecia/sello.md", "diario", "De cómo nos sellaron despacio", "Diario de Bripulgosa · Grecia, último día", "ΕΛΛΑΔΑ", "Sellado", "/Mundo", "grecia"),
         new(Senegal.Llegada, "senegal/llegada.md", "diario", "De cómo llegamos a Senegal y Briska se comió el juego", "Diario de Bripulgosa · Senegal, día 1", "tukki", "Leído", "/Mundo/Senegal", "senegal"),
         new(Eeuu.Llegada, "eeuu/llegada.md", "diario", "De cómo llegamos a Estados Unidos y Briska quiso mandar en la bola", "Diario de Bripulgosa · Estados Unidos, día 1", "trip", "Leído", "/Mundo/EstadosUnidos", "eeuu"),
+        new(Peru.Llegada, "peru/llegada.md", "diario", "De cómo llegamos a Perú y Briska metió una piedra en un rincón", "Diario de Bripulgosa · Perú, día 1", "ñan", "Leído", "/Mundo/Peru", "peru"),
         new(Mexico.Llegada, "mexico/llegada.md", "diario", "De cómo llegamos a México y Briska le dio a todo menos a la piñata", "Diario de Bripulgosa · México, día 1", "viaje", "Leído", "/Mundo/Mexico", "mexico"),
         new(Marruecos.Despedida, "marruecos/sello.md", "diario", "De cómo nos sellaron con una estrella", "Diario de Bripulgosa · Marruecos, último día", "المغرب", "Sellado", "/Mundo", "marruecos"),
         new(Senegal.Despedida, "senegal/sello.md", "diario", "De cómo nos sellaron con cuatro semillas", "Diario de Bripulgosa · Senegal, último día", "Senegaal", "Sellado", "/Mundo", "senegal"),

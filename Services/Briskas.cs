@@ -245,7 +245,18 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("ajolote", "Briska Ajolote", "Capucha oscura con tres plumeros a cada lado y una sonrisa de oreja a oreja. Ha probado a respirar debajo del agua. Ha durado lo que dura un estornudo.", Como: "Se gana con el sello de México en el pasaporte"),
     ];
 
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal, ["eeuu"] = Eeuu, ["mexico"] = Mexico };
+    /// <summary>Las de «Briska por el mundo · Perú»: cada una se gana con una prueba de la maestra Sumaq.</summary>
+    public static readonly Briska[] Peru =
+    [
+        new("pedrera", "Briska Pedrera", "Un gorro de lana con orejeras, un poncho y una piedra cuadrada más grande que ella. La ha empujado hasta su sitio. Antes la empujó a otros tres que no eran.", Como: "Se gana con la prueba de la cabeza de Perú"),
+        new("tejedora", "Briska Tejedora", "Una manta de rayas de colores a medio tejer y un ovillo en cada pata. El dibujo le ha salido torcido. Dice que es una montaña vista desde un lado.", Como: "Se gana montando los puzzles de la prueba de la paciencia de Perú"),
+        new("chasqui", "Briska Chasqui", "Una cinta en la frente, un morral cruzado y un recado dentro. Los chasquis corrían por los caminos de la montaña llevando noticias. El suyo llega seguro. Tarde, pero seguro.", Como: "Se gana resolviendo los casos de la prueba del olfato de Perú"),
+        new("condor", "Briska Cóndor", "Disfraz de cóndor: alas negras enormes y un collar blanco de plumas. Ha intentado despegar desde un muro. Ha aterrizado en el mismo muro, por el otro lado.", Como: "Se gana escuchando los cuentos de la maestra Sumaq"),
+        new("quipu", "Briska del Quipu", "Un manojo de cuerdas de colores, con un nudo por cada croqueta que le deben. Lleva la cuenta al día. Las cuerdas ya le llegan al suelo.", Como: "Se gana leyendo la historia de Perú"),
+        new("llama", "Briska Llama", "Capucha de lana blanca con las orejas tiesas y el cuello muy estirado. Mastica despacio, mirando a lo lejos. Lo de escupir lo ha probado. Le ha caído encima.", Como: "Se gana con el sello de Perú en el pasaporte"),
+    ];
+
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal, ["eeuu"] = Eeuu, ["mexico"] = Mexico, ["peru"] = Peru };
     /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
     public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";

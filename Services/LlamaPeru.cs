@@ -7,20 +7,24 @@ namespace Love.Services;
 /// «La llama de Briska», el juego de la parada de Perú (Briska por el mundo): empujar piedras hasta las marcas del sol, con
 /// una llama que solo se aparta si le ladran. Los niveles están en Seed/llama-niveles.json (tools/mundo/llama-genera.js) y
 /// el móvil manda las jugadas de cada solución: aquí se vuelven a jugar antes de darla por buena (mismas reglas que
-/// js/mundo/llama-motor.js). Hasta que abre su parada solo lo ve el administrador: el destino es sorpresa.
+/// js/mundo/llama-motor.js). Hasta que abre su parada solo lo ve el administrador: el destino es sorpresa. Es la prueba del
+/// juego de Perú: con tres niveles resueltos (para que nadie se quede fuera) da la marca y la Briska Pedrera; el reto del
+/// juego sigue siendo resolver seis.
 /// </summary>
-public class LlamaPeru(ConfigService cfg, Marcas marcas, IWebHostEnvironment env)
+public class LlamaPeru(ConfigService cfg, Marcas marcas, IWebHostEnvironment env, MundoBriska mundo, Briskas briskas)
 {
     public const string Juego = "llama";
     public const int NivelesPrueba = 6;
-    public static readonly DateTime Abre = new(2027, 4, 15, 16, 0, 0);
-    public static bool YaAbierto => Reloj.Ahora >= Abre;
-    public static bool Abierto(ClaimsPrincipal u) => YaAbierto || u.EsAdmin();
+    public const int NivelesMaestra = 3;
+    static MundoBriska.Pais Pais => MundoBriska.Peru;
+    public static bool YaAbierto => Pais.YaAbierto;
+    public static bool Abierto(ClaimsPrincipal u) => Pais.Abierto(u);
 
     public record Nivel(string Nombre, int Par, string[] Filas);
     /// <summary>Lo que lleva: las jugadas de la mejor solución de cada nivel resuelto (por número).</summary>
     public class Ficha { public Dictionary<int, int> N { get; set; } = []; }
-    public record Resultado(int Puntos, int Total, int Estrellas, bool Record, bool Superada, object? Dado);
+    public record Premio(string Nombre, string Frase, string? Img);
+    public record Resultado(int Puntos, int Total, int Estrellas, bool Record, bool Superada, List<Premio> Briskas, object? Dado);
 
     static string Clave(int u) => $"llama:{u}";
     static List<Nivel>? _niveles;
@@ -98,6 +102,18 @@ public class LlamaPeru(ConfigService cfg, Marcas marcas, IWebHostEnvironment env
         var total = Total(f); var prueba = f.N.Count >= NivelesPrueba;
         var (record, _, dado) = await marcas.Apuntar(u, Juego, total, prueba);
         var par = Niveles[nivel].Par;
-        return new(Puntos(jugadas.Length, par), total, Estrellas(jugadas.Length, par), record, prueba, dado);
+        var nuevas = new List<Premio>();
+        if (f.N.Count >= NivelesMaestra)
+        {
+            await mundo.Marcar(u, Pais.Marca("arcade"));
+            var id = Pais.Prueba("arcade").Premio!;
+            if (await briskas.Desbloquear(u, id))
+            {
+                var b = Pais.Briska(id);
+                nuevas.Add(new(b.Nombre, b.Frase, briskas.Imagen(b)));
+                await marcas.Anunciar(u, "briska:" + id, 0);
+            }
+        }
+        return new(Puntos(jugadas.Length, par), total, Estrellas(jugadas.Length, par), record, prueba, nuevas, dado);
     }
 }

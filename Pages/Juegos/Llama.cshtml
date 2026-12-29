@@ -11,7 +11,8 @@
 }
 <div class="ll" id="ll" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
     <header class="ll-cab">
-        <a class="ll-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        @{ var deMundo = Request.Query["de"] == "mundo"; }
+        <a class="ll-volver" href="@(deMundo ? "/Mundo/Peru" : "/Juegos")" aria-label="@(deMundo ? "Volver a Perú" : "Volver a Juegos")">‹</a>
         <div><p class="ll-ante">Briska por el mundo</p><h1>La llama de Briska</h1></div>
     </header>
     <p class="ll-entrada">En lo alto de los Andes hay que colocar unas piedras donde da el sol. Briska empuja. La llama se ha tumbado en medio y no se mueve por nadie. Bueno: por un ladrido, un paso.</p>

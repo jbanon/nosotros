@@ -1,0 +1,35 @@
+@* Cabecera de Perú: las terrazas de piedra de una ciudad en lo alto de los Andes, con el pico afilado detrás y más
+   montañas entre nubes; a un lado, un muro de piedras grandes que encajan, y una llama pastando en una terraza.
+   Dibujo propio (SVG). *@
+<svg class="mu-paisaje" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Terrazas de piedra en lo alto de una montaña, un pico afilado detrás, nubes bajas, un muro de piedras grandes y una llama pastando">
+    <defs>
+        <linearGradient id="mu-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-cielo-1)" /><stop offset=".8" stop-color="var(--mu-cielo-2)" /></linearGradient>
+    </defs>
+    <rect width="390" height="300" fill="url(#mu-cielo)" />
+    <circle cx="76" cy="66" r="22" fill="var(--mu-sol)" opacity=".95" />
+    @* las montañas del fondo *@
+    <path d="M0 190l50-70 40 40 50-80 60 90 50-50 60 60 80-90v160H0z" fill="var(--mu-monte)" opacity=".55" />
+    @* el pico afilado *@
+    <g stroke="var(--mu-madera)" stroke-width="1.200" stroke-linejoin="round"><path d="M118 214c8-40 22-96 44-150 8-10 14-10 20 0 22 50 40 108 50 150z" fill="var(--mu-jade)" /><path d="M162 64c8-10 14-10 20 0 8 18 16 40 22 60-12-10-18-30-26-34-8 8-14 30-28 40 4-22 8-46 12-66z" fill="var(--mu-monte)" /></g>
+    @* nubes bajas *@
+    <g fill="var(--mu-niebla)" opacity=".85"><path class="mu-nube" d="M20 150c0-10 14-14 20-6 6-10 24-8 26 4 12-2 16 12 6 14H26c-10 0-12-8-6-12z" /><path class="mu-nube" d="M230 168c0-10 14-14 20-6 6-10 24-8 26 4 12-2 16 12 6 14h-46c-10 0-12-8-6-12z" /></g>
+    @* las terrazas *@
+    <g stroke="var(--mu-madera)" stroke-width="1.200" stroke-linejoin="round">
+        <path d="M0 204h250l20 12H0z" fill="var(--mu-jade)" /><path d="M0 216h270v10H0z" fill="var(--mu-piedra)" />
+        <path d="M0 226h290l22 12H0z" fill="var(--mu-jade)" /><path d="M0 238h312v10H0z" fill="var(--mu-piedra)" />
+        <path d="M0 248h334l24 12H0z" fill="var(--mu-jade)" /><path d="M0 260h358v12H0z" fill="var(--mu-piedra)" />
+    </g>
+    <path d="M40 216v10M96 216v10M150 216v10M210 216v10M60 238v10M130 238v10M200 238v10M270 238v10M30 260v12M100 260v12M176 260v12M250 260v12M320 260v12" stroke="var(--mu-madera)" stroke-width="1" opacity=".6" />
+    @* una casita de piedra, sin tejado *@
+    <g stroke="var(--mu-madera)" stroke-width="1.200" stroke-linejoin="round"><path d="M36 204v-22l14-14 14 14v22z" fill="var(--mu-piedra)" /><path d="M46 204v-12h8v12z" fill="var(--mu-madera)" /></g>
+    @* la llama, pastando *@
+    <g class="mu-llama-pasta" transform="translate(196 226)" stroke="var(--mu-madera)" stroke-width="1.200" stroke-linejoin="round">
+        <path d="M-18-2v-14M-10-2v-14M8-2v-14M16-2v-14" stroke-width="3" stroke-linecap="round" /><path d="M-22-28c0-6 6-8 20-8s22 2 22 10-6 12-22 12-20-6-20-14z" fill="var(--mu-nieve)" /><path d="M16-30c4-10 6-22 6-30h7c0 10 0 22-4 34z" fill="var(--mu-nieve)" /><path d="M20-58l-2-9 5 6zM28-58l3-9-6 6z" fill="var(--mu-nieve)" /><path d="M20-60h10l4 6-4 4H22z" fill="var(--mu-nieve)" /><path d="M-22-26l-5 5" stroke-linecap="round" />
+    </g>
+    @* el muro de piedras que encajan *@
+    <g stroke="var(--mu-madera)" stroke-width="1.400" stroke-linejoin="round" fill="var(--mu-piedra)">
+        <path d="M300 300v-34l30-4 4 38z" /><path d="M330 262l34-6 6 30-36 6z" /><path d="M364 256l26-2v34l-20-2z" /><path d="M334 292l36-6 20 2v12h-56z" />
+        <path d="M312 266l-2-22 28-6 6 22z" opacity=".9" /><path d="M344 240l30-6 6 20-34 6z" opacity=".9" />
+    </g>
+    <path d="M0 290c70-6 150-4 220 0s50 2 84-2v12H0z" fill="var(--mu-papel)" />
+</svg>
