@@ -684,7 +684,7 @@ CASOS = {
         lambda ab, ac, bc: ab[1] != 2,
         lambda ab, ac, bc: (ab[2] == 2) != (ac[2] == 2),
     ],
-    "caja-que-se-movio": [
+    "algodon-del-pasillo": [
         lambda ab, ac, bc: bc[2] != 0,
         lambda ab, ac, bc: (ab[1] == 1) != (ac[1] == 2),
         lambda ab, ac, bc: ab[1] != 1,
