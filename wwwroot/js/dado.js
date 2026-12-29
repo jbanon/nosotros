@@ -249,7 +249,7 @@
   })();
 
   // El torneo de la vuelta a casa (España): si la partida ha sellado una casilla, el servidor lo manda dentro del dado («torneo»).
-  // Un aviso arriba, que no tapa el juego y se va solo; tocarlo lleva a la tarjeta del torneo.
+  // Un aviso arriba, que se va solo; tocarlo lleva a la tarjeta del torneo. Si hay tirada de dado, sale al cerrarla.
   function casilla(t) {
     const a = document.createElement('a');
     a.className = 'torneo-aviso'; a.href = '/Mundo/Espana/Torneo'; a.setAttribute('role', 'status');
@@ -268,8 +268,9 @@
 
   window.dadoBriska = d => {
     if (!d) return Promise.resolve();
-    if (d.torneo) { try { casilla(d.torneo); } catch { } if (d.cara == null && !d.sinDado) return cola; }
-    cola = cola.then(() => mostrar(d)); return cola;
+    const aviso = () => { try { if (d.torneo) casilla(d.torneo); } catch { } };
+    if (d.cara == null && !d.sinDado) { aviso(); return cola; }   // solo casilla, sin tirada: el aviso, ya
+    cola = cola.then(() => mostrar(d)).then(aviso); return cola;   // con tirada: al cerrar el dado, que si no lo tapa (Sonnet)
   };
 
   window.marcaJuego = async (juego, valor, exito, espera = 1200) => {
