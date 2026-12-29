@@ -84,7 +84,7 @@ Aquí no hay tampón ni tinta. La maestra pasó la punta de la cola por la tierr
 
 —Madagasikara —dijo.
 
-Luego miró a Briska. Y me miró a mí, que es la primera vez que alguien de aquí lo hace.
+Luego miró a Briska. Y me miró a mí. A mí, no a lo que Briska lleva encima.
 
 —Ahora sois dos —dijo—. Antes era una, con algo encima.
 

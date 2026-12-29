@@ -577,14 +577,14 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Pruebas =
         [
             new("arcade", "ambony", "ambony · arriba", "La prueba del salto", "El salto del lémur: subir a saltos por un baobab, a por los mangos, con Briska de paquete. Los metros de todas las subidas se suman.", "/Juegos/Lemur?de=mundo", "Salto", "mango"),
-            new("puzzles", "mijery", "mijery · mirar", "La prueba de la paciencia", "Tres fotos en trozos. Una pieza sola no es nada.", "/Mundo/Madagascar/Puzzles", "Paciencia", "camaleona") { Pronto = true },
+            new("puzzles", "mijery", "mijery · mirar", "La prueba de la paciencia", "Tres fotos en trozos. Una pieza sola no es nada.", "/Mundo/Madagascar/Puzzles", "Paciencia", "camaleona"),
             new("murdokus", "fofona", "fofona · olor", "La prueba del olfato", "Ha pasado algo en el bosque. La maestra iba delante, mirando al frente.", "/Mundo/Madagascar/Murdokus", "Olfato", "ayeaye") { Pronto = true },
             new("cuentos", "angano", "angano · cuento", "La prueba del oído", "Dos cuentos de los que se cuentan aquí cuando cae el sol. Son de listos.", "/Mundo/Madagascar/Cuentos", "Oído", "baobab") { Pronto = true },
             new("historia", "tadidy", "tadidy · recuerdo", "La prueba de la memoria", "Cómo llegó la gente en piraguas desde muy lejos, y cómo la isla se quedó sola.", "/Mundo/Madagascar/Historia", "Memoria", "piragua") { Pronto = true },
         ],
         Extras =
         [
-            new("tour", "dia", "dia · viaje", "Un paseo por Madagascar", "Vamos todas. Al llegar se cuentan las colas.", "/Mundo/Madagascar/Tour") { Pronto = true },
+            new("tour", "dia", "dia · viaje", "Un paseo por Madagascar", "Vamos todas. Al llegar se cuentan las colas.", "/Mundo/Madagascar/Tour"),
         ],
     };
 
