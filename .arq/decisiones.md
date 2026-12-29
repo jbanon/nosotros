@@ -1365,3 +1365,4 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Tono: gags en la primera frase, nadie de la familia queda mal, y ni marcas ni comparaciones. La familia sale con sus dibujos del cómic (solo con sesión).
 - Nadie se atasca: pistas de Bripulgosa en tres pasos, sin coste. Los diez calcetines escondidos de cada capítulo son extra.
 - La primera vez que se termina un capítulo da una tirada del dado.
+- **Historia seria, sin gag de Briska encima** (Arq, 2026-12-29, por las colas de 1994): en un capítulo así Briska solo escucha o se queda quieta; nada que suene a chiste sobre los hechos, aunque vaya después. Y un pie de foto no nombra a nadie que la ficha de la foto no nombre.

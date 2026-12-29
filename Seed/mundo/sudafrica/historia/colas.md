@@ -1,6 +1,6 @@
-Briska ha preguntado si en la cola había croquetas al final. Le he dicho que había algo mejor. No me ha creído.
+Este capítulo se lo he leído a Briska despacio, y lo ha oído entero.
 
-Te lo cuento a ti, que a lo mejor sí.
+Te lo cuento a ti igual.
 
 ## Un país con dos listas
 
@@ -30,7 +30,7 @@ Y se acabó. El 11 de febrero de 1990, el presidente del país, que se llamaba F
 
 Lo que hizo después es por lo que se le recuerda. No salió a buscar venganza. Se sentó a hablar con los mismos que lo habían encerrado, para cambiar las leyes entre todos. Tardaron cuatro años. A De Klerk y a él les dieron juntos el premio Nobel de la Paz.
 
-![Nelson Mandela, de espaldas, saluda a tres mujeres en Johannesburgo, en 1994 | George Hallett, CC BY-SA 3.0](/img/mundo/sudafrica/historia/encuentro.webp)
+![Un saludo en Johannesburgo, en 1994 | George Hallett, CC BY-SA 3.0](/img/mundo/sudafrica/historia/encuentro.webp)
 
 ## La cola
 
@@ -82,22 +82,16 @@ Mandela fue presidente cinco años y luego lo dejó, para que mandara otro. Muri
 
 ## Lo que hizo Briska
 
-Le he enseñado la foto de la cola. Bueno, no tengo foto de la cola: le he enseñado la del voto y le he explicado la cola con piedras, puestas en fila en la arena. Cuarenta piedras.
+Le he enseñado la foto del voto.
 
-Ha mirado las piedras.
+La ha mirado sentada, sin moverse. No la he cronometrado. No era el día.
 
-—¿Y al final qué había?
+—Se ríe —ha dicho al rato, bajito.
 
-—Una caja y un papel.
+—Sí.
 
-—¿Y eso es mejor que las croquetas?
+—Es que le tocaba.
 
-—Para ellos, sí.
-
-Se ha quedado pensando. Luego ha ido a ponerse al final de la fila de piedras, detrás de la última, muy seria. Ha avanzado un paso. Ha esperado. Siete segundos. Ha avanzado otro.
-
-A la tercera piedra ha adelantado a todas y ha llegado la primera.
-
-Pero se ha vuelto a mirarlas, y ha dicho que qué paciencia tienen.
+Y no ha dicho nada más.
 
 > Para el archivo: el *apartheid* fue ley en Sudáfrica de 1948 a 1994. Nelson Mandela (1918-2013) estuvo preso veintisiete años y salió el 11 de febrero de 1990. Las primeras elecciones con voto para todos fueron del 26 al 29 de abril de 1994, y él fue presidente desde el 10 de mayo. La canción se puede oír en la prueba de la música, tocada aquel mismo año.
