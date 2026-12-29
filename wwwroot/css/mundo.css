@@ -1470,3 +1470,5 @@ html:has(.mu-sudafrica) body {
 /* En el mapa */
 .mu-parada-sudafrica { background: radial-gradient(130% 150% at 0% 0%, #e8a04a 0%, #b8502c 52%, #5a2416 100%); box-shadow: 0 10px 24px rgba(90, 36, 22, .32), inset 0 0 0 1.5px #ffe0b8, inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-arte .mu-suricata { position: absolute; left: 50%; top: 3px; width: 46px; height: 36px; translate: -50% 0; }
+/* «khumbula» y «mamela» son largas para el sello pequeño de las listas */
+.mu-sudafrica .mu-sello.peq[lang="en-ZA"] { font-size: .34rem; letter-spacing: -.05em; }
