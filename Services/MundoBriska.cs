@@ -507,14 +507,14 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Pruebas =
         [
             new("arcade", "samba", "samba · samba", "La prueba del compás", "Ritmo de samba: tres tambores y una calle entera que va detrás. Cada golpe, cuando llega; ni antes ni después.", "/Juegos/Samba?de=mundo", "Compás", "surdo"),
-            new("puzzles", "olhar", "olhar · mirar", "La prueba de la paciencia", "Tres fotos en trozos. Cada pieza entra cuando le toca, no cuando tú quieres.", "/Mundo/Brasil/Puzzles", "Paciencia", "tucana") { Pronto = true },
+            new("puzzles", "olhar", "olhar · mirar", "La prueba de la paciencia", "Tres fotos en trozos. Cada pieza entra cuando le toca, no cuando tú quieres.", "/Mundo/Brasil/Puzzles", "Paciencia", "tucana"),
             new("murdokus", "faro", "faro · olfato", "La prueba del olfato", "Ha pasado algo en el ensayo. El maestro estaba detrás del tambor, y desde ahí no se ve nada.", "/Mundo/Brasil/Murdokus", "Olfato", "capibara") { Pronto = true },
             new("cuentos", "ouvir", "ouvir · oír", "La prueba del oído", "Dos cuentos de los de aquí. El maestro los cuenta al compás: no te adelantes.", "/Mundo/Brasil/Cuentos", "Oído", "jabuti") { Pronto = true },
             new("historia", "lembrar", "lembrar · recordar", "La prueba de la memoria", "Dos capítulos, de los que se cuentan entre un ensayo y el siguiente.", "/Mundo/Brasil/Historia", "Memoria", "canoera") { Pronto = true },
         ],
         Extras =
         [
-            new("tour", "passeio", "passeio · paseo", "Un paseo por Brasil", "Es muy grande: no corras, que no se acaba antes.", "/Mundo/Brasil/Tour") { Pronto = true },
+            new("tour", "passeio", "passeio · paseo", "Un paseo por Brasil", "Es muy grande: no corras, que no se acaba antes.", "/Mundo/Brasil/Tour"),
         ],
     };
 
