@@ -662,6 +662,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Extras =
         [
             new("tour", "twende", "twende · vamos", "Un paseo por Kenia", "Nueve paradas, sin correr. El país no se va.", "/Mundo/Kenia/Tour"),
+            new("musica", "wimbo", "wimbo · canción", "Dos músicas de Kenia", "El himno del país, tocado por una banda, y un hombre que canta en una grabación de 1911.", "/Mundo/Kenia/Musica"),
         ],
     };
 

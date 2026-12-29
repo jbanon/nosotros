@@ -1,0 +1,28 @@
+[
+  {
+    "id": "himno",
+    "hanzi": "",
+    "titulo": "Ee Mungu Nguvu Yetu",
+    "instrumento": "El himno de Kenia · una banda, sin voces",
+    "seg": 112,
+    "nota": "Este es el himno de Kenia. Se hizo en 1963, el año en que el país empezó a mandar en sí mismo, y no lo escribió una sola persona: lo preparó una comisión de cinco. Para la música partieron de una melodía que ya existía, una que las madres del pueblo pokomo cantan a sus hijos. Así que el himno de Kenia empezó siendo una canción de madre. Tiene letra, en suajili, pero aquí no se oye: lo toca una banda y solo suena la música.",
+    "pulga": "Esta la hemos oído quietas. Yo, sin apuntar. Briska, sentada, con las orejas hacia delante. Cuando ha acabado le he contado lo de las madres. No ha dicho nada. Se ha tumbado despacio, que no es su manera de tumbarse.",
+    "autor": "Himno de Kenia (1963), hecho por una comisión de cinco personas sobre una melodía tradicional pokomo",
+    "interprete": "la Banda de la Marina de los Estados Unidos, en julio de 2014",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:National_anthem_of_Kenya,_performed_by_the_United_States_Navy_Band.ogg"
+  },
+  {
+    "id": "colmenas",
+    "hanzi": "",
+    "titulo": "Canción de un hombre que cuelga colmenas",
+    "instrumento": "Una voz · grabación de 1911",
+    "seg": 110,
+    "nota": "Esta grabación tiene más de cien años. La hizo en 1911 Gerhard Lindblom, un sueco que pasó aquí una temporada estudiando la lengua y las costumbres de los akamba, un pueblo de Kenia. Hoy la guarda un museo de Estocolmo, que la ha puesto al alcance de todo el mundo. De ella se sabe poco: que es akamba y lo que dejó apuntado quien la grabó, que es la canción de un hombre que cuelga colmenas. No está apuntado cómo se llamaba el que canta, ni qué dice la letra. Suena con mucho ruido, como todo lo que se grabó entonces. Debajo del ruido hay una voz.",
+    "pulga": "Al principio Briska ha creído que el ruido era lluvia y ha mirado al cielo. Luego ha oído la voz y se ha quedado muy quieta, que es lo que hace con las voces que no conoce. Ha preguntado dónde estaban las colmenas. Le he dicho que hace más de cien años que las colgaron. Las ha buscado igual, en las acacias de aquí. No había. Yo lo prefiero.",
+    "autor": "Canción akamba; el autor no consta",
+    "interprete": "un cantor akamba cuyo nombre no consta, grabado por Gerhard Lindblom en 1911 (Museo Etnográfico de Estocolmo)",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:S%C3%A5ng_af_en_man_som_h%C3%A4nger_uti_bistockar._Wathi_wa_Kwunika_mwotu._Akamba._Br._O._Afrika_-_SMVK_-_ZS_R89-0003-037.mp3"
+  }
+]

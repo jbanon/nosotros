@@ -134,3 +134,24 @@ Fuentes de los datos (consultadas el 2026-12-29):
 - Casos (`Seed/murdokus-casa.json`, colección `kenia`): «La charca revuelta» y «La fila cortada», propios. Que el facóquero
   se revuelca en el barro para aguantar el calor sale de «Common warthog», y que el picabueyes va sobre las cebras y les
   quita las garrapatas, de «Oxpecker» (Wikipedia en inglés, consultada el 2026-12-29).
+
+## Música (`Seed/mundo/kenia/musica/`)
+
+| Fichero | Qué es | Origen | Autor | Intérprete | Licencia |
+|---|---|---|---|---|---|
+| `himno.m4a` | «Ee Mungu Nguvu Yetu», himno de Kenia, instrumental | <https://commons.wikimedia.org/wiki/File:National_anthem_of_Kenya,_performed_by_the_United_States_Navy_Band.ogg> | Comisión del himno (1963), sobre una melodía tradicional pokomo | Banda de la Marina de EE. UU., julio de 2014 | Dominio público (composición: PD-Kenya y PD-KenyaGov; interpretación: PD-USGov-Military-Navy) |
+| `colmenas.m4a` | «Sång af en man som hänger uti bistockar. Wathi wa Kwunika mwotu. Akamba» (canción de un hombre que cuelga colmenas) | <https://commons.wikimedia.org/wiki/File:S%C3%A5ng_af_en_man_som_h%C3%A4nger_uti_bistockar._Wathi_wa_Kwunika_mwotu._Akamba._Br._O._Afrika_-_SMVK_-_ZS_R89-0003-037.mp3> | Canción akamba; la ficha no da autor | Cantor sin nombre en la ficha; grabó Gerhard Lindblom (1887-1969), 1911; aporta el museo sueco SMVK con la Biblioteca Real | CC0 |
+
+Candidatas buscadas y descargadas de Wikimedia Commons por Atlas; elegidas por Arq el 2026-12-29 entre cuatro; Javier puede
+cambiarlas. Fichas leídas enteras en Commons (Atlas y Fable, 2026-12-29). La de la canción akamba no dice que sea de un
+rito ni de una ceremonia (era la condición de Arq para que entrara); tampoco dice de qué trata la letra, y por eso los textos
+no lo cuentan ni la llaman «tradicional». Van enteras, con el silencio de los extremos recortado y el volumen igualado a
+−19 LUFS. **En esta parada no hay música de fondo** (decisión de Arq). Nadie las ha podido oír.
+
+Datos del himno (1963, comisión de cinco personas, melodía que las madres pokomo cantan a sus hijos): Wikipedia en inglés,
+«Ee Mungu Nguvu Yetu», que cita la página de la presidencia de Kenia (Fable, 2026-12-29). Lindblom, etnógrafo sueco que
+trabajó en África oriental en la década de 1910 y autor principal sobre los akamba: Wikipedia en inglés, «Gerhard Lindblom».
+
+El título del himno empieza invocando a Dios y su letra es una oración. Arq decidió que entre **sin letra, como himno del
+país**, igual que el de Sudáfrica: es la misma excepción razonada al criterio de «nada religioso». Los textos no hacen
+broma con él ni traducen el título.
