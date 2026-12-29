@@ -1,0 +1,58 @@
+{
+  "laminas": [
+    {
+      "id": "teotihuacan", "titulo": "La ciudad sin nombre", "lugar": "Pirámide del Sol, Teotihuacan", "w": 1280, "h": 760,
+      "texto": "Hace mil seiscientos años, esta era una de las ciudades más grandes del mundo: vivían aquí más de cien mil personas, en barrios con calles rectas, patios y desagües. La pirámide grande mide unos sesenta y cinco metros, como un edificio de veinte pisos, y por abajo es tan ancha como dos campos de fútbol puestos uno detrás de otro. La hicieron sin ruedas, sin animales de carga y sin herramientas de hierro, subiendo la piedra y la tierra a la espalda. Lo más raro es lo que no se sabe: quién mandaba, qué lengua hablaban ni cómo llamaban ellos a su ciudad. El nombre de Teotihuacan se lo pusieron otros, siglos después, cuando ya estaba vacía.",
+      "pulga": "Briska ha subido corriendo. Hay más de doscientos escalones y son altos, hechos para piernas más largas. En el ochenta se ha sentado. Desde arriba le gritaban que faltaba poco y desde abajo que bajara. Ha hecho caso a una mariposa. Yo he apuntado: una ciudad entera, y nadie dejó escrito cómo se llamaba. Hay que apuntar las cosas.",
+      "autor": "Gorgo", "licencia": "Dominio público", "fuente": "https://commons.wikimedia.org/wiki/File:Piramide_del_Sol_072006.JPG"
+    },
+    {
+      "id": "bellasartes", "titulo": "El palacio que se hunde", "lugar": "Palacio de Bellas Artes, Ciudad de México", "w": 1280, "h": 960,
+      "texto": "Este palacio es un teatro. Lo empezaron en 1904, pensando acabarlo en cuatro años, y tardaron treinta. Es de mármol blanco y pesa muchísimo, y ahí está el problema: la Ciudad de México está construida encima de un lago que se secó, y el suelo es blando como un flan. El palacio empezó a hundirse antes de estar terminado. Hoy está varios metros más abajo que cuando lo empezaron: donde antes se subían escalones para entrar, ahora se bajan. Dentro, en vez de telón de tela, hay uno de cristal, hecho con cerca de un millón de trocitos de colores, que dibuja los dos volcanes que se ven desde la ciudad.",
+      "pulga": "Lo hemos visto desde arriba, desde una torre. Briska ha preguntado si nos estábamos hundiendo nosotras también. Le he dicho que la torre no, que está hecha para moverse. Eso no la ha tranquilizado. Ha querido bajar por la escalera, sin esperar al ascensor, y a mitad ha preguntado a tres personas cuánto faltaba. Le han dicho tres números distintos. Ha seguido a su nariz.",
+      "autor": "Jeses", "licencia": "CC BY-SA 2.5", "fuente": "https://commons.wikimedia.org/wiki/File:Mexico_City_Palacio_de_bellas_artes.jpg"
+    },
+    {
+      "id": "xochimilco", "titulo": "El mercado que flota", "lugar": "Canales de Xochimilco, Ciudad de México", "w": 1280, "h": 853,
+      "texto": "Estos canales son lo que queda de los lagos que antes llenaban todo el valle, cuando la ciudad entera era una isla. Aquí siguen: unos ciento ochenta kilómetros de agua entre huertos. Xochimilco quiere decir, más o menos, «el campo de las flores», y no es un nombre de adorno: de las chinampas salen flores y verduras todo el año, varias cosechas seguidas, porque la tierra nunca se seca. Lo que se cultiva se vende sin salir del agua. Hay canoas que son floristerías, como la verde de la foto, y otras que son cocinas, puestos de mazorcas o una orquesta entera con sus sillas.",
+      "pulga": "A nuestra trajinera se ha arrimado una canoa que vendía mazorcas asadas. Briska ha puesto las dos patas en el borde. La Paciencia se ha inclinado. El señor del palo ha gritado «¡al centro!», la señora de las mazorcas ha gritado «¡quieta!» y yo he gritado otra cosa. Briska ha hecho caso a la mazorca. No nos hemos caído por un pelo, que he medido.",
+      "autor": "Anagoria", "licencia": "CC BY 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:2013-12-22_Xochimilco_05_anagoria.JPG"
+    },
+    {
+      "id": "guanajuato", "titulo": "La ciudad de colores", "lugar": "Guanajuato", "w": 1280, "h": 857,
+      "texto": "Guanajuato está metida en una cañada estrecha, entre cerros, y por eso las casas trepan unas encima de otras, cada una de un color. Creció por lo que había debajo: plata. Hace doscientos cincuenta años, de las minas de estos cerros salía una parte muy grande de la plata del mundo. Como no había sitio para calles anchas, hay callejones tan estrechos que dos vecinos se dan la mano de balcón a balcón. Y por debajo de la ciudad corre otra: unos túneles de piedra por donde antes pasaba el río, que la inundaba cada pocos años. Desviaron el río y ahora por los túneles pasan los coches.",
+      "pulga": "Nos hemos perdido. Yo llevaba el plano, pero el plano es plano y la ciudad no. Briska ha dicho que ella nos sacaba. Un señor nos ha indicado por dónde, con mucho detalle. Briska no ha esperado al final: ha tirado por donde olía a pan. Hemos salido a una panadería. No era adonde íbamos. Briska dice que sí.",
+      "autor": "Carlos ZGZ", "licencia": "CC0", "fuente": "https://commons.wikimedia.org/wiki/File:Guanajuato._Vista_a%C3%A9rea.jpg"
+    },
+    {
+      "id": "monarcas", "titulo": "El bosque naranja", "lugar": "Santuario de la mariposa monarca, Michoacán", "w": 1024, "h": 683,
+      "texto": "Lo naranja de las ramas no son hojas secas: son mariposas. Cada otoño, las monarcas bajan desde Canadá y el norte de Estados Unidos hasta estos bosques de montaña, a más de cuatro mil kilómetros. Pesan medio gramo, menos que un clip. Llegan a principios de noviembre y pasan el invierno apiñadas, tantas en cada rama que algunas se doblan. Lo asombroso es que ninguna ha estado aquí antes. Las que salieron de este bosque en primavera murieron por el camino; las que vuelven son sus bisnietas, y aun así encuentran los mismos cerros, a veces los mismos árboles. Nadie sabe del todo cómo. Hasta 1975, los científicos ni siquiera sabían adónde iban.",
+      "pulga": "Aquí hay que hablar bajito y andar despacio, lo pone en un cartel. Briska ha entrado bien. Luego una mariposa se le ha posado en la nariz. Luego cuarenta. Ha estornudado y se ha levantado medio árbol. El guarda le ha dicho algo, pero ella ya iba detrás de las mariposas. Yo he pensado en esas bisnietas, medio gramo y cuatro mil kilómetros. Les tengo respeto de colega.",
+      "autor": "Carlos Adampol Galindo", "licencia": "CC BY-SA 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Santuario_de_la_mariposa_Monarca_(3306146211).jpg"
+    },
+    {
+      "id": "hierveelagua", "titulo": "La cascada de piedra", "lugar": "Hierve el Agua, Oaxaca", "w": 1280, "h": 853,
+      "texto": "Parece una cascada congelada y no lo es: ni es hielo ni se mueve. Es piedra. En lo alto del cerro hay unos manantiales de agua cargada de minerales, y esa agua, al escurrir por el borde, va dejando una capa finísima de cal, igual que la que se queda en el fondo de un cazo. Gota a gota, durante miles de años, la cal ha dibujado una catarata entera de decenas de metros. El agua tampoco hierve, aunque se llame así: sale templada y haciendo burbujas. Arriba, los zapotecos de hace más de dos mil años ya cavaron canales para llevarla a sus terrazas de cultivo. Todavía se ven.",
+      "pulga": "Briska ha visto la cascada desde lejos y ha salido corriendo a bañarse debajo. Le he dicho que era de piedra. Le he dicho que no caía. Le he dicho que parase. Ha llegado abajo, se ha puesto debajo del chorro y ha esperado un rato largo, mirando para arriba. Luego ha dicho que estaba cerrada. Arriba hay pozas de verdad. Eso no ha querido oírlo hasta que lo ha olido.",
+      "autor": "Manuel Díaz (Holamanueldiaz2)", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Cascada_petrificada_de_Hierve_el_Agua_en_Oaxaca.jpg"
+    },
+    {
+      "id": "barrancas", "titulo": "El tren de las barrancas", "lugar": "Barrancas del Cobre, Chihuahua", "w": 1024, "h": 773,
+      "texto": "Esto no es un cañón: son varios, uno al lado de otro, cavados por seis ríos en la Sierra Tarahumara. Juntos ocupan más que el Gran Cañón del Colorado, y alguno es más hondo: casi dos kilómetros desde el borde hasta el río. Arriba hay pinos y en invierno nieva; abajo crecen plátanos. El tren de la foto cruza la sierra entera, de la ciudad de Chihuahua hasta el mar, por ochenta y seis túneles y treinta y siete puentes. Tardaron casi noventa años en terminarlo. En estas barrancas viven los rarámuris, que tienen fama de ser los mejores corredores de fondo del mundo: corren por estas cuestas un día y una noche seguidos.",
+      "pulga": "Briska ha ido todo el viaje con la cabeza fuera de la ventanilla. En cada túnel preguntaba cuánto faltaba para salir y no esperaba la respuesta, porque ya habíamos salido. Los he contado: ochenta y seis, está bien. Ha dicho que este cañón es más grande que el del otro país y que lo sabía ella desde el principio. No lo sabía. Lo he apuntado igual.",
+      "autor": "Justin Vidamo", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Copper_Canyon_Railway.jpg"
+    },
+    {
+      "id": "chichenitza", "titulo": "La pirámide calendario", "lugar": "El Castillo, Chichén Itzá", "w": 1280, "h": 681,
+      "texto": "Esta pirámide la levantaron los mayas hace unos mil años, y es un calendario de piedra. Tiene cuatro escaleras, una por cada lado, de noventa y un escalones cada una. Cuatro veces noventa y uno son trescientos sesenta y cuatro; con la plataforma de arriba, trescientos sesenta y cinco: los días del año. Está colocada con tanto cuidado que dos tardes al año, cuando el día y la noche duran lo mismo, la sombra de las esquinas dibuja en el borde de la escalera una serpiente de luz que baja hasta el suelo. Y si alguien da una palmada delante de la escalera, la pirámide contesta con un eco agudo, parecido al canto de un pájaro.",
+      "pulga": "Hemos probado lo del eco. Yo he dado una palmada: no se ha oído, por tamaño. La ha dado un guía y la pirámide ha contestado «chiu». Briska ha ladrado. La pirámide le ha contestado. Ha ladrado otra vez. Lleva un rato discutiendo con ella y no deja hablar a nadie. He contado los escalones de un lado mientras tanto. Noventa y uno. Me fío más ahora.",
+      "autor": "Daniel Schwen", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Chichen_Itza_3.jpg"
+    },
+    {
+      "id": "cenote", "titulo": "El pozo de agua azul", "lugar": "Cenote Samulá, Yucatán", "w": 960, "h": 1280,
+      "texto": "En Yucatán casi no hay ríos. No es que no llueva: es que el suelo es de una piedra blanda, llena de agujeros, y el agua se cuela y corre por debajo, en cuevas, a oscuras. A veces el techo de una cueva se hunde y queda una ventana por la que se ve el agua. Eso es un cenote, y hay miles. La palabra es maya. Este tiene un agujero pequeño en el techo, por donde entra el sol, y un árbol de arriba ha dejado caer las raíces hasta el agua, muchos metros más abajo, para beber. Las ciudades mayas se hicieron junto a los cenotes, porque eran su única agua dulce.",
+      "pulga": "Se baja por una escalera y dentro hay eco. Briska ha visto el redondel de sol en el agua y se ha tirado antes de que nadie dijera nada. Varios han dicho cosas después. Ha nadado en círculo, muy contenta, sin oír ninguna. Yo me he quedado en la orilla mirando las raíces. Todo ese camino para llegar al agua, y sin torcerse. Eso es saber adónde se va.",
+      "autor": "Haakon S. Krohn", "licencia": "CC BY 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Cenote_Samul%C3%A1.jpg"
+    }
+  ]
+}
