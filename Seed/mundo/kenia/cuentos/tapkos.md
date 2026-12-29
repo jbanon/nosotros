@@ -124,6 +124,6 @@ En el cincuenta y tres, el pájaro levantó el vuelo de verdad, y ella detrás, 
 
 —Lo ha pensado.
 
-> Para el archivo: «El pájaro tapkos» es un cuento del pueblo nandi, de las tierras altas del oeste de Kenia. Lo recogió A. C. Hollis en su libro «The Nandi», que se publicó en Oxford en 1909, y aquí va contado con mis palabras. El libro no dice qué pájaro es el tapkos, y yo tampoco lo sé. El grano del cuento es un mijo africano, de espiga con forma de mano. En el libro, el muchacho sí dice a qué venía: a pedirle a la niña que se casara con él. Yo lo he dejado en presentarse, que para un pájaro ya es bastante.
+> Para el archivo: «El pájaro tapkos» es un cuento del pueblo nandi, de las tierras altas del oeste de Kenia. Lo recogió A. C. Hollis en su libro «The Nandi», que se publicó en Oxford en 1909, y aquí va contado con mis palabras. El libro no dice qué pájaro es el tapkos, y yo tampoco lo sé. El grano del cuento es un mijo africano, de espiga con forma de mano. En el libro, el muchacho sí dice a qué venía. Yo lo he dejado en presentarse, que para un pájaro ya es bastante.
 
 El pájaro pardo sigue por aquí. Briska lo mira cada vez que pasa. Él a ella, no.
