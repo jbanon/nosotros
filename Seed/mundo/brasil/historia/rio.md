@@ -14,7 +14,7 @@ Yo ya tenía el cuaderno abierto. Ese río lo conozco: bajé por él muchos día
 
 Se llama **Amazonas**, y hay que tener cuidado con la palabra «grande», porque aquí se queda corta.
 
-Nace muy arriba, en las montañas del Perú, a más de cinco mil metros, de un hilo de agua helada que se puede saltar. Cuando estuvimos con la maestra Sumaq pasamos cerca, sin saber que era él. Luego baja, y por el camino se le van juntando más de mil ríos. Cuando llega al mar ha recorrido más de **seis mil kilómetros** y ha cruzado un continente entero.
+Nace muy arriba, en las montañas del Perú, a más de cinco mil metros, de un hilo de agua helada que se puede saltar. Cuando estuvimos con la maestra Sumaq pasamos cerca, sin saber que era él. Luego baja, y por el camino se le van juntando cientos de ríos. Cuando llega al mar ha recorrido más de **seis mil kilómetros** y ha cruzado un continente entero.
 
 Sobre si es el río más largo del mundo, los que miden llevan años discutiendo con los del Nilo. Sobre lo otro no discute nadie: es el que **más agua lleva**, con muchísima diferencia. Lleva más agua que los siete ríos siguientes juntos. De cada cinco vasos de agua dulce que todos los ríos del mundo echan al mar, uno es suyo.
 
@@ -78,7 +78,7 @@ Hay un nenúfar gigante con hojas redondas de más de dos metros, con el borde l
 
 Y en la boca del río, cuando hay luna llena o luna nueva y las mareas son más fuertes, pasa una cosa que me gusta mucho. El mar sube y empuja. El río empuja para el otro lado. Y cuando el mar gana, entra río arriba una ola sola, larguísima, que avanza kilómetros y kilómetros sin romperse. Se llama **pororoca**, una palabra tupí que quiere decir algo así como «gran estruendo», porque se la oye venir media hora antes de verla.
 
-Hay quien la espera con una tabla y se sube encima. Una ola del mar dura unos segundos. Sobre esta ha habido gente de pie más de media hora.
+Hay quien la espera con una tabla y se sube encima. Una ola del mar dura unos segundos. Sobre esta hay quien aguanta de pie tanto rato que le da tiempo a aburrirse.
 
 ## Lo que pregunta el maestro
 
@@ -96,6 +96,6 @@ Hay quien la espera con una tabla y se sube encima. Una ola del mar dura unos se
 
 —Tres de tres.
 
-> Para el archivo: el Amazonas nace en el Perú, a más de cinco mil metros, y lleva al mar uno de cada cinco vasos de agua dulce de todos los ríos del mundo. No tiene ni un puente. Orellana lo bajó entero en 1542 porque no podía volver. El nombre viene de unas guerreras griegas que aquí no ha visto nadie. Tiene un delfín rosa y una ola que dura media hora. Y yo lo he navegado en hamaca, que no lo puede decir cualquiera.
+> Para el archivo: el Amazonas nace en el Perú, a más de cinco mil metros, y lleva al mar uno de cada cinco vasos de agua dulce de todos los ríos del mundo. No tiene ni un puente. Orellana lo bajó entero en 1542 porque no podía volver. El nombre viene de unas guerreras griegas que aquí no ha visto nadie. Tiene un delfín rosa y una ola que no se acaba nunca. Y yo lo he navegado en hamaca, que no lo puede decir cualquiera.
 
 Ha dejado de llover de golpe, como empezó. Briska ha salido la primera de debajo del toldo, antes de que el maestro dijera nada, y ha pisado el único charco que quedaba. Dice que estaba comprobando si era dulce.

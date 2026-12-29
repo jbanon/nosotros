@@ -52,7 +52,7 @@ En la India, el sultán de Delhi lo hizo juez. Estuvo allí ocho años. Luego el
 
 Volvió a Marruecos en 1349. Sus padres ya no estaban. Y no supo quedarse quieto: cruzó el mar para ver Granada, y luego se unió a una caravana de camellos y atravesó el Sáhara, dos meses de arena, hasta el reino de Malí y un río enorme donde vio unos animales gordísimos metidos en el agua. Creyó que eran elefantes. Eran hipopótamos.
 
-En total, casi treinta años. Unos ciento veinte mil kilómetros, a pie, en burro, a caballo, en camello y en barco: tres veces la vuelta al mundo. Pasó por tierras que hoy son más de cuarenta países. Se cree que nadie viajó tanto hasta que se inventaron los trenes y los barcos de vapor, quinientos años después.
+En total, casi treinta años. Unos ciento veinte mil kilómetros, a pie, en burro, a caballo, en camello y en barco: tres veces la vuelta al mundo. Se cree que nadie viajó tanto hasta que se inventaron los trenes y los barcos de vapor, quinientos años después.
 
 ## El libro
 

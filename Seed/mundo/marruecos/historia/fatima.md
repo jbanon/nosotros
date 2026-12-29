@@ -46,7 +46,7 @@ Al lado hay una biblioteca. La fundó un sultán en 1349, justo el año en que I
 
 ![La entrada de la biblioteca de Al Qarawiyyin, en la plaza de los caldereros de Fez. | Robert Prazeres, CC BY-SA 4.0](/img/mundo/marruecos/historia/puerta.webp)
 
-Guarda unos cuatro mil libros escritos a mano. Algunos tienen más de mil años y están escritos sobre piel, porque todavía no había papel. Hay un libro de un sabio famoso con una nota de su puño y letra, donde dice que lo regala a la biblioteca para que los estudiantes lo lean.
+Guarda miles de libros escritos a mano. Algunos tienen más de mil años y están escritos sobre piel, porque todavía no había papel. Hay un libro de un sabio famoso con una nota de su puño y letra, donde dice que lo regala a la biblioteca para que los estudiantes lo lean.
 
 Los más valiosos estaban en una sala con una puerta de hierro. La puerta tenía **cuatro cerraduras**, y cada llave la guardaba una persona distinta. Para abrir tenían que estar las cuatro a la vez.
 

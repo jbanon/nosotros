@@ -20,7 +20,7 @@ Los gunditjmara ya vivían allí cuando pasó. Y siguen.
 
 Ahora la anguila, que tiene lo suyo.
 
-La anguila de aquí es larga como un brazo, gris, resbaladiza, y vive en los ríos y los lagos del sur. Pero no nace allí. Nace en el mar, lejísimos, al norte, en aguas calientes, a más de tres mil kilómetros.
+La anguila de aquí es larga como un brazo, gris, resbaladiza, y vive en los ríos y los lagos del sur. Pero no nace allí. Nace en el mar, lejísimos, al norte, en aguas calientes.
 
 Las crías son transparentes como un cristal. Viajan con las corrientes, llegan a la costa, entran en los ríos y los suben. Si hay una cascada, la trepan. Si hay un trozo seco y ha llovido, lo cruzan reptando por la hierba mojada, de noche.
 

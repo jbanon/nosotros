@@ -46,7 +46,7 @@ El 27 de octubre, Shackleton dio la orden de bajar al hielo. Sacaron la comida, 
 
 Les dijo que cada uno podía llevarse muy poca cosa: un kilo. Y para dar ejemplo, tiró a la nieve su reloj y sus monedas de oro.
 
-Pero hubo una cosa que mandó salvar aunque pesaba más de cinco kilos: **el banjo de Hussey**. Dijo que lo iban a necesitar. Que era medicina.
+Pero hubo una cosa que mandó salvar aunque pesaba lo suyo: **el banjo de Hussey**. Dijo que lo iban a necesitar. Que era medicina.
 
 Hurley se metió en el barco medio hundido, con el agua por la cintura, a sacar sus fotos. Eran de cristal y pesaban una barbaridad. Shackleton y él se sentaron en el hielo y escogieron ciento veinte. Las demás, unas cuatrocientas, las rompió el propio Hurley, para no tener la tentación de volver a por ellas.
 

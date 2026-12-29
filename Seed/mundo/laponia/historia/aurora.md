@@ -60,7 +60,7 @@ La maestra lo rumió con justicia.
 
 —Un poco. Deja que lo piense.
 
-El color depende de con qué choque. El aire está hecho sobre todo de dos cosas, oxígeno y nitrógeno. El **oxígeno** da el **verde**, que es lo que más se ve. Muy arriba, a más de doscientos kilómetros, el mismo oxígeno da **rojo**. Y el **nitrógeno**, por abajo, da azul y morado: es el borde que a veces lleva la cortina.
+El color depende de con qué choque. El aire está hecho sobre todo de dos cosas, oxígeno y nitrógeno. El **oxígeno** da el **verde**, que es lo que más se ve. Muy arriba, el mismo oxígeno da **rojo**. Y el **nitrógeno**, por abajo, da azul y morado: es el borde que a veces lleva la cortina.
 
 —¿Y por qué se mueve?
 
@@ -74,7 +74,7 @@ El color depende de con qué choque. El aire está hecho sobre todo de dos cosas
 
 —Claro. Es lo más al norte que hay.
 
-—Pues no. La aurora no es una mancha encima del polo. Es **un anillo** alrededor de la punta del imán, que cae cerca del polo pero no justo encima. Como una corona, a unos dos mil kilómetros. En el mismo polo, que queda dentro del anillo, se ve poco.
+—Pues no. La aurora no es una mancha encima del polo. Es **un anillo** alrededor de la punta del imán, que cae cerca del polo pero no justo encima. Como una corona. En el mismo polo, que queda dentro del anillo, se ve poco.
 
 Y el anillo pasa justo por aquí: por el norte de Finlandia, de Suecia y de Noruega, por Islandia, por Canadá, por Alaska, por Siberia.
 

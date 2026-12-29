@@ -38,9 +38,9 @@ Se empezó por los dos extremos a la vez, y por varios trozos del medio, para ir
 
 Llegaron a trabajar a la vez más de **sesenta mil** hombres: campesinos, soldados, presos. Abrieron la taiga a mano. En verano los comían los mosquitos y la vía se hundía en los pantanos. En invierno hacía cuarenta bajo cero, y el suelo, que en media Siberia está helado todo el año, había que romperlo con fuego.
 
-Avanzaron unos **seiscientos kilómetros cada año**. Nadie había tendido una vía tan deprisa.
+Nadie había tendido una vía tan deprisa.
 
-> He echado la cuenta con mis patas, que son seis: son casi dos kilómetros al día, todos los días, durante años, con una pala. Me he tenido que tumbar.
+> Todos los días, durante años, con una pala. Me he tenido que tumbar solo de pensarlo.
 
 ## Los ríos
 

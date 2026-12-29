@@ -10,11 +10,11 @@ Segundo día en el mástil. Hoy el maestro ha subido con prisa, porque están en
 
 —¡Mira esas cajas! ¡Eso es **skrei**!
 
-El skrei es un bacalao, pero no uno cualquiera. Vive lejos, al norte, en un mar helado que se llama mar de Barents. Y cada invierno, cuando tiene cinco o seis años, hace un viaje: nada mil kilómetros hacia el sur, hasta estas islas, para poner aquí los huevos, porque aquí el agua está más templada.
+El skrei es un bacalao, pero no uno cualquiera. Vive lejos, al norte, en un mar helado que se llama mar de Barents. Y cada invierno, cuando ya es grande, hace un viaje: nada hacia el sur, días y días, hasta estas islas, para poner aquí los huevos, porque aquí el agua está más templada.
 
 *Skrei* viene de una palabra antigua que quiere decir «caminar». El caminante.
 
-—Mil kilómetros nadando —dijo Briska—. ¿Y no descansa?
+—Todo eso nadando —dijo Briska—. ¿Y no descansa?
 
 —¡Por eso está tan bueno! ¡Es todo músculo! ¡Es un atleta!
 

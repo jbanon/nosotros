@@ -26,7 +26,7 @@ Los cronistas de la corte escribieron que el emperador se encerró y no quiso ve
 
 ## Veinte años de obra
 
-Shah Jahan eligió un terreno en **Agra**, a la orilla del río Yamuna, y en 1632 empezaron las obras. Duraron más de veinte años. Trabajaron unas veinte mil personas: canteros, albañiles, calígrafos, talladores, jardineros. El mármol blanco venía de Makrana, en Rajastán, a más de trescientos kilómetros, en carros tirados por bueyes. Y para mover los bloques más grandes, cuentan las crónicas, hicieron falta más de mil elefantes.
+Shah Jahan eligió un terreno en **Agra**, a la orilla del río Yamuna, y en 1632 empezaron las obras. Duraron más de veinte años. Trabajaron unas veinte mil personas: canteros, albañiles, calígrafos, talladores, jardineros. El mármol blanco venía de Makrana, en Rajastán, en carros tirados por bueyes. Y para mover los bloques más grandes, cuentan las crónicas, hicieron falta más de mil elefantes.
 
 —Mil —repitió Briska.
 
