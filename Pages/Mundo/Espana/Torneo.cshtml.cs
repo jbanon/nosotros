@@ -9,7 +9,7 @@ namespace Love.Pages.Mundo.Espana;
 /// <summary>El torneo de la vuelta a casa: la tarjeta de casillas de quien entra, las Briskas en juego y la tabla de la casa.
 /// No se juega aquí: cada casilla lleva a su juego, y se sella sola al cumplir su reto (<see cref="TorneoEspana"/>).</summary>
 [SoloAbierto("espana")]
-public class TorneoModel(TorneoEspana torneo, Briskas briskas, AppDb db) : PageModel
+public class TorneoModel(TorneoEspana torneo, Briskas briskas, AppDb db, IWebHostEnvironment env) : PageModel
 {
     public MundoBriska.Pais Pais => MundoBriska.Espana;
     public record Fila(TorneoEspana.Casilla C, string? Dia);
@@ -37,5 +37,30 @@ public class TorneoModel(TorneoEspana torneo, Briskas briskas, AppDb db) : PageM
         EntreTodos = tarjetas.Values.SelectMany(t => t.C.Keys).Distinct().Count(k => TorneoEspana.Casillas.Any(c => c.Juego.Id == k));
     }
 
+    /// <summary>Solo en desarrollo (tools/mundo/torneo-prueba.sh): sella las «n» primeras casillas que falten, por el mismo camino que una
+    /// partida de verdad (<see cref="TorneoEspana.Sellar"/>), para probar las 12, las 18 y las 24 sin ganar los 24 juegos. «u» siembra a otra
+    /// persona, para ver la tabla con dos: solo vale un usuario de pruebas (nombre «I-Prueba…»), nunca uno de la familia. En producción no existe: 404.</summary>
+    public async Task<Microsoft.AspNetCore.Mvc.IActionResult> OnPostSembrarAsync(int n, string? u)
+    {
+        if (!env.IsDevelopment()) return NotFound();
+        var quien = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        if (u != null)
+        {
+            var pruebas = await db.Usuarios.Where(x => x.Nombre.StartsWith("I-Prueba")).Select(x => new { x.Id, x.Nombre }).ToListAsync();
+            var otro = pruebas.FirstOrDefault(x => x.Nombre == u);
+            if (otro == null) return BadRequest("Usuarios de prueba: " + string.Join(", ", pruebas.Select(x => x.Nombre)));
+            quien = otro.Id;
+        }
+        var t = await torneo.De(quien);
+        var hechas = new List<object>();
+        foreach (var c in TorneoEspana.Casillas.Where(c => !t.C.ContainsKey(c.Juego.Id)).Take(Math.Clamp(n, 0, 24)))
+        {
+            var s = await torneo.Sellar(quien, c.Juego.Id);
+            if (s != null) hechas.Add(new { pais = s.Casilla.Pais.Nombre, llevo = s.Llevo, prueba = s.Prueba, briskas = s.Briskas.Select(b => b.Nombre) });
+        }
+        return new Microsoft.AspNetCore.Mvc.JsonResult(hechas);
+    }
+
+    public bool EnDesarrollo => env.IsDevelopment();
     public static string Dia(string d) => DateTime.TryParse(d, out var f) ? f.ToString("d 'de' MMMM", new System.Globalization.CultureInfo("es-ES")) : d;
 }

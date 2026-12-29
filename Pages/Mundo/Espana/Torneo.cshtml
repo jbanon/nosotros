@@ -93,6 +93,7 @@
         <p class="cq-nota">«Entre todos» cuenta las casillas que ha sellado al menos uno de la casa. Aquí no gana nadie a nadie: es para saber cuánto mundo lleváis entre todos.</p>
     }
 
+    @if (Model.EnDesarrollo) { @Html.AntiForgeryToken() }
     <h2 class="mu-seccion"><span>Cómo va</span></h2>
     <ul class="cq-reglas">
         <li>Cada casilla es <b>el juego de un país</b>. Tócala y juega como siempre.</li>
