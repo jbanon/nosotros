@@ -73,4 +73,4 @@ usa «Cherokee Shuffle», del mismo concierto, sin comprobar antes de quién es.
 
 ## Repaso de datos de historia (2026-12-29)
 
-Repaso de datos de historia (2026-12-29), contrastados en Wikipedia en inglés: «Sequoyah», «Cherokee Phoenix», «Cherokee Nation», «Wright brothers», «Wright Glider». Sin fuente todavía: el texto del telegrama. Consultado todo el 2026-12-29.
+Repaso de datos de historia (2026-12-29), contrastados en Wikipedia en inglés: «Sequoyah», «Cherokee Phoenix», «Cherokee Nation», «Wright brothers», «Wright Glider». El telegrama («success four flights… longest 57 seconds inform press home Christmas»): Biblioteca del Congreso y Smithsonian. Corregido: el capítulo ponía 59 segundos en el telegrama; 59 fue el vuelo, pero el telegrama dice 57. Consultado todo el 2026-12-29.

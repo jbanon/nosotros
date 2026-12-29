@@ -65,4 +65,4 @@ entrada de 1,5 s y de salida de 6 s, en bucle, a −28 LUFS.
 
 ## Repaso de datos de historia (2026-12-29)
 
-Repaso de datos de historia (2026-12-29), contrastados en Wikipedia en inglés: «Mary Anning», «Statue of Mary Anning», «Duria Antiquior», «Guide dog», «Morris Frank», «Dorothy Harrison Eustis». La escuela de Oldenburg de 1916: International Guide Dog Federation, «Guide Dogs Through the Ages». Sin fuente todavía: el hallazgo de 1823. Consultado todo el 2026-12-29.
+Repaso de datos de historia (2026-12-29), contrastados en Wikipedia en inglés: «Mary Anning», «Statue of Mary Anning», «Duria Antiquior», «Guide dog», «Morris Frank», «Dorothy Harrison Eustis». La escuela de Oldenburg de 1916: International Guide Dog Federation, «Guide Dogs Through the Ages». El plesiosaurio entero de 1823: Museo de Historia Natural de Londres («Mary Anning: the unsung hero») y Museo de Historia Natural de la Universidad de Oxford. Consultado todo el 2026-12-29.

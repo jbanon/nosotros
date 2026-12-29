@@ -71,4 +71,4 @@ En inglés, comprobadas en el Wikcionario inglés (en.wiktionary.org, 2026-12-29
 
 ## Repaso de datos de historia (2026-12-29)
 
-Repaso de datos de historia (2026-12-29), contrastados en Wikipedia en inglés: «Budj Bim heritage areas», «Budj Bim», «Short-finned eel», «Lake Condah», «Platypus», «William Hay Caldwell». Sin fuente todavía: los tres mil kilómetros de la anguila, la moneda de veinte céntimos y los más de cien ayudantes de Caldwell. Consultado todo el 2026-12-29.
+Repaso de datos de historia (2026-12-29), contrastados en Wikipedia en inglés: «Budj Bim heritage areas», «Budj Bim», «Short-finned eel», «Lake Condah», «Platypus», «William Hay Caldwell». La moneda de veinte céntimos con el ornitorrinco: Royal Australian Mint («Twenty Cents»). Los ayudantes de Caldwell (unas 150 personas aborígenes): «William Hay Caldwell». Sin fuente todavía: los tres mil kilómetros de la anguila. Consultado todo el 2026-12-29.

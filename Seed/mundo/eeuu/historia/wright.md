@@ -70,7 +70,7 @@ Había cinco personas mirando, vecinos de la playa. A uno le habían dejado la c
 
 ![El primer vuelo, el 17 de diciembre de 1903. Orville va tumbado a los mandos; Wilbur acaba de soltar el ala. | Foto de John T. Daniels, dominio público](/img/mundo/eeuu/historia/vuelo.webp)
 
-Después una racha de viento volcó el aparato y lo destrozó. No volvió a volar nunca. Los hermanos mandaron un telegrama a su padre: cuatro vuelos, el más largo de cincuenta y nueve segundos, avisa a los periódicos, volvemos por Navidad.
+Después una racha de viento volcó el aparato y lo destrozó. No volvió a volar nunca. Los hermanos mandaron un telegrama a su padre: cuatro vuelos, el más largo de cincuenta y siete segundos, avisa a los periódicos, volvemos por Navidad.
 
 Casi ningún periódico lo publicó. No se lo creyeron.
 
