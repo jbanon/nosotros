@@ -585,6 +585,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Extras =
         [
             new("tour", "dia", "dia · viaje", "Un paseo por Madagascar", "Vamos todas. Al llegar se cuentan las colas.", "/Mundo/Madagascar/Tour"),
+            new("musica", "hira", "hira · música", "Dos cantos de aquí", "El canto del indri, el lémur que canta por las mañanas, y una compañía de teatro de la capital en un disco de 1929.", "/Mundo/Madagascar/Musica"),
         ],
     };
 

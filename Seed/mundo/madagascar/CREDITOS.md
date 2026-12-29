@@ -31,6 +31,24 @@ licencia de cada foto van en `tour.json` para enseñarlos junto a la lámina.
 Descargadas de Wikimedia Commons el 2026-12-29 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios; en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle.
 
+## Música (`Seed/mundo/madagascar/musica/`)
+
+| Fichero | Qué es | Origen | Autor | Intérprete | Licencia |
+|---|---|---|---|---|---|
+| `indri.m4a` | Canto de un indri (*Indri indri*), reserva de Périnet, Andasibe | <https://commons.wikimedia.org/wiki/File:Roep_Indri_Indri.ogg> | — | Grabación de Stijn de Jong (usuario Vussiewussie), 24-4-2007 | CC BY-SA 2.5 |
+| `troupe.m4a` | «Mifankatiava ihany», canción de teatro en malgache | <https://commons.wikimedia.org/wiki/File:Troupe_Analamanga_-_Mifankatiava.ogg> | Naka Rabemanantsoa (1892-1952) | Troupe Analamanga, 1929 | Dominio público (PD-Madagascar, según la ficha) |
+
+Descargadas de Wikimedia Commons por Atlas. Elegidas por Arq el 2026-12-29 entre cuatro candidatas; Javier puede cambiarlas.
+Fichas leídas enteras en Commons (Atlas y Fable, 2026-12-29). Van enteras, con el silencio de los extremos recortado y el
+volumen igualado a −19 LUFS. **En esta parada no hay música de fondo** (decisión de Arq). Nadie las ha podido oír.
+
+Sobre los derechos: la obra es de Rabemanantsoa, muerto en 1952 (libre en España desde 2023); la grabación es de 1929, de su
+propia compañía, digitalizada por los Archivos Virtuales de la Música Malgache (Fonds Schmidhoeffer), y la ficha la marca en
+dominio público en Madagascar. La ficha cuenta que primero se subió como muestra «no libre» y después entera, alegando la
+muerte del compositor. **La letra no se ha revisado**: el texto de la app lo dice así y solo da el sentido aproximado del
+título. Arq descartó dos piezas de valiha (cítara de bambú) porque quien las subió como obra propia había subido otra
+grabación ajena de la misma manera.
+
 ## Palabras en malgache (sellos y diario)
 
 Comprobadas una a una. Fuente: Wikcionario en inglés (<https://en.wiktionary.org/wiki/>), salvo donde se dice otra.
@@ -46,4 +64,5 @@ Comprobadas una a una. Fuente: Wikcionario en inglés (<https://en.wiktionary.or
 | angano | prueba del oído | cuento, fábula (Wikcionario en francés: «fable») |
 | tadidy | prueba de la memoria | recuerdo: lo que pasó y se queda en la cabeza (solo en el Wikcionario en malgache, con la definición en malgache) |
 | dia | el paseo | paso; viaje |
+| hira | la música | música |
 | miaraka | diario de llegada | acompañar, ir con alguien |
