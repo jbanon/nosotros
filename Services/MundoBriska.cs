@@ -555,9 +555,9 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         [
             new("arcade", "splash", "splash · chapuzón", "La prueba de la puntería", "La batalla de los canguros: globos de agua por turnos en la tierra roja. Briska mojó primero, pero fue sin querer.", "/Juegos/Canguros?de=mundo", "Puntería", "globera"),
             new("puzzles", "look", "look · mirar", "La prueba de la paciencia", "Tres fotos en trozos. Primero se mira el hueco y luego se pone la pieza.", "/Mundo/Australia/Puzzles", "Paciencia", "koala"),
-            new("murdokus", "sniff", "sniff · olfato", "La prueba del olfato", "Ha pasado algo en el campamento. La maestra estaba lejos, a la sombra.", "/Mundo/Australia/Murdokus", "Olfato", "cucaburra") { Pronto = true },
-            new("cuentos", "listen", "listen · oír", "La prueba del oído", "Dos cuentos de los que se cuentan aquí junto al fuego. Son de risa.", "/Mundo/Australia/Cuentos", "Oído", "corchos") { Pronto = true },
-            new("historia", "recall", "recall · recordar", "La prueba de la memoria", "La gente que lleva aquí más tiempo que nadie, y un animal que nadie se creyó.", "/Mundo/Australia/Historia", "Memoria", "ornitorrinca") { Pronto = true },
+            new("murdokus", "sniff", "sniff · olfato", "La prueba del olfato", "Ha pasado algo en el campamento. La maestra estaba lejos, a la sombra.", "/Mundo/Australia/Murdokus", "Olfato", "cucaburra"),
+            new("cuentos", "listen", "listen · oír", "La prueba del oído", "Dos cuentos de los que se cuentan aquí junto al fuego. Son de risa.", "/Mundo/Australia/Cuentos", "Oído", "corchos"),
+            new("historia", "recall", "recall · recordar", "La prueba de la memoria", "La gente que lleva aquí más tiempo que nadie, y un animal que nadie se creyó.", "/Mundo/Australia/Historia", "Memoria", "ornitorrinca"),
         ],
         Extras =
         [

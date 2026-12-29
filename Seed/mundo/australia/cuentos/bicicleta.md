@@ -2,7 +2,7 @@ Por la noche, en el pueblo del molino, se enciende un fuego detrás del depósit
 
 Los corchos son para las moscas. Se mueven cuando anda y las espantan. Briska se pasó diez minutos mirándolos con la cabeza torcida.
 
-El señor dijo que nos iba a contar uno de Banjo Paterson, que fue un poeta de aquí al que llamaban como a su caballo. Lo escribió en 1896, en verso. Yo lo pongo seguido, que los versos no me caben en el cuaderno.
+El señor dijo que nos iba a contar uno de Banjo Paterson, que fue un poeta de aquí y firmaba con el nombre de un caballo. Lo escribió en 1896, en verso. Yo lo pongo seguido, que los versos no me caben en el cuaderno.
 
 ## El mejor jinete
 
