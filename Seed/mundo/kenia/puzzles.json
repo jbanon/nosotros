@@ -1,0 +1,22 @@
+{
+  "puzzles": [
+    {
+      "id": "fila", "titulo": "Cuatro en fila", "lugar": "Ñus en el Mara", "w": 1106, "h": 690,
+      "dato": "El ñu parece hecho con piezas sueltas: cuernos de vaca, crin de caballo, barba de cabra y patas de gacela. Pero funciona. Cuando hace falta corre a unos 80 kilómetros por hora, casi como un coche por la carretera. Casi nunca hace falta. Lo suyo es esto: ir en fila, uno detrás de otro, a un paso que aguanta el día entero. Las crías pesan al nacer unos veinte kilos y a los pocos minutos ya siguen a la manada.",
+      "pulga": "Son cuatro y van al mismo paso, que es lo difícil. He mirado las patas un buen rato: no se adelantan ni se pisan. Briska dice que ella hace la fila mejor, porque la hace más deprisa. Le he dicho que una fila de uno no es una fila. Ha ido a ponerse la quinta. Ha aguantado sesenta y seis pasos sin adelantar a nadie, que lo he contado. En el sesenta y siete ha adelantado a los cuatro.",
+      "autor": "Daniel Case", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Four_wildebeests_in_Maasai_Mara,_Kenya.jpg"
+    },
+    {
+      "id": "senecios", "titulo": "Las plantas con abrigo", "lugar": "Senecios gigantes del monte Kenia", "w": 1280, "h": 853,
+      "dato": "Estas plantas con pinta de col subida a un poste son senecios gigantes, y esta clase crece en lo alto del monte Kenia, a unos cuatro mil metros. Llegan a medir seis. Viven en un sitio raro: como está en el ecuador y muy arriba, allí es verano todos los días e invierno todas las noches. Así que cada tarde, cuando llega el frío, cierran las hojas sobre el brote, como quien se sube las mantas. Y las hojas secas no se les caen: se las dejan puestas, de abrigo.",
+      "pulga": "Por este camino se sube a la montaña, y se sube pole pole, porque el aire es fino. Briska ha olido una de las plantas de abajo arriba y ha dicho que huele a nada con frío. Luego ha visto el camino, tan recto y tan vacío, y le han temblado las patas de atrás. Ha salido al trote. Cuarenta y cuatro pasos. En el cuarenta y cinco ha bostezado sin sueño, como el primer día, y ha vuelto andando, muy digna.",
+      "autor": "Nina R", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Ansicht_im_Mount_Kenya_Nationalpark_1.jpg"
+    },
+    {
+      "id": "gallina", "titulo": "La del casco", "lugar": "Gallina de Guinea, lago Nakuru", "w": 1280, "h": 853,
+      "dato": "La gallina de Guinea, o pintada, es de África, aunque hoy se cría en granjas de medio mundo. Lleva la cabeza sin plumas, con la piel azul y roja, y encima un casco de hueso. Vive en bandos de unas veinticinco, que duermen juntas. Si se asustan prefieren correr antes que volar, y corren mucho. Comen semillas y bichos, garrapatas incluidas. Los nandi dicen que en época de siembra va por los campos avisando: lo cuenta uno de los cuentos de esta parada.",
+      "pulga": "Las he contado: son muchas motas. Lo he dejado en trescientas porque la gallina se movía. Briska la ha mirado de cerca y la gallina ha mirado a Briska, de lado, con un ojo solo, sin ninguna prisa. Ninguna de las dos ha corrido. Yo no había visto eso nunca. Luego la gallina se ha ido andando y Briska ha dicho que la había dejado ganar. No sé a qué.",
+      "autor": "Diego Delso", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Gallina_de_Guinea_(Numida_meleagris),_parque_nacional_del_lago_Nakuru,_Kenia,_2024-05-18,_DD_40.jpg"
+    }
+  ]
+}

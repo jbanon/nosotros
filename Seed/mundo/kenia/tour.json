@@ -1,0 +1,58 @@
+{
+  "laminas": [
+    {
+      "id": "ecuador", "titulo": "La raya que no se ve", "lugar": "Cartel del ecuador, Ol Pejeta", "w": 1280, "h": 901,
+      "texto": "El ecuador es la línea que parte el mundo en dos mitades, la del norte y la del sur. No está pintada en ningún sitio, y por eso ponen carteles. Este tiene la forma de África y está en Ol Pejeta, al oeste de la ciudad de Nanyuki, entre los montes Aberdare y el monte Kenia. Fíjate en lo que pone abajo: latitud cero, y 1.826 metros de altura. Kenia tiene el ecuador y lo tiene muy arriba, casi dos kilómetros por encima del mar.",
+      "pulga": "Otro cartel con su raya. Briska ha querido ir trotando por encima, de punta a punta, para no salirse del medio del mundo. Como la raya no se ve, le he ido diciendo yo por dónde: un poco a la izquierda, ahora recto. Lo he contado: veintidós pasos al trote, muy bien dados. En el veintitrés ha preguntado si a ese lado ya era la otra mitad, se ha parado a mirar y se ha salido del mundo por un costado.",
+      "autor": "PJ KAPDostie", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Kenya_Equator_Sign.jpg"
+    },
+    {
+      "id": "rift", "titulo": "La grieta más larga", "lugar": "Gran Valle del Rift, visto desde Kiambu", "w": 1280, "h": 853,
+      "texto": "Desde este borde se ve el fondo del Gran Valle del Rift, una hilera de valles hundidos que mide unos 6.500 kilómetros, desde el norte de Siria hasta Mozambique. Kenia la tiene de arriba abajo, con una fila de lagos y de volcanes dentro. Se formó, y se sigue formando, porque aquí el suelo de África se está partiendo en dos trozos que se separan. Van despacio: ocho o nueve milímetros al año, menos de lo que te crece una uña.",
+      "pulga": "Me han dicho lo de los milímetros y lo he apuntado dos veces, porque no me lo creía. Una grieta que cruza medio mundo, hecha a paso de uña. Se lo he contado a Briska. Ha mirado el valle, que no se acaba, y ha dicho que entonces alguien empezó muy pronto. Luego ha bajado un trozo de cuesta al trote, treinta y cinco pasos, y el resto rodando, que no era la idea.",
+      "autor": "Renvoy", "licencia": "CC BY 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Great_Rift_Valley_in_Kenya_by_Renvoy_(1).jpg"
+    },
+    {
+      "id": "iten", "titulo": "La casa de los campeones", "lugar": "Arco de entrada a Iten", "w": 960, "h": 1162,
+      "texto": "El arco lo dice con todas las letras: bienvenidos a Iten, casa de campeones. Iten es un pueblo pequeño, puesto a 2.400 metros de altura, al borde del valle. De su colegio, el St. Patrick's, han salido corredores de fondo de los mejores del mundo, y hoy vienen a entrenar aquí atletas de muchos países. Se calcula que cada día corren por estos caminos más de cinco mil. Arriba del arco, por cierto, hay un gallo. Aquí se madruga.",
+      "pulga": "Hemos pasado por debajo del arco a la hora en que salen las filas. Briska se ha puesto la última de una, que para ella es un sitio nuevo. Yo contaba: diez, veinte, cuarenta. Iba bien. Iba al paso de los demás, con las orejas botando a compás. En el cuarenta y ocho ha visto que delante había sitio, y ya se sabe. Ha ganado otros doscientos metros. La fila la ha recogido más arriba, sentada.",
+      "autor": "Shadychiri", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Gateway_to_Iten_town.jpg"
+    },
+    {
+      "id": "nakuru", "titulo": "El lago rosa", "lugar": "Flamencos enanos en el lago Nakuru", "w": 1280, "h": 851,
+      "texto": "El lago Nakuru está en el fondo del Rift y no tiene salida: el agua que entra se queda. Por eso es un lago de sosa. En esa agua templada crecen unas algas diminutas que son la comida del flamenco enano, el más pequeño de los flamencos. A veces se junta aquí más de un millón. El color rosa no lo traen de nacimiento: les sale de lo que comen.",
+      "pulga": "Están todos de pie en el agua, con la cabeza metida del revés, comiendo sin prisa. Dan un paso, filtran, dan otro. Briska ha dicho que ella también quería ser rosa y ha preguntado cuánta alga hacía falta. Le he dicho que mucha, y despacio, durante años. Ha probado el agua. Ha puesto la cara de cuando lame un limón. Dice que prefiere seguir negra, que ya lo tiene hecho.",
+      "autor": "Xiaojun Deng", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Flamingos_in_Lake_Nakuru.jpg"
+    },
+    {
+      "id": "monte", "titulo": "La montaña que da nombre al país", "lugar": "Monte Kenia, desde Nyeri", "w": 1280, "h": 851,
+      "texto": "El monte Kenia mide 5.199 metros y es la segunda montaña más alta de África. El país entero se llama como ella. Es un volcán apagado desde hace millones de años, tan gastado por el tiempo que de la cima solo quedan estos picos de roca. Los tres más altos se llaman Batian, Nelion y Lenana. Está casi encima del ecuador y aun así tiene hielo arriba: once glaciares pequeños, que cada año lo son un poco más.",
+      "pulga": "Briska ha preguntado cuánto se tarda en subir. Le han dicho que se sube despacio a propósito, para ir acostumbrándose, porque arriba hay poco aire. Ha dicho que eso es una montaña hecha por el maestro. Hemos subido solo hasta donde se acaba el camino de coches: cincuenta y siete pasos al trote, contados. Luego se ha tumbado a mirarla desde abajo, que también vale.",
+      "autor": "Galkey", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Mount_Kenya_Peaks.jpg"
+    },
+    {
+      "id": "mara", "titulo": "Detrás de la lluvia", "lugar": "La gran migración en el Mara", "w": 1214, "h": 852,
+      "texto": "Esta llanura es el Mara, y por el sur sigue hasta el Serengeti, que ya es Tanzania. Los ñus no saben de fronteras: van detrás de la lluvia, porque donde llueve sale hierba nueva. Cada año hacen el mismo camino en redondo, más de un millón de ñus con cientos de miles de cebras, y al Mara suelen llegar hacia julio. Las crías nacen en el sur, a principios de año, y a los pocos minutos de nacer ya se tienen en pie.",
+      "pulga": "Esta foto es de un mes de agosto. Nosotras hemos venido en mayo, y los de la foto todavía están lejos, viniendo. No pasa nada: vienen andando y llegan. Briska ha mirado la foto mucho rato y ha contado ñus hasta que se ha liado, que ha sido en el once. Ha preguntado quién va el primero. Le he dicho que no lo sé, y que me parece que a ellos les da igual.",
+      "autor": "Weldon Kennedy", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:202008-_Porini_Mara_Trip-56_(50231868913).jpg"
+    },
+    {
+      "id": "amboseli", "titulo": "La montaña del vecino", "lugar": "El Kilimanjaro, visto desde Amboseli", "w": 1280, "h": 856,
+      "texto": "La montaña blanca del fondo es el Kilimanjaro, la más alta de África: 5.895 metros. Tiene una gracia, y es que no está en Kenia. Está en Tanzania, al otro lado de la frontera. Pero una de las mejores vistas se tiene desde aquí, desde la llanura de Amboseli, que sí es de Kenia. Los árboles de delante son acacias, con la copa plana, como una sombrilla abierta. Y la nieve de arriba está muy cerca del ecuador.",
+      "pulga": "Briska ha querido ir hasta la montaña. Le he explicado que está en otro país y que desde aquí parece cerca porque es muy grande. Ha dicho que entonces iba hasta el primer árbol, que ese sí es de aquí. Ha salido al trote, sin correr, yo creo que por no gastarse. Sesenta y tres pasos. El árbol seguía igual de lejos. Se ha sentado a pensar en eso, que es de las cosas más largas que le he visto hacer.",
+      "autor": "Sergey Pesterev", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Kilimanjaro_from_Amboseli.jpg"
+    },
+    {
+      "id": "puerta", "titulo": "La puerta de madera oscura", "lugar": "Casa de la ciudad vieja de Lamu", "w": 1280, "h": 960,
+      "texto": "Lamu es una isla de la costa de Kenia, en el océano Índico, y se cree que su ciudad vieja tiene más de seiscientos años. Es Patrimonio de la Humanidad desde 2001, por ser el poblado suajili más antiguo y mejor conservado de África oriental. Las casas se hicieron con piedra de coral y madera de mangle. Y las puertas son su orgullo: de madera oscura, trabajadas a mano por los carpinteros de la isla, con clavos de adorno y, alrededor, la pared llena de dibujos y de huecos en el yeso.",
+      "pulga": "En Lamu las calles son tan estrechas que no cabe un coche, y no los hay. Hay burros. Miles. Van solos, con su carga, y saben adónde. Briska ha ido detrás de uno, por educación, a su paso, que es un paso corto y serio. Veintiocho pasos de burro. Luego el burro se ha parado delante de esta puerta, a esperar. Ella no sabe esperar delante de una puerta. Ha rascado.",
+      "autor": "Ahmedshayo14", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Traditional_Lamu_door_with_decorative_plasterwork.jpg"
+    },
+    {
+      "id": "lamu", "titulo": "Los barcos del viento", "lugar": "Barcos en el muelle de Lamu", "w": 1280, "h": 856,
+      "texto": "Estos barcos de madera se llaman dhows, y llevan muchos siglos yendo y viniendo por el océano Índico. Tienen el casco largo y fino y una vela grande, casi triangular. Durante siglos hicieron el viaje entre Arabia y esta costa sin motor: bajaban hacia el sur con el viento del invierno y esperaban a que el viento cambiara para volver. En Lamu todavía hay carpinteros que los construyen.",
+      "pulga": "Aquí se acaba Kenia y empieza el agua. Hemos subido a uno de estos. El patrón no ha arrancado nada: ha soltado la vela y se ha sentado a esperar el viento. Briska ha preguntado cuándo salíamos. Cuando quiera el viento. Ha preguntado si no se podía remar deprisa. Se podía. Nadie ha remado. Al rato el barco iba solo, tan despacio que no hacía ruido. Ella iba en la punta, quieta, con las orejas hacia atrás.",
+      "autor": "Sila101", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Dhows_docked_at_Lamu_island.jpg"
+    }
+  ]
+}
