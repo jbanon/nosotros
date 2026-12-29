@@ -532,7 +532,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         [
             new("arcade", "patinar", "patinar · resbalar", "La prueba del equilibrio", "Briska sobre hielo: aquí no se anda, se resbala hasta que algo te para. Hay que recoger los peces y llegar a la base.", "/Juegos/Hielo?de=mundo", "Equilibrio", "patinadora"),
             new("puzzles", "calma", "calma · paciencia", "La prueba de la paciencia", "Tres fotos en trozos. Júntalos: aquí, lo que no se junta se enfría.", "/Mundo/Antartida/Puzzles", "Paciencia", "foca"),
-            new("murdokus", "rastro", "rastro · pista", "La prueba del olfato", "Ha pasado algo en la base. El maestro estaba en el corro, de espaldas.", "/Mundo/Antartida/Murdokus", "Olfato", "cientifica") { Pronto = true },
+            new("murdokus", "rastro", "rastro · pista", "La prueba del olfato", "Ha pasado algo en la base. El maestro estaba en el corro, de espaldas.", "/Mundo/Antartida/Murdokus", "Olfato", "cientifica"),
             new("cuentos", "escucha", "escucha · oído", "La prueba del oído", "Aquí no hay cuentos de siempre. Hay dos historias de verdad, y una es la del maestro.", "/Mundo/Antartida/Cuentos", "Oído", "huevo"),
             new("historia", "diario", "diario · memoria", "La prueba de la memoria", "Un barco atrapado en el hielo del que volvieron todos, y por qué este sitio no es de nadie.", "/Mundo/Antartida/Historia", "Memoria", "polar"),
         ],
