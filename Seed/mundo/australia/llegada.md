@@ -36,7 +36,7 @@ Briska se quedó con la boca abierta.
 
 —Pues con las cuatro.
 
-Lo probó en el sitio. Le salió una cosa entre brinco y estornudo. Lo probó otra vez, con carrerilla. Le salió mejor. A la tercera cogió altura de verdad, y le gustó tanto que ya no paró: un salto, otro, otro, cada uno más largo, con las orejas hacia atrás y yo agarrada al collar del pañuelo.
+Lo probó en el sitio. Le salió una cosa entre brinco y estornudo. Lo probó otra vez, con carrerilla. Le salió mejor. A la tercera cogió altura de verdad, y le gustó tanto que ya no paró: un salto, otro, otro, cada uno más largo, con las orejas hacia atrás y yo agarrada al pañuelo.
 
 Lo que no hizo fue mirar adónde iba.
 
