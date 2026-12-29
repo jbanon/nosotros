@@ -5435,6 +5435,138 @@
         0
       ],
       "explicacion": "La gallina no estaba junto a la bandeja: estaba debajo del estante o en la puerta. Supón que estaba debajo del estante. Entonces, como de ella vale una cosa o la otra, llevaba ceniza en la cara. Briska no estaría debajo del estante, así que llevaría el grano de café verde; y como junto a la bandeja no había grano, estaría en la puerta. Al gato le quedarían la bandeja y la hierba en la cola, y el gato no la llevaba. No sale. La gallina estaba en la puerta y, por tanto, no llevaba ceniza. Briska, si no estuviera debajo del estante, estaría junto a la bandeja con el grano verde, y allí no había grano: Briska estaba debajo del estante y no llevaba el grano. El gato estaba junto a la bandeja. No llevaba hierba ni grano: llevaba ceniza en la cara. A Briska ya solo le queda la hierba en la cola, y a la gallina, el grano. Fue Briska. En el estante está el cuenco de las palomitas, que todavía no tocaban. Ella lo sabía. Fue igual, en línea recta, que es por donde estaba la bandeja, y con la cola en marcha. El gato dormía al lado, pegado al brasero, y ni ha abierto los ojos. La gallina había cogido un grano del suelo y se lo llevaba. La señora ha vuelto a poner las tazas en fila, una por una, sin decir nada. La maestra ha esperado a que estuviera la última. Luego ha mirado a Briska. No ha dicho nada. Briska ha rodeado la bandeja tres veces, por si acaso."
+    },
+    {
+      "id": "trozo-que-falta",
+      "titulo": "El trozo que falta",
+      "dificultad": "fácil",
+      "coleccion": "espana",
+      "protagonistas": [
+        "Briska",
+        "los maestros"
+      ],
+      "caso": "La tortilla estaba en la encimera, enfriándose, entera y redonda. Ahora le falta un trozo. Un trozo limpio, en cuña, como cortado con regla. En esta casa, cuando falta comida, todo el mundo mira al mismo sitio. Hoy no vale: Briska estaba en la puerta, sentada derecha, recibiendo, y la ha visto todo el que ha entrado. Tiene coartada. Es la primera vez y la lleva muy bien: la ha contado seis veces. En la cocina había tres maestros: el maestro Gunnar, el maestro Laqlaq y la maestra Sumaq. La maestra Sumaq estaba masticando, pero eso no cuenta, porque la maestra Sumaq mastica siempre. Cada uno estaba en un sitio y cada uno llevaba una cosa encima. Quien llevaba un trocito de patata es quien se comió el trozo.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "El maestro Gunnar",
+            "El maestro Laqlaq",
+            "La maestra Sumaq"
+          ],
+          "cortos": [
+            "Gunnar",
+            "Laqlaq",
+            "Sumaq"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En la encimera",
+            "En la ventana",
+            "En la puerta de la cocina"
+          ],
+          "cortos": [
+            "Encimera",
+            "Ventana",
+            "Puerta"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba?",
+          "items": [
+            "Un trocito de patata",
+            "Harina en las patas",
+            "Una hoja de perejil"
+          ],
+          "cortos": [
+            "Patata",
+            "Harina",
+            "Perejil"
+          ]
+        }
+      ],
+      "pistas": [
+        "El maestro Laqlaq no estaba en la ventana.",
+        "El maestro Laqlaq no llevaba un trocito de patata.",
+        "Quien estaba en la puerta de la cocina no llevaba un trocito de patata.",
+        "El maestro Laqlaq no estaba en la puerta de la cocina.",
+        "De la maestra Sumaq, una cosa o la otra, pero no las dos: o estaba en la puerta de la cocina, o llevaba una hoja de perejil."
+      ],
+      "remate": "Una tortilla, un trozo de menos y, por una vez, una coartada. ¿Quién llevaba un trocito de patata?",
+      "solucion": [
+        0,
+        1,
+        0
+      ],
+      "explicacion": "El maestro Laqlaq no estaba en la ventana ni en la puerta de la cocina: estaba en la encimera. Supón que la maestra Sumaq no estaba en la puerta de la cocina. Entonces estaba en la ventana y, como de ella vale una cosa o la otra, llevaba la hoja de perejil. Al maestro Gunnar le tocaría la puerta. El maestro Laqlaq no llevaba patata y el perejil ya lo tendría la maestra Sumaq, así que llevaría la harina, y la patata sería del maestro Gunnar. Pero en la puerta de la cocina no había patata. No sale. La maestra Sumaq estaba en la puerta de la cocina y, por tanto, no llevaba el perejil; como en la puerta tampoco había patata, llevaba harina en las patas. El maestro Gunnar estaba en la ventana. El maestro Laqlaq no llevaba patata: llevaba la hoja de perejil. Y la patata la llevaba el maestro Gunnar. Fue él. Entró por la ventana. Dice que no se ha comido nada: que ha cobrado. Que para pasar se paga un pescado, que en esta casa no le han dado ninguno y que un trozo de tortilla viene a ser medio. El maestro Laqlaq estaba en la encimera, sobre una pata, y lo ha visto todo. No ha dicho nada porque nadie le ha preguntado. La maestra Sumaq sigue masticando. Briska ha medido el hueco con el hocico, sin tocar. Ha dicho que el corte está bien hecho. Luego ha vuelto a la puerta."
+    },
+    {
+      "id": "caja-que-se-movio",
+      "titulo": "La caja que se movió",
+      "dificultad": "difícil",
+      "coleccion": "espana",
+      "protagonistas": [
+        "Briska",
+        "los maestros"
+      ],
+      "caso": "El maestro Shi viaja en una caja de madera con ruedas. Anoche la caja estaba junto a la entrada. Esta mañana estaba en mitad de la cocina. El maestro Shi es de piedra y lleva seiscientos años sin moverse de su puerta, así que solo no ha sido. Briska le ha preguntado quién lo empujó. La respuesta ha llegado cuando ya iba por la tercera pregunta: dice que él miraba hacia delante, y que lo empujaron por detrás. Briska tiene coartada. Ha pasado la noche en el felpudo, que alguien tiene que estar en la puerta, y el maestro Gunnar la ha visto desde el buzón. Le ha pedido un pescado cada hora. Cerca de la caja había tres: la maestra Matriona, el maestro Siete y la maestra Jelona. Cada uno estaba en un sitio y cada uno llevaba una cosa encima. Quien llevaba polvo de piedra es quien empujó la caja.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "La maestra Matriona",
+            "El maestro Siete",
+            "La maestra Jelona"
+          ],
+          "cortos": [
+            "Matriona",
+            "Siete",
+            "Jelona"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "En el pasillo",
+            "Junto a la ventana",
+            "Debajo de la mesa"
+          ],
+          "cortos": [
+            "Pasillo",
+            "Ventana",
+            "Mesa"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba?",
+          "items": [
+            "Polvo de piedra",
+            "Algodón pegado",
+            "Una gota de agua"
+          ],
+          "cortos": [
+            "Polvo",
+            "Algodón",
+            "Gota"
+          ]
+        }
+      ],
+      "pistas": [
+        "Quien estaba debajo de la mesa no llevaba polvo de piedra.",
+        "Del maestro Siete, una cosa o la otra, pero no las dos: o estaba junto a la ventana, o llevaba una gota de agua.",
+        "El maestro Siete no estaba junto a la ventana.",
+        "De la maestra Jelona, una cosa o la otra, pero no las dos: o estaba junto a la ventana, o llevaba polvo de piedra.",
+        "La maestra Jelona no llevaba algodón pegado."
+      ],
+      "remate": "Una caja con ruedas que anoche estaba en otro sitio. ¿Quién llevaba polvo de piedra?",
+      "solucion": [
+        2,
+        0,
+        0
+      ],
+      "explicacion": "El maestro Siete no estaba junto a la ventana y, como de él vale una cosa o la otra, llevaba la gota de agua. La maestra Jelona no llevaba algodón, y la gota ya es del maestro Siete: llevaba polvo de piedra. Entonces, por la otra pista de una cosa o la otra, no estaba junto a la ventana. Tampoco debajo de la mesa, porque allí no había polvo de piedra. La maestra Jelona estaba en el pasillo. El maestro Siete, que no estaba junto a la ventana, estaba debajo de la mesa. Y a la maestra Matriona le quedan la ventana y el algodón. Fue la maestra Jelona. Iba a la cocina. Salió anoche. La caja estaba en el pasillo, en medio, y ella siguió andando, con la caja por delante. Ha llegado esta mañana. La caja, un poco antes. La maestra Matriona estaba junto a la ventana, en su algodón, y dice que no ha visto nada. Luego, desde más adentro, otra voz ha dicho que sí. El maestro Siete estaba debajo de la mesa, de pie, mirando al frente; la gota es del cubo del maestro Tacho, que estaba al lado. El maestro Shi ha dicho que en la cocina se está bien. Lo ha dicho a la hora de comer. Se lo habían preguntado en el desayuno."
     }
   ]
 }
