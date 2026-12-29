@@ -769,6 +769,10 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Cuento(Australia, "bicho", "El triantiwontigongolope", "Ni araña ni mosca, come bocadillos de jabón y ronronea si lo llamas bien: un poema de C. J. Dennis, de 1921, con notas de una pulga que de bichos entiende"),
         Historia(Australia, "anguilas", "Los canales de las anguilas", "Budj Bim: un volcán, un pez que viene de tres mil kilómetros y las obras de piedra del pueblo gunditjmara, más viejas que las pirámides"),
         Historia(Australia, "ornitorrinco", "El animal que nadie se creyó", "Una piel que llegó a Londres en 1799, un sabio con tijeras buscando las costuras y un telegrama de cuatro palabras, ochenta y cinco años después"),
+        Cuento(Madagascar, "rey", "Los pájaros que querían un rey", "Todos los pájaros se reúnen para elegir rey: el búho no va, el halcón se presenta y gana uno negro, con cresta, que canta como todos. Un cuento malgache."),
+        Cuento(Madagascar, "discusiones", "Dos discusiones", "Una avispa y un saltamontes se dicen lo feos que son, y unos patos se ríen de unas palomas desde su charca. Un cuento betsileo y otro antambahoaka."),
+        Historia(Madagascar, "piraguas", "Los que llegaron en piragua", "Por qué en Madagascar se cuenta casi igual que en Hawái: seis mil kilómetros de océano, un río de Borneo y lo que venía en el barco."),
+        Historia(Madagascar, "sola", "La isla que se quedó sola", "Una isla que se soltó de todo, una balsa con lémures, un dedo que hace de pájaro carpintero y un pájaro de tres metros que ya no está."),
     ];
 
     // Las tandas de lecturas que son una prueba: el tipo de lectura y el apartado del país al que pertenecen

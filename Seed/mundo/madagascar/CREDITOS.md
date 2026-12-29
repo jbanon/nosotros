@@ -9,7 +9,7 @@ El juego «El salto del lémur» es de Sonnet.
 |---|---|---|---|---|
 | `baobabs.webp` | Avenida de los Baobabs tras la puesta de sol, Morondava (2011) | <https://commons.wikimedia.org/wiki/File:After_Sunset_on_Avenue_of_the_Baobabs.jpg> | Gavinevans | CC BY-SA 3.0 |
 | `tsingy.webp` | Tsingy de Bemaraha (2023) | <https://commons.wikimedia.org/wiki/File:Bemaraha_Tsingy,_Madagascar.jpg> | Rod Waddington | CC BY-SA 2.0 |
-| `lemures.webp` | Lémur de cola anillada, Andasibe (2018) | <https://commons.wikimedia.org/wiki/File:Ring-tailed_lemur_(Lemur_catta).jpg> | Charles J. Sharp | CC BY-SA 4.0 |
+| `lemures.webp` | Lémur de cola anillada (2018); la ficha lo sitúa en Andasibe, donde no vive en libertad | <https://commons.wikimedia.org/wiki/File:Ring-tailed_lemur_(Lemur_catta).jpg> | Charles J. Sharp | CC BY-SA 4.0 |
 | `indri.webp` | Hembra de indri cantando, Andasibe (2008) | <https://commons.wikimedia.org/wiki/File:Female_Indri_calling,_Andasibe,_Madagascar_(3897169125).jpg> | Frank Vassen | CC BY 2.0 |
 | `camaleon.webp` | Camaleón pantera macho, reserva de Lokobe, Nosy Be (2018) | <https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg> | Charles J. Sharp | CC BY-SA 4.0 |
 | `arrozales.webp` | Arrozales en Madagascar (2009) | <https://commons.wikimedia.org/wiki/File:Rice_Paddys,_Madagascar_(3953822014).jpg> | Antony Stanley | CC BY-SA 2.0 |
@@ -48,6 +48,26 @@ dominio público en Madagascar. La ficha cuenta que primero se subió como muest
 muerte del compositor. **La letra no se ha revisado**: el texto de la app lo dice así y solo da el sentido aproximado del
 título. Arq descartó dos piezas de valiha (cítara de bambú) porque quien las subió como obra propia había subido otra
 grabación ajena de la misma manera.
+
+## Historia y cuentos (`madagascar/cuentos/`, `madagascar/historia/`, imágenes en `img/mundo/madagascar/historia/`)
+
+Los cuentos son tradicionales malgaches, contados de nuevo por nosotros a partir de Gabriel Ferrand, «Contes populaires
+malgaches» (París, Ernest Leroux, 1893; Ferrand murió en 1935: dominio público), ejemplar digitalizado en Internet Archive.
+- «Los pájaros que querían un rey»: n.º XIX, «Les oiseaux qui veulent élire un roi», que Ferrand traduce de Lars Dahle,
+  «Specimens of Malagasy Folk-lore» (Antananarivo, 1877; Dahle murió en 1925). En el original, los pájaros matan al búho si
+  lo ven de día; aquí lo persiguen.
+- «Dos discusiones»: n.º XX, «La guêpe et la sauterelle» (betsileo, recogido en Fianarantsoa), sin el pasaje del saco de
+  paja, y n.º XVII, «Les canards et les pigeons» (antambahoaka, recogido en Mananjary).
+
+| Fichero | Qué es | Fuente | Autor | Licencia |
+|---|---|---|---|---|
+| `piragua.webp` | Piragua de balancín en Dzamandzar, Nosy Be (2021) | <https://commons.wikimedia.org/wiki/File:Pirogue_a_balancier_-_Nosy_Be_-_Dzamandzar.jpg> | Jiròni B. | CC BY-SA 4.0 |
+| `terrazas.webp` | Terrazas de arroz en la carretera entre Ranomafana e Isalo (2013) | <https://commons.wikimedia.org/wiki/File:Madagascar_-_rice_terraces.jpg> | Hardscarf | CC BY-SA 3.0 |
+| `raton.webp` | Lémur ratón gris, parque nacional de Lokobe, Nosy Be (2025) | <https://commons.wikimedia.org/wiki/File:Lémur_ratón_gris_(Microcebus_murinus),_Parque_Nacional_de_Lokobe,_Nosy_Be,_Madagascar,_2025-09-21,_DD_37.jpg> | Diego Delso | CC BY-SA 4.0 |
+| `ayeaye.webp` | Aye-aye (2003) | <https://commons.wikimedia.org/wiki/File:Aye-aye_(Daubentonia_madagascariensis)_3.jpg> | Tom Junek | CC BY-SA 3.0 |
+| `huevo.webp` | Huevo de ave elefante, Museo de Historia Natural de Hungría (2008) | <https://commons.wikimedia.org/wiki/File:Elephant_Bird_Egg.JPG> | Kuruc | Dominio público (cedido por el autor) |
+
+Las imágenes están reducidas a 900 px de ancho como máximo, sin otros cambios.
 
 ## Palabras en malgache (sellos y diario)
 
