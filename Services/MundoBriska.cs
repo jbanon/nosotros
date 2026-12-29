@@ -678,14 +678,14 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Pruebas =
         [
             new("arcade", "ቡና", "ቡና · buna, café", "La prueba del café", "La ceremonia del café: tostar, moler y servir las rondas sin que nadie se vaya. Con dos días superados, vale.", "/Juegos/Cafe?de=mundo", "Café", "jebena"),
-            new("puzzles", "ዓይን", "ዓይን · ayn, ojo", "La prueba de la vista", "Tres fotos en trozos. Primero las esquinas, luego los bordes, luego lo demás.", "/Mundo/Etiopia/Puzzles", "Vista", "gelada") { Pronto = true },
+            new("puzzles", "ዓይን", "ዓይን · ayn, ojo", "La prueba de la vista", "Tres fotos en trozos. Primero las esquinas, luego los bordes, luego lo demás.", "/Mundo/Etiopia/Puzzles", "Vista", "gelada"),
             new("murdokus", "አፍንጫ", "አፍንጫ · afincha, nariz", "La prueba del olfato", "Ha pasado algo durante el café. La maestra estaba sentada, esperando su taza.", "/Mundo/Etiopia/Murdokus", "Olfato", "palomitas") { Pronto = true },
             new("cuentos", "ጆሮ", "ጆሮ · joro, oreja", "La prueba del oído", "Dos cuentos de los que se cuentan mientras se hace el café, que da tiempo.", "/Mundo/Etiopia/Cuentos", "Oído", "ibice") { Pronto = true },
             new("historia", "ታሪክ", "ታሪክ · tarik, historia", "La prueba de la memoria", "Unos huesos de hace más de tres millones de años, y una fruta roja que acabó en las tazas de medio mundo.", "/Mundo/Etiopia/Historia", "Memoria", "buscahuesos") { Pronto = true },
         ],
         Extras =
         [
-            new("tour", "ጉዞ", "ጉዞ · guzo, viaje", "Un paseo por Etiopía", "Nueve paradas, por orden. La cuarta va después de la tercera.", "/Mundo/Etiopia/Tour") { Pronto = true },
+            new("tour", "ጉዞ", "ጉዞ · guzo, viaje", "Un paseo por Etiopía", "Nueve paradas, por orden. La cuarta va después de la tercera.", "/Mundo/Etiopia/Tour"),
         ],
     };
 
