@@ -444,6 +444,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         Extras =
         [
             new("tour", "tour", "tour · paseo", "Un paseo por Estados Unidos", "De costa a costa, sin preguntar cuánto falta.", "/Mundo/EstadosUnidos/Tour"),
+            new("musica", "sound", "sound · sonido", "La gramola de la cafetería", "Dos discos muy viejos: una banda de 1906 y un violín de 1922 con mucha prisa.", "/Mundo/EstadosUnidos/Musica"),
         ],
     };
 

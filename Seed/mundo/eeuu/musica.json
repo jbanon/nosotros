@@ -1,0 +1,28 @@
+[
+  {
+    "id": "maple",
+    "hanzi": "",
+    "titulo": "Maple Leaf Rag",
+    "instrumento": "Banda de viento · disco de 1906",
+    "seg": 115,
+    "nota": "Esta pieza la escribió Scott Joplin en 1899. Joplin era pianista, hijo de un hombre que había nacido esclavo, y tocaba una música nueva que se llamaba ragtime, algo así como «tiempo a trozos»: la mano izquierda va a paso firme, como un reloj, y la derecha juega a llegar un poco antes o un poco después. De la partitura de esta se vendieron cientos de miles de copias, cuando la música se compraba en papel para tocarla en casa. Aquí no suena un piano, sino la Banda de la Marina, en un disco de 1906: es una de las grabaciones más antiguas que se conocen de la pieza. Entonces no había micrófonos. Los músicos tocaban delante de una bocina enorme, y por eso suena lejos y con ruido.",
+    "pulga": "Ciento veinte años tiene el disco. Los he contado dos veces. Briska ha movido una pata con la mano izquierda de la música y la otra con la derecha, y se ha caído. Rusty, desde debajo del camión, ha dicho: «Eso es». No sé si lo decía por la música o por la caída.",
+    "autor": "Scott Joplin (1899)",
+    "interprete": "Banda de la Marina de los Estados Unidos (1906)",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:1906_-_Scott_Joplin's_Maple_Leaf_Rag_(1899)_played_by_the_United_States_Marine_Band.ogg"
+  },
+  {
+    "id": "violin",
+    "hanzi": "",
+    "titulo": "Sallie Johnson y Billy in the Low Ground",
+    "instrumento": "Violín solo · disco de 1922",
+    "seg": 175,
+    "nota": "Un violín solo, tocado deprisa: música para bailar en un granero un sábado por la noche. Lo toca Eck Robertson, un violinista de Texas, en un disco de 1922. Son dos melodías seguidas, de las que nadie sabe quién inventó: se aprendían de oído, de un músico a otro, y cada uno las tocaba un poco a su manera. A este violín del campo, en inglés, no lo llaman violín: lo llaman fiddle, y es el mismo instrumento. Los discos que Robertson grabó aquel año están entre los primeros que se hicieron de la música del campo de este país, la que después se llamó country. Tiene más de cien años y suena a disco viejo, con su ruido de fondo.",
+    "pulga": "He intentado contar las notas. He llegado a cuarenta y se me ha ido el lápiz. Briska dice que esta música tiene prisa y que alguien debería decirle lo de las palas. Luego se ha puesto a dar vueltas detrás de su rabo, al compás. No lo ha cogido. Dice que estaba esperando el momento.",
+    "autor": "Melodías tradicionales",
+    "interprete": "Eck Robertson, violín (1922)",
+    "licencia": "Dominio público",
+    "fuente": "https://commons.wikimedia.org/wiki/File:SallieJohnson%26BillyInTheLowground.ogg"
+  }
+]

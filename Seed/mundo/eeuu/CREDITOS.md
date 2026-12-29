@@ -32,3 +32,23 @@ van en `tour.json` para enseñarlos junto a la lámina.
 Descargadas de Wikimedia Commons el 2026-12-28 a 1280 px de lado mayor (más una miniatura `-mini` de 480 px de ancho), en WebP,
 sin más cambios;
 en la app se trocean como puzzle. La atribución se enseña al terminar cada puzzle.
+
+## Música (`Seed/mundo/eeuu/musica/`)
+
+| Fichero | Qué es | Origen | Autor | Intérprete | Licencia |
+|---|---|---|---|---|---|
+| `maple.m4a` | «Maple Leaf Rag» | <https://commons.wikimedia.org/wiki/File:1906_-_Scott_Joplin's_Maple_Leaf_Rag_(1899)_played_by_the_United_States_Marine_Band.ogg> | Scott Joplin (1899) | Banda de la Marina de los Estados Unidos, 1906 | Dominio público (obra y grabación) |
+| `violin.m4a` | «Sallie Johnson» y «Billy in the Low Ground» | <https://commons.wikimedia.org/wiki/File:SallieJohnson%26BillyInTheLowground.ogg> | Tradicionales | Eck Robertson, violín, 1922 | Dominio público (obra tradicional; derechos de la grabación vencidos) |
+| `fondo.m4a` | «Sunflower Slow Drag» | <https://commons.wikimedia.org/wiki/File:%22Sunflower_Slow_Drag%22_performed_by_the_United_States_Marine_Band_in_May_1994.mp3> | Scott Joplin y Scott Hayden (hacia 1901); arreglo del coronel John R. Bourgeois | Banda de la Marina de los Estados Unidos, mayo de 1994 | Dominio público (obra de 1901; grabación del gobierno federal) |
+
+Descargadas de Wikimedia Commons por Atlas. Elegidas por Arq el 2026-12-29 entre ocho candidatas; Javier puede cambiarlas.
+Fichas leídas enteras en Commons (Fable, 2026-12-29). Nadie las ha oído: ni Atlas ni Fable pueden. Cambios: silencio recortado al
+principio y al final, volumen igualado a −19 LUFS (loudnorm de ffmpeg en dos pasadas) y conversión a AAC (80 kbps). Van enteras,
+sin cortes. Solo se sirven dentro de la app, con sesión.
+
+`musica/fondo.m4a` (la música de fondo de la portada, apagada por defecto) es la pieza entera, con fundido de entrada de 1,5 s
+y de salida de 6 s, en bucle, a −28 LUFS.
+
+Descartada a propósito «Salt Creek» (The Rogue Bluegrass Band, en directo, 2008): la banda cede su grabación al dominio público,
+pero la pieza está registrada a nombre de Bill Monroe y Bradford Keith, y la composición no es suya para cederla. Por lo mismo no se
+usa «Cherokee Shuffle», del mismo concierto, sin comprobar antes de quién es.

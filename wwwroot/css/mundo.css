@@ -861,6 +861,7 @@ html:has(.mu-laponia) body {
 .mu-sello.peq[lang="fi"], .mu-sello.peq[lang="nb"], .mu-sello.peq[lang="en"], .mu-sello.peq[lang="fr"], .mu-sello.peq[lang="it"], .mu-sello.peq[lang="wo"] { font-size: .36rem; letter-spacing: -.03em; } .mu-sello.grande[lang="fi"], .mu-sello.grande[lang="nb"], .mu-sello.grande[lang="en"], .mu-sello.grande[lang="fr"], .mu-sello.grande[lang="it"], .mu-sello.grande[lang="wo"] { font-size: 1.15rem; }
 .mu-sellazo[lang="fi"], .mu-sellazo[lang="nb"], .mu-sellazo[lang="en"], .mu-sellazo[lang="fr"], .mu-sellazo[lang="it"], .mu-sellazo[lang="wo"] { font-size: 1.15rem; white-space: nowrap; }
 .mu-sellos span[lang="fi"], .mu-sellos span[lang="nb"], .mu-sellos span[lang="en"], .mu-sellos span[lang="fr"], .mu-sellos span[lang="it"], .mu-sellos span[lang="wo"] { font-size: .9rem !important; }
+.mu-sello[lang="en"] { font-size: .58rem; letter-spacing: -.02em; }
 .mu-sellazo[lang="wo"] { font-size: .8rem; letter-spacing: -.02em; } .mu-sellos span[lang="wo"] { font-size: .66rem !important; letter-spacing: -.02em; }
 .mu-sello.grande[lang="wo"] { font-size: .7rem; letter-spacing: -.02em; }
 .mu-laponia .mu-rotulo { top: 56px; right: 16px; }
