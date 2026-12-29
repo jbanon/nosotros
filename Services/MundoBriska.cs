@@ -448,7 +448,29 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
-    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia, Marruecos, Senegal, Eeuu];
+    /// <summary>La decimosexta parada. Solo existe para los demás a partir de <c>Abre</c>. El juego (las piñatas) lo hace Sonnet.
+    /// Los sellos van en español (lengua «es-MX» para que usen la letra de los sellos latinos).</summary>
+    public static readonly Pais Mexico = new("mexico", "México", "México", "es-MX", "/Mundo/Mexico")
+    {
+        Parada = "Decimosexta parada", Icono = "mu-pinata", Maestro = "El maestro Tacho", Lon = -99.1, Lat = 19.3, Episodio = 16, RotuloAbajo = true,   // Xochimilco
+        Abre = new DateTime(2027, 4, 8, 16, 0, 0),
+        Resumen = "El maestro Tacho, un ajolote de los canales de Xochimilco que no sale del agua y sonríe por oficio; cinco pruebas, seis Briskas y una piñata que se rompe con los ojos tapados.",
+        Emoji = "🪅", SalaTexto = "Seis disfraces más. La mazorca dice que ella no es comida, que es cultura.", BriskaSello = "ajolote",
+        Pruebas =
+        [
+            new("arcade", "juego", "juego · a jugar", "La prueba del tino", "Las piñatas de Briska: bajan balanceándose y hay que romperlas antes de que toquen el suelo.", "/Juegos/Pinatas?de=mundo", "Tino", "pinatera"),
+            new("puzzles", "foto", "foto · imagen", "La prueba de la paciencia", "Tres fotos en trozos. Al maestro, si pierde una pata, le sale otra; a las fotos no.", "/Mundo/Mexico/Puzzles", "Paciencia", "trajinera") { Pronto = true },
+            new("murdokus", "pista", "pista · enigma", "La prueba del olfato", "Ha pasado algo en el embarcadero. El maestro estaba debajo y solo ha oído pasos.", "/Mundo/Mexico/Murdokus", "Olfato", "tamalera") { Pronto = true },
+            new("cuentos", "cuento", "cuento · relato", "La prueba del oído", "Un conejo, un coyote y un sinvergüenza muy simpático. El maestro habla bajito: hay que acercarse.", "/Mundo/Mexico/Cuentos", "Oído", "coyote") { Pronto = true },
+            new("historia", "memoria", "memoria · historia", "La prueba de la memoria", "Tres cosas de comer que salieron de aquí, y una gente que miraba el cielo y contaba mejor que nadie.", "/Mundo/Mexico/Historia", "Memoria", "mazorca") { Pronto = true },
+        ],
+        Extras =
+        [
+            new("tour", "paseo", "paseo · vuelta", "Un paseo por México", "El maestro lo cuenta desde el agua. Tú ve y vuelve.", "/Mundo/Mexico/Tour") { Pronto = true },
+        ],
+    };
+
+    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia, Marruecos, Senegal, Eeuu, Mexico];
     /// <summary>
     /// Las que se enseñan en el mapa y en el pasaporte: las que ya puede abrir y, cerrada, solo la siguiente («próximamente»).
     /// De las de más allá no se dice ni el nombre: el destino es sorpresa.
@@ -487,6 +509,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(Grecia.Despedida, "grecia/sello.md", "diario", "De cómo nos sellaron despacio", "Diario de Bripulgosa · Grecia, último día", "ΕΛΛΑΔΑ", "Sellado", "/Mundo", "grecia"),
         new(Senegal.Llegada, "senegal/llegada.md", "diario", "De cómo llegamos a Senegal y Briska se comió el juego", "Diario de Bripulgosa · Senegal, día 1", "tukki", "Leído", "/Mundo/Senegal", "senegal"),
         new(Eeuu.Llegada, "eeuu/llegada.md", "diario", "De cómo llegamos a Estados Unidos y Briska quiso mandar en la bola", "Diario de Bripulgosa · Estados Unidos, día 1", "trip", "Leído", "/Mundo/EstadosUnidos", "eeuu"),
+        new(Mexico.Llegada, "mexico/llegada.md", "diario", "De cómo llegamos a México y Briska le dio a todo menos a la piñata", "Diario de Bripulgosa · México, día 1", "viaje", "Leído", "/Mundo/Mexico", "mexico"),
         new(Marruecos.Despedida, "marruecos/sello.md", "diario", "De cómo nos sellaron con una estrella", "Diario de Bripulgosa · Marruecos, último día", "المغرب", "Sellado", "/Mundo", "marruecos"),
         new(Senegal.Despedida, "senegal/sello.md", "diario", "De cómo nos sellaron con cuatro semillas", "Diario de Bripulgosa · Senegal, último día", "Senegaal", "Sellado", "/Mundo", "senegal"),
         new(Eeuu.Despedida, "eeuu/sello.md", "diario", "De cómo nos sellaron con una llave inglesa", "Diario de Bripulgosa · Estados Unidos, último día", "USA", "Sellado", "/Mundo", "eeuu"),

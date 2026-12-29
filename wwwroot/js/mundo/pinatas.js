@@ -211,7 +211,9 @@
     if (paso && mejor < PRUEBA) lineas.push('Reto de las piñatas, <b>superado</b>.'); else if (Math.max(mejor, st.superadas) < PRUEBA) lineas.push(`El reto: limpiar ${PRUEBA} tandas.`);
     const fiesta = r.record || (paso && mejor < PRUEBA);
     mejor = Math.max(mejor, st.superadas);
-    muestra(cab + `<p>${lineas.join(' ')}</p>` + botones);
+    const premio = (r.briskas || []).map(b => `<p class="pn-premio">${b.img ? `<img src="${b.img}" alt="">` : ''}<b>¡${b.nombre}!</b><br>${b.frase}</p>`).join('');
+    if (premio) { lineas.push('Prueba del maestro, <b>superada</b>.'); K.confeti(marco, 40, COLORES); }
+    muestra(cab + premio + `<p>${lineas.join(' ')}</p>` + botones);
     if (fiesta) { K.confeti(marco, 50, COLORES); SON.tanda(); }
     if (r.dado) setTimeout(() => window.dadoBriska?.(r.dado), 1200);
   }

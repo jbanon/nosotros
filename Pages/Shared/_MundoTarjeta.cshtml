@@ -17,15 +17,31 @@
     var marruecos = Love.Services.MundoBriska.Marruecos.YaAbierto;
     var senegal = Love.Services.MundoBriska.Senegal.YaAbierto;
     var eeuu = Love.Services.MundoBriska.Eeuu.YaAbierto;
+    var mexico = Love.Services.MundoBriska.Mexico.YaAbierto;
     var nuevoMundo = false;
     if (int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var uidMundo))
     {
         var hechoMundo = await MundoB.Hecho(uidMundo);
         nuevoMundo = !hechoMundo.Contains(Love.Services.MundoBriska.Visto)
-            || (eeuu ? !hechoMundo.Contains(Love.Services.MundoBriska.Eeuu.Llegada) : senegal ? !hechoMundo.Contains(Love.Services.MundoBriska.Senegal.Llegada) : marruecos ? !hechoMundo.Contains(Love.Services.MundoBriska.Marruecos.Llegada) : grecia ? !hechoMundo.Contains(Love.Services.MundoBriska.Grecia.Llegada) : italia ? !hechoMundo.Contains(Love.Services.MundoBriska.Italia.Llegada) : francia ? !hechoMundo.Contains(Love.Services.MundoBriska.Francia.Llegada) : reinounido ? !hechoMundo.Contains(Love.Services.MundoBriska.ReinoUnido.Llegada) : noruega ? !hechoMundo.Contains(Love.Services.MundoBriska.Noruega.Llegada) : laponia ? !hechoMundo.Contains(Love.Services.MundoBriska.Laponia.Llegada) : rusia ? !hechoMundo.Contains(Love.Services.MundoBriska.Rusia.Llegada) : egipto ? !hechoMundo.Contains(Love.Services.MundoBriska.Egipto.Llegada) : arabia ? !hechoMundo.Contains(Love.Services.MundoBriska.Arabia.Llegada) : india ? !hechoMundo.Contains(Love.Services.MundoBriska.India.Llegada) : japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
+            || (mexico ? !hechoMundo.Contains(Love.Services.MundoBriska.Mexico.Llegada) : eeuu ? !hechoMundo.Contains(Love.Services.MundoBriska.Eeuu.Llegada) : senegal ? !hechoMundo.Contains(Love.Services.MundoBriska.Senegal.Llegada) : marruecos ? !hechoMundo.Contains(Love.Services.MundoBriska.Marruecos.Llegada) : grecia ? !hechoMundo.Contains(Love.Services.MundoBriska.Grecia.Llegada) : italia ? !hechoMundo.Contains(Love.Services.MundoBriska.Italia.Llegada) : francia ? !hechoMundo.Contains(Love.Services.MundoBriska.Francia.Llegada) : reinounido ? !hechoMundo.Contains(Love.Services.MundoBriska.ReinoUnido.Llegada) : noruega ? !hechoMundo.Contains(Love.Services.MundoBriska.Noruega.Llegada) : laponia ? !hechoMundo.Contains(Love.Services.MundoBriska.Laponia.Llegada) : rusia ? !hechoMundo.Contains(Love.Services.MundoBriska.Rusia.Llegada) : egipto ? !hechoMundo.Contains(Love.Services.MundoBriska.Egipto.Llegada) : arabia ? !hechoMundo.Contains(Love.Services.MundoBriska.Arabia.Llegada) : india ? !hechoMundo.Contains(Love.Services.MundoBriska.India.Llegada) : japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
     }
 }
-@if (eeuu)
+@if (mexico)
+{
+<a class="mu-tarjeta mu-tarjeta-mexico" href="/Mundo">
+    <span class="mu-tarjeta-arte" aria-hidden="true">
+    <svg class="mu-tarjeta-farol mu-tarjeta-cupula" viewBox="0 0 48 38" aria-hidden="true"><path d="M24 1v5" stroke="#3a2420" stroke-width="1.400" stroke-linecap="round" /><g stroke="#3a2420" stroke-width="1.300" stroke-linejoin="round"><path d="M20 10l4-8 4 8z" fill="#f6c21a" /><path d="M31 13l10-5-5 10z" fill="#1fa39a" /><path d="M17 13L7 8l5 10z" fill="#1fa39a" /><path d="M33 23l11 3-10 4z" fill="#f6c21a" /><path d="M15 23L4 26l10 4z" fill="#f6c21a" /><circle cx="24" cy="20" r="10" fill="#d6246e" /></g><path d="M16 17q8 4 16 0M15 22q9 4 18 0" fill="none" stroke="#fff4dc" stroke-width="1.600" /><path d="M20 30v6M24 30.500v7M28 30v6" stroke="#f6c21a" stroke-width="1.800" stroke-linecap="round" /></svg>
+    <span class="mu-tarjeta-hanzi" lang="es-MX" aria-hidden="true">México</span>
+    </span>
+    <span class="mu-tarjeta-txt">
+        <small>Briska por el mundo@(nuevoMundo ? " · ¡nuevo!" : "")</small>
+        <b>Decimosexta parada: México</b>
+        <span>@(nuevoMundo ? "Una frontera, una barca de colores y alguien que sonríe debajo del agua." : "El maestro Tacho, un ajolote de los canales de Xochimilco; cinco pruebas y una piñata que se rompe con los ojos tapados.")</span>
+    </span>
+    <span class="mu-tarjeta-ir" aria-hidden="true">›</span>
+</a>
+}
+else if (eeuu)
 {
 <a class="mu-tarjeta mu-tarjeta-eeuu" href="/Mundo">
     <span class="mu-tarjeta-arte" aria-hidden="true">

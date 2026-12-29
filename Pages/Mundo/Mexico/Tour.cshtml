@@ -1,0 +1,36 @@
+@page
+@model Love.Pages.Mundo.Mexico.TourModel
+@{
+    ViewData["Title"] = "Un paseo por México";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosMexico" />
+<div class="mu mu-china mu-mexico tr">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Mexico" aria-label="Volver a México">‹</a>
+        <span class="mu-sello" lang="es-MX" title="paseo · vuelta">paseo</span>
+        <div>
+            <p class="cq-ante">México · Sin prisa</p>
+            <h1>Un paseo por México</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-tacho" aria-hidden="true"><use href="#mu-tacho" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">El maestro Tacho <span>viaja sin moverse · el agua se lo cuenta todo</span></p>
+            <p>«Antes de las pruebas, el país. Son @Model.Laminas.Count paradas. Yo te las cuento desde aquí, que no tengo patas para tanto. Tú ve y vuelve.»</p>
+            <p class="mu-acota">Unos cinco minutos. Briska ha preguntado cómo sabe el maestro todo eso sin salir del canal. El maestro dice que el agua lo trae todo, si uno no tiene prisa.</p>
+        </div>
+    </section>
+
+    <partial name="_TourLaminas" model="Model" />
+
+    <footer class="tr-fin">
+        <p>«Y ya está. ¿Ves? Y yo sin secarme.»</p>
+        <a class="mu-boton" href="/Mundo/Mexico">Volver a México</a>
+    </footer>
+</div>

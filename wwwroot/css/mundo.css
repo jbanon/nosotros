@@ -856,11 +856,11 @@ html:has(.mu-laponia) {
 html:has(.mu-laponia) body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%232b4f9e' fill-opacity='.1'%3E%3Cpath d='M14 6l1.600 4.400L20 12l-4.400 1.600L14 18l-1.600-4.400L8 12l4.400-1.600zM46 38l1.300 3.700L51 43l-3.700 1.300L46 48l-1.300-3.700L41 43l3.700-1.300z'/%3E%3Ccircle cx='50' cy='12' r='1.200'/%3E%3Ccircle cx='16' cy='48' r='1.200'/%3E%3C/g%3E%3C/svg%3E");
 }
-[lang="fi"].mu-hanzi, [lang="fi"].mu-sello, [lang="fi"].mu-sellazo, .mu-sellos span[lang="fi"], [lang="nb"].mu-hanzi, [lang="nb"].mu-sello, [lang="nb"].mu-sellazo, .mu-sellos span[lang="nb"], [lang="en"].mu-hanzi, [lang="en"].mu-sello, [lang="en"].mu-sellazo, .mu-sellos span[lang="en"], [lang="fr"].mu-hanzi, [lang="fr"].mu-sello, [lang="fr"].mu-sellazo, .mu-sellos span[lang="fr"], [lang="it"].mu-hanzi, [lang="it"].mu-sello, [lang="it"].mu-sellazo, .mu-sellos span[lang="it"], [lang="wo"].mu-hanzi, [lang="wo"].mu-sello, [lang="wo"].mu-sellazo, .mu-sellos span[lang="wo"] { font-family: 'PincelFi', 'Nunito', system-ui, sans-serif !important; font-weight: 700; writing-mode: horizontal-tb; letter-spacing: .02em; text-transform: uppercase; }
-.mu-sello[lang="fi"], .mu-sello[lang="nb"], .mu-sello[lang="en"], .mu-sello[lang="fr"], .mu-sello[lang="it"], .mu-sello[lang="wo"] { font-size: .62rem; letter-spacing: -.01em; padding-top: .18em; }
-.mu-sello.peq[lang="fi"], .mu-sello.peq[lang="nb"], .mu-sello.peq[lang="en"], .mu-sello.peq[lang="fr"], .mu-sello.peq[lang="it"], .mu-sello.peq[lang="wo"] { font-size: .36rem; letter-spacing: -.03em; } .mu-sello.grande[lang="fi"], .mu-sello.grande[lang="nb"], .mu-sello.grande[lang="en"], .mu-sello.grande[lang="fr"], .mu-sello.grande[lang="it"], .mu-sello.grande[lang="wo"] { font-size: 1.15rem; }
-.mu-sellazo[lang="fi"], .mu-sellazo[lang="nb"], .mu-sellazo[lang="en"], .mu-sellazo[lang="fr"], .mu-sellazo[lang="it"], .mu-sellazo[lang="wo"] { font-size: 1.15rem; white-space: nowrap; }
-.mu-sellos span[lang="fi"], .mu-sellos span[lang="nb"], .mu-sellos span[lang="en"], .mu-sellos span[lang="fr"], .mu-sellos span[lang="it"], .mu-sellos span[lang="wo"] { font-size: .9rem !important; }
+[lang="fi"].mu-hanzi, [lang="fi"].mu-sello, [lang="fi"].mu-sellazo, .mu-sellos span[lang="fi"], [lang="nb"].mu-hanzi, [lang="nb"].mu-sello, [lang="nb"].mu-sellazo, .mu-sellos span[lang="nb"], [lang="en"].mu-hanzi, [lang="en"].mu-sello, [lang="en"].mu-sellazo, .mu-sellos span[lang="en"], [lang="fr"].mu-hanzi, [lang="fr"].mu-sello, [lang="fr"].mu-sellazo, .mu-sellos span[lang="fr"], [lang="it"].mu-hanzi, [lang="it"].mu-sello, [lang="it"].mu-sellazo, .mu-sellos span[lang="it"], [lang="wo"].mu-hanzi, [lang="wo"].mu-sello, [lang="wo"].mu-sellazo, .mu-sellos span[lang="wo"], [lang="es-MX"].mu-hanzi, [lang="es-MX"].mu-sello, [lang="es-MX"].mu-sellazo, .mu-sellos span[lang="es-MX"] { font-family: 'PincelFi', 'Nunito', system-ui, sans-serif !important; font-weight: 700; writing-mode: horizontal-tb; letter-spacing: .02em; text-transform: uppercase; }
+.mu-sello[lang="fi"], .mu-sello[lang="nb"], .mu-sello[lang="en"], .mu-sello[lang="fr"], .mu-sello[lang="it"], .mu-sello[lang="wo"], .mu-sello[lang="es-MX"] { font-size: .62rem; letter-spacing: -.01em; padding-top: .18em; }
+.mu-sello.peq[lang="fi"], .mu-sello.peq[lang="nb"], .mu-sello.peq[lang="en"], .mu-sello.peq[lang="fr"], .mu-sello.peq[lang="it"], .mu-sello.peq[lang="wo"], .mu-sello.peq[lang="es-MX"] { font-size: .36rem; letter-spacing: -.03em; } .mu-sello.grande[lang="fi"], .mu-sello.grande[lang="nb"], .mu-sello.grande[lang="en"], .mu-sello.grande[lang="fr"], .mu-sello.grande[lang="it"], .mu-sello.grande[lang="wo"], .mu-sello.grande[lang="es-MX"] { font-size: 1.15rem; }
+.mu-sellazo[lang="fi"], .mu-sellazo[lang="nb"], .mu-sellazo[lang="en"], .mu-sellazo[lang="fr"], .mu-sellazo[lang="it"], .mu-sellazo[lang="wo"], .mu-sellazo[lang="es-MX"] { font-size: 1.15rem; white-space: nowrap; }
+.mu-sellos span[lang="fi"], .mu-sellos span[lang="nb"], .mu-sellos span[lang="en"], .mu-sellos span[lang="fr"], .mu-sellos span[lang="it"], .mu-sellos span[lang="wo"], .mu-sellos span[lang="es-MX"] { font-size: .9rem !important; }
 .mu-sello[lang="en"] { font-size: .58rem; letter-spacing: -.02em; }
 .mu-sellazo[lang="wo"] { font-size: .8rem; letter-spacing: -.02em; } .mu-sellos span[lang="wo"] { font-size: .66rem !important; letter-spacing: -.02em; }
 .mu-sello.grande[lang="wo"] { font-size: .7rem; letter-spacing: -.02em; }
@@ -878,7 +878,7 @@ html:has(.mu-laponia) body {
 /* En el mapa: la tarjeta de Laponia, noche azul con aurora */
 .mu-parada-laponia { background: radial-gradient(120% 140% at 100% 0%, #2fae84 0%, #1c3f7a 46%, #101c40 100%); box-shadow: 0 10px 24px rgba(16, 28, 64, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-arte .mu-reno { position: absolute; left: 50%; top: 0; width: 44px; height: 40px; translate: -50% 0; }
-.mu-parada-arte [lang="fi"].mu-hanzi, .mu-parada-arte [lang="nb"].mu-hanzi, .mu-parada-arte [lang="en"].mu-hanzi, .mu-parada-arte [lang="fr"].mu-hanzi, .mu-parada-arte [lang="it"].mu-hanzi, .mu-parada-arte [lang="wo"].mu-hanzi { font-size: .95rem; line-height: 1.05; margin: 46px 0 0; text-align: center; writing-mode: horizontal-tb; color: #fff; }
+.mu-parada-arte [lang="fi"].mu-hanzi, .mu-parada-arte [lang="nb"].mu-hanzi, .mu-parada-arte [lang="en"].mu-hanzi, .mu-parada-arte [lang="fr"].mu-hanzi, .mu-parada-arte [lang="it"].mu-hanzi, .mu-parada-arte [lang="wo"].mu-hanzi, .mu-parada-arte [lang="es-MX"].mu-hanzi { font-size: .95rem; line-height: 1.05; margin: 46px 0 0; text-align: center; writing-mode: horizontal-tb; color: #fff; }
 .mu-parada-arte [lang="wo"].mu-hanzi { font-size: .7rem; letter-spacing: -.01em; }
 
 /* ================= Noruega (octava parada) =================
@@ -1208,3 +1208,40 @@ html:has(.mu-eeuu) body {
 /* En el mapa: la tarjeta de Estados Unidos, atardecer en el desierto */
 .mu-parada-eeuu { background: radial-gradient(130% 150% at 0% 0%, #e0903a 0%, #b8432a 46%, #1f4a5a 100%); box-shadow: 0 10px 24px rgba(40, 30, 30, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-parada-arte .mu-escudo66 { position: absolute; left: 50%; top: 3px; width: 44px; height: 36px; translate: -50% 0; }
+
+/* ================= México (decimosexta parada) =================
+   .mu-mexico cambia la paleta: rosa mexicano, turquesa, amarillo maíz y verde de chinampa sobre papel claro, con un
+   fondo de papel picado. Los sellos van en español ('PincelFi'), en horizontal. */
+html:has(.mu-mexico) {
+  --mu-papel: #fbf3e6; --mu-papel-2: #f3e4cc; --mu-tarjeta: #fffaf2; --mu-tinta: #26182a; --mu-suave: #685a6a; --mu-linea: #e8d4b8;
+  --mu-rojo: #c81e6a; --mu-rojo-osc: #96124c; --mu-sobre-rojo: #fff4f8;
+  --mu-oro: #e0a81c; --mu-oro-texto: #7a5606; --mu-jade: #3f8a5a; --mu-jade-texto: #24603a; --mu-azul: #168f8a;
+  --mu-madera: #33202a; --mu-sombra: 0 10px 26px rgba(70, 30, 60, .14);
+  --mu-cielo-1: #8fd0d8; --mu-cielo-2: #fbeccc; --mu-niebla: #fffaf0; --mu-monte: #8a84a8; --mu-sol: #f6c21a;
+  --mu-nieve: #fffdf8; --mu-mar-1: #4f9a8a;
+}
+@media (prefers-color-scheme: dark) {
+  html:has(.mu-mexico) {
+    --mu-papel: #150f16; --mu-papel-2: #1e1620; --mu-tarjeta: #281c2a; --mu-tinta: #f6eadc; --mu-suave: #b8a8b6; --mu-linea: #44323f;
+    --mu-rojo: #f27aa8; --mu-rojo-osc: #b83a70; --mu-sobre-rojo: #22081a;
+    --mu-oro: #ecc04a; --mu-oro-texto: #f2cc72; --mu-jade: #3f7a52; --mu-jade-texto: #a2dab0; --mu-azul: #5fc4bc;
+    --mu-madera: #0c080c; --mu-sombra: 0 10px 26px rgba(0, 0, 0, .5);
+    --mu-cielo-1: #1a2a4a; --mu-cielo-2: #7a4a7a; --mu-niebla: #5a5068; --mu-monte: #2e2a44; --mu-sol: #f2c46a;
+    --mu-nieve: #e8e2ee; --mu-mar-1: #1f4a48;
+  }
+}
+html:has(.mu-mexico) body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg fill='%23c81e6a' fill-opacity='.06'%3E%3Cpath d='M22 6l4 6-4 6-4-6z'/%3E%3Cpath d='M0 28l4 6-4 6zM44 28l-4 6 4 6z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.mu-mexico .mu-rotulo { top: 56px; right: 16px; }
+.mu-mexico .mu-rotulo .mu-hanzi { font-size: 1.9rem; line-height: 1; color: #fff; text-shadow: 0 2px 0 var(--mu-rojo-osc), 0 0 14px rgba(60, 10, 40, .6); }
+/* La greca: una tira de papel picado, con sus picos */
+.mu-mexico .mu-greca { background: var(--mu-azul)
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14'%3E%3Cpath d='M0 0h20L10 12z' fill='%23c81e6a'/%3E%3Ccircle cx='10' cy='4' r='1.800' fill='%23f6c21a'/%3E%3C/svg%3E") repeat-x 0 0 / 20px 14px; }
+.mu-tacho { width: 96px; height: 96px; margin-top: -6px; }
+.mu-pinata-cuelga { animation: mu-mece 4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
+@media (prefers-reduced-motion: reduce) { .mu-pinata-cuelga { animation: none; } }
+/* En el mapa: la tarjeta de México, turquesa y rosa */
+.mu-parada-mexico { background: radial-gradient(130% 150% at 0% 0%, #1fa39a 0%, #c81e6a 52%, #4a1a5a 100%); box-shadow: 0 10px 24px rgba(50, 20, 50, .32), inset 0 0 0 1.5px var(--mu-oro), inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-parada-arte .mu-pinata { position: absolute; left: 50%; top: 3px; width: 44px; height: 36px; translate: -50% 0; }
+.mu-sello[lang="es-MX"] { font-size: .5rem; letter-spacing: -.02em; }

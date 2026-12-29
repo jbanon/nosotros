@@ -6,19 +6,22 @@ namespace Love.Services;
 /// <summary>
 /// «Las piñatas de Briska», el juego de la parada de México (Briska por el mundo). Corre en el móvil (js/mundo/pinatas*.js);
 /// aquí se guarda lo que lleva cada uno (Config) y el récord va a Marcas. Hasta que abre su parada solo lo ve el
-/// administrador: el destino es sorpresa. Cuando exista el país, se le da la prueba, el sello y las Briskas.
+/// administrador: el destino es sorpresa. Es la prueba del juego de México: se supera limpiando cuatro tandas en una
+/// partida o, para que nadie se quede fuera, al acabar cinco partidas; entonces da la marca y la Briska Piñatera.
 /// </summary>
-public class PinatasMexico(ConfigService cfg, Marcas marcas)
+public class PinatasMexico(ConfigService cfg, Marcas marcas, MundoBriska mundo, Briskas briskas)
 {
     public const string Juego = "pinatas";
     public const int TandasPrueba = 4;
-    public static readonly DateTime Abre = new(2027, 4, 8, 16, 0, 0);
-    public static bool YaAbierto => Reloj.Ahora >= Abre;
-    public static bool Abierto(ClaimsPrincipal u) => YaAbierto || u.EsAdmin();
+    public const int PartidasPrueba = 5;
+    static MundoBriska.Pais Pais => MundoBriska.Mexico;
+    public static bool YaAbierto => Pais.YaAbierto;
+    public static bool Abierto(ClaimsPrincipal u) => Pais.Abierto(u);
 
     /// <summary>Lo que lleva: mejor puntuación, más tandas limpias, piñatas rotas de todas las partidas y partidas.</summary>
     public class Ficha { public int P { get; set; } public int T { get; set; } public int R { get; set; } public int N { get; set; } }
-    public record Resultado(int Puntos, bool Record, int Mejor, bool Superada, object? Dado);
+    public record Premio(string Nombre, string Frase, string? Img);
+    public record Resultado(int Puntos, bool Record, int Mejor, bool Superada, List<Premio> Briskas, object? Dado);
 
     static string Clave(int u) => $"pinatas:{u}";
 
@@ -39,6 +42,18 @@ public class PinatasMexico(ConfigService cfg, Marcas marcas)
         f.N++; f.R += rotas; f.T = Math.Max(f.T, tandas); f.P = Math.Max(f.P, puntos);
         await cfg.Set(Clave(u), JsonSerializer.Serialize(f));
         var (record, mejor, dado) = await marcas.Apuntar(u, Juego, puntos, tandas >= TandasPrueba);
-        return new(puntos, record, mejor, f.T >= TandasPrueba, dado);
+        var nuevas = new List<Premio>();
+        if (f.T >= TandasPrueba || f.N >= PartidasPrueba)
+        {
+            await mundo.Marcar(u, Pais.Marca("arcade"));
+            var id = Pais.Prueba("arcade").Premio!;
+            if (await briskas.Desbloquear(u, id))
+            {
+                var b = Pais.Briska(id);
+                nuevas.Add(new(b.Nombre, b.Frase, briskas.Imagen(b)));
+                await marcas.Anunciar(u, "briska:" + id, 0);
+            }
+        }
+        return new(puntos, record, mejor, f.T >= TandasPrueba, nuevas, dado);
     }
 }

@@ -1,0 +1,37 @@
+@* Cabecera de México: un canal de Xochimilco por la mañana. Al fondo, los dos volcanes; a los lados, los ahuejotes,
+   esos sauces altos y estrechos que sujetan las chinampas; en el agua, una trajinera con su arco de colores y su toldo,
+   y una piñata colgada de una cuerda de orilla a orilla. Dibujo propio (SVG). *@
+<svg class="mu-paisaje" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Un canal con árboles altos y estrechos en las orillas, dos volcanes al fondo, una barca de colores con toldo y una piñata colgada de una cuerda">
+    <defs>
+        <linearGradient id="mu-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-cielo-1)" /><stop offset=".8" stop-color="var(--mu-cielo-2)" /></linearGradient>
+    </defs>
+    <rect width="390" height="300" fill="url(#mu-cielo)" />
+    <circle cx="86" cy="96" r="26" fill="var(--mu-sol)" opacity=".95" />
+    <g fill="var(--mu-niebla)" opacity=".75"><path class="mu-nube" d="M236 70c0-10 14-14 20-6 6-10 22-8 24 4 10-2 14 12 4 14h-44c-8 0-10-8-4-12z" /></g>
+    @* los volcanes *@
+    <g stroke="var(--mu-madera)" stroke-width="1" stroke-linejoin="round"><path d="M120 200l52-74 14 14 10-8 54 68z" fill="var(--mu-monte)" /><path d="M172 126l14 14 10-8 12 16-10-4-8 6-10-8-12 6z" fill="var(--mu-nieve)" /><path d="M230 200l44-58 44 58z" fill="var(--mu-monte)" opacity=".85" /><path d="M274 142l12 16-8-3-6 5-8-4z" fill="var(--mu-nieve)" /></g>
+    <path d="M276 140q6-12 2-22" fill="none" stroke="var(--mu-niebla)" stroke-width="5" stroke-linecap="round" opacity=".7" />
+    @* la orilla del fondo y los ahuejotes *@
+    <path d="M0 196h390v20H0z" fill="var(--mu-jade)" opacity=".8" />
+    <g fill="var(--mu-jade)" stroke="var(--mu-madera)" stroke-width="1.200" stroke-linejoin="round">
+        <path d="M22 204c-10-40-6-96 4-116 10 20 14 76 4 116z" /><path d="M58 204c-8-30-5-70 3-86 8 16 11 56 3 86z" /><path d="M340 204c-10-40-6-100 4-122 10 22 14 82 4 122z" /><path d="M372 204c-8-30-5-76 3-92 8 16 11 62 3 92z" /><path d="M306 204c-6-24-4-54 2-66 6 12 8 42 2 66z" />
+    </g>
+    @* la cuerda y la piñata *@
+    <path d="M26 110q160 44 318-18" fill="none" stroke="var(--mu-madera)" stroke-width="1.200" />
+    <g class="mu-pinata-cuelga" transform="translate(196 150)" stroke="var(--mu-madera)" stroke-width="1.200" stroke-linejoin="round">
+        <path d="M0-22v8" /><path d="M-5-10L0-22l5 10z" fill="var(--mu-oro)" /><path d="M9-7l12-7-6 12z" fill="var(--mu-azul)" /><path d="M-9-7l-12-7 6 12z" fill="var(--mu-azul)" /><path d="M11 4l13 3-12 5z" fill="var(--mu-oro)" /><path d="M-11 4l-13 3 12 5z" fill="var(--mu-oro)" />
+        <circle r="12" fill="var(--mu-rojo)" /><path d="M-9-3q9 4 18 0M-10 3q10 4 20 0" fill="none" stroke="var(--mu-nieve)" stroke-width="1.600" /><path d="M-4 12v8M0 12.500v9M4 12v8" stroke="var(--mu-oro)" stroke-width="2" stroke-linecap="round" />
+    </g>
+    @* el canal *@
+    <path d="M0 212h390v88H0z" fill="var(--mu-mar-1)" /><path d="M30 228h46M110 246h60M250 232h40M300 256h56M60 270h50" stroke="var(--mu-nieve)" stroke-opacity=".4" stroke-width="1.600" stroke-linecap="round" />
+    @* la trajinera *@
+    <g class="mu-piragua" transform="translate(232 244)" stroke="var(--mu-madera)" stroke-width="1.400" stroke-linejoin="round">
+        <path d="M-70 4h140l-8 16H-62z" fill="var(--mu-rojo)" /><path d="M-66 10h132" stroke="var(--mu-oro)" stroke-width="3" />
+        <path d="M-56 4v-34M-10 4v-30M40 4v-30" stroke-width="2.200" /><path d="M-60-30h108v8H-60z" fill="var(--mu-azul)" />
+        <path d="M-70 4c-4-30 4-52 14-52s18 22 14 52z" fill="var(--mu-oro)" /><path d="M-64-2c-2-22 3-38 8-38s10 16 8 38z" fill="var(--mu-rojo)" /><g fill="var(--mu-nieve)" stroke="none"><circle cx="-56" cy="-30" r="2.600" /><circle cx="-56" cy="-18" r="2.600" /><circle cx="-56" cy="-6" r="2.600" /></g>
+        <path d="M58 4l10-40" stroke-width="2" />
+    </g>
+    @* la chinampa de aquí, con flores *@
+    <path d="M0 276c40-10 90-8 130 0v24H0z" fill="var(--mu-jade)" /><g stroke="none"><circle cx="20" cy="276" r="4" fill="var(--mu-rojo)" /><circle cx="44" cy="272" r="4" fill="var(--mu-oro)" /><circle cx="70" cy="274" r="4" fill="var(--mu-rojo)" /><circle cx="96" cy="278" r="4" fill="var(--mu-oro)" /></g>
+    <path d="M0 292c70-6 150-4 220 0s120 2 170-2v10H0z" fill="var(--mu-papel)" />
+</svg>

@@ -1,0 +1,102 @@
+@page "{id?}"
+@model Love.Pages.Mundo.Mexico.MurdokusModel
+@{
+    var k = Model.Caso;
+    ViewData["Title"] = k == null ? "La prueba del olfato · México" : k.Titulo;
+    var hechos = Model.Lista.Count(f => f.Hecho);
+    var (ob, oimg, omia) = Model.Opera;
+    string Estrellas(string d) => d == "difícil" ? "★★★" : d == "media" ? "★★" : "★";
+    string Lista(string[] p) => p.Length == 0 ? "" : p.Length == 1 ? p[0] : string.Join(", ", p[..^1]) + " y " + p[^1];
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosMexico" />
+<div class="mu mu-china mu-mexico mkc" id="mkc" data-base="/Mundo/Mexico/Murdokus" data-pais="/Mundo/Mexico">
+    <header class="cq-cab">
+        <a class="mu-volver" href="@(k == null ? "/Mundo/Mexico" : "/Mundo/Mexico/Murdokus")" aria-label="@(k == null ? "Volver a México" : "Volver a los casos")">‹</a>
+        <span class="mu-sello" lang="es-MX" title="pista · enigma">pista</span>
+        <div>
+            <p class="cq-ante">@(k == null ? "México · Prueba del olfato" : $"Caso {Model.Numero} de {Model.Lista.Count} · {k.Dificultad} {Estrellas(k.Dificultad)}")</p>
+            <h1>@(k == null ? "Sin correr" : k.Titulo)</h1>
+        </div>
+    </header>
+
+    @if (k == null)
+    {
+        <section class="mu-maestro">
+            <svg class="mu-shi mu-tacho" aria-hidden="true"><use href="#mu-tacho" /></svg>
+            <div class="mu-bocadillo">
+                <p class="mu-quien">El maestro Tacho <span>lo oye todo · desde debajo de la barca</span></p>
+                @if (Model.Superada)
+                {
+                    <p>«Resueltos. Buena nariz, grandota. Y buenas orejas, que aquí cuentan más.»</p>
+                }
+                else
+                {
+                    <p>«Ha pasado algo en el embarcadero. Yo estaba debajo y solo he oído pasos. Lee las pistas: ninguna miente y ninguna lo dice todo.»</p>
+                    <p class="mu-acota">Briska ha dicho que ella no ha sido, antes de saber qué había pasado. El maestro ha hecho una burbuja muy despacio.</p>
+                }
+            </div>
+        </section>
+
+        <p class="pc-cuenta"><b>@hechos de @Model.Lista.Count</b> casos resueltos <span class="pc-barra"><i style="width:@(100 * hechos / Math.Max(1, Model.Lista.Count))%"></i></span></p>
+
+        <ol class="mkc-lista">
+            @for (var i = 0; i < Model.Lista.Count; i++)
+            {
+                var f = Model.Lista[i];
+                <li class="mkc-caso @(f.Hecho ? "hecho" : "") @(f.Abierto ? "" : "cerrado")">
+                    @if (f.Abierto) { <a class="mu-prueba-todo" href="/Mundo/Mexico/Murdokus/@f.Caso.Id" aria-label="@f.Caso.Titulo"></a> }
+                    <span class="mkc-num">@(i + 1)</span>
+                    <span class="mkc-txt">
+                        <small>@f.Caso.Dificultad <span aria-hidden="true">@Estrellas(f.Caso.Dificultad)</span></small>
+                        <b>@f.Caso.Titulo</b>
+                        <span>@(f.Hecho ? "Caso resuelto. Se puede volver a leer." : f.Abierto ? $"Con {Lista(f.Caso.Protagonistas)}" : "Antes, el caso anterior")</span>
+                    </span>
+                    @if (f.Hecho) { <span class="mu-sello peq" lang="es-MX" aria-hidden="true">pista</span> }
+                    else if (!f.Abierto) { <svg class="mkc-candado" aria-hidden="true"><use href="#mu-candado" /></svg> }
+                    else { <span class="mkc-ir" aria-hidden="true">›</span> }
+                </li>
+            }
+        </ol>
+
+        <h2 class="mu-seccion"><span>Lo que hay en juego</span></h2>
+        <ul class="mu-briskas cq-premios">
+            <li class="@(omia ? "mia" : "")">
+                <span class="mu-briska-marco">@if (oimg != null) { <img src="@oimg" alt="" loading="lazy" /> }</span>
+                <b>@ob.Nombre</b>
+                <span>@(omia ? ob.Frase : $"Resuelve todos los casos ({hechos} de {Model.Lista.Count})")</span>
+            </li>
+        </ul>
+
+        <h2 class="mu-seccion"><span>Cómo se juega</span></h2>
+        <ul class="cq-reglas">
+            <li>Cada caso tiene <b>sospechosos</b>, <b>sitios</b> y una tercera cosa. A cada sospechoso le toca un sitio y una cosa, sin repetir.</li>
+            <li>En las <b>rejillas</b>, toca una casilla para marcar ✗ (imposible) o ✓ (seguro). Son tus apuntes: no cuentan.</li>
+            <li>Cuando lo tengas, haz la <b>acusación</b> abajo y pulsa <b>Comprobar</b>.</li>
+            <li><b>Una pista</b> te dice una parte de la solución. El maestro Tacho te la dice bajito, desde el agua: hay que acercarse.</li>
+            <li>Cada caso resuelto abre el siguiente. El primero que resuelvas cada día da una tirada del dado.</li>
+        </ul>
+    }
+    else
+    {
+        <section class="adv-tarjeta juego" id="juego" data-tipo="Murdoku"></section>
+        <div class="adv-acciones" id="acciones">
+            <button class="btn adv-btn primario" id="comprobar" type="button">Comprobar</button>
+            <button class="btn adv-btn fantasma" id="pista" type="button">Una pista</button>
+        </div>
+        <p class="adv-msg" id="msg"></p>
+        <div id="mkc-fin" hidden></div>
+        <script id="datos" type="application/json">@Html.Raw(Model.DatosJson)</script>
+    }
+</div>
+@Html.AntiForgeryToken()
+@section Scripts {
+    @if (k != null)
+    {
+        <script src="/js/mundo/murdokus.js" asp-append-version="true"></script>
+        <script src="/js/adviento.js" asp-append-version="true"></script>
+    }
+}

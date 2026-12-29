@@ -11,7 +11,8 @@
 }
 <div class="pn" id="pn" data-mejor="@f.T" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
     <header class="pn-cab">
-        <a class="pn-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        @{ var deMundo = Request.Query["de"] == "mundo"; }
+        <a class="pn-volver" href="@(deMundo ? "/Mundo/Mexico" : "/Juegos")" aria-label="@(deMundo ? "Volver a México" : "Volver a Juegos")">‹</a>
         <div><p class="pn-ante">Briska por el mundo</p><h1>Las piñatas de Briska</h1></div>
     </header>
     <p class="pn-entrada">Una fiesta de pueblo, una pelota y un cielo lleno de piñatas que bajan balanceándose. Briska tiene claro el plan: romperlas todas antes de que toquen el suelo y comerse las pruebas.</p>

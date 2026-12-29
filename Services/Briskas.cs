@@ -234,7 +234,18 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("mapache", "Briska Mapache", "Capucha gris con orejas, cola a rayas y una llave inglesa. Lo arregla todo. Lo que no estaba roto, también.", Como: "Se gana con el sello de Estados Unidos en el pasaporte"),
     ];
 
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal, ["eeuu"] = Eeuu };
+    /// <summary>Las de «Briska por el mundo · México»: cada una se gana con una prueba del maestro Tacho.</summary>
+    public static readonly Briska[] Mexico =
+    [
+        new("pinatera", "Briska Piñatera", "Un pañuelo en la frente, un palo forrado de papel y confeti hasta en las orejas. Dice que le dio a la primera. Le dio a la cuarta, y a un farol.", Como: "Se gana con la prueba del tino de México"),
+        new("trajinera", "Briska Trajinera", "Sombrero de paja con flores, una pértiga larga y una barca pintada. Rema de pie, como se hace aquí. La barca da vueltas. Ella dice que es el paseo largo.", Como: "Se gana montando los puzzles de la prueba de la paciencia de México"),
+        new("tamalera", "Briska Tamalera", "Delantal, una olla que echa vapor y un cesto de tamales envueltos en su hoja. Los vende a pares. De cada par, uno no llega al cliente.", Como: "Se gana resolviendo los casos de la prueba del olfato de México"),
+        new("coyote", "Briska Coyote", "Disfraz de coyote, con las orejas en punta y el hocico largo. En el cuento, el coyote se cree todo lo que le dice el conejo. Ella, de momento, también.", Como: "Se gana escuchando los cuentos del maestro Tacho"),
+        new("mazorca", "Briska Mazorca", "Disfraz de mazorca de maíz, con sus hojas verdes y los granos en fila. Dice que no es comida, que es cultura. Se ha mordido una manga, por comprobar.", Como: "Se gana leyendo la historia de México"),
+        new("ajolote", "Briska Ajolote", "Capucha oscura con tres plumeros a cada lado y una sonrisa de oreja a oreja. Ha probado a respirar debajo del agua. Ha durado lo que dura un estornudo.", Como: "Se gana con el sello de México en el pasaporte"),
+    ];
+
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal, ["eeuu"] = Eeuu, ["mexico"] = Mexico };
     /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
     public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";
