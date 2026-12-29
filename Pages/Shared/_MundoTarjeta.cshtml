@@ -19,15 +19,31 @@
     var eeuu = Love.Services.MundoBriska.Eeuu.YaAbierto;
     var mexico = Love.Services.MundoBriska.Mexico.YaAbierto;
     var peru = Love.Services.MundoBriska.Peru.YaAbierto;
+    var brasil = Love.Services.MundoBriska.Brasil.YaAbierto;
     var nuevoMundo = false;
     if (int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var uidMundo))
     {
         var hechoMundo = await MundoB.Hecho(uidMundo);
         nuevoMundo = !hechoMundo.Contains(Love.Services.MundoBriska.Visto)
-            || (peru ? !hechoMundo.Contains(Love.Services.MundoBriska.Peru.Llegada) : mexico ? !hechoMundo.Contains(Love.Services.MundoBriska.Mexico.Llegada) : eeuu ? !hechoMundo.Contains(Love.Services.MundoBriska.Eeuu.Llegada) : senegal ? !hechoMundo.Contains(Love.Services.MundoBriska.Senegal.Llegada) : marruecos ? !hechoMundo.Contains(Love.Services.MundoBriska.Marruecos.Llegada) : grecia ? !hechoMundo.Contains(Love.Services.MundoBriska.Grecia.Llegada) : italia ? !hechoMundo.Contains(Love.Services.MundoBriska.Italia.Llegada) : francia ? !hechoMundo.Contains(Love.Services.MundoBriska.Francia.Llegada) : reinounido ? !hechoMundo.Contains(Love.Services.MundoBriska.ReinoUnido.Llegada) : noruega ? !hechoMundo.Contains(Love.Services.MundoBriska.Noruega.Llegada) : laponia ? !hechoMundo.Contains(Love.Services.MundoBriska.Laponia.Llegada) : rusia ? !hechoMundo.Contains(Love.Services.MundoBriska.Rusia.Llegada) : egipto ? !hechoMundo.Contains(Love.Services.MundoBriska.Egipto.Llegada) : arabia ? !hechoMundo.Contains(Love.Services.MundoBriska.Arabia.Llegada) : india ? !hechoMundo.Contains(Love.Services.MundoBriska.India.Llegada) : japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
+            || (brasil ? !hechoMundo.Contains(Love.Services.MundoBriska.Brasil.Llegada) : peru ? !hechoMundo.Contains(Love.Services.MundoBriska.Peru.Llegada) : mexico ? !hechoMundo.Contains(Love.Services.MundoBriska.Mexico.Llegada) : eeuu ? !hechoMundo.Contains(Love.Services.MundoBriska.Eeuu.Llegada) : senegal ? !hechoMundo.Contains(Love.Services.MundoBriska.Senegal.Llegada) : marruecos ? !hechoMundo.Contains(Love.Services.MundoBriska.Marruecos.Llegada) : grecia ? !hechoMundo.Contains(Love.Services.MundoBriska.Grecia.Llegada) : italia ? !hechoMundo.Contains(Love.Services.MundoBriska.Italia.Llegada) : francia ? !hechoMundo.Contains(Love.Services.MundoBriska.Francia.Llegada) : reinounido ? !hechoMundo.Contains(Love.Services.MundoBriska.ReinoUnido.Llegada) : noruega ? !hechoMundo.Contains(Love.Services.MundoBriska.Noruega.Llegada) : laponia ? !hechoMundo.Contains(Love.Services.MundoBriska.Laponia.Llegada) : rusia ? !hechoMundo.Contains(Love.Services.MundoBriska.Rusia.Llegada) : egipto ? !hechoMundo.Contains(Love.Services.MundoBriska.Egipto.Llegada) : arabia ? !hechoMundo.Contains(Love.Services.MundoBriska.Arabia.Llegada) : india ? !hechoMundo.Contains(Love.Services.MundoBriska.India.Llegada) : japon && !hechoMundo.Contains(Love.Services.MundoBriska.Japon.Llegada));
     }
 }
-@if (peru)
+@if (brasil)
+{
+<a class="mu-tarjeta mu-tarjeta-brasil" href="/Mundo">
+    <span class="mu-tarjeta-arte" aria-hidden="true">
+    <svg class="mu-tarjeta-farol mu-tarjeta-cupula" viewBox="0 0 48 38" aria-hidden="true"><g stroke="#2a1c14" stroke-width="1.400" stroke-linejoin="round"><path d="M8 12v18c0 4 7 7 16 7s16-3 16-7V12z" fill="#18794e" /><ellipse cx="24" cy="12" rx="16" ry="6" fill="#fff4dc" /><path d="M8 16l5 14 5-13 6 15 6-15 5 13 5-14" fill="none" stroke="#e0a81c" stroke-width="1.600" /></g><path d="M30 2l-8 9M4 4l14 8" stroke="#2a1c14" stroke-width="1.800" stroke-linecap="round" /><circle cx="21" cy="12" r="3" fill="#b3263c" stroke="#2a1c14" stroke-width="1.200" /></svg>
+    <span class="mu-tarjeta-hanzi" lang="pt-BR" aria-hidden="true">Brasil</span>
+    </span>
+    <span class="mu-tarjeta-txt">
+        <small>Briska por el mundo@(nuevoMundo ? " · ¡nuevo!" : "")</small>
+        <b>Decimoctava parada: Brasil</b>
+        <span>@(nuevoMundo ? "Un río sin otra orilla, una calle que suena y un tambor que anda solo." : "El maestro Tatu, un armadillo con un tambor más grande que él; cinco pruebas y un golpe que no hay que dar.")</span>
+    </span>
+    <span class="mu-tarjeta-ir" aria-hidden="true">›</span>
+</a>
+}
+else if (peru)
 {
 <a class="mu-tarjeta mu-tarjeta-peru" href="/Mundo">
     <span class="mu-tarjeta-arte" aria-hidden="true">

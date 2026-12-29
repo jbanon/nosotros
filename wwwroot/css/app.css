@@ -2979,6 +2979,10 @@ button.rg-aviso-caja { display: block; width: auto; margin: 8px auto; padding: 0
 .mu-tarjeta-egipto .mu-tarjeta-cupula { align-self: center; width: 44px; height: 34px; margin: 0; animation: none; }
 .mu-tarjeta-egipto .mu-tarjeta-hanzi { writing-mode: horizontal-tb; direction: rtl; font-family: 'PincelAr', serif; font-size: 1.25rem; line-height: 1; color: #fff4dc; white-space: nowrap; }
 .mu-tarjeta-egipto .mu-tarjeta-txt small, .mu-tarjeta-egipto .mu-tarjeta-ir { color: #ffe2a0; }
+.mu-tarjeta-brasil { background: radial-gradient(130% 150% at 0% 0%, #1f8a5a 0%, #1f6a8a 55%, #2a2a4a 100%); box-shadow: 0 10px 24px rgba(20, 40, 50, .32), inset 0 0 0 1.5px #f0c030, inset 0 0 0 5px rgba(0, 0, 0, .1); }
+.mu-tarjeta-brasil .mu-tarjeta-cupula { align-self: center; width: 44px; height: 35px; margin: 0; animation: none; }
+.mu-tarjeta-brasil .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelFi', sans-serif; font-size: .7rem; line-height: 1; color: #fff4dc; white-space: nowrap; }
+.mu-tarjeta-brasil .mu-tarjeta-txt small, .mu-tarjeta-brasil .mu-tarjeta-ir { color: #ffe9a0; }
 .mu-tarjeta-peru { background: radial-gradient(130% 150% at 0% 0%, #5b8a6a 0%, #8a3a34 55%, #2e2a3a 100%); box-shadow: 0 10px 24px rgba(40, 30, 30, .32), inset 0 0 0 1.5px #e0a81c, inset 0 0 0 5px rgba(0, 0, 0, .1); }
 .mu-tarjeta-peru .mu-tarjeta-cupula { align-self: center; width: 44px; height: 35px; margin: 0; animation: none; }
 .mu-tarjeta-peru .mu-tarjeta-hanzi { writing-mode: horizontal-tb; font-family: 'PincelFi', sans-serif; font-size: .8rem; line-height: 1; color: #fff4dc; white-space: nowrap; }

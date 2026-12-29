@@ -1,0 +1,36 @@
+@page
+@model Love.Pages.Mundo.Brasil.TourModel
+@{
+    ViewData["Title"] = "Un paseo por Brasil";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/mundo.css" asp-append-version="true" />
+}
+<partial name="_Simbolos" />
+<partial name="_SimbolosBrasil" />
+<div class="mu mu-china mu-brasil tr">
+    <header class="cq-cab">
+        <a class="mu-volver" href="/Mundo/Brasil" aria-label="Volver a Brasil">‹</a>
+        <span class="mu-sello" lang="pt-BR" title="passeio · paseo">passeio</span>
+        <div>
+            <p class="cq-ante">Brasil · Al compás</p>
+            <h1>Un paseo por Brasil</h1>
+        </div>
+    </header>
+
+    <section class="mu-maestro">
+        <svg class="mu-shi mu-tatu" aria-hidden="true"><use href="#mu-tatu" /></svg>
+        <div class="mu-bocadillo">
+            <p class="mu-quien">El maestro Tatu <span>de su calle no pasa · pero el tambor se oye lejos</span></p>
+            <p>«Antes de las pruebas, el país. Son @Model.Laminas.Count paradas. Es muy grande: no corras, que no se acaba antes.»</p>
+            <p class="mu-acota">Unos cinco minutos. Briska ha preguntado si el maestro ha estado en todas. El maestro ha dicho que él de su calle no pasa, pero que el tambor se oye lejos.</p>
+        </div>
+    </section>
+
+    <partial name="_TourLaminas" model="Model" />
+
+    <footer class="tr-fin">
+        <p>«Um, dois. Ya está.»</p>
+        <a class="mu-boton" href="/Mundo/Brasil">Volver a Brasil</a>
+    </footer>
+</div>

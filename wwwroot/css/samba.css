@@ -54,3 +54,7 @@
 .sb-tambores button[data-k="1"] { background: #e0a100; }
 .sb-tambores button[data-k="2"] { background: #b8409a; }
 .sb-tambores button.dado { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0, 0, 0, .35); filter: brightness(1.3); }
+
+/* La Briska que da la prueba de Brasil, en el cartel de tema aprobado */
+.sb-premio { margin: 8px 0; font-size: .92rem; line-height: 1.3; }
+.sb-premio img { width: 72px; height: auto; display: block; margin: 0 auto 4px; }

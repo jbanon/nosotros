@@ -1,0 +1,38 @@
+@* Cabecera de Brasil: la bahía de Río con el Pan de Azúcar, un cerro con casas de colores a un lado, una palmera y,
+   delante, la calle del ensayo con sus banderines y un tambor grande esperando. Dibujo propio (SVG). *@
+<svg class="mu-paisaje" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Una bahía con un peñón redondo y alto, un cerro con casas de colores, una palmera, banderines de lado a lado de una calle y un tambor grande">
+    <defs>
+        <linearGradient id="mu-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mu-cielo-1)" /><stop offset=".8" stop-color="var(--mu-cielo-2)" /></linearGradient>
+    </defs>
+    <rect width="390" height="300" fill="url(#mu-cielo)" />
+    <circle cx="70" cy="70" r="22" fill="var(--mu-sol)" opacity=".95" />
+    <g fill="var(--mu-niebla)" opacity=".8"><path class="mu-nube" d="M120 96c0-10 14-14 20-6 6-10 24-8 26 4 12-2 16 12 6 14h-46c-10 0-12-8-6-12z" /></g>
+    @* los cerros del fondo *@
+    <path d="M0 196c30-30 60-36 90-16 30-34 60-30 80-6 40-10 80-4 110 10 40-20 80-14 110 6v40H0z" fill="var(--mu-monte)" opacity=".55" />
+    @* el peñón: uno bajo y uno alto y redondo *@
+    <g stroke="var(--mu-madera)" stroke-width="1.200" stroke-linejoin="round">
+        <path d="M150 214c6-26 22-40 44-40s34 12 42 40z" fill="var(--mu-jade)" />
+        <path d="M214 214c2-50 12-104 34-116 22-6 36 46 44 116z" fill="var(--mu-monte)" /><path d="M214 214c2-22 6-44 12-64 10 10 12 40 10 64z" fill="var(--mu-jade)" />
+    </g>
+    @* el mar *@
+    <path d="M0 212h390v40H0z" fill="var(--mu-mar-1)" /><path d="M20 224h40M110 232h50M210 222h44M300 230h50M60 242h36M250 244h40" stroke="var(--mu-niebla)" stroke-width="1.600" stroke-linecap="round" opacity=".6" />
+    @* el cerro de las casas *@
+    <g stroke="var(--mu-madera)" stroke-width="1.200" stroke-linejoin="round">
+        <path d="M290 262c10-50 50-90 100-96v96z" fill="var(--mu-jade)" />
+        <path d="M352 184h20v16h-20z" fill="var(--mu-sol)" /><path d="M372 190h18v16h-18z" fill="var(--mu-rojo)" /><path d="M330 204h22v16h-22z" fill="var(--mu-azul)" /><path d="M352 200h20v18h-20z" fill="var(--mu-nieve)" /><path d="M372 206h18v18h-18z" fill="var(--mu-sol)" />
+        <path d="M314 224h22v18h-22z" fill="var(--mu-rojo)" /><path d="M336 220h22v20h-22z" fill="var(--mu-nieve)" /><path d="M358 218h32v22h-32z" fill="var(--mu-azul)" /><path d="M302 244h28v18h-28z" fill="var(--mu-sol)" /><path d="M330 240h30v22h-30z" fill="var(--mu-rojo)" /><path d="M360 240h30v22h-30z" fill="var(--mu-nieve)" />
+    </g>
+    <path d="M358 190v6M378 196v6M338 210v6M360 206v6M320 230v6M344 226v8M368 226v8M312 250v6M340 248v8M372 248v8" stroke="var(--mu-madera)" stroke-width="2.400" stroke-linecap="round" opacity=".7" />
+    @* la calle *@
+    <path d="M0 252h390v48H0z" fill="var(--mu-piedra)" /><path d="M0 252h390" stroke="var(--mu-madera)" stroke-width="1.200" />
+    @* la palmera *@
+    <g stroke="var(--mu-madera)" stroke-width="1.200" stroke-linejoin="round"><path d="M40 262c2-30 0-60-6-84h7c8 24 10 54 8 84z" fill="var(--mu-madera)" /><path d="M38 180c-14-12-30-10-38 0 14-2 26 2 38 0zM38 180c-4-16-18-24-32-22 12 6 22 12 32 22zM38 180c2-18 16-26 30-22-12 4-22 12-30 22zM38 180c14-12 32-8 40 4-14-4-28-2-40-4zM38 180c12 2 22 12 22 26-8-10-16-18-22-26z" fill="var(--mu-jade)" /></g>
+    @* los banderines *@
+    <path d="M60 150q130 44 262 8" fill="none" stroke="var(--mu-madera)" stroke-width="1.200" />
+    <g stroke="var(--mu-madera)" stroke-width="1" stroke-linejoin="round"><path d="M84 158l12 3-8 12z" fill="var(--mu-rojo)" /><path d="M112 166l12 3-8 12z" fill="var(--mu-sol)" /><path d="M140 172l12 2-7 13z" fill="var(--mu-azul)" /><path d="M168 176l12 1-6 13z" fill="var(--mu-nieve)" /><path d="M196 178h12l-6 13z" fill="var(--mu-rojo)" /><path d="M224 177l12-1-5 14z" fill="var(--mu-sol)" /><path d="M252 174l12-2-4 14z" fill="var(--mu-azul)" /><path d="M280 169l12-3-4 14z" fill="var(--mu-nieve)" /><path d="M304 163l12-3-3 14z" fill="var(--mu-rojo)" /></g>
+    @* el tambor grande, esperando *@
+    <g class="mu-surdo-late" transform="translate(196 252)" stroke="var(--mu-madera)" stroke-width="1.400" stroke-linejoin="round">
+        <path d="M-26-30v26c0 5 12 8 26 8s26-3 26-8v-26z" fill="var(--mu-jade)" /><path d="M-26-26l7 22 6-21 7 23 6-23 6 23 7-23 6 21 7-22" fill="none" stroke="var(--mu-sol)" stroke-width="1.600" /><ellipse cx="0" cy="-30" rx="26" ry="7" fill="var(--mu-nieve)" /><path d="M10-46l-8 14" stroke-width="2.400" stroke-linecap="round" /><circle cx="1" cy="-31" r="3.400" fill="var(--mu-rojo)" />
+    </g>
+    <path d="M0 290c70-6 150-4 220 0s50 2 84-2v12H0z" fill="var(--mu-papel)" />
+</svg>

@@ -256,7 +256,18 @@ public class Briskas(AppDb db, IWebHostEnvironment env)
         new("llama", "Briska Llama", "Capucha de lana blanca con las orejas tiesas y el cuello muy estirado. Mastica despacio, mirando a lo lejos. Lo de escupir lo ha probado. Le ha caído encima.", Como: "Se gana con el sello de Perú en el pasaporte"),
     ];
 
-    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal, ["eeuu"] = Eeuu, ["mexico"] = Mexico, ["peru"] = Peru };
+    /// <summary>Las de «Briska por el mundo · Brasil»: cada una se gana con una prueba del maestro Tatu.</summary>
+    public static readonly Briska[] Brasil =
+    [
+        new("surdo", "Briska del Surdo", "Un tambor enorme colgado delante y una maza en cada pata. El surdo es el que marca el paso de todos. Ella da el golpe a tiempo. El de antes y el de después, también.", Como: "Se gana con la prueba del compás de Brasil"),
+        new("tucana", "Briska Tucana", "Disfraz de tucán: plumas negras, pechera blanca y un pico amarillo más largo que su hocico. Ha intentado coger una croqueta con él. Lleva así desde ayer.", Como: "Se gana montando los puzzles de la prueba de la paciencia de Brasil"),
+        new("capibara", "Briska Capibara", "Disfraz de capibara: pelo pardo, orejas pequeñas y cara de no tener prisa ninguna. Las capibaras se llevan bien con todo el mundo. Ella lo está intentando con un gato.", Como: "Se gana resolviendo los casos de la prueba del olfato de Brasil"),
+        new("jabuti", "Briska Jabutí", "Un caparazón de tortuga a la espalda y una flauta de caña. El jabutí de los cuentos es lento y gana siempre. Ella ha entendido la segunda parte.", Como: "Se gana escuchando los cuentos del maestro Tatu"),
+        new("canoera", "Briska Canoera", "Un sombrero de paja, un remo y una canoa en un río tan ancho que no se ve la otra orilla. Rema con mucha fuerza por un solo lado. Lleva un rato dando vueltas.", Como: "Se gana leyendo la historia de Brasil"),
+        new("tatu", "Briska Tatu", "Disfraz de armadillo: un caparazón de tres bandas y las orejitas tiesas. Ha aprendido a hacerse una bola. A deshacerse, todavía no.", Como: "Se gana con el sello de Brasil en el pasaporte"),
+    ];
+
+    public static readonly Dictionary<string, Briska[]> Mundo = new() { ["china"] = China, ["japon"] = Japon, ["india"] = India, ["arabia"] = Arabia, ["egipto"] = Egipto, ["rusia"] = Rusia, ["laponia"] = Laponia, ["noruega"] = Noruega, ["reinounido"] = ReinoUnido, ["francia"] = Francia, ["italia"] = Italia, ["grecia"] = Grecia, ["marruecos"] = Marruecos, ["senegal"] = Senegal, ["eeuu"] = Eeuu, ["mexico"] = Mexico, ["peru"] = Peru, ["brasil"] = Brasil };
     /// <summary>Las de los países que ya están abiertos: las de un país con fecha no cuentan ni se enseñan hasta que llega.</summary>
     public static IEnumerable<Briska> DelMundo => MundoBriska.Paises.Where(p => p.YaAbierto).SelectMany(p => p.Briskas);
     public const string Pedorra = "pedorra";

@@ -203,7 +203,8 @@
     if (fase !== 'cartel' || tema !== k) return;
     const extra = !s ? 'Sin conexión: se apuntará la próxima vez que abras el juego.' : s.rechazada ? 'Este no se ha podido apuntar.'
       : [s.record ? `<b>¡Récord!</b> ${s.total} puntos en total.` : `${s.total} puntos en total.`, antesHechos < PRUEBA && s.superada ? 'Reto de la samba, <b>superado</b>.' : ''].join(' ');
-    muestra(cab + `<p>${extra}</p>` + pie);
+    const premio = s && !s.rechazada ? (s.briskas || []).map(b => `<p class="sb-premio">${b.img ? `<img src="${b.img}" alt="">` : ''}<b>¡${b.nombre}!</b><br>${b.frase}<br>Prueba del maestro, <b>superada</b>.</p>`).join('') : '';
+    muestra(cab + premio + `<p>${extra}</p>` + pie);
     if (s?.dado) setTimeout(() => window.dadoBriska?.(s.dado), 1200);
   }
   cartel.addEventListener('click', e => {

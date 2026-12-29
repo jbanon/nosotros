@@ -495,7 +495,30 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         ],
     };
 
-    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia, Marruecos, Senegal, Eeuu, Mexico, Peru];
+    /// <summary>La decimoctava parada. Solo existe para los demás a partir de <c>Abre</c>. El juego (ritmo de samba) lo hace
+    /// Sonnet. Los sellos van en portugués, cada palabra comprobada en el Wikcionario en portugués (ver
+    /// Seed/mundo/brasil/CREDITOS.md).</summary>
+    public static readonly Pais Brasil = new("brasil", "Brasil", "Brasil", "pt-BR", "/Mundo/Brasil")
+    {
+        Parada = "Decimoctava parada", Icono = "mu-surdo", Maestro = "El maestro Tatu", Lon = -43.2, Lat = -22.9, Episodio = 18, RotuloAbajo = true,   // Río de Janeiro
+        Abre = new DateTime(2027, 4, 22, 16, 0, 0),
+        Resumen = "El maestro Tatu, un armadillo de bola que lleva el tambor grande y se enrosca si alguien entra a destiempo; cinco pruebas, seis Briskas y un golpe que no hay que dar.",
+        Emoji = "🥁", SalaTexto = "Seis disfraces más. La del surdo no ve por dónde va: el tambor es más grande que ella.", BriskaSello = "tatu",
+        Pruebas =
+        [
+            new("arcade", "samba", "samba · samba", "La prueba del compás", "Ritmo de samba: tres tambores y una calle entera que va detrás. Cada golpe, cuando llega; ni antes ni después.", "/Juegos/Samba?de=mundo", "Compás", "surdo"),
+            new("puzzles", "olhar", "olhar · mirar", "La prueba de la paciencia", "Tres fotos en trozos. Cada pieza entra cuando le toca, no cuando tú quieres.", "/Mundo/Brasil/Puzzles", "Paciencia", "tucana") { Pronto = true },
+            new("murdokus", "faro", "faro · olfato", "La prueba del olfato", "Ha pasado algo en el ensayo. El maestro estaba detrás del tambor, y desde ahí no se ve nada.", "/Mundo/Brasil/Murdokus", "Olfato", "capibara") { Pronto = true },
+            new("cuentos", "ouvir", "ouvir · oír", "La prueba del oído", "Dos cuentos de los de aquí. El maestro los cuenta al compás: no te adelantes.", "/Mundo/Brasil/Cuentos", "Oído", "jabuti") { Pronto = true },
+            new("historia", "lembrar", "lembrar · recordar", "La prueba de la memoria", "Dos capítulos, de los que se cuentan entre un ensayo y el siguiente.", "/Mundo/Brasil/Historia", "Memoria", "canoera") { Pronto = true },
+        ],
+        Extras =
+        [
+            new("tour", "passeio", "passeio · paseo", "Un paseo por Brasil", "Es muy grande: no corras, que no se acaba antes.", "/Mundo/Brasil/Tour") { Pronto = true },
+        ],
+    };
+
+    public static readonly Pais[] Paises = [China, Japon, India, Arabia, Egipto, Rusia, Laponia, Noruega, ReinoUnido, Francia, Italia, Grecia, Marruecos, Senegal, Eeuu, Mexico, Peru, Brasil];
     /// <summary>
     /// Las que se enseñan en el mapa y en el pasaporte: las que ya puede abrir y, cerrada, solo la siguiente («próximamente»).
     /// De las de más allá no se dice ni el nombre: el destino es sorpresa.
@@ -534,6 +557,7 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
         new(Grecia.Despedida, "grecia/sello.md", "diario", "De cómo nos sellaron despacio", "Diario de Bripulgosa · Grecia, último día", "ΕΛΛΑΔΑ", "Sellado", "/Mundo", "grecia"),
         new(Senegal.Llegada, "senegal/llegada.md", "diario", "De cómo llegamos a Senegal y Briska se comió el juego", "Diario de Bripulgosa · Senegal, día 1", "tukki", "Leído", "/Mundo/Senegal", "senegal"),
         new(Eeuu.Llegada, "eeuu/llegada.md", "diario", "De cómo llegamos a Estados Unidos y Briska quiso mandar en la bola", "Diario de Bripulgosa · Estados Unidos, día 1", "trip", "Leído", "/Mundo/EstadosUnidos", "eeuu"),
+        new(Brasil.Llegada, "brasil/llegada.md", "diario", "De cómo llegamos a Brasil y Briska ladró donde no tocaba", "Diario de Bripulgosa · Brasil, día 1", "viagem", "Leído", "/Mundo/Brasil", "brasil"),
         new(Peru.Llegada, "peru/llegada.md", "diario", "De cómo llegamos a Perú y Briska metió una piedra en un rincón", "Diario de Bripulgosa · Perú, día 1", "ñan", "Leído", "/Mundo/Peru", "peru"),
         new(Mexico.Llegada, "mexico/llegada.md", "diario", "De cómo llegamos a México y Briska le dio a todo menos a la piñata", "Diario de Bripulgosa · México, día 1", "viaje", "Leído", "/Mundo/Mexico", "mexico"),
         new(Marruecos.Despedida, "marruecos/sello.md", "diario", "De cómo nos sellaron con una estrella", "Diario de Bripulgosa · Marruecos, último día", "المغرب", "Sellado", "/Mundo", "marruecos"),

@@ -42,6 +42,6 @@ public class SambaModel(SambaBrasil samba) : PageModel
         }
         catch (Exception e) when (e is InvalidOperationException or FormatException or OverflowException or NullReferenceException) { return BadRequest(); }
         var res = await samba.Fin(Yo, tema, golpes, rotos);
-        return res == null ? BadRequest() : new JsonResult(new { puntos = res.Puntos, total = res.Total, aprobado = res.Aprobado, record = res.Record, superada = res.Superada, dado = res.Dado });
+        return res == null ? BadRequest() : new JsonResult(new { puntos = res.Puntos, total = res.Total, aprobado = res.Aprobado, record = res.Record, superada = res.Superada, briskas = res.Briskas.Select(b => new { nombre = b.Nombre, frase = b.Frase, img = b.Img }), dado = res.Dado });
     }
 }

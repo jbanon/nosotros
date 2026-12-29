@@ -11,7 +11,8 @@
 }
 <div class="sb" id="sb" data-prueba="@Prueba" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
     <header class="sb-cab">
-        <a class="sb-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        @{ var deMundo = Request.Query["de"] == "mundo"; }
+        <a class="sb-volver" href="@(deMundo ? "/Mundo/Brasil" : "/Juegos")" aria-label="@(deMundo ? "Volver a Brasil" : "Volver a Juegos")">‹</a>
         <div><p class="sb-ante">Briska por el mundo</p><h1>Ritmo de samba</h1></div>
     </header>
     <p class="sb-entrada">Carnaval en Río. Briska desfila con un frutero en la cabeza y alguien tiene que llevar el ritmo. Ese alguien eres tú: ella solo lleva la fruta.</p>

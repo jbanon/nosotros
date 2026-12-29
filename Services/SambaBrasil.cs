@@ -7,20 +7,23 @@ namespace Love.Services;
 /// «Ritmo de samba», el juego de la parada de Brasil (Briska por el mundo): tres tambores y tres grabaciones libres (créditos en
 /// Seed/mundo/CREDITOS.md). Las partituras salen de la propia grabación (tools/mundo/samba-genera.js). El móvil manda cuánto se
 /// desvió en cada nota y aquí se cuentan los puntos (mismas reglas que js/mundo/samba-motor.js).
-/// Hasta que abre su parada solo lo ve el administrador: el destino es sorpresa.
+/// Hasta que abre su parada solo lo ve el administrador: el destino es sorpresa. Es la prueba del juego de Brasil: con un
+/// tema aprobado (para que nadie se quede fuera) da la marca y la Briska del Surdo; el reto del juego sigue siendo aprobar dos.
 /// </summary>
-public class SambaBrasil(ConfigService cfg, Marcas marcas, IWebHostEnvironment env)
+public class SambaBrasil(ConfigService cfg, Marcas marcas, IWebHostEnvironment env, MundoBriska mundo, Briskas briskas)
 {
     public const string Juego = "samba";
     public const int TemasPrueba = 2;
-    public static readonly DateTime Abre = new(2027, 4, 22, 16, 0, 0);
-    public static bool YaAbierto => Reloj.Ahora >= Abre;
-    public static bool Abierto(ClaimsPrincipal u) => YaAbierto || u.EsAdmin();
+    public const int TemasMaestro = 1;
+    static MundoBriska.Pais Pais => MundoBriska.Brasil;
+    public static bool YaAbierto => Pais.YaAbierto;
+    public static bool Abierto(ClaimsPrincipal u) => Pais.Abierto(u);
 
     public record Tema(string Id, string Nombre, string Quien, int Bpm, int Dura, int[][] Notas);
     /// <summary>Lo que lleva: los mejores puntos de cada tema aprobado (por número).</summary>
     public class Ficha { public Dictionary<int, int> T { get; set; } = []; }
-    public record Resultado(int Puntos, int Total, bool Aprobado, bool Record, bool Superada, object? Dado);
+    public record Premio(string Nombre, string Frase, string? Img);
+    public record Resultado(int Puntos, int Total, bool Aprobado, bool Record, bool Superada, List<Premio> Briskas, object? Dado);
 
     static string Clave(int u) => $"samba:{u}";
     static List<Tema>? _temas;
@@ -57,11 +60,23 @@ public class SambaBrasil(ConfigService cfg, Marcas marcas, IWebHostEnvironment e
         var f = await Leer(u);
         if (tema > 0 && !f.T.ContainsKey(tema - 1)) return null;   // se abren de uno en uno
         var (puntos, aprobado) = Cuenta(golpes.Count, golpes, rotos);
-        if (!aprobado) return new(puntos, f.T.Values.Sum(), false, false, f.T.Count >= TemasPrueba, null);
+        if (!aprobado) return new(puntos, f.T.Values.Sum(), false, false, f.T.Count >= TemasPrueba, [], null);
         f.T[tema] = Math.Max(puntos, f.T.GetValueOrDefault(tema));
         await cfg.Set(Clave(u), JsonSerializer.Serialize(f));
         var total = f.T.Values.Sum(); var prueba = f.T.Count >= TemasPrueba;
         var (record, _, dado) = await marcas.Apuntar(u, Juego, total, prueba);
-        return new(puntos, total, true, record, prueba, dado);
+        var nuevas = new List<Premio>();
+        if (f.T.Count >= TemasMaestro)
+        {
+            await mundo.Marcar(u, Pais.Marca("arcade"));
+            var id = Pais.Prueba("arcade").Premio!;
+            if (await briskas.Desbloquear(u, id))
+            {
+                var b = Pais.Briska(id);
+                nuevas.Add(new(b.Nombre, b.Frase, briskas.Imagen(b)));
+                await marcas.Anunciar(u, "briska:" + id, 0);
+            }
+        }
+        return new(puntos, total, true, record, prueba, nuevas, dado);
     }
 }
