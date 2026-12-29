@@ -45,6 +45,29 @@ más de 5.000 especies), «Kalahari Desert» (el nombre; fauna; el lago que se s
 «Cradle of Humankind» (Patrimonio Mundial, 1999; a unos 50 km de Johannesburgo), «Meerkat» (grupos de hasta 30, el veneno
 del escorpión, la enseñanza a las crías, los centinelas) y «Springbok» (animal nacional, 88 km/h, saltos de hasta 2 m, el nombre).
 
+## Música (`Seed/mundo/sudafrica/musica/`)
+
+| Fichero | Qué es | Origen | Autor | Intérprete | Licencia |
+|---|---|---|---|---|---|
+| `casablanca.m4a` | «Nkosi Sikelel' iAfrika», instrumental, en la visita de Estado de Nelson Mandela a la Casa Blanca | <https://commons.wikimedia.org/wiki/File:%22Nkosi_Sikelel%27_iAfrika%22_performed_at_the_White_House_in_1994.oga> | Enoch Sontonga (h. 1873-1905), 1897 | Banda militar de EE. UU., grabada por la televisión de la Casa Blanca, octubre de 1994 | Dominio público (obra del Gobierno federal de EE. UU.: PD-USGov-Military y PD-USGov-POTUS) |
+| `plaatje.m4a` | «Nkosi Sikelel' iAfrika», cantada | <https://commons.wikimedia.org/wiki/File:%22Nkosi_Sikelel%27_iAfrika%22_sung_by_Sol_T._Plaatje_in_October_1923.mp3> | Enoch Sontonga | Sol T. Plaatje (1876-1932), 16-10-1923 | Dominio público |
+
+Descargadas de Wikimedia Commons por Atlas. Elegidas por Arq el 2026-12-29 entre tres candidatas, todas de la misma obra;
+Javier puede cambiarlas. Fichas leídas enteras en Commons (Atlas y Fable, 2026-12-29). Van enteras, con el silencio de los
+extremos recortado y el volumen igualado a −19 LUFS. **En esta parada no hay música de fondo** (decisión de Arq). Nadie las
+ha podido oír.
+
+La canción nació como himno de escuela y de iglesia, y su título quiere decir «Señor, bendice a África». Arq decidió que
+entre **como himno del país y como historia, con respeto y sin chistes**: es la excepción razonada al criterio de «nada
+religioso», que lo que impide son los gags. Los textos de la app no hacen broma con ella.
+
+Sobre los derechos: Sontonga murió en 1905. La grabación de 1994 sale, según la ficha, del vídeo oficial de la ceremonia
+(la ficha enlaza una copia en YouTube); interpretación y grabación son de organismos del Gobierno de EE. UU. La de 1923 la
+ficha la toma del archivo de música sudafricana de la Universidad de KwaZulu-Natal (samap.ukzn.ac.za) y la marca en dominio
+público (intérprete muerto en 1932). Que sea la primera grabación de la canción se dice a menudo; no se ha contrastado y
+la app no lo afirma. Los datos de Sontonga (maestro y director de coro, xhosa, la compuso en 1897 para su escuela, murió en
+1905; primera parte del himno desde 1994) salen de su artículo de Wikipedia en inglés, consultado el 2026-12-29.
+
 ## Palabras en las lenguas del país (sellos y diario)
 
 Sudáfrica tiene doce lenguas oficiales; cada sello va en una distinta (criterio de Arq, 2026-12-29). Comprobadas una a una
@@ -61,5 +84,6 @@ en el Wikcionario en inglés (<https://en.wiktionary.org/wiki/>), en la sección
 | mamela | xhosa | prueba del oído | escuchar |
 | khumbula | suazi (también zulú, xhosa y tsonga) | prueba de la memoria | recordar |
 | hamba | zulú (también xhosa y suazi) | el paseo | ir, andar; viajar |
+| ingoma | xhosa (también suazi y zulú) | la música | canción |
 | sawubona | zulú (también suazi) | diario de llegada | hola |
 | molo | xhosa | diario de llegada | hola |

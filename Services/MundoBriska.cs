@@ -632,12 +632,13 @@ public partial class MundoBriska(IWebHostEnvironment env, ConfigService cfg)
             new("arcade", "bona", "bona · ver, en sotho", "La prueba de la vista", "Safari de Briska: fotos desde el todoterreno, con un carrete de 24. Los puntos de todos los paseos se suman.", "/Juegos/Safari?de=mundo", "Vista", "fotografa"),
             new("puzzles", "linda", "linda · esperar, en zulú", "La prueba de la paciencia", "Tres fotos en trozos. Se mira la pieza, se espera, y ella sola dice dónde va.", "/Mundo/Sudafrica/Puzzles", "Paciencia", "pinguina"),
             new("murdokus", "ruik", "ruik · oler, en afrikáans", "La prueba del olfato", "Ha pasado algo en la madriguera. El maestro estaba de guardia, mirando hacia fuera.", "/Mundo/Sudafrica/Murdokus", "Olfato", "chacal") { Pronto = true },
-            new("cuentos", "mamela", "mamela · escuchar, en xhosa", "La prueba del oído", "Dos cuentos muy viejos, con un chacal que es listo y lo sabe.", "/Mundo/Sudafrica/Cuentos", "Oído", "protea") { Pronto = true },
+            new("cuentos", "mamela", "mamela · escuchar, en xhosa", "La prueba del oído", "Dos cuentos muy viejos: un chacal que es listo y lo sabe, y un babuino que hace de juez.", "/Mundo/Sudafrica/Cuentos", "Oído", "protea") { Pronto = true },
             new("historia", "khumbula", "khumbula · recordar, en suazi", "La prueba de la memoria", "Un pez que todo el mundo daba por desaparecido, y un día en que un país entero hizo cola.", "/Mundo/Sudafrica/Historia", "Memoria", "celacanta") { Pronto = true },
         ],
         Extras =
         [
             new("tour", "hamba", "hamba · andar, en zulú", "Un paseo por Sudáfrica", "En cada parada, te paras. Luego miras. En ese orden.", "/Mundo/Sudafrica/Tour"),
+            new("musica", "ingoma", "ingoma · canción, en xhosa", "Una canción, dos veces", "«Nkosi Sikelel' iAfrika», que hoy es parte del himno del país: como sonó en 1994 y como la cantó Sol Plaatje en 1923.", "/Mundo/Sudafrica/Musica"),
         ],
     };
 
