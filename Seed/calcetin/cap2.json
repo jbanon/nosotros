@@ -134,7 +134,7 @@
           "oler": [{ "di": ["briska/contenta: Huele a siesta de domingo. De las largas."] }],
           "coger": [
             { "si": ["permiso"], "da": "cojin", "pon": ["cojin"], "di": ["briska/contenta: Ven aquí, precioso."] },
-            { "di": ["raquel: Briska, al sofá no se sube.", "briska: ¿Y si el que baja es el cojín?", "raquel: Eso hay que pedirlo."] } ],
+            { "di": ["raquel: ¡Eh! Ese es el cojín bueno.", "briska: ¿Y me lo puedo llevar?", "raquel: Si me lo pides bien, igual sí."] } ],
           "morder": [{ "di": ["briska: Este no. Este es de los buenos. A este le hablo de usted."] }] },
         { "id": "raquel", "nombre": "Raquel", "x": 112, "y": 404, "w": 104, "h": 210, "persona": true,
           "usar": { "estrella": [
@@ -144,7 +144,7 @@
               "briska/detective: La luz salió de un cuarto y el calcetín se fue a los cuartos. ¡Mañana interrogo a toda la familia!",
               "pulga: ¿A toda? Uf. Qué pereza. ¿Seguro que no eran goteras?" ] },
             { "di": ["raquel: Guárdala bien, que es una prueba."] } ] },
-          "oler": [{ "di": ["briska/contenta: Crema de manos, mochila y ganas de excursión. Es Raquel."] }],
+          "oler": [{ "di": ["briska/contenta: Gorra, mochila y buen humor. Es Raquel."] }],
           "coger": [
             { "si": ["eco", "!fin"], "fin": true, "di": [
               "briska: Mira lo que tenía pegado en el hocico.", "raquel: ¡Anda! Es de las que brillan en el techo.", "raquel: Pegué una bolsa entera. En todos los cuartos.",
@@ -184,7 +184,7 @@
       ],
       "gente": [],
       "cosas": [
-        { "id": "arriba", "nombre": "Despertarse", "x": 56, "y": 300, "w": 104, "h": 270, "ir": "salon", "llega": 330 },
+        { "id": "adespertar", "nombre": "Despertarse", "x": 56, "y": 300, "w": 104, "h": 270, "ir": "salon", "llega": 330 },
         { "id": "amandos", "nombre": "A los mandos", "x": 724, "y": 300, "w": 104, "h": 270, "ir": "mandos", "llega": 130 },
         { "id": "mayor", "nombre": "La Pelusa Mayor", "x": 206, "y": 368, "w": 124, "h": 138, "persona": true,
           "usar": { "lapiz": [{ "pon": ["trato", "pila"], "quita": "lapiz", "da": "pila", "di": [
@@ -258,13 +258,13 @@
           "coger": [{ "di": ["briska: No sale. Lleva aquí más que el sofá.", "pulga: Cuidado, no te quedes pegada. Que aquí te ponen un cartel y te exponen."] }],
           "morder": [{ "di": ["briska: Mmmf.", "pulga: ¿Qué dices?", "briska: Mmmf mmf.", "pulga: Tardaremos un ratito en seguir."] }] },
         { "id": "mando", "nombre": "El Gran Mando", "x": 398, "y": 300, "w": 128, "h": 250, "verbos": { "coger": "Examinar" },
-          "usar": { "pila": [{ "pon": ["vista", "puesta"], "quita": "pila", "juego": "mando", "di": ["briska: Con cuidado… el más con el más… ¡Clac!", "pulga: Se ha encendido la lucecita roja. Qué rabia. Digo, qué bien."] }],
+          "usar": { "pila": [{ "pon": ["vista", "puesta"], "quita": "pila", "juego": "mando", "di": ["briska: Con cuidado… el más con el más… ¡Clac!", "pulga: Se ha encendido la lucecita roja. Eso es buena señal. O muy mala."] }],
             "horquilla": [{ "di": ["briska: El mando no se fuerza. Se le ponen pilas."] }] },
           "oler": [{ "di": ["briska: Huele a mano, a manta y a «¿dónde está el mando?»."] }],
           "coger": [
             { "si": ["luz"], "di": ["arriba: ¡No toques, que ahora viene lo bueno!", "briska: Vale, vale."] },
             { "si": ["puesta"], "juego": "mando" },
-            { "si": ["obj:pila"], "pon": ["vista", "puesta"], "quita": "pila", "juego": "mando", "di": ["briska: Con cuidado… el más con el más… ¡Clac!", "pulga: Se ha encendido la lucecita roja. Qué rabia. Digo, qué bien."] },
+            { "si": ["obj:pila"], "pon": ["vista", "puesta"], "quita": "pila", "juego": "mando", "di": ["briska: Con cuidado… el más con el más… ¡Clac!", "pulga: Se ha encendido la lucecita roja. Eso es buena señal. O muy mala."] },
             { "pon": ["vista"], "di": ["briska: ¡El mando de la tele! Aquí parece un rascacielos.", "briska/detective: Tiene dos huecos para pilas. En uno hay una pila vieja. En el otro, aire.", "briska: Con otra pila, encendería la tele. ¡Y entraría luz hasta el fondo!", "pulga: O nos quedamos como estamos, que se está muy fresquito."] } ],
           "morder": [{ "di": ["briska: Botón a botón, sabe a lo que ha cenado esta familia."] }] },
         { "id": "lapiz", "nombre": "Un lápiz atascado", "x": 530, "y": 428, "w": 124, "h": 66, "si": ["!lapiz"],
@@ -291,7 +291,7 @@
           "coger": [{ "elige": [
             { "t": "¿Qué es este sitio?", "di": ["guarda: El Museo de lo Perdido. Todo lo que buscaron arriba y no encontraron.", "briska: ¿Y no lo devolvéis?", "guarda: Nadie ha venido con el tique."] },
             { "t": "¿Qué le pasa a la vitrina?", "si": ["!museo"], "di": ["guarda: ¡Un desastre! Anoche pasó alguien con prisa y lo revolvió todo.", "guarda: Hay que ordenarla por antigüedad. Y falta la canica.", "guarda: Se la prestamos al pueblo una noche sin luz. Y hasta hoy."] },
-            { "t": "¿Quién se llevó el calcetín?", "si": ["museo"], "di": ["guarda: Alguien que no era de aquí. Una pelusa no tiene prisa.", "guarda: Y tiraba con los dientes. Muy pequeños. Muy seguidos.", "pulga: Será una moda."] } ] }],
+            { "t": "¿Quién se llevó el calcetín?", "si": ["museo"], "di": ["guarda: Alguien que no era de aquí. Una pelusa no tiene prisa.", "guarda: Y sabía muy bien adónde iba. Ni miró el plano.", "briska/detective: Entonces no se perdió. ¡Se lo llevaron!"] } ] }],
           "morder": [{ "di": ["guarda: Se ruega no morder al personal.", "briska: ¿Y a las piezas?", "guarda: Menos todavía."] }] },
         { "id": "fosil", "nombre": "La croqueta fósil", "x": 306, "y": 346, "w": 100, "h": 150,
           "oler": [{ "di": ["briska/croqueta: Jamón. Bechamel. Y siglos.", "briska/croqueta: Creo que voy a llorar."] }],
@@ -310,7 +310,7 @@
             { "di": ["guarda: Sin la canica no se puede ordenar. Cinco piezas o ninguna.", "guarda: La tiene el pueblo. Le han cogido mucho cariño."] } ],
           "morder": [{ "di": ["briska: La moneda, no. El botón, no. La palomita… me la guardo para el final.", "guarda: La he oído."] }] },
         { "id": "hueco", "nombre": "Un pedestal vacío", "x": 612, "y": 388, "w": 92, "h": 100, "verbos": { "coger": "Tocar" },
-          "oler": [{ "di": ["briska/detective: Lana roja. Y no hace ni un día.", "pulga: Podría ser de otro calcetín rojo de rayas de Elsa.", "briska/sospecha: Muy concreta te veo."] }],
+          "oler": [{ "di": ["briska/detective: Lana roja. Y no hace ni un día.", "pulga: O de un jersey que iba de paso. Los jerséis viajan mucho."] }],
           "coger": [{ "di": ["briska: En el polvo ha quedado la forma. Talón, puntera… ¡Es la de un calcetín!"] }],
           "morder": [{ "di": ["briska: Morder un hueco no llena. Lo tengo comprobado."] }] },
         { "id": "pliegue", "nombre": "El pliegue del fondo", "x": 738, "y": 298, "w": 116, "h": 280, "verbos": { "coger": "Contestar" },
@@ -331,7 +331,7 @@
   ],
   "objetivos": [
     { "hecho": "dormida", "titulo": "Caber debajo del sofá", "pistas": [
-      "No cabes, y no hay más que hablar. Salvo en sueños. Uy, no tenía que haberlo dicho.",
+      "No cabes, y no hay más que hablar. Salvo en sueños, que ahí cabe todo.",
       "Para dormirse hacen falta algo blandito y algo aburrido. Raquel tiene lo primero y Marcos, lo segundo.",
       "Pídele el cojín a Raquel, cógelo y úsalo en el sofá. Luego, que Marcos te lea en voz alta." ] },
     { "hecho": "vista", "titulo": "Buscar algo que dé luz", "pistas": [
@@ -351,7 +351,7 @@
       "La Pelusa Mayor, en la plaza.",
       "Toca el lápiz en la bolsa y luego a la Pelusa Mayor." ] },
     { "hecho": "luz", "titulo": "Encender la tele", "pistas": [
-      "Mejor no. Se verá todo. Pero bueno: una pila va donde falta una pila.",
+      "Una pila va donde falta una pila.",
       "Pon la pila en el Gran Mando y sigue las instrucciones de Marcos. Una pila es vieja y la otra, nueva.",
       "Aparato, tele. Código, 2. Fuerza, fuerte." ] },
     { "hecho": "canica", "titulo": "Investigar el fondo", "pistas": [
@@ -367,7 +367,7 @@
       "Los ruidos vienen del pliegue del fondo del museo. Contesta con el coro, en el mismo orden.",
       "Cada pelusa lleva su número. Si te equivocas tres veces, el coro te enseña el orden escrito." ] },
     { "hecho": "fin", "titulo": "Enseñar la prueba", "pistas": [
-      "¿La estrella? Tírala. Es una estrella de nada.",
+      "Las estrellas no salen de debajo de un sofá. Alguien de la casa sabrá de dónde viene.",
       "En esta casa, las cosas que se pegan las pega siempre la misma persona.",
       "Habla con Raquel y enséñale la estrella." ] }
   ],

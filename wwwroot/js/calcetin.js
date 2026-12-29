@@ -34,7 +34,7 @@
   let AC = null, mudo = false; try { mudo = localStorage.getItem('gl-mudo') === '1'; } catch { }
   const audio = () => { try { AC ||= new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch { AC = null; } };
   function nota(f, d = .09, tipo = 'triangle', v = .07, t0 = 0) { if (mudo || !AC) return; const t = AC.currentTime + t0, o = AC.createOscillator(), g = AC.createGain(); o.type = tipo; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .02); }
-  const VOZ = { briska: 175, pulga: 640, javi: 150, raquel: 290, naia: 330, marcos: 190, elsa: 360, miranda: 390, aroa: 470, paloma: 420, arriba: 240, mayor: 130, pelusin: 720, pelusin2: 720, viejo: 110, guarda: 210 };
+  const VOZ = { briska: 175, pulga: 640, javi: 150, raquel: 290, naia: 330, marcos: 190, elsa: 360, miranda: 390, aroa: 470, paloma: 420, arriba: 240, mayor: 130, pelusin: 720, volador: 720, viejo: 110, guarda: 210 };
   const son = { voz: q => { const f = VOZ[q] || 300; nota(f, .07); nota(f * 1.12, .07, 'triangle', .06, .08); }, bien: () => [523, 659, 784, 1047].forEach((f, i) => nota(f, .16, 'triangle', .08, i * .09)), mal: () => { nota(196, .16, 'square', .04); nota(155, .22, 'square', .04, .14); }, toque: () => nota(520, .05, 'sine', .05), calcetin: () => [660, 880].forEach((f, i) => nota(f, .12, 'sine', .08, i * .08)), plinc: () => [0, .28, .56].forEach(t => nota(1480, .2, 'sine', .1, t)) };
   const pintaMudo = () => { $('cz-mudo').classList.toggle('callado', mudo); $('cz-mudo').setAttribute('aria-pressed', !mudo); };
   $('cz-mudo').onclick = () => { mudo = !mudo; try { localStorage.setItem('gl-mudo', mudo ? '1' : '0'); } catch { } audio(); pintaMudo(); son.toque(); }; pintaMudo(); addEventListener('pointerdown', audio, true);
@@ -92,8 +92,9 @@
     if (!r || ocupado) return; ocupado = true; const antes = e; e = M.aplica(e, { ...r, ve: null }); const cambia = JSON.stringify(antes) !== JSON.stringify(e);
     if (r.da || r.pon?.length && !r.juego) son.toque();
     const guardado = cambia ? guarda() : null; const luego = r.di?.includes('*'); if (cambia && !r.fin && !luego) pinta(); else if (!luego) bolsa();
-    await habla(r.di || (r.rot && turno(r, r.rot))); ocupado = false;
-    if (r.ve) { await entra(r.ve); await habla(r.luego); accion(); return; } if (r.fin) pinta(); accion();
+    await habla(r.di || (r.rot && turno(r, r.rot)));
+    if (r.ve) { await entra(r.ve); await habla(r.luego); ocupado = false; accion(); return; }   // ocupado hasta el final: un toque durante el fundido abriría otro diálogo encima
+    ocupado = false; if (r.fin) pinta(); accion();
     if (r.papel) await papel(cap.papeles[r.papel]);
     if (r.juego) { const g = await JUEGOS[cap.juegos[r.juego].tipo](cap.juegos[r.juego]); if (g) { son.bien(); arma = null; sel = null; await ejecuta(cap.juegos[r.juego].gana); } }
     if (r.elige) await conversa(r);

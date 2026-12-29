@@ -2,6 +2,7 @@
 
 Aventura gráfica por capítulos (`/Juegos/Calcetin`). Un capítulo = `Seed/calcetin/capN.json` + sus dibujos en `Pages/Shared/_CalcetinCapN.cshtml` (se cargan solo con ese capítulo; lo común y el 1, en `_CalcetinDibujos.cshtml`).
 
+- **Tono**: Bripulgosa le quita hierro al caso, pero sin confesar nada: ni pistas físicas que descarten a la familia ni «digo» que la delaten. Y nada inventado sobre cómo es la casa de verdad o cada uno; si acaso, lo que se ve en su dibujo.
 - **Fechas**: `Seed/calcetin/capitulos.json`. Sin `desde`, sale cerrado. Javi entra antes de la fecha, para probarlo.
 - **Motor**: `wwwroot/js/calcetin-motor.js` (arriba explica condiciones y reglas). Pantalla: `wwwroot/js/calcetin.js`.
 - **Comprobar**: `node tools/calcetin/comprueba.js [cap1]`. Juega todos los caminos y avisa de atascos, reglas muertas, paneles con más de una solución, dibujos que faltan y textos largos.
