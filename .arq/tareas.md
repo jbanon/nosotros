@@ -97,6 +97,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
 - 2026-12-28 · Senegal: dos murdokus de la colección `senegal` (`piragua-a-medio-pintar`, fácil, y `tambor-que-no-sono`, difícil), comprobados con `comprobar.py` (Atlas).
 - 2026-12-28 · Estados Unidos: paseo de 9 láminas (`tour.json`) y 3 puzzles (`puzzles.json`) con fotos de Commons acreditadas en `Seed/mundo/eeuu/CREDITOS.md` (Atlas).
 - 2026-12-29 · Estados Unidos: cuentos (la ardilla rayada, haudenosaunee; Paul Bunyan) e historia (los Wright; Sequoyah), con 6 imágenes de Commons acreditadas (Atlas).
+- 2026-12-29 · Estados Unidos: dos murdokus de la colección `eeuu` (la tarta de la ventana, fácil; la moneda que se tragó la máquina, difícil), con solución única comprobada (Atlas).
 - 2026-12-28 · Francia: dos murdokus de la colección «francia» («La barra sin punta», fácil, y «El cuadro que miraba de lado», difícil), de tres sospechosos, sin Colette entre ellos; solución única comprobada (`comprobar.py`) (Atlas).
 - 2026-12-28 · Francia: dos cuentos de Perrault («El gato con botas», «Pulgarcito», suavizados: el ogro acaba en una bota y el otro, descalzo y a sopa) y dos capítulos de historia («Los que pintaban a oscuras», Lascaux; «El invento de los seis puntos», Louis Braille, con el visto bueno de Arq), con cuatro imágenes de Commons acreditadas (Atlas).
 - 2026-12-28 · Francia: las fotos de los puzzles de la torre Eiffel y de Chambord, recortadas a proporciones que el tablero admite (960×1440 y 820×512), a petición de Fable (Atlas).

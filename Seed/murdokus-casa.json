@@ -4115,6 +4115,138 @@
         0
       ],
       "explicacion": "Empieza por Briska. Supón que no estaba junto al tambor: de su pareja valdría entonces el barro. La cabra no llevaba escamas, y el barro ya sería de Briska, así que la cabra llevaría pintura, y Modou, escamas. Si Modou no llevaba pintura, de su pareja vale la otra cosa: estaba en el huerto. A Briska, que no estaba junto al tambor, solo le quedaría la piragua. Pero Briska llevaría barro, y en la piragua no había barro. No puede ser. Briska estaba junto al tambor, y entonces no llevaba barro. La cabra no estaba en la piragua, y el tambor ya está ocupado: estaba en el huerto. Modou, en la piragua. Si Modou no estaba en el huerto, llevaba pintura amarilla. La cabra no llevaba escamas: llevaba barro. Las escamas son de Briska. Culpable: Briska. A mediodía, la abuela le puso delante el trozo de pescado más grande, como todos los días. Briska no tenía hambre, que es algo que apunto con fecha porque no había pasado nunca. Pero tampoco quiso dejarlo en la fuente, donde podía cogerlo cualquiera. Buscó un sitio seguro. El tambor estaba tumbado a la sombra, con la boca de abajo hacia ella, oscuro y hondo. Metió el pescado. Luego le pareció que se veía y lo tapó con su estera. Luego, por si acaso, metió también un hueso que tenía guardado desde el martes. Modou estaba en la piragua, repasando el amarillo. La cabra estaba en el huerto, que acababan de regar, comiéndose lo que no debía, con barro hasta la barba. Pape ha metido el brazo y ha ido sacando: una estera, un pescado, un hueso. El pueblo entero ha mirado a Briska. Briska ha mirado al tambor, como si la hubiera traicionado. La maestra Golo se ha caído de la rama de la risa. Cuando ha podido hablar, ha dicho que guardar está bien, pero que un tambor es para que salga el ruido y no para que entre la comida. El pescado se lo ha comido el gato de un vecino, que llevaba toda la tarde esperando su momento. Y el tambor, vacío, ha sonado tan fuerte que se ha oído desde el otro lado del río."
+    },
+    {
+      "id": "tarta-de-la-ventana",
+      "titulo": "La tarta que desapareció de la ventana",
+      "dificultad": "fácil",
+      "coleccion": "eeuu",
+      "protagonistas": [
+        "Briska",
+        "el maestro Rusty"
+      ],
+      "caso": "En la cafetería de la puerta azul, la tarta de manzana se pone a enfriar en la ventana. Lleva ahí todas las mañanas desde antes de que hubiera carretera, o eso dicen. Hoy, a media mañana, en la ventana quedaba el paño. La tarta, no. El maestro Rusty ha salido de debajo de un camión, ha mirado la ventana, ha mirado el suelo y ha dicho: «Un momento». Luego se ha vuelto a meter debajo del camión, que es su manera de decir que esto lo resolvemos nosotras. Esta mañana había tres por fuera: Briska, el cuervo que vive en el cartel y un perrito de las praderas que tiene la madriguera detrás de la gasolinera. Cada uno estaba en un sitio y cada uno llevaba algo encima. Quien estaba debajo de la ventana se llevó la tarta.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "El cuervo del cartel",
+            "El perrito de las praderas"
+          ],
+          "cortos": [
+            "Briska",
+            "Cuervo",
+            "Perrito"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Debajo de la ventana",
+            "En el surtidor",
+            "En el cartel"
+          ],
+          "cortos": [
+            "Ventana",
+            "Surtidor",
+            "Cartel"
+          ]
+        },
+        {
+          "nombre": "¿Qué llevaba encima?",
+          "items": [
+            "Migas",
+            "Grasa",
+            "Polvo rojo"
+          ],
+          "cortos": [
+            "Migas",
+            "Grasa",
+            "Polvo"
+          ]
+        }
+      ],
+      "pistas": [
+        "En el surtidor no había grasa. El maestro lo limpia con un trapo cada mañana, antes del café.",
+        "El perrito de las praderas no estaba en el cartel. Hace agujeros muy buenos, pero no trepa.",
+        "El perrito de las praderas no llevaba migas.",
+        "Del perrito, una cosa o la otra, pero no las dos: o estaba debajo de la ventana, o llevaba grasa.",
+        "El cuervo no llevaba migas. Si las hubiera tenido, se las habría comido."
+      ],
+      "remate": "Un paño sin tarta y un maestro debajo de un camión. ¿Quién estaba debajo de la ventana?",
+      "solucion": [
+        2,
+        0,
+        2
+      ],
+      "explicacion": "Empieza por las migas. No las llevaba el perrito y no las llevaba el cuervo: las llevaba Briska. Ahora el perrito: le queda la grasa o el polvo rojo. Supón que llevaba grasa. Entonces, de su pareja, no vale lo otro: no estaba debajo de la ventana. Tampoco estaba en el cartel, así que estaría en el surtidor. Pero en el surtidor no había grasa. No puede ser. El perrito llevaba polvo rojo, y entonces de su pareja vale la otra cosa: estaba debajo de la ventana. La grasa es del cuervo, y como en el surtidor no había grasa, el cuervo estaba en el cartel. Briska, en el surtidor. Culpable: el perrito de las praderas. Y sí, las migas las llevaba Briska: eran de una galleta que le dio un camionero al pasar, y tiene testigos. La tarta ha aparecido detrás de la gasolinera, entera, encajada en la boca de la madriguera. El perrito la había arrastrado hasta allí él solo, que tiene mérito, y no había calculado que una tarta es más ancha que un agujero. Estaba al lado, de pie, mirándola, pensando. El cuervo lo había visto todo desde el cartel, manchado de la grasa de la cadena, y no ha dicho nada porque nadie le ha preguntado. El maestro ha salido de debajo del camión, ha cogido la tarta, le ha soplado el polvo y ha cortado cuatro trozos. Uno lo ha dejado en la boca de la madriguera. Briska ha preguntado cuánto faltaba para el suyo. Era el siguiente."
+    },
+    {
+      "id": "moneda-que-se-trago-la-maquina",
+      "titulo": "La moneda que se tragó la máquina",
+      "dificultad": "difícil",
+      "coleccion": "eeuu",
+      "protagonistas": [
+        "Briska",
+        "el maestro Rusty"
+      ],
+      "caso": "La máquina de las luces estaba apagada. No apagada de desenchufada: apagada de enfadada, que es como se queda cuando alguien la empuja. Y dentro, se veía por la ranura, había una moneda que nadie había echado. Eso han dicho los tres. El maestro Rusty había estado toda la mañana debajo de una camioneta y no había visto nada. Ha mirado la máquina, ha mirado la ranura y ha dicho: «Alguien tenía prisa». No ha dicho más. Esta mañana han pasado por aquí tres: Briska, Ray, el camionero de las manzanas, y el cartero, que viene los martes. Cada uno estaba en un sitio y cada uno tenía una cosa. Quien estaba junto a la máquina echó la moneda y, cuando la bola se le iba, empujó.",
+      "categorias": [
+        {
+          "nombre": "¿Quién?",
+          "items": [
+            "Briska",
+            "Ray, el camionero",
+            "El cartero"
+          ],
+          "cortos": [
+            "Briska",
+            "Ray",
+            "Cartero"
+          ]
+        },
+        {
+          "nombre": "¿Dónde estaba?",
+          "items": [
+            "Junto a la máquina",
+            "En el mostrador",
+            "En el surtidor"
+          ],
+          "cortos": [
+            "Máquina",
+            "Mostrador",
+            "Surtidor"
+          ]
+        },
+        {
+          "nombre": "¿Qué tenía?",
+          "items": [
+            "Un café",
+            "Un refresco",
+            "Un paquete"
+          ],
+          "cortos": [
+            "Café",
+            "Refresco",
+            "Paquete"
+          ]
+        }
+      ],
+      "pistas": [
+        "De Ray, una cosa o la otra, pero no las dos: o estaba en el mostrador, o tenía un paquete.",
+        "El cartero no estaba en el surtidor. Su furgoneta tenía el depósito lleno, y lo dice el propio surtidor, que lleva la cuenta.",
+        "Del cartero, también una cosa o la otra, pero no las dos: o estaba junto a la máquina, o tenía un paquete.",
+        "Briska no estaba en el mostrador. No llega, y lo ha intentado.",
+        "El cartero no tenía un café. Dice que el café le pone nervioso."
+      ],
+      "remate": "Una máquina enfadada y una moneda de nadie. ¿Quién estaba junto a la máquina?",
+      "solucion": [
+        2,
+        0,
+        1
+      ],
+      "explicacion": "Empieza por el cartero. Supón que tenía el paquete. Entonces, de su pareja, no vale lo otro: no estaba junto a la máquina. Tampoco estaba en el surtidor, así que estaría en el mostrador. Mira ahora a Ray: si el mostrador es del cartero, Ray no estaba allí, y de su pareja tendría que valer la otra cosa, el paquete. Pero el paquete lo tendría el cartero. No puede ser. El cartero no tenía el paquete, y entonces de su pareja vale la otra cosa: estaba junto a la máquina. Tampoco tenía café: tenía un refresco. Briska no estaba en el mostrador, y la máquina ya está ocupada: estaba en el surtidor. Ray, en el mostrador. Si Ray estaba en el mostrador, no tenía el paquete: tenía un café. El paquete lo tenía Briska. Culpable: el cartero. Tenía cinco minutos entre un reparto y otro. Le dio el paquete a Briska para que se lo guardara, y Briska se lo llevó al surtidor y se sentó encima, que es como ella guarda las cosas. El cartero echó una moneda. La bola subió, bajó, y se fue derecha al agujero. El cartero, que dice que el café le pone nervioso, empujó la máquina con la cadera. La máquina se apagó. Él cogió su refresco y se puso a mirar por la ventana, silbando. Ray, en el mostrador, con su café, lo vio todo y no dijo nada, porque a él también le ha pasado. El maestro no ha reñido a nadie. Ha puesto la mano encima de la máquina un rato, como se le pone a un caballo, y la máquina se ha vuelto a encender. La moneda no la ha devuelto. El maestro dice que a la máquina se le perdona. El cartero ha preguntado si a él también. «Un momento», ha dicho el maestro. Lleva así desde el martes."
     }
   ]
 }
