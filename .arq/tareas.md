@@ -84,6 +84,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- 2026-12-29 · Rally: su partida ya no se puede apuntar a mano por Récords (faltaba en la lista de juegos que apunta el servidor; daba dado y, con España abierta, casilla del torneo).
 - 2026-12-29 · Pies de foto de «Briska por el mundo» (374) contra su ficha de Commons: licencias correctas; corregidos nueve (la foto de «Atenas 1896» es la de los Juegos de 1906; la vaca de las Tierras Altas está hecha en Austria; lugar, mes o año que la ficha no decía en los demás).
 - 2026-12-29 · Café de Etiopía: la tercera taza ya no se nombra dentro del juego («tercera»); los tres nombres quedan una vez en las reglas, sin traducir.
 - 2026-12-29 · Calcetín perdido, capítulo 2 «Debajo del sofá» (se abre el 9-1-2027): cuatro escenas a tamaño de pulga, mando gigante, museo y un panel nuevo de escuchar y repetir; dibujos por capítulo en `_CalcetinCapN.cshtml` (Opus).
