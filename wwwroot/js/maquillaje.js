@@ -437,7 +437,7 @@
     };
     const gana = () => {
       SON.fiesta(); vibra([80, 50, 160]); confeti();
-      panel(el('h2', `¡+${premio} puntos!`), neceser(), el('p', `Briska lo guarda en el neceser. Llevas ${D.puntos} Puntos Compactos.` + (D.quedan ? ' Te queda otra tirada hoy.' : ' Era la última tirada de hoy.')), finales());
+      panel(el('h2', `¡+${premio} puntos!`), neceser(), el('p', `Briska lo guarda en el neceser. Llevas ${D.puntos} Puntos Compactos.` + (D.quedan > 1 ? ` Te quedan ${D.quedan} tiradas hoy.` : D.quedan ? ' Te queda otra tirada hoy.' : ' Era la última tirada de hoy.')), finales());
     };
     panel(titulo, cv, nota, botones(girar));
   }
