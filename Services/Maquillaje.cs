@@ -5,7 +5,7 @@ namespace Love.Services;
 /// <summary>
 /// «Atrapa el maquillaje» (idea y dibujos de Elsa y Miranda): el neceser de cada uno en Config["maquillaje:{u}"] (puntos, partidas
 /// ganadas, historial de premios y las tiradas de hoy). La partida se juega en el móvil; la ruleta la sortea el servidor: siempre
-/// con premio, como mucho <see cref="TiradasAlDia"/> al día, y solo si la partida empezó hace al menos <see cref="SegundosMinimos"/>.
+/// con premio, como mucho <see cref="TiradasDe"/> al día (2; Elsa y Miranda, que lo idearon, 4), y solo si la partida empezó hace al menos <see cref="SegundosMinimos"/>.
 /// En el neceser se enseña su equivalencia en euros (Javier, 2026-12-30: <see cref="PuntosPorEuro"/> puntos = 1 €; solo se enseña, no va a Gastos).
 /// </summary>
 public class MaquillajeService(ConfigService cfg)
@@ -13,6 +13,10 @@ public class MaquillajeService(ConfigService cfg)
     // «Id» y no «Juego»: las constantes «Juego…» de Services son de las paradas del viaje y este juego no es de ninguna (Sorpresas)
     public const string Id = "maquillaje";
     public const int Meta = 15, TiradasAlDia = 2, SegundosMinimos = 30, PuntosPorEuro = 5;
+    /// <summary>Tiradas de ruleta al día: Elsa y Miranda, 4 (Javier, 2026-12-30); los demás, <see cref="TiradasAlDia"/>.</summary>
+    public static int TiradasDe(System.Security.Claims.ClaimsPrincipal u) =>
+        u.IsInRole(nameof(Love.Models.Rol.Elsa)) || u.IsInRole(nameof(Love.Models.Rol.Miranda)) ? 4 : TiradasAlDia;
+
     public static readonly int[] Premios = [5, 10, 15, 20, 25];
 
     public record Premio(string F, int P);
@@ -63,7 +67,7 @@ public class MaquillajeService(ConfigService cfg)
     });
 
     /// <summary>La partida ha llegado a la meta. Null si no hay partida empezada hace lo bastante.</summary>
-    public Task<Victoria?> Ganar(int u, string partida) => DeUnoEnUno<Victoria?>(async () =>
+    public Task<Victoria?> Ganar(int u, string partida, int tope) => DeUnoEnUno<Victoria?>(async () =>
     {
         var f = await Leer(u);
         if (f.PartidaGanada == partida && f.Ultima != null) return f.Ultima;
@@ -71,14 +75,14 @@ public class MaquillajeService(ConfigService cfg)
         f.Inicio = null; f.Ganadas++;
         int? premio = null;
         var cuando = Reloj.Ahora.ToString("yyyy-MM-dd HH:mm");
-        if (f.Tiradas < TiradasAlDia)
+        if (f.Tiradas < tope)
         {
             premio = Premios[Random.Shared.Next(Premios.Length)];
             f.Tiradas++; f.Puntos += premio.Value;
             f.Historial.Insert(0, new Premio(cuando, premio.Value));
             if (f.Historial.Count > 50) f.Historial.RemoveRange(50, f.Historial.Count - 50);
         }
-        f.PartidaGanada = partida; f.Ultima = new(premio, cuando, TiradasAlDia - f.Tiradas, f.Puntos, f.Ganadas);
+        f.PartidaGanada = partida; f.Ultima = new(premio, cuando, Math.Max(0, tope - f.Tiradas), f.Puntos, f.Ganadas);
         await Guardar(u, f);
         return f.Ultima;
     });

@@ -7,6 +7,7 @@ criterio. Muy trabajado y divertido». Ellas harán dibujos que llegarán más t
 ## Decisiones de Arq (sobre su planteamiento)
 - **Juego de la app**, no un fichero suelto: `/Juegos/Maquillaje`, tarjeta en Juegos, abierto ya, **fuera del viaje de
   Briska** (no va en `MundoBriska`). Récords y Salón como los demás (`Marcas.Apuntar`).
+- **Tiradas** (Javier, 2026-12-30): Elsa y Miranda, 4 al día; los demás, 2.
 - **Euros** (Javier, 2026-12-30): el neceser enseña lo que equivalen, 5 puntos = 1 €. Solo se enseña; nada en Gastos.
 - (Antes: sin euros.) Los «Puntos Compactos» son puntos de la app. Si algún día
   Javier quiere canjearlos, decide él.

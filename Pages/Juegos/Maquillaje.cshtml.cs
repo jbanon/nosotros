@@ -22,7 +22,7 @@ public class MaquillajeModel(MaquillajeService maquillaje, IWebHostEnvironment e
             : new Dictionary<string, string>();
         Datos = JsonSerializer.Serialize(new
         {
-            sprites, meta = MaquillajeService.Meta, quedan = MaquillajeService.TiradasAlDia - Ficha.Tiradas, tiradas = MaquillajeService.TiradasAlDia,
+            sprites, meta = MaquillajeService.Meta, quedan = Math.Max(0, MaquillajeService.TiradasDe(User) - Ficha.Tiradas), tiradas = MaquillajeService.TiradasDe(User),
             segundos = MaquillajeService.SegundosMinimos, premios = MaquillajeService.Premios, porEuro = MaquillajeService.PuntosPorEuro,
             puntos = Ficha.Puntos, ganadas = Ficha.Ganadas, historial = Ficha.Historial,
         }, new JsonSerializerOptions(JsonSerializerDefaults.Web));
@@ -40,7 +40,7 @@ public class MaquillajeModel(MaquillajeService maquillaje, IWebHostEnvironment e
     public async Task<IActionResult> OnPostMetaAsync(string? p)
     {
         if (!Vale(p)) return BadRequest();
-        var r = await maquillaje.Ganar(Yo, p!);
+        var r = await maquillaje.Ganar(Yo, p!, MaquillajeService.TiradasDe(User));
         return r == null ? BadRequest() : new JsonResult(r);
     }
 
