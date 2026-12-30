@@ -12,7 +12,7 @@ public class MaquillajeService(ConfigService cfg)
 {
     // «Id» y no «Juego»: las constantes «Juego…» de Services son de las paradas del viaje y este juego no es de ninguna (Sorpresas)
     public const string Id = "maquillaje";
-    public const int Meta = 15, TiradasAlDia = 2, SegundosMinimos = 30, PuntosPorEuro = 5;   // el 5 está repetido en maquillaje.js
+    public const int Meta = 15, TiradasAlDia = 2, SegundosMinimos = 30, PuntosPorEuro = 5;
     public static readonly int[] Premios = [5, 10, 15, 20, 25];
 
     public record Premio(string F, int P);

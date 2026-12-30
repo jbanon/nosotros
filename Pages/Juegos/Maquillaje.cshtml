@@ -51,7 +51,7 @@
     <section data-s="neceser" hidden>
         <ul class="mq-cifras">
             <li><b id="mq-puntos">@Model.Ficha.Puntos</b><span>Puntos Compactos</span></li>
-            <li><b id="mq-euros">@((Model.Ficha.Puntos / (decimal)Love.Services.MaquillajeService.PuntosPorEuro).ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("es-ES"))) €</b><span>en euros (@Love.Services.MaquillajeService.PuntosPorEuro puntos = 1 €)</span></li>
+            <li><b id="mq-euros">@((Model.Ficha.Puntos / (decimal)Love.Services.MaquillajeService.PuntosPorEuro).ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("es-ES"))) €</b><span>en euros (@Love.Services.MaquillajeService.PuntosPorEuro&nbsp;puntos&nbsp;=&nbsp;1&nbsp;€)</span></li>
             <li><b id="mq-ganadas">@Model.Ficha.Ganadas</b><span id="mq-ganadas-txt">partidas ganadas</span></li>
         </ul>
         <p class="mq-nota" id="mq-combo"></p>

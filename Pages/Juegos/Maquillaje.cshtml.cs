@@ -23,7 +23,7 @@ public class MaquillajeModel(MaquillajeService maquillaje, IWebHostEnvironment e
         Datos = JsonSerializer.Serialize(new
         {
             sprites, meta = MaquillajeService.Meta, quedan = MaquillajeService.TiradasAlDia - Ficha.Tiradas, tiradas = MaquillajeService.TiradasAlDia,
-            segundos = MaquillajeService.SegundosMinimos, premios = MaquillajeService.Premios,
+            segundos = MaquillajeService.SegundosMinimos, premios = MaquillajeService.Premios, porEuro = MaquillajeService.PuntosPorEuro,
             puntos = Ficha.Puntos, ganadas = Ficha.Ganadas, historial = Ficha.Historial,
         }, new JsonSerializerOptions(JsonSerializerDefaults.Web));
     }

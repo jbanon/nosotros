@@ -30,7 +30,7 @@
 .mq-cifras li { display: flex; flex-direction: column; align-items: center; padding: 14px 4px; border-radius: 16px; background: var(--mq-suave); border: 1px solid var(--mq-linea); }
 .mq-cifras li:nth-child(3) { grid-column: 1 / -1; }
 .mq-cifras b { font-size: 2rem; font-variant-numeric: tabular-nums; }
-.mq-cifras span { font-size: .76rem; opacity: .8; }
+.mq-cifras span { font-size: .76rem; opacity: .8; text-align: center; }
 .mq-historial { list-style: none; padding: 0; margin: 0; }
 .mq-historial li { display: flex; justify-content: space-between; padding: 8px 4px; border-bottom: 1px solid var(--mq-linea); font-size: .9rem; }
 .mq-otro { display: block; margin: 12px auto; background: none; border: none; padding: 6px; color: var(--mq-rosa); font: 800 .88rem 'Nunito', system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
