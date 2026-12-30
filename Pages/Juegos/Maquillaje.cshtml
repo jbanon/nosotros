@@ -1,0 +1,83 @@
+@page
+@model Love.Pages.Juegos.MaquillajeModel
+@{
+    ViewData["Title"] = "Atrapa el maquillaje";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/maquillaje.css" asp-append-version="true" />
+}
+<div class="mq" id="mq" data-u="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
+    <header class="mq-cab">
+        <a class="mq-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div>
+            <h1>Atrapa el maquillaje</h1>
+            <p class="mq-firma">Idea y dibujos: Elsa y Miranda</p>
+        </div>
+    </header>
+
+    <div class="mq-pestanas" role="tablist">
+        <button type="button" role="tab" data-p="jugar" aria-selected="true">Jugar</button>
+        <button type="button" role="tab" data-p="objetos" aria-selected="false">Objetos</button>
+        <button type="button" role="tab" data-p="neceser" aria-selected="false">Mi neceser</button>
+    </div>
+
+    <section data-s="jugar">
+        <canvas class="mq-retrato" id="mq-retrato" width="480" height="420" role="img" aria-label="Briska maquilladora, con su delantal rosa y dorado"></canvas>
+        <p class="mq-entrada">Briska ha abierto un salón de belleza. Atrapa el maquillaje y esquiva lo demás: con cada acierto se va poniendo guapa. Con @Love.Services.MaquillajeService.Meta puntos, ruleta.</p>
+        <div class="mq-modos" role="group" aria-label="Dificultad">
+            <button type="button" data-modo="normal">Normal<small>todo cae a su ritmo</small></button>
+            <button type="button" data-modo="dificil">Difícil<small>acelera y se balancea</small></button>
+        </div>
+        <button type="button" class="mq-boton" id="mq-jugar">¡A maquillar!</button>
+        <p class="mq-nota" id="mq-tiradas"></p>
+        <h2>Lo que cae de vez en cuando</h2>
+        <ul class="mq-ayudas">
+            <li><canvas width="80" height="80" data-dibujo="dorado"></canvas><span><b>Dorado</b> vale 3 puntos.</span></li>
+            <li><canvas width="80" height="80" data-dibujo="espejo"></canvas><span><b>Espejo</b>: unos segundos de imán para lo bueno.</span></li>
+            <li><canvas width="80" height="80" data-dibujo="secador"></canvas><span><b>Secador</b>: sopla lo malo hacia fuera.</span></li>
+            <li><canvas width="80" height="80" data-dibujo="lazo"></canvas><span><b>Lazo</b>: te perdona un fallo.</span></li>
+        </ul>
+        <p class="mq-nota">Se mueve con el dedo, el ratón, las flechas o A y D. Cinco aciertos seguidos: ¡combo!</p>
+    </section>
+
+    <section data-s="objetos" hidden>
+        <p class="mq-nota">Elige qué cae. Siempre tiene que quedar al menos una cosa buena y una mala.</p>
+        <h2>Buenas</h2>
+        <div class="mq-objetos" data-lista="bueno"></div>
+        <h2>Malas</h2>
+        <div class="mq-objetos" data-lista="malo"></div>
+    </section>
+
+    <section data-s="neceser" hidden>
+        <ul class="mq-cifras">
+            <li><b id="mq-puntos">@Model.Ficha.Puntos</b><span>Puntos Compactos</span></li>
+            <li><b id="mq-ganadas">@Model.Ficha.Ganadas</b><span>partidas ganadas</span></li>
+        </ul>
+        <h2>Premios de la ruleta</h2>
+        <ul class="mq-historial" id="mq-historial"></ul>
+        <button type="button" class="mq-otro" id="mq-borrar">Vaciar el historial (los puntos se quedan)</button>
+    </section>
+</div>
+
+<div class="mq-pantalla" id="mq-pantalla" hidden>
+    <div class="mq-hud">
+        <button type="button" class="mq-mini" id="mq-salir" aria-label="Salir">✕</button>
+        <div class="mq-marcador"><b id="mq-n">0</b><span>de @Love.Services.MaquillajeService.Meta</span></div>
+        <button type="button" class="mq-mini" id="mq-pausa" aria-label="Pausa">❚❚</button>
+        <button type="button" class="mq-mini" id="mq-mudo" aria-label="Sonido">♪</button>
+    </div>
+    <div class="mq-leyenda">
+        <div class="buenas"><b>BUENAS</b><span id="mq-ley-bueno"></span></div>
+        <div class="malas"><b>MALAS</b><span id="mq-ley-malo"></span></div>
+    </div>
+    <div class="mq-marco" id="mq-marco">
+        <canvas id="mq-lienzo" aria-label="El juego: Briska atrapa maquillaje"></canvas>
+        <div class="mq-cartel" id="mq-cartel" hidden></div>
+    </div>
+</div>
+<script id="mq-datos" type="application/json">@Html.Raw(Model.Datos.Replace("</", "<\\/"))</script>
+@Html.AntiForgeryToken()
+@section Scripts {
+    <script src="/js/maquillaje-arte.js" asp-append-version="true"></script>
+    <script src="/js/maquillaje.js" asp-append-version="true"></script>
+}

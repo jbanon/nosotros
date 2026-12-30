@@ -1,0 +1,85 @@
+using System.Text.Json;
+
+namespace Love.Services;
+
+/// <summary>
+/// «Atrapa el maquillaje» (idea y dibujos de Elsa y Miranda): el neceser de cada uno en Config["maquillaje:{u}"] (puntos, partidas
+/// ganadas, historial de premios y las tiradas de hoy). La partida se juega en el móvil; la ruleta la sortea el servidor: siempre
+/// con premio, como mucho <see cref="TiradasAlDia"/> al día, y solo si la partida empezó hace al menos <see cref="SegundosMinimos"/>.
+/// Los puntos son de la app, no dinero.
+/// </summary>
+public class MaquillajeService(ConfigService cfg)
+{
+    // «Id» y no «Juego»: las constantes «Juego…» de Services son de las paradas del viaje y este juego no es de ninguna (Sorpresas)
+    public const string Id = "maquillaje";
+    public const int Meta = 15, TiradasAlDia = 2, SegundosMinimos = 30;
+    public static readonly int[] Premios = [5, 10, 15, 20, 25];
+
+    public record Premio(string F, int P);
+    public class Ficha
+    {
+        public int Puntos { get; set; }
+        public int Ganadas { get; set; }
+        public List<Premio> Historial { get; set; } = new();
+        public string Dia { get; set; } = "";
+        public int Tiradas { get; set; }
+        /// <summary>Cuándo empezó la partida en curso (UTC); null si ya ha dado su victoria.</summary>
+        public DateTime? Inicio { get; set; }
+    }
+
+    /// <param name="Premio">Lo que ha salido en la ruleta; null si hoy ya no quedaban tiradas.</param>
+    public record Victoria(int? Premio, string Fecha, int Quedan, int Puntos, int Ganadas);
+
+    static readonly JsonSerializerOptions Opc = new(JsonSerializerDefaults.Web);
+    static readonly SemaphoreSlim turno = new(1, 1);
+
+    public async Task<Ficha> Leer(int u)
+    {
+        var v = await cfg.Get($"maquillaje:{u}");
+        Ficha f;
+        try { f = v == "" ? new() : JsonSerializer.Deserialize<Ficha>(v, Opc) ?? new(); } catch (JsonException) { f = new(); }
+        var hoy = Reloj.Hoy.ToString("yyyy-MM-dd");
+        if (f.Dia != hoy) { f.Dia = hoy; f.Tiradas = 0; f.Inicio = null; }
+        return f;
+    }
+
+    Task Guardar(int u, Ficha f) => cfg.Set($"maquillaje:{u}", JsonSerializer.Serialize(f, Opc));
+
+    async Task<T> DeUnoEnUno<T>(Func<Task<T>> accion)
+    {
+        await turno.WaitAsync();
+        try { return await accion(); }
+        finally { turno.Release(); }
+    }
+
+    public Task<bool> Empezar(int u) => DeUnoEnUno(async () =>
+    {
+        var f = await Leer(u); f.Inicio = DateTime.UtcNow;
+        await Guardar(u, f); return true;
+    });
+
+    /// <summary>La partida ha llegado a la meta. Null si no hay partida empezada hace lo bastante.</summary>
+    public Task<Victoria?> Ganar(int u) => DeUnoEnUno<Victoria?>(async () =>
+    {
+        var f = await Leer(u);
+        if (f.Inicio is not { } ini || (DateTime.UtcNow - ini).TotalSeconds < SegundosMinimos) return null;
+        f.Inicio = null; f.Ganadas++;
+        int? premio = null;
+        var cuando = Reloj.Ahora.ToString("yyyy-MM-dd HH:mm");
+        if (f.Tiradas < TiradasAlDia)
+        {
+            premio = Premios[Random.Shared.Next(Premios.Length)];
+            f.Tiradas++; f.Puntos += premio.Value;
+            f.Historial.Insert(0, new Premio(cuando, premio.Value));
+            if (f.Historial.Count > 50) f.Historial.RemoveRange(50, f.Historial.Count - 50);
+        }
+        await Guardar(u, f);
+        return new(premio, cuando, TiradasAlDia - f.Tiradas, f.Puntos, f.Ganadas);
+    });
+
+    public Task<bool> BorrarHistorial(int u) => DeUnoEnUno(async () =>
+    {
+        var f = await Leer(u); f.Historial.Clear();
+        await Guardar(u, f); return true;
+    });
+}
