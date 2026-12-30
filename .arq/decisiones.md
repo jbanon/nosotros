@@ -373,6 +373,7 @@ Criterios fijados con Javier. Si una tarea nueva choca con alguno, avisar antes 
 - Las obras sueltas ya cargadas (Sorolla, Arnolfini…) pasan a los miércoles.
 
 ## Juegos (`/Juegos`)
+- **Inventados en casa** (Javier, 2026-12-30): los juegos que idean las chicas (Elsa y Miranda, Aroa…) van en su propio apartado de `/Juegos`, «Inventados en casa», con la autora en la tarjeta y en CREDITOS.
 - Sección propia, enlazada desde la portada (🎲 Juegos). Todo se juega en el navegador; récords y partidas en
   `localStorage` (`cifras-stats`, `cruci-stats`, `cruci-<semilla>`), sin corazones ni base de datos.
 - Cifras: 6 números de {1-10 ×2, 25, 50, 75, 100}, objetivo 101-999, + − × ÷ con resultados enteros positivos,
