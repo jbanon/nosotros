@@ -23,8 +23,12 @@ public class MaquillajeService(ConfigService cfg)
         public List<Premio> Historial { get; set; } = new();
         public string Dia { get; set; } = "";
         public int Tiradas { get; set; }
-        /// <summary>Cuándo empezó la partida en curso (UTC); null si ya ha dado su victoria.</summary>
+        /// <summary>Cuándo empezó la partida en curso (UTC) y cuál es; null si ya ha dado su victoria.</summary>
         public DateTime? Inicio { get; set; }
+        public string? Partida { get; set; }
+        /// <summary>La última victoria y de qué partida: si la respuesta se pierde por el camino, al repetir se devuelve la misma.</summary>
+        public string? PartidaGanada { get; set; }
+        public Victoria? Ultima { get; set; }
     }
 
     /// <param name="Premio">Lo que ha salido en la ruleta; null si hoy ya no quedaban tiradas.</param>
@@ -39,7 +43,7 @@ public class MaquillajeService(ConfigService cfg)
         Ficha f;
         try { f = v == "" ? new() : JsonSerializer.Deserialize<Ficha>(v, Opc) ?? new(); } catch (JsonException) { f = new(); }
         var hoy = Reloj.Hoy.ToString("yyyy-MM-dd");
-        if (f.Dia != hoy) { f.Dia = hoy; f.Tiradas = 0; f.Inicio = null; }
+        if (f.Dia != hoy) { f.Dia = hoy; f.Tiradas = 0; }   // la partida en curso no se toca: puede cruzar la medianoche
         return f;
     }
 
@@ -52,17 +56,18 @@ public class MaquillajeService(ConfigService cfg)
         finally { turno.Release(); }
     }
 
-    public Task<bool> Empezar(int u) => DeUnoEnUno(async () =>
+    public Task<bool> Empezar(int u, string partida) => DeUnoEnUno(async () =>
     {
-        var f = await Leer(u); f.Inicio = DateTime.UtcNow;
+        var f = await Leer(u); f.Inicio = DateTime.UtcNow; f.Partida = partida;
         await Guardar(u, f); return true;
     });
 
     /// <summary>La partida ha llegado a la meta. Null si no hay partida empezada hace lo bastante.</summary>
-    public Task<Victoria?> Ganar(int u) => DeUnoEnUno<Victoria?>(async () =>
+    public Task<Victoria?> Ganar(int u, string partida) => DeUnoEnUno<Victoria?>(async () =>
     {
         var f = await Leer(u);
-        if (f.Inicio is not { } ini || (DateTime.UtcNow - ini).TotalSeconds < SegundosMinimos) return null;
+        if (f.PartidaGanada == partida && f.Ultima != null) return f.Ultima;
+        if (f.Partida != partida || f.Inicio is not { } ini || (DateTime.UtcNow - ini).TotalSeconds < SegundosMinimos) return null;
         f.Inicio = null; f.Ganadas++;
         int? premio = null;
         var cuando = Reloj.Ahora.ToString("yyyy-MM-dd HH:mm");
@@ -73,8 +78,9 @@ public class MaquillajeService(ConfigService cfg)
             f.Historial.Insert(0, new Premio(cuando, premio.Value));
             if (f.Historial.Count > 50) f.Historial.RemoveRange(50, f.Historial.Count - 50);
         }
+        f.PartidaGanada = partida; f.Ultima = new(premio, cuando, TiradasAlDia - f.Tiradas, f.Puntos, f.Ganadas);
         await Guardar(u, f);
-        return new(premio, cuando, TiradasAlDia - f.Tiradas, f.Puntos, f.Ganadas);
+        return f.Ultima;
     });
 
     public Task<bool> BorrarHistorial(int u) => DeUnoEnUno(async () =>

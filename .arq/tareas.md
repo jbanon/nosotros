@@ -85,7 +85,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
-- 2026-12-30 · **«Atrapa el maquillaje»** (idea y dibujos de Elsa y Miranda) en `/Juegos/Maquillaje`: Briska maquilladora, objetos activables, ayudas, tocador con bombillas, ruleta con premio sorteado en el servidor (2 al día, partida de 30 s como mínimo), neceser y Récords. Pendiente: revisión de Fable, los dibujos de las niñas (`wwwroot/img/maquillaje/CREDITOS.md` dice los nombres de fichero) y probarlo y oírlo en un móvil real.
+- 2026-12-30 · **«Atrapa el maquillaje»** (idea y dibujos de Elsa y Miranda) en `/Juegos/Maquillaje`: Briska maquilladora, objetos activables, ayudas, tocador con bombillas, ruleta con premio sorteado en el servidor (2 al día, partida de 30 s como mínimo), neceser y Récords. Revisado por Fable y corregido. Pendiente: los dibujos de las niñas (`wwwroot/img/maquillaje/CREDITOS.md` dice los nombres de fichero) y probarlo y oírlo en un móvil real.
 - 2026-12-29 · Rally: su partida ya no se puede apuntar a mano por Récords (faltaba en la lista de juegos que apunta el servidor; daba dado y, con España abierta, casilla del torneo).
 - 2026-12-29 · Pies de foto de «Briska por el mundo» (374) contra su ficha de Commons: licencias correctas; corregidos ocho (la foto de «Atenas 1896» es la de los Juegos de 1906; la vaca de las Tierras Altas está hecha en Austria; lugar, mes o año que la ficha no decía en los demás).
 - 2026-12-29 · Café de Etiopía: la tercera taza ya no se nombra dentro del juego («tercera»); los tres nombres quedan una vez en las reglas, sin traducir.

@@ -8,7 +8,7 @@
   const lee = k => { try { return localStorage.getItem(`mq-${k}-${u}`); } catch { return null; } };
   const azar = l => l[Math.floor(Math.random() * l.length)];
   const token = () => document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
-  const envia = async h => { const r = await fetch('/Juegos/Maquillaje?handler=' + h, { method: 'POST', headers: { 'RequestVerificationToken': token() } }); if (!r.ok) throw new Error(r.status); return r.json(); };
+  const envia = async h => { const r = await fetch('/Juegos/Maquillaje?handler=' + h, { method: 'POST', headers: { 'RequestVerificationToken': token() } }); if (!r.ok) throw Object.assign(new Error(r.status), { estado: r.status }); return r.json(); };
 
   const COSAS = {
     bueno: [['pintalabios', 'Pintalabios'], ['polvos', 'Polvos compactos'], ['brocha', 'Brocha'], ['mascara', 'Máscara'], ['paleta', 'Paleta'], ['perfume', 'Perfume']],
@@ -58,12 +58,13 @@
 
   const fecha = f => f.replace(/^(\d+)-(\d+)-(\d+) (.*)$/, '$3/$2/$1 · $4');
   function pintaNeceser() {
-    $('mq-puntos').textContent = D.puntos; $('mq-ganadas').textContent = D.ganadas;
+    $('mq-puntos').textContent = D.puntos; $('mq-ganadas').textContent = D.ganadas; $('mq-ganadas-txt').textContent = D.ganadas === 1 ? 'partida ganada' : 'partidas ganadas';
+    const combo = +lee('combo') || 0; $('mq-combo').textContent = combo > 1 ? `Tu mejor racha: ${combo} aciertos seguidos.` : '';
     const l = $('mq-historial'); l.textContent = '';
     for (const p of D.historial) { const li = document.createElement('li'); const a = document.createElement('span'), b = document.createElement('b'); a.textContent = fecha(p.f); b.textContent = `+${p.p}`; li.append(a, b); l.append(li); }
     if (!D.historial.length) { const li = document.createElement('li'); li.textContent = 'Todavía no hay premios. La ruleta está esperando.'; l.append(li); }
     $('mq-borrar').hidden = !D.historial.length;
-    $('mq-tiradas').textContent = D.quedan > 0 ? `Hoy te ${D.quedan === 1 ? 'queda 1 tirada' : `quedan ${D.quedan} tiradas`} de ruleta.` : 'Hoy ya has girado la ruleta dos veces. Puedes seguir jugando; mañana vuelve.';
+    $('mq-tiradas').textContent = D.quedan > 0 ? `Hoy te ${D.quedan === 1 ? 'queda 1 tirada' : `quedan ${D.quedan} tiradas`} de ruleta.` : `Hoy ya has girado la ruleta ${D.tiradas} veces. Puedes seguir jugando; mañana vuelve.`;
   }
   $('mq-borrar').onclick = async () => { if (!confirm('¿Vaciar el historial de premios? Los puntos se quedan.')) return; try { await envia('Borrar'); D.historial = []; pintaNeceser(); } catch { alert('No se ha podido. Prueba otra vez.'); } };
 
@@ -110,19 +111,21 @@
 
   function nueva() {
     J = {
-      n: 0, max: 0, mejorRacha: 0, racha: 0, x: W / 2, destino: W / 2, caen: [], chispas: [], textos: [], t: 0, hueco: .5, animo: 'normal', animoT: 0, salto: 0,
+      n: 0, max: 0, racha: 0, x: W / 2, destino: W / 2, caen: [], chispas: [], textos: [], t: 0, hueco: .5, animo: 'normal', animoT: 0, salto: 0,
       calcetin: 0, mancha: 0, iman: 0, soplo: 0, escudo: false, temblor: 0, parada: false, fin: false, meta: false, apuntado: 0, desde: Date.now(), dice: null, proximaAyuda: 6,
     };
     cartel.hidden = true; $('mq-n').textContent = '0';
-    envia('Empezar').catch(() => { });
-    J.desde = Date.now();
+    J.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    registra(J).catch(() => { });
   }
+  /** Avisa al servidor de que la partida ha empezado; la cuenta del móvil arranca cuando él contesta, no antes. */
+  async function registra(partida) { await envia('Empezar&p=' + partida.id); partida.desde = Date.now(); }
   function empieza() {
     pantalla.hidden = false; document.documentElement.classList.add('mq-jugando'); window.sueltaFoco?.();
     pintaObjetos(); ajusta(); nueva(); antes = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(bucle);
     tono(660, .1); tono(990, .14, 'sine', .1);
   }
-  /** Lo que se guarda en Récords: el máximo de la partida, al llegar a la meta y al terminar si la ha pasado. */
+  /** Lo que se guarda en Récords: el máximo de la partida, al salir de la ruleta, al terminar y al cerrar la página. */
   async function apunta() {
     if (!J || J.max < 1 || J.max <= J.apuntado) return;
     J.apuntado = J.max;
@@ -174,7 +177,8 @@
       if (o.id === 'taza') J.mancha = 2.5;
     } else {
       const vale = o.tipo === 'oro' ? 3 : 1;
-      J.n += vale; J.racha++; J.salto = .35; animo('contenta', .7); SON.bien(J.n); vibra(12);
+      J.n += vale; J.racha++;
+      if (J.racha > (+lee('combo') || 0)) guarda('combo', J.racha); J.salto = .35; animo('contenta', .7); SON.bien(J.n); vibra(12);
       polvo(o.x, y, o.tipo === 'oro' ? '#ffd23f' : azar(['#ff8fb8', '#f4cf6a', '#c9a0f0']), o.tipo === 'oro' ? 34 : 14);
       texto(o.x, y, '+' + vale, o.tipo === 'oro' ? '#ffd23f' : '#8dffb0', o.tipo === 'oro' ? 34 : 26);
       if (o.tipo === 'oro') di('¡DORADO!'); else if (Math.random() < .4) di(azar(DICE[o.id]));
@@ -323,28 +327,39 @@
     cartel.hidden = true;
     const partida = J;
     // el servidor pide que la partida lleve un rato empezada: si ha ido muy deprisa, se espera lo que falte
-    const falta = Math.max(1700, D.segundos * 1000 + 800 - (Date.now() - partida.desde));
+    const falta = Math.max(1700, D.segundos * 1000 + 2500 - (Date.now() - partida.desde));
     setTimeout(() => { if (J === partida) panel(el('h2', '¡Guapísima!'), el('p', 'Preparando la ruleta…')); }, 1700);
     esperaMeta = setTimeout(() => pide(partida), falta);
   }
-  async function pide(partida) {
+  async function pide(partida, repetida) {
     if (J !== partida) return;
     try {
-      const r = await envia('Meta');
+      const r = await envia('Meta&p=' + partida.id);
       if (J !== partida) return;
       D.puntos = r.puntos; D.ganadas = r.ganadas; D.quedan = r.quedan;
       if (r.premio == null) return sinTiradas();
       D.historial.unshift({ f: r.fecha, p: r.premio });
       ruleta(r.premio);
-    } catch {
+    } catch (e) {
       if (J !== partida) return;
-      panel(el('h2', '¡Guapísima!'), el('p', 'La ruleta no contesta. Comprueba la conexión.'), botones(boton('Probar otra vez', () => { panel(el('p', 'Probando…')); pide(partida); }), boton('Seguir jugando', seguir, 'mq-otro')));
+      // 400: el servidor no tiene apuntada esta partida (se empezó sin cobertura): se apunta ahora y se espera lo que pide
+      if (e.estado === 400 && !repetida) {
+        try {
+          await registra(partida);
+          if (J !== partida) return;
+          panel(el('h2', '¡Guapísima!'), el('p', 'La ruleta se está calentando. Un momentito…'), botones(boton('Seguir sin ruleta', seguir, 'mq-otro')));
+          esperaMeta = setTimeout(() => { if (J === partida && !cartel.hidden) pide(partida, true); }, D.segundos * 1000 + 2500);
+          return;
+        } catch { }
+      }
+      if (e.estado === 400) return panel(el('h2', '¡Guapísima!'), el('p', 'Esta partida no se ha podido apuntar para la ruleta. La próxima, sí.'), botones(boton('Seguir jugando', seguir), boton('Partida nueva', otra, 'mq-otro')));
+      panel(el('h2', '¡Guapísima!'), el('p', 'La ruleta no contesta. Comprueba la conexión.'), botones(boton('Probar otra vez', () => { panel(el('p', 'Probando…')); pide(partida, repetida); }), boton('Seguir jugando', seguir, 'mq-otro')));
     }
   }
 
   async function seguir() {
     const partida = J; if (!partida) return;
-    cartel.hidden = true; await apunta();
+    clearTimeout(esperaMeta); cartel.hidden = true; await apunta();
     if (J !== partida) return;
     J.fin = J.parada = false; antes = 0; J.animoT = 0; J.hueco = .8; window.sueltaFoco?.();
   }
@@ -357,17 +372,19 @@
   const finales = () => botones(boton('Seguir jugando', seguir), boton('Partida nueva', otra, 'mq-otro'), boton('Ver mi neceser', () => { sal(); pestana('neceser'); }, 'mq-otro'));
 
   function sinTiradas() {
-    panel(el('h2', '¡Guapísima!'), neceser(), el('p', 'Hoy ya has girado la ruleta dos veces. La partida cuenta igual como ganada, y puedes seguir jugando.'), finales());
+    panel(el('h2', '¡Guapísima!'), neceser(), el('p', `Hoy ya has girado la ruleta ${D.tiradas} veces. La partida cuenta igual como ganada, y puedes seguir jugando.`), finales());
   }
   function neceser() {
-    const cv = document.createElement('canvas'); cv.width = 520; cv.height = 300; cv.style.width = '240px'; cv.setAttribute('aria-label', 'Briska enseña el neceser lleno');
+    const cv = document.createElement('canvas'); cv.width = 660; cv.height = 310; cv.style.width = '290px'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Briska antes y después de maquillarse, con el neceser lleno');
     const g = cv.getContext('2d');
-    g.lineWidth = 6; g.strokeStyle = '#8a1f4e';
+    A.briska(g, 70, 268, 1.05, { maq: 0, t: 1 });
+    g.font = '800 24px Nunito, system-ui, sans-serif'; g.textAlign = 'center'; g.fillStyle = '#8a1f4e'; g.fillText('antes', 70, 302); g.fillText('después', 260, 302);
+    g.translate(140, 0); g.lineWidth = 6; g.strokeStyle = '#8a1f4e';
     A.caja(g, 250, 60, 250, 110, 24); g.fillStyle = '#f7a8c8'; g.fill(); g.stroke();
     activos('bueno').slice(0, 6).forEach((id, i) => A.cosa(g, id, 285 + (i % 3) * 90, i < 3 ? 140 : 180, 100, { giro: (i - 2) * .12 }));
     A.caja(g, 236, 184, 278, 100, 24); g.fillStyle = '#e0518c'; g.fill(); g.stroke();
     g.fillStyle = '#f4cf6a'; g.fillRect(240, 204, 270, 10); g.beginPath(); g.arc(375, 210, 16, 0, 7); g.fill(); g.stroke();
-    A.briska(g, 120, 290, 1.75, { animo: 'contenta', maq: 5, t: 1 });
+    A.briska(g, 120, 278, 1.6, { animo: 'contenta', maq: 5, t: 1 });
     return cv;
   }
 

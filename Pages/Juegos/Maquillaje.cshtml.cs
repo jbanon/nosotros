@@ -22,17 +22,25 @@ public class MaquillajeModel(MaquillajeService maquillaje, IWebHostEnvironment e
             : new Dictionary<string, string>();
         Datos = JsonSerializer.Serialize(new
         {
-            sprites, meta = MaquillajeService.Meta, quedan = MaquillajeService.TiradasAlDia - Ficha.Tiradas,
+            sprites, meta = MaquillajeService.Meta, quedan = MaquillajeService.TiradasAlDia - Ficha.Tiradas, tiradas = MaquillajeService.TiradasAlDia,
             segundos = MaquillajeService.SegundosMinimos, premios = MaquillajeService.Premios,
             puntos = Ficha.Puntos, ganadas = Ficha.Ganadas, historial = Ficha.Historial,
         }, new JsonSerializerOptions(JsonSerializerDefaults.Web));
     }
 
-    public async Task<IActionResult> OnPostEmpezarAsync() { await maquillaje.Empezar(Yo); return new JsonResult(new { ok = true }); }
+    // «p»: el nombre que el móvil le pone a la partida
+    static bool Vale(string? p) => p is { Length: > 0 and <= 40 };
 
-    public async Task<IActionResult> OnPostMetaAsync()
+    public async Task<IActionResult> OnPostEmpezarAsync(string? p)
     {
-        var r = await maquillaje.Ganar(Yo);
+        if (!Vale(p)) return BadRequest();
+        await maquillaje.Empezar(Yo, p!); return new JsonResult(new { ok = true });
+    }
+
+    public async Task<IActionResult> OnPostMetaAsync(string? p)
+    {
+        if (!Vale(p)) return BadRequest();
+        var r = await maquillaje.Ganar(Yo, p!);
         return r == null ? BadRequest() : new JsonResult(r);
     }
 
