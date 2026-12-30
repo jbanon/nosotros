@@ -9,6 +9,7 @@
   decisiones → Comida); una skill propia de Alexa queda como opción si la piden.
 
 ## Hilos abiertos
+- **Dos juegos de Aroa: «Sopa de Briska» y «¿Qué marca es?»** (Javier, 2026-12-30: «saca la idea, no la especificación literal»). Encargo en `.arq/borradores/juegos-aroa.md`. Sopa: Atlas (revisa Sonnet). Marcas y medallas comunes: Sonnet (revisa Atlas).
 - **«Atrapa el maquillaje», idea de Elsa y Miranda** (Javier, 2026-12-30: «a tu criterio, muy trabajado y divertido»). Encargo y decisiones en `.arq/borradores/atrapa-maquillaje.md`. Sonnet lo hace, Fable revisa. Faltan los dibujos de las niñas (llegarán a Arq).
 - **Cola larga: ruta de 25 paradas, una por semana** (Javier, 2026-12-28: jueves a las 16:00, «poco a poco, muy cuidados»; dudas, lo recomendado). Fechas, parada estándar, reparto y quién hace cada juego en `.arq/borradores/ruta-mundo.md`. Cada parada, revisada y en main el martes anterior. Opus además: cuentos e historia de Japón (31-12), motor del duelo con pedo (Croquetas; Fable lo conecta a Cruza) y calcetín caps. 2-5 (semanal). Atlas (nuevo) hace el contenido de las paradas por delante de Fable.
 - **Cola Opus/Fable** (Javier, 2026-12-27): Opus → aventura gráfica «Briska y el calcetín perdido» por capítulos. Fable → China (entregas) → corto episodio 1. Cada entrega la revisa el otro (Opus revisa a Fable y viceversa) antes de avisar a Arq.
