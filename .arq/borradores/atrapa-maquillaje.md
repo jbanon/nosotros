@@ -7,7 +7,8 @@ criterio. Muy trabajado y divertido». Ellas harán dibujos que llegarán más t
 ## Decisiones de Arq (sobre su planteamiento)
 - **Juego de la app**, no un fichero suelto: `/Juegos/Maquillaje`, tarjeta en Juegos, abierto ya, **fuera del viaje de
   Briska** (no va en `MundoBriska`). Récords y Salón como los demás (`Marcas.Apuntar`).
-- **Sin euros.** Los «Puntos Compactos» son puntos de la app. Ni tabla de equivalencia ni nada en Gastos. Si algún día
+- **Euros** (Javier, 2026-12-30): el neceser enseña lo que equivalen, 5 puntos = 1 €. Solo se enseña; nada en Gastos.
+- (Antes: sin euros.) Los «Puntos Compactos» son puntos de la app. Si algún día
   Javier quiere canjearlos, decide él.
 - **Ruleta sin apuesta**: cada tirada da siempre premio, 5 a 25 puntos, nunca cero ni pérdida. Máximo **2 tiradas al día
   por persona**, guardadas **en el servidor** (Config por usuario, día de Madrid). Nada de `localStorage` para la economía;

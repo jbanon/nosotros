@@ -58,7 +58,7 @@
 
   const fecha = f => f.replace(/^(\d+)-(\d+)-(\d+) (.*)$/, '$3/$2/$1 · $4');
   function pintaNeceser() {
-    $('mq-puntos').textContent = D.puntos; $('mq-ganadas').textContent = D.ganadas; $('mq-ganadas-txt').textContent = D.ganadas === 1 ? 'partida ganada' : 'partidas ganadas';
+    $('mq-puntos').textContent = D.puntos; $('mq-euros').textContent = (D.puntos / 5).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; $('mq-ganadas').textContent = D.ganadas; $('mq-ganadas-txt').textContent = D.ganadas === 1 ? 'partida ganada' : 'partidas ganadas';
     const combo = +lee('combo') || 0; $('mq-combo').textContent = combo > 1 ? `Tu mejor racha: ${combo} aciertos seguidos.` : '';
     const l = $('mq-historial'); l.textContent = '';
     for (const p of D.historial) { const li = document.createElement('li'); const a = document.createElement('span'), b = document.createElement('b'); a.textContent = fecha(p.f); b.textContent = `+${p.p}`; li.append(a, b); l.append(li); }
