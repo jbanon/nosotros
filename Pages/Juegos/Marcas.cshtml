@@ -1,0 +1,63 @@
+@page
+@model Love.Pages.Juegos.MarcasModel
+@{
+    ViewData["Title"] = "¿Qué marca es?";
+}
+@section Head {
+    <link rel="stylesheet" href="/css/quemarca.css" asp-append-version="true" />
+}
+<div class="qm" id="qm">
+    <header class="qm-cab">
+        <a class="qm-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div>
+            <h1>¿Qué marca es?</h1>
+            <p>Idea: Aroa</p>
+        </div>
+        <p class="qm-medallas">Medallas <b id="qm-medallas">0</b></p>
+    </header>
+
+    <section id="qm-inicio">
+        <div class="qm-briska"><partial name="_BriskaSobria" /></div>
+        <p>Catorce marcas, sin logotipos: un emblema de colores y pistas escritas. Cuantas menos pistas destapes, más puntos: 3, 2 o 1.</p>
+        <p class="qm-nota">Cada bloque de 7 con @Love.Services.QueMarca.AciertosDeBloque o más aciertos vale una medalla, y acertar las 14, otra. Cada una, una vez al día.</p>
+        <fieldset class="qm-orden">
+            <legend>Orden de las rondas</legend>
+            <label><input type="radio" name="orden" value="barajado" checked /> Barajado</label>
+            <label><input type="radio" name="orden" value="fijo" /> Fijo</label>
+        </fieldset>
+        <button type="button" class="qm-boton" id="qm-empezar">Nueva partida</button>
+    </section>
+
+    <section id="qm-ronda" hidden>
+        <p class="qm-marcador"><span id="qm-num"></span><span id="qm-puntos"></span></p>
+        <div class="qm-escena">
+            <div class="qm-emblema" id="qm-emblema"></div>
+            <figure class="qm-cuadro" id="qm-cuadro" hidden>
+                <div class="qm-briska"><partial name="_BriskaSobria" /></div>
+                <figcaption>Netflix</figcaption>
+            </figure>
+        </div>
+        <ol class="qm-pistas" id="qm-pistas" aria-live="polite"></ol>
+        <button type="button" class="qm-secundario" id="qm-pista">Otra pista (H)</button>
+        <div class="qm-opciones" id="qm-opciones" role="group" aria-label="Opciones"></div>
+        <p class="qm-aviso" id="qm-aviso" role="status"></p>
+        <button type="button" class="qm-boton" id="qm-seguir" hidden>Siguiente</button>
+        <p class="qm-nota">Teclado: 1 a 4 o flechas y Enter para responder, H pista, R reiniciar, Esc salir.</p>
+    </section>
+
+    <section id="qm-final" hidden>
+        <div class="qm-briska"><partial name="_BriskaSobria" /></div>
+        <h2 id="qm-titulo" tabindex="-1"></h2>
+        <ul class="qm-resumen" id="qm-resumen"></ul>
+        <p class="qm-aviso" id="qm-cobro" role="status"></p>
+        <button type="button" class="qm-secundario" id="qm-reintentar" hidden>Volver a apuntarlo</button>
+        <button type="button" class="qm-boton" id="qm-otra">Nueva partida</button>
+        <h2>Ronda a ronda</h2>
+        <ol class="qm-repaso" id="qm-repaso"></ol>
+    </section>
+    <script type="application/json" id="qm-datos">@Html.Raw(Model.Datos)</script>
+    @Html.AntiForgeryToken()
+</div>
+@section Scripts {
+    <script src="/js/quemarca.js" asp-append-version="true"></script>
+}

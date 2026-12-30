@@ -1,0 +1,41 @@
+/* «¿Qué marca es?»: sobrio, sin animaciones. Los colores de la página son los del tema de la app. */
+.qm { max-width: 520px; margin: 0 auto; }
+.qm [hidden] { display: none !important; }
+.qm-cab { display: flex; align-items: center; gap: 10px; }
+.qm-cab h1 { margin: 0; font-size: 1.6rem; }
+.qm-cab p { margin: 0; font-size: .85rem; opacity: .75; }
+.qm-cab > div { flex: 1; min-width: 0; }
+.qm-volver { display: grid; place-items: center; width: 44px; height: 44px; font-size: 1.8rem; text-decoration: none; color: inherit; }
+.qm-medallas { text-align: center; }
+.qm-medallas b { display: block; font-size: 1.4rem; }
+.qm section > p { line-height: 1.5; }
+.qm-nota { font-size: .85rem; opacity: .75; }
+.qm-briska { width: 110px; margin: 8px auto; }
+.qm-orden { border: 1px solid var(--linea); border-radius: 6px; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.qm-orden label { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.qm-boton, .qm-secundario, .qm-opciones button { font: inherit; font-weight: 700; min-height: 48px; border-radius: 6px; cursor: pointer; }
+.qm-boton { scroll-margin-bottom: 110px; display: block; width: 100%; margin: 12px 0; border: 2px solid var(--tinta); background: var(--tinta); color: var(--tarjeta); }
+.qm-secundario { display: block; width: 100%; border: 1px dashed currentColor; background: none; color: inherit; }
+.qm-secundario:disabled { opacity: .4; cursor: default; }
+.qm :focus-visible { outline: 3px solid #1f8fd0; outline-offset: 2px; }
+.qm-marcador { display: flex; justify-content: space-between; margin: 8px 0; }
+.qm-escena { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.qm-emblema { flex: 0 1 260px; min-width: 0; }
+.qm-emblema svg { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--linea); }
+.qm-emblema svg.negativo { filter: invert(1) hue-rotate(180deg); }
+.qm-cuadro { flex: 0 0 96px; margin: 0; text-align: center; }
+.qm-cuadro .qm-briska { width: 80px; margin: 0 auto 6px; }
+.qm-cuadro figcaption { border: 3px double currentColor; padding: 8px 4px; font-weight: 700; }
+.qm-pistas { padding-left: 20px; min-height: 4.5em; line-height: 1.45; }
+.qm-pistas li { margin: 4px 0; }
+.qm-opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.qm-opciones button { border: 2px solid var(--linea); background: var(--tarjeta); color: var(--tinta); padding: 6px 8px; }
+.qm-opciones button small { opacity: .6; margin-right: 6px; }
+.qm-opciones button.bien { border-color: #1d8a4e; background: #1d8a4e; color: #fff; }
+.qm-opciones button.mal { border-color: #b3352f; background: #b3352f; color: #fff; }
+.qm-opciones button[aria-disabled="true"] { cursor: default; }
+.qm-aviso { min-height: 1.5em; font-weight: 700; text-align: center; }
+.qm-resumen { list-style: none; padding: 0; }
+.qm-resumen li { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--linea); }
+.qm-repaso li { padding: 3px 0; }
+.qm h2 { text-align: center; }
