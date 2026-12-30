@@ -31,9 +31,9 @@
   };
 
   function emblema(id) {
-    const variante = Math.floor(Math.random() * 3);   // normal · negativo · encuadre
+    const variante = Math.floor(Math.random() * 3);   // normal · fondo oscuro · encuadre
     const vista = variante === 2 ? `${20 + Math.random() * 30} ${20 + Math.random() * 30} 130 130` : '0 0 200 200';
-    return `<svg viewBox="${vista}" class="${variante === 1 ? 'negativo' : ''}" role="img" aria-label="Emblema de colores de la marca misteriosa">${EMBLEMAS[id]()}</svg>`;
+    return `<svg viewBox="${vista}" role="img" aria-label="Emblema de colores de la marca misteriosa">${variante === 1 ? fondo('#121212') + `<svg x="26" y="26" width="148" height="148" viewBox="0 0 200 200">${EMBLEMAS[id]()}</svg>` : EMBLEMAS[id]()}</svg>`;
   }
 
   /* ---------- partida ---------- */
@@ -56,7 +56,7 @@
     $('qm-num').textContent = `Ronda ${n + 1} de ${orden.length}`;
     $('qm-puntos').textContent = `${puntos} ${puntos === 1 ? 'punto' : 'puntos'}`;
     $('qm-emblema').innerHTML = emblema(m.id);
-    $('qm-cuadro').hidden = m.id !== 'netflix';   // el guiño de Aroa: Briska junto a su cuadro
+    $('qm-cuadro').hidden = true;
     $('qm-pistas').textContent = ''; $('qm-pistas').append(elem('li', m.pistas[0]));
     $('qm-pista').disabled = false; $('qm-pista').hidden = false;
     $('qm-aviso').textContent = ''; $('qm-seguir').hidden = true;
@@ -79,6 +79,7 @@
     if (respondida) return;
     respondida = true;
     const m = orden[n], bien = op === m.nombre;
+    $('qm-cuadro').hidden = m.id !== 'netflix';   // el guiño de Aroa: Briska junto a su cuadro, ya resuelta la ronda
     if (bien) puntos += 4 - vistas;
     resp.push({ r: m.id, e: op, p: vistas });
     for (const b of $('qm-opciones').children) {

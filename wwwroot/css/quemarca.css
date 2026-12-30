@@ -21,8 +21,7 @@
 .qm-marcador { display: flex; justify-content: space-between; margin: 8px 0; }
 .qm-escena { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .qm-emblema { flex: 0 1 260px; min-width: 0; }
-.qm-emblema svg { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--linea); }
-.qm-emblema svg.negativo { filter: invert(1) hue-rotate(180deg); }
+.qm-emblema > svg { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--linea); }
 .qm-cuadro { flex: 0 0 96px; margin: 0; text-align: center; }
 .qm-cuadro .qm-briska { width: 80px; margin: 0 auto 6px; }
 .qm-cuadro figcaption { border: 3px double currentColor; padding: 8px 4px; font-weight: 700; }
