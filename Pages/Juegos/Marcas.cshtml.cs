@@ -26,7 +26,8 @@ public class MarcasModel(MedallasService medallas, Love.Services.Marcas records)
         for (var b = 0; b < r.PorBloque.Length; b++)
             if (r.PorBloque[b] >= QueMarca.AciertosDeBloque) ganadas += await medallas.Cobrar(Yo, QueMarca.Id, $"{hoy}:bloque{b + 1}", 1);
         if (r.Aciertos == QueMarca.Todas.Length) ganadas += await medallas.Cobrar(Yo, QueMarca.Id, $"{hoy}:pleno", 1);
-        var (record, mejor, dado) = await records.Apuntar(Yo, QueMarca.Id, r.Puntos, r.Puntos >= QueMarca.Reto);
+        var (record, mejor, dado) = (false, 0, (object?)null);
+        if (!User.EsInvitado()) (record, mejor, dado) = await records.Apuntar(Yo, QueMarca.Id, r.Puntos, r.Puntos >= QueMarca.Reto);   // Récords: solo la familia
         return new JsonResult(new { r.Puntos, r.Aciertos, r.PorBloque, ganadas, total = (await medallas.Leer(Yo)).Total, record, mejor, dado });
     }
 }

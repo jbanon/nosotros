@@ -27,7 +27,7 @@
     telepizza: () => fondo('#f4f1ea') + forma('M40 50q60-30 120 0l-60 110z', '#f2b134') + trazo('M40 50q60-30 120 0', '#c8102e', 14) + [[78, 68], [118, 66], [99, 104]].map(([x, y]) => disco(x, y, 11, '#c8102e')).join('') + disco(130, 88, 5, '#2e7d32') + trazo('M25 182h18M58 182h18M91 182h18', '#2e7d32', 7) + forma('M140 185v-22l17-15 17 15v22z', '#c8102e'),
     fortnite: () => fondo('#4b2a8f') + veces(3, i => caja(28, 122 + i * 24, 144, 20, '#c58a4a', 2) + trazo(`M${66 + (i % 2) * 34} ${122 + i * 24}v20`, '#7a4f22', 4)) + forma('M58 52a42 34 0 0 1 84 0q-21-12-42 0q-21-12-42 0z', '#35d0e0') + trazo('M60 54l40 46M140 54l-40 46M100 52v48', '#e9e3ff', 2) + caja(88, 98, 24, 18, '#ffd23f', 4),
     duolingo: () => fondo('#58cc02') + forma('M28 40h92a14 14 0 0 1 14 14v36a14 14 0 0 1-14 14H68l-26 22 4-22H28a14 14 0 0 1-14-14V54a14 14 0 0 1 14-14z', '#fff') + forma('M96 112h76a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14h-14l4 20-26-20h-40a14 14 0 0 1-14-14v-26a14 14 0 0 1 14-14z', '#ffd900') + veces(3, i => disco(50 + i * 24, 72, 7, '#58cc02')),
-    roblox: () => fondo('#e3e4e6') + [[80, 34, '#1d1f22'], [52, 72, '#8b9096'], [108, 72, '#4a4e54'], [80, 110, '#d9372c'], [52, 148, '#4a4e54'], [108, 148, '#1d1f22']].map(([x, y, c]) => caja(x, y, 40, 34, c, 3) + caja(x + 9, y - 6, 8, 6, c) + caja(x + 23, y - 6, 8, 6, c)).join(''),
+    roblox: () => fondo('#e3e4e6') + [[80, 34, '#1d1f22'], [52, 72, '#8b9096'], [108, 72, '#4a4e54'], [80, 110, '#d9372c'], [52, 148, '#4a4e54'], [108, 148, '#1d1f22']].map(([x, y, c]) => caja(x, y, 40, 34, c, 3)).join(''),
   };
 
   function emblema(id) {
@@ -37,7 +37,7 @@
   }
 
   /* ---------- partida ---------- */
-  let orden = [], n = 0, vistas = 1, puntos = 0, resp = [], respondida = false, confirmaR = 0;
+  let orden = [], n = 0, vistas = 1, puntos = 0, resp = [], respondida = false, confirmaR = 0, confirmaEsc = 0;
   const baraja = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const ver = s => ['qm-inicio', 'qm-ronda', 'qm-final'].forEach(id => { $(id).hidden = id !== s; });
   const elem = (tipo, texto, clase) => { const e = document.createElement(tipo); e.textContent = texto; if (clase) e.className = clase; return e; };
@@ -46,7 +46,7 @@
   function nueva() {
     const fijo = document.querySelector('input[name="orden"]:checked').value === 'fijo';
     orden = fijo ? D.marcas : baraja(D.marcas);
-    n = 0; puntos = 0; resp = []; confirmaR = 0;
+    n = 0; puntos = 0; resp = []; confirmaR = confirmaEsc = 0;
     ver('qm-ronda'); ronda();
   }
 
@@ -150,7 +150,11 @@
   addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('.dado-capa')) return;
     const k = e.key.toLowerCase(), enRonda = !$('qm-ronda').hidden;
-    if (k === 'escape') { if (enRonda) salir(); return; }
+    if (k === 'escape') {
+      if (!enRonda) return;
+      if (resp.length && Date.now() - confirmaEsc > 3000) { confirmaEsc = Date.now(); $('qm-aviso').textContent = 'Pulsa Esc otra vez para salir.'; return; }
+      salir(); return;
+    }
     if (k === 'r' && !$('qm-inicio').hidden) return;
     if (k === 'r') {
       if (enRonda && resp.length && Date.now() - confirmaR > 3000) { confirmaR = Date.now(); $('qm-aviso').textContent = 'Pulsa R otra vez para reiniciar.'; return; }

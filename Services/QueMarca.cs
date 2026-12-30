@@ -21,15 +21,15 @@ public static class QueMarca
         new("xbox", "Xbox", ["PlayStation", "Nintendo", "Steam"], ["La hace la misma empresa que Windows.", "En su mando están los botones A, B, X e Y.", "Con la primera salió el juego «Halo»."]),
         new("youtube", "YouTube", ["Twitch", "TikTok", "Vimeo"], ["El primer vídeo que se subió está grabado en un zoo.", "Antes de muchos vídeos salen anuncios que se pueden saltar.", "Los que publican piden: «suscríbete y dale a la campanita»."]),
         new("pringles", "Pringles", ["Ruffles", "Doritos", "Cheetos"], ["Son todas iguales, con forma de silla de montar.", "Van apiladas en un tubo.", "En el tubo sale una cara con bigote."]),
-        new("lays", "Lay's", ["Matutano", "Ruffles", "Doritos"], ["En el Reino Unido casi las mismas se llaman Walkers.", "Son patatas fritas de bolsa, muy finas.", "En España las hay «campesinas» y «al punto de sal»."]),
+        new("lays", "Lay's", ["San Carlos", "Ruffles", "Doritos"], ["En el Reino Unido casi las mismas se llaman Walkers.", "Son patatas fritas de bolsa, muy finas.", "En España las hay «campesinas» y «al punto de sal»."]),
         new("gta", "GTA", ["Need for Speed", "Watch Dogs", "Mafia"], ["Pasa en ciudades inventadas como Los Santos o Vice City.", "Es una saga de videojuegos para mayores de 18.", "Sus tres letras vienen de un nombre en inglés sobre robar coches."]),
         new("burgerking", "Burger King", ["Goiko", "Five Guys", "Foster's Hollywood"], ["En Australia se llama Hungry Jack's.", "Presume de hacer la carne a la parrilla.", "Su hamburguesa estrella es el Whopper."]),
         new("mcdonalds", "McDonald's", ["KFC", "Five Guys", "Taco Bell"], ["Su mascota es un payaso.", "Su menú infantil se llama Happy Meal.", "De ahí es el Big Mac."]),
         new("dominos", "Domino's", ["Pizza Hut", "Papa John's", "La Tagliatella"], ["Nació en Estados Unidos en 1960.", "Reparte pizzas a domicilio.", "Su nombre es también el de un juego de fichas."]),
         new("telepizza", "Telepizza", ["Pizza Hut", "Papa John's", "La Sureña"], ["Nació en Madrid en los años ochenta.", "Lleva la comida a casa.", "Su nombre junta «a distancia» y lo que reparte."]),
         new("fortnite", "Fortnite", ["Minecraft", "Valorant", "Among Us"], ["Lo hace Epic Games.", "Cien jugadores saltan desde un autobús que vuela.", "Es famoso por sus bailes y por levantar paredes."]),
-        new("duolingo", "Duolingo", ["Babbel", "Kahoot", "Busuu"], ["Lleva la cuenta de tu racha de días.", "Su mascota es un búho verde que insiste mucho.", "Enseña idiomas con lecciones cortas."]),
-        new("roblox", "Roblox", ["Minecraft", "Lego", "Among Us"], ["Sus personajes parecen muñecos hechos de bloques.", "Dentro hay millones de juegos creados por los propios jugadores.", "Su moneda se llama Robux."]),
+        new("duolingo", "Duolingo", ["Babbel", "Kahoot", "Busuu"], ["La fundó en 2011 uno de los inventores de los «captcha».", "Su mascota es un búho verde que insiste mucho.", "Enseña idiomas con lecciones cortas."]),
+        new("roblox", "Roblox", ["Minecraft", "Fall Guys", "Among Us"], ["Dentro hay millones de juegos creados por los propios jugadores.", "Sus personajes parecen muñecos hechos de bloques.", "Su moneda se llama Robux."]),
     ];
 
     /// <param name="R">La marca de la ronda.</param>
