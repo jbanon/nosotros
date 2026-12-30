@@ -79,6 +79,7 @@ else
         <p id="sp-resumen"></p>
         <div class="sp-botones">
             @if (n.N < Sopa.Niveles.Length) { <a class="sp-principal" href="/Juegos/Sopa?nivel=@(n.N + 1)">Siguiente nivel</a> }
+            <button type="button" class="sp-principal" id="sp-reintentar" hidden>Volver a apuntarlo</button>
             <button type="button" id="sp-otra">Otra vez</button>
             <a href="/Juegos/Sopa">Niveles</a>
         </div>

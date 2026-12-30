@@ -125,23 +125,32 @@
   }
 
   let mezclando = false;
-  async function mezcla() {
-    if (fin || mezclando) return; mezclando = true;
+  // Trae otra rejilla del nivel; false si no hay conexión (se queda la que había)
+  async function otraRejilla() {
+    if (mezclando) return false; mezclando = true;
     try {
       const r = await fetch(`/Juegos/Sopa?handler=Rejilla&nivel=${D.nivel}`); if (!r.ok) throw new Error(r.status);
-      const j = await r.json(); rejilla = j.rejilla; semilla = j.semilla; ancla = null; sel = []; pista = null; pinta();
-      di('Sopa mezclada. Lo que ya habías encontrado sigue tachado.');
-    } catch { di('No se ha podido mezclar. Mira la conexión.'); }
-    mezclando = false;
+      const j = await r.json(); rejilla = j.rejilla; semilla = j.semilla; ancla = null; sel = []; pista = null; pinta(); return true;
+    } catch { return false; } finally { mezclando = false; }
+  }
+  async function mezcla() {
+    if (fin) return;
+    di(await otraRejilla() ? 'Sopa mezclada. Lo que ya habías encontrado sigue tachado.' : 'No se ha podido mezclar. Mira la conexión.');
   }
 
-  function reinicia() {
-    hallados = new Map(); ancla = null; sel = []; pista = null; pistas = 0; seg = 0; fin = false; reloj.textContent = '0:00';
+  // Reiniciar: con algo ya encontrado hay que pedirlo dos veces; la sopa sale mezclada, para que el tiempo no se baje de memoria
+  let pideR = 0;
+  async function reinicia() {
+    if (!fin && hallados.size > 0 && Date.now() - pideR > 4000) { pideR = Date.now(); di('Pulsa Reiniciar otra vez para empezar de cero.'); return; }
+    pideR = 0; hallados = new Map(); ancla = null; sel = []; pista = null; pistas = 0; seg = 0; fin = false; reloj.textContent = '0:00';
     $('sp-fin').hidden = true; caja.classList.remove('acabada'); marca(); di('Nivel reiniciado.');
+    await otraRejilla();
   }
 
+  let partida = 0;
   async function acaba() {
-    fin = true; caja.classList.add('acabada');
+    fin = true; caja.classList.add('acabada'); const esta = ++partida;
+    $('sp-reintentar').hidden = true; $('sp-resumen').textContent = 'Guardando…'; $('sp-fin').hidden = false;
     const cuerpo = JSON.stringify({ nivel: D.nivel, segundos: Math.max(seg, D.palabras.length), hallazgos: [...hallados.values()] });
     let j = null;
     for (let k = 0; k < 3 && !j; k++) {
@@ -150,20 +159,21 @@
         if (r.ok) j = await r.json(); else if (r.status === 400) break; else throw new Error(r.status);
       } catch { await new Promise(t => setTimeout(t, 1500)); }
     }
-    if (!fin) return;   // ha reiniciado mientras se guardaba
+    if (!fin || esta !== partida) return;   // ha reiniciado mientras se guardaba
     const res = $('sp-resumen'), partes = [`Tiempo: ${tiempo(seg)}.`, pistas === 0 ? 'Sin pistas.' : pistas === 1 ? 'Con una pista.' : `Con ${pistas} pistas.`];
-    if (!j) partes.push('No se ha podido guardar: mira la conexión y pulsa «Otra vez».');
+    if (!j) partes.push('No se ha podido guardar. Mira la conexión.');
     else {
       if (j.record) partes.push('Es tu mejor tiempo en este nivel.'); else if (!j.primera) partes.push(`Tu mejor tiempo: ${tiempo(j.mejor)}.`);
       if (j.medallas > 0) partes.push(`${j.medallas === 1 ? 'Una medalla nueva' : `${j.medallas} medallas nuevas`}: llevas ${j.total}.`);
     }
     res.textContent = partes.join(' ');
-    const sig = document.querySelector('#sp-fin .sp-principal'); if (sig) sig.hidden = !j;
-    $('sp-fin').hidden = false; $('sp-fin').scrollIntoView({ block: 'nearest' });
+    const sig = document.querySelector('#sp-fin a.sp-principal'); if (sig) sig.hidden = !j;
+    $('sp-reintentar').hidden = !!j; $('sp-fin').scrollIntoView({ block: 'nearest' });
     if (j?.dado && window.dadoBriska) window.dadoBriska(j.dado);
   }
 
   $('sp-pista').addEventListener('click', daPista); $('sp-mezclar').addEventListener('click', mezcla);
   $('sp-reiniciar').addEventListener('click', reinicia); $('sp-otra').addEventListener('click', () => location.reload());
+  $('sp-reintentar').addEventListener('click', () => { if (fin) acaba(); });
   pinta();
 })();
