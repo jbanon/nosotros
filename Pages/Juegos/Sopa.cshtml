@@ -1,0 +1,91 @@
+@page
+@model Love.Pages.Juegos.SopaModel
+@using Love.Services
+@{
+    ViewData["Title"] = "Sopa de Briska";
+    var n = Model.Nivel;
+    string Tiempo(int s) => s < 60 ? $"{s} s" : $"{s / 60}:{s % 60:00}";
+    // El rótulo de la lista: entre corchetes va el trozo que se busca
+    Microsoft.AspNetCore.Html.IHtmlContent Rotulo(string r)
+    {
+        var e = System.Net.WebUtility.HtmlEncode(r);
+        return Html.Raw(e.Contains('[') ? e.Replace("[", "<b>").Replace("]", "</b>") : e);
+    }
+}
+@section Head {
+    <link rel="stylesheet" href="/css/sopa.css" asp-append-version="true" />
+}
+<div class="sp">
+@if (n == null)
+{
+    <header class="sp-cab">
+        <a class="sp-volver" href="/Juegos" aria-label="Volver a Juegos">‹</a>
+        <div>
+            <h1>Sopa de Briska</h1>
+            <p class="sp-firma">Idea: Aroa</p>
+        </div>
+        <p class="sp-medallas" title="Medallas"><b>@Model.Medallas</b> @(Model.Medallas == 1 ? "medalla" : "medallas")</p>
+    </header>
+    <div class="sp-briska"><partial name="_BriskaSobria" /></div>
+    <p class="sp-entrada">Diez sopas, cada una un poco más grande. Las tres últimas no tienen letras.</p>
+    <ol class="sp-niveles">
+        @foreach (var x in Sopa.Niveles)
+        {
+            var hecho = Model.Ficha.T.TryGetValue(x.N, out var t); var abierto = Model.Ficha.Abierto(x.N);
+            <li>
+                @if (abierto)
+                {
+                    <a class="sp-nivel @(hecho ? "hecho" : "")" href="/Juegos/Sopa?nivel=@x.N">
+                        <span class="sp-num">@x.N</span>
+                        <span class="sp-que"><b>@x.Titulo</b><small>@x.Lado×@x.Lado · @x.Palabras.Length @(x.Emojis ? "filas de emojis" : "palabras")@(x.Medallas > 0 ? $" · {(x.Medallas == 1 ? "1 medalla" : $"{x.Medallas} medallas")}" : "")</small></span>
+                        <span class="sp-estado">@(hecho ? Tiempo(t) : "Jugar")</span>
+                    </a>
+                }
+                else
+                {
+                    <span class="sp-nivel cerrado" aria-disabled="true">
+                        <span class="sp-num">@x.N</span>
+                        <span class="sp-que"><b>@x.Titulo</b><small>Se abre al superar el nivel @(x.N - 1)</small></span>
+                    </span>
+                }
+            </li>
+        }
+    </ol>
+    <p class="sp-nota">Las medallas se ganan una sola vez por nivel y se suman a las de «¿Qué marca es?».</p>
+}
+else
+{
+    <header class="sp-cab">
+        <a class="sp-volver" href="/Juegos/Sopa" aria-label="Volver a los niveles">‹</a>
+        <div>
+            <h1>@n.N. @n.Titulo</h1>
+            <p class="sp-firma">Sopa de Briska · Idea: Aroa</p>
+        </div>
+        <p class="sp-reloj" id="sp-reloj" aria-label="Tiempo">0:00</p>
+    </header>
+    <div class="sp-rejilla @(n.Emojis ? "emojis" : "")" id="sp-rejilla" style="--lado:@n.Lado" tabindex="0" role="application" aria-label="Sopa de @n.Lado por @n.Lado. Flechas para moverte, Enter para marcar el principio y el final de una palabra."></div>
+    <p class="sp-voz" id="sp-voz" role="status" aria-live="polite"></p>
+    <ul class="sp-lista @(n.Emojis ? "emojis" : "")" id="sp-lista" aria-label="@(n.Emojis ? "Filas que hay que encontrar" : "Palabras que hay que encontrar")">
+        @foreach (var p in n.Palabras) { <li>@Rotulo(p.Rotulo)</li> }
+    </ul>
+    <div class="sp-botones">
+        <button type="button" id="sp-pista">Pista <kbd>H</kbd></button>
+        <button type="button" id="sp-mezclar">Mezclar <kbd>M</kbd></button>
+        <button type="button" id="sp-reiniciar">Reiniciar <kbd>R</kbd></button>
+    </div>
+    <p class="sp-nota">Arrastra de la primera casilla a la última, o toca una y luego la otra. Con teclado: flechas o WASD, Enter o espacio para marcar, Esc para soltar.</p>
+    <section class="sp-fin" id="sp-fin" hidden aria-live="polite">
+        <h2>Nivel @n.N superado</h2>
+        <p id="sp-resumen"></p>
+        <div class="sp-botones">
+            @if (n.N < Sopa.Niveles.Length) { <a class="sp-principal" href="/Juegos/Sopa?nivel=@(n.N + 1)">Siguiente nivel</a> }
+            <button type="button" id="sp-otra">Otra vez</button>
+            <a href="/Juegos/Sopa">Niveles</a>
+        </div>
+    </section>
+    <script type="application/json" id="sp-datos">@Html.Raw(Model.Datos)</script>
+}
+</div>
+@section Scripts {
+    @if (n != null) { <script src="/js/sopa.js" asp-append-version="true"></script> }
+}

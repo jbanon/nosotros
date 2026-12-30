@@ -56,6 +56,7 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle, MurdokusCasa c
         new(PinballCarretera.Juego, "El pinball de la carretera", "🛣️", "pts", "hacer 10.000 puntos en el pinball", "/Juegos/Pinball"),
         new(MaquillajeService.Id, "Atrapa el maquillaje", "💄", "pts", "llegar a 15 puntos maquillando a Briska", "/Juegos/Maquillaje"),
         new(QueMarca.Id, "¿Qué marca es?", "🏷️", "pts", $"sumar {QueMarca.Reto} puntos en una partida", "/Juegos/Marcas"),
+        new(Sopa.Id, "Sopa de Briska", "🔠", "nivel", null, "/Juegos/Sopa"),
         new(CafeEtiopia.Juego, "La ceremonia del café", "☕", "pts", "superar 4 días del café", "/Juegos/Cafe"),
         new(SambaBrasil.Juego, "Ritmo de samba", "🥁", "pts", "aprobar 2 temas de la samba", "/Juegos/Samba"),
         new(RallyItalia.Juego, "Rally a lo loco", "🏎️", "pts", "ganar una carrera o acabar 3", "/Juegos/Rally"),
@@ -222,7 +223,7 @@ public class Marcas(AppDb db, Briskas briskas, PuzzleCasa puzzle, MurdokusCasa c
         var j = Buscar(juego);
         if (j != null) await puzzle.Ganar(u);   // cada partida terminada, una pieza del puzzle de la casa
         if (j == null || j.Formato is "puntos" || juego is "globos" or "arkanoid" or "comecocos") return (false, 0, null);
-        var max = juego switch { "secuencia" => 99, "bolas" => 60, "pingpongbot" => 10, "tablas" => 300, "ruta" => 9999, "cacas" => 9999, "maquillaje" => 999, "quemarca" => QueMarca.Maximo, "croquetas" => 49999, "cruza" => 99999, "serpiente" => 999999, "alfombra" => 999999, "lenera" => 9999999, "drakkar" => 9999999, "trineo" => 9999999, "olimpiadas" => 3600, "azulejos" => 22000, "awale" => 4400, "pinatas" => 999999, "llama" => 6000, "hielo" => 7500, "lemur" => 999999, "safari" => 880, "carrera" => 999999, "cachorros" => 12000, "rally" => 2800, "samba" => 130000, "cafe" => 9000, "pinball" => 5000000, "canguros" => 13000, "borron" => 99, "bumpy" => 999, _ => 24 * 3600 };
+        var max = juego switch { "secuencia" => 99, "bolas" => 60, "pingpongbot" => 10, "tablas" => 300, "ruta" => 9999, "cacas" => 9999, "maquillaje" => 999, "quemarca" => QueMarca.Maximo, "sopa" => 10, "croquetas" => 49999, "cruza" => 99999, "serpiente" => 999999, "alfombra" => 999999, "lenera" => 9999999, "drakkar" => 9999999, "trineo" => 9999999, "olimpiadas" => 3600, "azulejos" => 22000, "awale" => 4400, "pinatas" => 999999, "llama" => 6000, "hielo" => 7500, "lemur" => 999999, "safari" => 880, "carrera" => 999999, "cachorros" => 12000, "rally" => 2800, "samba" => 130000, "cafe" => 9000, "pinball" => 5000000, "canguros" => 13000, "borron" => 99, "bumpy" => 999, _ => 24 * 3600 };
         valor = Math.Clamp(valor, 0, max);
         var cuenta = j.Formato != "seg" || exito;   // en los de tiempo solo cuentan las ganadas
         exito = Exito(juego, valor, exito);

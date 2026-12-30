@@ -104,6 +104,7 @@ builder.Services.AddScoped<SambaBrasil>();
 builder.Services.AddScoped<CafeEtiopia>();
 builder.Services.AddScoped<MaquillajeService>();
 builder.Services.AddScoped<MedallasService>();
+builder.Services.AddScoped<Sopa>();
 builder.Services.AddScoped<PinballCarretera>();
 builder.Services.AddScoped<CangurosAustralia>();
 builder.Services.AddScoped<RallyItalia>();

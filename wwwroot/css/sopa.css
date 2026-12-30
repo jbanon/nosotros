@@ -1,0 +1,54 @@
+/* «Sopa de Briska» (idea de Aroa): sobrio, con los colores de la app (claro y oscuro salen de sus variables) y sin animaciones. */
+.sp { --sp-lado-px: min(100vw - 32px, 520px); padding-bottom: 24px; }
+.sp-cab { display: flex; align-items: center; gap: 12px; padding: 18px 0 12px; }
+.sp-cab > div { flex: 1; min-width: 0; }
+.sp-cab h1 { font-size: 1.35rem; }
+.sp-volver { font-size: 1.6rem; line-height: 1; padding: 8px 10px 8px 0; color: var(--tinta); }
+.sp-firma { margin: 2px 0 0; font-size: .85rem; color: var(--suave); }
+.sp-medallas, .sp-reloj { margin: 0; font-size: .9rem; color: var(--suave); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sp-medallas b, .sp-reloj { color: var(--tinta); font-weight: 800; }
+.sp-reloj { font-size: 1.1rem; }
+.sp-briska { width: 96px; margin: 0 auto 10px; }
+.sp-entrada { text-align: center; }
+.sp-entrada, .sp-nota { margin: 0 0 14px; color: var(--suave); font-size: .92rem; }
+.sp-nota { margin-top: 14px; font-size: .85rem; }
+
+.sp-niveles { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sp-nivel { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; border: 1px solid var(--linea); border-radius: 12px; background: var(--tarjeta); color: var(--tinta); }
+.sp-nivel.cerrado { background: none; color: var(--suave); }
+.sp-num { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border: 2px solid currentColor; border-radius: 8px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.sp-nivel.hecho .sp-num { background: var(--tinta); border-color: var(--tinta); color: var(--tarjeta); }
+.sp-que { flex: 1; min-width: 0; }
+.sp-que b { display: block; }
+.sp-que small { color: var(--suave); font-size: .82rem; }
+.sp-estado { font-weight: 700; font-size: .9rem; color: var(--acento-texto); font-variant-numeric: tabular-nums; }
+.sp-nivel.hecho .sp-estado { color: var(--suave); }
+a.sp-nivel:focus-visible, .sp-botones :focus-visible, .sp-volver:focus-visible { outline: 3px solid var(--acento-texto); outline-offset: 2px; }
+
+.sp-rejilla { display: grid; grid-template-columns: repeat(var(--lado), minmax(0, 1fr)); grid-template-rows: repeat(var(--lado), minmax(0, 1fr)); aspect-ratio: 1; box-sizing: content-box; width: var(--sp-lado-px); margin: 0 auto; border: 2px solid var(--tinta); border-radius: 6px; background: var(--tarjeta);
+  font-size: calc(var(--sp-lado-px) / var(--lado) * .56); font-weight: 800; line-height: 1; user-select: none; -webkit-user-select: none; touch-action: none; cursor: pointer; overflow: hidden; }
+.sp-rejilla:focus { outline: none; }
+.sp-rejilla:focus-visible { outline: 3px solid var(--acento-texto); outline-offset: 3px; }
+.sp-rejilla.emojis { font-size: calc(var(--sp-lado-px) / var(--lado) * .5); font-weight: 400; }
+.sp-c { min-width: 0; min-height: 0; overflow: hidden; display: grid; place-items: center; border: 1px solid var(--linea); margin: -.5px; }
+.sp-c.hecha { background: var(--acento-claro); color: var(--acento-texto); }
+.sp-c.pista { box-shadow: inset 0 0 0 3px var(--aviso); }
+.sp-c.sel, .sp-c.ancla { background: var(--tinta); color: var(--tarjeta); }
+.sp-rejilla.teclado:focus .sp-c.cur { box-shadow: inset 0 0 0 3px var(--acento-texto); }
+.sp-rejilla.acabada { cursor: default; }
+
+.sp-voz { min-height: 1.4em; margin: 8px 0 6px; font-size: .88rem; color: var(--suave); text-align: center; }
+.sp-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; justify-content: center; }
+.sp-lista li { padding: 5px 10px; border: 1px solid var(--linea); border-radius: 8px; background: var(--tarjeta); font-size: .95rem; }
+.sp-lista li b { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.sp-lista.emojis li { font-size: 1.25rem; letter-spacing: .12em; }
+.sp-lista li.hecha { text-decoration: line-through; color: var(--suave); background: none; }
+.sp-lista.emojis li.hecha { opacity: .4; }
+
+.sp-botones { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+.sp-botones button, .sp-botones a { min-height: 46px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--tinta); border-radius: 10px; background: var(--tarjeta); color: var(--tinta); font: inherit; font-weight: 700; cursor: pointer; }
+.sp-botones .sp-principal { background: var(--tinta); color: var(--tarjeta); }
+.sp-botones kbd { font: inherit; font-size: .75rem; padding: 1px 6px; border: 1px solid var(--linea); border-radius: 5px; color: var(--suave); }
+@media (hover: none) { .sp-botones kbd { display: none; } }
+.sp-fin { margin-top: 18px; padding: 16px; border: 2px solid var(--tinta); border-radius: 12px; background: var(--tarjeta); text-align: center; }
+.sp-fin p { margin: 6px 0 0; }
