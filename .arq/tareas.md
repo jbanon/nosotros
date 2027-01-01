@@ -86,6 +86,7 @@ Javier las dejó apuntadas para hacer más adelante; también pueden entrar como
     cocina con fichas paso a paso con humor, temporizadores y pantalla encendida.
 
 ## Resueltas
+- Maquillaje: 10 Puntos Compactos = 1 € en el neceser, antes 5 (Javier, 2027-01-01).
 - Maquillaje: Elsa y Miranda tienen 4 tiradas de ruleta al día; los demás, 2 (Javier, 2026-12-30).
 - Maquillaje: el neceser enseña los euros que equivalen los Puntos Compactos, 5 = 1 € (Javier, 2026-12-30; solo se enseña, nada en Gastos).
 - 2026-12-30 · **«Sopa de Briska»** (idea de Aroa) en `/Juegos/Sopa` (`Services/Sopa.cs`, `js/sopa.js`), en «Inventados en casa»: diez sopas de 8×8 a 13×13, las tres últimas de emojis; arrastre, toque y teclado; pista, mezclar y reiniciar; el servidor rehace la rejilla por semilla y comprueba antes de apuntar el nivel (Récords: niveles superados) y cobrar las medallas comunes (+1 en 2, 4, 6 y 8; +3 en el 10). Berth, Gochi y Maleón no estaban en la app: van como las escribe Aroa. (Atlas)

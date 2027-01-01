@@ -8,7 +8,7 @@ criterio. Muy trabajado y divertido». Ellas harán dibujos que llegarán más t
 - **Juego de la app**, no un fichero suelto: `/Juegos/Maquillaje`, tarjeta en Juegos, abierto ya, **fuera del viaje de
   Briska** (no va en `MundoBriska`). Récords y Salón como los demás (`Marcas.Apuntar`).
 - **Tiradas** (Javier, 2026-12-30): Elsa y Miranda, 4 al día; los demás, 2.
-- **Euros** (Javier, 2026-12-30): el neceser enseña lo que equivalen, 5 puntos = 1 €. Solo se enseña; nada en Gastos.
+- **Euros** (Javier, 2026-12-30): el neceser enseña lo que equivalen, 10 puntos = 1 € (Javier, 2027-01-01; antes 5). Solo se enseña; nada en Gastos.
 - (Antes: sin euros.) Los «Puntos Compactos» son puntos de la app. Si algún día
   Javier quiere canjearlos, decide él.
 - **Ruleta sin apuesta**: cada tirada da siempre premio, 5 a 25 puntos, nunca cero ni pérdida. Máximo **2 tiradas al día

@@ -6,13 +6,13 @@ namespace Love.Services;
 /// «Atrapa el maquillaje» (idea y dibujos de Elsa y Miranda): el neceser de cada uno en Config["maquillaje:{u}"] (puntos, partidas
 /// ganadas, historial de premios y las tiradas de hoy). La partida se juega en el móvil; la ruleta la sortea el servidor: siempre
 /// con premio, como mucho <see cref="TiradasDe"/> al día (2; Elsa y Miranda, que lo idearon, 4), y solo si la partida empezó hace al menos <see cref="SegundosMinimos"/>.
-/// En el neceser se enseña su equivalencia en euros (Javier, 2026-12-30: <see cref="PuntosPorEuro"/> puntos = 1 €; solo se enseña, no va a Gastos).
+/// En el neceser se enseña su equivalencia en euros (Javier, 2026-12-30; desde 2027-01-01, <see cref="PuntosPorEuro"/> puntos = 1 €; solo se enseña, no va a Gastos).
 /// </summary>
 public class MaquillajeService(ConfigService cfg)
 {
     // «Id» y no «Juego»: las constantes «Juego…» de Services son de las paradas del viaje y este juego no es de ninguna (Sorpresas)
     public const string Id = "maquillaje";
-    public const int Meta = 15, TiradasAlDia = 2, SegundosMinimos = 30, PuntosPorEuro = 5;
+    public const int Meta = 15, TiradasAlDia = 2, SegundosMinimos = 30, PuntosPorEuro = 10;
     /// <summary>Tiradas de ruleta al día: Elsa y Miranda, 4 (Javier, 2026-12-30); los demás, <see cref="TiradasAlDia"/>.</summary>
     public static int TiradasDe(System.Security.Claims.ClaimsPrincipal u) =>
         u.IsInRole(nameof(Love.Models.Rol.Elsa)) || u.IsInRole(nameof(Love.Models.Rol.Miranda)) ? 4 : TiradasAlDia;
